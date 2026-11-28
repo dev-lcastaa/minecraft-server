@@ -825,6 +825,10 @@ with `python3 -m unittest tests.test_pack_overhaul_compat`.
   Easy Magic shows **all** offered enchantments and retains a reroll cost of
   one lapis plus five XP points. Rerolls draw fresh offers, but randomness can
   still produce repeats; no enchantment is guaranteed on a particular roll.
+- Client stability: the same jar makes vanilla's sound engine tick a snapshot
+  of its ticking-sound list. A sound added mid-loop (seen in the Bumblezone)
+  previously crashed the client with a `ConcurrentModificationException` in
+  `SoundEngine.tickNonPaused`; it now starts ticking on the next tick.
 
 #### Growth Detector and seasonal bonemeal
 

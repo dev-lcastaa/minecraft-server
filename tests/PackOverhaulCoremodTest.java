@@ -55,7 +55,33 @@ class PackOverhaulCoremodTest {
         try { engine.eval("initializeCoreMod().sack_clicks.transformer(clazz)"); }
         catch (javax.script.ScriptException expected) { rejected = true; }
         if (!rejected) throw new AssertionError("Missing targets silently accepted");
-        System.out.println("Installed table/sack coremod targets and fail-fast guards passed");
+        ClassNode sounds = read(minecraft, "net/minecraft/client/sounds/SoundEngine.class");
+        var tick = sounds.methods.stream().filter(m -> m.name.equals("m_120326_")).findFirst().orElseThrow();
+        engine.put("method", tick);
+        engine.eval("initializeCoreMod().sound_tick_snapshot.transformer(method)");
+        int copies = 0;
+        for (var node : tick.instructions) {
+            if (node instanceof org.objectweb.asm.tree.FieldInsnNode field && field.name.equals("f_120228_")) {
+                var created = node.getNext();
+                if (created instanceof MethodInsnNode direct && direct.name.equals("iterator"))
+                    throw new AssertionError("Ticking sounds iterated without a copy");
+                if (!(created instanceof org.objectweb.asm.tree.TypeInsnNode type) || !type.desc.equals("java/util/ArrayList"))
+                    continue;
+                var init = created.getNext().getNext().getNext();
+                if (!(init instanceof MethodInsnNode call) || !call.name.equals("<init>")
+                        || !(init.getNext() instanceof MethodInsnNode it) || !it.name.equals("iterator"))
+                    throw new AssertionError("Copy must feed the original iterator call");
+                copies++;
+            }
+        }
+        if (copies != 1) throw new AssertionError("Expected exactly one ticking-sound copy");
+        new org.objectweb.asm.tree.analysis.Analyzer<>(new org.objectweb.asm.tree.analysis.BasicVerifier())
+            .analyze(sounds.name, tick);
+        rejected = false;
+        try { engine.eval("initializeCoreMod().sound_tick_snapshot.transformer(method)"); }
+        catch (javax.script.ScriptException expected) { rejected = true; }
+        if (!rejected) throw new AssertionError("Sound loop guard accepted an already patched method");
+        System.out.println("Installed table/sack/sound coremod targets and fail-fast guards passed");
     }
 
     static ClassNode read(Path path, String entry) throws Exception {
