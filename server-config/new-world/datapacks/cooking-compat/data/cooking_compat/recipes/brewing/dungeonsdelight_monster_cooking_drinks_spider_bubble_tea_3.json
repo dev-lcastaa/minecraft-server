@@ -1,0 +1,21 @@
+{
+  "base": {
+    "count": 1000,
+    "fluid": "kubejs:juice_dungeonsdelight_monster_cooking_drinks_spider_bubble_tea_stage_2"
+  },
+  "brewingtime": 200,
+  "experience": 1.0,
+  "ingredients": [
+    {
+      "item": "minecraft:glowstone_dust"
+    },
+    {
+      "item": "minecraft:redstone"
+    }
+  ],
+  "result": {
+    "count": 1000,
+    "fluid": "kubejs:juice_dungeonsdelight_monster_cooking_drinks_spider_bubble_tea_ready"
+  },
+  "type": "farmersrespite:brewing"
+}

@@ -1,0 +1,68 @@
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.Map;
+import java.util.jar.JarFile;
+import org.objectweb.asm.ClassReader;
+import org.objectweb.asm.Opcodes;
+import org.objectweb.asm.tree.ClassNode;
+import org.objectweb.asm.tree.MethodInsnNode;
+import org.openjdk.nashorn.api.scripting.NashornScriptEngineFactory;
+
+class PackOverhaulCoremodTest {
+    public static void main(String[] args) throws Exception {
+        Path root = Path.of(args[0]);
+        var engine = new NashornScriptEngineFactory().getScriptEngine();
+        engine.eval(Files.readString(root.resolve("tools/pack-overhaul-compat/coremods/overhaul.js")));
+        String libraries = System.getenv("MC_LIBRARIES");
+        if (libraries == null) libraries = System.getProperty("user.home") + "/.local/share/ModrinthApp/meta/libraries";
+        Path minecraft = Path.of(libraries).resolve(
+            "net/minecraft/client/1.20.1-20230612.114412/client-1.20.1-20230612.114412-srg.jar");
+        ClassNode menu = read(minecraft, "net/minecraft/world/inventory/EnchantmentMenu.class");
+        var method = menu.methods.stream().filter(m -> m.name.equals("m_39471_")).findFirst().orElseThrow();
+        engine.put("method", method);
+        engine.eval("initializeCoreMod().table_rolls.transformer(method)");
+        int calls = 0;
+        for (var node : method.instructions) {
+            if (node instanceof MethodInsnNode call && call.owner.equals("serverfixes/overhaul/Compat")) {
+                if (!call.name.equals("select") || !call.desc.equals(
+                        "(Lnet/minecraft/util/RandomSource;Lnet/minecraft/world/item/ItemStack;IZ)Ljava/util/List;"))
+                    throw new AssertionError("Wrong selection descriptor");
+                calls++;
+            }
+        }
+        if (calls != 1) throw new AssertionError("Table call not redirected");
+        ClassNode sack = read(root.resolve("mods/supplementaries-1.20-3.1.44-forge.jar"),
+            "net/mehvahdjukaar/supplementaries/common/items/SackItem.class");
+        Map<String, Integer> sizes = new java.util.HashMap<>();
+        for (var m : sack.methods) sizes.put(m.name + m.desc, m.instructions.size());
+        engine.put("clazz", sack);
+        engine.eval("initializeCoreMod().sack_clicks.transformer(clazz)");
+        int interactions = 0;
+        for (var m : sack.methods) {
+            if (m.instructions.size() != sizes.get(m.name + m.desc))
+                throw new AssertionError("Native inventory code was removed");
+            for (var node : m.instructions) {
+                if (node instanceof MethodInsnNode call) {
+                    if (call.name.equals("isShulkerDropInOn")) throw new AssertionError("Sack gate remains");
+                    if (call.name.equals("tryInteractingWithContainerItem")) interactions++;
+                }
+            }
+            if (m.name.equals("m_142095_") && m.instructions.getFirst().getOpcode() == Opcodes.ICONST_1)
+                throw new AssertionError("Sack nesting protection changed");
+        }
+        if (interactions != 2) throw new AssertionError("Both native click handlers must remain");
+        boolean rejected = false;
+        try { engine.eval("initializeCoreMod().sack_clicks.transformer(clazz)"); }
+        catch (javax.script.ScriptException expected) { rejected = true; }
+        if (!rejected) throw new AssertionError("Missing targets silently accepted");
+        System.out.println("Installed table/sack coremod targets and fail-fast guards passed");
+    }
+
+    static ClassNode read(Path path, String entry) throws Exception {
+        try (var jar = new JarFile(path.toFile())) {
+            var node = new ClassNode();
+            new ClassReader(jar.getInputStream(jar.getJarEntry(entry))).accept(node, 0);
+            return node;
+        }
+    }
+}

@@ -46,6 +46,29 @@ const COOKING_COMPAT_RECIPES = {
     },
     "type": "farmersrespite:brewing"
   },
+  "cooking_compat:banana_cake_slice": {
+    "conditions": [
+      {
+        "type": "forge:not",
+        "value": {
+          "modid": "neapolitan",
+          "type": "forge:mod_loaded"
+        }
+      }
+    ],
+    "ingredients": [
+      {
+        "item": "farmersdelight:cake_slice"
+      },
+      {
+        "tag": "forge:fruits/banana"
+      }
+    ],
+    "result": {
+      "item": "abnormals_delight:banana_cake_slice"
+    },
+    "type": "minecraft:crafting_shapeless"
+  },
   "cooking_compat:brewing/abnormals_delight_pickerelweed_juice_2": {
     "base": {
       "count": 1000,
@@ -108,6 +131,87 @@ const COOKING_COMPAT_RECIPES = {
     },
     "type": "farmersrespite:brewing"
   },
+  "cooking_compat:brewing/dungeonsdelight_monster_cooking_drinks_spider_bubble_tea_2": {
+    "base": {
+      "count": 1000,
+      "fluid": "kubejs:juice_dungeonsdelight_monster_cooking_drinks_spider_bubble_tea_stage_1"
+    },
+    "brewingtime": 200,
+    "experience": 0,
+    "ingredients": [
+      {
+        "item": "minecraft:fermented_spider_eye"
+      },
+      {
+        "item": "minecraft:fermented_spider_eye"
+      }
+    ],
+    "result": {
+      "count": 1000,
+      "fluid": "kubejs:juice_dungeonsdelight_monster_cooking_drinks_spider_bubble_tea_stage_2"
+    },
+    "type": "farmersrespite:brewing"
+  },
+  "cooking_compat:brewing/dungeonsdelight_monster_cooking_drinks_spider_bubble_tea_3": {
+    "base": {
+      "count": 1000,
+      "fluid": "kubejs:juice_dungeonsdelight_monster_cooking_drinks_spider_bubble_tea_stage_2"
+    },
+    "brewingtime": 200,
+    "experience": 1.0,
+    "ingredients": [
+      {
+        "item": "minecraft:glowstone_dust"
+      },
+      {
+        "item": "minecraft:redstone"
+      }
+    ],
+    "result": {
+      "count": 1000,
+      "fluid": "kubejs:juice_dungeonsdelight_monster_cooking_drinks_spider_bubble_tea_ready"
+    },
+    "type": "farmersrespite:brewing"
+  },
+  "cooking_compat:brewing/dungeonsdelight_monster_cooking_drinks_taro_milk_tea_2": {
+    "base": {
+      "count": 1000,
+      "fluid": "kubejs:juice_dungeonsdelight_monster_cooking_drinks_taro_milk_tea_stage_1"
+    },
+    "brewingtime": 200,
+    "experience": 0,
+    "ingredients": [
+      {
+        "item": "dungeonsdelight:rancid_reduction"
+      },
+      {
+        "item": "minecraft:sugar"
+      }
+    ],
+    "result": {
+      "count": 1000,
+      "fluid": "kubejs:juice_dungeonsdelight_monster_cooking_drinks_taro_milk_tea_stage_2"
+    },
+    "type": "farmersrespite:brewing"
+  },
+  "cooking_compat:brewing/dungeonsdelight_monster_cooking_drinks_taro_milk_tea_3": {
+    "base": {
+      "count": 1000,
+      "fluid": "kubejs:juice_dungeonsdelight_monster_cooking_drinks_taro_milk_tea_stage_2"
+    },
+    "brewingtime": 200,
+    "experience": 1.0,
+    "ingredients": [
+      {
+        "tag": "forge:milk"
+      }
+    ],
+    "result": {
+      "count": 1000,
+      "fluid": "kubejs:juice_dungeonsdelight_monster_cooking_drinks_taro_milk_tea_ready"
+    },
+    "type": "farmersrespite:brewing"
+  },
   "cooking_compat:brewing/farmersdelight_melon_juice_2": {
     "base": {
       "count": 1000,
@@ -144,6 +248,27 @@ const COOKING_COMPAT_RECIPES = {
     "result": {
       "count": 1000,
       "fluid": "kubejs:juice_farmersdelight_melon_juice_ready"
+    },
+    "type": "farmersrespite:brewing"
+  },
+  "cooking_compat:brewing/festive_delight_tea_craft_2": {
+    "base": {
+      "count": 1000,
+      "fluid": "kubejs:juice_festive_delight_tea_craft_stage_1"
+    },
+    "brewingtime": 200,
+    "experience": 0.35,
+    "ingredients": [
+      {
+        "item": "festive_delight:cinnamon_powder"
+      },
+      {
+        "item": "festive_delight:cinnamon_powder"
+      }
+    ],
+    "result": {
+      "count": 1000,
+      "fluid": "kubejs:juice_festive_delight_tea_craft_ready"
     },
     "type": "farmersrespite:brewing"
   },
@@ -224,6 +349,74 @@ const COOKING_COMPAT_RECIPES = {
       "fluid": "kubejs:juice_unusualend_chorus_juice_farming_delight_ready"
     },
     "type": "farmersrespite:brewing"
+  },
+  "cooking_compat:brewing/unusualend_chorus_tea_farming_delight_2": {
+    "base": {
+      "count": 1000,
+      "fluid": "kubejs:juice_unusualend_chorus_tea_farming_delight_stage_1"
+    },
+    "brewingtime": 200,
+    "conditions": [
+      {
+        "modid": "farmersdelight",
+        "type": "forge:mod_loaded"
+      }
+    ],
+    "experience": 1.0,
+    "ingredients": [
+      {
+        "item": "minecraft:chorus_fruit"
+      },
+      {
+        "item": "unusualend:chorus_petal"
+      }
+    ],
+    "result": {
+      "count": 1000,
+      "fluid": "kubejs:juice_unusualend_chorus_tea_farming_delight_ready"
+    },
+    "type": "farmersrespite:brewing"
+  },
+  "cooking_compat:brewing/unusualend_chorus_tea_recipe_2": {
+    "base": {
+      "count": 1000,
+      "fluid": "kubejs:juice_unusualend_chorus_tea_recipe_stage_1"
+    },
+    "brewingtime": 200,
+    "experience": 0.35,
+    "ingredients": [
+      {
+        "tag": "forge:chorus_petals"
+      }
+    ],
+    "result": {
+      "count": 1000,
+      "fluid": "kubejs:juice_unusualend_chorus_tea_recipe_ready"
+    },
+    "type": "farmersrespite:brewing"
+  },
+  "cooking_compat:chocolate_cake_slice": {
+    "conditions": [
+      {
+        "type": "forge:not",
+        "value": {
+          "modid": "neapolitan",
+          "type": "forge:mod_loaded"
+        }
+      }
+    ],
+    "ingredients": [
+      {
+        "item": "farmersdelight:cake_slice"
+      },
+      {
+        "item": "minecraft:cocoa_beans"
+      }
+    ],
+    "result": {
+      "item": "abnormals_delight:chocolate_cake_slice"
+    },
+    "type": "minecraft:crafting_shapeless"
   },
   "cooking_compat:cutting/alexscaves_curly_fern_dye": {
     "ingredients": [
@@ -877,6 +1070,20 @@ const COOKING_COMPAT_RECIPES = {
     },
     "type": "farmersdelight:cutting"
   },
+  "cooking_compat:dog_rice_bowl": {
+    "cookingtime": 100,
+    "experience": 0.1,
+    "ingredients": [
+      {
+        "item": "doggytalents:uncooked_rice_bowl"
+      }
+    ],
+    "recipe_book_tab": "meals",
+    "result": {
+      "item": "doggytalents:rice_bowl"
+    },
+    "type": "farmersdelight:cooking"
+  },
   "cooking_compat:monster_cooking/chorus_pie_filling": {
     "cookingtime": 200,
     "experience": 0,
@@ -933,6 +1140,18 @@ const COOKING_COMPAT_RECIPES = {
     "output": {
       "count": 1,
       "item": "biomeswevegone:aloe_vera_juice"
+    },
+    "type": "farmersrespite:kettle_pouring"
+  },
+  "cooking_compat:pouring/builders_tea": {
+    "amount": 250,
+    "container": {
+      "item": "minecraft:glass_bottle"
+    },
+    "fluid": "create:tea",
+    "output": {
+      "count": 1,
+      "item": "create:builders_tea"
     },
     "type": "farmersrespite:kettle_pouring"
   },
@@ -1008,6 +1227,30 @@ const COOKING_COMPAT_RECIPES = {
     },
     "type": "farmersrespite:kettle_pouring"
   },
+  "cooking_compat:pouring/dungeonsdelight_monster_cooking_drinks_spider_bubble_tea": {
+    "amount": 1000,
+    "container": {
+      "item": "farmersdelight:milk_bottle"
+    },
+    "fluid": "kubejs:juice_dungeonsdelight_monster_cooking_drinks_spider_bubble_tea_ready",
+    "output": {
+      "count": 1,
+      "item": "dungeonsdelight:spider_bubble_tea"
+    },
+    "type": "farmersrespite:kettle_pouring"
+  },
+  "cooking_compat:pouring/dungeonsdelight_monster_cooking_drinks_taro_milk_tea": {
+    "amount": 1000,
+    "container": {
+      "item": "minecraft:glass_bottle"
+    },
+    "fluid": "kubejs:juice_dungeonsdelight_monster_cooking_drinks_taro_milk_tea_ready",
+    "output": {
+      "count": 1,
+      "item": "dungeonsdelight:taro_milk_tea"
+    },
+    "type": "farmersrespite:kettle_pouring"
+  },
   "cooking_compat:pouring/endersdelight_chorus_juice": {
     "amount": 1000,
     "container": {
@@ -1029,6 +1272,18 @@ const COOKING_COMPAT_RECIPES = {
     "output": {
       "count": 1,
       "item": "farmersdelight:melon_juice"
+    },
+    "type": "farmersrespite:kettle_pouring"
+  },
+  "cooking_compat:pouring/festive_delight_tea_craft": {
+    "amount": 1000,
+    "container": {
+      "item": "minecraft:glass_bottle"
+    },
+    "fluid": "kubejs:juice_festive_delight_tea_craft_ready",
+    "output": {
+      "count": 1,
+      "item": "festive_delight:christmas_tea"
     },
     "type": "farmersrespite:kettle_pouring"
   },
@@ -1083,6 +1338,36 @@ const COOKING_COMPAT_RECIPES = {
     "output": {
       "count": 1,
       "item": "unusualend:chorus_juice"
+    },
+    "type": "farmersrespite:kettle_pouring"
+  },
+  "cooking_compat:pouring/unusualend_chorus_tea_farming_delight": {
+    "amount": 1000,
+    "conditions": [
+      {
+        "modid": "farmersdelight",
+        "type": "forge:mod_loaded"
+      }
+    ],
+    "container": {
+      "item": "minecraft:glass_bottle"
+    },
+    "fluid": "kubejs:juice_unusualend_chorus_tea_farming_delight_ready",
+    "output": {
+      "count": 1,
+      "item": "unusualend:chorus_tea"
+    },
+    "type": "farmersrespite:kettle_pouring"
+  },
+  "cooking_compat:pouring/unusualend_chorus_tea_recipe": {
+    "amount": 1000,
+    "container": {
+      "item": "minecraft:glass_bottle"
+    },
+    "fluid": "kubejs:juice_unusualend_chorus_tea_recipe_ready",
+    "output": {
+      "count": 1,
+      "item": "unusualend:chorus_tea"
     },
     "type": "farmersrespite:kettle_pouring"
   },
@@ -1182,6 +1467,75 @@ const COOKING_COMPAT_RECIPES = {
     "result": {
       "count": 1000,
       "fluid": "kubejs:juice_delightful_food_prickly_pear_juice_from_prickly_pear_stage_1"
+    },
+    "type": "farmersrespite:brewing"
+  },
+  "doggytalents:uncooked_rice_bowl": {
+    "category": "misc",
+    "ingredients": [
+      {
+        "item": "minecraft:bowl"
+      },
+      {
+        "tag": "cooking_compat:dog_rice"
+      },
+      {
+        "tag": "cooking_compat:dog_rice"
+      },
+      {
+        "tag": "cooking_compat:dog_rice"
+      },
+      {
+        "tag": "cooking_compat:dog_rice"
+      },
+      {
+        "tag": "cooking_compat:dog_rice"
+      }
+    ],
+    "result": {
+      "item": "doggytalents:uncooked_rice_bowl"
+    },
+    "type": "minecraft:crafting_shapeless"
+  },
+  "dungeonsdelight:monster_cooking/drinks/spider_bubble_tea": {
+    "base": {
+      "count": 1000,
+      "fluid": "minecraft:water"
+    },
+    "brewingtime": 200,
+    "experience": 0,
+    "ingredients": [
+      {
+        "item": "dungeonsdelight:spider_extract"
+      },
+      {
+        "item": "dungeonsdelight:spider_extract"
+      }
+    ],
+    "result": {
+      "count": 1000,
+      "fluid": "kubejs:juice_dungeonsdelight_monster_cooking_drinks_spider_bubble_tea_stage_1"
+    },
+    "type": "farmersrespite:brewing"
+  },
+  "dungeonsdelight:monster_cooking/drinks/taro_milk_tea": {
+    "base": {
+      "count": 1000,
+      "fluid": "minecraft:water"
+    },
+    "brewingtime": 200,
+    "experience": 0,
+    "ingredients": [
+      {
+        "item": "dungeonsdelight:rotbulb"
+      },
+      {
+        "item": "dungeonsdelight:gunk"
+      }
+    ],
+    "result": {
+      "count": 1000,
+      "fluid": "kubejs:juice_dungeonsdelight_monster_cooking_drinks_taro_milk_tea_stage_1"
     },
     "type": "farmersrespite:brewing"
   },
@@ -1621,6 +1975,27 @@ const COOKING_COMPAT_RECIPES = {
     },
     "type": "farmersrespite:brewing"
   },
+  "festive_delight:tea_craft": {
+    "base": {
+      "count": 1000,
+      "fluid": "minecraft:water"
+    },
+    "brewingtime": 200,
+    "experience": 0,
+    "ingredients": [
+      {
+        "item": "minecraft:honey_bottle"
+      },
+      {
+        "item": "minecraft:sweet_berries"
+      }
+    ],
+    "result": {
+      "count": 1000,
+      "fluid": "kubejs:juice_festive_delight_tea_craft_stage_1"
+    },
+    "type": "farmersrespite:brewing"
+  },
   "miners_delight:calamari_roll": {
     "conditions": [
       {
@@ -1870,9 +2245,57 @@ const COOKING_COMPAT_RECIPES = {
       "fluid": "kubejs:juice_unusualend_chorus_juice_farming_delight_stage_1"
     },
     "type": "farmersrespite:brewing"
+  },
+  "unusualend:chorus_tea_farming_delight": {
+    "base": {
+      "count": 1000,
+      "fluid": "minecraft:water"
+    },
+    "brewingtime": 200,
+    "conditions": [
+      {
+        "modid": "farmersdelight",
+        "type": "forge:mod_loaded"
+      }
+    ],
+    "experience": 0,
+    "ingredients": [
+      {
+        "item": "minecraft:chorus_fruit"
+      },
+      {
+        "item": "minecraft:chorus_fruit"
+      }
+    ],
+    "result": {
+      "count": 1000,
+      "fluid": "kubejs:juice_unusualend_chorus_tea_farming_delight_stage_1"
+    },
+    "type": "farmersrespite:brewing"
+  },
+  "unusualend:chorus_tea_recipe": {
+    "base": {
+      "count": 1000,
+      "fluid": "minecraft:water"
+    },
+    "brewingtime": 200,
+    "experience": 0,
+    "ingredients": [
+      {
+        "item": "unusualend:chorus_juice"
+      },
+      {
+        "tag": "forge:chorus_petals"
+      }
+    ],
+    "result": {
+      "count": 1000,
+      "fluid": "kubejs:juice_unusualend_chorus_tea_recipe_stage_1"
+    },
+    "type": "farmersrespite:brewing"
   }
 }
-const COOKING_COMPAT_REMOVALS = ["delightful:integration/create/filling/long_prickly_pear_juice", "delightful:integration/create/filling/prickly_pear_juice", "farmersrespite:filling/melon_juice"]
+const COOKING_COMPAT_REMOVALS = ["create:filling/builders_tea", "delightful:integration/create/filling/azalea_tea", "delightful:integration/create/filling/long_prickly_pear_juice", "delightful:integration/create/filling/prickly_pear_juice", "farmersrespite:filling/black_tea", "farmersrespite:filling/dandelion_tea", "farmersrespite:filling/gamblers_tea", "farmersrespite:filling/green_tea", "farmersrespite:filling/long_black_tea", "farmersrespite:filling/long_dandelion_tea", "farmersrespite:filling/long_gamblers_tea", "farmersrespite:filling/long_green_tea", "farmersrespite:filling/long_purulent_tea", "farmersrespite:filling/long_rose_hip_tea", "farmersrespite:filling/long_yellow_tea", "farmersrespite:filling/melon_juice", "farmersrespite:filling/purulent_tea", "farmersrespite:filling/rose_hip_tea", "farmersrespite:filling/strong_black_tea", "farmersrespite:filling/strong_gamblers_tea", "farmersrespite:filling/strong_green_tea", "farmersrespite:filling/strong_melon_juice", "farmersrespite:filling/strong_purulent_tea", "farmersrespite:filling/strong_rose_hip_tea", "farmersrespite:filling/strong_yellow_tea", "farmersrespite:filling/yellow_tea"]
 function cookingMissingIngredient(ingredient) {
   if (Array.isArray(ingredient)) {
     var missing = null

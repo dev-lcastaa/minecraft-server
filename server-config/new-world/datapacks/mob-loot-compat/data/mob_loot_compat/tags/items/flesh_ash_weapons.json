@@ -1,0 +1,10 @@
+{
+  "replace": true,
+  "values": [
+    "sons_of_sins:flesh_pickaxe",
+    "sons_of_sins:flesh_axe",
+    "sons_of_sins:flesh_sword",
+    "sons_of_sins:flesh_shovel",
+    "sons_of_sins:flesh_hoe"
+  ]
+}

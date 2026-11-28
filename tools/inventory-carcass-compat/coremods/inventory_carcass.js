@@ -10,10 +10,109 @@ function initializeCoreMod() {
   var JumpInsnNode = Java.type('org.objectweb.asm.tree.JumpInsnNode');
   var LabelNode = Java.type('org.objectweb.asm.tree.LabelNode');
   var MethodNode = Java.type('org.objectweb.asm.tree.MethodNode');
+  var LdcInsnNode = Java.type('org.objectweb.asm.tree.LdcInsnNode');
   var probe = 'net/serverfixes/inventory/CarryOnPermissionProbeEvent';
   var breakEvent = 'net/minecraftforge/event/level/BlockEvent$BreakEvent';
   var handler = 'dev/fallingcloud/betterinventory/inv/handler/';
+  var cleaver = 'net/yirmiri/dungeonsdelight/common/item/CleaverItem';
+  var stack = 'net/minecraft/world/item/ItemStack';
+  var living = 'net/minecraft/world/entity/LivingEntity';
   var result = {
+    dungeons_butchering: {
+      target: {type: 'CLASS', name: cleaver.replace(/\//g, '.')},
+      transformer: function(clazz) {
+        var hits = 0;
+        for (var i = 0; i < clazz.methods.size(); i++) {
+          var method = clazz.methods.get(i);
+          if (method.name === 'hasCraftingRemainingItem' || method.name === 'getCraftingRemainingItem') {
+            throw new Error('Dungeons Delight now implements crafting remainders; review compatibility');
+          }
+          if (method.name !== ASMAPI.mapMethod('m_7579_') ||
+              method.desc !== '(L' + stack + ';L' + living + ';L' + living + ';)Z') continue;
+          for (var node = method.instructions.getFirst(); node !== null; node = node.getNext()) {
+            if (node.getOpcode() !== O.IRETURN) continue;
+            var end = new LabelNode(), patch = new InsnList();
+            patch.add(new VarInsnNode(O.ALOAD, 2));
+            patch.add(new MethodInsnNode(O.INVOKEVIRTUAL, living, ASMAPI.mapMethod('m_9236_'),
+              '()Lnet/minecraft/world/level/Level;', false));
+            patch.add(new MethodInsnNode(O.INVOKEVIRTUAL, 'net/minecraft/world/level/Level',
+              ASMAPI.mapMethod('m_5776_'), '()Z', false));
+            patch.add(new JumpInsnNode(O.IFNE, end));
+            patch.add(new VarInsnNode(O.ALOAD, 2));
+            patch.add(new MethodInsnNode(O.INVOKEVIRTUAL, living, ASMAPI.mapMethod('m_9236_'),
+              '()Lnet/minecraft/world/level/Level;', false));
+            patch.add(new VarInsnNode(O.ALOAD, 2));
+            patch.add(new MethodInsnNode(O.INVOKESTATIC,
+              'net/mcreator/butchersdelight/procedures/CleaverLivingEntityIsHitWithToolProcedure',
+              'execute', '(Lnet/minecraft/world/level/LevelAccessor;Lnet/minecraft/world/entity/Entity;)V', false));
+            patch.add(end);
+            method.instructions.insertBefore(node, patch);
+            hits++;
+          }
+          method.maxStack = Math.max(method.maxStack, 4);
+        }
+        if (hits !== 1) throw new Error('Dungeons Delight melee hook changed: ' + hits);
+        var has = new MethodNode(O.ACC_PUBLIC, 'hasCraftingRemainingItem', '(L' + stack + ';)Z', null, null);
+        has.instructions.add(new InsnNode(O.ICONST_1));
+        has.instructions.add(new InsnNode(O.IRETURN));
+        has.maxStack = 1;
+        has.maxLocals = 2;
+        clazz.methods.add(has);
+        var remainder = new MethodNode(O.ACC_PUBLIC, 'getCraftingRemainingItem',
+          '(L' + stack + ';)L' + stack + ';', null, null);
+        remainder.instructions.add(new VarInsnNode(O.ALOAD, 1));
+        remainder.instructions.add(new MethodInsnNode(O.INVOKEVIRTUAL, stack, ASMAPI.mapMethod('m_41777_'),
+          '()L' + stack + ';', false));
+        remainder.instructions.add(new VarInsnNode(O.ASTORE, 2));
+        remainder.instructions.add(new VarInsnNode(O.ALOAD, 2));
+        remainder.instructions.add(new VarInsnNode(O.ALOAD, 1));
+        remainder.instructions.add(new MethodInsnNode(O.INVOKEVIRTUAL, stack, ASMAPI.mapMethod('m_41773_'), '()I', false));
+        remainder.instructions.add(new InsnNode(O.ICONST_1));
+        remainder.instructions.add(new InsnNode(O.IADD));
+        remainder.instructions.add(new MethodInsnNode(O.INVOKEVIRTUAL, stack, ASMAPI.mapMethod('m_41721_'), '(I)V', false));
+        remainder.instructions.add(new VarInsnNode(O.ALOAD, 2));
+        remainder.instructions.add(new MethodInsnNode(O.INVOKEVIRTUAL, stack, ASMAPI.mapMethod('m_41773_'), '()I', false));
+        remainder.instructions.add(new VarInsnNode(O.ALOAD, 2));
+        remainder.instructions.add(new MethodInsnNode(O.INVOKEVIRTUAL, stack, ASMAPI.mapMethod('m_41776_'), '()I', false));
+        var intact = new LabelNode();
+        remainder.instructions.add(new JumpInsnNode(O.IF_ICMPLT, intact));
+        remainder.instructions.add(new FieldInsnNode(O.GETSTATIC, stack, ASMAPI.mapField('f_41583_'), 'L' + stack + ';'));
+        remainder.instructions.add(new InsnNode(O.ARETURN));
+        remainder.instructions.add(intact);
+        remainder.instructions.add(new VarInsnNode(O.ALOAD, 2));
+        remainder.instructions.add(new InsnNode(O.ARETURN));
+        remainder.maxStack = 3;
+        remainder.maxLocals = 3;
+        clazz.methods.add(remainder);
+        return clazz;
+      }
+    },
+    saved_cleaver_migration: {
+      target: {type: 'METHOD', class: 'net.minecraft.world.item.ItemStack',
+        methodName: 'm_41712_', methodDesc: '(Lnet/minecraft/nbt/CompoundTag;)L' + stack + ';'},
+      transformer: function(method) {
+        var tag = 'net/minecraft/nbt/CompoundTag', end = new LabelNode(), patch = new InsnList();
+        patch.add(new LdcInsnNode('butchersdelight:cleaver'));
+        patch.add(new VarInsnNode(O.ALOAD, 0));
+        patch.add(new LdcInsnNode('id'));
+        patch.add(new MethodInsnNode(O.INVOKEVIRTUAL, tag, ASMAPI.mapMethod('m_128461_'),
+          '(Ljava/lang/String;)Ljava/lang/String;', false));
+        patch.add(new MethodInsnNode(O.INVOKEVIRTUAL, 'java/lang/String', 'equals', '(Ljava/lang/Object;)Z', false));
+        patch.add(new JumpInsnNode(O.IFEQ, end));
+        patch.add(new VarInsnNode(O.ALOAD, 0));
+        patch.add(new MethodInsnNode(O.INVOKEVIRTUAL, tag, ASMAPI.mapMethod('m_6426_'), '()L' + tag + ';', false));
+        patch.add(new VarInsnNode(O.ASTORE, 0));
+        patch.add(new VarInsnNode(O.ALOAD, 0));
+        patch.add(new LdcInsnNode('id'));
+        patch.add(new LdcInsnNode('dungeonsdelight:iron_cleaver'));
+        patch.add(new MethodInsnNode(O.INVOKEVIRTUAL, tag, ASMAPI.mapMethod('m_128359_'),
+          '(Ljava/lang/String;Ljava/lang/String;)V', false));
+        patch.add(end);
+        method.instructions.insert(patch);
+        method.maxStack = Math.max(method.maxStack, 3);
+        return method;
+      }
+    },
     carry_permission_probe: {
       target: {type: 'METHOD', class: 'tschipp.carryon.events.CommonEvents',
         methodName: 'lambda$onBlockClick$0',
@@ -76,6 +175,29 @@ function initializeCoreMod() {
       }
     }
   };
+  // Native creative tab/icon and JEI info explicitly reference the retired registry item.
+  ['ButchersdelightModTabs', 'ButchersdelightModJeiInformation'].forEach(function(name) {
+    result['retire_cleaver_' + name] = {
+      target: {type: 'CLASS', name: 'net.mcreator.butchersdelight.init.' + name},
+      transformer: function(clazz) {
+        var matches = 0;
+        for (var i = 0; i < clazz.methods.size(); i++) {
+          for (var node = clazz.methods.get(i).instructions.getFirst(); node !== null; node = node.getNext()) {
+            if (node instanceof FieldInsnNode &&
+                node.owner === 'net/mcreator/butchersdelight/init/ButchersdelightModItems' && node.name === 'CLEAVER') {
+              node.owner = 'net/yirmiri/dungeonsdelight/core/registry/DDItems';
+              node.name = 'IRON_CLEAVER';
+              matches++;
+            }
+          }
+        }
+        if (matches !== (name === 'ButchersdelightModTabs' ? 2 : 1)) {
+          throw new Error('Butchers Delight creative/JEI cleaver references changed: ' + name);
+        }
+        return clazz;
+      }
+    };
+  });
   var procedures = [
     'HookedchickenBlock', 'HookedcowBlock', 'Hookedgoatblock', 'HookedhoglinBlock',
     'Hookedllamablock', 'HookedpigBlock', 'HookedsheepBlock',

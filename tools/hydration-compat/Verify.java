@@ -73,6 +73,43 @@ class Verify {
                 try { engine.eval("transforms.hydration_kettle.transformer(method)"); }
                 catch (javax.script.ScriptException expected) { failed = true; }
                 if (!failed) throw new AssertionError("Changed mod methods must fail loudly");
+                engine.eval(Files.readString(root.resolve("tools/hydration-compat/coremods/cooking_runtime.js")));
+                engine.put("cooking", engine.eval("initializeCoreMod()"));
+                String[] keys = engine.eval("Object.keys(cooking).join(',')").toString().split(",");
+                Path libraries = Path.of(System.getenv().getOrDefault("MC_LIBRARIES",
+                    System.getProperty("user.home") + "/.local/share/ModrinthApp/meta/libraries"));
+                for (String key : keys) {
+                    String cls = engine.eval("cooking." + key + ".target.class").toString();
+                    String methodName = engine.eval("cooking." + key + ".target.methodName").toString();
+                    String desc = engine.eval("cooking." + key + ".target.methodDesc").toString();
+                    Path path = cls.startsWith("net.minecraft.")
+                        ? libraries.resolve("net/minecraftforge/forge/1.20.1-47.4.28/forge-1.20.1-47.4.28-client.jar")
+                        : root.resolve("mods/" + (cls.startsWith("umpaz.") ? "farmersrespite-1.20.1-2.1.2.jar"
+                            : cls.startsWith("net.yirmiri.") ? "forge-dungeonsdelight-1.20.1-1.3.1.jar" : "FarmersDelight-1.20.1-1.3.4.jar"));
+                    ClassNode node = new ClassNode();
+                    try (var jar = new JarFile(path.toFile())) {
+                        new ClassReader(jar.getInputStream(jar.getJarEntry(cls.replace('.', '/') + ".class"))).accept(node, 0);
+                    }
+                    var methods = node.methods.stream().filter(m -> m.name.equals(methodName) && m.desc.equals(desc)).toList();
+                    if (methods.size() != 1) throw new AssertionError("Cooking hook missing: " + key + "/" + methodName);
+                    MethodNode method = methods.get(0);
+                    engine.put("method", method);
+                    engine.eval("cooking." + key + ".transformer(method)");
+                    method.maxStack += 12;
+                    new Analyzer<BasicValue>(new BasicVerifier()).analyze(node.name, method);
+                    long calls = Arrays.stream(method.instructions.toArray()).filter(n -> n instanceof MethodInsnNode m
+                        && m.owner.equals("serverfixes/hydration/Cooking")).count();
+                    if (calls < 1) throw new AssertionError("Cooking helper not injected: " + key);
+                    if (key.endsWith("_points") && Arrays.stream(method.instructions.toArray()).noneMatch(n ->
+                            n instanceof MethodInsnNode m && m.name.equals("splitAndSpawnExperience")))
+                        throw new AssertionError("Small-recipe native XP spawning must remain: " + key);
+                    if (key.equals("cooking_kettle_hand") || key.equals("cooking_kettle_brew")) {
+                        engine.eval("transforms." + (key.equals("cooking_kettle_hand") ? "hydration_kettle_pour_use" : "hydration_kettle") + ".transformer(method)");
+                        method.maxStack += 8;
+                        new Analyzer<BasicValue>(new BasicVerifier()).analyze(node.name, method);
+                    }
+                    System.out.println(key + ": installed bytecode verified");
+                }
             }
         } finally {
             try (var paths = Files.walk(work)) {

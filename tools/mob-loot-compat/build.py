@@ -25,7 +25,8 @@ def resources():
         })
     result["data/forge/loot_modifiers/global_loot_modifiers.json"] = encoded({
         "replace": False,
-        "entries": ["mob_loot_compat:evil_bat_wings", "mob_loot_compat:zombie_food"]
+        "entries": ["mob_loot_compat:evil_bat_wings", "mob_loot_compat:zombie_food",
+                    *[f"mob_loot_compat:{mob}_rare" for mob in ("zombie", "skeleton", "spider", "creeper")]]
     })
     for modifier, entity, table in (
         ("evil_bat_wings", "fangs_n_claws:evil_bat", "evil_bat_wings"),
@@ -54,6 +55,32 @@ def resources():
                         for item in ("cabbage", "tomato", "onion", "rice", "cabbage_seeds", "tomato_seeds")]
         }]
     })
+    for mob, item, chance in (
+        ("zombie", "dungeonsdelight:rotten_tripe", 0.02),
+        ("skeleton", "sons_of_sins:ribs", 0.02),
+        ("spider", "dungeonsdelight:spider_meat", 0.01),
+        ("creeper", "dungeonsdelight:creeperilla", 0.01),
+    ):
+        name = f"{mob}_rare"
+        result[f"data/mob_loot_compat/loot_modifiers/{name}.json"] = encoded({
+            "type": "farmersdelight:add_loot_table",
+            "conditions": [
+                {"condition": "minecraft:killed_by_player"},
+                {"condition": "minecraft:entity_properties", "entity": "this",
+                 "predicate": {"type": f"minecraft:{mob}"}}
+            ],
+            "lootTable": f"mob_loot_compat:{name}"
+        })
+        result[f"data/mob_loot_compat/loot_tables/{name}.json"] = encoded({
+            "type": "minecraft:entity", "pools": [{
+                "rolls": 1, "conditions": [{"condition": "minecraft:random_chance", "chance": chance}],
+                "entries": [{"type": "minecraft:item", "name": item}]
+            }]
+        })
+    result["data/mob_loot_compat/tags/items/flesh_ash_weapons.json"] = encoded({
+        "replace": True,
+        "values": [f"sons_of_sins:flesh_{tool}" for tool in ("pickaxe", "axe", "sword", "shovel", "hoe")]
+    })
     return result
 
 
@@ -61,7 +88,7 @@ def build():
     data = resources()
     PACK.mkdir(parents=True, exist_ok=True)
     (PACK / "pack.mcmeta").write_bytes(encoded({
-        "pack": {"pack_format": 15, "description": "Mob loot compatibility: blood categories and additive food drops"}
+        "pack": {"pack_format": 15, "description": "Sickle blood, sparse additive hostile loot and rare weapon ash"}
     }))
     # The JAR registers modifiers once; this world datapack supplies the editable tables/tags.
     for name, content in data.items():

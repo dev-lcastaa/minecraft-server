@@ -1,0 +1,26 @@
+modLoader="javafml"
+loaderVersion="[47,)"
+license="MIT"
+[[mods]]
+modId="pack_overhaul_compat"
+version="1.0.0"
+displayName="Pack Overhaul Compatibility"
+description="Table-only enchanting diversity and native sack inventory interactions."
+[[dependencies.pack_overhaul_compat]]
+modId="minecraft"
+mandatory=true
+versionRange="[1.20.1,1.20.2)"
+ordering="NONE"
+side="BOTH"
+[[dependencies.pack_overhaul_compat]]
+modId="supplementaries"
+mandatory=true
+versionRange="[1.20-3.1.44]"
+ordering="AFTER"
+side="BOTH"
+[[dependencies.pack_overhaul_compat]]
+modId="quark"
+mandatory=true
+versionRange="[4.0-462]"
+ordering="AFTER"
+side="BOTH"

@@ -40,6 +40,26 @@ class LootCompatTest(unittest.TestCase):
         )
         self.assertIn("level-name=new-world", (ROOT / "server.properties").read_text())
 
+    def test_butchering_tags_extend_every_dungeons_cleaver_without_overriding_loot(self):
+        pack = ROOT / "server-config/new-world/datapacks/butchers-delight-compat"
+        self.assertEqual(json.loads((pack / "pack.mcmeta").read_text())["pack"]["pack_format"], 15)
+        self.assertEqual(len(list((pack / "data").rglob("*.json"))), 3)
+        for namespace in ("forge", "farmersdelight"):
+            tag = json.loads((pack / f"data/{namespace}/tags/items/tools/knives.json").read_text())
+            self.assertFalse(tag["replace"], "Preserve every other mod's knives")
+            self.assertEqual(tag["values"], ["#dungeonsdelight:cleavers"])
+        with ZipFile(ROOT / "mods/forge-dungeonsdelight-1.20.1-1.3.1.jar") as jar:
+            cleavers = json.loads(jar.read("data/dungeonsdelight/tags/items/cleavers.json"))["values"]
+            models = {Path(n).stem for n in jar.namelist()
+                      if n.startswith("assets/dungeonsdelight/models/item/") and n.endswith("_cleaver.json")}
+            self.assertEqual(len(models), 10)
+            values = {v if isinstance(v, str) else v["id"] for v in cleavers}
+            extension = json.loads((pack / "data/dungeonsdelight/tags/items/cleavers.json").read_text())
+            self.assertFalse(extension["replace"])
+            self.assertTrue(all(not entry["required"] for entry in extension["values"]))
+            values.update(entry["id"] for entry in extension["values"])
+            self.assertEqual({f"dungeonsdelight:{model}" for model in models}, values)
+
 
 if __name__ == "__main__":
     unittest.main()

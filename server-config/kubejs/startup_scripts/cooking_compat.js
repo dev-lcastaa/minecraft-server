@@ -8,10 +8,18 @@ const COOKING_COMPAT_FLUIDS = {
   "kubejs:juice_delightful_food_prickly_pear_juice_from_cooked_prickly_pear_ready": "Prickly Pear Juice",
   "kubejs:juice_delightful_food_prickly_pear_juice_from_prickly_pear_ready": "Prickly Pear Juice",
   "kubejs:juice_delightful_food_prickly_pear_juice_from_prickly_pear_stage_1": "Prickly Pear Juice (Brewing)",
+  "kubejs:juice_dungeonsdelight_monster_cooking_drinks_spider_bubble_tea_ready": "Spider Bubble Tea",
+  "kubejs:juice_dungeonsdelight_monster_cooking_drinks_spider_bubble_tea_stage_1": "Spider Bubble Tea (Brewing)",
+  "kubejs:juice_dungeonsdelight_monster_cooking_drinks_spider_bubble_tea_stage_2": "Spider Bubble Tea (Brewing)",
+  "kubejs:juice_dungeonsdelight_monster_cooking_drinks_taro_milk_tea_ready": "Taro Milk Tea",
+  "kubejs:juice_dungeonsdelight_monster_cooking_drinks_taro_milk_tea_stage_1": "Taro Milk Tea (Brewing)",
+  "kubejs:juice_dungeonsdelight_monster_cooking_drinks_taro_milk_tea_stage_2": "Taro Milk Tea (Brewing)",
   "kubejs:juice_endersdelight_chorus_juice_ready": "Chorus Juice",
   "kubejs:juice_farmersdelight_melon_juice_ready": "Melon Juice",
   "kubejs:juice_farmersdelight_melon_juice_stage_1": "Melon Juice (Brewing)",
   "kubejs:juice_farmersdelight_melon_juice_stage_2": "Melon Juice (Brewing)",
+  "kubejs:juice_festive_delight_tea_craft_ready": "Christmas Tea",
+  "kubejs:juice_festive_delight_tea_craft_stage_1": "Christmas Tea (Brewing)",
   "kubejs:juice_oceanic_delight_nautilus_juice_ready": "Nautilus Juice",
   "kubejs:juice_oceanic_delight_nautilus_juice_stage_1": "Nautilus Juice (Brewing)",
   "kubejs:juice_oceanic_delight_sea_grape_juice_ready": "Sea Grape Juice",
@@ -19,7 +27,11 @@ const COOKING_COMPAT_FLUIDS = {
   "kubejs:juice_unusualend_chorus_juice_farming_delight_ready": "Chorus Juice",
   "kubejs:juice_unusualend_chorus_juice_farming_delight_stage_1": "Chorus Juice (Brewing)",
   "kubejs:juice_unusualend_chorus_juice_ready": "Chorus Juice",
-  "kubejs:juice_unusualend_chorus_juice_stage_1": "Chorus Juice (Brewing)"
+  "kubejs:juice_unusualend_chorus_juice_stage_1": "Chorus Juice (Brewing)",
+  "kubejs:juice_unusualend_chorus_tea_farming_delight_ready": "Chorus Tea",
+  "kubejs:juice_unusualend_chorus_tea_farming_delight_stage_1": "Chorus Tea (Brewing)",
+  "kubejs:juice_unusualend_chorus_tea_recipe_ready": "Chorus Tea",
+  "kubejs:juice_unusualend_chorus_tea_recipe_stage_1": "Chorus Tea (Brewing)"
 }
 StartupEvents.registry('fluid', event => {
   Object.keys(COOKING_COMPAT_FLUIDS).forEach(id => {

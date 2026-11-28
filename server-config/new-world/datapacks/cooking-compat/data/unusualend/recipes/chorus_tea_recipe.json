@@ -1,0 +1,21 @@
+{
+  "base": {
+    "count": 1000,
+    "fluid": "minecraft:water"
+  },
+  "brewingtime": 200,
+  "experience": 0,
+  "ingredients": [
+    {
+      "item": "unusualend:chorus_juice"
+    },
+    {
+      "tag": "forge:chorus_petals"
+    }
+  ],
+  "result": {
+    "count": 1000,
+    "fluid": "kubejs:juice_unusualend_chorus_tea_recipe_stage_1"
+  },
+  "type": "farmersrespite:brewing"
+}

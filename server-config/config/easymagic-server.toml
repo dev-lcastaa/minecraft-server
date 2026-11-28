@@ -1,0 +1,8 @@
+max_enchanting_power = 15
+reroll_enchantments = true
+lenient_bookshelves = true
+reroll_catalyst_cost = 1
+enchantment_hint = "ALL"
+chiseled_bookshelf_enchanting_power = "FACING"
+dedicated_reroll_catalyst = false
+reroll_experience_points_cost = 5

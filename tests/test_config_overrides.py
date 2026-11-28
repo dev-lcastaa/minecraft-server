@@ -116,7 +116,10 @@ class ConfigOverridesTest(unittest.TestCase):
             with self.subTest(food=item):
                 self.assertIn(item, mod_item_models())
         self.assertIn("festive_delight:festive_chiken", categories["Meaty Foods"])
-        self.assertIn("butchersdelightfoods:legcow", categories["Raw Foods"])
+        self.assertEqual(categories["Raw Foods"], [])
+        self.assertEqual(config["Farmer's delight Compat"]["Raw Foods"], [])
+        self.assertNotIn("butchersdelightfoods:legcow", foods)
+        self.assertNotIn("farmersdelight:honey_glazed_ham", config["Farmer's delight Compat"]["Sweet Foods"])
         self.assertIn("butchersdelightfoods:cooked_leg_cow", categories["Meaty Foods"])
         self.assertIn("supplementaries:candy", categories["Sweet Foods"])
         self.assertIn("supplementaries:pancake", categories["Hearty Foods"])

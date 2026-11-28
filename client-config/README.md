@@ -103,6 +103,9 @@ SHA-256: `230af45e645ebe36f621d0b4362afed6ad0faf940129f4363aaba8058f245576`
 
 Common gameplay settings match `server-config/config/`;
 Chunky's server admin config is not included.
+The Supplementaries config is a partial profile for cages, sacks and goblets.
+Merge those sections into an existing customized config to retain other
+settings; overwriting the file lets Supplementaries regenerate other defaults.
 
 Back up existing saves before changing configs used in singleplayer. Keep the
 client mod list aligned with the server, including previously disabled mods.
@@ -132,10 +135,17 @@ hooks, custom juice fluids, or carcass stack sizes.
   overlay copy; it requires Thirst version `1.20.1-1.4.0` as reported by Forge.
 - Inventory/carcass compatibility stops duplicate harvest drops during Carry On
   pickup checks, stacks all carcass forms to 16, and saves Better Inventory
-  mutations so removed items do not return as stale pages.
+  mutations so removed items do not return as stale pages. It also transfers
+  Butcher's Delight animal/hoglin and carcass mechanics to all ten Dungeons
+  Delight cleavers, retaining NBT when they take crafting damage. The old
+  Butcher cleaver is retired from recipes/JEI and migrates to the Dungeons
+  iron cleaver when saved items load. Install the included cleaver script too.
 - Mob loot compatibility keeps blood extraction exclusive to Sons of Sins
   sickles, adds evil-bat wings and occasional zombie crops, and reduces skeleton
-  quivers to a Looting-independent 1% with ordinary arrows only.
+  quivers to a Looting-independent 1% with ordinary arrows only. Additional
+  thematic zombie/skeleton drops have 2% chances and spider/creeper drops 1%.
+  Sons of Sins weapon Ether Ash chances are 5% osseous/sinful and 15% flesh,
+  at most one ash; other ash sources remain unchanged.
 - Bounty/backport compatibility adds 12 decrees with cross-mod item pools and
   goblin hunts, shared backported-animal tags, warm/cold egg cooking, and three
   additional farmer trades. Existing trades and bounty pools are preserved.
@@ -165,6 +175,54 @@ hooks, custom juice fluids, or carcass stack sizes.
 See the [server compatibility and rollout notes](../README.md#cross-mod-gameplay-compatibility)
 for coverage, build/test commands, and required in-game validation.
 
+## Storage and enchanting overhaul
+
+Install `mods/pack-overhaul-compat-1.20.1-1.0.0.jar`, the supplied
+`kubejs/startup_scripts/bulk_storage.js` and
+`kubejs/server_scripts/storage_drinks.js`, and both new common/server configs.
+Restart; these changes cannot be installed with `/reload`.
+
+- Craft nine Ether Ashes into an Ether Ash Sack; unpack it for nine ashes.
+- Right-click items onto a Supplementaries Sack in the inventory to insert
+  them; right-click with an empty cursor to extract. Placement is unnecessary.
+  Capacity, nesting protection and encumbrance still apply. Other disabled
+  Quark inventory interactions stay disabled.
+- Cages detect small modded mobs and babies without requiring taming. Large
+  adult mobs are not universally capturable.
+- Goblets support registered Delight-addon drinks, retaining their food
+  values and effects. Missing drink mappings are generated and validated at
+  server/singleplayer startup.
+- Enchanting-table offers use equal enchantment weights, include suitable
+  modded treasure enchants, and show every offered enchant in Easy Magic.
+  The level-30 option makes otherwise unreachable modded level-I enchants
+  available; incompatibilities and gear/book restrictions remain.
+  Rerolls cost one lapis and five XP points; repeated offers remain possible.
+
+## Food, honey drinks and cooking XP
+
+The updated cooking scripts and hydration compatibility JAR rebalance food
+saturation, move tea/juice recipes (including Christmas Tea) to kettles, and
+integrate Farmer's Delight rice with Doggy Talents recipes/bowls/feeding.
+Plain steak/bread/baked potatoes have lower saturation; plated meals and
+Ender's Delight foods are buffed, including +2 hunger for every edible
+Ender item. Zero-nutrition teas/juices now restore at least two hunger and
+positive saturation rather than merely having a nonzero multiplier.
+
+Honey upgrades in the kettle produce Farmer's Respite strong drinks.
+All ten strong beverages give ten minutes of Liquid Nourishment, reducing
+exhaustion by 75%. Medium/big cooked servings award 2.5 relative XP levels,
+not a fixed number of points. Pots/kettles reward extraction; placed skillets
+reward their last manual loader and handheld skillets their user.
+Fresh feast placement awards five levels, with a spent marker on broken drops
+to prevent ordinary break/re-place farming. Cooking rewards consume actual
+production credits, so reinserting meals or re-pouring prepared drinks cannot
+farm XP. Small-dish native point XP is preserved. Restart both sides.
+
+Available Abnormals chocolate/banana cake slices have fallback recipes.
+As selected, this overlay adds no dependency mods or alternative full
+cakes/soda: full cakes require Neapolitan, and Cherry Cream Soda is a later
+Minecraft 1.21.1 feature absent from the installed Abnormals Delight version.
+
 ## Lunch basket food compatibility
 
 `mods/lunch-basket-compat-1.20.1-1.0.0.jar` must be installed on clients as well
@@ -187,14 +245,18 @@ add-on, and merge all included `kubejs/` files. Restart Minecraft and the
 server. This targets the pack's Cravings 1.2.1 and placeable-food mod versions;
 the new startup hooks cannot be installed with a script reload.
 
-All registered edible items, supported placeable foods and non-potion drinks
-receive craving categories and meal tiers. Candy satisfies Sweet; placed
+All eligible edible items, supported placeable foods and non-potion drinks
+receive audited native craving categories and meal tiers. Raw animal foods,
+uncooked dishes and inedible ingredients are excluded; Raw lists/tags are
+empty. Cravings has no separate Drink/Savory categories, so beverages are
+sorted by contents and savory foods use the appropriate native categories.
+Candy satisfies Sweet; placed
 pancakes satisfy Hearty when eaten (they are not edible from the hand).
 If you installed an earlier overlay, delete
 `kubejs/startup_scripts/craving_pancakes.js` from your instance.
 Simple foods grant 2.5-minute buffs, regular foods 5 minutes, and big meals
 10 minutes at the default settings; the XP orb scales the same way (0.5x, 1x,
-2x). Raw's Nausea and XP stay unchanged, as do saturation, effect levels,
+2x). The unused Raw reward implementation stays unchanged, as do saturation, effect levels,
 streak bonuses and container returns.
 
 Hovering or holding a food matching your current craving plays the new-craving

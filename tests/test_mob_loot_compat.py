@@ -87,6 +87,50 @@ class MobLootCompatTests(unittest.TestCase):
                                 cwd=ROOT, capture_output=True, text=True)
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
 
+    def test_sparse_thematic_drops_are_additive_and_player_only(self):
+        spec = importlib.util.spec_from_file_location("mob_loot_build", SOURCE / "build.py")
+        build = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(build)
+        resources = build.resources()
+        registrations = json.loads(resources["data/forge/loot_modifiers/global_loot_modifiers.json"])
+        self.assertFalse(registrations["replace"])
+        for mob, item, chance in (
+            ("zombie", "dungeonsdelight:rotten_tripe", 0.02),
+            ("skeleton", "sons_of_sins:ribs", 0.02),
+            ("spider", "dungeonsdelight:spider_meat", 0.01),
+            ("creeper", "dungeonsdelight:creeperilla", 0.01),
+        ):
+            self.assertIn(f"mob_loot_compat:{mob}_rare", registrations["entries"])
+            modifier = json.loads(resources[f"data/mob_loot_compat/loot_modifiers/{mob}_rare.json"])
+            self.assertEqual(modifier["type"], "farmersdelight:add_loot_table")
+            self.assertEqual(modifier["conditions"], [
+                {"condition": "minecraft:killed_by_player"},
+                {"condition": "minecraft:entity_properties", "entity": "this",
+                 "predicate": {"type": f"minecraft:{mob}"}}
+            ])
+            pool = json.loads(resources[f"data/mob_loot_compat/loot_tables/{mob}_rare.json"])["pools"][0]
+            self.assertEqual(pool["rolls"], 1)
+            self.assertEqual(pool["conditions"], [{"condition": "minecraft:random_chance", "chance": chance}])
+            self.assertEqual(pool["entries"], [{"type": "minecraft:item", "name": item}])
+            filename = ("sons_of_sins-2.2.1-forge-1.20.1.jar" if item.startswith("sons_of_sins:")
+                        else "forge-dungeonsdelight-1.20.1-1.3.1.jar")
+            registry = ("net/mcreator/sonsofsins/init/SonsOfSinsModItems.class" if item.startswith("sons_of_sins:")
+                        else "net/yirmiri/dungeonsdelight/core/registry/DDItems.class")
+            with ZipFile(ROOT / "mods" / filename) as jar:
+                self.assertIn(item.split(":")[1].encode(), jar.read(registry))
+        self.assertFalse(any("data/minecraft/loot_tables" in name for name in resources),
+                         "Do not replace vanilla loot tables")
+
+    def test_flesh_weapon_bonus_is_not_the_flesh_material_tag(self):
+        tag = json.loads((PACK / "data/mob_loot_compat/tags/items/flesh_ash_weapons.json").read_text())
+        self.assertEqual(set(tag["values"]), {
+            f"sons_of_sins:flesh_{tool}" for tool in ("pickaxe", "axe", "sword", "shovel", "hoe")
+        })
+        with ZipFile(ROOT / "mods/sons_of_sins-2.2.1-forge-1.20.1.jar") as jar:
+            osseous = json.loads(jar.read("data/sons_of_sins/tags/items/is_osseous.json"))["values"]
+            self.assertTrue(set(tag["values"]).issubset(osseous))
+            self.assertNotIn("#sons_of_sins:is_flesh", tag["values"])
+
     def test_installed_kubejs_damage_mappings(self):
         java = shutil.which("java")
         self.assertTrue(java, "Java is required for Rhino damage-source verification")
@@ -140,6 +184,7 @@ class MobLootCompatTests(unittest.TestCase):
                                  str(SOURCE), str(ROOT / "mods")],
                                 cwd=ROOT, capture_output=True, text=True)
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertIn("Measured weapon ash: osseous/sinful 5%, flesh 15%", result.stdout)
 
     def test_measurable_complete_constructor_coverage(self):
         coverage = json.loads((SOURCE / "blood_coverage.json").read_text())

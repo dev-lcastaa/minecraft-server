@@ -1,4 +1,8 @@
 ["Cravings Foods"]
+	#Only prepared meals and ready-to-eat snacks satisfy cravings. Raw animal foods and crafting
+	#ingredients are excluded; raw remains an upstream mechanic with no food entries.
+	#Cravings 1.2.1 has no savory/drink categories: savory meals use meaty/hearty, drinks
+	#use sweet/healthy/gross/fishy according to their contents. KubeJS audits every registered consumable.
 	#Food items that satisfy your sweet craving.
 	"Sweet Foods" = [
 		"supplementaries:candy",
@@ -24,7 +28,7 @@
 		"festive_delight:gingerbread_cookie_base_sword", "festive_delight:gingerbread_cookie_creeper",
 		"festive_delight:gingerbread_cookie_flake", "festive_delight:gingerbread_cookie_sword",
 		"festive_delight:gingerbread_man", "festive_delight:gingerbread_man_base",
-		"festive_delight:gingerbread_man_creeper", "festive_delight:sugar_cane", "festive_delight:sus_bread",
+		"festive_delight:gingerbread_man_creeper", "festive_delight:sus_bread",
 		"dungeonsdelight:amethyst_rock_candy", "dungeonsdelight:candied_silverfish_sucker",
 		"dungeonsdelight:candied_vex_sucker", "dungeonsdelight:cob_n_candy", "dungeonsdelight:glow_berry_gelatin",
 		"dungeonsdelight:monster_muffin", "dungeonsdelight:monster_cake_slice",
@@ -104,8 +108,8 @@
 	]
 	#Food items that satisfy your fishy craving.
 	"Fishy Foods" = [
-		"minecraft:cooked_cod", "minecraft:cooked_salmon", "minecraft:pufferfish",
-		"delightful:aged_roe", "delightful:caviar", "delightful:roe_roll", "delightful:roe_blini",
+		"minecraft:cooked_cod", "minecraft:cooked_salmon",
+		"delightful:caviar", "delightful:roe_roll", "delightful:roe_blini",
 		"delightful:salmon_and_roe_blini", "delightful:crab_rangoon",
 		"abnormals_delight:cooked_perch_slice", "abnormals_delight:cooked_pike_slice",
 		"abnormals_delight:perch_with_mushrooms", "abnormals_delight:pike_with_beetroot",
@@ -116,38 +120,37 @@
 		"miners_delight:fish_stew_cup", "miners_delight:baked_cod_stew_cup", "miners_delight:glow_ink_pasta",
 		"miners_delight:squid_sandwich", "miners_delight:takoyaki", "miners_delight:tentacles_on_a_stick",
 		"mynethersdelight:giant_takoyaki",
-		"oceanic_delight:ancient_fish_eggs", "oceanic_delight:caviar_toast", "oceanic_delight:fish_egg_noodle_soup",
+		"oceanic_delight:caviar_toast", "oceanic_delight:fish_egg_noodle_soup",
 		"oceanic_delight:fish_egg_roll", "oceanic_delight:fish_egg_roll_slice", "oceanic_delight:fried_shrimp",
-		"oceanic_delight:glow_squid_stew", "oceanic_delight:glow_squid_tentacles",
+		"oceanic_delight:glow_squid_stew",
 		"oceanic_delight:grilled_squid_tentacles", "oceanic_delight:bowl_of_paella",
-		"oceanic_delight:plate_of_stuffed_pufferfish", "oceanic_delight:salmon_eggs",
-		"oceanic_delight:seafood_skewer", "oceanic_delight:shrimp", "oceanic_delight:shrimp_chips",
-		"oceanic_delight:shrimp_rice", "oceanic_delight:shrimp_roll", "oceanic_delight:shrimp_slices",
+		"oceanic_delight:plate_of_stuffed_pufferfish",
+		"oceanic_delight:seafood_skewer", "oceanic_delight:shrimp_chips",
+		"oceanic_delight:shrimp_rice", "oceanic_delight:shrimp_roll",
 		"oceanic_delight:shrimp_stew", "oceanic_delight:squid_and_pickles", "oceanic_delight:squid_salad",
-		"oceanic_delight:squid_tentacles", "oceanic_delight:takoyaki",
+		"oceanic_delight:takoyaki",
 	]
 	#Food items that satisfy your gross craving.
 	"Gross Foods" = [
-		"minecraft:rotten_flesh", "minecraft:spider_eye", "minecraft:suspicious_stew",
-		"minecraft:poisonous_potato", "minecraft:pufferfish",
+		"minecraft:suspicious_stew", "minecraft:poisonous_potato",
 		"alexsdelight:maggot_salad", "alexsdelight:cooked_centipede_leg",
 		"endersdelight:crawling_sandwich", "endersdelight:endermite_stew", "endersdelight:mite_crust",
 		"endersdelight:uncanny_cookies",
-		"dungeonsdelight:au_rotten_potatoes", "dungeonsdelight:rotten_tripe", "dungeonsdelight:brined_flesh",
-		"dungeonsdelight:gritty_flesh", "dungeonsdelight:poisonous_poutine", "dungeonsdelight:spider_meat",
-		"dungeonsdelight:smoked_spider_meat", "dungeonsdelight:spider_extract", "dungeonsdelight:spider_tanghulu",
+		"dungeonsdelight:au_rotten_potatoes", "dungeonsdelight:brined_flesh",
+		"dungeonsdelight:gritty_flesh", "dungeonsdelight:poisonous_poutine",
+		"dungeonsdelight:smoked_spider_meat", "dungeonsdelight:spider_tanghulu",
 		"dungeonsdelight:spider_salmagundi", "dungeonsdelight:spider_pie_slice",
-		"dungeonsdelight:spider_bubble_tea", "dungeonsdelight:silverfish_abdomen",
+		"dungeonsdelight:spider_bubble_tea",
 		"dungeonsdelight:silverfish_fried_rice", "dungeonsdelight:silverfish_and_chips",
 		"dungeonsdelight:candied_silverfish_sucker", "dungeonsdelight:bubblegunk", "dungeonsdelight:slime_bar",
 		"dungeonsdelight:slime_noodles", "dungeonsdelight:malicious_sandwich", "dungeonsdelight:ghoulash",
-		"miners_delight:bat_soup", "miners_delight:bat_soup_cup", "miners_delight:bat_wing",
-		"miners_delight:arthropod", "miners_delight:cooked_arthropod", "miners_delight:insect_sandwich",
+		"miners_delight:bat_soup", "miners_delight:bat_soup_cup",
+		"miners_delight:cooked_arthropod", "miners_delight:insect_sandwich",
 		"miners_delight:insect_stew", "miners_delight:insect_stew_cup", "miners_delight:insect_wrap",
-		"miners_delight:seasoned_arthropods", "miners_delight:silverfish_eggs", "miners_delight:spider_leg",
+		"miners_delight:seasoned_arthropods",
 		"miners_delight:baked_spider_leg", "miners_delight:plate_of_glazed_arachnid_limbs",
-		"miners_delight:weird_caviar", "miners_delight:moss",
-		"mynethersdelight:bleeding_tartar", "mynethersdelight:rock_soup",
+		"miners_delight:weird_caviar",
+		"mynethersdelight:rock_soup",
 		"oceanic_delight:elder_guardian_eye", "oceanic_delight:pasta_with_eyeball",
 	]
 	#Food items that satisfy your fancy craving.
@@ -164,7 +167,7 @@
 		"miners_delight:golden_nutritional_bar", "miners_delight:copper_carrot", "miners_delight:weird_caviar",
 		"mynethersdelight:golden_egg", "mynethersdelight:enchanted_golden_egg",
 		"mynethersdelight:blue_tenderloin_steak", "mynethersdelight:giant_takoyaki",
-		"oceanic_delight:caviar_toast", "oceanic_delight:ancient_fish_eggs", "oceanic_delight:bowl_of_paella",
+		"oceanic_delight:caviar_toast", "oceanic_delight:bowl_of_paella",
 	]
 	#Food items that satisfy your hearty craving.
 	"Hearty Foods" = [
@@ -215,38 +218,13 @@
 		"oceanic_delight:bowl_of_paella", "oceanic_delight:pasta_with_eyeball",
 		"oceanic_delight:shrimp_rice", "oceanic_delight:shrimp_stew",
 	]
-	#Food items that satisfy your raw craving.
-	"Raw Foods" = [
-		"minecraft:cod", "minecraft:salmon", "minecraft:rabbit", "minecraft:porkchop",
-		"minecraft:mutton", "minecraft:chicken", "minecraft:beef",
-		"delightful:raw_goat", "delightful:venison_chops", "delightful:aged_roe",
-		"abnormals_delight:duck_fillet", "abnormals_delight:perch_slice", "abnormals_delight:pike_slice",
-		"abnormals_delight:venison_shanks",
-		"alexsdelight:bison_mince", "alexsdelight:kangaroo_shank", "alexsdelight:loose_moose_rib",
-		"alexsdelight:raw_bison", "alexsdelight:raw_bunfungus", "alexsdelight:raw_bunfungus_drumstick",
-		"alexsdelight:raw_catfish_slice", "endersdelight:shulker_mollusk",
-		"dungeonsdelight:ghast_calamari", "dungeonsdelight:ghast_tentacle",
-		"dungeonsdelight:silverfish_abdomen", "dungeonsdelight:sniffer_shank",
-		"dungeonsdelight:snifferwurst", "dungeonsdelight:spider_meat", "dungeonsdelight:rotten_tripe",
-		"miners_delight:arthropod", "miners_delight:bat_wing", "miners_delight:glow_squid",
-		"miners_delight:silverfish_eggs", "miners_delight:spider_leg", "miners_delight:squid",
-		"miners_delight:tentacles",
-		"mynethersdelight:bleeding_tartar", "mynethersdelight:hoglin_loin",
-		"mynethersdelight:hoglin_sausage", "mynethersdelight:minced_strider", "mynethersdelight:strider_slice",
-		"oceanic_delight:ancient_fish_eggs", "oceanic_delight:glow_squid_tentacles", "oceanic_delight:salmon_eggs",
-		"oceanic_delight:shrimp", "oceanic_delight:shrimp_slices", "oceanic_delight:squid_tentacles",
-		"butchersdelightfoods:beeftenderloin", "butchersdelightfoods:beefribs", "butchersdelightfoods:legcow",
-		"butchersdelightfoods:ham", "butchersdelightfoods:porkloin", "butchersdelightfoods:porkribs",
-		"butchersdelightfoods:sheeploin", "butchersdelightfoods:sheeprack", "butchersdelightfoods:sheepshank",
-		"butchersdelightfoods:goat_loin", "butchersdelightfoods:goatrack", "butchersdelightfoods:goat_shank",
-		"butchersdelightfoods:llama_leg", "butchersdelightfoods:llama_loin", "butchersdelightfoods:llamma_ribs",
-	]
+	"Raw Foods" = []
 
 ["Farmer's delight Compat"]
 	#Enable Farmer's Delight foods satisfying cravings out of the box. Will only work if Farmer's Delight is installed. (Default: true)
 	"Farmer's Delight Compatibility" = true
 	#Farmer's Delight food items that satisfy your sweet craving.
-	"Sweet Foods" = ["farmersdelight:honey_glazed_ham", "farmersdelight:apple_pie", "farmersdelight:apple_pie_slice", "farmersdelight:sweet_berry_cheesecake", "farmersdelight:sweet_berry_cheesecake_slice", "farmersdelight:chocolate_pie", "farmersdelight:chocolate_pie_slice", "farmersdelight:cake_slice", "farmersdelight:honey_cookie", "farmersdelight:sweet_berry_cookie", "farmersdelight:glow_berry_custard", "farmersdelight:melon_popsicle", "farmersdelight:hot_cocoa", "farmersdelight:apple_cider", "farmersdelight:melon_juice", "farmersdelight:fruit_salad", "farmersdelight:tomato_sauce", "farmersdelight:pumpkin_slice"]
+	"Sweet Foods" = ["farmersdelight:apple_pie", "farmersdelight:apple_pie_slice", "farmersdelight:sweet_berry_cheesecake", "farmersdelight:sweet_berry_cheesecake_slice", "farmersdelight:chocolate_pie", "farmersdelight:chocolate_pie_slice", "farmersdelight:cake_slice", "farmersdelight:honey_cookie", "farmersdelight:sweet_berry_cookie", "farmersdelight:glow_berry_custard", "farmersdelight:melon_popsicle", "farmersdelight:hot_cocoa", "farmersdelight:apple_cider", "farmersdelight:melon_juice", "farmersdelight:fruit_salad"]
 	#Farmer's Delight food items that satisfy your healthy craving.
 	"Healthy Foods" = ["farmersdelight:cabbage", "farmersdelight:cabbage_leaf", "farmersdelight:onion", "farmersdelight:tomato", "farmersdelight:dumplings", "farmersdelight:cabbage_rolls", "farmersdelight:kelp_roll", "farmersdelight:kelp_roll_slice", "farmersdelight:mixed_salad", "farmersdelight:vegetable_soup", "farmersdelight:vegetable_noodles", "farmersdelight:ratatouille", "farmersdelight:cooked_rice", "farmersdelight:fried_egg", "farmersdelight:fried_rice"]
 	#Farmer's Delight food items that satisfy your meaty craving.
@@ -260,4 +238,4 @@
 	#Farmer's Delight food items that satisfy your hearty craving.
 	"Hearty Foods" = ["farmersdelight:stuffed_pumpkin", "farmersdelight:honey_glazed_ham", "farmersdelight:shepherds_pie", "farmersdelight:roast_chicken", "farmersdelight:beef_stew", "farmersdelight:chicken_soup", "farmersdelight:pumpkin_soup", "farmersdelight:baked_cod_stew", "farmersdelight:noodle_soup", "farmersdelight:bacon_and_eggs", "farmersdelight:pasta_with_meatballs", "farmersdelight:pasta_with_mutton_chop", "farmersdelight:mushroom_rice", "farmersdelight:roasted_mutton_chops", "farmersdelight:steak_and_potatoes", "farmersdelight:ratatouille", "farmersdelight:squid_ink_pasta", "farmersdelight:grilled_salmon", "farmersdelight:fried_rice", "farmersdelight:fish_stew"]
 	#Farmer's Delight food items that satisfy your raw craving.
-	"Raw Foods" = ["farmersdelight:minced_beef", "farmersdelight:chicken_cuts", "farmersdelight:bacon", "farmersdelight:cod_slice", "farmersdelight:salmon_slice", "farmersdelight:mutton_chops", "farmersdelight:ham"]
+	"Raw Foods" = []

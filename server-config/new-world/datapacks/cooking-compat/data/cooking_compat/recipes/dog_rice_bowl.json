@@ -1,0 +1,14 @@
+{
+  "cookingtime": 100,
+  "experience": 0.1,
+  "ingredients": [
+    {
+      "item": "doggytalents:uncooked_rice_bowl"
+    }
+  ],
+  "recipe_book_tab": "meals",
+  "result": {
+    "item": "doggytalents:rice_bowl"
+  },
+  "type": "farmersdelight:cooking"
+}

@@ -1,0 +1,16 @@
+[functional.cage]
+enabled = true
+allow_all_mobs = false
+cage_allow_all_babies = true
+cage_auto_detect = true
+require_taming = false
+
+[functional.sack]
+enabled = true
+slots = 9
+sack_penalty = true
+sack_increment = 2
+
+[building.goblet]
+enabled = true
+allow_drinking = true

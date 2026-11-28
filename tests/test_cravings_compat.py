@@ -1,6 +1,7 @@
 import json
 import os
 from pathlib import Path
+import re
 import shutil
 import subprocess
 import tomllib
@@ -47,6 +48,77 @@ class CravingsCompatTest(unittest.TestCase):
             check=True, cwd=ROOT, capture_output=True, text=True,
         )
         self.assertIn("Craving registry and client feedback fixtures passed", result.stdout)
+
+    def test_native_categories_and_installed_raw_ingredients(self):
+        node = shutil.which("node")
+        if not node:
+            self.skipTest("Node.js is required for the registry audit")
+        with ZipFile(ROOT / "mods/cravings-1.2.1-forge-1.20.1.jar") as jar:
+            native = jar.read("net/dyrohc/cravings/ConfigFileFoods$Server.class")
+        categories = sorted({match.decode() for match in
+                             re.findall(rb"CFG_(sweet|healthy|meaty|fishy|gross|fancy|hearty|raw)_foods", native)})
+        self.assertEqual(categories, sorted(["sweet", "healthy", "meaty", "fishy", "gross", "fancy", "hearty", "raw"]))
+        raw_ids = set()
+        registered = set()
+        for path in (ROOT / "mods").glob("*.jar"):
+            with ZipFile(path) as jar:
+                for name in jar.namelist():
+                    model = re.fullmatch(r"assets/([^/]+)/models/item/(.+)\.json", name)
+                    if model:
+                        registered.add(f"{model[1]}:{model[2]}")
+                    tag = re.fullmatch(r"data/(?:forge|alexscaves|miners_delight)/tags/items/(.+)\.json", name)
+                    if not tag or not (tag[1].startswith(("raw_meat", "raw_fish")) or
+                                       tag[1] in ("raw_beef", "raw_pork", "raw_mutton", "raw_chicken",
+                                                  "raw_rabbit", "raw_bacon", "raw_crab", "raw_crab_meat",
+                                                  "raw_insect_meat", "pasta/raw_pasta")):
+                        continue
+                    for value in json.loads(jar.read(name)).get("values", []):
+                        value = value["id"] if isinstance(value, dict) else value
+                        if not value.startswith("#"):
+                            raw_ids.add(value)
+        # Miner's Delight tags its prepared crunchy bar as raw insect meat; keep that snack.
+        raw_ids = sorted((raw_ids & registered) - {"miners_delight:crunchy_bar"})
+        self.assertGreater(len(raw_ids), 40)
+        config = tomllib.loads((ROOT / "server-config/new-world/serverconfig/Cravings/cravings-foods.toml").read_text())
+        for section in config.values():
+            self.assertEqual(section["Raw Foods"], [])
+            for key, ids in section.items():
+                if key.endswith(" Foods"):
+                    self.assertFalse(set(ids) & set(raw_ids), key)
+        script = """
+const assert = require('node:assert/strict'), fs = require('node:fs'), vm = require('node:vm');
+const input = JSON.parse(fs.readFileSync(0, 'utf8'));
+const context = {Java: {loadClass: () => ({})}, ServerEvents: {tags: () => {}, loaded: () => {}},
+  Ingredient: {of: () => ({test: () => true})}, global: {lunchBasketPlaceableFood: () => false}};
+vm.createContext(context);
+vm.runInContext(fs.readFileSync('server-config/kubejs/server_scripts/craving_foods.js', 'utf8'), context);
+for (const id of input.raw) {
+  const food = {getNutrition: () => 5, isMeat: () => false};
+  const stack = {id, item: {isEdible: () => true, getFoodProperties: () => food}, getUseAnimation: () => 'EAT'};
+  assert.equal(context.cravingConsumable(stack), false, id);
+}
+// Native lists must agree with the audited categories; they are an OR path in upstream bytecode.
+context.Ingredient.of = () => ({test: () => false});
+context.global.lunchBasketPlaceableFood = () => true;
+for (const section of Object.values(input.config)) {
+  const configured = {};
+  for (const category of context.CRAVING_CATEGORIES) {
+    for (const id of section[category[0].toUpperCase() + category.slice(1) + ' Foods']) {
+      (configured[id] ||= []).push(category);
+    }
+  }
+  for (const [id, categories] of Object.entries(configured)) {
+    const food = {getNutrition: () => 6, isMeat: () => false};
+    const stack = {id, item: {isEdible: () => true, getFoodProperties: () => food}, getUseAnimation: () => 'EAT'};
+    assert.equal(context.cravingConsumable(stack), true, id + ' is excluded but still configured');
+    const rules = context.cravingFoodRules(id, food, categories);
+    for (const category of categories) assert.ok(rules.categories.includes(category), id + ': ' + category);
+  }
+}
+"""
+        result = subprocess.run([node, "-e", script], cwd=ROOT, capture_output=True, text=True,
+                                input=json.dumps({"raw": raw_ids, "config": config}))
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
 
     def test_installed_mod_bytecode_transforms(self):
         classpath = os.environ.get("CRAVINGS_TEST_CLASSPATH")

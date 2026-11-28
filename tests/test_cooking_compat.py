@@ -7,6 +7,7 @@ from pathlib import Path
 import shutil
 import subprocess
 import unittest
+import uuid
 from zipfile import ZipFile
 
 
@@ -65,10 +66,10 @@ class CookingCompatTest(unittest.TestCase):
                     self.assertTrue(recipe["base"]["fluid"] == "minecraft:water"
                                     or recipe["base"]["fluid"] in fluids)
                 elif kind == "farmersrespite:kettle_pouring":
-                    self.assertIn(recipe["fluid"], fluids)
+                    self.assertTrue(recipe["fluid"] in fluids or recipe["fluid"] == "create:tea")
                     self.assertIn(recipe["amount"], (250, 1000))
                     self.assertEqual(recipe["output"]["count"], 1)
-                    self.assertTrue(recipe["fluid"].endswith("_ready"))
+                    self.assertTrue(recipe["fluid"].endswith("_ready") or recipe["fluid"] == "create:tea")
                 elif kind == "dungeonsdelight:monster_cooking":
                     self.assertLessEqual(len(recipe["ingredients"]), 6)
         startup = (ROOT / "server-config/kubejs/startup_scripts/cooking_compat.js").read_text()
@@ -76,10 +77,11 @@ class CookingCompatTest(unittest.TestCase):
 
     def test_kettle_chains_preserve_all_ingredients_yield_and_conditions(self):
         for ident, original in self.originals.items():
-            if original.get("type") not in ("minecraft:crafting_shaped", "minecraft:crafting_shapeless", "farmersdelight:cooking"):
+            if original.get("type") not in ("minecraft:crafting_shaped", "minecraft:crafting_shapeless",
+                                            "farmersdelight:cooking", "dungeonsdelight:monster_cooking"):
                 continue
             result = original.get("result", {})
-            if not isinstance(result, dict) or "juice" not in result.get("item", ""):
+            if not isinstance(result, dict) or not BUILDER.drink_item(result.get("item", "")):
                 continue
             with self.subTest(id=ident):
                 actual = self.recipes[ident]
@@ -257,14 +259,62 @@ class CookingCompatTest(unittest.TestCase):
                                 self.assertTrue(model["parent"].startswith("displaydelight:block/"))
         self.assertEqual(len(names), 19)
         self.assertEqual(len(displays), 8)
-        self.assertEqual(names - displays - {"mbackrooms:juice", "farmersrespite:strong_melon_juice"},
-                         set(self.manifest["juice_items"]))
+        self.assertEqual(names - displays - {"mbackrooms:juice"},
+                         {item for item in self.manifest["juice_items"] if "juice" in item})
         for recipe in self.originals.values():
             outputs = recipe.get("results", []) + [recipe.get("result", {}), recipe.get("output", {})]
             self.assertFalse(any(isinstance(o, dict) and o.get("item") == "mbackrooms:juice" for o in outputs))
         # Backrooms' plain food item has no source production recipe to
         # migrate; no invented ingredient/container recipe is introduced.
         self.assertFalse(any("mbackrooms:juice" in json.dumps(r) for r in self.recipes.values()))
+
+    def test_tea_migration_keeps_original_yields_and_removes_old_producers(self):
+        for ident in ("festive_delight:tea_craft", "unusualend:chorus_tea_farming_delight",
+                      "unusualend:chorus_tea_recipe",
+                      "dungeonsdelight:monster_cooking/drinks/spider_bubble_tea",
+                      "dungeonsdelight:monster_cooking/drinks/taro_milk_tea"):
+            self.assertEqual(self.recipes[ident]["type"], "farmersrespite:brewing")
+        self.assertIn("festive_delight:christmas_tea", self.manifest["juice_items"])
+        # Builder's Tea retains Create's native fluid brewing costs, but only
+        # the kettle bottles it: no duplicate item producer remains.
+        self.assertIn("create:filling/builders_tea", self.manifest["removals"])
+        self.assertEqual(self.recipes["cooking_compat:pouring/builders_tea"]["fluid"], "create:tea")
+        self.assertIn("delightful:integration/create/filling/azalea_tea", self.manifest["removals"])
+
+    def test_native_dog_food_compatibility_and_conditional_cake_fallbacks(self):
+        self.assertEqual(tag("cooking_compat:dog_rice")["values"],
+                         ["doggytalents:uncooked_rice", "farmersdelight:rice"])
+        rice = self.recipes["doggytalents:uncooked_rice_bowl"]["ingredients"]
+        self.assertEqual(rice.count({"tag": "cooking_compat:dog_rice"}), 5)
+        self.assertEqual(rice.count({"item": "minecraft:bowl"}), 1)
+        self.assertEqual(self.recipes["cooking_compat:dog_rice_bowl"]["result"],
+                         {"item": "doggytalents:rice_bowl"})
+        for flavor in ("chocolate", "banana"):
+            recipe = self.recipes["cooking_compat:" + flavor + "_cake_slice"]
+            self.assertEqual(recipe["result"], {"item": "abnormals_delight:" + flavor + "_cake_slice"})
+            self.assertEqual(recipe["conditions"],
+                             [{"type": "forge:not", "value": {"type": "forge:mod_loaded", "modid": "neapolitan"}}])
+        self.assertIn("cherry_soda", self.manifest["conditional_food_limits"])
+
+    def test_real_balance_and_relative_level_rules(self):
+        work = ROOT / "tools/cooking-compat" / (".test-" + uuid.uuid4().hex)
+        work.mkdir()
+        try:
+            spec = importlib.util.spec_from_file_location("hydration_build", ROOT / "tools/hydration-compat/build.py")
+            runtime = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(runtime)
+            classpath = runtime.classpath()
+            self.assertIsNotNone(classpath, "Real Forge/Minecraft libraries required for food meter tests")
+            subprocess.run(["java", "-m", "jdk.compiler/com.sun.tools.javac.Main", "-source", "17", "-target", "17",
+                            "-cp", classpath, "-d", str(work),
+                            str(ROOT / "tools/hydration-compat/src/serverfixes/hydration/CookingRules.java"),
+                            str(ROOT / "tests/CookingRewardsTest.java")], check=True, cwd=ROOT, capture_output=True)
+            result = subprocess.run(["java", "-cp", str(work) + os.pathsep + classpath, "CookingRewardsTest",
+                                     *self.manifest["juice_items"], "mbackrooms:juice"],
+                                    cwd=ROOT, capture_output=True, text=True)
+            self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        finally:
+            shutil.rmtree(work)
 
     def test_new_crossmod_cutting_item_ids_are_in_installed_jars(self):
         known = set()

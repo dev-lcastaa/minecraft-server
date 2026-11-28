@@ -47,6 +47,8 @@ class HydrationCompatTest(unittest.TestCase):
         for name in ("startup_scripts/hydration_hooks.js", "server_scripts/hydration_recipes.js"):
             self.assertEqual((ROOT / "server-config/kubejs" / name).read_bytes(),
                              (ROOT / "client-config/kubejs" / name).read_bytes())
+        self.assertEqual((ROOT / "server-config/kubejs/startup_scripts/cooking_rewards.js").read_bytes(),
+                         (ROOT / "client-config/kubejs/startup_scripts/cooking_rewards.js").read_bytes())
 
     def test_purification_conserves_containers_and_fluid(self):
         recipes = ROOT / "server-config/new-world/datapacks/water-compat/data/water_compat/recipes"
@@ -111,7 +113,11 @@ class KettleBoilTest {{ public static void main(String[] a) {{
     def test_actual_installed_bytecode(self):
         classpath = os.environ.get("HYDRATION_TEST_CLASSPATH")
         if not classpath:
-            self.skipTest("Set HYDRATION_TEST_CLASSPATH to local Nashorn/ASM jars")
+            libraries = Path(os.environ.get("MC_LIBRARIES", Path.home() / ".local/share/ModrinthApp/meta/libraries"))
+            jars = sorted((libraries / "org/openjdk/nashorn").rglob("*.jar")) + sorted((libraries / "org/ow2/asm").rglob("*.jar"))
+            if not jars:
+                self.skipTest("Set HYDRATION_TEST_CLASSPATH to local Nashorn/ASM jars")
+            classpath = os.pathsep.join(map(str, jars))
         java = shutil.which("java") or "/usr/lib/jvm/java-25-openjdk-amd64/bin/java"
         result = subprocess.run([java, "-cp", classpath, str(SOURCE / "Verify.java"), str(ROOT)],
                                 cwd=ROOT, text=True, capture_output=True)
@@ -122,6 +128,11 @@ class KettleBoilTest {{ public static void main(String[] a) {{
         self.assertIn("hydration_create: installed bytecode verified", result.stdout)
         for key in ("kettle_pour_use", "kettle_boil", "skillet_block", "skillet_item"):
             self.assertIn(f"hydration_{key}: installed bytecode verified", result.stdout)
+        for key in ("food", "exhaustion", "regen_exhaustion", "pot_hand", "pot_slot", "skillet_owner", "skillet_output",
+                    "skillet_hand", "kettle_brew", "kettle_hand", "kettle_pour_credit", "kettle_slot", "feast_place", "feast_drops",
+                    "pot_points", "kettle_points", "monster_hand", "monster_slot", "monster_points",
+                    "pot_credit", "monster_credit", "pot_save_credit", "monster_save_credit"):
+            self.assertIn(f"cooking_{key}: installed bytecode verified", result.stdout)
 
     def test_recipe_and_brewing_runtime_fixture(self):
         node = shutil.which("node")

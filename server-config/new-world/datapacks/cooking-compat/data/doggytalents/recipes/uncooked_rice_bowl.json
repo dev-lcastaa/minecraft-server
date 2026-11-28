@@ -1,0 +1,27 @@
+{
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "minecraft:bowl"
+    },
+    {
+      "tag": "cooking_compat:dog_rice"
+    },
+    {
+      "tag": "cooking_compat:dog_rice"
+    },
+    {
+      "tag": "cooking_compat:dog_rice"
+    },
+    {
+      "tag": "cooking_compat:dog_rice"
+    },
+    {
+      "tag": "cooking_compat:dog_rice"
+    }
+  ],
+  "result": {
+    "item": "doggytalents:uncooked_rice_bowl"
+  },
+  "type": "minecraft:crafting_shapeless"
+}

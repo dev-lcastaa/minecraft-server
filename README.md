@@ -479,9 +479,9 @@ adds compatibility without replacing existing recipes:
   Delight recipes that accept these tags already accept the matching cuts.
 - Bridges `forge:meat_uncooked` into `forge:raw_meat` and adds the cooked species
   and `forge:meat_cooked` to `forge:cooked_meat`. All additions use `replace: false`.
-- Adds the Butcher cleaver to the Forge and Farmer's Delight knife tags so it
-  can use the cutting board. Other features that consult these tags may also
-  recognize it as a knife; knives are **not** made into Butcher cleavers.
+- Adds all ten Dungeons Delight cleavers to the Forge and Farmer's Delight
+  knife tags. The old Butcher cleaver is retired; the inventory/carcass add-on
+  transfers its native butchering mechanics and migrates saved old cleavers.
 - Adds **15 cooked cutting recipes**: cooked beef cuts become beef patties,
   pork cuts become cooked bacon, and sheep/goat/llama cuts become cooked mutton
   chops. Yields equal the original raw cut's meat yield times Farmer's Delight's
@@ -564,8 +564,11 @@ is deployed and enabled the same way as `loot-compat`:
 - **Skinning with cleavers:** Butcher's Delight skins hooked carcasses only
   with items in `#forge:tools/knives`. The datapack adds Dungeons Delight
   cleavers (including the fiery and Twilight Forest cleavers) to that tag as
-  optional entries. As a side effect, they also work as knives in Forge-knife
-  cutting-board recipes.
+  optional entries. All ten work on hooked carcasses and cutting boards;
+  the inventory/carcass add-on also transfers the native animal/hoglin melee
+  procedures and NBT-preserving, damageable crafting remainders. The retired
+  Butcher cleaver is removed from recipes, JEI and knife tags. Saved old items
+  become Dungeons Delight iron cleavers when loaded, retaining their NBT.
 - **My Nether's Delight only:** Nether's Delight is not installed; My Nether's
   Delight provides the hoglin and strider foods. Butcher's Delight replaces the
   strider loot table with an empty one, so the datapack restores the vanilla
@@ -634,11 +637,14 @@ Nashorn Core and ASM (`asm`, `asm-tree`, `asm-commons`, `asm-util`) JARs.
 The bundled [`cravings-compat` add-on](./tools/cravings-compat/) and
 [`registry script`](./server-config/kubejs/server_scripts/craving_foods.js)
 extend the existing Cravings 1.2.1 rules instead of replacing its rewards.
-Every registered edible item, placeable food supported by the lunch basket
-script, and non-potion drink receives at least one craving category and
-exactly one duration tier. Existing configured memberships and enabled
-Farmer's Delight memberships are preserved and synchronized as item tags.
-New foods use ingredient/dish names and food properties; otherwise nutrition
+Every eligible registered edible item, supported placeable food, and non-potion
+drink receives at least one native craving category and exactly one duration
+tier. Raw animal foods, uncooked dishes and inedible crafting ingredients are
+excluded; Raw lists and tags are empty. Sweet, savory and drink classifications
+are audited rather than blindly preserving incorrect configured/native
+memberships. Cravings 1.2.1 has no separate Drink or Savory category: beverages
+are assigned by contents, and savory meals use Meaty/Hearty and other appropriate
+native categories. New foods use ingredient/dish names and food properties; otherwise nutrition
 assigns Healthy for small foods or Hearty for filling foods, with a warning
 listing those fallback assignments for review. Startup independently checks
 the complete item registry and reports missing coverage or conflicting tiers.
@@ -646,16 +652,16 @@ the complete item registry and reports missing coverage or conflicting tiers.
 - Supplementaries candy satisfies **Sweet**.
 - Supplementaries pancakes satisfy **Hearty** and count as a big meal when
   eaten from a placed stack. They are not edible from the hand.
-- Simple foods (raw cuts/fish, small snacks, cookies, candy and berries) receive
+- Simple foods (small snacks, cookies, candy and berries) receive
   **0.5x** the configured base buff duration and XP: normally **2.5 minutes**.
 - Regular foods, such as cooked beef, bread and smaller soup/stew cups, retain
   **1x / 5 minutes**.
 - Big dishes (soups, stews, pasta, curries, platters and other large prepared
-  meals) receive **2x / 10 minutes** and double XP. Raw fish therefore grants
-  2.5 minutes of Water Breathing; Farmer's Delight fish stew grants 10 minutes.
+  meals) receive **2x / 10 minutes** and double XP. Farmer's Delight fish stew
+  grants 10 minutes of Water Breathing; raw fish no longer satisfies a craving.
 - These tiers apply to the effect duration and XP orb of all seven beneficial
-  cravings (for example Fishy's 5 XP becomes 2 for raw cod and 10 for fish stew;
-  halves round down). Raw's native Nausea duration and XP stay unchanged.
+  cravings (for example Fishy's 5 XP becomes 10 for fish stew; halves round down).
+  Raw's native implementation remains but has no eligible food entries.
   Saturation, effect levels, streak bonuses (`Bonus XP` and bonus duration),
   craving frequency, consequences, achievements and container returns are
   preserved. Streak bonuses remain additive, after scaling the base.
@@ -721,9 +727,12 @@ interchangeable. Existing compatible cutting recipes remain.
 
 Sixteen Ender's Delight foods previously made by ordinary crafting move to
 17 Dungeons Delight Monster Pot recipes. Non-food crafting is preserved.
-Nine juice items move to Farmer's Respite kettles, with 30 brewing/pouring
-recipes rather than ordinary crafting or Supplementaries alternatives.
-Cider and soda are not classified as juice. Ingredient costs, serving counts,
+Sixteen tea/juice recipes move to Farmer's Respite kettles: nine crafting,
+five Cooking Pot and two Monster Pot recipes. These include Christmas Tea,
+Spider Bubble Tea, Taro Milk Tea and both Chorus Tea ingredient routes.
+The overlay supplies 31 brewing stages and 17 pouring recipes and removes
+26 competing non-kettle producers. Cider and soda are not classified as juice.
+Ingredient costs, serving counts,
 containers, and missing-mod conditions are preserved; staged kettle recipes
 require their specified fluid amounts and do not multiply water.
 If an explicit item is not registered, the runtime recipe guard warns and skips
@@ -735,9 +744,87 @@ recipe. The [recipe audit](./tools/cooking-compat/manifest.json) records the
 candidate lists and 684 installed cutting definitions across 673 paths.
 
 The mirrored [`startup script`](./server-config/kubejs/startup_scripts/cooking_compat.js)
-registers 19 custom fluids. Clients need the same script before connecting.
+registers 31 custom fluids. Clients need the same script before connecting.
 The [`tooltips`](./client-config/kubejs/client_scripts/cooking_compat_tooltips.js)
 explain the new preparation stations.
+
+#### Food, honey drinks and cooking rewards
+
+Import the updated cooking startup/server scripts and
+`hydration-compat-1.20.1-1.0.0.jar` on both sides, then restart.
+Plain steak, bread and baked potatoes retain their hunger values but use a
+0.20 saturation multiplier (3.2, 2 and 2 saturation respectively before caps).
+Bowl/plate meals receive at least a 1.0 multiplier and at least +0.25 over
+their previous multiplier. Juices/teas receive proper saturation; strong
+drinks have a minimum 2.0 multiplier. Original effects and containers remain.
+All edible Ender's Delight items receive **+2 hunger** and a saturation
+multiplier of at least 1.2 and at least +0.4 over their previous value.
+Zero-nutrition teas/juices receive at least two hunger, so the multiplier
+actually restores saturation: at least five normal, eight strong, or 4.8
+Ender saturation before vanilla caps. Foodless drinks receive equivalent
+restoration.
+
+The native kettle honey upgrades use 1000 mB of an existing drink plus one
+honey bottle to produce 1000 mB of its strong version (normally four glasses).
+All ten Farmer's Respite strong beverages grant **10 minutes of Liquid
+Nourishment**, reducing exhaustion by **75%**, including natural healing.
+Christmas Tea/Matcha Latte are not automatically strong drinks just because
+their recipes contain honey.
+
+Medium/big foods use the audited Cravings regular/big meal tags. Successful
+player extraction from pots/Monster Pots/kettles awards **2.5 relative XP
+levels per serving**, including GUI/shift-click extraction. A placed skillet
+rewards its last successful manual loader if that player is still online in
+the dimension; a handheld skillet rewards its user. Four eligible servings
+award ten levels. Fractional progress is preserved: level 30 + 0.75 becomes
+33 + 0.25. Fresh successful feast placement awards **five levels**;
+creative, cancelled and failed placement awards none. Broken feast drops
+carry a spent marker to prevent ordinary break/re-place XP farming.
+Pot/Monster Pot/kettle awards consume production credits created only by
+successful cooking/brewing; prefilled meals or re-pouring prepared drinks do
+not create XP. Small dishes keep their native point-XP rewards.
+
+Farmer's Delight rice integrates with Doggy Talents rice recipes, food bowls
+and feeding. Available Abnormals Delight chocolate/banana cake slices have
+fallback recipes using Farmer's Delight cake slices with cocoa/Alex's Mobs
+bananas. **Existing-items-only was selected:** full chocolate/banana cakes
+still require absent Neapolitan, and Cherry Cream Soda does not exist in
+Abnormals Delight 5.0.1 for Forge 1.20.1 (it is a 6.x/1.21.1 feature).
+No missing dependency mods, alternative full cakes or soda items were added.
+
+#### Storage and enchanting overhaul
+
+Install `pack-overhaul-compat-1.20.1-1.0.0.jar` on **both sides** with the
+mirrored startup/server scripts and configs, then restart Minecraft and the
+server. Build it with `python3 tools/pack-overhaul-compat/build.py`; validate
+with `python3 -m unittest tests.test_pack_overhaul_compat`.
+
+- Nine `sons_of_sins:ether_ashes` compact into a placeable **Ether Ash Sack**;
+  unpacking returns exactly nine ashes. It uses Quark's existing gunpowder-sack
+  model; it is a bulk storage block, not a portable inventory.
+- Supplementaries' portable Sacks use their native bundle-style inventory
+  right-click insertion/extraction. The compatibility hook enables only the
+  two Sack handlers, preserving nesting protection, capacity and encumbrance.
+  Quark's globally disabled Expanded Item Interactions stays disabled.
+- Cages automatically accept small hitboxes across mods and all baby mobs;
+  taming is no longer required. `allow_all_mobs` stays false, so adult large
+  mobs remain restricted.
+- Missing Delight drink mappings are generated as Moonlight soft fluids from
+  the registered items. Goblets can pour/drink the original beverages with
+  their food properties, effects and containers. Native definitions remain
+  unchanged; new definitions preserve purity and potion tags. Startup validates
+  that every registered Delight drink has a nonempty food/fluid mapping.
+- Enchanting tables, including Easy Magic, sample eligible enchantments with
+  equal weight instead of vanilla's 10:5:2:1 rarity bias. Modded treasure and
+  nondiscoverable enchantments are included on suitable gear or permitted books.
+  The level-30 option can offer level I of a modded enchantment whose minimum
+  cost is otherwise unreachable; modded entries do not disappear just because
+  their narrow maximum-cost window was exceeded. Native level limits, item
+  applicability and incompatibilities remain. Vanilla treasure restrictions
+  remain, and loot, fishing and trading selection are untouched.
+  Easy Magic shows **all** offered enchantments and retains a reroll cost of
+  one lapis plus five XP points. Rerolls draw fresh offers, but randomness can
+  still produce repeats; no enchantment is guaranteed on a particular roll.
 
 #### Growth Detector and seasonal bonemeal
 
@@ -1004,6 +1091,18 @@ client-side behavior is unchanged. Rebuild with
   also restricted to vanilla arrows.
 - Zombies: **5%** chance of one cabbage, tomato, onion, rice, cabbage seed,
   or tomato seed, equally weighted.
+- Additional rare thematic drops, independent of Looting: zombies have a
+  **2%** rotten-tripe roll, skeletons **2%** Sons of Sins ribs, spiders **1%**
+  spider meat, and creepers **1%** creeperilla. Each adds at most one item;
+  original mob loot and existing compatibility rolls remain intact.
+
+The Sons of Sins death-weapon Ether Ash rolls are reduced to **5%** for
+osseous/sinful weapons and **15%** for flesh weapons, with at most one ash.
+Flesh is three times as likely; other ash sources and advancement/kill
+eligibility are unchanged. Rebuild the loot and cleaver hooks with
+`python3 tools/mob-loot-compat/build.py` and
+`python3 tools/inventory-carcass-compat/build.py`, then install both mirrored
+JARs and the cleaver script on clients and restart both sides.
 
 Direct player kills with a Sons of Sins sickle can exchange one glass bottle
 for the applicable blood type. Knives and cleavers get no Sons of Sins blood or

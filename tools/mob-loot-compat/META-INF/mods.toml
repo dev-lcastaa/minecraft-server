@@ -6,7 +6,7 @@ license="MIT"
 modId="mob_loot_compat"
 version="1.0.0"
 displayName="Mob Loot Compatibility"
-description="Sickle-only kill blood extraction and obtainable Supplementaries quiver arrows."
+description="Sickle-only blood, rare additive hostile loot, restrained weapon ash and obtainable quiver arrows."
 
 [[dependencies.mob_loot_compat]]
 modId="sons_of_sins"

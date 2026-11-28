@@ -5,7 +5,7 @@ license="MIT"
 modId="inventory_carcass_compat"
 version="1.0.0"
 displayName="Inventory and Carcass Compatibility"
-description="Preserves Carry On permission checks without carcass harvest side effects and persists Better Inventory slot mutations."
+description="Persists inventory mutations, guards carcass probes, and transfers Butchers Delight cleaver mechanics to Dungeons Delight."
 [[dependencies.inventory_carcass_compat]]
 modId="forge"
 mandatory=true
@@ -28,6 +28,12 @@ side="BOTH"
 modId="butchersdelight"
 mandatory=true
 versionRange="[1.20.12.1.0]"
+ordering="AFTER"
+side="BOTH"
+[[dependencies.inventory_carcass_compat]]
+modId="dungeonsdelight"
+mandatory=true
+versionRange="[1.3.1]"
 ordering="AFTER"
 side="BOTH"
 [[dependencies.inventory_carcass_compat]]

@@ -31,6 +31,12 @@ class InventoryCarcassCompatTest(unittest.TestCase):
                 for path in (SOURCE / folder).rglob("*"):
                     if path.is_file():
                         self.assertEqual(jar.read(path.relative_to(SOURCE).as_posix()), path.read_bytes())
+            pack = ROOT / "server-config/new-world/datapacks/butchers-delight-compat"
+            tags = list((pack / "data").rglob("*.json"))
+            self.assertEqual(len(tags), 3)
+            for path in tags:
+                self.assertEqual(jar.read(path.relative_to(pack).as_posix()), path.read_bytes(),
+                                 "Singleplayer must receive every carcass knife/cleaver tag from the mirrored JAR")
             helper = jar.read("net/serverfixes/inventory/CarryOnPermissionProbeEvent.class")
             self.assertEqual(struct.unpack(">H", helper[6:8])[0], 61, "Helper must run on Java 17")
             self.assertFalse(any(n.startswith(("net/minecraft/", "net/minecraftforge/")) for n in jar.namelist()))
@@ -38,6 +44,10 @@ class InventoryCarcassCompatTest(unittest.TestCase):
             (ROOT / "server-config" / SCRIPT).read_bytes(),
             (ROOT / "client-config" / SCRIPT).read_bytes(),
         )
+        for scope in ("server_scripts", "client_scripts"):
+            script = Path("kubejs") / scope / "butchers_cleaver_compat.js"
+            self.assertEqual((ROOT / "server-config" / script).read_bytes(),
+                             (ROOT / "client-config" / script).read_bytes())
 
     def test_stack_script_executes_against_installed_item_ids(self):
         node = shutil.which("node")
@@ -96,6 +106,75 @@ assert.equal(changed, 87);
         )
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
         self.assertIn("inventory/carcass bytecode cases passed", result.stdout)
+
+    def test_retired_recipe_and_jei_scripts_execute(self):
+        fixture = r"""
+const fs=require('fs'),vm=require('vm'),assert=require('assert/strict');
+const removed=[],hidden=[],tags=[];
+const cleavers=['flint','iron','golden','diamond','netherite','stained','fiery','ironwood','knightmetal','steeleaf']
+  .map(t=>'dungeonsdelight:'+t+'_cleaver');
+const resolved=Object.fromEntries(['forge:tools/knives','farmersdelight:tools/knives']
+  .map(t=>[t,new Set(['butchersdelight:cleaver','farmersdelight:iron_knife'])]));
+let recipes=[{output:'butchersdelight:cleaver'},{output:'dungeonsdelight:iron_cleaver'}];
+const events={ServerEvents:{
+  recipes: f=>f({remove: v=>{removed.push(v);recipes=recipes.filter(r=>r.output!==v.output);}}),
+  tags: (type,f)=>f({remove:(tag,id)=>{tags.push(['remove',tag,id]);resolved[tag].delete(id);},
+                    add:(tag,id)=>{tags.push(['add',tag,id]);assert.equal(id,'#dungeonsdelight:cleavers');
+                                  cleavers.forEach(c=>resolved[tag].add(c));}})},
+  JEIEvents:{hideItems:f=>f({hide:id=>hidden.push(id)})}};
+for(const path of process.argv.slice(1))vm.runInNewContext(fs.readFileSync(path,'utf8'),events);
+assert.equal(JSON.stringify(removed),JSON.stringify([{output:'butchersdelight:cleaver'}]));
+assert.deepEqual(hidden,['butchersdelight:cleaver']);
+assert.equal(tags.length,4);
+assert.ok(tags.every(v=>v[2] === (v[0]==='remove'?'butchersdelight:cleaver':'#dungeonsdelight:cleavers')));
+assert.deepEqual(recipes,[{output:'dungeonsdelight:iron_cleaver'}]);
+for(const knives of Object.values(resolved)){
+  assert.ok(!knives.has('butchersdelight:cleaver'));
+  assert.ok(knives.has('farmersdelight:iron_knife'));
+  assert.ok(cleavers.every(c=>knives.has(c)));
+}
+"""
+        result = subprocess.run(["node", "-e", fixture,
+            str(ROOT / "server-config/kubejs/server_scripts/butchers_cleaver_compat.js"),
+            str(ROOT / "server-config/kubejs/client_scripts/butchers_cleaver_compat.js")],
+            cwd=ROOT, capture_output=True, text=True)
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+
+    def test_all_installed_carcass_stages_use_preserved_knife_hooks(self):
+        with ZipFile(ROOT / "mods/Butchersdelight beta 1.20.1 2.1.0.jar") as jar:
+            knife_hooks = {Path(n).stem for n in jar.namelist()
+                           if n.endswith(".class") and b"forge:tools/knives" in jar.read(n)}
+            self.assertEqual(knife_hooks, {
+                f"Prohooked{animal}Procedure" for animal in
+                ("chiken", "cow", "goat", "hoglin", "llama", "pig", "rabbit", "sheep", "strider")
+            })
+            hardcoded = {Path(n).stem for n in jar.namelist()
+                         if n.endswith(".class") and b"cleaver" in jar.read(n).lower()}
+            self.assertEqual(hardcoded, {
+                "ButchersdelightModItems", "ButchersdelightModJeiInformation", "ButchersdelightModTabs",
+                "CleaverItem", "CleaverItem$1", "CleaverLivingEntityIsHitWithToolProcedure"
+            }, "A new hardcoded cleaver hook requires review, not just an extra tag")
+            references = {}
+            for name in jar.namelist():
+                if name.startswith("data/") and name.endswith(".json") and b"butchersdelight:cleaver" in jar.read(name):
+                    references[name] = json.loads(jar.read(name))
+            self.assertEqual(set(references), {
+                "data/butchersdelight/recipes/cleaver_recipe.json",
+                "data/forge/tags/items/tools/knives.json"
+            })
+            self.assertEqual(references["data/butchersdelight/recipes/cleaver_recipe.json"]["result"]["item"],
+                             "butchersdelight:cleaver",
+                             "The only legacy recipe is removed by the mirrored output filter")
+
+    def test_actual_cleaver_bytecode_and_saved_item_migration(self):
+        classpath = os.environ.get("INVENTORY_CARCASS_TEST_CLASSPATH")
+        minecraft = os.environ.get("MINECRAFT_SRG_JAR")
+        if not classpath or not minecraft:
+            self.skipTest("Set INVENTORY_CARCASS_TEST_CLASSPATH and MINECRAFT_SRG_JAR for native cleaver verification")
+        result = subprocess.run(["java", "-cp", classpath, str(SOURCE / "CleaverTest.java"),
+                                 str(ROOT), minecraft], cwd=ROOT, capture_output=True, text=True)
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertIn("serialized migration passed", result.stdout)
 
 
 if __name__ == "__main__":

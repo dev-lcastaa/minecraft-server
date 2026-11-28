@@ -1,0 +1,12 @@
+{
+  "amount": 250,
+  "container": {
+    "item": "minecraft:glass_bottle"
+  },
+  "fluid": "create:tea",
+  "output": {
+    "count": 1,
+    "item": "create:builders_tea"
+  },
+  "type": "farmersrespite:kettle_pouring"
+}

@@ -1,0 +1,12 @@
+{
+  "amount": 1000,
+  "container": {
+    "item": "minecraft:glass_bottle"
+  },
+  "fluid": "kubejs:juice_festive_delight_tea_craft_ready",
+  "output": {
+    "count": 1,
+    "item": "festive_delight:christmas_tea"
+  },
+  "type": "farmersrespite:kettle_pouring"
+}

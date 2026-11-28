@@ -1,0 +1,12 @@
+{
+  "amount": 1000,
+  "container": {
+    "item": "farmersdelight:milk_bottle"
+  },
+  "fluid": "kubejs:juice_dungeonsdelight_monster_cooking_drinks_spider_bubble_tea_ready",
+  "output": {
+    "count": 1,
+    "item": "dungeonsdelight:spider_bubble_tea"
+  },
+  "type": "farmersrespite:kettle_pouring"
+}

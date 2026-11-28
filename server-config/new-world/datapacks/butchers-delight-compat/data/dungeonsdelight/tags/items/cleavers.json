@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    {"id": "dungeonsdelight:fiery_cleaver", "required": false},
+    {"id": "dungeonsdelight:ironwood_cleaver", "required": false},
+    {"id": "dungeonsdelight:knightmetal_cleaver", "required": false},
+    {"id": "dungeonsdelight:steeleaf_cleaver", "required": false}
+  ]
+}

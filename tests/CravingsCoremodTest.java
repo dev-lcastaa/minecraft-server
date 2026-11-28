@@ -46,7 +46,7 @@ class CravingsCoremodTest {
     }
 
     public static void main(String[] args) throws Exception {
-        Path directory = Files.createTempDirectory("cravings-bytecode-test-");
+        Path directory = Files.createTempDirectory(Path.of(args[1]).getParent(), ".cravings-bytecode-test-");
         try {
             fixtures(directory);
             try (var loader = new URLClassLoader(new java.net.URL[]{directory.toUri().toURL()},
@@ -125,14 +125,14 @@ class CravingsCoremodTest {
                 var itemConstructor = item.getConstructor(String.class, boolean.class);
                 for (var test : new Object[][]{
                     {"ordinary_food", true, true}, {"placed", false, true},
-                    {"drink", false, true}, {"stone", false, false}
+                    {"drink", false, true}, {"stone", false, false}, {"raw_ingredient", true, false}
                 }) {
                     if (!food.invoke(null, itemConstructor.newInstance(test[0], test[1])).equals(test[2])) {
                         throw new AssertionError("Food gate: " + test[0]);
                     }
                 }
                 System.out.println("Cravings installed-bytecode and duration tests passed: 15 reward/advancement paths, " +
-                    "14 XP paths, 5 placed-food paths, 15 exact scalings, 4 edible gates");
+                    "14 XP paths, 5 placed-food paths, 15 exact scalings, 5 audited food gates");
             }
         } finally {
             try (var paths = Files.walk(directory)) {
@@ -218,7 +218,7 @@ class CravingsCoremodTest {
                         return switch (tag.id) {
                             case "cravings:simple_food" -> item.id.equals("simple");
                             case "cravings:big_meal" -> item.id.equals("big");
-                            case "cravings:foods" -> item.id.equals("placed") || item.id.equals("drink");
+                            case "cravings:foods" -> item.id.equals("ordinary_food") || item.id.equals("placed") || item.id.equals("drink");
                             default -> false;
                         };
                     }

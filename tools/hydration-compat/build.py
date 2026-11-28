@@ -54,7 +54,8 @@ def build():
     finally:
         shutil.rmtree(work)
     (ROOT / "client-config/mods" / JAR_NAME).write_bytes(target.read_bytes())
-    for name in ("startup_scripts/hydration_hooks.js", "server_scripts/hydration_recipes.js"):
+    for name in ("startup_scripts/hydration_hooks.js", "server_scripts/hydration_recipes.js",
+                 "startup_scripts/cooking_rewards.js"):
         relative = Path("kubejs") / name
         client = ROOT / "client-config" / relative
         client.parent.mkdir(parents=True, exist_ok=True)

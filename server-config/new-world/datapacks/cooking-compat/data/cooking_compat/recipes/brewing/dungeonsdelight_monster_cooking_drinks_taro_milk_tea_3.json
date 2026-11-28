@@ -1,0 +1,18 @@
+{
+  "base": {
+    "count": 1000,
+    "fluid": "kubejs:juice_dungeonsdelight_monster_cooking_drinks_taro_milk_tea_stage_2"
+  },
+  "brewingtime": 200,
+  "experience": 1.0,
+  "ingredients": [
+    {
+      "tag": "forge:milk"
+    }
+  ],
+  "result": {
+    "count": 1000,
+    "fluid": "kubejs:juice_dungeonsdelight_monster_cooking_drinks_taro_milk_tea_ready"
+  },
+  "type": "farmersrespite:brewing"
+}

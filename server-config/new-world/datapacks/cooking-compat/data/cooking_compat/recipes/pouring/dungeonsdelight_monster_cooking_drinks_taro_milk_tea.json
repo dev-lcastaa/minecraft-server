@@ -1,0 +1,12 @@
+{
+  "amount": 1000,
+  "container": {
+    "item": "minecraft:glass_bottle"
+  },
+  "fluid": "kubejs:juice_dungeonsdelight_monster_cooking_drinks_taro_milk_tea_ready",
+  "output": {
+    "count": 1,
+    "item": "dungeonsdelight:taro_milk_tea"
+  },
+  "type": "farmersrespite:kettle_pouring"
+}

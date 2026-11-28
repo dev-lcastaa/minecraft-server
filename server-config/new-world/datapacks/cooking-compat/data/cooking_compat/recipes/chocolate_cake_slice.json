@@ -1,0 +1,23 @@
+{
+  "conditions": [
+    {
+      "type": "forge:not",
+      "value": {
+        "modid": "neapolitan",
+        "type": "forge:mod_loaded"
+      }
+    }
+  ],
+  "ingredients": [
+    {
+      "item": "farmersdelight:cake_slice"
+    },
+    {
+      "item": "minecraft:cocoa_beans"
+    }
+  ],
+  "result": {
+    "item": "abnormals_delight:chocolate_cake_slice"
+  },
+  "type": "minecraft:crafting_shapeless"
+}

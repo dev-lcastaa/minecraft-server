@@ -1,0 +1,21 @@
+{
+  "base": {
+    "count": 1000,
+    "fluid": "kubejs:juice_dungeonsdelight_monster_cooking_drinks_taro_milk_tea_stage_1"
+  },
+  "brewingtime": 200,
+  "experience": 0,
+  "ingredients": [
+    {
+      "item": "dungeonsdelight:rancid_reduction"
+    },
+    {
+      "item": "minecraft:sugar"
+    }
+  ],
+  "result": {
+    "count": 1000,
+    "fluid": "kubejs:juice_dungeonsdelight_monster_cooking_drinks_taro_milk_tea_stage_2"
+  },
+  "type": "farmersrespite:brewing"
+}
