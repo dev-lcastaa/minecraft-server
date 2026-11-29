@@ -785,17 +785,26 @@ Christmas Tea/Matcha Latte are not automatically strong drinks just because
 their recipes contain honey.
 
 Medium/big foods use the audited Cravings regular/big meal tags. Successful
-player extraction from pots/Monster Pots/kettles awards **2.5 relative XP
-levels per serving**, including GUI/shift-click extraction. A placed skillet
+player extraction from pots/Monster Pots/kettles awards **0.35 XP points per
+regular serving**, like furnace-cooked meat, and **0.70 points per big meal**,
+including GUI/shift-click extraction. A placed skillet
 rewards its last successful manual loader if that player is still online in
 the dimension; a handheld skillet rewards its user. Four eligible servings
-award ten levels. Fractional progress is preserved: level 30 + 0.75 becomes
-33 + 0.25. Fresh successful feast placement awards **five levels**;
+award 1.4 regular or 2.8 big-meal points. Fractional XP accumulates in persistent
+player data until a whole point can be awarded, independent of player level.
+Fresh successful feast placement awards **0.70 points**;
 creative, cancelled and failed placement awards none. Broken feast drops
 carry a spent marker to prevent ordinary break/re-place XP farming.
 Pot/Monster Pot/kettle awards consume production credits created only by
 successful cooking/brewing; prefilled meals or re-pouring prepared drinks do
 not create XP. Small dishes keep their native point-XP rewards.
+
+Copper tools, weapons and armor (Vanilla Backport sword/pickaxe/axe/shovel/
+hoe/spear, armor, horse and nautilus armor, Delightful's copper knife and
+Create's copper diving helmet/boots) recycle into **one copper nugget** with **0.1 XP** in furnaces (200 ticks) and blast
+furnaces (100 ticks). Variants using standard smelting/blasting recipes inherit
+these recipes, including damaged or enchanted equipment. Reload the world
+datapacks after installation; the cooking runtime requires a restart on both sides.
 
 Farmer's Delight rice integrates with Doggy Talents rice recipes, food bowls
 and feeding. Available Abnormals Delight chocolate/banana cake slices have
@@ -822,8 +831,8 @@ Delight addons eligible and tunes rewards against cooking XP:
 - A coremod teaches contract pricing kettle brewing/pouring and Monster Pot
   recipes, and reprices from the live recipe list after `/reload`, so KubeJS
   removals/replacements and the kettle migration are respected.
-- Rewards favour emeralds over XP because cooking already grants **2.5 levels
-  per serving**: contract XP is **0.25 points per worth** (was 1.0, minimum 3)
+- Rewards continue to favour emeralds over XP: contract XP remains
+  **0.25 points per worth** (was 1.0, minimum 3)
   and currency `unit_worth` is **0.9** (about 11% more emeralds). Example: 12
   beef stews pay 17 emeralds + 17 XP points instead of 15 + 69.
 - Feast delivery ignores NBT, so fresh and spent feasts are both accepted and

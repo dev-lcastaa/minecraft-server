@@ -19,10 +19,20 @@ class CookingRewardsTest {
         close(expectedSaturation, meter.m_38722_());
     }
     public static void main(String[] args) {
-        close(2.5, CookingRules.targetLevels(0, 0, 2.5));
-        close(33.25, CookingRules.targetLevels(30, 0.75F, 2.5));
-        close(103.1, CookingRules.targetLevels(100, 0.6F, 2.5));
-        close(35.75, CookingRules.targetLevels(30, 0.75F, 5));
+        CompoundTag xp = new CompoundTag();
+        close(0, CookingRules.claimExperience(xp, 1, false));
+        close(0, CookingRules.claimExperience(xp, 1, false));
+        xp = xp.m_6426_(); // Fractional credit survives saving/loading.
+        close(1, CookingRules.claimExperience(xp, 1, false));
+        close(0, CookingRules.claimExperience(xp, 1, true));
+        close(1, CookingRules.claimExperience(xp, 1, true));
+        close(7, CookingRules.claimExperience(new CompoundTag(), 20, false));
+        close(7, CookingRules.claimExperience(new CompoundTag(), 10, true));
+        CompoundTag singles = new CompoundTag();
+        int points = 0;
+        for (int i = 0; i < 20; i++) points += CookingRules.claimExperience(singles, 1, false);
+        close(7, points);
+        close(0, singles.m_128451_("CookingCompatExperience"));
         for (String name : new String[]{"cooked_beef", "bread", "baked_potato"})
             close(0.2, CookingRules.saturation("minecraft:" + name, 8, 0.8F, false));
         close(1.2, CookingRules.saturation("endersdelight:uncanny_cookies", 2, 0.1F, false));

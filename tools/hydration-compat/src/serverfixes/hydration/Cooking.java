@@ -79,22 +79,15 @@ public final class Cooking {
         return balanced;
     }
 
-    public static double targetLevels(int level, float fraction, double reward) {
-        return CookingRules.targetLevels(level, fraction, reward);
-    }
-
-    public static void levels(Player player, double reward) {
-        if (player == null || player.m_9236_().m_5776_() || player.m_7500_()) return;
-        double target = targetLevels(player.f_36078_, player.f_36080_, reward);
-        int level = (int) Math.floor(target);
-        player.m_6749_(level - player.f_36078_);
-        player.f_36080_ = (float) (target - level);
-        // totalExperience is a lifetime counter; never reinterpret it as the current level.
+    public static void points(Player player, int count, boolean bigMeal) {
+        if (player == null || count <= 0 || player.m_9236_().m_5776_() || player.m_7500_()) return;
+        int reward = CookingRules.claimExperience(player.getPersistentData(), count, bigMeal);
+        if (reward > 0) player.m_6756_(reward);
     }
 
     public static void serving(ItemStack stack, Player player, int count) {
         if (count > 0 && eligible(stack))
-            levels(player, 2.5D * count);
+            points(player, count, stack.m_204117_(BIG));
     }
 
     public static void cooked(boolean success, BlockEntity pot, Recipe<?> recipe) {
@@ -200,7 +193,7 @@ public final class Cooking {
         if (!result.m_19077_() || player == null
                 || before.m_41783_() != null && before.m_41783_().m_128471_(SPENT)) return;
         if (context.m_43725_().m_8055_(context.m_8083_()).m_60734_() instanceof FeastBlock)
-            levels(player, 5);
+            points(player, 1, true);
     }
 
     public static List<ItemStack> drops(List<ItemStack> drops, BlockState state) {

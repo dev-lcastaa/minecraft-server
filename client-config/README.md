@@ -210,10 +210,11 @@ positive saturation rather than merely having a nonzero multiplier.
 
 Honey upgrades in the kettle produce Farmer's Respite strong drinks.
 All ten strong beverages give ten minutes of Liquid Nourishment, reducing
-exhaustion by 75%. Medium/big cooked servings award 2.5 relative XP levels,
-not a fixed number of points. Pots/kettles reward extraction; placed skillets
+exhaustion by 75%. Regular cooked servings award 0.35 XP points (like cooked
+meat); big meals award double, 0.70 points. Fractional XP persists and accumulates
+until a whole point can be awarded. Pots/kettles reward extraction; placed skillets
 reward their last manual loader and handheld skillets their user.
-Fresh feast placement awards five levels, with a spent marker on broken drops
+Fresh feast placement awards 0.70 points, with a spent marker on broken drops
 to prevent ordinary break/re-place farming. Cooking rewards consume actual
 production credits, so reinserting meals or re-pouring prepared drinks cannot
 farm XP. Small-dish native point XP is preserved. Restart both sides.

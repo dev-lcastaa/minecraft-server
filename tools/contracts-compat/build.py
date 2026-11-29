@@ -24,8 +24,8 @@ ADDONS = ("farmersdelight", "farmersrespite", "abnormals_delight", "alexsdelight
           "butchersdelightfoods", "delightful", "dungeonsdelight", "endersdelight", "festive_delight",
           "mekanismdelight", "miners_delight", "mynethersdelight", "oceanic_delight", "sons_of_sins")
 
-# Reward tuning (documented in the README): contracts pay mostly emeralds because cooking already
-# grants 2.5 levels per eligible serving and 5 levels per fresh feast placement.
+# Reward tuning (documented in the README): contracts retain emerald-focused payouts
+# independently of the furnace-style cooking XP rewards.
 CURRENCY_UNIT_WORTH = 0.9
 XP_PER_WORTH = 0.25  # mirrored by serverfixes.contracts.Compat.XP_PER_WORTH (upstream 1.0)
 EXTRA_POOLS = {

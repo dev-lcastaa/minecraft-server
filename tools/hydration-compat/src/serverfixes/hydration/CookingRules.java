@@ -37,8 +37,8 @@ public final class CookingRules {
         return builder.m_38767_();
     }
 
-    public static float pointExperience(float original, boolean levelRewardEligible) {
-        return levelRewardEligible ? 0 : original;
+    public static float pointExperience(float original, boolean servingRewardEligible) {
+        return servingRewardEligible ? 0 : original;
     }
 
     public static void grantCredits(CompoundTag ledger, String item, int produced, boolean success) {
@@ -56,8 +56,11 @@ public final class CookingRules {
         return drained > 0 && brewedVolume >= drained ? Math.max(0, outputCount) : 0;
     }
 
-    public static double targetLevels(int level, float fraction, double reward) {
-        return level + (double) fraction + reward;
+    public static int claimExperience(CompoundTag ledger, int count, boolean bigMeal) {
+        // Store hundredths of a point so repeated fractional rewards stay exact.
+        int total = ledger.m_128451_("CookingCompatExperience") + count * (bigMeal ? 70 : 35);
+        ledger.m_128405_("CookingCompatExperience", total % 100);
+        return total / 100;
     }
 
     public static float exhaustion(float amount, boolean nourished) {

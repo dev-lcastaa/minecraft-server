@@ -456,8 +456,8 @@ def build():
         + ", Text.gold('Honey-strengthened: extra saturation and 10 minutes of Liquid Nourishment (75% less exhaustion).'))\n"
         "  event.add(['doggytalents:rice_bowl', 'doggytalents:natto_rice'], Text.gray('Compatible with Doggy Talents food bowls; feeding returns the bowl.'))\n"
         "  event.add(['abnormals_delight:chocolate_cake_slice', 'abnormals_delight:banana_cake_slice'], Text.gray('Without Neapolitan: combine a cake slice with cocoa or a banana. Full cakes require Neapolitan.'))\n"
-        "  event.add('#cravings:regular_food', Text.gray('Pot/kettle/skillet: successful servings reward 2.5 XP levels.'))\n"
-        "  event.add('#cravings:big_meal', Text.gray('Cooking rewards 2.5 XP levels per serving; fresh feast placement rewards 5 levels.'))\n"
+        "  event.add('#cravings:regular_food', Text.gray('Pot/kettle/skillet: successful servings reward 0.35 XP points.'))\n"
+        "  event.add('#cravings:big_meal', Text.gray('Cooking rewards 0.70 XP points per serving or fresh feast placement.'))\n"
         "})\n"
     )
     for base in [ROOT / "server-config/kubejs", ROOT / "client-config/kubejs"]:

@@ -296,7 +296,7 @@ class CookingCompatTest(unittest.TestCase):
                              [{"type": "forge:not", "value": {"type": "forge:mod_loaded", "modid": "neapolitan"}}])
         self.assertIn("cherry_soda", self.manifest["conditional_food_limits"])
 
-    def test_real_balance_and_relative_level_rules(self):
+    def test_real_balance_and_fractional_point_rules(self):
         work = ROOT / "tools/cooking-compat" / (".test-" + uuid.uuid4().hex)
         work.mkdir()
         try:

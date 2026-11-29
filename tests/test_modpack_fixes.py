@@ -36,6 +36,33 @@ class ModpackFixesTest(unittest.TestCase):
         self.assertEqual(recipe["ingredients"], [{"item": "minecraft:bone"}])
         self.assertEqual(recipe["result"], {"item": "minecraft:bone_meal", "count": 3})
 
+    def test_copper_equipment_recycling(self):
+        entries = load("serverfixes/tags/items/copper_equipment.json")["values"]
+        equipment = {e if isinstance(e, str) else e["id"] for e in entries}
+        vanilla = {"minecraft:copper_" + part for part in (
+            "sword", "pickaxe", "axe", "shovel", "hoe", "spear", "helmet", "chestplate",
+            "leggings", "boots", "horse_armor", "nautilus_armor")}
+        modded = {"create:copper_diving_helmet", "create:copper_diving_boots", "delightful:copper_knife"}
+        self.assertEqual(equipment, vanilla | modded)
+        self.assertTrue(all(isinstance(e, dict) and not e["required"]
+                            for e in entries if not isinstance(e, str)))
+        with mod_jar("VanillaBackport-") as backport:
+            lang = json.loads(backport.read("assets/vanillabackport/lang/en_us.json"))
+            for item in vanilla | {"minecraft:copper_nugget"}:
+                self.assertIn("item." + item.replace(":", "."), lang)
+        with mod_jar("create-1.") as create, mod_jar("Delightful-") as delightful:
+            models = set(create.namelist()) | set(delightful.namelist())
+            for item in modded:
+                namespace, name = item.split(":")
+                self.assertIn(f"assets/{namespace}/models/item/{name}.json", models)
+        for kind, ticks in (("smelting", 200), ("blasting", 100)):
+            recipe = load(f"serverfixes/recipes/copper_nugget_from_{kind}_equipment.json")
+            self.assertEqual(recipe["type"], f"minecraft:{kind}")
+            self.assertEqual(recipe["ingredient"], {"tag": "serverfixes:copper_equipment"})
+            self.assertEqual(recipe["result"], "minecraft:copper_nugget")
+            self.assertEqual(recipe["experience"], 0.1)
+            self.assertEqual(recipe["cookingtime"], ticks)
+
     def test_mutant_more_trader_map_disabled(self):
         tag = load("mutantmore/tags/worldgen/structure/on_suspicious_entrance_maps.json")
         self.assertEqual(tag, {"replace": True, "values": []})

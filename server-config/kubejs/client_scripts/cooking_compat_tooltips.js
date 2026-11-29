@@ -8,6 +8,6 @@ ItemEvents.tooltip(event => {
   event.add(["farmersrespite:strong_apple_cider", "farmersrespite:strong_black_tea", "farmersrespite:strong_coffee", "farmersrespite:strong_gamblers_tea", "farmersrespite:strong_green_tea", "farmersrespite:strong_hot_cocoa", "farmersrespite:strong_melon_juice", "farmersrespite:strong_purulent_tea", "farmersrespite:strong_rose_hip_tea", "farmersrespite:strong_yellow_tea"], Text.gold('Honey-strengthened: extra saturation and 10 minutes of Liquid Nourishment (75% less exhaustion).'))
   event.add(['doggytalents:rice_bowl', 'doggytalents:natto_rice'], Text.gray('Compatible with Doggy Talents food bowls; feeding returns the bowl.'))
   event.add(['abnormals_delight:chocolate_cake_slice', 'abnormals_delight:banana_cake_slice'], Text.gray('Without Neapolitan: combine a cake slice with cocoa or a banana. Full cakes require Neapolitan.'))
-  event.add('#cravings:regular_food', Text.gray('Pot/kettle/skillet: successful servings reward 2.5 XP levels.'))
-  event.add('#cravings:big_meal', Text.gray('Cooking rewards 2.5 XP levels per serving; fresh feast placement rewards 5 levels.'))
+  event.add('#cravings:regular_food', Text.gray('Pot/kettle/skillet: successful servings reward 0.35 XP points.'))
+  event.add('#cravings:big_meal', Text.gray('Cooking rewards 0.70 XP points per serving or fresh feast placement.'))
 })
