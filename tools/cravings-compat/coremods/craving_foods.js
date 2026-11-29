@@ -49,13 +49,20 @@ function initializeCoreMod() {
 
   function addHelpers(node) {
     var food = newMethod('serverfixes$isFood', '(L' + item + ';)Z');
-    // Only audited meals participate: vanilla isEdible also accepts excluded raw ingredients.
+    // Only audited meals and audited raw meats participate: vanilla isEdible also accepts ingredients.
+    // Raw items are absent from every meal category, so they can satisfy only the native Raw craving.
+    var meal = new LabelNode();
     food.instructions.add(new TypeInsnNode(O.NEW, stack));
     food.instructions.add(new InsnNode(O.DUP));
     food.instructions.add(new VarInsnNode(O.ALOAD, 0));
     call(food.instructions, O.INVOKESPECIAL, stack, '<init>', '(Lnet/minecraft/world/level/ItemLike;)V');
     food.instructions.add(new VarInsnNode(O.ASTORE, 1));
     tagTest(food.instructions, 1, 'foods');
+    food.instructions.add(new JumpInsnNode(O.IFNE, meal));
+    tagTest(food.instructions, 1, 'raw');
+    food.instructions.add(new InsnNode(O.IRETURN));
+    food.instructions.add(meal);
+    food.instructions.add(new InsnNode(O.ICONST_1));
     food.instructions.add(new InsnNode(O.IRETURN));
     node.methods.add(food);
 

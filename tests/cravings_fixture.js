@@ -68,6 +68,8 @@ const items = {
   'new_mod:untagged_haunch': food(4, true),
   'butchersdelightfoods:coockedbeeftenderloin': food(8, true),
   'butchersdelightfoods:beeftenderloin': food(5),
+  'new_mod:rotten_meat': food(4, true),
+  'alexsmobs:fish_oil': food(1),
   'minecraft:potion': null,
   'new_mod:warped_potion': null,
   'minecraft:cake': null,
@@ -155,6 +157,8 @@ const excluded = ['minecraft:stone', 'minecraft:potion', 'new_mod:warped_potion'
   'farmersdelight:cod_slice', 'new_mod:raw_trout', 'farmersrespite:green_tea_leaves',
   'farmersdelight:tomato_sauce', 'create:wheat_flour', 'new_mod:cookie_dough',
   'new_mod:uncooked_chicken_stew', 'new_mod:inedible_candy', 'new_mod:raw_tagged_fillet',
+  'new_mod:untagged_haunch', 'butchersdelightfoods:beeftenderloin', 'new_mod:rotten_meat', 'alexsmobs:fish_oil'];
+const raw = ['minecraft:cod', 'farmersdelight:cod_slice', 'new_mod:raw_trout', 'new_mod:raw_tagged_fillet',
   'new_mod:untagged_haunch', 'butchersdelightfoods:beeftenderloin'];
 const edible = Object.keys(items).filter(id => !excluded.includes(id));
 assert.deepEqual([...tags['cravings:foods']].sort(), edible.sort());
@@ -174,9 +178,10 @@ for (const id of edible) {
 assert.ok(tags['cravings:gross'].includes('new_mod:spider_stew'));
 assert.ok(tags['cravings:fancy'].includes('new_mod:golden_truffle_platter'));
 assert.ok(tags['cravings:sweet'].includes('new_mod:chocolate_pudding'));
-assert.equal(tags['cravings:raw'].length, 0);
+assert.deepEqual([...tags['cravings:raw']].sort(), [...raw].sort(), 'Raw meat and fish satisfy only the Raw craving');
 for (const id of excluded) {
-  assert.ok(!Object.values(tags).some(values => values.includes(id)), id + ' must have no craving tags');
+  assert.ok(!Object.entries(tags).some(([tag, values]) => values.includes(id) &&
+    !(tag === 'cravings:raw' && raw.includes(id))), id + ' must have no meal craving tags');
 }
 for (const id of ['farmersrespite:green_tea_cookie', 'farmersrespite:coffee_cake_slice',
   'abnormals_delight:cherry_cream_soda', 'mekanismdelight:singular_shake', 'new_mod:donut']) {
@@ -211,8 +216,14 @@ reload();
 tags['cravings:simple_food'].push('minecraft:cooked_cod');
 assert.throws(loaded, /coverage validation failed/);
 reload();
-tags['cravings:raw'].push('minecraft:cod');
-assert.throws(loaded, /coverage validation failed/);
+tags['cravings:raw'].push('minecraft:cooked_cod');
+assert.throws(loaded, /cooked_cod \(raw tag mismatch\), minecraft:cooked_cod \(raw item in a meal tag\)/);
+reload();
+tags['cravings:raw'] = tags['cravings:raw'].filter(id => id !== 'butchersdelightfoods:beeftenderloin');
+assert.throws(loaded, /beeftenderloin \(raw tag mismatch\)/);
+reload();
+tags['cravings:raw'] = [];
+assert.throws(loaded, /empty raw registry/);
 reload();
 tags['cravings:foods'] = [];
 assert.throws(loaded, /empty food registry/);
@@ -247,7 +258,9 @@ offhand = stacks['supplementaries:candy'];
 tick();
 assert.equal(chimes.length, 4, 'Offhand matching food must ring');
 craving = 'Raw';
-assert.equal(hover('minecraft:cod').length, 0, 'Raw ingredients must not match a craving');
+assert.equal(hover('minecraft:cod').length, 1, 'Raw meat matches the Raw craving without a duration line');
+assert.equal(hover('farmersdelight:tomato_sauce').length, 0, 'Non-meat ingredients must not match Raw');
+assert.equal(hover('minecraft:cooked_cod').length, 0, 'Meals must not match Raw');
 context.Client.player = null;
 tick();
 assert.equal(hover('minecraft:cod').length, 0, 'Disconnected and menu tooltips must not ring');

@@ -26,6 +26,8 @@ class InventoryCarcassCompatTest(unittest.TestCase):
             self.assertEqual(dependencies["butchersdelight"]["versionRange"], "[1.20.12.1.0]")
             self.assertEqual(dependencies["betterinventory"]["versionRange"], "[2.1.0]")
             self.assertEqual(dependencies["carryon"]["versionRange"], "[2.1.2.7]")
+            self.assertEqual(dependencies["cold_sweat"]["versionRange"], "[2.4.5]")
+            self.assertTrue(dependencies["cold_sweat"]["mandatory"])
             self.assertEqual(json.loads(jar.read("pack.mcmeta"))["pack"]["pack_format"], 15)
             for folder in ("META-INF", "coremods"):
                 for path in (SOURCE / folder).rglob("*"):
@@ -37,8 +39,9 @@ class InventoryCarcassCompatTest(unittest.TestCase):
             for path in tags:
                 self.assertEqual(jar.read(path.relative_to(pack).as_posix()), path.read_bytes(),
                                  "Singleplayer must receive every carcass knife/cleaver tag from the mirrored JAR")
-            helper = jar.read("net/serverfixes/inventory/CarryOnPermissionProbeEvent.class")
-            self.assertEqual(struct.unpack(">H", helper[6:8])[0], 61, "Helper must run on Java 17")
+            for name in ("CarryOnPermissionProbeEvent", "ButcherDrops"):
+                helper = jar.read(f"net/serverfixes/inventory/{name}.class")
+                self.assertEqual(struct.unpack(">H", helper[6:8])[0], 61, "Helper must run on Java 17")
             self.assertFalse(any(n.startswith(("net/minecraft/", "net/minecraftforge/")) for n in jar.namelist()))
         self.assertEqual(
             (ROOT / "server-config" / SCRIPT).read_bytes(),
@@ -175,6 +178,23 @@ for(const knives of Object.values(resolved)){
                                  str(ROOT), minecraft], cwd=ROOT, capture_output=True, text=True)
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
         self.assertIn("serialized migration passed", result.stdout)
+
+    def test_cold_sweat_butchery_drops_target_installed_items(self):
+        with ZipFile(ROOT / "mods/ColdSweat-2.4.5.jar") as jar:
+            self.assertIn('modId="cold_sweat"', jar.read("META-INF/mods.toml").decode())
+            for item in ("goat_fur", "hoglin_hide"):
+                jar.getinfo(f"assets/cold_sweat/models/item/{item}.json")
+        classpath = os.environ.get("INVENTORY_CARCASS_TEST_CLASSPATH")
+        if not classpath:
+            self.skipTest("Set INVENTORY_CARCASS_TEST_CLASSPATH to Nashorn and ASM JARs")
+        minecraft = os.environ.get("MINECRAFT_SRG_JAR")
+        result = subprocess.run(
+            ["java", "-cp", classpath, str(SOURCE / "ButcherDropsTest.java"), str(ROOT),
+             *([minecraft] if minecraft else [])],
+            cwd=ROOT, capture_output=True, text=True,
+        )
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertIn("butchery drops passed", result.stdout)
 
 
 if __name__ == "__main__":

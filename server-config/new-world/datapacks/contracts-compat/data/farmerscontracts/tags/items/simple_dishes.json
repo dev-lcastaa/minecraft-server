@@ -1,0 +1,245 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "abnormals_delight:cooked_duck_fillet",
+      "required": false
+    },
+    {
+      "id": "abnormals_delight:cooked_perch_slice",
+      "required": false
+    },
+    {
+      "id": "abnormals_delight:cooked_pike_slice",
+      "required": false
+    },
+    {
+      "id": "abnormals_delight:cooked_venison_shanks",
+      "required": false
+    },
+    {
+      "id": "abnormals_delight:maple_glazed_bacon",
+      "required": false
+    },
+    {
+      "id": "alexsdelight:cooked_bison",
+      "required": false
+    },
+    {
+      "id": "alexsdelight:cooked_bunfungus",
+      "required": false
+    },
+    {
+      "id": "alexsdelight:cooked_bunfungus_drumstick",
+      "required": false
+    },
+    {
+      "id": "alexsdelight:cooked_catfish_slice",
+      "required": false
+    },
+    {
+      "id": "alexsdelight:cooked_centipede_leg",
+      "required": false
+    },
+    {
+      "id": "alexsdelight:cooked_kangaroo_shank",
+      "required": false
+    },
+    {
+      "id": "alexsdelight:cooked_loose_moose_rib",
+      "required": false
+    },
+    {
+      "id": "alexsdelight:maggot_salad",
+      "required": false
+    },
+    {
+      "id": "butchersdelightfoods:coockedbeeftenderloin",
+      "required": false
+    },
+    {
+      "id": "butchersdelightfoods:cooked_goat_loin",
+      "required": false
+    },
+    {
+      "id": "butchersdelightfoods:cooked_goat_rack",
+      "required": false
+    },
+    {
+      "id": "butchersdelightfoods:cooked_goat_shank",
+      "required": false
+    },
+    {
+      "id": "butchersdelightfoods:cooked_ham",
+      "required": false
+    },
+    {
+      "id": "butchersdelightfoods:cooked_leg_cow",
+      "required": false
+    },
+    {
+      "id": "butchersdelightfoods:cooked_llama_leg",
+      "required": false
+    },
+    {
+      "id": "butchersdelightfoods:cooked_llama_loin",
+      "required": false
+    },
+    {
+      "id": "butchersdelightfoods:cooked_llama_ribs",
+      "required": false
+    },
+    {
+      "id": "butchersdelightfoods:cooked_sheeploin",
+      "required": false
+    },
+    {
+      "id": "butchersdelightfoods:cookedbeefribs",
+      "required": false
+    },
+    {
+      "id": "butchersdelightfoods:cookedporkloin",
+      "required": false
+    },
+    {
+      "id": "butchersdelightfoods:cookedporkribs",
+      "required": false
+    },
+    {
+      "id": "butchersdelightfoods:cookedsheeprack",
+      "required": false
+    },
+    {
+      "id": "butchersdelightfoods:cookedsheepshank",
+      "required": false
+    },
+    {
+      "id": "delightful:cactus_steak",
+      "required": false
+    },
+    {
+      "id": "delightful:cooked_goat",
+      "required": false
+    },
+    {
+      "id": "delightful:cooked_venison_chops",
+      "required": false
+    },
+    {
+      "id": "dungeonsdelight:bubblegunk",
+      "required": false
+    },
+    {
+      "id": "dungeonsdelight:cooked_sniffer_shank",
+      "required": false
+    },
+    {
+      "id": "dungeonsdelight:cooked_snifferwurst",
+      "required": false
+    },
+    {
+      "id": "dungeonsdelight:fried_bug_chops",
+      "required": false
+    },
+    {
+      "id": "dungeonsdelight:fried_ghast_calamari",
+      "required": false
+    },
+    {
+      "id": "dungeonsdelight:smoked_spider_meat",
+      "required": false
+    },
+    {
+      "id": "dungeonsdelight:torchberry_raisins",
+      "required": false
+    },
+    {
+      "id": "farmersdelight:cooked_bacon",
+      "required": false
+    },
+    {
+      "id": "farmersdelight:cooked_chicken_cuts",
+      "required": false
+    },
+    {
+      "id": "farmersdelight:cooked_cod_slice",
+      "required": false
+    },
+    {
+      "id": "farmersdelight:cooked_mutton_chops",
+      "required": false
+    },
+    {
+      "id": "farmersdelight:cooked_salmon_slice",
+      "required": false
+    },
+    {
+      "id": "farmersdelight:nether_salad",
+      "required": false
+    },
+    {
+      "id": "miners_delight:baked_cave_carrot",
+      "required": false
+    },
+    {
+      "id": "miners_delight:baked_spider_leg",
+      "required": false
+    },
+    {
+      "id": "miners_delight:baked_squid",
+      "required": false
+    },
+    {
+      "id": "miners_delight:baked_tentacles",
+      "required": false
+    },
+    {
+      "id": "miners_delight:cooked_arthropod",
+      "required": false
+    },
+    {
+      "id": "miners_delight:smoked_bat_wing",
+      "required": false
+    },
+    {
+      "id": "mynethersdelight:blue_tenderloin_steak",
+      "required": false
+    },
+    {
+      "id": "mynethersdelight:cooked_loin",
+      "required": false
+    },
+    {
+      "id": "mynethersdelight:ghast_salad",
+      "required": false
+    },
+    {
+      "id": "mynethersdelight:hot_wings_bucket",
+      "required": false
+    },
+    {
+      "id": "mynethersdelight:slices_of_bread",
+      "required": false
+    },
+    {
+      "id": "oceanic_delight:caesar_salad",
+      "required": false
+    },
+    {
+      "id": "oceanic_delight:grilled_squid_tentacles",
+      "required": false
+    },
+    {
+      "id": "oceanic_delight:potato_salad",
+      "required": false
+    },
+    {
+      "id": "oceanic_delight:sea_salad",
+      "required": false
+    },
+    {
+      "id": "oceanic_delight:squid_salad",
+      "required": false
+    }
+  ]
+}

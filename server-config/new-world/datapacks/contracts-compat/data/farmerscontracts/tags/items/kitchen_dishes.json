@@ -1,0 +1,253 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "alexsdelight:bison_burger",
+      "required": false
+    },
+    {
+      "id": "alexsdelight:bison_patty",
+      "required": false
+    },
+    {
+      "id": "alexsdelight:bunfungus_sandwich",
+      "required": false
+    },
+    {
+      "id": "alexsdelight:gongylidia_bruschetta",
+      "required": false
+    },
+    {
+      "id": "dungeonsdelight:blazing_blood_sausage",
+      "required": false
+    },
+    {
+      "id": "dungeonsdelight:chicken_jockey_sandwich",
+      "required": false
+    },
+    {
+      "id": "dungeonsdelight:devilish_eggs",
+      "required": false
+    },
+    {
+      "id": "dungeonsdelight:ghast_roll",
+      "required": false
+    },
+    {
+      "id": "dungeonsdelight:malicious_sandwich",
+      "required": false
+    },
+    {
+      "id": "dungeonsdelight:maze_roll",
+      "required": false
+    },
+    {
+      "id": "dungeonsdelight:monster_burger",
+      "required": false
+    },
+    {
+      "id": "dungeonsdelight:sculk_dogapple",
+      "required": false
+    },
+    {
+      "id": "dungeonsdelight:slime_bar",
+      "required": false
+    },
+    {
+      "id": "dungeonsdelight:soaked_skewer",
+      "required": false
+    },
+    {
+      "id": "dungeonsdelight:soft_serve_sniffer_egg",
+      "required": false
+    },
+    {
+      "id": "endersdelight:crawling_sandwich",
+      "required": false
+    },
+    {
+      "id": "endersdelight:crispy_skewer",
+      "required": false
+    },
+    {
+      "id": "endersdelight:steak_fries",
+      "required": false
+    },
+    {
+      "id": "farmersdelight:beef_patty",
+      "required": false
+    },
+    {
+      "id": "farmersdelight:fried_egg",
+      "required": false
+    },
+    {
+      "id": "festive_delight:salmon_verrines",
+      "required": false
+    },
+    {
+      "id": "festive_delight:spring_rolls",
+      "required": false
+    },
+    {
+      "id": "mekanismdelight:plutonium_hamburger",
+      "required": false
+    },
+    {
+      "id": "mekanismdelight:polonium_hamburger",
+      "required": false
+    },
+    {
+      "id": "mekanismdelight:salted_rice_ball",
+      "required": false
+    },
+    {
+      "id": "mekanismdelight:sawdust_hamburger",
+      "required": false
+    },
+    {
+      "id": "miners_delight:bat_rolls",
+      "required": false
+    },
+    {
+      "id": "miners_delight:cave_hamburger",
+      "required": false
+    },
+    {
+      "id": "miners_delight:crunchy_bar",
+      "required": false
+    },
+    {
+      "id": "miners_delight:golden_nutritional_bar",
+      "required": false
+    },
+    {
+      "id": "miners_delight:improvised_barbecue_stick",
+      "required": false
+    },
+    {
+      "id": "miners_delight:insect_sandwich",
+      "required": false
+    },
+    {
+      "id": "miners_delight:insect_wrap",
+      "required": false
+    },
+    {
+      "id": "miners_delight:squid_sandwich",
+      "required": false
+    },
+    {
+      "id": "miners_delight:takoyaki",
+      "required": false
+    },
+    {
+      "id": "miners_delight:tentacles_on_a_stick",
+      "required": false
+    },
+    {
+      "id": "miners_delight:vegan_hamburger",
+      "required": false
+    },
+    {
+      "id": "miners_delight:vegan_patty",
+      "required": false
+    },
+    {
+      "id": "miners_delight:vegan_wrap",
+      "required": false
+    },
+    {
+      "id": "miners_delight:weird_caviar",
+      "required": false
+    },
+    {
+      "id": "mynethersdelight:boiled_egg",
+      "required": false
+    },
+    {
+      "id": "mynethersdelight:burnt_roll",
+      "required": false
+    },
+    {
+      "id": "mynethersdelight:deviled_egg",
+      "required": false
+    },
+    {
+      "id": "mynethersdelight:fries_ghasta",
+      "required": false
+    },
+    {
+      "id": "mynethersdelight:giant_takoyaki",
+      "required": false
+    },
+    {
+      "id": "mynethersdelight:golden_egg",
+      "required": false
+    },
+    {
+      "id": "mynethersdelight:hotdog",
+      "required": false
+    },
+    {
+      "id": "mynethersdelight:hotdog_with_mixed_salad",
+      "required": false
+    },
+    {
+      "id": "mynethersdelight:hotdog_with_nether_salad",
+      "required": false
+    },
+    {
+      "id": "mynethersdelight:nether_burger",
+      "required": false
+    },
+    {
+      "id": "mynethersdelight:red_loin_on_a_stick",
+      "required": false
+    },
+    {
+      "id": "mynethersdelight:sausage_and_potatoes",
+      "required": false
+    },
+    {
+      "id": "mynethersdelight:scotch_eggs",
+      "required": false
+    },
+    {
+      "id": "mynethersdelight:spicy_cotton",
+      "required": false
+    },
+    {
+      "id": "mynethersdelight:spicy_skewer",
+      "required": false
+    },
+    {
+      "id": "oceanic_delight:fish_egg_roll",
+      "required": false
+    },
+    {
+      "id": "oceanic_delight:sea_pickle_roll",
+      "required": false
+    },
+    {
+      "id": "oceanic_delight:seafood_skewer",
+      "required": false
+    },
+    {
+      "id": "oceanic_delight:shrimp_chips",
+      "required": false
+    },
+    {
+      "id": "oceanic_delight:shrimp_roll",
+      "required": false
+    },
+    {
+      "id": "oceanic_delight:squid_and_pickles",
+      "required": false
+    },
+    {
+      "id": "oceanic_delight:takoyaki",
+      "required": false
+    }
+  ]
+}

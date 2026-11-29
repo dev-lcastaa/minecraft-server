@@ -1,0 +1,87 @@
+{
+  "content": {
+    "fisherman_obj_any_boat": {
+      "amount": {
+        "max": 4,
+        "min": 1
+      },
+      "content": "minecraft:boats",
+      "type": "item_tag",
+      "unitWorth": 450
+    },
+    "fisherman_obj_barrel": {
+      "amount": {
+        "max": 6,
+        "min": 1
+      },
+      "content": "minecraft:barrel",
+      "type": "item",
+      "unitWorth": 250
+    },
+    "fisherman_obj_catch_ench_book": {
+      "amount": {
+        "max": 3,
+        "min": 1
+      },
+      "conditions": {
+        "item": {
+          "items": [
+            "minecraft:enchanted_book"
+          ]
+        }
+      },
+      "content": "minecraft:fishing_rod_hooked",
+      "timeMult": 2,
+      "type": "criteria",
+      "unitWorth": 350
+    },
+    "fisherman_obj_coal": {
+      "amount": {
+        "max": 16,
+        "min": 3
+      },
+      "content": "minecraft:coal",
+      "type": "item",
+      "unitWorth": 100
+    },
+    "fisherman_obj_naut_shell": {
+      "amount": {
+        "max": 1,
+        "min": 1
+      },
+      "content": "minecraft:nautilus_shell",
+      "rarity": "EPIC",
+      "type": "item",
+      "unitWorth": 1100.0
+    },
+    "fisherman_obj_oak_boat": {
+      "amount": {
+        "max": 2,
+        "min": 1
+      },
+      "content": "minecraft:oak_boat",
+      "rarity": "EPIC",
+      "type": "item",
+      "unitWorth": 800.0
+    },
+    "fisherman_obj_pufferfish": {
+      "amount": {
+        "max": 4,
+        "min": 1
+      },
+      "content": "minecraft:pufferfish",
+      "type": "item",
+      "unitWorth": 250,
+      "weightMult": 1.5
+    },
+    "fisherman_obj_string": {
+      "amount": {
+        "max": 32,
+        "min": 4
+      },
+      "content": "minecraft:string",
+      "type": "item",
+      "unitWorth": 50
+    }
+  }
+}

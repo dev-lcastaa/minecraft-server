@@ -1,0 +1,217 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "abnormals_delight:escargot",
+      "required": false
+    },
+    {
+      "id": "abnormals_delight:slabdish",
+      "required": false
+    },
+    {
+      "id": "alexsdelight:acacia_blossom_soup",
+      "required": false
+    },
+    {
+      "id": "alexsdelight:kangaroo_pasta",
+      "required": false
+    },
+    {
+      "id": "alexsdelight:kangaroo_stew",
+      "required": false
+    },
+    {
+      "id": "alexsdelight:lobster_pasta",
+      "required": false
+    },
+    {
+      "id": "dungeonsdelight:bloated_baked_potato",
+      "required": false
+    },
+    {
+      "id": "dungeonsdelight:chloropasta",
+      "required": false
+    },
+    {
+      "id": "dungeonsdelight:meef_wellington",
+      "required": false
+    },
+    {
+      "id": "dungeonsdelight:rubaboo",
+      "required": false
+    },
+    {
+      "id": "dungeonsdelight:slime_noodles",
+      "required": false
+    },
+    {
+      "id": "dungeonsdelight:snuffledog",
+      "required": false
+    },
+    {
+      "id": "dungeonsdelight:spider_tanghulu",
+      "required": false
+    },
+    {
+      "id": "dungeonsdelight:terrine_loaf",
+      "required": false
+    },
+    {
+      "id": "dungeonsdelight:tower_boreito",
+      "required": false
+    },
+    {
+      "id": "endersdelight:amberveil_stew",
+      "required": false
+    },
+    {
+      "id": "endersdelight:amberveiled_curry",
+      "required": false
+    },
+    {
+      "id": "endersdelight:chicken_curry",
+      "required": false
+    },
+    {
+      "id": "endersdelight:chorus_stew",
+      "required": false
+    },
+    {
+      "id": "endersdelight:ender_paella",
+      "required": false
+    },
+    {
+      "id": "endersdelight:endermite_stew",
+      "required": false
+    },
+    {
+      "id": "endersdelight:pearl_pasta",
+      "required": false
+    },
+    {
+      "id": "endersdelight:stuffed_shulker",
+      "required": false
+    },
+    {
+      "id": "endersdelight:twisted_cereal",
+      "required": false
+    },
+    {
+      "id": "endersdelight:veil_of_flames_risotto",
+      "required": false
+    },
+    {
+      "id": "farmersrespite:blazing_chili",
+      "required": false
+    },
+    {
+      "id": "farmersrespite:tea_curry",
+      "required": false
+    },
+    {
+      "id": "festive_delight:longevity_noodle",
+      "required": false
+    },
+    {
+      "id": "mekanismdelight:antimatter_stew",
+      "required": false
+    },
+    {
+      "id": "mekanismdelight:robit_stew",
+      "required": false
+    },
+    {
+      "id": "mynethersdelight:breakfast_sampler",
+      "required": false
+    },
+    {
+      "id": "mynethersdelight:chilidog",
+      "required": false
+    },
+    {
+      "id": "mynethersdelight:crimson_stroganoff",
+      "required": false
+    },
+    {
+      "id": "mynethersdelight:egg_soup",
+      "required": false
+    },
+    {
+      "id": "mynethersdelight:fried_hoglin_chop",
+      "required": false
+    },
+    {
+      "id": "mynethersdelight:hot_wings",
+      "required": false
+    },
+    {
+      "id": "mynethersdelight:roasted_sausage",
+      "required": false
+    },
+    {
+      "id": "mynethersdelight:rock_soup",
+      "required": false
+    },
+    {
+      "id": "mynethersdelight:spicy_curry",
+      "required": false
+    },
+    {
+      "id": "mynethersdelight:spicy_hoglin_stew",
+      "required": false
+    },
+    {
+      "id": "mynethersdelight:spicy_noodle_soup",
+      "required": false
+    },
+    {
+      "id": "mynethersdelight:strider_stew",
+      "required": false
+    },
+    {
+      "id": "mynethersdelight:strider_with_grilled_fungus",
+      "required": false
+    },
+    {
+      "id": "mynethersdelight:stuffed_pepper",
+      "required": false
+    },
+    {
+      "id": "mynethersdelight:twisted_ghasta",
+      "required": false
+    },
+    {
+      "id": "oceanic_delight:fish_egg_noodle_soup",
+      "required": false
+    },
+    {
+      "id": "oceanic_delight:fried_shrimp",
+      "required": false
+    },
+    {
+      "id": "oceanic_delight:globular_rice",
+      "required": false
+    },
+    {
+      "id": "oceanic_delight:glow_squid_stew",
+      "required": false
+    },
+    {
+      "id": "oceanic_delight:pasta_with_eyeball",
+      "required": false
+    },
+    {
+      "id": "oceanic_delight:shrimp_rice",
+      "required": false
+    },
+    {
+      "id": "oceanic_delight:shrimp_stew",
+      "required": false
+    },
+    {
+      "id": "oceanic_delight:steamed_beef",
+      "required": false
+    }
+  ]
+}

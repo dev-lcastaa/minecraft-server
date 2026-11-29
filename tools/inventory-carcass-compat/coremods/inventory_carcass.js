@@ -221,5 +221,88 @@ function initializeCoreMod() {
       }
     };
   });
+  var blocks = 'net/mcreator/butchersdelight/init/ButchersdelightModBlocks';
+  var executeDesc = '(Lnet/minecraftforge/eventbus/api/Event;Lnet/minecraft/world/level/LevelAccessor;DDDLnet/minecraft/world/entity/Entity;)V';
+  // Spawns one Cold Sweat item at the native drop position (procedure locals: world=1, x=2, y=4, z=6).
+  function coldSweatDrop(id, offset) {
+    var patch = new InsnList();
+    patch.add(new VarInsnNode(O.ALOAD, 1));
+    patch.add(new VarInsnNode(O.DLOAD, 2));
+    patch.add(new VarInsnNode(O.DLOAD, 4));
+    patch.add(new InsnNode(O.DCONST_1));
+    patch.add(new InsnNode(offset));
+    patch.add(new VarInsnNode(O.DLOAD, 6));
+    patch.add(new LdcInsnNode(id));
+    patch.add(new MethodInsnNode(O.INVOKESTATIC, 'net/serverfixes/inventory/ButcherDrops', 'drop',
+      '(Lnet/minecraft/world/level/LevelAccessor;DDDLjava/lang/String;)V', false));
+    return patch;
+  }
+  function requireUnpatched(method) {
+    for (var node = method.instructions.getFirst(); node !== null; node = node.getNext()) {
+      if (node instanceof MethodInsnNode && node.owner === 'net/serverfixes/inventory/ButcherDrops') {
+        throw new Error('Butchers Delight drop procedure already patched');
+      }
+    }
+  }
+  function isBlock(node, name) {
+    return node instanceof FieldInsnNode && node.getOpcode() === O.GETSTATIC && node.owner === blocks && node.name === name;
+  }
+  result.rack_goat_fur = {
+    target: {type: 'METHOD', class: 'net.mcreator.butchersdelight.procedures.ProRackProcedure',
+      methodName: 'execute', methodDesc: executeDesc},
+    transformer: function(method) {
+      requireUnpatched(method);
+      var shears = ASMAPI.mapField('f_42574_'), spawn = ASMAPI.mapMethod('m_7967_');
+      var starts = [];
+      for (var node = method.instructions.getFirst(); node !== null; node = node.getNext()) {
+        if (!isBlock(node, 'RACKGOAT')) continue;
+        for (var next = node.getNext(); next !== null; next = next.getNext()) {
+          if (next instanceof FieldInsnNode && next.owner === blocks) break;
+          if (next instanceof FieldInsnNode && next.owner === 'net/minecraft/world/item/Items' && next.name === shears) {
+            starts.push(node);
+            break;
+          }
+        }
+      }
+      if (starts.length !== 1) throw new Error('Butchers Delight goat rack shearing changed: ' + starts.length);
+      var spawns = [];
+      for (var cursor = starts[0].getNext(); cursor !== null && !isBlock(cursor, 'RACKHOGLIN'); cursor = cursor.getNext()) {
+        if (cursor instanceof MethodInsnNode && cursor.name === spawn) spawns.push(cursor);
+      }
+      var last = spawns[spawns.length - 1];
+      if (spawns.length !== 5 || last.getNext().getOpcode() !== O.POP) {
+        throw new Error('Butchers Delight goat rack drops changed: ' + spawns.length);
+      }
+      method.instructions.insert(last.getNext(), coldSweatDrop('cold_sweat:goat_fur', O.DADD));
+      method.maxStack = Math.max(method.maxStack, 8);
+      return method;
+    }
+  };
+  result.hoglin_hide = {
+    target: {type: 'METHOD', class: 'net.mcreator.butchersdelight.procedures.ProhookedhoglinProcedure',
+      methodName: 'execute', methodDesc: executeDesc},
+    transformer: function(method) {
+      requireUnpatched(method);
+      var anchors = [];
+      for (var node = method.instructions.getFirst(); node !== null; node = node.getNext()) {
+        if (!(node instanceof LdcInsnNode) || String(node.cst).indexOf('nethersdelight:hoglin_hide') < 0) continue;
+        var check = node.getPrevious();
+        while (check !== null && !(check instanceof LdcInsnNode && String(check.cst) === 'nethersdelight')) {
+          check = check.getPrevious();
+        }
+        var modList = check === null ? null : check.getPrevious();
+        if (!(modList instanceof MethodInsnNode) || modList.owner !== 'net/minecraftforge/fml/ModList' ||
+            modList.name !== 'get') throw new Error('Butchers Delight hoglin hide branch changed');
+        anchors.push(modList);
+      }
+      // Dead hoglin block knife completion and final hooked hoglin stage each own one native hide drop.
+      if (anchors.length !== 2) throw new Error('Butchers Delight hoglin hide drops changed: ' + anchors.length);
+      anchors.forEach(function(anchor) {
+        method.instructions.insertBefore(anchor, coldSweatDrop('cold_sweat:hoglin_hide', O.DSUB));
+      });
+      method.maxStack = Math.max(method.maxStack, 8);
+      return method;
+    }
+  };
   return result;
 }

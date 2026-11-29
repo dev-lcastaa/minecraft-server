@@ -223,6 +223,23 @@ As selected, this overlay adds no dependency mods or alternative full
 cakes/soda: full cakes require Neapolitan, and Cherry Cream Soda is a later
 Minecraft 1.21.1 feature absent from the installed Abnormals Delight version.
 
+## Contracts & Feasts, Bountiful and Butcher's Delight
+
+Install `mods/farmerscontracts-1.0.3-forge-1.20.1.jar` and
+`mods/contracts-compat-1.20.1-1.0.0.jar`, plus the updated
+`bounty-backport-compat`, `cravings-compat` and `inventory-carcass-compat`
+JARs and `kubejs/server_scripts/craving_foods.js`. Restart Minecraft.
+
+- Village contract boards request prepared foods and drinks from all Delight
+  addons. Rewards favour emeralds; contract XP is reduced because cooking
+  already awards XP.
+- Bountiful no longer asks for food, so it does not overlap contract boards.
+- Raw meat and fish (including all Butcher's Delight cuts) satisfy Raw
+  cravings only.
+- Finishing a hoglin carcass drops a Cold Sweat hoglin hide; finishing goat
+  hide shearing on the leather rack drops Cold Sweat goat fur
+  (Cold Sweat 2.4.5 is required).
+
 ## Lunch basket food compatibility
 
 `mods/lunch-basket-compat-1.20.1-1.0.0.jar` must be installed on clients as well

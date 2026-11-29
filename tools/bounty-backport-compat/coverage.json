@@ -37910,10 +37910,10 @@
       "unclassified_exclusions": 344,
       "uncovered_graph_proven_mod_candidates": 2563
     },
-    "candidate_items": 14258,
+    "candidate_items": 14261,
     "covered_proven_candidates": 3425,
     "exclusion_categories": {
-      "BLOCK_ENTITY": 388,
+      "BLOCK_ENTITY": 390,
       "CARCASS_OR_BUTCHERY_STATION": 89,
       "CONFIG_DISABLED": 424,
       "CONTAINER_OR_CONFIGURED_BLOCK": 488,
@@ -37921,7 +37921,7 @@
       "INACTIVE_OR_UNRESOLVED_CONDITION": 340,
       "NBT_VARIANT_OR_UNIQUE": 13,
       "NO_INSTALLED_REGISTRATION_WITNESS": 1500,
-      "NO_SUPPORTED_ACQUISITION_EVIDENCE": 2657,
+      "NO_SUPPORTED_ACQUISITION_EVIDENCE": 2658,
       "PRIVATE_FLUID_VEHICLE": 4,
       "PRIVATE_PROCESS_INTERMEDIATE": 4,
       "REQUIRES_NBT_STATE": 7,
@@ -37933,11 +37933,11 @@
       "UNPROVEN_INPUT_OR_SERIALIZER": 822,
       "UNPROVEN_LOOT_REACHABILITY_OR_STATE": 430
     },
-    "explicitly_excluded_proven_candidates": 3505,
+    "explicitly_excluded_proven_candidates": 3507,
     "non_item_recipe_outputs": 438,
-    "proven_candidates": 6930,
+    "proven_candidates": 6932,
     "proven_exclusion_categories": {
-      "BLOCK_ENTITY": 189,
+      "BLOCK_ENTITY": 191,
       "CARCASS_OR_BUTCHERY_STATION": 3,
       "CONFIG_DISABLED": 167,
       "CONTAINER_OR_CONFIGURED_BLOCK": 265,
@@ -170891,6 +170891,58 @@
       {
         "kind": "item_model",
         "source": "fangs_n_claws-1.20.1-1.2.4.jar!assets/fangs_n_claws/models/item/zombie_horse_spawn_egg.json"
+      }
+    ],
+    "farmerscontracts:contract_board": [
+      {
+        "functions": [],
+        "kind": "loot",
+        "source": "farmerscontracts-1.0.3-forge-1.20.1.jar!data/farmerscontracts/loot_tables/blocks/contract_board.json"
+      },
+      {
+        "active": true,
+        "fluid_or_chemical": false,
+        "kind": "recipe",
+        "nbt": false,
+        "references": [
+          "#minecraft:planks",
+          "minecraft:diamond",
+          "minecraft:paper"
+        ],
+        "source": "farmerscontracts-1.0.3-forge-1.20.1.jar!data/farmerscontracts/recipes/contract_board.json",
+        "type": "minecraft:crafting_shaped"
+      },
+      {
+        "kind": "item_model",
+        "source": "farmerscontracts-1.0.3-forge-1.20.1.jar!assets/farmerscontracts/models/item/contract_board.json"
+      }
+    ],
+    "farmerscontracts:contract_box": [
+      {
+        "functions": [],
+        "kind": "loot",
+        "source": "farmerscontracts-1.0.3-forge-1.20.1.jar!data/farmerscontracts/loot_tables/blocks/contract_box.json"
+      },
+      {
+        "active": true,
+        "fluid_or_chemical": false,
+        "kind": "recipe",
+        "nbt": false,
+        "references": [
+          "minecraft:paper"
+        ],
+        "source": "farmerscontracts-1.0.3-forge-1.20.1.jar!data/farmerscontracts/recipes/contract_box.json",
+        "type": "minecraft:crafting_shaped"
+      },
+      {
+        "kind": "item_model",
+        "source": "farmerscontracts-1.0.3-forge-1.20.1.jar!assets/farmerscontracts/models/item/contract_box.json"
+      }
+    ],
+    "farmerscontracts:contract_ticket": [
+      {
+        "kind": "item_model",
+        "source": "farmerscontracts-1.0.3-forge-1.20.1.jar!assets/farmerscontracts/models/item/contract_ticket.json"
       }
     ],
     "farmersdelight:acacia_cabinet": [
@@ -489581,6 +489633,20 @@
     "villagersplus",
     "yungscavebiomes"
   ],
+  "decree_specific_nonfood_objectives": {
+    "armorer": 174,
+    "butcher": 14,
+    "cleric": 70,
+    "farmer": 46,
+    "fisherman": 69,
+    "fletcher": 27,
+    "inventor": 61,
+    "leatherer": 32,
+    "librarian": 92,
+    "mapper": 71,
+    "shepherd": 127,
+    "toolsmith": 65
+  },
   "decrees": {
     "armorer": 167,
     "butcher": 81,
@@ -528502,6 +528568,27 @@
       "reason": "Creative/admin-only or spawn-egg content is not a survival supply objective",
       "sources": [
         "fangs_n_claws-1.20.1-1.2.4.jar!assets/fangs_n_claws/models/item/zombie_horse_spawn_egg.json"
+      ]
+    },
+    "farmerscontracts:contract_board": {
+      "code": "BLOCK_ENTITY",
+      "proven": true,
+      "reason": "Actual block superclass/interface implements block-entity state",
+      "source": "farmerscontracts-1.0.3-forge-1.20.1.jar!data/farmerscontracts/loot_tables/blocks/contract_board.json"
+    },
+    "farmerscontracts:contract_box": {
+      "code": "BLOCK_ENTITY",
+      "proven": true,
+      "reason": "Actual block superclass/interface implements block-entity state",
+      "source": "farmerscontracts-1.0.3-forge-1.20.1.jar!data/farmerscontracts/recipes/contract_box.json"
+    },
+    "farmerscontracts:contract_ticket": {
+      "code": "NO_SUPPORTED_ACQUISITION_EVIDENCE",
+      "input_references": [],
+      "proven": false,
+      "reason": "Item model exists, but no supported recipe, reachable plain-item loot or inspected native acquisition behavior proves obtainability",
+      "sources": [
+        "farmerscontracts-1.0.3-forge-1.20.1.jar!assets/farmerscontracts/models/item/contract_ticket.json"
       ]
     },
     "farmersdelight:acacia_cabinet": {
@@ -586304,10 +586391,2671 @@
       ]
     }
   },
+  "food_objective_exclusions": {
+    "ad_astra:cheese": [
+      "#forge:cheese",
+      "#forge:cheese/mild"
+    ],
+    "alexscaves:alex_meal": [
+      "FoodProperties constant ALEX_MEAL",
+      "Item class with food properties"
+    ],
+    "alexscaves:biome_treat": [
+      "FoodProperties constant BIOME_TREAT",
+      "Item class with food properties"
+    ],
+    "alexscaves:block_of_frosting": [
+      "FoodProperties constant BLOCK_OF_FROSTING"
+    ],
+    "alexscaves:cake_layer": [
+      "FoodProperties constant CAKE_LAYER"
+    ],
+    "alexscaves:candy_cane": [
+      "FoodProperties constant CANDY_CANE"
+    ],
+    "alexscaves:candy_cane_pole": [
+      "FoodProperties constant CANDY_CANE_POLE"
+    ],
+    "alexscaves:caramel": [
+      "FoodProperties constant CARAMEL"
+    ],
+    "alexscaves:caramel_apple": [
+      "FoodProperties constant CARAMEL_APPLE",
+      "reviewed edible item"
+    ],
+    "alexscaves:chocolate_ice_cream": [
+      "FoodProperties constant CHOCOLATE_ICE_CREAM"
+    ],
+    "alexscaves:chocolate_ice_cream_scoop": [
+      "dish name: ice_cream",
+      "reviewed edible item"
+    ],
+    "alexscaves:cooked_dinosaur_chop": [
+      "minecraft:smoking output"
+    ],
+    "alexscaves:cooked_lanternfish": [
+      "#forge:food/meat",
+      "dish name: cooked",
+      "minecraft:smoking output"
+    ],
+    "alexscaves:cooked_mussel": [
+      "dish name: cooked",
+      "minecraft:smoking output"
+    ],
+    "alexscaves:cooked_radgill": [
+      "#forge:food/meat",
+      "dish name: cooked",
+      "minecraft:smoking output"
+    ],
+    "alexscaves:cooked_trilocaris_tail": [
+      "dish name: cooked",
+      "minecraft:smoking output"
+    ],
+    "alexscaves:cooked_tripodfish": [
+      "#forge:food/meat",
+      "dish name: cooked",
+      "minecraft:smoking output"
+    ],
+    "alexscaves:darkened_apple": [
+      "FoodProperties constant DARKENED_APPLE",
+      "Item class with food properties"
+    ],
+    "alexscaves:deep_sea_sushi_roll": [
+      "FoodProperties constant DEEP_SEA_SUSHI_ROLL",
+      "dish name: sushi"
+    ],
+    "alexscaves:dinosaur_chop": [
+      "#alexscaves:raw_meats",
+      "minecraft:smoking input"
+    ],
+    "alexscaves:frostmint": [
+      "FoodProperties constant FROSTMINT"
+    ],
+    "alexscaves:gingerbread_crumbs": [
+      "FoodProperties constant GINGERBREAD_CRUMBS",
+      "reviewed edible item"
+    ],
+    "alexscaves:green_soylent": [
+      "reviewed edible item"
+    ],
+    "alexscaves:lanternfish": [
+      "#alexscaves:raw_meats",
+      "#forge:food/meat",
+      "FoodProperties constant LANTERNFISH",
+      "minecraft:smoking input"
+    ],
+    "alexscaves:primordial_soup": [
+      "FoodProperties constant PRIMORDIAL_SOUP",
+      "dish name: soup"
+    ],
+    "alexscaves:seething_stew": [
+      "FoodProperties constant SEETHING_STEW",
+      "dish name: stew"
+    ],
+    "alexscaves:serene_salad": [
+      "FoodProperties constant SERENE_SALAD",
+      "dish name: salad"
+    ],
+    "alexscaves:sweetberry_ice_cream_scoop": [
+      "dish name: ice_cream",
+      "reviewed edible item"
+    ],
+    "alexscaves:trilocaris_tail": [
+      "#alexscaves:raw_meats",
+      "FoodProperties constant TRILOCARIS_TAIL",
+      "minecraft:smoking input"
+    ],
+    "alexscaves:tripodfish": [
+      "#alexscaves:raw_meats",
+      "#forge:food/meat",
+      "FoodProperties constant TRIPODFISH",
+      "minecraft:smoking input"
+    ],
+    "alexscaves:vanilla_ice_cream_scoop": [
+      "dish name: ice_cream",
+      "reviewed edible item"
+    ],
+    "alexscaves:vesper_stew": [
+      "dish name: stew"
+    ],
+    "alexsdelight:cooked_catfish_slice": [
+      "FoodProperties constant COOKED_CATFISH_SLICE",
+      "dish name: cooked",
+      "minecraft:smoking output"
+    ],
+    "alexsdelight:cooked_centipede_leg": [
+      "FoodProperties constant COOKED_CENTIPEDE_LEG",
+      "dish name: cooked",
+      "minecraft:smoking output"
+    ],
+    "alexsdelight:cooked_kangaroo_shank": [
+      "#alexsdelight:cooked_kangaroo",
+      "FoodProperties constant COOKED_KANGAROO_SHANK",
+      "dish name: cooked",
+      "minecraft:smoking output"
+    ],
+    "alexsdelight:cooked_loose_moose_rib": [
+      "FoodProperties constant COOKED_LOOSE_MOOSE_RIB",
+      "dish name: cooked",
+      "minecraft:smoking output"
+    ],
+    "alexsdelight:kangaroo_pasta": [
+      "FoodProperties constant KANGAROO_PASTA",
+      "dish name: pasta",
+      "farmersdelight:cooking output"
+    ],
+    "alexsdelight:kangaroo_shank": [
+      "FoodProperties constant KANGAROO_SHANK",
+      "minecraft:smoking input"
+    ],
+    "alexsdelight:kangaroo_stew": [
+      "FoodProperties constant KANGAROO_STEW",
+      "dish name: stew",
+      "farmersdelight:cooking output"
+    ],
+    "alexsdelight:lobster_pasta": [
+      "FoodProperties constant LOBSTER_PASTA",
+      "dish name: pasta",
+      "farmersdelight:cooking output"
+    ],
+    "alexsdelight:loose_moose_rib": [
+      "FoodProperties constant LOOSE_MOOSE_RIB",
+      "minecraft:smoking input"
+    ],
+    "alexsdelight:maggot_salad": [
+      "FoodProperties constant MAGGOT_SALAD",
+      "dish name: salad"
+    ],
+    "alexsdelight:raw_catfish_slice": [
+      "FoodProperties constant RAW_CATFISH_SLICE",
+      "minecraft:smoking input"
+    ],
+    "alexsmobs:blobfish": [
+      "#forge:food/meat"
+    ],
+    "alexsmobs:cooked_catfish": [
+      "#forge:food/meat",
+      "dish name: cooked",
+      "minecraft:smoking output"
+    ],
+    "alexsmobs:cooked_kangaroo_meat": [
+      "#alexsdelight:cooked_kangaroo",
+      "dish name: cooked",
+      "minecraft:smoking output"
+    ],
+    "alexsmobs:cooked_lobster_tail": [
+      "dish name: cooked",
+      "minecraft:smoking output"
+    ],
+    "alexsmobs:cooked_moose_ribs": [
+      "dish name: cooked",
+      "minecraft:smoking output"
+    ],
+    "alexsmobs:cosmic_cod": [
+      "reviewed edible item"
+    ],
+    "alexsmobs:flying_fish": [
+      "#forge:food/meat"
+    ],
+    "alexsmobs:kangaroo_burger": [
+      "dish name: burger"
+    ],
+    "alexsmobs:kangaroo_meat": [
+      "minecraft:smoking input"
+    ],
+    "alexsmobs:lobster_tail": [
+      "minecraft:smoking input"
+    ],
+    "alexsmobs:moose_ribs": [
+      "minecraft:smoking input"
+    ],
+    "alexsmobs:rainbow_jelly": [
+      "reviewed edible item"
+    ],
+    "alexsmobs:raw_catfish": [
+      "#forge:food/meat",
+      "minecraft:smoking input"
+    ],
+    "alexsmobs:sopa_de_macaco": [
+      "reviewed edible item"
+    ],
+    "betterfishtanks:cooked_minishrimp": [
+      "#forge:cooked_shrimp",
+      "dish name: cooked"
+    ],
+    "betterfishtanks:raw_minishrimp": [
+      "#forge:food/meat"
+    ],
+    "biomeswevegone:allium_oddion_soup": [
+      "dish name: soup"
+    ],
+    "biomeswevegone:aloe_vera_juice": [
+      "dish name: juice"
+    ],
+    "biomeswevegone:baobab_fruit": [
+      "#forge:fruits/baobab"
+    ],
+    "biomeswevegone:blooming_oddion": [
+      "reviewed edible item"
+    ],
+    "biomeswevegone:cooked_oddion_bulb": [
+      "dish name: cooked",
+      "minecraft:smoking output"
+    ],
+    "biomeswevegone:cooked_white_puffball_cap": [
+      "dish name: cooked",
+      "minecraft:smoking output"
+    ],
+    "biomeswevegone:cooked_yucca_fruit": [
+      "dish name: cooked",
+      "minecraft:smoking output"
+    ],
+    "biomeswevegone:green_apple": [
+      "#forge:fruits",
+      "#forge:fruits/green_apple"
+    ],
+    "biomeswevegone:green_apple_pie": [
+      "#delightful:compat_pies",
+      "#diet:special_food",
+      "#farmersdelight:pies",
+      "dish name: pie",
+      "farmerscontracts:baked_goods_common contract demand",
+      "farmerscontracts:feast_baked contract demand"
+    ],
+    "biomeswevegone:white_puffball_stew": [
+      "dish name: stew"
+    ],
+    "bosses_of_mass_destruction:crystal_fruit": [
+      "FoodProperties constant CRYSTAL_FRUIT"
+    ],
+    "butchersdelightfoods:beefribs": [
+      "#forge:food/meat",
+      "#forge:foods/meat",
+      "#forge:foods/meat/raw",
+      "#forge:meat_uncooked",
+      "#forge:raw_beef",
+      "#forge:raw_meat",
+      "Item class with food properties",
+      "minecraft:smoking input"
+    ],
+    "butchersdelightfoods:beeftenderloin": [
+      "#forge:food/meat",
+      "#forge:foods/meat",
+      "#forge:foods/meat/raw",
+      "#forge:meat_uncooked",
+      "#forge:raw_beef",
+      "#forge:raw_meat",
+      "Item class with food properties",
+      "minecraft:smoking input"
+    ],
+    "butchersdelightfoods:coockedbeeftenderloin": [
+      "#forge:cooked_beef",
+      "#forge:food/meat",
+      "#forge:foods/meat",
+      "#forge:foods/meat/cooked",
+      "#forge:meat_cooked",
+      "Item class with food properties",
+      "minecraft:smoking output"
+    ],
+    "butchersdelightfoods:cooked_goat_rack": [
+      "#forge:cooked_mutton",
+      "#forge:food/meat",
+      "#forge:foods/meat",
+      "#forge:foods/meat/cooked",
+      "#forge:meat_cooked",
+      "Item class with food properties",
+      "dish name: cooked",
+      "minecraft:smoking output"
+    ],
+    "butchersdelightfoods:cooked_goat_shank": [
+      "#forge:cooked_mutton",
+      "#forge:food/meat",
+      "#forge:foods/meat",
+      "#forge:foods/meat/cooked",
+      "#forge:meat_cooked",
+      "Item class with food properties",
+      "dish name: cooked",
+      "minecraft:smoking output"
+    ],
+    "butchersdelightfoods:cooked_ham": [
+      "#forge:cooked_pork",
+      "#forge:food/meat",
+      "#forge:foods/meat",
+      "#forge:foods/meat/cooked",
+      "#forge:meat_cooked",
+      "Item class with food properties",
+      "dish name: cooked",
+      "minecraft:smoking output"
+    ],
+    "butchersdelightfoods:cooked_leg_cow": [
+      "#forge:cooked_beef",
+      "#forge:food/meat",
+      "#forge:foods/meat",
+      "#forge:foods/meat/cooked",
+      "#forge:meat_cooked",
+      "Item class with food properties",
+      "dish name: cooked",
+      "minecraft:smoking output"
+    ],
+    "butchersdelightfoods:cooked_llama_leg": [
+      "#forge:cooked_mutton",
+      "#forge:food/meat",
+      "#forge:foods/meat",
+      "#forge:foods/meat/cooked",
+      "#forge:meat_cooked",
+      "Item class with food properties",
+      "dish name: cooked",
+      "minecraft:smoking output"
+    ],
+    "butchersdelightfoods:cooked_llama_loin": [
+      "#forge:cooked_mutton",
+      "#forge:food/meat",
+      "#forge:foods/meat",
+      "#forge:foods/meat/cooked",
+      "#forge:meat_cooked",
+      "Item class with food properties",
+      "dish name: cooked",
+      "minecraft:smoking output"
+    ],
+    "butchersdelightfoods:cooked_llama_ribs": [
+      "#forge:cooked_mutton",
+      "#forge:food/meat",
+      "#forge:foods/meat",
+      "#forge:foods/meat/cooked",
+      "#forge:meat_cooked",
+      "Item class with food properties",
+      "dish name: cooked",
+      "minecraft:smoking output"
+    ],
+    "butchersdelightfoods:cooked_sheeploin": [
+      "#forge:cooked_mutton",
+      "#forge:food/meat",
+      "#forge:foods/meat",
+      "#forge:foods/meat/cooked",
+      "#forge:meat_cooked",
+      "Item class with food properties",
+      "dish name: cooked",
+      "minecraft:smoking output"
+    ],
+    "butchersdelightfoods:cookedbeefribs": [
+      "#forge:cooked_beef",
+      "#forge:food/meat",
+      "#forge:foods/meat",
+      "#forge:foods/meat/cooked",
+      "#forge:meat_cooked",
+      "Item class with food properties",
+      "minecraft:smoking output"
+    ],
+    "butchersdelightfoods:cookedporkloin": [
+      "#forge:cooked_pork",
+      "#forge:food/meat",
+      "#forge:foods/meat",
+      "#forge:foods/meat/cooked",
+      "#forge:meat_cooked",
+      "Item class with food properties",
+      "minecraft:smoking output"
+    ],
+    "butchersdelightfoods:cookedporkribs": [
+      "#forge:cooked_pork",
+      "#forge:food/meat",
+      "#forge:foods/meat",
+      "#forge:foods/meat/cooked",
+      "#forge:meat_cooked",
+      "Item class with food properties",
+      "minecraft:smoking output"
+    ],
+    "butchersdelightfoods:cookedsheeprack": [
+      "#forge:cooked_mutton",
+      "#forge:food/meat",
+      "#forge:foods/meat",
+      "#forge:foods/meat/cooked",
+      "#forge:meat_cooked",
+      "Item class with food properties",
+      "minecraft:smoking output"
+    ],
+    "butchersdelightfoods:cookedsheepshank": [
+      "#forge:cooked_mutton",
+      "#forge:food/meat",
+      "#forge:foods/meat",
+      "#forge:foods/meat/cooked",
+      "#forge:meat_cooked",
+      "Item class with food properties",
+      "minecraft:smoking output"
+    ],
+    "butchersdelightfoods:goat_shank": [
+      "#forge:food/meat",
+      "#forge:foods/meat",
+      "#forge:foods/meat/raw",
+      "#forge:meat_uncooked",
+      "#forge:raw_meat",
+      "#forge:raw_mutton",
+      "Item class with food properties",
+      "minecraft:smoking input"
+    ],
+    "butchersdelightfoods:goatrack": [
+      "#forge:food/meat",
+      "#forge:foods/meat",
+      "#forge:foods/meat/raw",
+      "#forge:meat_uncooked",
+      "#forge:raw_meat",
+      "#forge:raw_mutton",
+      "Item class with food properties",
+      "minecraft:smoking input"
+    ],
+    "butchersdelightfoods:ham": [
+      "#forge:food/meat",
+      "#forge:foods/meat",
+      "#forge:foods/meat/raw",
+      "#forge:meat_uncooked",
+      "#forge:raw_meat",
+      "#forge:raw_pork",
+      "Item class with food properties",
+      "minecraft:smoking input"
+    ],
+    "butchersdelightfoods:legcow": [
+      "#forge:food/meat",
+      "#forge:foods/meat",
+      "#forge:foods/meat/raw",
+      "#forge:meat_uncooked",
+      "#forge:raw_beef",
+      "#forge:raw_meat",
+      "Item class with food properties",
+      "minecraft:smoking input"
+    ],
+    "butchersdelightfoods:llama_leg": [
+      "#forge:food/meat",
+      "#forge:foods/meat",
+      "#forge:foods/meat/raw",
+      "#forge:meat_uncooked",
+      "#forge:raw_meat",
+      "#forge:raw_mutton",
+      "Item class with food properties",
+      "minecraft:smoking input"
+    ],
+    "butchersdelightfoods:llama_loin": [
+      "#forge:food/meat",
+      "#forge:foods/meat",
+      "#forge:foods/meat/raw",
+      "#forge:meat_uncooked",
+      "#forge:raw_meat",
+      "#forge:raw_mutton",
+      "Item class with food properties",
+      "minecraft:smoking input"
+    ],
+    "butchersdelightfoods:llamma_ribs": [
+      "#forge:food/meat",
+      "#forge:foods/meat",
+      "#forge:foods/meat/raw",
+      "#forge:meat_uncooked",
+      "#forge:raw_meat",
+      "#forge:raw_mutton",
+      "Item class with food properties",
+      "minecraft:smoking input"
+    ],
+    "butchersdelightfoods:porkloin": [
+      "#forge:food/meat",
+      "#forge:foods/meat",
+      "#forge:foods/meat/raw",
+      "#forge:meat_uncooked",
+      "#forge:raw_meat",
+      "#forge:raw_pork",
+      "Item class with food properties",
+      "minecraft:smoking input"
+    ],
+    "butchersdelightfoods:porkribs": [
+      "#forge:food/meat",
+      "#forge:foods/meat",
+      "#forge:foods/meat/raw",
+      "#forge:meat_uncooked",
+      "#forge:raw_meat",
+      "#forge:raw_pork",
+      "Item class with food properties",
+      "minecraft:smoking input"
+    ],
+    "butchersdelightfoods:sheeploin": [
+      "#forge:food/meat",
+      "#forge:foods/meat",
+      "#forge:foods/meat/raw",
+      "#forge:meat_uncooked",
+      "#forge:raw_meat",
+      "#forge:raw_mutton",
+      "Item class with food properties",
+      "minecraft:smoking input"
+    ],
+    "butchersdelightfoods:sheeprack": [
+      "#forge:food/meat",
+      "#forge:foods/meat",
+      "#forge:foods/meat/raw",
+      "#forge:meat_uncooked",
+      "#forge:raw_meat",
+      "#forge:raw_mutton",
+      "Item class with food properties",
+      "minecraft:smoking input"
+    ],
+    "butchersdelightfoods:sheepshank": [
+      "#forge:food/meat",
+      "#forge:foods/meat",
+      "#forge:foods/meat/raw",
+      "#forge:meat_uncooked",
+      "#forge:raw_meat",
+      "#forge:raw_mutton",
+      "Item class with food properties",
+      "minecraft:smoking input"
+    ],
+    "cold_sweat:soul_sprout": [
+      "reviewed edible item"
+    ],
+    "create:builders_tea": [
+      "dish name: tea",
+      "reviewed edible item"
+    ],
+    "create:honeyed_apple": [
+      "reviewed edible item"
+    ],
+    "dawnoftimebuilder:charred_spruce_log_stripped": [
+      "minecraft:smoking output"
+    ],
+    "delightful:acorn": [
+      "#forge:nuts",
+      "#forge:nuts/acorn",
+      "FoodProperties constant ACORN",
+      "minecraft:smoking input"
+    ],
+    "delightful:animal_fat": [
+      "FoodProperties constant ANIMAL_FAT"
+    ],
+    "delightful:animal_oil_bottle": [
+      "farmersdelight:cooking output"
+    ],
+    "delightful:cactus_flesh": [
+      "FoodProperties constant CACTUS_FLESH",
+      "minecraft:smoking input"
+    ],
+    "delightful:cactus_soup": [
+      "#farmersdelight:meals",
+      "FoodProperties constant CACTUS_SOUP",
+      "dish name: soup",
+      "farmerscontracts:feast_mains contract demand",
+      "farmerscontracts:hearty_meals_common contract demand",
+      "farmersdelight:cooking output"
+    ],
+    "delightful:cactus_steak": [
+      "FoodProperties constant CACTUS_STEAK",
+      "dish name: steak",
+      "minecraft:smoking output"
+    ],
+    "delightful:cantaloupe_bread": [
+      "#farmersdelight:sweets",
+      "FoodProperties constant CANTALOUPE_BREAD",
+      "dish name: bread",
+      "farmerscontracts:feast_desserts contract demand"
+    ],
+    "delightful:cantaloupe_gummy": [
+      "FoodProperties constant CANTALOUPE_GUMMY",
+      "dish name: gummy",
+      "farmersdelight:cooking output"
+    ],
+    "delightful:cantaloupe_slice": [
+      "#forge:fruits/cantaloupe",
+      "FoodProperties constant CANTALOUPE_SLICE"
+    ],
+    "delightful:cheeseburger": [
+      "#farmersdelight:snacks",
+      "FoodProperties constant CHEESEBURGER",
+      "dish name: cheeseburger",
+      "farmerscontracts:feast_sides contract demand",
+      "farmerscontracts:village_kitchen_common contract demand"
+    ],
+    "delightful:chopped_clover": [
+      "#forge:salad_ingredients",
+      "#forge:salad_ingredients/clover",
+      "FoodProperties constant CHOPPED_CLOVER"
+    ],
+    "delightful:chorus_muffin": [
+      "#farmersdelight:sweets",
+      "FoodProperties constant CHORUS_MUFFIN",
+      "dish name: muffin",
+      "farmerscontracts:feast_desserts contract demand"
+    ],
+    "delightful:chorus_pie_slice": [
+      "#farmersdelight:sweets",
+      "FoodProperties constant CHORUS_PIE_SLICE",
+      "dish name: pie",
+      "farmerscontracts:feast_desserts contract demand"
+    ],
+    "delightful:cooked_goat": [
+      "#forge:cooked_goat",
+      "#forge:foods/meat",
+      "#forge:foods/meat/cooked",
+      "FoodProperties constant COOKED_GOAT",
+      "dish name: cooked",
+      "minecraft:smoking output"
+    ],
+    "delightful:deluxe_cheeseburger": [
+      "#farmersdelight:snacks",
+      "FoodProperties constant DELUXE_CHEESEBURGER",
+      "dish name: cheeseburger",
+      "farmerscontracts:feast_sides contract demand",
+      "farmerscontracts:village_kitchen_common contract demand"
+    ],
+    "delightful:field_salad": [
+      "#farmersdelight:meals",
+      "FoodProperties constant FIELD_SALAD",
+      "dish name: salad",
+      "farmerscontracts:feast_mains contract demand",
+      "farmerscontracts:hearty_meals_common contract demand"
+    ],
+    "delightful:glow_jam_cookie": [
+      "#farmersdelight:sweets",
+      "#forge:cookies",
+      "FoodProperties constant GLOW_JAM_COOKIE",
+      "dish name: cookie, jam",
+      "farmerscontracts:feast_desserts contract demand"
+    ],
+    "delightful:glow_jam_jar": [
+      "FoodProperties constant GLOW_JAM_JAR",
+      "dish name: jam",
+      "farmersdelight:cooking output"
+    ],
+    "delightful:green_apple_pie_slice": [
+      "#farmersdelight:sweets",
+      "dish name: pie",
+      "farmerscontracts:feast_desserts contract demand"
+    ],
+    "delightful:jam_jar": [
+      "FoodProperties constant JAM_JAR",
+      "dish name: jam",
+      "farmersdelight:cooking output"
+    ],
+    "delightful:matcha_gummy": [
+      "FoodProperties constant MATCHA_GUMMY",
+      "dish name: gummy",
+      "farmersdelight:cooking output"
+    ],
+    "delightful:nut_butter_and_jam_sandwich": [
+      "#farmersdelight:snacks",
+      "FoodProperties constant NUT_BUTTER_AND_JAM_SANDWICH",
+      "dish name: jam, sandwich",
+      "farmerscontracts:feast_sides contract demand",
+      "farmerscontracts:village_kitchen_common contract demand"
+    ],
+    "delightful:nut_butter_bottle": [
+      "#forge:nut_butter",
+      "FoodProperties constant NUT_BUTTER_BOTTLE",
+      "farmersdelight:cooking output"
+    ],
+    "delightful:nut_dough": [
+      "FoodProperties constant NUT_DOUGH"
+    ],
+    "delightful:raw_goat": [
+      "#forge:foods/meat",
+      "#forge:foods/meat/raw",
+      "#forge:raw_goat",
+      "FoodProperties constant RAW_GOAT",
+      "minecraft:smoking input"
+    ],
+    "delightful:roasted_acorn": [
+      "#farmersdelight:snacks",
+      "#forge:cooked_nuts",
+      "FoodProperties constant ROASTED_ACORN",
+      "dish name: roasted",
+      "farmerscontracts:feast_sides contract demand",
+      "farmerscontracts:village_kitchen_common contract demand",
+      "minecraft:smoking output"
+    ],
+    "delightful:rock_candy": [
+      "#farmersdelight:sweets",
+      "FoodProperties constant ROCK_CANDY",
+      "Item class with food properties",
+      "dish name: candy",
+      "dungeonsdelight:monster_cooking output",
+      "farmerscontracts:feast_desserts contract demand"
+    ],
+    "delightful:salmonberries": [
+      "#forge:berries",
+      "#forge:fruits",
+      "#forge:fruits/salmonberries",
+      "FoodProperties constant SALMONBERRIES"
+    ],
+    "delightful:salmonberry_gummy": [
+      "FoodProperties constant SALMONBERRY_GUMMY",
+      "dish name: gummy",
+      "farmersdelight:cooking output"
+    ],
+    "delightful:salmonberry_pie": [
+      "dish name: pie"
+    ],
+    "delightful:salmonberry_pie_slice": [
+      "#farmersdelight:sweets",
+      "FoodProperties constant SALMONBERRY_PIE_SLICE",
+      "dish name: pie",
+      "farmerscontracts:feast_desserts contract demand"
+    ],
+    "delightful:stuffed_cantaloupe_block": [
+      "#farmersdelight:feasts",
+      "farmerscontracts:traveling_merchant_rare contract demand",
+      "farmersdelight:cooking output"
+    ],
+    "delightful:wrapped_cantaloupe": [
+      "#farmersdelight:snacks",
+      "FoodProperties constant WRAPPED_CANTALOUPE",
+      "farmerscontracts:feast_sides contract demand",
+      "farmerscontracts:village_kitchen_common contract demand"
+    ],
+    "doggytalents:egg_sandwich": [
+      "dish name: sandwich"
+    ],
+    "doggytalents:sausage": [
+      "reviewed edible item"
+    ],
+    "dungeonsdelight:amethyst_rock_candy": [
+      "FoodProperties constant AMETHYST_ROCK_CANDY",
+      "dish name: candy",
+      "dungeonsdelight:monster_cooking output"
+    ],
+    "dungeonsdelight:au_rotten_potatoes": [
+      "#dungeonsdelight:monster_foods",
+      "#dungeonsdelight:sculk_foods",
+      "#farmersdelight:meals",
+      "FoodProperties constant AU_ROTTEN_POTATOES",
+      "dungeonsdelight:monster_cooking output",
+      "farmerscontracts:feast_mains contract demand",
+      "farmerscontracts:hearty_meals_common contract demand"
+    ],
+    "dungeonsdelight:bloated_baked_potato": [
+      "#dungeonsdelight:monster_foods",
+      "#dungeonsdelight:sculk_foods",
+      "dish name: baked",
+      "dungeonsdelight:monster_cooking output"
+    ],
+    "dungeonsdelight:bloody_mary": [
+      "#dungeonsdelight:monster_foods",
+      "#farmersdelight:drinks",
+      "#forge:drinks",
+      "FoodProperties constant BLOODY_MARY",
+      "dungeonsdelight:monster_cooking output",
+      "farmerscontracts:feast_drinks contract demand"
+    ],
+    "dungeonsdelight:bug_chops": [
+      "FoodProperties constant BUG_CHOPS",
+      "dish name: chops",
+      "minecraft:smoking input"
+    ],
+    "dungeonsdelight:chloropasta": [
+      "FoodProperties constant CHLOROPASTA",
+      "dungeonsdelight:monster_cooking output"
+    ],
+    "dungeonsdelight:cob_n_candy": [
+      "#dungeonsdelight:monster_foods",
+      "FoodProperties constant COB_N_CANDY",
+      "dish name: candy",
+      "dungeonsdelight:monster_cooking output"
+    ],
+    "dungeonsdelight:cooked_sniffer_shank": [
+      "FoodProperties constant COOKED_SNIFFER_SHANK",
+      "dish name: cooked",
+      "minecraft:smoking output"
+    ],
+    "dungeonsdelight:cooked_snifferwurst": [
+      "FoodProperties constant COOKED_SNIFFERWURST",
+      "dish name: cooked",
+      "minecraft:smoking output"
+    ],
+    "dungeonsdelight:creeperilla": [
+      "FoodProperties constant CREEPERILLA"
+    ],
+    "dungeonsdelight:creeperilla_squib": [
+      "FoodProperties constant CREEPERILLA_SQUIB"
+    ],
+    "dungeonsdelight:fried_bug_chops": [
+      "FoodProperties constant FRIED_BUG_CHOPS",
+      "dish name: chops, fried",
+      "minecraft:smoking output"
+    ],
+    "dungeonsdelight:fried_ghast_calamari": [
+      "FoodProperties constant FRIED_GHAST_CALAMARI",
+      "dish name: calamari, fried",
+      "minecraft:smoking output"
+    ],
+    "dungeonsdelight:gelled_salad": [
+      "#dungeonsdelight:monster_foods",
+      "#farmersdelight:meals",
+      "FoodProperties constant GELLED_SALAD",
+      "dish name: salad",
+      "dungeonsdelight:monster_cooking output",
+      "farmerscontracts:feast_mains contract demand",
+      "farmerscontracts:hearty_meals_common contract demand"
+    ],
+    "dungeonsdelight:ghast_calamari": [
+      "FoodProperties constant GHAST_CALAMARI",
+      "dish name: calamari",
+      "minecraft:smoking input"
+    ],
+    "dungeonsdelight:ghast_tentacle": [
+      "FoodProperties constant GHAST_TENTACLE"
+    ],
+    "dungeonsdelight:ghastly_spirits": [
+      "FoodProperties constant GHASTLY_SPIRITS",
+      "dungeonsdelight:monster_cooking output"
+    ],
+    "dungeonsdelight:ghoulash": [
+      "#dungeonsdelight:monster_foods",
+      "#farmersdelight:meals",
+      "FoodProperties constant GHOULASH",
+      "dungeonsdelight:monster_cooking output",
+      "farmerscontracts:feast_mains contract demand",
+      "farmerscontracts:hearty_meals_common contract demand"
+    ],
+    "dungeonsdelight:glow_berry_gelatin_block": [
+      "#farmersdelight:feasts",
+      "dungeonsdelight:monster_cooking output",
+      "farmerscontracts:traveling_merchant_rare contract demand"
+    ],
+    "dungeonsdelight:guardian_angel_block": [
+      "#farmersdelight:feasts",
+      "dungeonsdelight:monster_cooking output",
+      "farmerscontracts:traveling_merchant_rare contract demand"
+    ],
+    "dungeonsdelight:gyudon": [
+      "#dungeonsdelight:monster_foods",
+      "#dungeonsdelight:sculk_foods",
+      "#farmersdelight:meals",
+      "FoodProperties constant GYUDON",
+      "dungeonsdelight:monster_cooking output",
+      "farmerscontracts:feast_mains contract demand",
+      "farmerscontracts:hearty_meals_common contract demand"
+    ],
+    "dungeonsdelight:ossobuco_block": [
+      "#farmersdelight:feasts",
+      "dungeonsdelight:monster_cooking output",
+      "farmerscontracts:traveling_merchant_rare contract demand"
+    ],
+    "dungeonsdelight:poisonous_poutine": [
+      "#dungeonsdelight:monster_foods",
+      "#dungeonsdelight:sculk_foods",
+      "#farmersdelight:meals",
+      "FoodProperties constant POISONOUS_POUTINE",
+      "dungeonsdelight:monster_cooking output",
+      "farmerscontracts:feast_mains contract demand",
+      "farmerscontracts:hearty_meals_common contract demand"
+    ],
+    "dungeonsdelight:rancid_reduction": [
+      "FoodProperties constant RANCID_REDUCTION",
+      "dungeonsdelight:monster_cooking output"
+    ],
+    "dungeonsdelight:rotten_tripe": [
+      "FoodProperties constant ROTTEN_TRIPE"
+    ],
+    "dungeonsdelight:rubaboo": [
+      "#dungeonsdelight:monster_foods",
+      "FoodProperties constant RUBABOO",
+      "dungeonsdelight:monster_cooking output"
+    ],
+    "dungeonsdelight:salt_soaked_stew": [
+      "#dungeonsdelight:monster_foods",
+      "#farmersdelight:meals",
+      "FoodProperties constant SALT_SOAKED_STEW",
+      "dish name: stew",
+      "dungeonsdelight:monster_cooking output",
+      "farmerscontracts:feast_mains contract demand",
+      "farmerscontracts:hearty_meals_common contract demand"
+    ],
+    "dungeonsdelight:sculk_apple": [
+      "#dungeonsdelight:sculk_foods",
+      "FoodProperties constant SCULK_APPLE"
+    ],
+    "dungeonsdelight:shiokara": [
+      "#dungeonsdelight:monster_foods",
+      "#farmersdelight:meals",
+      "FoodProperties constant SHIOKARA",
+      "dungeonsdelight:monster_cooking output",
+      "farmerscontracts:feast_mains contract demand",
+      "farmerscontracts:hearty_meals_common contract demand"
+    ],
+    "dungeonsdelight:silverfish_abdomen": [
+      "FoodProperties constant SILVERFISH_ABDOMEN"
+    ],
+    "dungeonsdelight:silverfish_and_chips_block": [
+      "#farmersdelight:feasts",
+      "dungeonsdelight:monster_cooking output",
+      "farmerscontracts:traveling_merchant_rare contract demand"
+    ],
+    "dungeonsdelight:silverfish_fried_rice": [
+      "#dungeonsdelight:monster_foods",
+      "#farmersdelight:meals",
+      "FoodProperties constant SILVERFISH_FRIED_RICE",
+      "dish name: fried",
+      "dungeonsdelight:monster_cooking output",
+      "farmerscontracts:feast_mains contract demand",
+      "farmerscontracts:hearty_meals_common contract demand"
+    ],
+    "dungeonsdelight:slicorice": [
+      "FoodProperties constant SLICORICE"
+    ],
+    "dungeonsdelight:slime_bar": [
+      "FoodProperties constant SLIME_BAR"
+    ],
+    "dungeonsdelight:slime_noodles": [
+      "FoodProperties constant SLIME_NOODLES",
+      "dish name: noodles"
+    ],
+    "dungeonsdelight:smoked_spider_meat": [
+      "FoodProperties constant SMOKED_SPIDER_MEAT",
+      "dish name: smoked",
+      "minecraft:smoking output"
+    ],
+    "dungeonsdelight:sniffer_shank": [
+      "FoodProperties constant SNIFFER_SHANK",
+      "minecraft:smoking input"
+    ],
+    "dungeonsdelight:snifferwurst": [
+      "FoodProperties constant SNIFFERWURST",
+      "dungeonsdelight:monster_cooking output",
+      "minecraft:smoking input"
+    ],
+    "dungeonsdelight:snuffledog": [
+      "FoodProperties constant SNUFFLEDOG",
+      "dungeonsdelight:monster_cooking output"
+    ],
+    "dungeonsdelight:soaked_skewer": [
+      "#dungeonsdelight:monster_foods",
+      "FoodProperties constant SOAKED_SKEWER",
+      "dish name: skewer",
+      "dungeonsdelight:monster_cooking output"
+    ],
+    "dungeonsdelight:soft_serve_sniffer_egg": [
+      "FoodProperties constant SOFT_SERVE_SNIFFER_EGG",
+      "minecraft:smoking output"
+    ],
+    "dungeonsdelight:spider_bubble_tea": [
+      "#dungeonsdelight:monster_foods",
+      "#farmersdelight:drinks",
+      "#forge:drinks",
+      "FoodProperties constant SPIDER_BUBBLE_TEA",
+      "dish name: tea",
+      "dungeonsdelight:monster_cooking output",
+      "farmerscontracts:feast_drinks contract demand"
+    ],
+    "dungeonsdelight:spider_extract": [
+      "FoodProperties constant SPIDER_EXTRACT",
+      "dungeonsdelight:monster_cooking output"
+    ],
+    "dungeonsdelight:spider_meat": [
+      "FoodProperties constant SPIDER_MEAT",
+      "minecraft:smoking input"
+    ],
+    "dungeonsdelight:spider_pie": [
+      "dish name: pie"
+    ],
+    "dungeonsdelight:spider_pie_slice": [
+      "FoodProperties constant SPIDER_PIE_SLICE",
+      "dish name: pie"
+    ],
+    "dungeonsdelight:spider_salmagundi": [
+      "#dungeonsdelight:monster_foods",
+      "#farmersdelight:meals",
+      "FoodProperties constant SPIDER_SALMAGUNDI",
+      "dungeonsdelight:monster_cooking output",
+      "farmerscontracts:feast_mains contract demand",
+      "farmerscontracts:hearty_meals_common contract demand"
+    ],
+    "dungeonsdelight:spider_tanghulu": [
+      "#dungeonsdelight:monster_foods",
+      "FoodProperties constant SPIDER_TANGHULU",
+      "dungeonsdelight:monster_cooking output"
+    ],
+    "dungeonsdelight:wardenzola": [
+      "#dungeonsdelight:monster_foods",
+      "#dungeonsdelight:sculk_foods",
+      "FoodProperties constant WARDENZOLA",
+      "dungeonsdelight:monster_cooking output"
+    ],
+    "dungeonsdelight:wardenzola_crumbles": [
+      "#dungeonsdelight:monster_foods",
+      "#dungeonsdelight:sculk_foods",
+      "FoodProperties constant WARDENZOLA_CRUMBLES"
+    ],
+    "endersdelight:chorus_juice": [
+      "dish name: juice"
+    ],
+    "endersdelight:chorus_pie": [
+      "dish name: pie"
+    ],
+    "endersdelight:chorus_pie_slice": [
+      "dish name: pie"
+    ],
+    "endersdelight:chorus_stew": [
+      "FoodProperties constant CHORUS_STEW",
+      "dish name: stew",
+      "farmersdelight:cooking output"
+    ],
+    "endersdelight:crawling_sandwich": [
+      "FoodProperties constant CRAWLING_SANDWICH",
+      "dish name: sandwich"
+    ],
+    "endersdelight:crispy_skewer": [
+      "dish name: skewer"
+    ],
+    "endersdelight:ender_paella": [
+      "FoodProperties constant ENDER_PAELLA",
+      "dish name: paella",
+      "farmersdelight:cooking output"
+    ],
+    "endersdelight:endermite_stew": [
+      "FoodProperties constant ENDERMITE_STEW",
+      "dish name: stew",
+      "farmersdelight:cooking output"
+    ],
+    "endersdelight:mite_crust": [
+      "minecraft:smoking output"
+    ],
+    "endersdelight:pearl_pasta": [
+      "FoodProperties constant PEARL_PASTA",
+      "dish name: pasta",
+      "farmersdelight:cooking output"
+    ],
+    "endersdelight:strange_eclair": [
+      "FoodProperties constant STRANGE_ECLAIR"
+    ],
+    "endersdelight:stuffed_shulker": [
+      "FoodProperties constant STUFFED_SHULKER",
+      "dish name: stuffed",
+      "farmersdelight:cooking output"
+    ],
+    "endersdelight:twisted_cereal": [
+      "FoodProperties constant TWISTED_CEREAL"
+    ],
+    "endersdelight:uncanny_cookies": [
+      "FoodProperties constant UNCANNY_COOKIES",
+      "dish name: cookies"
+    ],
+    "endersdelight:veil_of_flames_risotto": [
+      "dish name: risotto",
+      "farmersdelight:cooking output"
+    ],
+    "fangs_n_claws:cooked_owlbear_meat": [
+      "dish name: cooked",
+      "minecraft:smoking output"
+    ],
+    "fangs_n_claws:owlbear_meat": [
+      "minecraft:smoking input"
+    ],
+    "farmersdelight:apple_cider": [
+      "#farmersdelight:drinks",
+      "#forge:drinks",
+      "FoodProperties constant APPLE_CIDER",
+      "dish name: cider",
+      "farmerscontracts:feast_drinks contract demand",
+      "farmerscontracts:traveling_merchant_rare contract demand",
+      "farmersdelight:cooking output"
+    ],
+    "farmersdelight:apple_pie": [
+      "#diet:special_food",
+      "#farmersdelight:pies",
+      "dish name: pie",
+      "farmerscontracts:baked_goods_common contract demand",
+      "farmerscontracts:feast_baked contract demand"
+    ],
+    "farmersdelight:apple_pie_slice": [
+      "#farmersdelight:sweets",
+      "dish name: pie",
+      "farmerscontracts:feast_desserts contract demand"
+    ],
+    "farmersdelight:bacon": [
+      "#forge:food/meat",
+      "#forge:foods/meat",
+      "#forge:foods/meat/raw",
+      "#forge:raw_bacon",
+      "#forge:raw_meat",
+      "#forge:raw_pork",
+      "FoodProperties constant BACON",
+      "minecraft:smoking input"
+    ],
+    "farmersdelight:bacon_and_eggs": [
+      "#farmersdelight:meals",
+      "FoodProperties constant BACON_AND_EGGS",
+      "farmerscontracts:feast_mains contract demand",
+      "farmerscontracts:feast_sides contract demand",
+      "farmerscontracts:hearty_meals_common contract demand",
+      "farmerscontracts:village_kitchen_common contract demand"
+    ],
+    "farmersdelight:bacon_sandwich": [
+      "#farmersdelight:snacks",
+      "FoodProperties constant BACON_SANDWICH",
+      "dish name: sandwich",
+      "farmerscontracts:feast_sides contract demand",
+      "farmerscontracts:village_kitchen_common contract demand"
+    ],
+    "farmersdelight:baked_cod_stew": [
+      "#farmersdelight:meals",
+      "FoodProperties constant BAKED_COD_STEW",
+      "dish name: baked, stew",
+      "farmerscontracts:feast_mains contract demand",
+      "farmerscontracts:hearty_meals_common contract demand",
+      "farmersdelight:cooking output"
+    ],
+    "farmersdelight:barbecue_stick": [
+      "#farmersdelight:snacks",
+      "FoodProperties constant BARBECUE_STICK",
+      "farmerscontracts:feast_sides contract demand",
+      "farmerscontracts:village_kitchen_common contract demand"
+    ],
+    "farmersdelight:beef_patty": [
+      "#forge:cooked_beef",
+      "#forge:food/meat",
+      "#forge:foods/meat",
+      "#forge:foods/meat/cooked",
+      "FoodProperties constant BEEF_PATTY",
+      "minecraft:smoking output"
+    ],
+    "farmersdelight:beef_stew": [
+      "#farmersdelight:meals",
+      "FoodProperties constant BEEF_STEW",
+      "dish name: stew",
+      "farmerscontracts:feast_mains contract demand",
+      "farmerscontracts:hearty_meals_common contract demand",
+      "farmersdelight:cooking output"
+    ],
+    "farmersdelight:bone_broth": [
+      "#farmersdelight:meals",
+      "FoodProperties constant BONE_BROTH",
+      "farmerscontracts:feast_mains contract demand",
+      "farmerscontracts:hearty_meals_common contract demand",
+      "farmersdelight:cooking output"
+    ],
+    "farmersdelight:cabbage": [
+      "#forge:salad_ingredients",
+      "#forge:salad_ingredients/cabbage",
+      "FoodProperties constant CABBAGE"
+    ],
+    "farmersdelight:cabbage_leaf": [
+      "#forge:salad_ingredients",
+      "#forge:salad_ingredients/cabbage",
+      "FoodProperties constant CABBAGE_LEAF"
+    ],
+    "farmersdelight:cabbage_rolls": [
+      "#farmersdelight:snacks",
+      "FoodProperties constant CABBAGE_ROLLS",
+      "farmerscontracts:feast_sides contract demand",
+      "farmerscontracts:village_kitchen_common contract demand",
+      "farmersdelight:cooking output"
+    ],
+    "farmersdelight:cake_slice": [
+      "#farmersdelight:sweets",
+      "FoodProperties constant CAKE_SLICE",
+      "farmerscontracts:feast_desserts contract demand"
+    ],
+    "farmersdelight:chicken_cuts": [
+      "#forge:foods/meat",
+      "#forge:foods/meat/raw",
+      "#forge:raw_chicken",
+      "#forge:raw_meat",
+      "FoodProperties constant CHICKEN_CUTS",
+      "dish name: cuts",
+      "minecraft:smoking input"
+    ],
+    "farmersdelight:chicken_sandwich": [
+      "#farmersdelight:snacks",
+      "FoodProperties constant CHICKEN_SANDWICH",
+      "dish name: sandwich",
+      "farmerscontracts:feast_sides contract demand",
+      "farmerscontracts:village_kitchen_common contract demand"
+    ],
+    "farmersdelight:chicken_soup": [
+      "#farmersdelight:meals",
+      "FoodProperties constant CHICKEN_SOUP",
+      "dish name: soup",
+      "farmerscontracts:feast_mains contract demand",
+      "farmerscontracts:hearty_meals_common contract demand",
+      "farmersdelight:cooking output"
+    ],
+    "farmersdelight:chocolate_pie": [
+      "#diet:special_food",
+      "#farmersdelight:pies",
+      "dish name: pie",
+      "farmerscontracts:baked_goods_common contract demand",
+      "farmerscontracts:feast_baked contract demand"
+    ],
+    "farmersdelight:chocolate_pie_slice": [
+      "#farmersdelight:sweets",
+      "dish name: pie",
+      "farmerscontracts:feast_desserts contract demand"
+    ],
+    "farmersdelight:cod_roll": [
+      "#farmersdelight:snacks",
+      "FoodProperties constant COD_ROLL",
+      "farmerscontracts:feast_sides contract demand",
+      "farmerscontracts:village_kitchen_common contract demand"
+    ],
+    "farmersdelight:cod_slice": [
+      "#forge:food/meat",
+      "#forge:foods/meat",
+      "#forge:foods/meat/raw",
+      "#forge:raw_fishes",
+      "#forge:raw_fishes/cod",
+      "FoodProperties constant COD_SLICE",
+      "minecraft:smoking input"
+    ],
+    "farmersdelight:cooked_bacon": [
+      "#forge:cooked_bacon",
+      "#forge:cooked_pork",
+      "#forge:food/meat",
+      "#forge:foods/meat",
+      "#forge:foods/meat/cooked",
+      "FoodProperties constant COOKED_BACON",
+      "dish name: cooked",
+      "minecraft:smoking output"
+    ],
+    "farmersdelight:cooked_chicken_cuts": [
+      "#forge:cooked_chicken",
+      "#forge:foods/meat",
+      "#forge:foods/meat/cooked",
+      "FoodProperties constant COOKED_CHICKEN_CUTS",
+      "dish name: cooked, cuts",
+      "minecraft:smoking output"
+    ],
+    "farmersdelight:cooked_cod_slice": [
+      "#forge:cooked_fishes",
+      "#forge:cooked_fishes/cod",
+      "#forge:food/meat",
+      "#forge:foods/meat",
+      "#forge:foods/meat/cooked",
+      "FoodProperties constant COOKED_COD_SLICE",
+      "dish name: cooked",
+      "minecraft:smoking output"
+    ],
+    "farmersdelight:cooked_mutton_chops": [
+      "#forge:cooked_mutton",
+      "#forge:food/meat",
+      "#forge:foods/meat",
+      "#forge:foods/meat/cooked",
+      "dish name: chops, cooked",
+      "minecraft:smoking output"
+    ],
+    "farmersdelight:cooked_rice": [
+      "#farmersdelight:meals",
+      "FoodProperties constant COOKED_RICE",
+      "dish name: cooked",
+      "farmerscontracts:farmers_market_common contract demand",
+      "farmerscontracts:feast_mains contract demand",
+      "farmerscontracts:feast_vegetables contract demand",
+      "farmerscontracts:hearty_meals_common contract demand",
+      "farmersdelight:cooking output"
+    ],
+    "farmersdelight:cooked_salmon_slice": [
+      "#forge:cooked_fishes",
+      "#forge:cooked_fishes/salmon",
+      "#forge:food/meat",
+      "#forge:foods/meat",
+      "#forge:foods/meat/cooked",
+      "FoodProperties constant COOKED_SALMON_SLICE",
+      "dish name: cooked",
+      "minecraft:smoking output"
+    ],
+    "farmersdelight:dog_food": [
+      "FoodProperties constant DOG_FOOD",
+      "farmersdelight:cooking output"
+    ],
+    "farmersdelight:dumplings": [
+      "#farmersdelight:snacks",
+      "FoodProperties constant DUMPLINGS",
+      "dish name: dumplings",
+      "farmerscontracts:feast_mains contract demand",
+      "farmerscontracts:feast_sides contract demand",
+      "farmerscontracts:hearty_meals_common contract demand",
+      "farmerscontracts:village_kitchen_common contract demand",
+      "farmersdelight:cooking output"
+    ],
+    "farmersdelight:egg_sandwich": [
+      "#farmersdelight:snacks",
+      "FoodProperties constant EGG_SANDWICH",
+      "dish name: sandwich",
+      "farmerscontracts:feast_sides contract demand",
+      "farmerscontracts:village_kitchen_common contract demand"
+    ],
+    "farmersdelight:fish_stew": [
+      "#farmersdelight:meals",
+      "FoodProperties constant FISH_STEW",
+      "dish name: stew",
+      "farmerscontracts:feast_mains contract demand",
+      "farmerscontracts:hearty_meals_common contract demand",
+      "farmersdelight:cooking output"
+    ],
+    "farmersdelight:fried_egg": [
+      "#forge:cooked_eggs",
+      "FoodProperties constant FRIED_EGG",
+      "dish name: fried",
+      "minecraft:smoking output"
+    ],
+    "farmersdelight:fried_rice": [
+      "#farmersdelight:meals",
+      "FoodProperties constant FRIED_RICE",
+      "dish name: fried",
+      "farmerscontracts:farmers_market_common contract demand",
+      "farmerscontracts:feast_mains contract demand",
+      "farmerscontracts:feast_vegetables contract demand",
+      "farmerscontracts:hearty_meals_common contract demand",
+      "farmersdelight:cooking output"
+    ],
+    "farmersdelight:fruit_salad": [
+      "#farmersdelight:sweets",
+      "FoodProperties constant FRUIT_SALAD",
+      "dish name: salad",
+      "farmerscontracts:feast_desserts contract demand"
+    ],
+    "farmersdelight:gleaming_salad_block": [
+      "#farmersdelight:feasts",
+      "farmerscontracts:traveling_merchant_rare contract demand"
+    ],
+    "farmersdelight:glow_berry_custard": [
+      "#farmersdelight:sweets",
+      "FoodProperties constant GLOW_BERRY_CUSTARD",
+      "dish name: custard",
+      "farmerscontracts:feast_desserts contract demand",
+      "farmerscontracts:traveling_merchant_rare contract demand",
+      "farmersdelight:cooking output"
+    ],
+    "farmersdelight:grilled_salmon": [
+      "#farmersdelight:meals",
+      "FoodProperties constant GRILLED_SALMON",
+      "dish name: grilled",
+      "farmerscontracts:feast_mains contract demand",
+      "farmerscontracts:hearty_meals_common contract demand"
+    ],
+    "farmersdelight:ham": [
+      "#forge:food/meat",
+      "FoodProperties constant HAM",
+      "minecraft:smoking input"
+    ],
+    "farmersdelight:hamburger": [
+      "#farmersdelight:snacks",
+      "FoodProperties constant HAMBURGER",
+      "dish name: hamburger",
+      "farmerscontracts:feast_sides contract demand",
+      "farmerscontracts:village_kitchen_common contract demand"
+    ],
+    "farmersdelight:honey_cookie": [
+      "#farmersdelight:sweets",
+      "#forge:cookies",
+      "dish name: cookie",
+      "farmerscontracts:feast_desserts contract demand"
+    ],
+    "farmersdelight:honey_glazed_ham_block": [
+      "#farmersdelight:feasts",
+      "farmerscontracts:traveling_merchant_rare contract demand"
+    ],
+    "farmersdelight:hot_cocoa": [
+      "#farmersdelight:drinks",
+      "#forge:drinks",
+      "farmerscontracts:feast_drinks contract demand",
+      "farmerscontracts:traveling_merchant_rare contract demand",
+      "farmersdelight:cooking output"
+    ],
+    "farmersdelight:kelp_roll": [
+      "#farmersdelight:snacks",
+      "FoodProperties constant KELP_ROLL",
+      "farmerscontracts:feast_sides contract demand",
+      "farmerscontracts:village_kitchen_common contract demand"
+    ],
+    "farmersdelight:kelp_roll_slice": [
+      "#farmersdelight:snacks",
+      "FoodProperties constant KELP_ROLL_SLICE",
+      "farmerscontracts:feast_sides contract demand",
+      "farmerscontracts:village_kitchen_common contract demand"
+    ],
+    "farmersdelight:melon_juice": [
+      "#farmersdelight:drinks",
+      "#forge:drinks",
+      "#forge:juices",
+      "#forge:juices/melon",
+      "dish name: juice",
+      "farmerscontracts:feast_drinks contract demand"
+    ],
+    "farmersdelight:melon_popsicle": [
+      "#farmersdelight:sweets",
+      "dish name: popsicle",
+      "farmerscontracts:feast_desserts contract demand"
+    ],
+    "farmersdelight:milk_bottle": [
+      "#farmersdelight:drinks",
+      "#forge:drinks",
+      "#forge:milk",
+      "#forge:milk/milk_bottle",
+      "farmerscontracts:feast_drinks contract demand"
+    ],
+    "farmersdelight:minced_beef": [
+      "#forge:food/meat",
+      "#forge:foods/meat",
+      "#forge:foods/meat/raw",
+      "#forge:raw_beef",
+      "#forge:raw_meat",
+      "FoodProperties constant MINCED_BEEF",
+      "minecraft:smoking input"
+    ],
+    "farmersdelight:mixed_salad": [
+      "#farmersdelight:meals",
+      "FoodProperties constant MIXED_SALAD",
+      "dish name: salad",
+      "farmerscontracts:farmers_market_common contract demand",
+      "farmerscontracts:feast_mains contract demand",
+      "farmerscontracts:feast_vegetables contract demand",
+      "farmerscontracts:hearty_meals_common contract demand"
+    ],
+    "farmersdelight:mushroom_rice": [
+      "#farmersdelight:meals",
+      "FoodProperties constant MUSHROOM_RICE",
+      "farmerscontracts:feast_mains contract demand",
+      "farmerscontracts:hearty_meals_common contract demand",
+      "farmersdelight:cooking output"
+    ],
+    "farmersdelight:mutton_chops": [
+      "#forge:food/meat",
+      "#forge:foods/meat",
+      "#forge:foods/meat/raw",
+      "#forge:raw_meat",
+      "#forge:raw_mutton",
+      "dish name: chops",
+      "minecraft:smoking input"
+    ],
+    "farmersdelight:mutton_wrap": [
+      "#farmersdelight:snacks",
+      "FoodProperties constant MUTTON_WRAP",
+      "farmerscontracts:feast_sides contract demand",
+      "farmerscontracts:village_kitchen_common contract demand"
+    ],
+    "farmersdelight:nether_salad": [
+      "FoodProperties constant NETHER_SALAD",
+      "dish name: salad"
+    ],
+    "farmersdelight:noodle_soup": [
+      "#farmersdelight:meals",
+      "FoodProperties constant NOODLE_SOUP",
+      "dish name: noodle, soup",
+      "farmerscontracts:feast_mains contract demand",
+      "farmerscontracts:hearty_meals_common contract demand",
+      "farmersdelight:cooking output"
+    ],
+    "farmersdelight:onion": [
+      "#forge:vegetables",
+      "#forge:vegetables/onion",
+      "FoodProperties constant ONION"
+    ],
+    "farmersdelight:onion_soup": [
+      "#farmersdelight:meals",
+      "FoodProperties constant ONION_SOUP",
+      "dish name: soup",
+      "farmerscontracts:feast_mains contract demand",
+      "farmerscontracts:hearty_meals_common contract demand",
+      "farmersdelight:cooking output"
+    ],
+    "farmersdelight:pasta_with_meatballs": [
+      "#farmersdelight:meals",
+      "FoodProperties constant PASTA_WITH_MEATBALLS",
+      "dish name: pasta",
+      "farmerscontracts:feast_mains contract demand",
+      "farmerscontracts:hearty_meals_common contract demand",
+      "farmerscontracts:traveling_merchant_rare contract demand",
+      "farmersdelight:cooking output"
+    ],
+    "farmersdelight:pasta_with_mutton_chop": [
+      "#farmersdelight:meals",
+      "FoodProperties constant PASTA_WITH_MUTTON_CHOP",
+      "dish name: chop, pasta",
+      "farmerscontracts:feast_mains contract demand",
+      "farmerscontracts:hearty_meals_common contract demand",
+      "farmersdelight:cooking output"
+    ],
+    "farmersdelight:pie_crust": [
+      "FoodProperties constant PIE_CRUST",
+      "dish name: pie"
+    ],
+    "farmersdelight:pumpkin_pie_slice": [
+      "#farmersdelight:sweets",
+      "dish name: pie",
+      "farmerscontracts:feast_desserts contract demand"
+    ],
+    "farmersdelight:pumpkin_slice": [
+      "FoodProperties constant PUMPKIN_SLICE"
+    ],
+    "farmersdelight:pumpkin_soup": [
+      "#farmersdelight:meals",
+      "FoodProperties constant PUMPKIN_SOUP",
+      "dish name: soup",
+      "farmerscontracts:feast_mains contract demand",
+      "farmerscontracts:hearty_meals_common contract demand",
+      "farmersdelight:cooking output"
+    ],
+    "farmersdelight:ratatouille": [
+      "#farmersdelight:meals",
+      "FoodProperties constant RATATOUILLE",
+      "dish name: ratatouille",
+      "farmerscontracts:feast_mains contract demand",
+      "farmerscontracts:hearty_meals_common contract demand",
+      "farmersdelight:cooking output"
+    ],
+    "farmersdelight:raw_pasta": [
+      "FoodProperties constant RAW_PASTA",
+      "dish name: pasta"
+    ],
+    "farmersdelight:rice_bale": [
+      "farmerscontracts:farmers_market_bulk contract demand"
+    ],
+    "farmersdelight:rice_roll_medley_block": [
+      "#farmersdelight:feasts",
+      "farmerscontracts:traveling_merchant_rare contract demand"
+    ],
+    "farmersdelight:roast_chicken_block": [
+      "#farmersdelight:feasts",
+      "farmerscontracts:traveling_merchant_rare contract demand"
+    ],
+    "farmersdelight:roasted_mutton_chops": [
+      "#farmersdelight:meals",
+      "FoodProperties constant ROASTED_MUTTON_CHOPS",
+      "dish name: chops, roasted",
+      "farmerscontracts:feast_mains contract demand",
+      "farmerscontracts:hearty_meals_common contract demand"
+    ],
+    "farmersdelight:salmon_roll": [
+      "#farmersdelight:snacks",
+      "FoodProperties constant SALMON_ROLL",
+      "farmerscontracts:feast_sides contract demand",
+      "farmerscontracts:village_kitchen_common contract demand"
+    ],
+    "farmersdelight:salmon_slice": [
+      "#forge:food/meat",
+      "#forge:foods/meat",
+      "#forge:foods/meat/raw",
+      "#forge:raw_fishes",
+      "#forge:raw_fishes/salmon",
+      "FoodProperties constant SALMON_SLICE",
+      "minecraft:smoking input"
+    ],
+    "farmersdelight:shepherds_pie_block": [
+      "#farmersdelight:feasts",
+      "dish name: pie",
+      "farmerscontracts:traveling_merchant_rare contract demand"
+    ],
+    "farmersdelight:smoked_ham": [
+      "#forge:food/meat",
+      "FoodProperties constant SMOKED_HAM",
+      "dish name: smoked",
+      "farmerscontracts:traveling_merchant_rare contract demand",
+      "minecraft:smoking output"
+    ],
+    "farmersdelight:squid_ink_pasta": [
+      "#farmersdelight:meals",
+      "FoodProperties constant SQUID_INK_PASTA",
+      "dish name: pasta",
+      "farmerscontracts:feast_mains contract demand",
+      "farmerscontracts:hearty_meals_common contract demand",
+      "farmerscontracts:traveling_merchant_rare contract demand",
+      "farmersdelight:cooking output"
+    ],
+    "farmersdelight:steak_and_potatoes": [
+      "#farmersdelight:meals",
+      "FoodProperties constant STEAK_AND_POTATOES",
+      "dish name: steak",
+      "farmerscontracts:feast_mains contract demand",
+      "farmerscontracts:hearty_meals_common contract demand"
+    ],
+    "farmersdelight:stuffed_potato": [
+      "#farmersdelight:snacks",
+      "FoodProperties constant STUFFED_POTATO",
+      "dish name: stuffed",
+      "farmerscontracts:feast_sides contract demand",
+      "farmerscontracts:village_kitchen_common contract demand"
+    ],
+    "farmersdelight:stuffed_pumpkin_block": [
+      "#farmersdelight:feasts",
+      "farmerscontracts:traveling_merchant_rare contract demand",
+      "farmersdelight:cooking output"
+    ],
+    "farmersdelight:sweet_berry_cheesecake": [
+      "#diet:special_food",
+      "#farmersdelight:pies",
+      "farmerscontracts:baked_goods_common contract demand",
+      "farmerscontracts:feast_baked contract demand"
+    ],
+    "farmersdelight:sweet_berry_cheesecake_slice": [
+      "#farmersdelight:sweets",
+      "farmerscontracts:feast_desserts contract demand"
+    ],
+    "farmersdelight:sweet_berry_cookie": [
+      "#farmersdelight:sweets",
+      "#forge:cookies",
+      "dish name: cookie",
+      "farmerscontracts:feast_desserts contract demand"
+    ],
+    "farmersdelight:tomato": [
+      "#forge:vegetables",
+      "#forge:vegetables/tomato",
+      "FoodProperties constant TOMATO"
+    ],
+    "farmersdelight:tomato_sauce": [
+      "FoodProperties constant TOMATO_SAUCE",
+      "farmerscontracts:farmers_market_common contract demand",
+      "farmerscontracts:feast_vegetables contract demand",
+      "farmersdelight:cooking output"
+    ],
+    "farmersdelight:vegetable_noodles": [
+      "#farmersdelight:meals",
+      "FoodProperties constant VEGETABLE_NOODLES",
+      "dish name: noodles",
+      "farmerscontracts:feast_mains contract demand",
+      "farmerscontracts:hearty_meals_common contract demand",
+      "farmersdelight:cooking output"
+    ],
+    "farmersdelight:vegetable_soup": [
+      "#farmersdelight:meals",
+      "FoodProperties constant VEGETABLE_SOUP",
+      "dish name: soup",
+      "farmerscontracts:feast_mains contract demand",
+      "farmerscontracts:hearty_meals_common contract demand",
+      "farmersdelight:cooking output"
+    ],
+    "farmersdelight:wheat_dough": [
+      "FoodProperties constant WHEAT_DOUGH",
+      "minecraft:smoking input"
+    ],
+    "farmersrespite:nether_wart_sourdough": [
+      "FoodProperties constant NETHER_WART_SOURDOUGH"
+    ],
+    "farmersrespite:rose_hip_pie": [
+      "dish name: pie"
+    ],
+    "farmersrespite:rose_hip_pie_slice": [
+      "FoodProperties constant ROSE_HIP_PIE_SLICE",
+      "dish name: pie"
+    ],
+    "festive_delight:festive_chicken_block": [
+      "reviewed edible item"
+    ],
+    "festive_delight:longevity_noodle": [
+      "Item class with food properties",
+      "dish name: noodle",
+      "farmersdelight:cooking output"
+    ],
+    "festive_delight:salmon_verrines": [
+      "Item class with food properties",
+      "farmersdelight:cooking output"
+    ],
+    "festive_delight:sugar_cane": [
+      "Item class with food properties"
+    ],
+    "mekanismdelight:salted_rice_ball": [
+      "FoodProperties constant SALTED_RICE_BALL"
+    ],
+    "mekanismdelight:sawdust_hamburger": [
+      "FoodProperties constant SAWDUST_HAMBURGER",
+      "dish name: hamburger"
+    ],
+    "minecraft:apple": [
+      "#forge:fruits/apple",
+      "reviewed edible item"
+    ],
+    "minecraft:baked_potato": [
+      "dish name: baked",
+      "reviewed edible item"
+    ],
+    "minecraft:beef": [
+      "#alexscaves:raw_meats",
+      "#forge:food/meat",
+      "#forge:foods/meat",
+      "#forge:foods/meat/raw",
+      "#forge:raw_beef",
+      "#forge:raw_meat",
+      "reviewed edible item"
+    ],
+    "minecraft:beetroot": [
+      "#forge:vegetables",
+      "#forge:vegetables/beetroot",
+      "farmerscontracts:farmers_market_common contract demand",
+      "reviewed edible item"
+    ],
+    "minecraft:beetroot_soup": [
+      "#farmersdelight:meals",
+      "dish name: soup",
+      "farmerscontracts:feast_mains contract demand",
+      "farmerscontracts:hearty_meals_common contract demand",
+      "farmersdelight:cooking output",
+      "reviewed edible item"
+    ],
+    "minecraft:bread": [
+      "#forge:bread",
+      "#forge:bread/wheat",
+      "dish name: bread",
+      "farmerscontracts:baked_goods_common contract demand",
+      "farmerscontracts:feast_baked contract demand",
+      "minecraft:smoking output",
+      "reviewed edible item"
+    ],
+    "minecraft:cake": [
+      "#farmersdelight:sweets",
+      "farmerscontracts:baked_goods_common contract demand",
+      "farmerscontracts:feast_baked contract demand",
+      "farmerscontracts:feast_desserts contract demand",
+      "reviewed edible item"
+    ],
+    "minecraft:carrot": [
+      "#forge:vegetables",
+      "#forge:vegetables/carrot",
+      "farmerscontracts:farmers_market_common contract demand",
+      "reviewed edible item"
+    ],
+    "minecraft:chicken": [
+      "#alexscaves:raw_meats",
+      "#forge:food/meat",
+      "#forge:foods/meat",
+      "#forge:foods/meat/raw",
+      "#forge:raw_chicken",
+      "#forge:raw_meat",
+      "reviewed edible item"
+    ],
+    "minecraft:chorus_fruit": [
+      "#forge:fruits",
+      "#forge:fruits/chorus",
+      "reviewed edible item"
+    ],
+    "minecraft:cod": [
+      "#alexscaves:raw_meats",
+      "#forge:food/meat",
+      "#forge:foods/meat",
+      "#forge:foods/meat/raw",
+      "#forge:raw_fishes",
+      "#forge:raw_fishes/cod",
+      "reviewed edible item"
+    ],
+    "minecraft:cooked_beef": [
+      "#forge:cooked_beef",
+      "#forge:food/meat",
+      "#forge:foods/meat",
+      "#forge:foods/meat/cooked",
+      "dish name: cooked",
+      "reviewed edible item"
+    ],
+    "minecraft:cooked_chicken": [
+      "#forge:cooked_chicken",
+      "#forge:food/meat",
+      "#forge:foods/meat",
+      "#forge:foods/meat/cooked",
+      "dish name: cooked",
+      "reviewed edible item"
+    ],
+    "minecraft:cooked_cod": [
+      "#forge:cooked_fishes",
+      "#forge:cooked_fishes/cod",
+      "#forge:food/meat",
+      "#forge:foods/meat",
+      "#forge:foods/meat/cooked",
+      "dish name: cooked",
+      "reviewed edible item"
+    ],
+    "minecraft:cooked_mutton": [
+      "#forge:cooked_mutton",
+      "#forge:food/meat",
+      "#forge:foods/meat",
+      "#forge:foods/meat/cooked",
+      "dish name: cooked",
+      "reviewed edible item"
+    ],
+    "minecraft:cooked_porkchop": [
+      "#forge:cooked_pork",
+      "#forge:food/meat",
+      "#forge:foods/meat",
+      "#forge:foods/meat/cooked",
+      "dish name: cooked",
+      "reviewed edible item"
+    ],
+    "minecraft:cooked_rabbit": [
+      "#forge:cooked_rabbit",
+      "#forge:food/meat",
+      "#forge:foods/meat",
+      "#forge:foods/meat/cooked",
+      "dish name: cooked",
+      "reviewed edible item"
+    ],
+    "minecraft:cooked_salmon": [
+      "#forge:cooked_fishes",
+      "#forge:cooked_fishes/salmon",
+      "#forge:food/meat",
+      "#forge:foods/meat",
+      "#forge:foods/meat/cooked",
+      "dish name: cooked",
+      "reviewed edible item"
+    ],
+    "minecraft:cookie": [
+      "#farmersdelight:sweets",
+      "#forge:cookies",
+      "dish name: cookie",
+      "farmerscontracts:baked_goods_common contract demand",
+      "farmerscontracts:feast_baked contract demand",
+      "farmerscontracts:feast_desserts contract demand",
+      "reviewed edible item"
+    ],
+    "minecraft:enchanted_golden_apple": [
+      "reviewed edible item"
+    ],
+    "minecraft:glow_berries": [
+      "#forge:berries",
+      "#forge:fruits",
+      "#forge:fruits/glow_berries",
+      "reviewed edible item"
+    ],
+    "minecraft:golden_apple": [
+      "reviewed edible item"
+    ],
+    "minecraft:golden_carrot": [
+      "reviewed edible item"
+    ],
+    "minecraft:honey_bottle": [
+      "farmersdelight:cooking output",
+      "reviewed edible item"
+    ],
+    "minecraft:melon": [
+      "farmerscontracts:farmers_market_common contract demand"
+    ],
+    "minecraft:melon_slice": [
+      "#forge:fruits/melon",
+      "reviewed edible item"
+    ],
+    "minecraft:milk_bucket": [
+      "#forge:milk",
+      "#forge:milk/milk",
+      "reviewed edible item"
+    ],
+    "minecraft:mushroom_stew": [
+      "#farmersdelight:meals",
+      "dish name: stew",
+      "farmerscontracts:feast_mains contract demand",
+      "farmerscontracts:hearty_meals_common contract demand",
+      "farmersdelight:cooking output",
+      "reviewed edible item"
+    ],
+    "minecraft:mutton": [
+      "#alexscaves:raw_meats",
+      "#forge:food/meat",
+      "#forge:foods/meat",
+      "#forge:foods/meat/raw",
+      "#forge:raw_meat",
+      "#forge:raw_mutton",
+      "reviewed edible item"
+    ],
+    "minecraft:porkchop": [
+      "#alexscaves:raw_meats",
+      "#forge:food/meat",
+      "#forge:foods/meat",
+      "#forge:foods/meat/raw",
+      "#forge:raw_meat",
+      "#forge:raw_pork",
+      "reviewed edible item"
+    ],
+    "minecraft:potato": [
+      "#forge:vegetables",
+      "#forge:vegetables/potato",
+      "farmerscontracts:farmers_market_common contract demand",
+      "reviewed edible item"
+    ],
+    "minecraft:pumpkin": [
+      "farmerscontracts:farmers_market_common contract demand"
+    ],
+    "minecraft:pumpkin_pie": [
+      "#diet:special_food",
+      "#farmersdelight:pies",
+      "dish name: pie",
+      "farmerscontracts:baked_goods_common contract demand",
+      "farmerscontracts:feast_baked contract demand",
+      "reviewed edible item"
+    ],
+    "minecraft:rabbit": [
+      "#alexscaves:raw_meats",
+      "#forge:food/meat",
+      "#forge:foods/meat",
+      "#forge:foods/meat/raw",
+      "#forge:raw_meat",
+      "#forge:raw_rabbit",
+      "reviewed edible item"
+    ],
+    "minecraft:rabbit_stew": [
+      "#farmersdelight:meals",
+      "dish name: stew",
+      "farmerscontracts:feast_mains contract demand",
+      "farmerscontracts:hearty_meals_common contract demand",
+      "farmersdelight:cooking output",
+      "reviewed edible item"
+    ],
+    "minecraft:salmon": [
+      "#alexscaves:raw_meats",
+      "#forge:food/meat",
+      "#forge:foods/meat",
+      "#forge:foods/meat/raw",
+      "#forge:raw_fishes",
+      "#forge:raw_fishes/salmon",
+      "reviewed edible item"
+    ],
+    "minecraft:sweet_berries": [
+      "#forge:berries",
+      "#forge:fruits",
+      "#forge:fruits/sweet_berries",
+      "reviewed edible item"
+    ],
+    "minecraft:tropical_fish": [
+      "#alexscaves:raw_meats",
+      "#forge:food/meat",
+      "#forge:foods/meat",
+      "#forge:foods/meat/raw",
+      "#forge:raw_fishes",
+      "#forge:raw_fishes/tropical_fish",
+      "reviewed edible item"
+    ],
+    "minecraft:wheat": [
+      "farmerscontracts:farmers_market_common contract demand"
+    ],
+    "miners_delight:arthropod": [
+      "#brewinandchewin:raw_meats",
+      "#forge:foods/meat",
+      "#forge:foods/meat/raw",
+      "#forge:raw_meat",
+      "FoodProperties constant ARTHROPOD"
+    ],
+    "miners_delight:baked_cave_carrot": [
+      "FoodProperties constant BAKED_CAVE_CARROT",
+      "dish name: baked",
+      "minecraft:smoking output"
+    ],
+    "miners_delight:baked_spider_leg": [
+      "FoodProperties constant BAKED_SPIDER_LEG",
+      "dish name: baked",
+      "minecraft:smoking output"
+    ],
+    "miners_delight:baked_squid": [
+      "#forge:cooked_fishes",
+      "#forge:food/meat",
+      "#forge:foods/cooked_squid",
+      "#forge:foods/meat",
+      "#forge:foods/meat/cooked",
+      "#forge:foods/squid",
+      "FoodProperties constant BAKED_SQUID",
+      "dish name: baked",
+      "minecraft:smoking output"
+    ],
+    "miners_delight:baked_tentacles": [
+      "#forge:foods/tentacles",
+      "FoodProperties constant BAKED_TENTACLES",
+      "dish name: baked",
+      "minecraft:smoking output"
+    ],
+    "miners_delight:bat_cookie": [
+      "#forge:cookies",
+      "FoodProperties constant BAT_COOKIE",
+      "dish name: cookie"
+    ],
+    "miners_delight:bat_rolls": [
+      "FoodProperties constant BAT_ROLLS",
+      "farmersdelight:cooking output"
+    ],
+    "miners_delight:bat_soup": [
+      "#farmersdelight:meals",
+      "FoodProperties constant BAT_SOUP",
+      "dish name: soup",
+      "farmerscontracts:feast_mains contract demand",
+      "farmerscontracts:hearty_meals_common contract demand",
+      "farmersdelight:cooking output"
+    ],
+    "miners_delight:bat_wing": [
+      "#forge:foods/bat_wing",
+      "FoodProperties constant BAT_WING",
+      "minecraft:smoking input"
+    ],
+    "miners_delight:cave_carrot": [
+      "#forge:vegetables",
+      "#forge:vegetables/cave_carrot",
+      "FoodProperties constant CAVE_CARROT",
+      "minecraft:smoking input"
+    ],
+    "miners_delight:cave_hamburger": [
+      "FoodProperties constant CAVE_HAMBURGER",
+      "dish name: hamburger"
+    ],
+    "miners_delight:cave_soup": [
+      "#farmersdelight:meals",
+      "FoodProperties constant CAVE_SOUP",
+      "dish name: soup",
+      "farmerscontracts:feast_mains contract demand",
+      "farmerscontracts:hearty_meals_common contract demand",
+      "farmersdelight:cooking output"
+    ],
+    "miners_delight:cooked_arthropod": [
+      "FoodProperties constant COOKED_ARTHROPOD",
+      "dish name: cooked"
+    ],
+    "miners_delight:copper_carrot": [
+      "FoodProperties constant COPPER_CARROT",
+      "reviewed edible item"
+    ],
+    "miners_delight:crunchy_bar": [
+      "#brewinandchewin:raw_meats",
+      "FoodProperties constant CRUNCHY_BAR"
+    ],
+    "miners_delight:fake_meatloaf": [
+      "#farmersdelight:feasts",
+      "farmerscontracts:traveling_merchant_rare contract demand",
+      "farmersdelight:cooking output"
+    ],
+    "miners_delight:glazed_arachnid_limbs": [
+      "#farmersdelight:feasts",
+      "farmerscontracts:traveling_merchant_rare contract demand"
+    ],
+    "miners_delight:glow_ink_pasta": [
+      "#farmersdelight:meals",
+      "FoodProperties constant GLOW_INK_PASTA",
+      "dish name: pasta",
+      "farmerscontracts:feast_mains contract demand",
+      "farmerscontracts:hearty_meals_common contract demand",
+      "farmersdelight:cooking output"
+    ],
+    "miners_delight:glow_squid": [
+      "#forge:food/meat",
+      "#forge:foods/glow_squid",
+      "#forge:foods/meat",
+      "#forge:foods/meat/raw",
+      "#forge:foods/raw_squid",
+      "#forge:foods/squid",
+      "#forge:raw_fishes",
+      "#forge:raw_fishes/squid",
+      "#forge:raw_squid",
+      "FoodProperties constant GLOW_SQUID",
+      "minecraft:smoking input"
+    ],
+    "miners_delight:golden_nutritional_bar": [
+      "FoodProperties constant GOLDEN_NUTRITIONAL_BAR"
+    ],
+    "miners_delight:improvised_barbecue_stick": [
+      "FoodProperties constant IMPROVISED_BARBECUE_STICK"
+    ],
+    "miners_delight:insect_sandwich": [
+      "FoodProperties constant INSECT_SANDWICH",
+      "dish name: sandwich"
+    ],
+    "miners_delight:insect_stew": [
+      "#farmersdelight:meals",
+      "FoodProperties constant INSECT_STEW",
+      "dish name: stew",
+      "farmerscontracts:feast_mains contract demand",
+      "farmerscontracts:hearty_meals_common contract demand",
+      "farmersdelight:cooking output"
+    ],
+    "miners_delight:insect_wrap": [
+      "FoodProperties constant INSECT_WRAP"
+    ],
+    "miners_delight:moss": [
+      "FoodProperties constant MOSS"
+    ],
+    "miners_delight:nutritional_bar": [
+      "FoodProperties constant NUTRITIONAL_BAR"
+    ],
+    "miners_delight:pasta_with_veggieballs": [
+      "#farmersdelight:meals",
+      "FoodProperties constant PASTA_WITH_VEGGIEBALLS",
+      "dish name: pasta",
+      "farmerscontracts:feast_mains contract demand",
+      "farmerscontracts:hearty_meals_common contract demand",
+      "farmersdelight:cooking output"
+    ],
+    "miners_delight:seasoned_arthropods": [
+      "#farmersdelight:meals",
+      "FoodProperties constant SEASONED_ARTHROPODS",
+      "farmerscontracts:feast_mains contract demand",
+      "farmerscontracts:hearty_meals_common contract demand"
+    ],
+    "miners_delight:silverfish_eggs": [
+      "FoodProperties constant SILVERFISH_EGGS"
+    ],
+    "miners_delight:smoked_bat_wing": [
+      "#forge:foods/bat_wing",
+      "FoodProperties constant SMOKED_BAT_WING",
+      "dish name: smoked",
+      "minecraft:smoking output"
+    ],
+    "miners_delight:squid": [
+      "#forge:food/meat",
+      "#forge:foods/meat",
+      "#forge:foods/meat/raw",
+      "#forge:foods/raw_squid",
+      "#forge:foods/squid",
+      "#forge:raw_fishes",
+      "#forge:raw_fishes/squid",
+      "#forge:raw_squid",
+      "FoodProperties constant SQUID",
+      "minecraft:smoking input"
+    ],
+    "miners_delight:squid_sandwich": [
+      "FoodProperties constant SQUID_SANDWICH",
+      "dish name: sandwich"
+    ],
+    "miners_delight:stuffed_squid": [
+      "#farmersdelight:feasts",
+      "farmerscontracts:traveling_merchant_rare contract demand",
+      "farmersdelight:cooking output"
+    ],
+    "miners_delight:takoyaki": [
+      "FoodProperties constant TAKOYAKI",
+      "dish name: takoyaki",
+      "farmersdelight:cooking output"
+    ],
+    "miners_delight:tentacles": [
+      "#forge:food/meat",
+      "#forge:foods/meat",
+      "#forge:foods/meat/raw",
+      "#forge:foods/raw_squid",
+      "#forge:foods/tentacles",
+      "#forge:raw_fishes",
+      "#forge:raw_fishes/squid",
+      "#forge:raw_fishes/squid/tentacles",
+      "FoodProperties constant TENTACLES",
+      "minecraft:smoking input"
+    ],
+    "miners_delight:tentacles_on_a_stick": [
+      "FoodProperties constant TENTACLES_ON_A_STICK"
+    ],
+    "miners_delight:vegan_hamburger": [
+      "FoodProperties constant VEGAN_HAMBURGER",
+      "dish name: hamburger"
+    ],
+    "miners_delight:vegan_patty": [
+      "FoodProperties constant VEGAN_PATTY"
+    ],
+    "miners_delight:vegan_steak_and_potatoes": [
+      "#farmersdelight:meals",
+      "FoodProperties constant VEGAN_STEAK_AND_POTATOES",
+      "dish name: steak",
+      "farmerscontracts:feast_mains contract demand",
+      "farmerscontracts:hearty_meals_common contract demand"
+    ],
+    "miners_delight:vegan_wrap": [
+      "FoodProperties constant VEGAN_WRAP"
+    ],
+    "miners_delight:weird_caviar": [
+      "FoodProperties constant WEIRD_CAVIAR",
+      "reviewed edible item"
+    ],
+    "mynethersdelight:bleeding_tartar": [
+      "FoodProperties constant BLEEDING_TARTAR"
+    ],
+    "mynethersdelight:boiled_egg": [
+      "#forge:boiled_egg",
+      "#forge:cooked_eggs",
+      "FoodProperties constant BOILED_EGG",
+      "farmersdelight:cooking output",
+      "minecraft:smoking output"
+    ],
+    "mynethersdelight:bread_loaf": [
+      "#farmersdelight:feasts",
+      "dish name: bread, loaf",
+      "farmerscontracts:traveling_merchant_rare contract demand",
+      "minecraft:smoking output"
+    ],
+    "mynethersdelight:burnt_roll": [
+      "FoodProperties constant BURNT_ROLL",
+      "farmersdelight:cooking output"
+    ],
+    "mynethersdelight:chilidog": [
+      "FoodProperties constant CHILIDOG",
+      "farmersdelight:cooking output"
+    ],
+    "mynethersdelight:crimson_stroganoff": [
+      "FoodProperties constant CRIMSON_STROGANOFF",
+      "dish name: stroganoff",
+      "farmersdelight:cooking output"
+    ],
+    "mynethersdelight:deviled_egg": [
+      "FoodProperties constant DEVILED_EGG",
+      "farmersdelight:cooking output"
+    ],
+    "mynethersdelight:dried_ghast_with_milk": [
+      "FoodProperties constant DRIED_GHAST_WITH_MILK",
+      "reviewed edible item"
+    ],
+    "mynethersdelight:egg_soup": [
+      "FoodProperties constant EGG_SOUP",
+      "dish name: soup",
+      "farmersdelight:cooking output"
+    ],
+    "mynethersdelight:fries_ghasta": [
+      "FoodProperties constant FRIES_GHASTA",
+      "farmersdelight:cooking output"
+    ],
+    "mynethersdelight:ghasmati": [
+      "#forge:raw_ghast"
+    ],
+    "mynethersdelight:ghast_dough": [
+      "minecraft:smoking input"
+    ],
+    "mynethersdelight:ghast_salad": [
+      "FoodProperties constant GHAST_SALAD",
+      "dish name: salad"
+    ],
+    "mynethersdelight:ghast_sourdough": [
+      "brewinandchewin:fermenting output",
+      "minecraft:smoking input"
+    ],
+    "mynethersdelight:ghasta": [
+      "#forge:food/meat",
+      "#forge:foods/meat",
+      "#forge:foods/meat/raw",
+      "#forge:raw_fishes",
+      "#forge:raw_ghast",
+      "#forge:rice_pasta",
+      "FoodProperties constant GHASTA"
+    ],
+    "mynethersdelight:ghasta_with_cream": [
+      "#farmersdelight:feasts",
+      "FoodProperties constant GHASTA_WITH_CREAM",
+      "farmerscontracts:traveling_merchant_rare contract demand"
+    ],
+    "mynethersdelight:giant_takoyaki": [
+      "FoodProperties constant GIANT_TAKOYAKI",
+      "dish name: takoyaki",
+      "farmersdelight:cooking output"
+    ],
+    "mynethersdelight:golden_egg": [
+      "#forge:cooked_eggs",
+      "FoodProperties constant GOLDEN_EGG"
+    ],
+    "mynethersdelight:hot_wings": [
+      "FoodProperties constant HOT_WINGS",
+      "farmersdelight:cooking output"
+    ],
+    "mynethersdelight:hot_wings_bucket": [
+      "FoodProperties constant HOT_WINGS_BUCKET"
+    ],
+    "mynethersdelight:minced_strider": [
+      "#brewinandchewin:foods/horror_meat",
+      "#brewinandchewin:foods/jerky_meat",
+      "#forge:foods/meat",
+      "#forge:foods/meat/raw",
+      "#forge:raw_meat",
+      "#forge:raw_strider",
+      "FoodProperties constant MINCED_STRIDER"
+    ],
+    "mynethersdelight:rock_soup": [
+      "FoodProperties constant ROCK_SOUP",
+      "dish name: soup",
+      "farmersdelight:cooking output"
+    ],
+    "mynethersdelight:scotch_eggs": [
+      "FoodProperties constant SCOTCH_EGGS",
+      "farmersdelight:cooking output"
+    ],
+    "mynethersdelight:sizzling_pudding": [
+      "FoodProperties constant SIZZLING_PUDDING",
+      "dish name: pudding"
+    ],
+    "mynethersdelight:slices_of_bread": [
+      "#forge:bread",
+      "FoodProperties constant SLICES_OF_BREAD",
+      "dish name: bread",
+      "minecraft:smoking input"
+    ],
+    "mynethersdelight:spicy_cotton": [
+      "FoodProperties constant SPICY_COTTON"
+    ],
+    "mynethersdelight:spicy_curry": [
+      "FoodProperties constant SPICY_CURRY",
+      "dish name: curry",
+      "farmersdelight:cooking output"
+    ],
+    "mynethersdelight:strider_egg": [
+      "FoodProperties constant STRIDER_EGG"
+    ],
+    "mynethersdelight:strider_slice": [
+      "#forge:food/meat",
+      "#forge:foods/meat",
+      "#forge:foods/meat/raw",
+      "#forge:raw_fishes",
+      "#forge:raw_strider",
+      "FoodProperties constant STRIDER_SLICE"
+    ],
+    "mynethersdelight:strider_stew": [
+      "FoodProperties constant STRIDER_STEW",
+      "dish name: stew",
+      "farmersdelight:cooking output"
+    ],
+    "mynethersdelight:strider_with_grilled_fungus": [
+      "dish name: grilled",
+      "farmersdelight:cooking output"
+    ],
+    "mynethersdelight:striderloaf": [
+      "#farmersdelight:feasts",
+      "FoodProperties constant STRIDERLOAF",
+      "farmerscontracts:traveling_merchant_rare contract demand"
+    ],
+    "mynethersdelight:tear_popsicle": [
+      "FoodProperties constant TEAR_POPSICLE",
+      "dish name: popsicle"
+    ],
+    "mynethersdelight:toasts": [
+      "#forge:bread",
+      "FoodProperties constant TOASTS",
+      "minecraft:smoking output"
+    ],
+    "mynethersdelight:twisted_ghasta": [
+      "FoodProperties constant TWISTED_GHASTA",
+      "farmersdelight:cooking output"
+    ],
+    "oceanic_delight:caesar_salad": [
+      "Item class with food properties",
+      "dish name: salad"
+    ],
+    "oceanic_delight:egg_roll": [
+      "Item class with food properties"
+    ],
+    "oceanic_delight:nautilus_juice": [
+      "Item class with food properties",
+      "dish name: juice",
+      "farmersdelight:cooking output"
+    ],
+    "oceanic_delight:potato_salad": [
+      "Item class with food properties",
+      "dish name: salad"
+    ],
+    "oceanic_delight:sea_grape": [
+      "Item class with food properties"
+    ],
+    "oceanic_delight:sea_grape_juice": [
+      "Item class with food properties",
+      "dish name: juice"
+    ],
+    "oceanic_delight:sea_pickle_slices": [
+      "Item class with food properties"
+    ],
+    "oceanic_delight:sea_salad": [
+      "Item class with food properties",
+      "dish name: salad"
+    ],
+    "oceanic_delight:sponge_cake": [
+      "reviewed edible item"
+    ],
+    "oceanic_delight:sponge_cake_slice": [
+      "Item class with food properties"
+    ],
+    "oceanic_delight:steamed_beef": [
+      "Item class with food properties",
+      "dish name: steamed",
+      "farmersdelight:cooking output"
+    ],
+    "oceanic_delight:stuffed_pufferfish": [
+      "farmersdelight:cooking output"
+    ],
+    "quark:ancient_fruit": [
+      "Item class with food properties"
+    ],
+    "rottencreatures:frozen_rotten_flesh": [
+      "FoodProperties constant FROZEN_ROTTEN_FLESH",
+      "minecraft:smoking input"
+    ],
+    "rottencreatures:magma_rotten_flesh": [
+      "FoodProperties constant MAGMA_ROTTEN_FLESH"
+    ],
+    "sons_of_sins:flesh_of_demise": [
+      "Item class with food properties"
+    ],
+    "sons_of_sins:heart": [
+      "Item class with food properties"
+    ],
+    "sons_of_sins:muscle": [
+      "Item class with food properties"
+    ],
+    "sons_of_sins:ribs": [
+      "Item class with food properties"
+    ],
+    "supplementaries:candy": [
+      "Item class with food properties",
+      "dish name: candy"
+    ],
+    "supplementaries:lumisene_bottle": [
+      "reviewed edible item"
+    ],
+    "supplementaries:pancake": [
+      "#forge:pancakes",
+      "Item class with food properties",
+      "farmersdelight:cooking output"
+    ],
+    "the_bumblezone:bee_bread": [
+      "dish name: bread",
+      "reviewed edible item"
+    ],
+    "the_bumblezone:bee_soup": [
+      "dish name: soup",
+      "reviewed edible item"
+    ],
+    "the_bumblezone:royal_jelly_bottle": [
+      "reviewed edible item"
+    ],
+    "the_bumblezone:sugar_water_bottle": [
+      "reviewed edible item"
+    ],
+    "unusualend:blob_stew": [
+      "Item class with food properties",
+      "dish name: stew",
+      "farmersdelight:cooking output"
+    ],
+    "unusualend:bolok_fin": [
+      "#forge:food/meat",
+      "Item class with food properties"
+    ],
+    "unusualend:chorus_juice": [
+      "dish name: juice",
+      "farmersdelight:cooking output"
+    ],
+    "unusualend:chorus_petal": [
+      "Item class with food properties"
+    ],
+    "unusualend:chorus_pie": [
+      "#delightful:compat_pies",
+      "#diet:special_food",
+      "#farmersdelight:pies",
+      "Item class with food properties",
+      "dish name: pie",
+      "farmerscontracts:baked_goods_common contract demand",
+      "farmerscontracts:feast_baked contract demand"
+    ],
+    "unusualend:chorus_tea": [
+      "Item class with food properties",
+      "dish name: tea",
+      "farmersdelight:cooking output"
+    ],
+    "unusualend:citrine_gum": [
+      "Item class with food properties"
+    ],
+    "unusualend:cooked_bolok_fin": [
+      "#forge:food/meat",
+      "Item class with food properties",
+      "dish name: cooked"
+    ],
+    "unusualend:end_blob_jelly": [
+      "Item class with food properties"
+    ],
+    "unusualend:ender_stew": [
+      "Item class with food properties",
+      "dish name: stew",
+      "farmersdelight:cooking output"
+    ],
+    "unusualend:gloopilon_slice": [
+      "Item class with food properties"
+    ],
+    "unusualend:lurker_sludge": [
+      "Item class with food properties"
+    ],
+    "unusualend:prismatic_gum": [
+      "Item class with food properties"
+    ],
+    "unusualend:warped_berries": [
+      "#forge:berries",
+      "#forge:fruits"
+    ],
+    "unusualend:warped_stew": [
+      "Item class with food properties",
+      "dish name: stew",
+      "farmersdelight:cooking output"
+    ]
+  },
+  "food_objectives_removed": {
+    "armorer": 0,
+    "butcher": 71,
+    "cleric": 4,
+    "farmer": 171,
+    "fisherman": 35,
+    "fletcher": 0,
+    "inventor": 0,
+    "leatherer": 0,
+    "librarian": 2,
+    "mapper": 0,
+    "shepherd": 0,
+    "supplies": 204,
+    "toolsmith": 0
+  },
+  "food_policy": "Farmer's Delight: Contracts & Feasts owns food deliveries. Items that are edible or drinkable (vanilla list, food tags, cooking/smoking/brewing/fermenting/serving recipes, dish names, FoodProperties bytecode) or requested by any farmerscontracts contract pool are removed from every Bountiful objective pool, including native Bountiful pools via same-path datapack overrides. Raw eggs, potions and inedible brewing ingredients remain objectives; food remains allowed as rewards.",
   "kill_entities": [
     "fangs_n_claws:goblin",
     "fangs_n_claws:dart_goblin"
   ],
+  "native_food_objectives_removed": {
+    "data/bountiful/bounty_pools/bountiful/butcher_objs.json": {
+      "minecraft:beef": [
+        "#alexscaves:raw_meats",
+        "#forge:food/meat",
+        "#forge:foods/meat",
+        "#forge:foods/meat/raw",
+        "#forge:raw_beef",
+        "#forge:raw_meat",
+        "reviewed edible item"
+      ],
+      "minecraft:chicken": [
+        "#alexscaves:raw_meats",
+        "#forge:food/meat",
+        "#forge:foods/meat",
+        "#forge:foods/meat/raw",
+        "#forge:raw_chicken",
+        "#forge:raw_meat",
+        "reviewed edible item"
+      ],
+      "minecraft:mutton": [
+        "#alexscaves:raw_meats",
+        "#forge:food/meat",
+        "#forge:foods/meat",
+        "#forge:foods/meat/raw",
+        "#forge:raw_meat",
+        "#forge:raw_mutton",
+        "reviewed edible item"
+      ],
+      "minecraft:porkchop": [
+        "#alexscaves:raw_meats",
+        "#forge:food/meat",
+        "#forge:foods/meat",
+        "#forge:foods/meat/raw",
+        "#forge:raw_meat",
+        "#forge:raw_pork",
+        "reviewed edible item"
+      ],
+      "minecraft:rabbit": [
+        "#alexscaves:raw_meats",
+        "#forge:food/meat",
+        "#forge:foods/meat",
+        "#forge:foods/meat/raw",
+        "#forge:raw_meat",
+        "#forge:raw_rabbit",
+        "reviewed edible item"
+      ],
+      "minecraft:sweet_berries": [
+        "#forge:berries",
+        "#forge:fruits",
+        "#forge:fruits/sweet_berries",
+        "reviewed edible item"
+      ]
+    },
+    "data/bountiful/bounty_pools/bountiful/farmer_objs.json": {
+      "minecraft:baked_potato": [
+        "dish name: baked",
+        "reviewed edible item"
+      ],
+      "minecraft:beetroot": [
+        "#forge:vegetables",
+        "#forge:vegetables/beetroot",
+        "farmerscontracts:farmers_market_common contract demand",
+        "reviewed edible item"
+      ],
+      "minecraft:beetroot_soup": [
+        "#farmersdelight:meals",
+        "dish name: soup",
+        "farmerscontracts:feast_mains contract demand",
+        "farmerscontracts:hearty_meals_common contract demand",
+        "farmersdelight:cooking output",
+        "reviewed edible item"
+      ],
+      "minecraft:carrot": [
+        "#forge:vegetables",
+        "#forge:vegetables/carrot",
+        "farmerscontracts:farmers_market_common contract demand",
+        "reviewed edible item"
+      ],
+      "minecraft:melon": [
+        "farmerscontracts:farmers_market_common contract demand"
+      ],
+      "minecraft:melon_slice": [
+        "#forge:fruits/melon",
+        "reviewed edible item"
+      ],
+      "minecraft:mushroom_stew": [
+        "#farmersdelight:meals",
+        "dish name: stew",
+        "farmerscontracts:feast_mains contract demand",
+        "farmerscontracts:hearty_meals_common contract demand",
+        "farmersdelight:cooking output",
+        "reviewed edible item"
+      ],
+      "minecraft:potato": [
+        "#forge:vegetables",
+        "#forge:vegetables/potato",
+        "farmerscontracts:farmers_market_common contract demand",
+        "reviewed edible item"
+      ],
+      "minecraft:pumpkin": [
+        "farmerscontracts:farmers_market_common contract demand"
+      ],
+      "minecraft:wheat": [
+        "farmerscontracts:farmers_market_common contract demand"
+      ]
+    },
+    "data/bountiful/bounty_pools/bountiful/fisherman_objs.json": {
+      "minecraft:cod": [
+        "#alexscaves:raw_meats",
+        "#forge:food/meat",
+        "#forge:foods/meat",
+        "#forge:foods/meat/raw",
+        "#forge:raw_fishes",
+        "#forge:raw_fishes/cod",
+        "reviewed edible item"
+      ],
+      "minecraft:salmon": [
+        "#alexscaves:raw_meats",
+        "#forge:food/meat",
+        "#forge:foods/meat",
+        "#forge:foods/meat/raw",
+        "#forge:raw_fishes",
+        "#forge:raw_fishes/salmon",
+        "reviewed edible item"
+      ],
+      "minecraft:tropical_fish": [
+        "#alexscaves:raw_meats",
+        "#forge:food/meat",
+        "#forge:foods/meat",
+        "#forge:foods/meat/raw",
+        "#forge:raw_fishes",
+        "#forge:raw_fishes/tropical_fish",
+        "reviewed edible item"
+      ]
+    }
+  },
   "non_item_recipe_outputs": [
     {
       "output": {
@@ -589846,11 +592594,27 @@
       "source": "planets+-bv1.7.5-1.20x.jar!data/planetsplus/recipes/machine/crucible/crucible_venus_stone_to_lava.json"
     }
   ],
+  "objective_items": {
+    "armorer": 167,
+    "butcher": 10,
+    "cleric": 55,
+    "farmer": 38,
+    "fisherman": 61,
+    "fletcher": 17,
+    "inventor": 54,
+    "leatherer": 27,
+    "librarian": 85,
+    "mapper": 63,
+    "shepherd": 113,
+    "supplies": 2296,
+    "toolsmith": 63
+  },
   "policy": "Every acquisition-proven item is mapped to all applicable profession pools or shared delivery pools available to all twelve decrees, unless explicitly excluded for creative/admin, disabled content, station/container/NBT, unique progression, a runtime-confirmed BlockItem/EntityBlock safety veto, or the 2500-item shared supply cap. The cap uses deterministic namespace round-robin selection. Item models are acquisition-audit candidates, never obtainability proofs. Loot requires placement/living-class evidence; complete spawn/config/world reachability and procedural-only acquisition are not claimed. Native registry/block-entity checks still apply.",
   "recipe_namespaces_without_safe_candidates": [
     "abnormals_delight",
     "betterinventory",
     "bountiful",
+    "farmerscontracts",
     "potion_blending",
     "storagedelight"
   ],

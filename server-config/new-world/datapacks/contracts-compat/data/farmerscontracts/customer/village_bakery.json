@@ -1,0 +1,13 @@
+{
+  "name": "Village Bakery",
+  "objectives": [
+    "farmerscontracts:baked_goods_common",
+    "contracts_compat:bakery_desserts"
+  ],
+  "rewards": [
+    "farmerscontracts:currency"
+  ],
+  "bonus_rewards": [
+    "farmerscontracts:bonus_baked"
+  ]
+}

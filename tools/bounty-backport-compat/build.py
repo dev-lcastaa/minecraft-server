@@ -88,6 +88,63 @@ EXACT_CATEGORY = {
     "butchersdelightfoods:coockedbeeftenderloin": "butcher",
     "butchersdelight:cleaver": "toolsmith",
 }
+# Farmer's Delight: Contracts & Feasts owns food deliveries, so food never
+# becomes a Bountiful objective. Food stays allowed as a reward/payout.
+FOOD_PROPERTIES = "Lnet/minecraft/world/food/FoodProperties;"
+FOOD_TAG = re.compile(
+    r"^(?:farmersdelight:(?:meals|drinks|feasts|pies|snacks|sweets)|"
+    r"forge:(?:foods?|fruits|vegetables|berries|juices|drinks|bread|cookies|pancakes|cheese|chocolate|"
+    r"cooked_[a-z_]+|raw_(?!materials)[a-z_]+|meat_cooked|meat_uncooked|milk|boiled_egg|cooked_eggs|"
+    r"salad_ingredients|nuts|cooked_nuts|coconut|nut_butter|peanut_butter|cornbread|rice_pasta)(?:/.*)?|"
+    r"brewinandchewin:(?:fermented_drinks|foods/.*|raw_meats)|dungeonsdelight:(?:monster_foods|sculk_foods)|"
+    r"alexscaves:raw_meats|ars_nouveau:magic_food|diet:special_food|"
+    r"delightful:(?:compat_pies|(?:raw|cooked)_venison.*)|nethersdelight:meal_item|"
+    r"supplementaries:chocolate_bars|alexsdelight:cooked_.*)$")
+FOOD_RECIPE_TYPES = {"farmersdelight:cooking", "minecraft:smoking", "dungeonsdelight:monster_cooking",
+                     "farmersrespite:brewing", "brewinandchewin:fermenting",
+                     "farmersdelight:food_serving", "dungeonsdelight:monster_food_serving"}
+VANILLA_FOOD = {f"minecraft:{name}" for name in (
+    "apple", "baked_potato", "beef", "beetroot", "beetroot_soup", "bread", "cake", "carrot", "chicken",
+    "chorus_fruit", "cod", "cooked_beef", "cooked_chicken", "cooked_cod", "cooked_mutton",
+    "cooked_porkchop", "cooked_rabbit", "cooked_salmon", "cookie", "dried_kelp",
+    "enchanted_golden_apple", "glow_berries", "golden_apple", "golden_carrot", "honey_bottle",
+    "melon_slice", "milk_bucket", "mushroom_stew", "mutton", "porkchop", "potato", "pumpkin_pie",
+    "rabbit", "rabbit_stew", "salmon", "suspicious_stew", "sweet_berries", "tropical_fish")}
+# Reviewed edible items that no tag, cooking recipe or FoodProperties name reveals.
+EXTRA_FOOD = {
+    "alexscaves:caramel_apple", "alexscaves:green_soylent", "alexscaves:gingerbread_crumbs",
+    "alexscaves:vanilla_ice_cream_scoop", "alexscaves:chocolate_ice_cream_scoop",
+    "alexscaves:sweetberry_ice_cream_scoop", "create:honeyed_apple", "create:builders_tea",
+    "festive_delight:festive_chicken_block", "miners_delight:copper_carrot", "miners_delight:weird_caviar",
+    "mynethersdelight:dried_ghast_with_milk", "the_bumblezone:royal_jelly_bottle",
+    "the_bumblezone:sugar_water_bottle", "the_bumblezone:bee_bread", "the_bumblezone:bee_soup",
+    "alexsmobs:cosmic_cod", "alexsmobs:rainbow_jelly", "alexsmobs:sopa_de_macaco",
+    "biomeswevegone:blooming_oddion", "cold_sweat:soul_sprout", "doggytalents:sausage",
+    "oceanic_delight:sponge_cake", "supplementaries:lumisene_bottle",
+}
+# Raw/hatchable eggs stay as livestock deliveries (not edible); the rest are brewing
+# or crafting materials (some only smoked into food) and name/bytecode false positives.
+NON_FOOD = {*EGGS, "minecraft:pufferfish", "minecraft:poisonous_potato", "minecraft:rotten_flesh",
+            "minecraft:spider_eye", "minecraft:potion", "supplementaries:soap",
+            "delightful:green_tea_leaf", "farmersrespite:wild_tea_bush", "minecraft:sniffer_egg",
+            "alexsmobs:centipede_leg", "unusualend:enderblob_moult", "alexscaves:candy_cane_hook"}
+# Contract "raw produce" that Bountiful professions request as dye, paper or
+# brewing material rather than as food.
+CONTRACT_NON_FOOD = {"minecraft:cactus", "minecraft:sugar_cane", "minecraft:nether_wart",
+                     "minecraft:cocoa_beans"}
+DISH_WORDS = {
+    "soup", "stew", "pie", "cookie", "cookies", "bread", "loaf", "sandwich", "burger", "cheeseburger",
+    "hamburger", "juice", "tea", "cider", "salad", "dumplings", "pasta", "noodle", "noodles", "omelette",
+    "pancake", "pancakes", "curry", "pizza", "burrito", "taco", "tacos", "muffin", "sushi", "popsicle",
+    "milkshake", "smoothie", "custard", "pudding", "tart", "candy", "cupcake", "donut", "waffle", "jerky",
+    "gummy", "jam", "risotto", "paella", "stroganoff", "ratatouille", "takoyaki", "calamari", "skewer",
+    "kebab", "porridge", "cooked", "baked", "roasted", "roast", "fried", "grilled", "smoked", "steamed",
+    "toasted", "stuffed", "feast", "meatloaf", "steak", "chop", "chops", "fillet", "fillets", "cuts",
+    "drumstick",
+}
+FOOD_CONSTANT_SUFFIXES = ("", "_FOOD", "_FOOD_PROPERTY", "_FOOD_PROPERTIES")
+BLOCK_DISH_WORDS = {"pie", "feast"}
+MIN_DECREE_OBJECTIVES = 3
 
 
 def write_json(path, data):
@@ -258,6 +315,32 @@ def candidate_sources(data, mods):
 
 def class_header(bytecode):
     """Read the actual superclass/interfaces; no renderer/model-name type guessing."""
+    constants, offset = constant_pool(bytecode)
+    _, identity, parent, interfaces = struct.unpack_from(">HHHH", bytecode, offset)
+    return (constants[constants[identity]],
+            constants[constants[parent]] if parent else None,
+            [constants[constants[struct.unpack_from(">H", bytecode, offset + 8 + 2 * i)[0]]]
+             for i in range(interfaces)])
+
+
+def food_property_fields(bytecode):
+    """Names of fields actually declared with the FoodProperties type."""
+    constants, offset = constant_pool(bytecode)
+    offset += 6
+    offset += 2 + 2 * struct.unpack_from(">H", bytecode, offset)[0]
+    names, fields = set(), struct.unpack_from(">H", bytecode, offset)[0]
+    offset += 2
+    for _ in range(fields):
+        _, name, descriptor, attributes = struct.unpack_from(">HHHH", bytecode, offset)
+        offset += 8
+        for _ in range(attributes):
+            offset += 6 + struct.unpack_from(">I", bytecode, offset + 2)[0]
+        if constants[descriptor] == FOOD_PROPERTIES:
+            names.add(constants[name])
+    return names
+
+
+def constant_pool(bytecode):
     offset, count = 10, struct.unpack_from(">H", bytecode, 8)[0]
     constants = [None]
     while len(constants) < count:
@@ -282,11 +365,7 @@ def class_header(bytecode):
             offset += 3
         else:
             raise ValueError(f"Unknown constant-pool tag {tag}")
-    _, identity, parent, interfaces = struct.unpack_from(">HHHH", bytecode, offset)
-    return (constants[constants[identity]],
-            constants[constants[parent]] if parent else None,
-            [constants[constants[struct.unpack_from(">H", bytecode, offset + 8 + 2 * i)[0]]]
-             for i in range(interfaces)])
+    return constants, offset
 
 
 def block_types(classes):
@@ -453,7 +532,7 @@ def resources():
     """Read installed, enabled jars only; never read the user's root config overlays."""
     data, models, classes, mods, blocks = {}, {}, {}, {"minecraft", "forge"}, set()
     world_refs, model_sources = {}, defaultdict(list)
-    namespace_jars = defaultdict(set)
+    namespace_jars, mod_jars = defaultdict(set), defaultdict(set)
     references = re.compile(rb"[a-z0-9_.-]+:[a-z0-9_./-]+")
     for path in sorted((ROOT / "mods").glob("*.jar")):
         if path.name.endswith("-compat-1.20.1-1.0.0.jar"):
@@ -500,6 +579,8 @@ def resources():
             if "META-INF/mods.toml" in jar.namelist():
                 metadata = tomllib.loads(jar.read("META-INF/mods.toml").decode())
                 mods.update(mod["modId"] for mod in metadata.get("mods", []))
+                for mod in metadata.get("mods", []):
+                    mod_jars[mod["modId"]].add(path.name)
     mods.update("__tag__" + name.split("/tags/items/")[0].split("/")[1] + ":" +
                 name.split("/tags/items/")[1][:-5]
                 for name, (_, value) in data.items() if "/tags/items/" in name and value.get("values"))
@@ -521,6 +602,7 @@ def resources():
     data["__acquisition_world_refs__"] = ("installed jar placement resources", world_refs)
     data["__disabled_bounty_items__"] = ("authoritative server config and recipe flags", disabled_items)
     data["__namespace_jars__"] = ("asset namespace ownership", {k: sorted(v) for k, v in namespace_jars.items()})
+    data["__mod_jars__"] = ("mods.toml modId ownership", {k: sorted(v) for k, v in mod_jars.items()})
     data["__item_model_sources__"] = ("item-model witnesses, not acquisition proofs", dict(model_sources))
     return data, models, classes, mods, blocks
 
@@ -800,6 +882,138 @@ def acquisition(data, models, mods, classes):
     return proofs
 
 
+def item_tags(data):
+    tags = {}
+    for name, (_, value) in data.items():
+        if "/tags/items/" in name and isinstance(value, dict):
+            namespace, tail = name.split("/tags/items/")
+            tags[namespace.split("/")[1] + ":" + tail[:-5]] = value.get("values", [])
+    return tags
+
+
+def expand_tag(tags, tag, seen=frozenset()):
+    items = set()
+    for value in tags.get(tag, []):
+        value = value if isinstance(value, str) else value.get("id", "")
+        if value.startswith("#"):
+            if value[1:] not in seen:
+                items |= expand_tag(tags, value[1:], seen | {tag})
+        elif value:
+            items.add(value)
+    return items
+
+
+def contract_objective_items(data, tags):
+    """Every item a Farmer's Delight: Contracts & Feasts customer can request."""
+    pools = {pool for name, (_, value) in data.items()
+             if name.startswith("data/farmerscontracts/customer/") for pool in value.get("objectives", [])}
+    items = defaultdict(set)
+    for pool in pools:
+        namespace, path = pool.split(":", 1)
+        _, value = data.get(f"data/{namespace}/contract_pool/{path}.json", (None, {}))
+        for row in value.get("entries", []):
+            item = row.get("item", {})
+            item = item if isinstance(item, dict) else {"item": item}
+            members = expand_tag(tags, item["tag"]) if "tag" in item else {item.get("item")}
+            for member in members - {None}:
+                items[member].add(path)
+    return items
+
+
+def food_bytecode(classes, mod_jars):
+    """FoodProperties constants and food-builder Item classes, per owning mod jar."""
+    fields, item_classes = defaultdict(set), defaultdict(set)
+    for name, (jar, bytecode) in classes.items():
+        simple = name.rsplit("/", 1)[-1][:-6]
+        if FOOD_PROPERTIES.encode() in bytecode:
+            fields[jar] |= food_property_fields(bytecode)
+        if simple.endswith("Item") and (b"m_41489_" in bytecode or FOOD_PROPERTIES.encode() in bytecode):
+            item_classes[jar].add(simple[:-4].lower())
+    owners = {namespace: set(jars) for namespace, jars in mod_jars.items()}
+    return fields, item_classes, owners
+
+
+def food_evidence(candidates, data, mods, classes, blocks):
+    """Map each edible/drinkable/contract-requested candidate to its evidence."""
+    tags = item_tags(data)
+    found = defaultdict(set)
+    for identity in VANILLA_FOOD | EXTRA_FOOD:
+        found[identity].add("reviewed edible item")
+    for tag in tags:
+        if FOOD_TAG.match(tag):
+            for identity in expand_tag(tags, tag):
+                found[identity].add("#" + tag)
+    raw_eggs = {i for i in expand_tag(tags, "forge:eggs") if i not in found} | set(EGGS)
+    for _, _, recipe in recipes(data, mods):
+        kind = recipe.get("type", "")
+        if kind not in FOOD_RECIPE_TYPES:
+            continue
+        for output in recipe_outputs(recipe):
+            if item_id(output):
+                found[item_id(output)].add(f"{kind} output")
+        if kind == "minecraft:smoking":
+            for reference in input_references(recipe_inputs(recipe)):
+                members = expand_tag(tags, reference[1:]) if reference.startswith("#") else {reference}
+                for identity in members - raw_eggs - {"create:dough"}:
+                    found[identity].add("minecraft:smoking input")
+    for identity, pools in contract_objective_items(data, tags).items():
+        if identity in CONTRACT_NON_FOOD:
+            continue
+        found[identity].update(f"farmerscontracts:{pool} contract demand" for pool in pools)
+    fields, item_classes, owners = food_bytecode(classes, data["__mod_jars__"][1])
+    for identity in candidates:
+        namespace, tail = identity.split(":", 1)
+        words = set(tail.split("_"))
+        dish = words & (BLOCK_DISH_WORDS if identity in blocks else DISH_WORDS)
+        if "ice_cream" in tail and identity not in blocks:
+            dish.add("ice_cream")
+        if dish:
+            found[identity].add("dish name: " + ", ".join(sorted(dish)))
+        jars = owners.get(namespace, ())
+        constants = {tail.upper() + suffix for suffix in FOOD_CONSTANT_SUFFIXES}
+        if any(constants & fields[jar] for jar in jars):
+            found[identity].add("FoodProperties constant " + tail.upper())
+        if any(tail.replace("_", "") in item_classes[jar] for jar in jars):
+            found[identity].add("Item class with food properties")
+    return {i: sorted(found[i]) for i in sorted(candidates) if found.get(i) and i not in NON_FOOD}
+
+
+def native_objective_pools(data):
+    pools = {name: value for name, (_, value) in data.items()
+             if name.startswith("data/bountiful/bounty_pools/") and name.endswith("_objs.json")}
+    tags = item_tags(data)
+    items = set()
+    for value in pools.values():
+        for row in value.get("content", {}).values():
+            if row.get("type") == "item":
+                items.add(row["content"])
+            elif row.get("type") == "item_tag":
+                items |= expand_tag(tags, row["content"])
+    return pools, items
+
+
+def native_objective_overrides(data, mods, food):
+    """Filtered copies of active Bountiful objective pools at their own data path."""
+    pools, _ = native_objective_pools(data)
+    overrides, removed = {}, {}
+    for name, value in sorted(pools.items()):
+        if not all(mod in mods for mod in value.get("requires", [])):
+            continue
+        kept, dropped = {}, {}
+        for key, row in value["content"].items():
+            content = row.get("content")
+            edible = (row.get("type") == "item" and content in food or
+                      row.get("type") == "item_tag" and FOOD_TAG.match(content))
+            (dropped if edible else kept)[key] = row
+        if dropped:
+            if not kept:
+                raise ValueError(f"Food filtering would empty native bounty pool {name}")
+            overrides[name] = {**value, "content": kept}
+            removed[name] = {row["content"]: food.get(row["content"], ["#" + row["content"]])
+                             for row in dropped.values()}
+    return overrides, removed
+
+
 def entry(candidate, decree, reward=False, proof=None):
     words = set(candidate.split(":")[1].split("_"))
     equipment = decree in ("armorer", "toolsmith", "mapper", "leatherer", "librarian", "supplies")
@@ -929,15 +1143,27 @@ def build():
             "result": {"item": "farmersdelight:fried_egg"}, "cookingtime": 100,
             "experience": 0.1, "recipe_book_tab": "misc",
         })
+    _, native_items = native_objective_pools(data)
+    food = food_evidence(set().union(*choices.values()) | native_items, data, mods, classes, blocks)
+    native_overrides, native_removed = native_objective_overrides(data, mods, food)
+    for name, value in native_overrides.items():
+        emit(name, value)
+    objective_counts, food_removed = {}, {}
     for decree in (*DECREES, "supplies"):
         selected = choices[decree]
+        objectives = [c for c in selected if c not in food]
+        if not objectives:
+            raise ValueError(f"Food filtering would empty compat_{decree}_objs")
+        objective_counts[decree] = len(objectives)
+        food_removed[decree] = len(selected) - len(objectives)
         for reward in (False, True):
             suffix = "rews" if reward else "objs"
             pool = f"compat_{decree}_{suffix}"
+            items = selected if reward else objectives
             content = {f"bounty_backport_compat_{pool}_{c.replace(':', '_').replace('/', '_')}":
-                       entry(c, decree, reward, proofs[c]) for c in selected}
+                       entry(c, decree, reward, proofs[c]) for c in items}
             emit(f"data/bounty_backport_compat/bounty_pools/compat/{pool}.json",
-                 {"replace": False, "weightMult": min(0.25, 25.0 / max(len(selected), 1)) if decree == "supplies" else 1.0,
+                 {"replace": False, "weightMult": min(0.25, 25.0 / max(len(items), 1)) if decree == "supplies" else 1.0,
                   "content": content})
         if decree in DECREES:
             emit(f"data/bounty_backport_compat/bounty_decrees/compat/{decree}.json", {
@@ -945,6 +1171,14 @@ def build():
                 "rewards": [f"compat_{decree}_rews", "compat_supplies_rews"],
             })
         counts[decree] = len(selected)
+    native_pools, _ = native_objective_pools(data)
+    decree_objectives = {}
+    for decree in DECREES:
+        decree_objectives[decree] = objective_counts[decree] + sum(
+            len(native_overrides.get(name, value)["content"]) for name, value in native_pools.items()
+            if name.endswith(f"/{decree}_objs.json") and all(mod in mods for mod in value.get("requires", [])))
+        if decree_objectives[decree] < MIN_DECREE_OBJECTIVES:
+            raise ValueError(f"{decree} decree has only {decree_objectives[decree]} non-food objectives")
     # This jar shipped a NeoForge-only biome modifier directory on Forge. Its
     # SpawnSetup registers placement predicates, not biome spawns.
     hunts = {}
@@ -1013,6 +1247,11 @@ def build():
         raise ValueError(f"Unaccounted acquisition-proven candidates: {missing_proven}")
     write_json(SOURCE / "coverage.json", {
         "decrees": {d: counts[d] for d in DECREES}, "shared_supply_items": counts["supplies"],
+        "objective_items": objective_counts, "food_objectives_removed": food_removed,
+        "decree_specific_nonfood_objectives": decree_objectives,
+        "food_objective_exclusions": {i: food[i] for i in sorted(food) if i in evidence},
+        "native_food_objectives_removed": native_removed,
+        "food_policy": "Farmer's Delight: Contracts & Feasts owns food deliveries. Items that are edible or drinkable (vanilla list, food tags, cooking/smoking/brewing/fermenting/serving recipes, dish names, FoodProperties bytecode) or requested by any farmerscontracts contract pool are removed from every Bountiful objective pool, including native Bountiful pools via same-path datapack overrides. Raw eggs, potions and inedible brewing ingredients remain objectives; food remains allowed as rewards.",
         "selected_items": evidence, "applicable_decrees": applicable,
         "covered_item_namespaces": selected_mods,
         "recipe_namespaces_without_safe_candidates": sorted(set(recipe_mods) - set(selected_mods)),
@@ -1080,6 +1319,8 @@ def build():
     config = Path("config/bountiful/bountiful.json")
     (ROOT / "client-config" / config).parent.mkdir(parents=True, exist_ok=True)
     (ROOT / "client-config" / config).write_bytes((ROOT / "server-config" / config).read_bytes())
+    print(f"Food objectives removed: {food_removed}; native: "
+          f"{ {k.split('/')[-1]: len(v) for k, v in native_removed.items()} }")
     print(f"Bounties: {counts}; {len(evidence)} items across {len(selected_mods)} namespaces; "
           f"{len(egg_recipes)} egg recipes; {len(hunts)} obtainable hunts")
 

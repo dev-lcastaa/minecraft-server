@@ -1,0 +1,78 @@
+{
+  "content": {
+    "farmer_obj_bone_meal": {
+      "amount": {
+        "max": 48,
+        "min": 4
+      },
+      "content": "minecraft:bone_meal",
+      "type": "item",
+      "unitWorth": 50
+    },
+    "farmer_obj_bone_meal_2": {
+      "amount": {
+        "max": 36,
+        "min": 4
+      },
+      "content": "minecraft:bone_meal",
+      "type": "item",
+      "unitWorth": 150
+    },
+    "farmer_obj_composter": {
+      "amount": {
+        "max": 6,
+        "min": 1
+      },
+      "content": "minecraft:composter",
+      "rarity": "UNCOMMON",
+      "type": "item",
+      "unitWorth": 200
+    },
+    "farmer_obj_melon_seeds": {
+      "amount": {
+        "max": 8,
+        "min": 1
+      },
+      "content": "minecraft:melon_seeds",
+      "type": "item",
+      "unitWorth": 75
+    },
+    "farmer_obj_nether_wart": {
+      "amount": {
+        "max": 36,
+        "min": 4
+      },
+      "content": "minecraft:nether_wart",
+      "rarity": "RARE",
+      "type": "item",
+      "unitWorth": 65
+    },
+    "farmer_obj_oak_sapling": {
+      "amount": {
+        "max": 36,
+        "min": 3
+      },
+      "content": "minecraft:oak_sapling",
+      "type": "item",
+      "unitWorth": 50
+    },
+    "farmer_obj_poisonous_potato": {
+      "amount": {
+        "max": 6,
+        "min": 2
+      },
+      "content": "minecraft:poisonous_potato",
+      "type": "item",
+      "unitWorth": 350
+    },
+    "farmer_obj_sugar": {
+      "amount": {
+        "max": 36,
+        "min": 3
+      },
+      "content": "minecraft:sugar",
+      "type": "item",
+      "unitWorth": 40
+    }
+  }
+}

@@ -9,6 +9,8 @@ SOURCE = Path(__file__).resolve().parent
 ROOT = SOURCE.parents[1]
 JAR_NAME = "inventory-carcass-compat-1.20.1-1.0.0.jar"
 SCRIPT = Path("kubejs/startup_scripts/inventory_carcass_stacks.js")
+HELPERS = tuple(Path("net/serverfixes/inventory") / (name + ".class")
+                for name in ("CarryOnPermissionProbeEvent", "ButcherDrops"))
 PACK = ROOT / "server-config/new-world/datapacks/butchers-delight-compat"
 
 
@@ -19,7 +21,36 @@ def build():
         api = {
             "net.minecraft.core.BlockPos": "public class BlockPos {}",
             "net.minecraft.world.entity.player.Player": "public class Player {}",
-            "net.minecraft.world.level.Level": "public class Level {}",
+            "net.minecraft.world.level.LevelAccessor": "public interface LevelAccessor {}",
+            "net.minecraft.world.level.Level": "public class Level implements LevelAccessor {}",
+            "net.minecraft.server.level.ServerLevel": """
+                public class ServerLevel extends net.minecraft.world.level.Level {
+                    public boolean m_7967_(net.minecraft.world.entity.Entity entity) { return true; }
+                }
+            """,
+            "net.minecraft.world.entity.Entity": "public class Entity {}",
+            "net.minecraft.world.entity.item.ItemEntity": """
+                public class ItemEntity extends net.minecraft.world.entity.Entity {
+                    public ItemEntity(net.minecraft.world.level.Level level, double x, double y, double z,
+                        net.minecraft.world.item.ItemStack stack) {}
+                    public void m_32010_(int delay) {}
+                }
+            """,
+            "net.minecraft.world.level.ItemLike": "public interface ItemLike {}",
+            "net.minecraft.world.item.Item": "public class Item implements net.minecraft.world.level.ItemLike {}",
+            "net.minecraft.world.item.ItemStack": """
+                public class ItemStack { public ItemStack(net.minecraft.world.level.ItemLike item) {} }
+            """,
+            "net.minecraft.resources.ResourceLocation": "public class ResourceLocation { public ResourceLocation(String id) {} }",
+            "net.minecraftforge.registries.IForgeRegistry": """
+                public interface IForgeRegistry {
+                    boolean containsKey(net.minecraft.resources.ResourceLocation key);
+                    Object getValue(net.minecraft.resources.ResourceLocation key);
+                }
+            """,
+            "net.minecraftforge.registries.ForgeRegistries": """
+                public class ForgeRegistries { public static final IForgeRegistry ITEMS = null; }
+            """,
             "net.minecraft.world.level.block.state.BlockState": "public class BlockState {}",
             "net.minecraftforge.event.level.BlockEvent": """
                 public class BlockEvent {
@@ -45,8 +76,8 @@ def build():
             [*compiler, "--release", "17", *output], cwd=ROOT, capture_output=True, text=True,
         )
         if result.returncode and "release version 17 not supported" in result.stderr:
-            # The local reduced Java 25 runtime lacks ct.sym; this helper uses only our API stubs.
-            print("No Java 17 ct.sym; compiling the constructor-only helper with source/target 17")
+            # The local reduced Java 25 runtime lacks ct.sym; these helpers use only our API stubs.
+            print("No Java 17 ct.sym; compiling the helpers with source/target 17")
             subprocess.run(
                 [*compiler, "-source", "17", "-target", "17", *output], cwd=ROOT, check=True,
             )
@@ -62,8 +93,8 @@ def build():
             path.relative_to(PACK): path.read_bytes()
             for path in (PACK / "data").rglob("*.json")
         })
-        helper = Path("net/serverfixes/inventory/CarryOnPermissionProbeEvent.class")
-        entries[helper] = (work / helper).read_bytes()
+        for helper in HELPERS:
+            entries[helper] = (work / helper).read_bytes()
         server = ROOT / "mods" / JAR_NAME
         with ZipFile(server, "w", compression=ZIP_DEFLATED) as jar:
             for path, content in sorted(entries.items()):

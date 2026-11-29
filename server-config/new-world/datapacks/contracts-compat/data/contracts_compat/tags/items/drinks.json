@@ -1,0 +1,141 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "#farmersdelight:drinks",
+      "required": false
+    },
+    {
+      "id": "delightful:matcha_milkshake",
+      "required": false
+    },
+    {
+      "id": "delightful:salmonberry_milkshake",
+      "required": false
+    },
+    {
+      "id": "delightful:source_berry_milkshake",
+      "required": false
+    },
+    {
+      "id": "dungeonsdelight:ghastly_spirits",
+      "required": false
+    },
+    {
+      "id": "endersdelight:chorus_juice",
+      "required": false
+    },
+    {
+      "id": "farmersrespite:coffee",
+      "required": false
+    },
+    {
+      "id": "farmersrespite:long_apple_cider",
+      "required": false
+    },
+    {
+      "id": "farmersrespite:long_black_tea",
+      "required": false
+    },
+    {
+      "id": "farmersrespite:long_coffee",
+      "required": false
+    },
+    {
+      "id": "farmersrespite:long_dandelion_tea",
+      "required": false
+    },
+    {
+      "id": "farmersrespite:long_gamblers_tea",
+      "required": false
+    },
+    {
+      "id": "farmersrespite:long_green_tea",
+      "required": false
+    },
+    {
+      "id": "farmersrespite:long_purulent_tea",
+      "required": false
+    },
+    {
+      "id": "farmersrespite:long_rose_hip_tea",
+      "required": false
+    },
+    {
+      "id": "farmersrespite:long_yellow_tea",
+      "required": false
+    },
+    {
+      "id": "farmersrespite:strong_apple_cider",
+      "required": false
+    },
+    {
+      "id": "farmersrespite:strong_black_tea",
+      "required": false
+    },
+    {
+      "id": "farmersrespite:strong_coffee",
+      "required": false
+    },
+    {
+      "id": "farmersrespite:strong_gamblers_tea",
+      "required": false
+    },
+    {
+      "id": "farmersrespite:strong_green_tea",
+      "required": false
+    },
+    {
+      "id": "farmersrespite:strong_hot_cocoa",
+      "required": false
+    },
+    {
+      "id": "farmersrespite:strong_purulent_tea",
+      "required": false
+    },
+    {
+      "id": "farmersrespite:strong_rose_hip_tea",
+      "required": false
+    },
+    {
+      "id": "farmersrespite:strong_yellow_tea",
+      "required": false
+    },
+    {
+      "id": "festive_delight:christmas_tea",
+      "required": false
+    },
+    {
+      "id": "mekanismdelight:atomic_shake",
+      "required": false
+    },
+    {
+      "id": "mekanismdelight:dt_drink",
+      "required": false
+    },
+    {
+      "id": "mekanismdelight:infused_shake",
+      "required": false
+    },
+    {
+      "id": "mekanismdelight:reinforced_shake",
+      "required": false
+    },
+    {
+      "id": "mynethersdelight:dried_ghast_with_milk",
+      "required": false
+    },
+    {
+      "id": "mynethersdelight:hot_cream",
+      "required": false
+    },
+    {
+      "id": "oceanic_delight:nautilus_juice",
+      "required": false
+    },
+    {
+      "id": "oceanic_delight:sea_grape_juice",
+      "required": false
+    }
+  ]
+}

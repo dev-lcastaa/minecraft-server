@@ -5,7 +5,7 @@ license="MIT"
 modId="inventory_carcass_compat"
 version="1.0.0"
 displayName="Inventory and Carcass Compatibility"
-description="Persists inventory mutations, guards carcass probes, and transfers Butchers Delight cleaver mechanics to Dungeons Delight."
+description="Persists inventory mutations, guards carcass probes, and transfers Butchers Delight cleaver mechanics to Dungeons Delight, and adds Cold Sweat goat fur and hoglin hide to tanning and hoglin butchering."
 [[dependencies.inventory_carcass_compat]]
 modId="forge"
 mandatory=true
@@ -35,6 +35,12 @@ modId="dungeonsdelight"
 mandatory=true
 versionRange="[1.3.1]"
 ordering="AFTER"
+side="BOTH"
+[[dependencies.inventory_carcass_compat]]
+modId="cold_sweat"
+mandatory=true
+versionRange="[2.4.5]"
+ordering="NONE"
 side="BOTH"
 [[dependencies.inventory_carcass_compat]]
 modId="kubejs"

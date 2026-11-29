@@ -91,6 +91,71 @@ class BountyBackportCompatTest(unittest.TestCase):
             for p in (SOURCE / "data/bounty_backport_compat/bounty_pools/compat").glob("*_rews.json")
         ]))
 
+    def objective_pools(self):
+        paths = [*(SOURCE / "data/bounty_backport_compat/bounty_pools/compat").glob("*_objs.json"),
+                 *(SOURCE / "data/bountiful/bounty_pools").rglob("*_objs.json")]
+        return {p.relative_to(SOURCE).as_posix(): json.loads(p.read_text()) for p in paths}
+
+    def test_food_is_never_a_bounty_objective_but_remains_a_reward(self):
+        food = self.coverage["food_objective_exclusions"]
+        for identity in ("minecraft:cooked_beef", "minecraft:bread", "farmersdelight:beef_stew",
+                         "farmersdelight:roast_chicken_block", "farmersdelight:apple_cider",
+                         "minecraft:wheat", "farmersdelight:cabbage", "alexsmobs:cosmic_cod"):
+            self.assertIn(identity, food)
+        for identity in (*build.EGGS, "minecraft:sugar", "minecraft:bone_meal", "minecraft:spider_eye",
+                         "minecraft:rotten_flesh", "minecraft:nether_wart", "minecraft:sniffer_egg",
+                         "minecraft:glistering_melon_slice", "valhelsia_structures:big_orange_glazed_jar"):
+            self.assertNotIn(identity, food)
+        self.assertIn("farmerscontracts:farmers_market_common contract demand", food["minecraft:wheat"])
+        self.assertNotIn("minecraft:emerald", food)
+        native = {name: value for name, (_, value) in self.data.items()
+                  if name.startswith("data/bountiful/bounty_pools/") and name.endswith("_objs.json")}
+        native_food = {row["content"] for name, value in native.items()
+                       if all(mod in self.mods for mod in value.get("requires", []))
+                       for row in value["content"].values() if row["content"] in food or
+                       row["content"] in self.coverage["native_food_objectives_removed"].get(name, {})}
+        self.assertTrue({"minecraft:beef", "minecraft:wheat", "minecraft:cod",
+                         "minecraft:mushroom_stew"} <= native_food)
+        contract_items = set()
+        companion = ROOT / "server-config/new-world/datapacks/contracts-compat/data"
+        for path in [*companion.glob("*/contract_pool/*.json"), *companion.glob("*/tags/items/*.json")]:
+            value = json.loads(path.read_text())
+            for row in [*value.get("values", []), *(e.get("item") for e in value.get("entries", []))]:
+                row = row.get("item") or row.get("id") if isinstance(row, dict) else row
+                if row and not row.startswith("#") and row != "minecraft:emerald":
+                    contract_items.add(row)
+        for name, pool in self.objective_pools().items():
+            self.assertFalse(pool.get("replace", False), name)
+            self.assertTrue(pool["content"], name)
+            items = {row["content"] for row in pool["content"].values()}
+            self.assertFalse(items & (set(food) | native_food | contract_items), name)
+        for name, removed in self.coverage["native_food_objectives_removed"].items():
+            override = json.loads((SOURCE / name).read_text())
+            self.assertEqual((PACK / name).read_text(), (SOURCE / name).read_text())
+            self.assertEqual(set(override["content"]) | {k for k, row in native[name]["content"].items()
+                                                         if row["content"] in removed},
+                             set(native[name]["content"]))
+            for key, row in override["content"].items():
+                self.assertEqual(row, native[name]["content"][key])
+        butcher = {row["content"] for row in self.objective_pools()[
+            "data/bountiful/bounty_pools/bountiful/butcher_objs.json"]["content"].values()}
+        self.assertTrue({"minecraft:egg", "minecraft:coal", "minecraft:smoker"} <= butcher)
+        self.assertNotIn("data/bountiful/bounty_pools/croptopia/farmer_objs.json", self.objective_pools())
+        rewards = set().union(*[{v["content"] for v in json.loads(p.read_text())["content"].values()}
+                                for p in (SOURCE / "data/bounty_backport_compat/bounty_pools/compat").glob("*_rews.json")])
+        self.assertTrue({"minecraft:cooked_beef", "farmersdelight:beef_stew"} <= rewards)
+
+    def test_every_decree_keeps_enough_nonfood_objectives(self):
+        pools = self.objective_pools()
+        for decree in build.DECREES:
+            compat = pools[f"data/bounty_backport_compat/bounty_pools/compat/compat_{decree}_objs.json"]
+            path = f"data/bountiful/bounty_pools/bountiful/{decree}_objs.json"
+            native = pools.get(path) or self.data[path][1]
+            count = len(compat["content"]) + len(native["content"])
+            self.assertEqual(count, self.coverage["decree_specific_nonfood_objectives"][decree], decree)
+            self.assertGreaterEqual(count, build.MIN_DECREE_OBJECTIVES, decree)
+        self.assertGreater(len(pools["data/bounty_backport_compat/bounty_pools/compat/compat_supplies_objs.json"]["content"]), 1000)
+
     def test_acquisition_rejects_disabled_features_and_dormant_dependencies(self):
         self.assertNotIn("incubation", self.mods)
         self.assertFalse(build.conditions_met({"conditions": [
@@ -141,7 +206,8 @@ class BountyBackportCompatTest(unittest.TestCase):
                              "RUNTIME_BLOCK_ENTITY")
         for suffix in ("objs", "rews"):
             pool = json.loads((SOURCE / f"data/bounty_backport_compat/bounty_pools/compat/compat_supplies_{suffix}.json").read_text())
-            self.assertEqual(len(pool["content"]), build.SUPPLY_POOL_LIMIT)
+            self.assertEqual(len(pool["content"]), build.SUPPLY_POOL_LIMIT if suffix == "rews" else
+                             self.coverage["objective_items"]["supplies"])
             self.assertAlmostEqual(
                 pool["weightMult"] * sum(entry["weightMult"] for entry in pool["content"].values()),
                 2.5,
@@ -192,7 +258,8 @@ class BountyBackportCompatTest(unittest.TestCase):
             self.assertTrue(decrees, identity)
             for decree in decrees:
                 self.assertTrue(identity in pools[f"compat_{decree}_objs"] or
-                                identity in pools["compat_supplies_objs"], identity)
+                                identity in pools["compat_supplies_objs"] or
+                                identity in self.coverage["food_objective_exclusions"], identity)
         for identity in ("butchersdelightfoods:beeftenderloin", "butchersdelightfoods:porkribs"):
             self.assertIn(identity, covered)
         self.assertTrue(any(i in self.blocks and i not in {"carpet", "candle"} for i in covered))
@@ -691,7 +758,7 @@ public class BountySchemaTest {
         }
       }
     }
-    if(decrees!=12 || pools!=27 || entries<1000) throw new AssertionError(decrees+" "+pools+" "+entries);
+    if(decrees!=12 || pools!=30 || entries<1000) throw new AssertionError(decrees+" "+pools+" "+entries);
     System.out.println("Actual Bountiful serializers and additive merge verified: "+decrees+" decrees, "+pools+" pools, "+entries+" entries");
   }
 }

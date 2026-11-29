@@ -1,6 +1,7 @@
 ["Cravings Foods"]
-	#Only prepared meals and ready-to-eat snacks satisfy cravings. Raw animal foods and crafting
-	#ingredients are excluded; raw remains an upstream mechanic with no food entries.
+	#Only prepared meals and ready-to-eat snacks satisfy the meal cravings. Raw meat and fish
+	#(including Butcher's Delight cuts) satisfy only the Raw craving through the KubeJS-built
+	#cravings:raw tag, so the Raw Foods lists stay empty. Other crafting ingredients satisfy nothing.
 	#Cravings 1.2.1 has no savory/drink categories: savory meals use meaty/hearty, drinks
 	#use sweet/healthy/gross/fishy according to their contents. KubeJS audits every registered consumable.
 	#Food items that satisfy your sweet craving.

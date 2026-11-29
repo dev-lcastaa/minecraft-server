@@ -1,5 +1,5 @@
 var $CravingFoodConfig = Java.loadClass('net.dyrohc.cravings.ConfigFileFoods')
-// Cravings 1.2.1 has no "savory" or "drink" craving. Raw remains an upstream mechanic, not a meal category.
+// Cravings 1.2.1 has no "savory" or "drink" craving. Raw is the native raw meat/fish craving, never a meal category.
 var CRAVING_CATEGORIES = ['sweet', 'healthy', 'meaty', 'fishy', 'gross', 'fancy', 'hearty']
 var CRAVING_EXCLUDED = [
   'minecraft:cod', 'minecraft:salmon', 'minecraft:tropical_fish', 'minecraft:pufferfish',
@@ -34,6 +34,10 @@ var CRAVING_RAW_TAGS = ['forge:raw_meat', 'forge:raw_meats', 'forge:raw_fishes',
   'forge:raw_beef', 'forge:raw_pork', 'forge:raw_mutton', 'forge:raw_chicken',
   'forge:raw_rabbit', 'forge:raw_bacon', 'forge:raw_crab', 'forge:raw_crab_meat',
   'forge:pasta/raw_pasta', 'alexscaves:raw_meats', 'miners_delight:raw_insect_meat']
+var CRAVING_RAW_MEAT_TAGS = CRAVING_RAW_TAGS.filter(tag => tag !== 'forge:pasta/raw_pasta')
+var CRAVING_FISH = /(^|_)(fish|cod|salmon|trout|perch|pike|catfish|lanternfish|tripodfish|radgill|trilocaris|mussel|tuna|shrimp|prawn|crab|lobster|squid|tentacle|tentacles|calamari|caviar|roe|sushi|seafood)(_|$)/
+// Spoiled food and non-meat ingredients never satisfy the Raw craving, even when tagged or named like fish.
+var CRAVING_NOT_RAW = /rotten|(^|_)(oil|egg|dough|flour|batter|pasta|noodles?|sauce|crust|powder|extract|lea(f|ves))(_|$)/
 var CRAVING_OVERRIDES = {
   'supplementaries:candy': ['sweet'],
   'supplementaries:pancake': ['sweet', 'hearty'],
@@ -75,7 +79,7 @@ function cravingFoodRules(id, food, configured, drink) {
   var path = id.split(':')[1]
   var categories = []
   var nutrition = food ? food.getNutrition() : 0
-  var fishy = /(^|_)(fish|cod|salmon|trout|perch|pike|catfish|lanternfish|tripodfish|radgill|trilocaris|mussel|tuna|shrimp|prawn|crab|lobster|squid|tentacle|tentacles|calamari|caviar|roe|sushi|seafood)(_|$)/.test(path)
+  var fishy = CRAVING_FISH.test(path)
   var savory = CRAVING_BIG_DISH.test(path) || /sandwich|burger|wrap|hotdog|chilidog|meat|mutton|ham|bacon|venison|duck|chicken|sausage|steak|patty/.test(path) || fishy
   var dessert = /cookie|candy|gummy|chocolate|cocoa|cake|ice_cream|milkshake|shake$|pudding|custard|muffin|popsicle|jelly|gelatin|eclair|smore|slicorice|donut|doughnut|cream_cone|sweet_puff|sugar|caramel|frosting|peppermint|frostmint|lollipop|gumball|gingerbread|sundae|sprinkles|sundrop/.test(path) ||
     (/pie/.test(path) && !savory)
@@ -131,6 +135,16 @@ function cravingConsumable(stack) {
   return stack.item.isEdible() || global.lunchBasketPlaceableFood(stack.item) || drink
 }
 
+// Raw meat and fish (including every Butcher's Delight cut) are excluded from meals but satisfy the Raw craving.
+function cravingRaw(stack) {
+  var id = String(stack.id)
+  var path = id.split(':')[1]
+  if (!stack.item.isEdible() || CRAVING_NOT_RAW.test(path) || cravingConsumable(stack)) return false
+  var food = stack.item.getFoodProperties()
+  return (food && food.isMeat()) || CRAVING_FISH.test(path) || /^butchersdelight(foods)?:/.test(id) ||
+    CRAVING_RAW_MEAT_TAGS.some(tag => Ingredient.of('#' + tag).test(stack))
+}
+
 ServerEvents.tags('item', event => {
   var config = $CravingFoodConfig.SERVER
   var configured = {}
@@ -144,6 +158,7 @@ ServerEvents.tags('item', event => {
     }))
   })
   var foods = []
+  var raw = []
   var fallback = []
   var tags = {big_meal: [], simple_food: [], regular_food: []}
   CRAVING_CATEGORIES.forEach(category => { tags[category] = [] })
@@ -151,6 +166,7 @@ ServerEvents.tags('item', event => {
     var id = String(value)
     var stack = Item.of(id)
     var item = stack.item
+    if (cravingRaw(stack)) raw.push(id)
     if (!cravingConsumable(stack)) return
     var rules = cravingFoodRules(id, item.getFoodProperties(), configured[id] || [],
       String(stack.getUseAnimation()) === 'DRINK')
@@ -162,13 +178,14 @@ ServerEvents.tags('item', event => {
   event.removeAll('cravings:foods')
   event.removeAll('cravings:raw')
   event.add('cravings:foods', foods)
+  event.add('cravings:raw', raw)
   Object.keys(tags).forEach(tag => {
     event.removeAll('cravings:' + tag)
     event.add('cravings:' + tag, tags[tag])
   })
   if (fallback.length > 0) console.warn('Cravings: assigned uncategorized foods by nutrition: ' + fallback.join(', '))
   console.info('Cravings: categorized ' + foods.length + ' foods; simple=' + tags.simple_food.length +
-    ', regular=' + tags.regular_food.length + ', big=' + tags.big_meal.length)
+    ', regular=' + tags.regular_food.length + ', big=' + tags.big_meal.length + '; raw=' + raw.length)
 })
 
 ServerEvents.loaded(() => {
@@ -177,18 +194,28 @@ ServerEvents.loaded(() => {
   var categories = CRAVING_CATEGORIES.map(category => Ingredient.of('#cravings:' + category))
   var tiers = ['simple_food', 'regular_food', 'big_meal'].map(tier => Ingredient.of('#cravings:' + tier))
   var foodTag = Ingredient.of('#cravings:foods')
+  var rawTag = Ingredient.of('#cravings:raw')
+  var raw = rawTag.itemIds
   Item.getTypeList().forEach(id => {
     var stack = Item.of(id)
     if (cravingConsumable(stack) && !foodTag.test(stack)) missing.push(String(id) + ' (not in food tag)')
+    if (cravingRaw(stack) !== rawTag.test(stack)) missing.push(String(id) + ' (raw tag mismatch)')
+  })
+  raw.forEach(id => {
+    var stack = Item.of(id)
+    if (foodTag.test(stack) || categories.concat(tiers).some(tag => tag.test(stack))) {
+      missing.push(String(id) + ' (raw item in a meal tag)')
+    }
   })
   foods.forEach(id => {
     var stack = Item.of(id)
     if (!cravingConsumable(stack) || !categories.some(category => category.test(stack)) ||
         tiers.filter(tier => tier.test(stack)).length !== 1) missing.push(String(id))
   })
-  if (foods.size() === 0 || missing.length > 0 || Ingredient.of('#cravings:raw').itemIds.size() > 0) {
-    throw new Error('Cravings coverage validation failed: ' +
-      (foods.size() === 0 ? 'empty food registry' : missing.join(', ')))
+  if (foods.size() === 0 || raw.size() === 0 || missing.length > 0) {
+    throw new Error('Cravings coverage validation failed: ' + (foods.size() === 0 ? 'empty food registry' :
+      raw.size() === 0 ? 'empty raw registry' : missing.join(', ')))
   }
-  console.info('Cravings: validated categories and one duration tier for all ' + foods.size() + ' foods')
+  console.info('Cravings: validated categories and one duration tier for all ' + foods.size() + ' foods and ' +
+    raw.size() + ' raw-only meats')
 })

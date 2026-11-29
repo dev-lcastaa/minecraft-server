@@ -1,0 +1,121 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "#farmersdelight:sweets",
+      "required": false
+    },
+    {
+      "id": "abnormals_delight:adzuki_cake_slice",
+      "required": false
+    },
+    {
+      "id": "abnormals_delight:banana_cake_slice",
+      "required": false
+    },
+    {
+      "id": "abnormals_delight:chocolate_cake_slice",
+      "required": false
+    },
+    {
+      "id": "abnormals_delight:mint_cake_slice",
+      "required": false
+    },
+    {
+      "id": "abnormals_delight:strawberry_cake_slice",
+      "required": false
+    },
+    {
+      "id": "abnormals_delight:vanilla_cake_slice",
+      "required": false
+    },
+    {
+      "id": "abnormals_delight:yucca_gateau_slice",
+      "required": false
+    },
+    {
+      "id": "delightful:cantaloupe_gummy",
+      "required": false
+    },
+    {
+      "id": "delightful:matcha_gummy",
+      "required": false
+    },
+    {
+      "id": "delightful:matcha_ice_cream",
+      "required": false
+    },
+    {
+      "id": "delightful:salmonberry_gummy",
+      "required": false
+    },
+    {
+      "id": "delightful:salmonberry_ice_cream",
+      "required": false
+    },
+    {
+      "id": "delightful:source_berry_gummy",
+      "required": false
+    },
+    {
+      "id": "delightful:source_berry_ice_cream",
+      "required": false
+    },
+    {
+      "id": "dungeonsdelight:amethyst_rock_candy",
+      "required": false
+    },
+    {
+      "id": "dungeonsdelight:cob_n_candy",
+      "required": false
+    },
+    {
+      "id": "dungeonsdelight:monster_cake_slice",
+      "required": false
+    },
+    {
+      "id": "dungeonsdelight:slicorice",
+      "required": false
+    },
+    {
+      "id": "dungeonsdelight:spider_pie_slice",
+      "required": false
+    },
+    {
+      "id": "endersdelight:chorus_pie_slice",
+      "required": false
+    },
+    {
+      "id": "endersdelight:strange_eclair",
+      "required": false
+    },
+    {
+      "id": "mynethersdelight:hot_cream_cone",
+      "required": false
+    },
+    {
+      "id": "mynethersdelight:magma_cake_slice",
+      "required": false
+    },
+    {
+      "id": "mynethersdelight:sizzling_pudding",
+      "required": false
+    },
+    {
+      "id": "mynethersdelight:tear_popsicle",
+      "required": false
+    },
+    {
+      "id": "oceanic_delight:fish_egg_roll_slice",
+      "required": false
+    },
+    {
+      "id": "oceanic_delight:sea_pickle_roll_slice",
+      "required": false
+    },
+    {
+      "id": "oceanic_delight:sponge_cake_slice",
+      "required": false
+    }
+  ]
+}

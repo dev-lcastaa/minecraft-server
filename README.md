@@ -577,6 +577,14 @@ is deployed and enabled the same way as `loot-compat`:
   Nether's Delight hoglin loin; the datapack overrides it with a
   `forge:mod_loaded` condition so it is skipped instead of logging a parse
   error.
+- **Cold Sweat hides and fur:** finishing hoglin butchering (dead hoglin block
+  with a knife/cleaver, or the final hooked stage) also drops **1**
+  `cold_sweat:hoglin_hide`, once per carcass, alongside the normal hoglin skin.
+  Finishing goat-hide shearing on the leather rack also drops **1**
+  `cold_sweat:goat_fur` alongside the leather and string. Both are patched
+  into Butcher's Delight procedures by the inventory/carcass add-on, which
+  now requires Cold Sweat 2.4.5; partly processed carcasses and other hides are
+  unchanged.
 
 [`server-config/kubejs/startup_scripts/htn_extra_totems.js`](./server-config/kubejs/startup_scripts/htn_extra_totems.js)
 is copied to `/config/kubejs/` and synced into `/data/kubejs/`. It applies
@@ -639,8 +647,13 @@ The bundled [`cravings-compat` add-on](./tools/cravings-compat/) and
 extend the existing Cravings 1.2.1 rules instead of replacing its rewards.
 Every eligible registered edible item, supported placeable food, and non-potion
 drink receives at least one native craving category and exactly one duration
-tier. Raw animal foods, uncooked dishes and inedible crafting ingredients are
-excluded; Raw lists and tags are empty. Sweet, savory and drink classifications
+tier. Uncooked dishes and inedible crafting ingredients are excluded. Raw meat
+and fish (every Butcher's Delight / Butcher's Delight Foods carcass cut, Forge
+raw-meat tags, and edible meat/fish items) satisfy only the native **Raw**
+craving (10 XP, 0.5 saturation, 30 s nausea) and never a meal category; rotten
+food, eggs, oils, dough, flour, pasta, sauces and crusts are never raw. The Raw
+list is built by the registry script (the toml lists stay empty) and startup
+fails if it is empty or overlaps another category. Sweet, savory and drink classifications
 are audited rather than blindly preserving incorrect configured/native
 memberships. Cravings 1.2.1 has no separate Drink or Savory category: beverages
 are assigned by contents, and savory meals use Meaty/Hearty and other appropriate
@@ -658,10 +671,10 @@ the complete item registry and reports missing coverage or conflicting tiers.
   **1x / 5 minutes**.
 - Big dishes (soups, stews, pasta, curries, platters and other large prepared
   meals) receive **2x / 10 minutes** and double XP. Farmer's Delight fish stew
-  grants 10 minutes of Water Breathing; raw fish no longer satisfies a craving.
+  grants 10 minutes of Water Breathing; raw fish satisfies only Raw.
 - These tiers apply to the effect duration and XP orb of all seven beneficial
   cravings (for example Fishy's 5 XP becomes 10 for fish stew; halves round down).
-  Raw's native implementation remains but has no eligible food entries.
+  Raw keeps its native reward and is satisfied only by raw meat/fish.
   Saturation, effect levels, streak bonuses (`Bonus XP` and bonus duration),
   craving frequency, consequences, achievements and container returns are
   preserved. Streak bonuses remain additive, after scaling the base.
@@ -791,6 +804,35 @@ bananas. **Existing-items-only was selected:** full chocolate/banana cakes
 still require absent Neapolitan, and Cherry Cream Soda does not exist in
 Abnormals Delight 5.0.1 for Forge 1.20.1 (it is a 6.x/1.21.1 feature).
 No missing dependency mods, alternative full cakes or soda items were added.
+
+#### Farmer's Delight: Contracts & Feasts
+
+`farmerscontracts-1.0.3` (required on **both sides**) adds village contract
+boards. [`contracts-compat`](./tools/contracts-compat/) (both sides; the same
+data is also generated into the `contracts-compat` world datapack) makes the
+Delight addons eligible and tunes rewards against cooking XP:
+
+- `build.py` adds **286** prepared addon foods/drinks to the mod's own contract
+  tags plus new `contracts_compat:drinks` (Tavern) and `contracts_compat:desserts`
+  (Bakery) pools; feast drink/dessert requests use those lists. Raw items,
+  ingredients, crops, condiments and cups are excluded using the Cravings
+  rules. Farmer's Delight's own `meals`/`drinks` tags are untouched, and every
+  entry is optional. Rerun `python3 tools/contracts-compat/build.py` after mod
+  updates.
+- A coremod teaches contract pricing kettle brewing/pouring and Monster Pot
+  recipes, and reprices from the live recipe list after `/reload`, so KubeJS
+  removals/replacements and the kettle migration are respected.
+- Rewards favour emeralds over XP because cooking already grants **2.5 levels
+  per serving**: contract XP is **0.25 points per worth** (was 1.0, minimum 3)
+  and currency `unit_worth` is **0.9** (about 11% more emeralds). Example: 12
+  beef stews pay 17 emeralds + 17 XP points instead of 15 + 69.
+- Feast delivery ignores NBT, so fresh and spent feasts are both accepted and
+  consumed; there is no cook→deliver XP loop.
+- The board village-injection lookup is fixed for production servers. The
+  upstream one-board-per-village limit cannot apply on production, so expect
+  a board in roughly 15–20% of villages; duplicates are rare.
+- Bountiful no longer requests food (see Bounties below), so the two boards
+  do not overlap.
 
 #### Storage and enchanting overhaul
 
@@ -1129,9 +1171,11 @@ startup audit entry failed with "Cannot find function is".
 #### Bounties and backported animals
 
 [`bounty-backport-compat`](./tools/bounty-backport-compat/) supplies 12 decrees,
-27 additive pools, and 12,398 entries covering 6,087 items across 74 namespaces.
+27 additive pools plus 3 native-pool food-filter overrides, with 6,607 entries
+covering 3,425 items across 72 namespaces.
 Two verified goblin hunts include a Forge spawn-compatibility repair.
-Existing bounty pools and villager offers are preserved.
+Existing bounty pools and villager offers are preserved, except that food
+objectives are filtered out (see below).
 The trade bridge avoids Rhino's string-key coercion against Forge's integer-keyed
 villager trade map. Rebuild the generated add-on and mirrored scripts with
 `PYTHONDONTWRITEBYTECODE=1 python3 tools/bounty-backport-compat/build.py`; this
@@ -1139,8 +1183,8 @@ requires a JDK compiler. Deploy the resulting server JAR and install the matchin
 client JAR, since the startup script loads the bridge from that add-on.
 
 The [item coverage audit](./tools/bounty-backport-compat/coverage.json) accounts
-for 14,285 candidates: 6,930 have recipe/loot evidence, of which 843 are
-explicitly excluded and 6,087 are covered. Exclusions include block entities,
+for 14,261 candidates: 6,932 have recipe/loot evidence, of which 3,507 are
+explicitly excluded and 3,425 are covered. Exclusions include block entities,
 containers, processing stations, disabled content, vehicles, butchery stations,
 and intermediate items. No evidence-proven candidate is left unaccounted for.
 Recipe/loot evidence is not a guarantee of availability in every world:
@@ -1165,6 +1209,20 @@ crafting and cooking stations, including copper pots. Nineteen animal tags
 provide shared compatibility. Three farmer trades are appended rather than
 replacing existing trades; backported animals are also included in the bounty
 integration.
+
+**Food bounties removed:** Farmer's Delight: Contracts & Feasts now owns food
+deliveries, so the generator drops every food, drink, meal, feast and
+contract-requested crop from bounty **objectives** (removed: butcher 71, farmer
+171, fisherman 35, cleric 4, librarian 2, shared supplies 204). Food is found
+by explicit lists, food tags, cooking/brewing/serving recipe outputs, dish
+names, mod-declared edibility and contract-mod demand; evidence is recorded in
+`coverage.json`. Raw/hatchable eggs, potions, spider eyes, rotten flesh,
+seeds, sugar and mostly non-food produce (cactus, sugar cane, nether wart,
+cocoa) stay. Food may still appear as a **reward**. Three filtered overrides
+of Bountiful's own `butcher_objs`, `farmer_objs` and `fisherman_objs` sit at
+Bountiful's paths (30 pool files in total; the world datapack wins on the
+server). The build fails if any pool empties or a decree keeps fewer than three
+non-food objectives. Re-run `build.py` after changing food mods.
 
 #### Validation and rollout
 

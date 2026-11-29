@@ -1,0 +1,17 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "mekanismdelight:alloy_jelly_medley",
+      "required": false
+    },
+    {
+      "id": "oceanic_delight:paella_plate",
+      "required": false
+    },
+    {
+      "id": "oceanic_delight:stuffed_pufferfish",
+      "required": false
+    }
+  ]
+}

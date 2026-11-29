@@ -38,18 +38,6 @@
       "unitWorth": 120,
       "weightMult": 0.1
     },
-    "bounty_backport_compat_compat_librarian_objs_farmersdelight_squid_ink_pasta": {
-      "amount": {
-        "max": 1,
-        "min": 1
-      },
-      "content": "farmersdelight:squid_ink_pasta",
-      "rarity": "UNCOMMON",
-      "timeMult": 3.0,
-      "type": "item",
-      "unitWorth": 420.0,
-      "weightMult": 0.1
-    },
     "bounty_backport_compat_compat_librarian_objs_graveyard_candle_holder": {
       "amount": {
         "max": 1,
@@ -613,18 +601,6 @@
       "timeMult": 3.0,
       "type": "item",
       "unitWorth": 120,
-      "weightMult": 0.1
-    },
-    "bounty_backport_compat_compat_librarian_objs_miners_delight_glow_ink_pasta": {
-      "amount": {
-        "max": 1,
-        "min": 1
-      },
-      "content": "miners_delight:glow_ink_pasta",
-      "rarity": "UNCOMMON",
-      "timeMult": 3.0,
-      "type": "item",
-      "unitWorth": 420.0,
       "weightMult": 0.1
     },
     "bounty_backport_compat_compat_librarian_objs_mutantmore_disc_fragment_adrenaline_rush": {

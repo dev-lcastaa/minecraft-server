@@ -275,19 +275,6 @@
       "unitWorth": 32000,
       "weightMult": 0.1
     },
-    "bounty_backport_compat_compat_supplies_objs_ad_astra_cheese": {
-      "amount": {
-        "max": 1,
-        "min": 1
-      },
-      "content": "ad_astra:cheese",
-      "rarity": "RARE",
-      "repRequired": 10,
-      "timeMult": 3.0,
-      "type": "item",
-      "unitWorth": 120,
-      "weightMult": 0.1
-    },
     "bounty_backport_compat_compat_supplies_objs_ad_astra_cheese_block": {
       "amount": {
         "max": 32,
@@ -1936,18 +1923,6 @@
       "unitWorth": 120,
       "weightMult": 0.1
     },
-    "bounty_backport_compat_compat_supplies_objs_alexscaves_alex_meal": {
-      "amount": {
-        "max": 1,
-        "min": 1
-      },
-      "content": "alexscaves:alex_meal",
-      "rarity": "UNCOMMON",
-      "timeMult": 3.0,
-      "type": "item",
-      "unitWorth": 840.0,
-      "weightMult": 0.1
-    },
     "bounty_backport_compat_compat_supplies_objs_alexscaves_amber": {
       "amount": {
         "max": 32,
@@ -2033,18 +2008,6 @@
       "unitWorth": 120,
       "weightMult": 0.1
     },
-    "bounty_backport_compat_compat_supplies_objs_alexscaves_biome_treat": {
-      "amount": {
-        "max": 1,
-        "min": 1
-      },
-      "content": "alexscaves:biome_treat",
-      "rarity": "UNCOMMON",
-      "timeMult": 3.0,
-      "type": "item",
-      "unitWorth": 840.0,
-      "weightMult": 0.1
-    },
     "bounty_backport_compat_compat_supplies_objs_alexscaves_block_of_azure_neodymium": {
       "amount": {
         "max": 32,
@@ -2067,18 +2030,6 @@
       "timeMult": 3.0,
       "type": "item",
       "unitWorth": 120,
-      "weightMult": 0.1
-    },
-    "bounty_backport_compat_compat_supplies_objs_alexscaves_block_of_frosting": {
-      "amount": {
-        "max": 32,
-        "min": 2
-      },
-      "content": "alexscaves:block_of_frosting",
-      "rarity": "UNCOMMON",
-      "timeMult": 3.0,
-      "type": "item",
-      "unitWorth": 480.0,
       "weightMult": 0.1
     },
     "bounty_backport_compat_compat_supplies_objs_alexscaves_block_of_pearl": {
@@ -2166,30 +2117,6 @@
       "unitWorth": 120,
       "weightMult": 0.1
     },
-    "bounty_backport_compat_compat_supplies_objs_alexscaves_cake_layer": {
-      "amount": {
-        "max": 32,
-        "min": 2
-      },
-      "content": "alexscaves:cake_layer",
-      "rarity": "UNCOMMON",
-      "timeMult": 3.0,
-      "type": "item",
-      "unitWorth": 120,
-      "weightMult": 0.1
-    },
-    "bounty_backport_compat_compat_supplies_objs_alexscaves_candy_cane": {
-      "amount": {
-        "max": 32,
-        "min": 2
-      },
-      "content": "alexscaves:candy_cane",
-      "rarity": "UNCOMMON",
-      "timeMult": 3.0,
-      "type": "item",
-      "unitWorth": 120,
-      "weightMult": 0.1
-    },
     "bounty_backport_compat_compat_supplies_objs_alexscaves_candy_cane_block": {
       "amount": {
         "max": 32,
@@ -2212,30 +2139,6 @@
       "timeMult": 3.0,
       "type": "item",
       "unitWorth": 600.0,
-      "weightMult": 0.1
-    },
-    "bounty_backport_compat_compat_supplies_objs_alexscaves_candy_cane_pole": {
-      "amount": {
-        "max": 32,
-        "min": 2
-      },
-      "content": "alexscaves:candy_cane_pole",
-      "rarity": "UNCOMMON",
-      "timeMult": 3.0,
-      "type": "item",
-      "unitWorth": 120,
-      "weightMult": 0.1
-    },
-    "bounty_backport_compat_compat_supplies_objs_alexscaves_caramel": {
-      "amount": {
-        "max": 1,
-        "min": 1
-      },
-      "content": "alexscaves:caramel",
-      "rarity": "UNCOMMON",
-      "timeMult": 3.0,
-      "type": "item",
-      "unitWorth": 120,
       "weightMult": 0.1
     },
     "bounty_backport_compat_compat_supplies_objs_alexscaves_cave_painting_ambersol": {
@@ -2466,18 +2369,6 @@
       "unitWorth": 120,
       "weightMult": 0.1
     },
-    "bounty_backport_compat_compat_supplies_objs_alexscaves_chocolate_ice_cream": {
-      "amount": {
-        "max": 32,
-        "min": 2
-      },
-      "content": "alexscaves:chocolate_ice_cream",
-      "rarity": "UNCOMMON",
-      "timeMult": 3.0,
-      "type": "item",
-      "unitWorth": 120,
-      "weightMult": 0.1
-    },
     "bounty_backport_compat_compat_supplies_objs_alexscaves_cinder_block": {
       "amount": {
         "max": 32,
@@ -2549,42 +2440,6 @@
       "timeMult": 3.0,
       "type": "item",
       "unitWorth": 3900.0,
-      "weightMult": 0.1
-    },
-    "bounty_backport_compat_compat_supplies_objs_alexscaves_cooked_dinosaur_chop": {
-      "amount": {
-        "max": 32,
-        "min": 2
-      },
-      "content": "alexscaves:cooked_dinosaur_chop",
-      "rarity": "UNCOMMON",
-      "timeMult": 3.0,
-      "type": "item",
-      "unitWorth": 120.0,
-      "weightMult": 0.1
-    },
-    "bounty_backport_compat_compat_supplies_objs_alexscaves_cooked_mussel": {
-      "amount": {
-        "max": 1,
-        "min": 1
-      },
-      "content": "alexscaves:cooked_mussel",
-      "rarity": "UNCOMMON",
-      "timeMult": 3.0,
-      "type": "item",
-      "unitWorth": 120.0,
-      "weightMult": 0.1
-    },
-    "bounty_backport_compat_compat_supplies_objs_alexscaves_cooked_radgill": {
-      "amount": {
-        "max": 1,
-        "min": 1
-      },
-      "content": "alexscaves:cooked_radgill",
-      "rarity": "UNCOMMON",
-      "timeMult": 3.0,
-      "type": "item",
-      "unitWorth": 120.0,
       "weightMult": 0.1
     },
     "bounty_backport_compat_compat_supplies_objs_alexscaves_cookie_block": {
@@ -2738,18 +2593,6 @@
         "min": 1
       },
       "content": "alexscaves:desolate_dagger",
-      "rarity": "UNCOMMON",
-      "timeMult": 3.0,
-      "type": "item",
-      "unitWorth": 120,
-      "weightMult": 0.1
-    },
-    "bounty_backport_compat_compat_supplies_objs_alexscaves_dinosaur_chop": {
-      "amount": {
-        "max": 32,
-        "min": 2
-      },
-      "content": "alexscaves:dinosaur_chop",
       "rarity": "UNCOMMON",
       "timeMult": 3.0,
       "type": "item",
@@ -3071,18 +2914,6 @@
       "unitWorth": 120.0,
       "weightMult": 0.1
     },
-    "bounty_backport_compat_compat_supplies_objs_alexscaves_frostmint": {
-      "amount": {
-        "max": 32,
-        "min": 2
-      },
-      "content": "alexscaves:frostmint",
-      "rarity": "UNCOMMON",
-      "timeMult": 3.0,
-      "type": "item",
-      "unitWorth": 180.0,
-      "weightMult": 0.1
-    },
     "bounty_backport_compat_compat_supplies_objs_alexscaves_frostmint_spear": {
       "amount": {
         "max": 1,
@@ -3312,19 +3143,6 @@
       "unitWorth": 120.0,
       "weightMult": 0.1
     },
-    "bounty_backport_compat_compat_supplies_objs_alexscaves_gingerbread_crumbs": {
-      "amount": {
-        "max": 1,
-        "min": 1
-      },
-      "content": "alexscaves:gingerbread_crumbs",
-      "rarity": "RARE",
-      "repRequired": 10,
-      "timeMult": 3.0,
-      "type": "item",
-      "unitWorth": 120,
-      "weightMult": 0.1
-    },
     "bounty_backport_compat_compat_supplies_objs_alexscaves_gingerbread_door": {
       "amount": {
         "max": 32,
@@ -3371,19 +3189,6 @@
       "timeMult": 3.0,
       "type": "item",
       "unitWorth": 120.0,
-      "weightMult": 0.1
-    },
-    "bounty_backport_compat_compat_supplies_objs_alexscaves_green_soylent": {
-      "amount": {
-        "max": 1,
-        "min": 1
-      },
-      "content": "alexscaves:green_soylent",
-      "rarity": "RARE",
-      "repRequired": 10,
-      "timeMult": 3.0,
-      "type": "item",
-      "unitWorth": 120,
       "weightMult": 0.1
     },
     "bounty_backport_compat_compat_supplies_objs_alexscaves_guano": {
@@ -3567,18 +3372,6 @@
       "unitWorth": 120,
       "weightMult": 0.1
     },
-    "bounty_backport_compat_compat_supplies_objs_alexsdelight_cooked_centipede_leg": {
-      "amount": {
-        "max": 1,
-        "min": 1
-      },
-      "content": "alexsdelight:cooked_centipede_leg",
-      "rarity": "UNCOMMON",
-      "timeMult": 3.0,
-      "type": "item",
-      "unitWorth": 120.0,
-      "weightMult": 0.1
-    },
     "bounty_backport_compat_compat_supplies_objs_alexsmobs_banana_peel": {
       "amount": {
         "max": 32,
@@ -3681,18 +3474,6 @@
         "min": 2
       },
       "content": "alexsmobs:bison_fur_block",
-      "rarity": "UNCOMMON",
-      "timeMult": 3.0,
-      "type": "item",
-      "unitWorth": 120,
-      "weightMult": 0.1
-    },
-    "bounty_backport_compat_compat_supplies_objs_alexsmobs_blobfish": {
-      "amount": {
-        "max": 1,
-        "min": 1
-      },
-      "content": "alexsmobs:blobfish",
       "rarity": "UNCOMMON",
       "timeMult": 3.0,
       "type": "item",
@@ -4105,18 +3886,6 @@
       "timeMult": 3.0,
       "type": "item",
       "unitWorth": 120,
-      "weightMult": 0.1
-    },
-    "bounty_backport_compat_compat_supplies_objs_alexsmobs_sopa_de_macaco": {
-      "amount": {
-        "max": 1,
-        "min": 1
-      },
-      "content": "alexsmobs:sopa_de_macaco",
-      "rarity": "UNCOMMON",
-      "timeMult": 3.0,
-      "type": "item",
-      "unitWorth": 480.0,
       "weightMult": 0.1
     },
     "bounty_backport_compat_compat_supplies_objs_alexsmobs_straddlite": {
@@ -4661,18 +4430,6 @@
       "unitWorth": 120,
       "weightMult": 0.1
     },
-    "bounty_backport_compat_compat_supplies_objs_betterfishtanks_cooked_minishrimp": {
-      "amount": {
-        "max": 1,
-        "min": 1
-      },
-      "content": "betterfishtanks:cooked_minishrimp",
-      "rarity": "UNCOMMON",
-      "timeMult": 3.0,
-      "type": "item",
-      "unitWorth": 120.0,
-      "weightMult": 0.1
-    },
     "bounty_backport_compat_compat_supplies_objs_betterfishtanks_driedkelp_container": {
       "amount": {
         "max": 1,
@@ -4708,18 +4465,6 @@
       "timeMult": 3.0,
       "type": "item",
       "unitWorth": 360.0,
-      "weightMult": 0.1
-    },
-    "bounty_backport_compat_compat_supplies_objs_betterfishtanks_raw_minishrimp": {
-      "amount": {
-        "max": 1,
-        "min": 1
-      },
-      "content": "betterfishtanks:raw_minishrimp",
-      "rarity": "UNCOMMON",
-      "timeMult": 3.0,
-      "type": "item",
-      "unitWorth": 120,
       "weightMult": 0.1
     },
     "bounty_backport_compat_compat_supplies_objs_biomeswevegone_allium_flower_bush": {
@@ -5094,18 +4839,6 @@
       "unitWorth": 120,
       "weightMult": 0.1
     },
-    "bounty_backport_compat_compat_supplies_objs_biomeswevegone_baobab_fruit": {
-      "amount": {
-        "max": 32,
-        "min": 2
-      },
-      "content": "biomeswevegone:baobab_fruit",
-      "rarity": "UNCOMMON",
-      "timeMult": 3.0,
-      "type": "item",
-      "unitWorth": 120,
-      "weightMult": 0.1
-    },
     "bounty_backport_compat_compat_supplies_objs_biomeswevegone_baobab_leaves": {
       "amount": {
         "max": 32,
@@ -5332,18 +5065,6 @@
       "timeMult": 3.0,
       "type": "item",
       "unitWorth": 140.0,
-      "weightMult": 0.1
-    },
-    "bounty_backport_compat_compat_supplies_objs_biomeswevegone_blooming_oddion": {
-      "amount": {
-        "max": 1,
-        "min": 1
-      },
-      "content": "biomeswevegone:blooming_oddion",
-      "rarity": "UNCOMMON",
-      "timeMult": 3.0,
-      "type": "item",
-      "unitWorth": 290.0,
       "weightMult": 0.1
     },
     "bounty_backport_compat_compat_supplies_objs_biomeswevegone_blooming_witch_hazel_leaves": {
@@ -6234,30 +5955,6 @@
       "unitWorth": 120,
       "weightMult": 0.1
     },
-    "bounty_backport_compat_compat_supplies_objs_biomeswevegone_cooked_oddion_bulb": {
-      "amount": {
-        "max": 1,
-        "min": 1
-      },
-      "content": "biomeswevegone:cooked_oddion_bulb",
-      "rarity": "UNCOMMON",
-      "timeMult": 3.0,
-      "type": "item",
-      "unitWorth": 120.0,
-      "weightMult": 0.1
-    },
-    "bounty_backport_compat_compat_supplies_objs_biomeswevegone_cooked_white_puffball_cap": {
-      "amount": {
-        "max": 1,
-        "min": 1
-      },
-      "content": "biomeswevegone:cooked_white_puffball_cap",
-      "rarity": "UNCOMMON",
-      "timeMult": 3.0,
-      "type": "item",
-      "unitWorth": 120.0,
-      "weightMult": 0.1
-    },
     "bounty_backport_compat_compat_supplies_objs_biomeswevegone_cracked_dacite_brick_slab": {
       "amount": {
         "max": 32,
@@ -6511,222 +6208,6 @@
       "unitWorth": 120,
       "weightMult": 0.1
     },
-    "bounty_backport_compat_compat_supplies_objs_butchersdelightfoods_cooked_goat_rack": {
-      "amount": {
-        "max": 1,
-        "min": 1
-      },
-      "content": "butchersdelightfoods:cooked_goat_rack",
-      "rarity": "UNCOMMON",
-      "timeMult": 3.0,
-      "type": "item",
-      "unitWorth": 120.0,
-      "weightMult": 0.1
-    },
-    "bounty_backport_compat_compat_supplies_objs_butchersdelightfoods_cooked_goat_shank": {
-      "amount": {
-        "max": 1,
-        "min": 1
-      },
-      "content": "butchersdelightfoods:cooked_goat_shank",
-      "rarity": "UNCOMMON",
-      "timeMult": 3.0,
-      "type": "item",
-      "unitWorth": 120.0,
-      "weightMult": 0.1
-    },
-    "bounty_backport_compat_compat_supplies_objs_butchersdelightfoods_cooked_leg_cow": {
-      "amount": {
-        "max": 1,
-        "min": 1
-      },
-      "content": "butchersdelightfoods:cooked_leg_cow",
-      "rarity": "UNCOMMON",
-      "timeMult": 3.0,
-      "type": "item",
-      "unitWorth": 120.0,
-      "weightMult": 0.1
-    },
-    "bounty_backport_compat_compat_supplies_objs_butchersdelightfoods_cooked_llama_leg": {
-      "amount": {
-        "max": 1,
-        "min": 1
-      },
-      "content": "butchersdelightfoods:cooked_llama_leg",
-      "rarity": "UNCOMMON",
-      "timeMult": 3.0,
-      "type": "item",
-      "unitWorth": 120.0,
-      "weightMult": 0.1
-    },
-    "bounty_backport_compat_compat_supplies_objs_butchersdelightfoods_cooked_sheeploin": {
-      "amount": {
-        "max": 1,
-        "min": 1
-      },
-      "content": "butchersdelightfoods:cooked_sheeploin",
-      "rarity": "UNCOMMON",
-      "timeMult": 3.0,
-      "type": "item",
-      "unitWorth": 120.0,
-      "weightMult": 0.1
-    },
-    "bounty_backport_compat_compat_supplies_objs_butchersdelightfoods_cookedporkloin": {
-      "amount": {
-        "max": 1,
-        "min": 1
-      },
-      "content": "butchersdelightfoods:cookedporkloin",
-      "rarity": "UNCOMMON",
-      "timeMult": 3.0,
-      "type": "item",
-      "unitWorth": 120.0,
-      "weightMult": 0.1
-    },
-    "bounty_backport_compat_compat_supplies_objs_butchersdelightfoods_cookedporkribs": {
-      "amount": {
-        "max": 1,
-        "min": 1
-      },
-      "content": "butchersdelightfoods:cookedporkribs",
-      "rarity": "UNCOMMON",
-      "timeMult": 3.0,
-      "type": "item",
-      "unitWorth": 120.0,
-      "weightMult": 0.1
-    },
-    "bounty_backport_compat_compat_supplies_objs_butchersdelightfoods_cookedsheeprack": {
-      "amount": {
-        "max": 1,
-        "min": 1
-      },
-      "content": "butchersdelightfoods:cookedsheeprack",
-      "rarity": "UNCOMMON",
-      "timeMult": 3.0,
-      "type": "item",
-      "unitWorth": 120.0,
-      "weightMult": 0.1
-    },
-    "bounty_backport_compat_compat_supplies_objs_butchersdelightfoods_cookedsheepshank": {
-      "amount": {
-        "max": 1,
-        "min": 1
-      },
-      "content": "butchersdelightfoods:cookedsheepshank",
-      "rarity": "UNCOMMON",
-      "timeMult": 3.0,
-      "type": "item",
-      "unitWorth": 120.0,
-      "weightMult": 0.1
-    },
-    "bounty_backport_compat_compat_supplies_objs_butchersdelightfoods_goat_shank": {
-      "amount": {
-        "max": 1,
-        "min": 1
-      },
-      "content": "butchersdelightfoods:goat_shank",
-      "rarity": "UNCOMMON",
-      "timeMult": 3.0,
-      "type": "item",
-      "unitWorth": 120,
-      "weightMult": 0.1
-    },
-    "bounty_backport_compat_compat_supplies_objs_butchersdelightfoods_goatrack": {
-      "amount": {
-        "max": 1,
-        "min": 1
-      },
-      "content": "butchersdelightfoods:goatrack",
-      "rarity": "UNCOMMON",
-      "timeMult": 3.0,
-      "type": "item",
-      "unitWorth": 120,
-      "weightMult": 0.1
-    },
-    "bounty_backport_compat_compat_supplies_objs_butchersdelightfoods_legcow": {
-      "amount": {
-        "max": 1,
-        "min": 1
-      },
-      "content": "butchersdelightfoods:legcow",
-      "rarity": "UNCOMMON",
-      "timeMult": 3.0,
-      "type": "item",
-      "unitWorth": 120,
-      "weightMult": 0.1
-    },
-    "bounty_backport_compat_compat_supplies_objs_butchersdelightfoods_llama_leg": {
-      "amount": {
-        "max": 1,
-        "min": 1
-      },
-      "content": "butchersdelightfoods:llama_leg",
-      "rarity": "UNCOMMON",
-      "timeMult": 3.0,
-      "type": "item",
-      "unitWorth": 120,
-      "weightMult": 0.1
-    },
-    "bounty_backport_compat_compat_supplies_objs_butchersdelightfoods_porkloin": {
-      "amount": {
-        "max": 1,
-        "min": 1
-      },
-      "content": "butchersdelightfoods:porkloin",
-      "rarity": "UNCOMMON",
-      "timeMult": 3.0,
-      "type": "item",
-      "unitWorth": 120,
-      "weightMult": 0.1
-    },
-    "bounty_backport_compat_compat_supplies_objs_butchersdelightfoods_porkribs": {
-      "amount": {
-        "max": 1,
-        "min": 1
-      },
-      "content": "butchersdelightfoods:porkribs",
-      "rarity": "UNCOMMON",
-      "timeMult": 3.0,
-      "type": "item",
-      "unitWorth": 120,
-      "weightMult": 0.1
-    },
-    "bounty_backport_compat_compat_supplies_objs_butchersdelightfoods_sheeploin": {
-      "amount": {
-        "max": 1,
-        "min": 1
-      },
-      "content": "butchersdelightfoods:sheeploin",
-      "rarity": "UNCOMMON",
-      "timeMult": 3.0,
-      "type": "item",
-      "unitWorth": 120,
-      "weightMult": 0.1
-    },
-    "bounty_backport_compat_compat_supplies_objs_butchersdelightfoods_sheeprack": {
-      "amount": {
-        "max": 1,
-        "min": 1
-      },
-      "content": "butchersdelightfoods:sheeprack",
-      "rarity": "UNCOMMON",
-      "timeMult": 3.0,
-      "type": "item",
-      "unitWorth": 120,
-      "weightMult": 0.1
-    },
-    "bounty_backport_compat_compat_supplies_objs_butchersdelightfoods_sheepshank": {
-      "amount": {
-        "max": 1,
-        "min": 1
-      },
-      "content": "butchersdelightfoods:sheepshank",
-      "rarity": "UNCOMMON",
-      "timeMult": 3.0,
-      "type": "item",
-      "unitWorth": 120,
-      "weightMult": 0.1
-    },
     "bounty_backport_compat_compat_supplies_objs_cold_sweat_chameleon_molt": {
       "amount": {
         "max": 1,
@@ -6785,18 +6266,6 @@
       "timeMult": 3.0,
       "type": "item",
       "unitWorth": 180.0,
-      "weightMult": 0.1
-    },
-    "bounty_backport_compat_compat_supplies_objs_cold_sweat_soul_sprout": {
-      "amount": {
-        "max": 1,
-        "min": 1
-      },
-      "content": "cold_sweat:soul_sprout",
-      "rarity": "UNCOMMON",
-      "timeMult": 3.0,
-      "type": "item",
-      "unitWorth": 120,
       "weightMult": 0.1
     },
     "bounty_backport_compat_compat_supplies_objs_cold_sweat_thermometer": {
@@ -11406,18 +10875,6 @@
       "unitWorth": 120,
       "weightMult": 0.1
     },
-    "bounty_backport_compat_compat_supplies_objs_dawnoftimebuilder_charred_spruce_log_stripped": {
-      "amount": {
-        "max": 32,
-        "min": 2
-      },
-      "content": "dawnoftimebuilder:charred_spruce_log_stripped",
-      "rarity": "UNCOMMON",
-      "timeMult": 3.0,
-      "type": "item",
-      "unitWorth": 120.0,
-      "weightMult": 0.1
-    },
     "bounty_backport_compat_compat_supplies_objs_dawnoftimebuilder_charred_spruce_pergola": {
       "amount": {
         "max": 32,
@@ -12619,66 +12076,6 @@
       "unitWorth": 1000,
       "weightMult": 0.1
     },
-    "bounty_backport_compat_compat_supplies_objs_delightful_acorn": {
-      "amount": {
-        "max": 1,
-        "min": 1
-      },
-      "content": "delightful:acorn",
-      "rarity": "UNCOMMON",
-      "timeMult": 3.0,
-      "type": "item",
-      "unitWorth": 120,
-      "weightMult": 0.1
-    },
-    "bounty_backport_compat_compat_supplies_objs_delightful_animal_fat": {
-      "amount": {
-        "max": 1,
-        "min": 1
-      },
-      "content": "delightful:animal_fat",
-      "rarity": "UNCOMMON",
-      "timeMult": 3.0,
-      "type": "item",
-      "unitWorth": 120,
-      "weightMult": 0.1
-    },
-    "bounty_backport_compat_compat_supplies_objs_delightful_animal_oil_bottle": {
-      "amount": {
-        "max": 1,
-        "min": 1
-      },
-      "content": "delightful:animal_oil_bottle",
-      "rarity": "UNCOMMON",
-      "timeMult": 3.0,
-      "type": "item",
-      "unitWorth": 360.0,
-      "weightMult": 0.1
-    },
-    "bounty_backport_compat_compat_supplies_objs_delightful_cactus_flesh": {
-      "amount": {
-        "max": 1,
-        "min": 1
-      },
-      "content": "delightful:cactus_flesh",
-      "rarity": "UNCOMMON",
-      "timeMult": 3.0,
-      "type": "item",
-      "unitWorth": 60.0,
-      "weightMult": 0.1
-    },
-    "bounty_backport_compat_compat_supplies_objs_delightful_cactus_steak": {
-      "amount": {
-        "max": 1,
-        "min": 1
-      },
-      "content": "delightful:cactus_steak",
-      "rarity": "UNCOMMON",
-      "timeMult": 3.0,
-      "type": "item",
-      "unitWorth": 60.0,
-      "weightMult": 0.1
-    },
     "bounty_backport_compat_compat_supplies_objs_delightful_cantaloupe": {
       "amount": {
         "max": 32,
@@ -12689,102 +12086,6 @@
       "timeMult": 3.0,
       "type": "item",
       "unitWorth": 120,
-      "weightMult": 0.1
-    },
-    "bounty_backport_compat_compat_supplies_objs_delightful_cantaloupe_gummy": {
-      "amount": {
-        "max": 1,
-        "min": 1
-      },
-      "content": "delightful:cantaloupe_gummy",
-      "rarity": "UNCOMMON",
-      "timeMult": 3.0,
-      "type": "item",
-      "unitWorth": 420.0,
-      "weightMult": 0.1
-    },
-    "bounty_backport_compat_compat_supplies_objs_delightful_cantaloupe_slice": {
-      "amount": {
-        "max": 1,
-        "min": 1
-      },
-      "content": "delightful:cantaloupe_slice",
-      "rarity": "UNCOMMON",
-      "timeMult": 3.0,
-      "type": "item",
-      "unitWorth": 60.0,
-      "weightMult": 0.1
-    },
-    "bounty_backport_compat_compat_supplies_objs_delightful_cheeseburger": {
-      "amount": {
-        "max": 1,
-        "min": 1
-      },
-      "content": "delightful:cheeseburger",
-      "rarity": "UNCOMMON",
-      "timeMult": 3.0,
-      "type": "item",
-      "unitWorth": 590.0,
-      "weightMult": 0.1
-    },
-    "bounty_backport_compat_compat_supplies_objs_delightful_chopped_clover": {
-      "amount": {
-        "max": 1,
-        "min": 1
-      },
-      "content": "delightful:chopped_clover",
-      "rarity": "UNCOMMON",
-      "timeMult": 3.0,
-      "type": "item",
-      "unitWorth": 60.0,
-      "weightMult": 0.1
-    },
-    "bounty_backport_compat_compat_supplies_objs_delightful_cooked_goat": {
-      "amount": {
-        "max": 1,
-        "min": 1
-      },
-      "content": "delightful:cooked_goat",
-      "rarity": "UNCOMMON",
-      "timeMult": 3.0,
-      "type": "item",
-      "unitWorth": 120,
-      "weightMult": 0.1
-    },
-    "bounty_backport_compat_compat_supplies_objs_delightful_deluxe_cheeseburger": {
-      "amount": {
-        "max": 1,
-        "min": 1
-      },
-      "content": "delightful:deluxe_cheeseburger",
-      "rarity": "UNCOMMON",
-      "timeMult": 3.0,
-      "type": "item",
-      "unitWorth": 832.5,
-      "weightMult": 0.1
-    },
-    "bounty_backport_compat_compat_supplies_objs_delightful_glow_jam_jar": {
-      "amount": {
-        "max": 1,
-        "min": 1
-      },
-      "content": "delightful:glow_jam_jar",
-      "rarity": "UNCOMMON",
-      "timeMult": 3.0,
-      "type": "item",
-      "unitWorth": 720.0,
-      "weightMult": 0.1
-    },
-    "bounty_backport_compat_compat_supplies_objs_delightful_jam_jar": {
-      "amount": {
-        "max": 1,
-        "min": 1
-      },
-      "content": "delightful:jam_jar",
-      "rarity": "UNCOMMON",
-      "timeMult": 3.0,
-      "type": "item",
-      "unitWorth": 600.0,
       "weightMult": 0.1
     },
     "bounty_backport_compat_compat_supplies_objs_delightful_matcha": {
@@ -12799,18 +12100,6 @@
       "unitWorth": 120.0,
       "weightMult": 0.1
     },
-    "bounty_backport_compat_compat_supplies_objs_delightful_matcha_gummy": {
-      "amount": {
-        "max": 1,
-        "min": 1
-      },
-      "content": "delightful:matcha_gummy",
-      "rarity": "UNCOMMON",
-      "timeMult": 3.0,
-      "type": "item",
-      "unitWorth": 480.0,
-      "weightMult": 0.1
-    },
     "bounty_backport_compat_compat_supplies_objs_delightful_mini_melon": {
       "amount": {
         "max": 32,
@@ -12821,90 +12110,6 @@
       "timeMult": 3.0,
       "type": "item",
       "unitWorth": 120,
-      "weightMult": 0.1
-    },
-    "bounty_backport_compat_compat_supplies_objs_delightful_nut_butter_bottle": {
-      "amount": {
-        "max": 1,
-        "min": 1
-      },
-      "content": "delightful:nut_butter_bottle",
-      "rarity": "UNCOMMON",
-      "timeMult": 3.0,
-      "type": "item",
-      "unitWorth": 630.0,
-      "weightMult": 0.1
-    },
-    "bounty_backport_compat_compat_supplies_objs_delightful_raw_goat": {
-      "amount": {
-        "max": 1,
-        "min": 1
-      },
-      "content": "delightful:raw_goat",
-      "rarity": "UNCOMMON",
-      "timeMult": 3.0,
-      "type": "item",
-      "unitWorth": 120,
-      "weightMult": 0.1
-    },
-    "bounty_backport_compat_compat_supplies_objs_delightful_roasted_acorn": {
-      "amount": {
-        "max": 1,
-        "min": 1
-      },
-      "content": "delightful:roasted_acorn",
-      "rarity": "UNCOMMON",
-      "timeMult": 3.0,
-      "type": "item",
-      "unitWorth": 120.0,
-      "weightMult": 0.1
-    },
-    "bounty_backport_compat_compat_supplies_objs_delightful_rock_candy": {
-      "amount": {
-        "max": 1,
-        "min": 1
-      },
-      "content": "delightful:rock_candy",
-      "rarity": "UNCOMMON",
-      "timeMult": 3.0,
-      "type": "item",
-      "unitWorth": 390.0,
-      "weightMult": 0.1
-    },
-    "bounty_backport_compat_compat_supplies_objs_delightful_salmonberries": {
-      "amount": {
-        "max": 1,
-        "min": 1
-      },
-      "content": "delightful:salmonberries",
-      "rarity": "UNCOMMON",
-      "timeMult": 3.0,
-      "type": "item",
-      "unitWorth": 60.0,
-      "weightMult": 0.1
-    },
-    "bounty_backport_compat_compat_supplies_objs_delightful_salmonberry_gummy": {
-      "amount": {
-        "max": 1,
-        "min": 1
-      },
-      "content": "delightful:salmonberry_gummy",
-      "rarity": "UNCOMMON",
-      "timeMult": 3.0,
-      "type": "item",
-      "unitWorth": 420.0,
-      "weightMult": 0.1
-    },
-    "bounty_backport_compat_compat_supplies_objs_delightful_salmonberry_pie": {
-      "amount": {
-        "max": 32,
-        "min": 2
-      },
-      "content": "delightful:salmonberry_pie",
-      "rarity": "UNCOMMON",
-      "timeMult": 3.0,
-      "type": "item",
-      "unitWorth": 900.0,
       "weightMult": 0.1
     },
     "bounty_backport_compat_compat_supplies_objs_delightful_salmonberry_pips": {
@@ -12919,18 +12124,6 @@
       "unitWorth": 60.0,
       "weightMult": 0.1
     },
-    "bounty_backport_compat_compat_supplies_objs_delightful_stuffed_cantaloupe_block": {
-      "amount": {
-        "max": 32,
-        "min": 2
-      },
-      "content": "delightful:stuffed_cantaloupe_block",
-      "rarity": "UNCOMMON",
-      "timeMult": 3.0,
-      "type": "item",
-      "unitWorth": 540.0,
-      "weightMult": 0.1
-    },
     "bounty_backport_compat_compat_supplies_objs_delightful_wild_salmonberries": {
       "amount": {
         "max": 32,
@@ -12941,18 +12134,6 @@
       "timeMult": 3.0,
       "type": "item",
       "unitWorth": 120,
-      "weightMult": 0.1
-    },
-    "bounty_backport_compat_compat_supplies_objs_delightful_wrapped_cantaloupe": {
-      "amount": {
-        "max": 1,
-        "min": 1
-      },
-      "content": "delightful:wrapped_cantaloupe",
-      "rarity": "UNCOMMON",
-      "timeMult": 3.0,
-      "type": "item",
-      "unitWorth": 132.5,
       "weightMult": 0.1
     },
     "bounty_backport_compat_compat_supplies_objs_displaydelight_food_plate": {
@@ -13582,30 +12763,6 @@
       "unitWorth": 240.0,
       "weightMult": 0.1
     },
-    "bounty_backport_compat_compat_supplies_objs_dungeonsdelight_au_rotten_potatoes": {
-      "amount": {
-        "max": 1,
-        "min": 1
-      },
-      "content": "dungeonsdelight:au_rotten_potatoes",
-      "rarity": "UNCOMMON",
-      "timeMult": 3.0,
-      "type": "item",
-      "unitWorth": 600.0,
-      "weightMult": 0.1
-    },
-    "bounty_backport_compat_compat_supplies_objs_dungeonsdelight_bloody_mary": {
-      "amount": {
-        "max": 1,
-        "min": 1
-      },
-      "content": "dungeonsdelight:bloody_mary",
-      "rarity": "UNCOMMON",
-      "timeMult": 3.0,
-      "type": "item",
-      "unitWorth": 480.0,
-      "weightMult": 0.1
-    },
     "bounty_backport_compat_compat_supplies_objs_dungeonsdelight_brined_flesh": {
       "amount": {
         "max": 1,
@@ -13616,90 +12773,6 @@
       "timeMult": 3.0,
       "type": "item",
       "unitWorth": 120,
-      "weightMult": 0.1
-    },
-    "bounty_backport_compat_compat_supplies_objs_dungeonsdelight_bug_chops": {
-      "amount": {
-        "max": 1,
-        "min": 1
-      },
-      "content": "dungeonsdelight:bug_chops",
-      "rarity": "UNCOMMON",
-      "timeMult": 3.0,
-      "type": "item",
-      "unitWorth": 120,
-      "weightMult": 0.1
-    },
-    "bounty_backport_compat_compat_supplies_objs_dungeonsdelight_chloropasta": {
-      "amount": {
-        "max": 1,
-        "min": 1
-      },
-      "content": "dungeonsdelight:chloropasta",
-      "rarity": "UNCOMMON",
-      "timeMult": 3.0,
-      "type": "item",
-      "unitWorth": 720.0,
-      "weightMult": 0.1
-    },
-    "bounty_backport_compat_compat_supplies_objs_dungeonsdelight_cob_n_candy": {
-      "amount": {
-        "max": 1,
-        "min": 1
-      },
-      "content": "dungeonsdelight:cob_n_candy",
-      "rarity": "UNCOMMON",
-      "timeMult": 3.0,
-      "type": "item",
-      "unitWorth": 240.0,
-      "weightMult": 0.1
-    },
-    "bounty_backport_compat_compat_supplies_objs_dungeonsdelight_cooked_sniffer_shank": {
-      "amount": {
-        "max": 1,
-        "min": 1
-      },
-      "content": "dungeonsdelight:cooked_sniffer_shank",
-      "rarity": "UNCOMMON",
-      "timeMult": 3.0,
-      "type": "item",
-      "unitWorth": 120,
-      "weightMult": 0.1
-    },
-    "bounty_backport_compat_compat_supplies_objs_dungeonsdelight_cooked_snifferwurst": {
-      "amount": {
-        "max": 1,
-        "min": 1
-      },
-      "content": "dungeonsdelight:cooked_snifferwurst",
-      "rarity": "UNCOMMON",
-      "timeMult": 3.0,
-      "type": "item",
-      "unitWorth": 1200.0,
-      "weightMult": 0.1
-    },
-    "bounty_backport_compat_compat_supplies_objs_dungeonsdelight_creeperilla": {
-      "amount": {
-        "max": 1,
-        "min": 1
-      },
-      "content": "dungeonsdelight:creeperilla",
-      "rarity": "UNCOMMON",
-      "timeMult": 3.0,
-      "type": "item",
-      "unitWorth": 120,
-      "weightMult": 0.1
-    },
-    "bounty_backport_compat_compat_supplies_objs_dungeonsdelight_creeperilla_squib": {
-      "amount": {
-        "max": 1,
-        "min": 1
-      },
-      "content": "dungeonsdelight:creeperilla_squib",
-      "rarity": "UNCOMMON",
-      "timeMult": 3.0,
-      "type": "item",
-      "unitWorth": 60.0,
       "weightMult": 0.1
     },
     "bounty_backport_compat_compat_supplies_objs_dungeonsdelight_embedded_eggs": {
@@ -13714,90 +12787,6 @@
       "unitWorth": 800.0,
       "weightMult": 0.1
     },
-    "bounty_backport_compat_compat_supplies_objs_dungeonsdelight_fried_bug_chops": {
-      "amount": {
-        "max": 1,
-        "min": 1
-      },
-      "content": "dungeonsdelight:fried_bug_chops",
-      "rarity": "UNCOMMON",
-      "timeMult": 3.0,
-      "type": "item",
-      "unitWorth": 120.0,
-      "weightMult": 0.1
-    },
-    "bounty_backport_compat_compat_supplies_objs_dungeonsdelight_fried_ghast_calamari": {
-      "amount": {
-        "max": 1,
-        "min": 1
-      },
-      "content": "dungeonsdelight:fried_ghast_calamari",
-      "rarity": "UNCOMMON",
-      "timeMult": 3.0,
-      "type": "item",
-      "unitWorth": 60.0,
-      "weightMult": 0.1
-    },
-    "bounty_backport_compat_compat_supplies_objs_dungeonsdelight_ghast_calamari": {
-      "amount": {
-        "max": 1,
-        "min": 1
-      },
-      "content": "dungeonsdelight:ghast_calamari",
-      "rarity": "UNCOMMON",
-      "timeMult": 3.0,
-      "type": "item",
-      "unitWorth": 60.0,
-      "weightMult": 0.1
-    },
-    "bounty_backport_compat_compat_supplies_objs_dungeonsdelight_ghast_tentacle": {
-      "amount": {
-        "max": 1,
-        "min": 1
-      },
-      "content": "dungeonsdelight:ghast_tentacle",
-      "rarity": "UNCOMMON",
-      "timeMult": 3.0,
-      "type": "item",
-      "unitWorth": 120,
-      "weightMult": 0.1
-    },
-    "bounty_backport_compat_compat_supplies_objs_dungeonsdelight_ghastly_spirits": {
-      "amount": {
-        "max": 1,
-        "min": 1
-      },
-      "content": "dungeonsdelight:ghastly_spirits",
-      "rarity": "UNCOMMON",
-      "timeMult": 3.0,
-      "type": "item",
-      "unitWorth": 600.0,
-      "weightMult": 0.1
-    },
-    "bounty_backport_compat_compat_supplies_objs_dungeonsdelight_ghoulash": {
-      "amount": {
-        "max": 1,
-        "min": 1
-      },
-      "content": "dungeonsdelight:ghoulash",
-      "rarity": "UNCOMMON",
-      "timeMult": 3.0,
-      "type": "item",
-      "unitWorth": 360.0,
-      "weightMult": 0.1
-    },
-    "bounty_backport_compat_compat_supplies_objs_dungeonsdelight_glow_berry_gelatin_block": {
-      "amount": {
-        "max": 32,
-        "min": 2
-      },
-      "content": "dungeonsdelight:glow_berry_gelatin_block",
-      "rarity": "UNCOMMON",
-      "timeMult": 3.0,
-      "type": "item",
-      "unitWorth": 1440.0,
-      "weightMult": 0.1
-    },
     "bounty_backport_compat_compat_supplies_objs_dungeonsdelight_gritty_flesh": {
       "amount": {
         "max": 1,
@@ -13810,18 +12799,6 @@
       "unitWorth": 120,
       "weightMult": 0.1
     },
-    "bounty_backport_compat_compat_supplies_objs_dungeonsdelight_guardian_angel_block": {
-      "amount": {
-        "max": 32,
-        "min": 2
-      },
-      "content": "dungeonsdelight:guardian_angel_block",
-      "rarity": "UNCOMMON",
-      "timeMult": 3.0,
-      "type": "item",
-      "unitWorth": 1880.0,
-      "weightMult": 0.1
-    },
     "bounty_backport_compat_compat_supplies_objs_dungeonsdelight_gunk": {
       "amount": {
         "max": 32,
@@ -13829,55 +12806,6 @@
       },
       "content": "dungeonsdelight:gunk",
       "rarity": "UNCOMMON",
-      "timeMult": 3.0,
-      "type": "item",
-      "unitWorth": 120,
-      "weightMult": 0.1
-    },
-    "bounty_backport_compat_compat_supplies_objs_dungeonsdelight_gyudon": {
-      "amount": {
-        "max": 1,
-        "min": 1
-      },
-      "content": "dungeonsdelight:gyudon",
-      "rarity": "UNCOMMON",
-      "timeMult": 3.0,
-      "type": "item",
-      "unitWorth": 530.0,
-      "weightMult": 0.1
-    },
-    "bounty_backport_compat_compat_supplies_objs_dungeonsdelight_ossobuco_block": {
-      "amount": {
-        "max": 32,
-        "min": 2
-      },
-      "content": "dungeonsdelight:ossobuco_block",
-      "rarity": "UNCOMMON",
-      "timeMult": 3.0,
-      "type": "item",
-      "unitWorth": 720.0,
-      "weightMult": 0.1
-    },
-    "bounty_backport_compat_compat_supplies_objs_dungeonsdelight_poisonous_poutine": {
-      "amount": {
-        "max": 1,
-        "min": 1
-      },
-      "content": "dungeonsdelight:poisonous_poutine",
-      "rarity": "UNCOMMON",
-      "timeMult": 3.0,
-      "type": "item",
-      "unitWorth": 600.0,
-      "weightMult": 0.1
-    },
-    "bounty_backport_compat_compat_supplies_objs_dungeonsdelight_rancid_reduction": {
-      "amount": {
-        "max": 1,
-        "min": 1
-      },
-      "content": "dungeonsdelight:rancid_reduction",
-      "rarity": "RARE",
-      "repRequired": 10,
       "timeMult": 3.0,
       "type": "item",
       "unitWorth": 120,
@@ -13907,30 +12835,6 @@
       "unitWorth": 120,
       "weightMult": 0.1
     },
-    "bounty_backport_compat_compat_supplies_objs_dungeonsdelight_rotten_tripe": {
-      "amount": {
-        "max": 1,
-        "min": 1
-      },
-      "content": "dungeonsdelight:rotten_tripe",
-      "rarity": "UNCOMMON",
-      "timeMult": 3.0,
-      "type": "item",
-      "unitWorth": 120,
-      "weightMult": 0.1
-    },
-    "bounty_backport_compat_compat_supplies_objs_dungeonsdelight_rubaboo": {
-      "amount": {
-        "max": 1,
-        "min": 1
-      },
-      "content": "dungeonsdelight:rubaboo",
-      "rarity": "UNCOMMON",
-      "timeMult": 3.0,
-      "type": "item",
-      "unitWorth": 360.0,
-      "weightMult": 0.1
-    },
     "bounty_backport_compat_compat_supplies_objs_dungeonsdelight_sculk_polyp": {
       "amount": {
         "max": 1,
@@ -13941,186 +12845,6 @@
       "timeMult": 3.0,
       "type": "item",
       "unitWorth": 120,
-      "weightMult": 0.1
-    },
-    "bounty_backport_compat_compat_supplies_objs_dungeonsdelight_shiokara": {
-      "amount": {
-        "max": 1,
-        "min": 1
-      },
-      "content": "dungeonsdelight:shiokara",
-      "rarity": "UNCOMMON",
-      "timeMult": 3.0,
-      "type": "item",
-      "unitWorth": 540.0,
-      "weightMult": 0.1
-    },
-    "bounty_backport_compat_compat_supplies_objs_dungeonsdelight_silverfish_abdomen": {
-      "amount": {
-        "max": 1,
-        "min": 1
-      },
-      "content": "dungeonsdelight:silverfish_abdomen",
-      "rarity": "UNCOMMON",
-      "timeMult": 3.0,
-      "type": "item",
-      "unitWorth": 120,
-      "weightMult": 0.1
-    },
-    "bounty_backport_compat_compat_supplies_objs_dungeonsdelight_silverfish_and_chips_block": {
-      "amount": {
-        "max": 32,
-        "min": 2
-      },
-      "content": "dungeonsdelight:silverfish_and_chips_block",
-      "rarity": "UNCOMMON",
-      "timeMult": 3.0,
-      "type": "item",
-      "unitWorth": 1456.67,
-      "weightMult": 0.1
-    },
-    "bounty_backport_compat_compat_supplies_objs_dungeonsdelight_slicorice": {
-      "amount": {
-        "max": 1,
-        "min": 1
-      },
-      "content": "dungeonsdelight:slicorice",
-      "rarity": "UNCOMMON",
-      "timeMult": 3.0,
-      "type": "item",
-      "unitWorth": 360.0,
-      "weightMult": 0.1
-    },
-    "bounty_backport_compat_compat_supplies_objs_dungeonsdelight_slime_bar": {
-      "amount": {
-        "max": 1,
-        "min": 1
-      },
-      "content": "dungeonsdelight:slime_bar",
-      "rarity": "UNCOMMON",
-      "timeMult": 3.0,
-      "type": "item",
-      "unitWorth": 840.0,
-      "weightMult": 0.1
-    },
-    "bounty_backport_compat_compat_supplies_objs_dungeonsdelight_sniffer_shank": {
-      "amount": {
-        "max": 1,
-        "min": 1
-      },
-      "content": "dungeonsdelight:sniffer_shank",
-      "rarity": "UNCOMMON",
-      "timeMult": 3.0,
-      "type": "item",
-      "unitWorth": 120,
-      "weightMult": 0.1
-    },
-    "bounty_backport_compat_compat_supplies_objs_dungeonsdelight_snifferwurst": {
-      "amount": {
-        "max": 1,
-        "min": 1
-      },
-      "content": "dungeonsdelight:snifferwurst",
-      "rarity": "UNCOMMON",
-      "timeMult": 3.0,
-      "type": "item",
-      "unitWorth": 1200.0,
-      "weightMult": 0.1
-    },
-    "bounty_backport_compat_compat_supplies_objs_dungeonsdelight_snuffledog": {
-      "amount": {
-        "max": 1,
-        "min": 1
-      },
-      "content": "dungeonsdelight:snuffledog",
-      "rarity": "UNCOMMON",
-      "timeMult": 3.0,
-      "type": "item",
-      "unitWorth": 1680.0,
-      "weightMult": 0.1
-    },
-    "bounty_backport_compat_compat_supplies_objs_dungeonsdelight_soaked_skewer": {
-      "amount": {
-        "max": 1,
-        "min": 1
-      },
-      "content": "dungeonsdelight:soaked_skewer",
-      "rarity": "UNCOMMON",
-      "timeMult": 3.0,
-      "type": "item",
-      "unitWorth": 360.0,
-      "weightMult": 0.1
-    },
-    "bounty_backport_compat_compat_supplies_objs_dungeonsdelight_spider_extract": {
-      "amount": {
-        "max": 1,
-        "min": 1
-      },
-      "content": "dungeonsdelight:spider_extract",
-      "rarity": "UNCOMMON",
-      "timeMult": 3.0,
-      "type": "item",
-      "unitWorth": 240.0,
-      "weightMult": 0.1
-    },
-    "bounty_backport_compat_compat_supplies_objs_dungeonsdelight_spider_pie": {
-      "amount": {
-        "max": 32,
-        "min": 2
-      },
-      "content": "dungeonsdelight:spider_pie",
-      "rarity": "UNCOMMON",
-      "timeMult": 3.0,
-      "type": "item",
-      "unitWorth": 1620.0,
-      "weightMult": 0.1
-    },
-    "bounty_backport_compat_compat_supplies_objs_dungeonsdelight_spider_salmagundi": {
-      "amount": {
-        "max": 1,
-        "min": 1
-      },
-      "content": "dungeonsdelight:spider_salmagundi",
-      "rarity": "UNCOMMON",
-      "timeMult": 3.0,
-      "type": "item",
-      "unitWorth": 480.0,
-      "weightMult": 0.1
-    },
-    "bounty_backport_compat_compat_supplies_objs_dungeonsdelight_spider_tanghulu": {
-      "amount": {
-        "max": 1,
-        "min": 1
-      },
-      "content": "dungeonsdelight:spider_tanghulu",
-      "rarity": "UNCOMMON",
-      "timeMult": 3.0,
-      "type": "item",
-      "unitWorth": 600.0,
-      "weightMult": 0.1
-    },
-    "bounty_backport_compat_compat_supplies_objs_dungeonsdelight_wardenzola": {
-      "amount": {
-        "max": 1,
-        "min": 1
-      },
-      "content": "dungeonsdelight:wardenzola",
-      "rarity": "UNCOMMON",
-      "timeMult": 3.0,
-      "type": "item",
-      "unitWorth": 360.0,
-      "weightMult": 0.1
-    },
-    "bounty_backport_compat_compat_supplies_objs_dungeonsdelight_wardenzola_crumbles": {
-      "amount": {
-        "max": 1,
-        "min": 1
-      },
-      "content": "dungeonsdelight:wardenzola_crumbles",
-      "rarity": "UNCOMMON",
-      "timeMult": 3.0,
-      "type": "item",
-      "unitWorth": 180.0,
       "weightMult": 0.1
     },
     "bounty_backport_compat_compat_supplies_objs_dungeonsdelight_wormroot_tendrils": {
@@ -14592,42 +13316,6 @@
       "unitWorth": 120,
       "weightMult": 0.1
     },
-    "bounty_backport_compat_compat_supplies_objs_endersdelight_chorus_pie": {
-      "amount": {
-        "max": 32,
-        "min": 2
-      },
-      "content": "endersdelight:chorus_pie",
-      "rarity": "UNCOMMON",
-      "timeMult": 3.0,
-      "type": "item",
-      "unitWorth": 1080.0,
-      "weightMult": 0.1
-    },
-    "bounty_backport_compat_compat_supplies_objs_endersdelight_crispy_skewer": {
-      "amount": {
-        "max": 1,
-        "min": 1
-      },
-      "content": "endersdelight:crispy_skewer",
-      "rarity": "UNCOMMON",
-      "timeMult": 3.0,
-      "type": "item",
-      "unitWorth": 480.0,
-      "weightMult": 0.1
-    },
-    "bounty_backport_compat_compat_supplies_objs_endersdelight_ender_paella": {
-      "amount": {
-        "max": 1,
-        "min": 1
-      },
-      "content": "endersdelight:ender_paella",
-      "rarity": "UNCOMMON",
-      "timeMult": 3.0,
-      "type": "item",
-      "unitWorth": 480.0,
-      "weightMult": 0.1
-    },
     "bounty_backport_compat_compat_supplies_objs_endersdelight_ender_shard": {
       "amount": {
         "max": 1,
@@ -14658,18 +13346,6 @@
         "min": 1
       },
       "content": "endersdelight:ethereal_saffron",
-      "rarity": "UNCOMMON",
-      "timeMult": 3.0,
-      "type": "item",
-      "unitWorth": 120,
-      "weightMult": 0.1
-    },
-    "bounty_backport_compat_compat_supplies_objs_endersdelight_mite_crust": {
-      "amount": {
-        "max": 1,
-        "min": 1
-      },
-      "content": "endersdelight:mite_crust",
       "rarity": "UNCOMMON",
       "timeMult": 3.0,
       "type": "item",
@@ -14722,66 +13398,6 @@
       "timeMult": 3.0,
       "type": "item",
       "unitWorth": 60.0,
-      "weightMult": 0.1
-    },
-    "bounty_backport_compat_compat_supplies_objs_endersdelight_strange_eclair": {
-      "amount": {
-        "max": 1,
-        "min": 1
-      },
-      "content": "endersdelight:strange_eclair",
-      "rarity": "UNCOMMON",
-      "timeMult": 3.0,
-      "type": "item",
-      "unitWorth": 360.0,
-      "weightMult": 0.1
-    },
-    "bounty_backport_compat_compat_supplies_objs_endersdelight_stuffed_shulker": {
-      "amount": {
-        "max": 1,
-        "min": 1
-      },
-      "content": "endersdelight:stuffed_shulker",
-      "rarity": "UNCOMMON",
-      "timeMult": 3.0,
-      "type": "item",
-      "unitWorth": 600.0,
-      "weightMult": 0.1
-    },
-    "bounty_backport_compat_compat_supplies_objs_endersdelight_twisted_cereal": {
-      "amount": {
-        "max": 1,
-        "min": 1
-      },
-      "content": "endersdelight:twisted_cereal",
-      "rarity": "UNCOMMON",
-      "timeMult": 3.0,
-      "type": "item",
-      "unitWorth": 855.0,
-      "weightMult": 0.1
-    },
-    "bounty_backport_compat_compat_supplies_objs_endersdelight_uncanny_cookies": {
-      "amount": {
-        "max": 1,
-        "min": 1
-      },
-      "content": "endersdelight:uncanny_cookies",
-      "rarity": "UNCOMMON",
-      "timeMult": 3.0,
-      "type": "item",
-      "unitWorth": 360.0,
-      "weightMult": 0.1
-    },
-    "bounty_backport_compat_compat_supplies_objs_endersdelight_veil_of_flames_risotto": {
-      "amount": {
-        "max": 1,
-        "min": 1
-      },
-      "content": "endersdelight:veil_of_flames_risotto",
-      "rarity": "UNCOMMON",
-      "timeMult": 3.0,
-      "type": "item",
-      "unitWorth": 360.0,
       "weightMult": 0.1
     },
     "bounty_backport_compat_compat_supplies_objs_endofherobrine_blackstone_totem": {
@@ -15077,42 +13693,6 @@
       "unitWorth": 240.0,
       "weightMult": 0.1
     },
-    "bounty_backport_compat_compat_supplies_objs_farmersdelight_apple_pie": {
-      "amount": {
-        "max": 32,
-        "min": 2
-      },
-      "content": "farmersdelight:apple_pie",
-      "rarity": "UNCOMMON",
-      "timeMult": 3.0,
-      "type": "item",
-      "unitWorth": 1080.0,
-      "weightMult": 0.1
-    },
-    "bounty_backport_compat_compat_supplies_objs_farmersdelight_barbecue_stick": {
-      "amount": {
-        "max": 1,
-        "min": 1
-      },
-      "content": "farmersdelight:barbecue_stick",
-      "rarity": "UNCOMMON",
-      "timeMult": 3.0,
-      "type": "item",
-      "unitWorth": 480.0,
-      "weightMult": 0.1
-    },
-    "bounty_backport_compat_compat_supplies_objs_farmersdelight_bone_broth": {
-      "amount": {
-        "max": 1,
-        "min": 1
-      },
-      "content": "farmersdelight:bone_broth",
-      "rarity": "UNCOMMON",
-      "timeMult": 3.0,
-      "type": "item",
-      "unitWorth": 240.0,
-      "weightMult": 0.1
-    },
     "bounty_backport_compat_compat_supplies_objs_farmersdelight_canvas": {
       "amount": {
         "max": 1,
@@ -15137,42 +13717,6 @@
       "unitWorth": 120,
       "weightMult": 0.1
     },
-    "bounty_backport_compat_compat_supplies_objs_farmersdelight_chocolate_pie": {
-      "amount": {
-        "max": 32,
-        "min": 2
-      },
-      "content": "farmersdelight:chocolate_pie",
-      "rarity": "UNCOMMON",
-      "timeMult": 3.0,
-      "type": "item",
-      "unitWorth": 1260.0,
-      "weightMult": 0.1
-    },
-    "bounty_backport_compat_compat_supplies_objs_farmersdelight_dog_food": {
-      "amount": {
-        "max": 1,
-        "min": 1
-      },
-      "content": "farmersdelight:dog_food",
-      "rarity": "UNCOMMON",
-      "timeMult": 3.0,
-      "type": "item",
-      "unitWorth": 480.0,
-      "weightMult": 0.1
-    },
-    "bounty_backport_compat_compat_supplies_objs_farmersdelight_dumplings": {
-      "amount": {
-        "max": 1,
-        "min": 1
-      },
-      "content": "farmersdelight:dumplings",
-      "rarity": "UNCOMMON",
-      "timeMult": 3.0,
-      "type": "item",
-      "unitWorth": 197.5,
-      "weightMult": 0.1
-    },
     "bounty_backport_compat_compat_supplies_objs_farmersdelight_full_tatami_mat": {
       "amount": {
         "max": 32,
@@ -15183,18 +13727,6 @@
       "timeMult": 3.0,
       "type": "item",
       "unitWorth": 120,
-      "weightMult": 0.1
-    },
-    "bounty_backport_compat_compat_supplies_objs_farmersdelight_gleaming_salad_block": {
-      "amount": {
-        "max": 32,
-        "min": 2
-      },
-      "content": "farmersdelight:gleaming_salad_block",
-      "rarity": "UNCOMMON",
-      "timeMult": 3.0,
-      "type": "item",
-      "unitWorth": 1080.0,
       "weightMult": 0.1
     },
     "bounty_backport_compat_compat_supplies_objs_farmersdelight_half_tatami_mat": {
@@ -15209,42 +13741,6 @@
       "unitWorth": 120,
       "weightMult": 0.1
     },
-    "bounty_backport_compat_compat_supplies_objs_farmersdelight_hamburger": {
-      "amount": {
-        "max": 1,
-        "min": 1
-      },
-      "content": "farmersdelight:hamburger",
-      "rarity": "UNCOMMON",
-      "timeMult": 3.0,
-      "type": "item",
-      "unitWorth": 470.0,
-      "weightMult": 0.1
-    },
-    "bounty_backport_compat_compat_supplies_objs_farmersdelight_honey_glazed_ham_block": {
-      "amount": {
-        "max": 32,
-        "min": 2
-      },
-      "content": "farmersdelight:honey_glazed_ham_block",
-      "rarity": "UNCOMMON",
-      "timeMult": 3.0,
-      "type": "item",
-      "unitWorth": 120,
-      "weightMult": 0.1
-    },
-    "bounty_backport_compat_compat_supplies_objs_farmersdelight_hot_cocoa": {
-      "amount": {
-        "max": 1,
-        "min": 1
-      },
-      "content": "farmersdelight:hot_cocoa",
-      "rarity": "UNCOMMON",
-      "timeMult": 3.0,
-      "type": "item",
-      "unitWorth": 480.0,
-      "weightMult": 0.1
-    },
     "bounty_backport_compat_compat_supplies_objs_farmersdelight_organic_compost": {
       "amount": {
         "max": 32,
@@ -15255,18 +13751,6 @@
       "timeMult": 3.0,
       "type": "item",
       "unitWorth": 120,
-      "weightMult": 0.1
-    },
-    "bounty_backport_compat_compat_supplies_objs_farmersdelight_ratatouille": {
-      "amount": {
-        "max": 1,
-        "min": 1
-      },
-      "content": "farmersdelight:ratatouille",
-      "rarity": "UNCOMMON",
-      "timeMult": 3.0,
-      "type": "item",
-      "unitWorth": 480.0,
       "weightMult": 0.1
     },
     "bounty_backport_compat_compat_supplies_objs_farmersdelight_rice": {
@@ -15281,48 +13765,12 @@
       "unitWorth": 120,
       "weightMult": 0.1
     },
-    "bounty_backport_compat_compat_supplies_objs_farmersdelight_rice_bale": {
-      "amount": {
-        "max": 32,
-        "min": 2
-      },
-      "content": "farmersdelight:rice_bale",
-      "rarity": "UNCOMMON",
-      "timeMult": 3.0,
-      "type": "item",
-      "unitWorth": 120,
-      "weightMult": 0.1
-    },
-    "bounty_backport_compat_compat_supplies_objs_farmersdelight_rice_roll_medley_block": {
-      "amount": {
-        "max": 32,
-        "min": 2
-      },
-      "content": "farmersdelight:rice_roll_medley_block",
-      "rarity": "UNCOMMON",
-      "timeMult": 3.0,
-      "type": "item",
-      "unitWorth": 120,
-      "weightMult": 0.1
-    },
     "bounty_backport_compat_compat_supplies_objs_farmersdelight_rich_soil": {
       "amount": {
         "max": 32,
         "min": 2
       },
       "content": "farmersdelight:rich_soil",
-      "rarity": "UNCOMMON",
-      "timeMult": 3.0,
-      "type": "item",
-      "unitWorth": 120,
-      "weightMult": 0.1
-    },
-    "bounty_backport_compat_compat_supplies_objs_farmersdelight_roast_chicken_block": {
-      "amount": {
-        "max": 32,
-        "min": 2
-      },
-      "content": "farmersdelight:roast_chicken_block",
       "rarity": "UNCOMMON",
       "timeMult": 3.0,
       "type": "item",
@@ -15377,30 +13825,6 @@
       "unitWorth": 120,
       "weightMult": 0.1
     },
-    "bounty_backport_compat_compat_supplies_objs_farmersdelight_shepherds_pie_block": {
-      "amount": {
-        "max": 32,
-        "min": 2
-      },
-      "content": "farmersdelight:shepherds_pie_block",
-      "rarity": "UNCOMMON",
-      "timeMult": 3.0,
-      "type": "item",
-      "unitWorth": 120,
-      "weightMult": 0.1
-    },
-    "bounty_backport_compat_compat_supplies_objs_farmersdelight_steak_and_potatoes": {
-      "amount": {
-        "max": 1,
-        "min": 1
-      },
-      "content": "farmersdelight:steak_and_potatoes",
-      "rarity": "UNCOMMON",
-      "timeMult": 3.0,
-      "type": "item",
-      "unitWorth": 600.0,
-      "weightMult": 0.1
-    },
     "bounty_backport_compat_compat_supplies_objs_farmersdelight_straw": {
       "amount": {
         "max": 1,
@@ -15425,30 +13849,6 @@
       "unitWorth": 120,
       "weightMult": 0.1
     },
-    "bounty_backport_compat_compat_supplies_objs_farmersdelight_stuffed_pumpkin_block": {
-      "amount": {
-        "max": 32,
-        "min": 2
-      },
-      "content": "farmersdelight:stuffed_pumpkin_block",
-      "rarity": "UNCOMMON",
-      "timeMult": 3.0,
-      "type": "item",
-      "unitWorth": 120,
-      "weightMult": 0.1
-    },
-    "bounty_backport_compat_compat_supplies_objs_farmersdelight_sweet_berry_cheesecake": {
-      "amount": {
-        "max": 32,
-        "min": 2
-      },
-      "content": "farmersdelight:sweet_berry_cheesecake",
-      "rarity": "UNCOMMON",
-      "timeMult": 3.0,
-      "type": "item",
-      "unitWorth": 1140.0,
-      "weightMult": 0.1
-    },
     "bounty_backport_compat_compat_supplies_objs_farmersdelight_tatami": {
       "amount": {
         "max": 32,
@@ -15471,30 +13871,6 @@
       "timeMult": 3.0,
       "type": "item",
       "unitWorth": 120.0,
-      "weightMult": 0.1
-    },
-    "bounty_backport_compat_compat_supplies_objs_farmersrespite_nether_wart_sourdough": {
-      "amount": {
-        "max": 1,
-        "min": 1
-      },
-      "content": "farmersrespite:nether_wart_sourdough",
-      "rarity": "UNCOMMON",
-      "timeMult": 3.0,
-      "type": "item",
-      "unitWorth": 480.0,
-      "weightMult": 0.1
-    },
-    "bounty_backport_compat_compat_supplies_objs_farmersrespite_rose_hip_pie": {
-      "amount": {
-        "max": 32,
-        "min": 2
-      },
-      "content": "farmersrespite:rose_hip_pie",
-      "rarity": "UNCOMMON",
-      "timeMult": 3.0,
-      "type": "item",
-      "unitWorth": 1080.0,
       "weightMult": 0.1
     },
     "bounty_backport_compat_compat_supplies_objs_farmersrespite_rose_hips": {
@@ -15569,18 +13945,6 @@
       "unitWorth": 1444.44,
       "weightMult": 0.1
     },
-    "bounty_backport_compat_compat_supplies_objs_festive_delight_longevity_noodle": {
-      "amount": {
-        "max": 1,
-        "min": 1
-      },
-      "content": "festive_delight:longevity_noodle",
-      "rarity": "UNCOMMON",
-      "timeMult": 3.0,
-      "type": "item",
-      "unitWorth": 395.0,
-      "weightMult": 0.1
-    },
     "bounty_backport_compat_compat_supplies_objs_festive_delight_rolling_pin": {
       "amount": {
         "max": 1,
@@ -15591,18 +13955,6 @@
       "timeMult": 3.0,
       "type": "item",
       "unitWorth": 360.0,
-      "weightMult": 0.1
-    },
-    "bounty_backport_compat_compat_supplies_objs_festive_delight_sugar_cane": {
-      "amount": {
-        "max": 1,
-        "min": 1
-      },
-      "content": "festive_delight:sugar_cane",
-      "rarity": "UNCOMMON",
-      "timeMult": 3.0,
-      "type": "item",
-      "unitWorth": 200.0,
       "weightMult": 0.1
     },
     "bounty_backport_compat_compat_supplies_objs_festive_delight_sugar_icing": {
@@ -17954,18 +16306,6 @@
       "unitWorth": 120,
       "weightMult": 0.1
     },
-    "bounty_backport_compat_compat_supplies_objs_mekanismdelight_sawdust_hamburger": {
-      "amount": {
-        "max": 1,
-        "min": 1
-      },
-      "content": "mekanismdelight:sawdust_hamburger",
-      "rarity": "UNCOMMON",
-      "timeMult": 3.0,
-      "type": "item",
-      "unitWorth": 350.0,
-      "weightMult": 0.1
-    },
     "bounty_backport_compat_compat_supplies_objs_minecraft_acacia_boat": {
       "amount": {
         "max": 1,
@@ -19777,90 +18117,6 @@
       "unitWorth": 120,
       "weightMult": 0.1
     },
-    "bounty_backport_compat_compat_supplies_objs_miners_delight_arthropod": {
-      "amount": {
-        "max": 1,
-        "min": 1
-      },
-      "content": "miners_delight:arthropod",
-      "rarity": "UNCOMMON",
-      "timeMult": 3.0,
-      "type": "item",
-      "unitWorth": 120,
-      "weightMult": 0.1
-    },
-    "bounty_backport_compat_compat_supplies_objs_miners_delight_baked_spider_leg": {
-      "amount": {
-        "max": 1,
-        "min": 1
-      },
-      "content": "miners_delight:baked_spider_leg",
-      "rarity": "UNCOMMON",
-      "timeMult": 3.0,
-      "type": "item",
-      "unitWorth": 120,
-      "weightMult": 0.1
-    },
-    "bounty_backport_compat_compat_supplies_objs_miners_delight_baked_tentacles": {
-      "amount": {
-        "max": 1,
-        "min": 1
-      },
-      "content": "miners_delight:baked_tentacles",
-      "rarity": "UNCOMMON",
-      "timeMult": 3.0,
-      "type": "item",
-      "unitWorth": 40.0,
-      "weightMult": 0.1
-    },
-    "bounty_backport_compat_compat_supplies_objs_miners_delight_bat_rolls": {
-      "amount": {
-        "max": 1,
-        "min": 1
-      },
-      "content": "miners_delight:bat_rolls",
-      "rarity": "UNCOMMON",
-      "timeMult": 3.0,
-      "type": "item",
-      "unitWorth": 155.0,
-      "weightMult": 0.1
-    },
-    "bounty_backport_compat_compat_supplies_objs_miners_delight_bat_wing": {
-      "amount": {
-        "max": 1,
-        "min": 1
-      },
-      "content": "miners_delight:bat_wing",
-      "rarity": "UNCOMMON",
-      "timeMult": 3.0,
-      "type": "item",
-      "unitWorth": 120,
-      "weightMult": 0.1
-    },
-    "bounty_backport_compat_compat_supplies_objs_miners_delight_cave_hamburger": {
-      "amount": {
-        "max": 1,
-        "min": 1
-      },
-      "content": "miners_delight:cave_hamburger",
-      "rarity": "UNCOMMON",
-      "timeMult": 3.0,
-      "type": "item",
-      "unitWorth": 440.0,
-      "weightMult": 0.1
-    },
-    "bounty_backport_compat_compat_supplies_objs_miners_delight_cooked_arthropod": {
-      "amount": {
-        "max": 1,
-        "min": 1
-      },
-      "content": "miners_delight:cooked_arthropod",
-      "rarity": "UNCOMMON",
-      "timeMult": 3.0,
-      "type": "item",
-      "unitWorth": 120.0,
-      "weightMult": 0.1
-    },
     "bounty_backport_compat_compat_supplies_objs_miners_delight_copper_cup": {
       "amount": {
         "max": 1,
@@ -19873,54 +18129,6 @@
       "unitWorth": 450.0,
       "weightMult": 0.1
     },
-    "bounty_backport_compat_compat_supplies_objs_miners_delight_crunchy_bar": {
-      "amount": {
-        "max": 1,
-        "min": 1
-      },
-      "content": "miners_delight:crunchy_bar",
-      "rarity": "UNCOMMON",
-      "timeMult": 3.0,
-      "type": "item",
-      "unitWorth": 210.0,
-      "weightMult": 0.1
-    },
-    "bounty_backport_compat_compat_supplies_objs_miners_delight_fake_meatloaf": {
-      "amount": {
-        "max": 32,
-        "min": 2
-      },
-      "content": "miners_delight:fake_meatloaf",
-      "rarity": "UNCOMMON",
-      "timeMult": 3.0,
-      "type": "item",
-      "unitWorth": 480.0,
-      "weightMult": 0.1
-    },
-    "bounty_backport_compat_compat_supplies_objs_miners_delight_glazed_arachnid_limbs": {
-      "amount": {
-        "max": 32,
-        "min": 2
-      },
-      "content": "miners_delight:glazed_arachnid_limbs",
-      "rarity": "UNCOMMON",
-      "timeMult": 3.0,
-      "type": "item",
-      "unitWorth": 1080.0,
-      "weightMult": 0.1
-    },
-    "bounty_backport_compat_compat_supplies_objs_miners_delight_golden_nutritional_bar": {
-      "amount": {
-        "max": 1,
-        "min": 1
-      },
-      "content": "miners_delight:golden_nutritional_bar",
-      "rarity": "UNCOMMON",
-      "timeMult": 3.0,
-      "type": "item",
-      "unitWorth": 8270.0,
-      "weightMult": 0.1
-    },
     "bounty_backport_compat_compat_supplies_objs_miners_delight_gossypium": {
       "amount": {
         "max": 32,
@@ -19931,198 +18139,6 @@
       "timeMult": 3.0,
       "type": "item",
       "unitWorth": 120,
-      "weightMult": 0.1
-    },
-    "bounty_backport_compat_compat_supplies_objs_miners_delight_improvised_barbecue_stick": {
-      "amount": {
-        "max": 1,
-        "min": 1
-      },
-      "content": "miners_delight:improvised_barbecue_stick",
-      "rarity": "UNCOMMON",
-      "timeMult": 3.0,
-      "type": "item",
-      "unitWorth": 480.0,
-      "weightMult": 0.1
-    },
-    "bounty_backport_compat_compat_supplies_objs_miners_delight_insect_wrap": {
-      "amount": {
-        "max": 1,
-        "min": 1
-      },
-      "content": "miners_delight:insect_wrap",
-      "rarity": "UNCOMMON",
-      "timeMult": 3.0,
-      "type": "item",
-      "unitWorth": 480.0,
-      "weightMult": 0.1
-    },
-    "bounty_backport_compat_compat_supplies_objs_miners_delight_moss": {
-      "amount": {
-        "max": 1,
-        "min": 1
-      },
-      "content": "miners_delight:moss",
-      "rarity": "UNCOMMON",
-      "timeMult": 3.0,
-      "type": "item",
-      "unitWorth": 30.0,
-      "weightMult": 0.1
-    },
-    "bounty_backport_compat_compat_supplies_objs_miners_delight_nutritional_bar": {
-      "amount": {
-        "max": 1,
-        "min": 1
-      },
-      "content": "miners_delight:nutritional_bar",
-      "rarity": "UNCOMMON",
-      "timeMult": 3.0,
-      "type": "item",
-      "unitWorth": 270.0,
-      "weightMult": 0.1
-    },
-    "bounty_backport_compat_compat_supplies_objs_miners_delight_seasoned_arthropods": {
-      "amount": {
-        "max": 1,
-        "min": 1
-      },
-      "content": "miners_delight:seasoned_arthropods",
-      "rarity": "UNCOMMON",
-      "timeMult": 3.0,
-      "type": "item",
-      "unitWorth": 720.0,
-      "weightMult": 0.1
-    },
-    "bounty_backport_compat_compat_supplies_objs_miners_delight_silverfish_eggs": {
-      "amount": {
-        "max": 1,
-        "min": 1
-      },
-      "content": "miners_delight:silverfish_eggs",
-      "rarity": "UNCOMMON",
-      "timeMult": 3.0,
-      "type": "item",
-      "unitWorth": 120,
-      "weightMult": 0.1
-    },
-    "bounty_backport_compat_compat_supplies_objs_miners_delight_smoked_bat_wing": {
-      "amount": {
-        "max": 1,
-        "min": 1
-      },
-      "content": "miners_delight:smoked_bat_wing",
-      "rarity": "UNCOMMON",
-      "timeMult": 3.0,
-      "type": "item",
-      "unitWorth": 120.0,
-      "weightMult": 0.1
-    },
-    "bounty_backport_compat_compat_supplies_objs_miners_delight_stuffed_squid": {
-      "amount": {
-        "max": 32,
-        "min": 2
-      },
-      "content": "miners_delight:stuffed_squid",
-      "rarity": "UNCOMMON",
-      "timeMult": 3.0,
-      "type": "item",
-      "unitWorth": 650.0,
-      "weightMult": 0.1
-    },
-    "bounty_backport_compat_compat_supplies_objs_miners_delight_takoyaki": {
-      "amount": {
-        "max": 1,
-        "min": 1
-      },
-      "content": "miners_delight:takoyaki",
-      "rarity": "UNCOMMON",
-      "timeMult": 3.0,
-      "type": "item",
-      "unitWorth": 320.0,
-      "weightMult": 0.1
-    },
-    "bounty_backport_compat_compat_supplies_objs_miners_delight_tentacles": {
-      "amount": {
-        "max": 1,
-        "min": 1
-      },
-      "content": "miners_delight:tentacles",
-      "rarity": "UNCOMMON",
-      "timeMult": 3.0,
-      "type": "item",
-      "unitWorth": 40.0,
-      "weightMult": 0.1
-    },
-    "bounty_backport_compat_compat_supplies_objs_miners_delight_tentacles_on_a_stick": {
-      "amount": {
-        "max": 1,
-        "min": 1
-      },
-      "content": "miners_delight:tentacles_on_a_stick",
-      "rarity": "UNCOMMON",
-      "timeMult": 3.0,
-      "type": "item",
-      "unitWorth": 200.0,
-      "weightMult": 0.1
-    },
-    "bounty_backport_compat_compat_supplies_objs_miners_delight_vegan_hamburger": {
-      "amount": {
-        "max": 1,
-        "min": 1
-      },
-      "content": "miners_delight:vegan_hamburger",
-      "rarity": "UNCOMMON",
-      "timeMult": 3.0,
-      "type": "item",
-      "unitWorth": 540.0,
-      "weightMult": 0.1
-    },
-    "bounty_backport_compat_compat_supplies_objs_miners_delight_vegan_patty": {
-      "amount": {
-        "max": 1,
-        "min": 1
-      },
-      "content": "miners_delight:vegan_patty",
-      "rarity": "UNCOMMON",
-      "timeMult": 3.0,
-      "type": "item",
-      "unitWorth": 60.0,
-      "weightMult": 0.1
-    },
-    "bounty_backport_compat_compat_supplies_objs_miners_delight_vegan_steak_and_potatoes": {
-      "amount": {
-        "max": 1,
-        "min": 1
-      },
-      "content": "miners_delight:vegan_steak_and_potatoes",
-      "rarity": "UNCOMMON",
-      "timeMult": 3.0,
-      "type": "item",
-      "unitWorth": 540.0,
-      "weightMult": 0.1
-    },
-    "bounty_backport_compat_compat_supplies_objs_miners_delight_vegan_wrap": {
-      "amount": {
-        "max": 1,
-        "min": 1
-      },
-      "content": "miners_delight:vegan_wrap",
-      "rarity": "UNCOMMON",
-      "timeMult": 3.0,
-      "type": "item",
-      "unitWorth": 300.0,
-      "weightMult": 0.1
-    },
-    "bounty_backport_compat_compat_supplies_objs_miners_delight_weird_caviar": {
-      "amount": {
-        "max": 1,
-        "min": 1
-      },
-      "content": "miners_delight:weird_caviar",
-      "rarity": "UNCOMMON",
-      "timeMult": 3.0,
-      "type": "item",
-      "unitWorth": 480.0,
       "weightMult": 0.1
     },
     "bounty_backport_compat_compat_supplies_objs_miners_delight_wild_cave_carrots": {
@@ -20409,102 +18425,6 @@
       "unitWorth": 935.0,
       "weightMult": 0.1
     },
-    "bounty_backport_compat_compat_supplies_objs_mynethersdelight_bleeding_tartar": {
-      "amount": {
-        "max": 1,
-        "min": 1
-      },
-      "content": "mynethersdelight:bleeding_tartar",
-      "rarity": "UNCOMMON",
-      "timeMult": 3.0,
-      "type": "item",
-      "unitWorth": 290.0,
-      "weightMult": 0.1
-    },
-    "bounty_backport_compat_compat_supplies_objs_mynethersdelight_chilidog": {
-      "amount": {
-        "max": 1,
-        "min": 1
-      },
-      "content": "mynethersdelight:chilidog",
-      "rarity": "UNCOMMON",
-      "timeMult": 3.0,
-      "type": "item",
-      "unitWorth": 632.5,
-      "weightMult": 0.1
-    },
-    "bounty_backport_compat_compat_supplies_objs_mynethersdelight_crimson_stroganoff": {
-      "amount": {
-        "max": 1,
-        "min": 1
-      },
-      "content": "mynethersdelight:crimson_stroganoff",
-      "rarity": "UNCOMMON",
-      "timeMult": 3.0,
-      "type": "item",
-      "unitWorth": 540.0,
-      "weightMult": 0.1
-    },
-    "bounty_backport_compat_compat_supplies_objs_mynethersdelight_fries_ghasta": {
-      "amount": {
-        "max": 1,
-        "min": 1
-      },
-      "content": "mynethersdelight:fries_ghasta",
-      "rarity": "UNCOMMON",
-      "timeMult": 3.0,
-      "type": "item",
-      "unitWorth": 240.0,
-      "weightMult": 0.1
-    },
-    "bounty_backport_compat_compat_supplies_objs_mynethersdelight_ghasmati": {
-      "amount": {
-        "max": 1,
-        "min": 1
-      },
-      "content": "mynethersdelight:ghasmati",
-      "rarity": "UNCOMMON",
-      "timeMult": 3.0,
-      "type": "item",
-      "unitWorth": 120.0,
-      "weightMult": 0.1
-    },
-    "bounty_backport_compat_compat_supplies_objs_mynethersdelight_ghast_sourdough": {
-      "amount": {
-        "max": 1,
-        "min": 1
-      },
-      "content": "mynethersdelight:ghast_sourdough",
-      "rarity": "UNCOMMON",
-      "timeMult": 3.0,
-      "type": "item",
-      "unitWorth": 530.0,
-      "weightMult": 0.1
-    },
-    "bounty_backport_compat_compat_supplies_objs_mynethersdelight_ghasta": {
-      "amount": {
-        "max": 1,
-        "min": 1
-      },
-      "content": "mynethersdelight:ghasta",
-      "rarity": "UNCOMMON",
-      "timeMult": 3.0,
-      "type": "item",
-      "unitWorth": 120,
-      "weightMult": 0.1
-    },
-    "bounty_backport_compat_compat_supplies_objs_mynethersdelight_giant_takoyaki": {
-      "amount": {
-        "max": 1,
-        "min": 1
-      },
-      "content": "mynethersdelight:giant_takoyaki",
-      "rarity": "UNCOMMON",
-      "timeMult": 3.0,
-      "type": "item",
-      "unitWorth": 480.0,
-      "weightMult": 0.1
-    },
     "bounty_backport_compat_compat_supplies_objs_mynethersdelight_hoglin_trophy": {
       "amount": {
         "max": 32,
@@ -20515,30 +18435,6 @@
       "timeMult": 3.0,
       "type": "item",
       "unitWorth": 1600.0,
-      "weightMult": 0.1
-    },
-    "bounty_backport_compat_compat_supplies_objs_mynethersdelight_hot_wings": {
-      "amount": {
-        "max": 1,
-        "min": 1
-      },
-      "content": "mynethersdelight:hot_wings",
-      "rarity": "UNCOMMON",
-      "timeMult": 3.0,
-      "type": "item",
-      "unitWorth": 655.0,
-      "weightMult": 0.1
-    },
-    "bounty_backport_compat_compat_supplies_objs_mynethersdelight_hot_wings_bucket": {
-      "amount": {
-        "max": 1,
-        "min": 1
-      },
-      "content": "mynethersdelight:hot_wings_bucket",
-      "rarity": "UNCOMMON",
-      "timeMult": 3.0,
-      "type": "item",
-      "unitWorth": 2085.0,
       "weightMult": 0.1
     },
     "bounty_backport_compat_compat_supplies_objs_mynethersdelight_letios_compost": {
@@ -20553,42 +18449,6 @@
       "unitWorth": 1080.0,
       "weightMult": 0.1
     },
-    "bounty_backport_compat_compat_supplies_objs_mynethersdelight_minced_strider": {
-      "amount": {
-        "max": 1,
-        "min": 1
-      },
-      "content": "mynethersdelight:minced_strider",
-      "rarity": "UNCOMMON",
-      "timeMult": 3.0,
-      "type": "item",
-      "unitWorth": 60.0,
-      "weightMult": 0.1
-    },
-    "bounty_backport_compat_compat_supplies_objs_mynethersdelight_scotch_eggs": {
-      "amount": {
-        "max": 1,
-        "min": 1
-      },
-      "content": "mynethersdelight:scotch_eggs",
-      "rarity": "UNCOMMON",
-      "timeMult": 3.0,
-      "type": "item",
-      "unitWorth": 410.0,
-      "weightMult": 0.1
-    },
-    "bounty_backport_compat_compat_supplies_objs_mynethersdelight_sizzling_pudding": {
-      "amount": {
-        "max": 1,
-        "min": 1
-      },
-      "content": "mynethersdelight:sizzling_pudding",
-      "rarity": "UNCOMMON",
-      "timeMult": 3.0,
-      "type": "item",
-      "unitWorth": 910.0,
-      "weightMult": 0.1
-    },
     "bounty_backport_compat_compat_supplies_objs_mynethersdelight_skoglin_trophy": {
       "amount": {
         "max": 32,
@@ -20601,18 +18461,6 @@
       "unitWorth": 1600.0,
       "weightMult": 0.1
     },
-    "bounty_backport_compat_compat_supplies_objs_mynethersdelight_spicy_cotton": {
-      "amount": {
-        "max": 1,
-        "min": 1
-      },
-      "content": "mynethersdelight:spicy_cotton",
-      "rarity": "UNCOMMON",
-      "timeMult": 3.0,
-      "type": "item",
-      "unitWorth": 1740.0,
-      "weightMult": 0.1
-    },
     "bounty_backport_compat_compat_supplies_objs_mynethersdelight_strider_rock": {
       "amount": {
         "max": 1,
@@ -20623,78 +18471,6 @@
       "timeMult": 3.0,
       "type": "item",
       "unitWorth": 120,
-      "weightMult": 0.1
-    },
-    "bounty_backport_compat_compat_supplies_objs_mynethersdelight_strider_slice": {
-      "amount": {
-        "max": 1,
-        "min": 1
-      },
-      "content": "mynethersdelight:strider_slice",
-      "rarity": "UNCOMMON",
-      "timeMult": 3.0,
-      "type": "item",
-      "unitWorth": 120,
-      "weightMult": 0.1
-    },
-    "bounty_backport_compat_compat_supplies_objs_mynethersdelight_strider_with_grilled_fungus": {
-      "amount": {
-        "max": 1,
-        "min": 1
-      },
-      "content": "mynethersdelight:strider_with_grilled_fungus",
-      "rarity": "UNCOMMON",
-      "timeMult": 3.0,
-      "type": "item",
-      "unitWorth": 480.0,
-      "weightMult": 0.1
-    },
-    "bounty_backport_compat_compat_supplies_objs_mynethersdelight_striderloaf": {
-      "amount": {
-        "max": 1,
-        "min": 1
-      },
-      "content": "mynethersdelight:striderloaf",
-      "rarity": "UNCOMMON",
-      "timeMult": 3.0,
-      "type": "item",
-      "unitWorth": 420.0,
-      "weightMult": 0.1
-    },
-    "bounty_backport_compat_compat_supplies_objs_mynethersdelight_tear_popsicle": {
-      "amount": {
-        "max": 1,
-        "min": 1
-      },
-      "content": "mynethersdelight:tear_popsicle",
-      "rarity": "UNCOMMON",
-      "timeMult": 3.0,
-      "type": "item",
-      "unitWorth": 840.0,
-      "weightMult": 0.1
-    },
-    "bounty_backport_compat_compat_supplies_objs_mynethersdelight_toasts": {
-      "amount": {
-        "max": 1,
-        "min": 1
-      },
-      "content": "mynethersdelight:toasts",
-      "rarity": "UNCOMMON",
-      "timeMult": 3.0,
-      "type": "item",
-      "unitWorth": 106.0,
-      "weightMult": 0.1
-    },
-    "bounty_backport_compat_compat_supplies_objs_mynethersdelight_twisted_ghasta": {
-      "amount": {
-        "max": 1,
-        "min": 1
-      },
-      "content": "mynethersdelight:twisted_ghasta",
-      "rarity": "UNCOMMON",
-      "timeMult": 3.0,
-      "type": "item",
-      "unitWorth": 360.0,
       "weightMult": 0.1
     },
     "bounty_backport_compat_compat_supplies_objs_mynethersdelight_waxed_hoglin_trophy": {
@@ -20719,54 +18495,6 @@
       "timeMult": 3.0,
       "type": "item",
       "unitWorth": 2560.0,
-      "weightMult": 0.1
-    },
-    "bounty_backport_compat_compat_supplies_objs_oceanic_delight_sea_grape": {
-      "amount": {
-        "max": 1,
-        "min": 1
-      },
-      "content": "oceanic_delight:sea_grape",
-      "rarity": "UNCOMMON",
-      "timeMult": 3.0,
-      "type": "item",
-      "unitWorth": 120,
-      "weightMult": 0.1
-    },
-    "bounty_backport_compat_compat_supplies_objs_oceanic_delight_sea_pickle_slices": {
-      "amount": {
-        "max": 1,
-        "min": 1
-      },
-      "content": "oceanic_delight:sea_pickle_slices",
-      "rarity": "UNCOMMON",
-      "timeMult": 3.0,
-      "type": "item",
-      "unitWorth": 60.0,
-      "weightMult": 0.1
-    },
-    "bounty_backport_compat_compat_supplies_objs_oceanic_delight_sponge_cake": {
-      "amount": {
-        "max": 32,
-        "min": 2
-      },
-      "content": "oceanic_delight:sponge_cake",
-      "rarity": "UNCOMMON",
-      "timeMult": 3.0,
-      "type": "item",
-      "unitWorth": 780.0,
-      "weightMult": 0.1
-    },
-    "bounty_backport_compat_compat_supplies_objs_oceanic_delight_stuffed_pufferfish": {
-      "amount": {
-        "max": 32,
-        "min": 2
-      },
-      "content": "oceanic_delight:stuffed_pufferfish",
-      "rarity": "UNCOMMON",
-      "timeMult": 3.0,
-      "type": "item",
-      "unitWorth": 480.0,
       "weightMult": 0.1
     },
     "bounty_backport_compat_compat_supplies_objs_old_glass_photograph_collodion_kit": {
@@ -22581,30 +20309,6 @@
       "timeMult": 3.0,
       "type": "item",
       "unitWorth": 600.0,
-      "weightMult": 0.1
-    },
-    "bounty_backport_compat_compat_supplies_objs_rottencreatures_frozen_rotten_flesh": {
-      "amount": {
-        "max": 1,
-        "min": 1
-      },
-      "content": "rottencreatures:frozen_rotten_flesh",
-      "rarity": "UNCOMMON",
-      "timeMult": 3.0,
-      "type": "item",
-      "unitWorth": 120,
-      "weightMult": 0.1
-    },
-    "bounty_backport_compat_compat_supplies_objs_rottencreatures_magma_rotten_flesh": {
-      "amount": {
-        "max": 1,
-        "min": 1
-      },
-      "content": "rottencreatures:magma_rotten_flesh",
-      "rarity": "UNCOMMON",
-      "timeMult": 3.0,
-      "type": "item",
-      "unitWorth": 120,
       "weightMult": 0.1
     },
     "bounty_backport_compat_compat_supplies_objs_scp_ultimate_alarm_1": {
@@ -24606,19 +22310,6 @@
       "unitWorth": 120,
       "weightMult": 0.1
     },
-    "bounty_backport_compat_compat_supplies_objs_sons_of_sins_flesh_of_demise": {
-      "amount": {
-        "max": 1,
-        "min": 1
-      },
-      "content": "sons_of_sins:flesh_of_demise",
-      "rarity": "RARE",
-      "repRequired": 10,
-      "timeMult": 3.0,
-      "type": "item",
-      "unitWorth": 120,
-      "weightMult": 0.1
-    },
     "bounty_backport_compat_compat_supplies_objs_sons_of_sins_iron_and_ether": {
       "amount": {
         "max": 1,
@@ -24630,19 +22321,6 @@
       "timeMult": 3.0,
       "type": "item",
       "unitWorth": 1000,
-      "weightMult": 0.1
-    },
-    "bounty_backport_compat_compat_supplies_objs_sons_of_sins_muscle": {
-      "amount": {
-        "max": 1,
-        "min": 1
-      },
-      "content": "sons_of_sins:muscle",
-      "rarity": "RARE",
-      "repRequired": 10,
-      "timeMult": 3.0,
-      "type": "item",
-      "unitWorth": 120,
       "weightMult": 0.1
     },
     "bounty_backport_compat_compat_supplies_objs_sons_of_sins_nibbler_bucket": {
@@ -25017,19 +22695,6 @@
       "unitWorth": 120,
       "weightMult": 0.1
     },
-    "bounty_backport_compat_compat_supplies_objs_supplementaries_candy": {
-      "amount": {
-        "max": 1,
-        "min": 1
-      },
-      "content": "supplementaries:candy",
-      "rarity": "RARE",
-      "repRequired": 10,
-      "timeMult": 3.0,
-      "type": "item",
-      "unitWorth": 120,
-      "weightMult": 0.1
-    },
     "bounty_backport_compat_compat_supplies_objs_supplementaries_cannonball": {
       "amount": {
         "max": 32,
@@ -25363,31 +23028,6 @@
         "min": 2
       },
       "content": "supplementaries:lapis_bricks_stairs",
-      "rarity": "UNCOMMON",
-      "timeMult": 3.0,
-      "type": "item",
-      "unitWorth": 120,
-      "weightMult": 0.1
-    },
-    "bounty_backport_compat_compat_supplies_objs_supplementaries_lumisene_bottle": {
-      "amount": {
-        "max": 1,
-        "min": 1
-      },
-      "content": "supplementaries:lumisene_bottle",
-      "rarity": "RARE",
-      "repRequired": 10,
-      "timeMult": 3.0,
-      "type": "item",
-      "unitWorth": 120,
-      "weightMult": 0.1
-    },
-    "bounty_backport_compat_compat_supplies_objs_supplementaries_pancake": {
-      "amount": {
-        "max": 32,
-        "min": 2
-      },
-      "content": "supplementaries:pancake",
       "rarity": "UNCOMMON",
       "timeMult": 3.0,
       "type": "item",
@@ -26653,18 +24293,6 @@
       "unitWorth": 120,
       "weightMult": 0.1
     },
-    "bounty_backport_compat_compat_supplies_objs_the_bumblezone_sugar_water_bottle": {
-      "amount": {
-        "max": 1,
-        "min": 1
-      },
-      "content": "the_bumblezone:sugar_water_bottle",
-      "rarity": "UNCOMMON",
-      "timeMult": 3.0,
-      "type": "item",
-      "unitWorth": 120,
-      "weightMult": 0.1
-    },
     "bounty_backport_compat_compat_supplies_objs_thirst_clay_bowl": {
       "amount": {
         "max": 1,
@@ -26733,18 +24361,6 @@
         "min": 2
       },
       "content": "unusualend:blooming_chorus_cane",
-      "rarity": "UNCOMMON",
-      "timeMult": 3.0,
-      "type": "item",
-      "unitWorth": 120,
-      "weightMult": 0.1
-    },
-    "bounty_backport_compat_compat_supplies_objs_unusualend_bolok_fin": {
-      "amount": {
-        "max": 1,
-        "min": 1
-      },
-      "content": "unusualend:bolok_fin",
       "rarity": "UNCOMMON",
       "timeMult": 3.0,
       "type": "item",
@@ -27187,19 +24803,6 @@
       "unitWorth": 120,
       "weightMult": 0.1
     },
-    "bounty_backport_compat_compat_supplies_objs_unusualend_chorus_petal": {
-      "amount": {
-        "max": 1,
-        "min": 1
-      },
-      "content": "unusualend:chorus_petal",
-      "rarity": "RARE",
-      "repRequired": 10,
-      "timeMult": 3.0,
-      "type": "item",
-      "unitWorth": 120,
-      "weightMult": 0.1
-    },
     "bounty_backport_compat_compat_supplies_objs_unusualend_chorus_petals_block": {
       "amount": {
         "max": 32,
@@ -27286,18 +24889,6 @@
       "unitWorth": 120,
       "weightMult": 0.1
     },
-    "bounty_backport_compat_compat_supplies_objs_unusualend_citrine_gum": {
-      "amount": {
-        "max": 1,
-        "min": 1
-      },
-      "content": "unusualend:citrine_gum",
-      "rarity": "UNCOMMON",
-      "timeMult": 3.0,
-      "type": "item",
-      "unitWorth": 240.0,
-      "weightMult": 0.1
-    },
     "bounty_backport_compat_compat_supplies_objs_unusualend_citrine_pillar": {
       "amount": {
         "max": 32,
@@ -27332,18 +24923,6 @@
       "timeMult": 3.0,
       "type": "item",
       "unitWorth": 1080.0,
-      "weightMult": 0.1
-    },
-    "bounty_backport_compat_compat_supplies_objs_unusualend_cooked_bolok_fin": {
-      "amount": {
-        "max": 1,
-        "min": 1
-      },
-      "content": "unusualend:cooked_bolok_fin",
-      "rarity": "UNCOMMON",
-      "timeMult": 3.0,
-      "type": "item",
-      "unitWorth": 120.0,
       "weightMult": 0.1
     },
     "bounty_backport_compat_compat_supplies_objs_unusualend_cracked_endermite_eggs": {
@@ -27619,18 +25198,6 @@
         "min": 2
       },
       "content": "unusualend:gloopilon_seeds",
-      "rarity": "UNCOMMON",
-      "timeMult": 3.0,
-      "type": "item",
-      "unitWorth": 120,
-      "weightMult": 0.1
-    },
-    "bounty_backport_compat_compat_supplies_objs_unusualend_gloopilon_slice": {
-      "amount": {
-        "max": 1,
-        "min": 1
-      },
-      "content": "unusualend:gloopilon_slice",
       "rarity": "UNCOMMON",
       "timeMult": 3.0,
       "type": "item",
@@ -27983,19 +25550,6 @@
       "timeMult": 3.0,
       "type": "item",
       "unitWorth": 135.0,
-      "weightMult": 0.1
-    },
-    "bounty_backport_compat_compat_supplies_objs_unusualend_lurker_sludge": {
-      "amount": {
-        "max": 1,
-        "min": 1
-      },
-      "content": "unusualend:lurker_sludge",
-      "rarity": "RARE",
-      "repRequired": 10,
-      "timeMult": 3.0,
-      "type": "item",
-      "unitWorth": 120,
       "weightMult": 0.1
     },
     "bounty_backport_compat_compat_supplies_objs_unusualend_lurker_spine": {
@@ -28405,18 +25959,6 @@
       "timeMult": 3.0,
       "type": "item",
       "unitWorth": 120,
-      "weightMult": 0.1
-    },
-    "bounty_backport_compat_compat_supplies_objs_unusualend_prismatic_gum": {
-      "amount": {
-        "max": 1,
-        "min": 1
-      },
-      "content": "unusualend:prismatic_gum",
-      "rarity": "UNCOMMON",
-      "timeMult": 3.0,
-      "type": "item",
-      "unitWorth": 240.0,
       "weightMult": 0.1
     },
     "bounty_backport_compat_compat_supplies_objs_unusualend_prismatic_mirror": {
@@ -30233,5 +27775,5 @@
     }
   },
   "replace": false,
-  "weightMult": 0.01
+  "weightMult": 0.01088850174216028
 }

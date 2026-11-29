@@ -1,0 +1,105 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "abnormals_delight:cherry_cookie",
+      "required": false
+    },
+    {
+      "id": "abnormals_delight:maple_cookie",
+      "required": false
+    },
+    {
+      "id": "abnormals_delight:mulberry_cookie",
+      "required": false
+    },
+    {
+      "id": "delightful:baklava",
+      "required": false
+    },
+    {
+      "id": "delightful:salmonberry_pie",
+      "required": false
+    },
+    {
+      "id": "dungeonsdelight:monster_cake",
+      "required": false
+    },
+    {
+      "id": "dungeonsdelight:monster_muffin",
+      "required": false
+    },
+    {
+      "id": "dungeonsdelight:sculk_tart",
+      "required": false
+    },
+    {
+      "id": "dungeonsdelight:spider_donut",
+      "required": false
+    },
+    {
+      "id": "dungeonsdelight:spider_pie",
+      "required": false
+    },
+    {
+      "id": "dungeonsdelight:sweetbread",
+      "required": false
+    },
+    {
+      "id": "endersdelight:chorus_pie",
+      "required": false
+    },
+    {
+      "id": "endersdelight:uncanny_cookies",
+      "required": false
+    },
+    {
+      "id": "farmersrespite:coffee_cake",
+      "required": false
+    },
+    {
+      "id": "farmersrespite:rose_hip_pie",
+      "required": false
+    },
+    {
+      "id": "festive_delight:gingerbread_cookie_creeper",
+      "required": false
+    },
+    {
+      "id": "festive_delight:gingerbread_cookie_flake",
+      "required": false
+    },
+    {
+      "id": "festive_delight:gingerbread_cookie_sword",
+      "required": false
+    },
+    {
+      "id": "festive_delight:gingerbread_man",
+      "required": false
+    },
+    {
+      "id": "festive_delight:gingerbread_man_creeper",
+      "required": false
+    },
+    {
+      "id": "mekanismdelight:sps_pie",
+      "required": false
+    },
+    {
+      "id": "miners_delight:bat_cookie",
+      "required": false
+    },
+    {
+      "id": "mynethersdelight:toasts",
+      "required": false
+    },
+    {
+      "id": "oceanic_delight:caviar_toast",
+      "required": false
+    },
+    {
+      "id": "oceanic_delight:sponge_cake",
+      "required": false
+    }
+  ]
+}

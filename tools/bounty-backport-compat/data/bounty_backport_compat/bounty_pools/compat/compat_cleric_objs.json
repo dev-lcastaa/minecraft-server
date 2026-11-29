@@ -72,18 +72,6 @@
       "unitWorth": 1240.0,
       "weightMult": 0.1
     },
-    "bounty_backport_compat_compat_cleric_objs_bosses_of_mass_destruction_crystal_fruit": {
-      "amount": {
-        "max": 8,
-        "min": 2
-      },
-      "content": "bosses_of_mass_destruction:crystal_fruit",
-      "rarity": "COMMON",
-      "timeMult": 3.0,
-      "type": "item",
-      "unitWorth": 120,
-      "weightMult": 0.1
-    },
     "bounty_backport_compat_compat_cleric_objs_create_rose_quartz": {
       "amount": {
         "max": 8,
@@ -118,30 +106,6 @@
       "timeMult": 3.0,
       "type": "item",
       "unitWorth": 270.0,
-      "weightMult": 0.1
-    },
-    "bounty_backport_compat_compat_cleric_objs_dungeonsdelight_amethyst_rock_candy": {
-      "amount": {
-        "max": 8,
-        "min": 2
-      },
-      "content": "dungeonsdelight:amethyst_rock_candy",
-      "rarity": "COMMON",
-      "timeMult": 3.0,
-      "type": "item",
-      "unitWorth": 390.0,
-      "weightMult": 0.1
-    },
-    "bounty_backport_compat_compat_cleric_objs_endersdelight_pearl_pasta": {
-      "amount": {
-        "max": 8,
-        "min": 2
-      },
-      "content": "endersdelight:pearl_pasta",
-      "rarity": "COMMON",
-      "timeMult": 3.0,
-      "type": "item",
-      "unitWorth": 980.0,
       "weightMult": 0.1
     },
     "bounty_backport_compat_compat_cleric_objs_fangs_n_claws_evil_eye": {
@@ -646,19 +610,6 @@
       },
       "content": "minecraft:spider_eye",
       "rarity": "COMMON",
-      "timeMult": 3.0,
-      "type": "item",
-      "unitWorth": 120,
-      "weightMult": 0.1
-    },
-    "bounty_backport_compat_compat_cleric_objs_sons_of_sins_heart": {
-      "amount": {
-        "max": 8,
-        "min": 2
-      },
-      "content": "sons_of_sins:heart",
-      "rarity": "RARE",
-      "repRequired": 10,
       "timeMult": 3.0,
       "type": "item",
       "unitWorth": 120,

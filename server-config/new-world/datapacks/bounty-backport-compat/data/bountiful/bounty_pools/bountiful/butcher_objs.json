@@ -1,0 +1,42 @@
+{
+  "content": {
+    "butcher_obj_coal": {
+      "amount": {
+        "max": 48,
+        "min": 6
+      },
+      "content": "minecraft:coal",
+      "type": "item",
+      "unitWorth": 65
+    },
+    "butcher_obj_dried_kelp_block": {
+      "amount": {
+        "max": 24,
+        "min": 2
+      },
+      "content": "minecraft:dried_kelp_block",
+      "rarity": "RARE",
+      "type": "item",
+      "unitWorth": 100
+    },
+    "butcher_obj_egg": {
+      "amount": {
+        "max": 32,
+        "min": 4
+      },
+      "content": "minecraft:egg",
+      "type": "item",
+      "unitWorth": 50
+    },
+    "butcher_obj_smoker": {
+      "amount": {
+        "max": 4,
+        "min": 1
+      },
+      "content": "minecraft:smoker",
+      "rarity": "UNCOMMON",
+      "type": "item",
+      "unitWorth": 650
+    }
+  }
+}

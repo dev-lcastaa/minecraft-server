@@ -8,9 +8,11 @@
 - Identical client startup script: `client-config/kubejs/startup_scripts/inventory_carcass_stacks.js`
 - Coremod: `tools/inventory-carcass-compat/coremods/inventory_carcass.js`
 - Permission-event helper: `tools/inventory-carcass-compat/src/net/serverfixes/inventory/CarryOnPermissionProbeEvent.java`
+- Cold Sweat drop helper: `tools/inventory-carcass-compat/src/net/serverfixes/inventory/ButcherDrops.java`
 - Reproducible builder: `tools/inventory-carcass-compat/build.py`
 - Python tests: `tests/test_inventory_carcass_compat.py`
 - Actual installed-bytecode harness: `tools/inventory-carcass-compat/BytecodeTest.java`
+- Butchery drop harness: `tools/inventory-carcass-compat/ButcherDropsTest.java`
 - This documentation: `tools/inventory-carcass-compat/VERIFICATION.md`
 
 The add-on uses Forge's `lowcodefml` loader, like the existing compatibility
@@ -74,6 +76,30 @@ Existing mutation paths that already use `setStackInSlot` or `extractItem`
 remain unchanged. The missing notification is repaired; there is no
 periodic inventory sweep, clearing, guessed deduplication or new client-to-server
 inventory packet.
+
+### Cold Sweat goat fur and hoglin hide
+
+Cold Sweat 2.4.5 (`cold_sweat`, pinned mandatory dependency) is added to two
+native Butcher's Delight procedures; every existing drop is retained.
+
+- `ProRackProcedure`: when shearing a goat hide on the leather rack completes
+  (the click after `tannerProcess` exceeds 9), one `cold_sweat:goat_fur` drops
+  after the native 1 leather and 4 string, at the native y+1 position, before
+  the shears take damage. Cow, sheep and hoglin hides are unchanged.
+- `ProhookedhoglinProcedure`: one `cold_sweat:hoglin_hide` (100%) drops when a
+  hoglin butchering completes, on both native hide paths: the dead hoglin block
+  knife/cleaver completion and the final hooked stage (`HOOKEDHOGLINP_3` back to
+  a hook). It is inserted at the start of the native hide branch, so it drops once
+  beside the native Butcher's Delight hoglin skin (or Nether's Delight hide, which
+  never applies here because My Nether's Delight uses another mod ID).
+  Intermediate hooked stages, breaking a partly processed carcass and the
+  hoglin rack are unchanged.
+
+`ButcherDrops` spawns the item only on a `ServerLevel` with the native 10-tick
+pickup delay. The transforms fail fast if the goat completion no longer has
+exactly five native drops, if there are not exactly two hoglin hide branches, or
+if a procedure is already patched. A missing Cold Sweat item throws instead of
+silently dropping nothing.
 
 ## Mutation and synchronization coverage
 
@@ -157,7 +183,7 @@ sha256sum mods/inventory-carcass-compat-1.20.1-1.0.0.jar \
 The classpath requires Nashorn 15.4 and ASM 9.7.1 jars. Replace
 `/path/to/test-deps` with the directory containing those jars. The documented
 local compatibility run passes all
-four tests with **zero skips**; the related configuration suite passes 12 tests.
+tests with **zero skips** when `MINECRAFT_SRG_JAR` is also set; the related configuration suite passes 12 tests.
 Build and bytecode-fixture work directories use per-run UUIDs inside
 `tools/inventory-carcass-compat/` and are removed in `finally` blocks. They do not
 write outside the repository, and concurrent bytecode tests do not share
@@ -165,8 +191,8 @@ generated classes.
 
 The builder prefers `--release 17`. The reduced local Java 25 installation
 lacks `ct.sym` and rejects that option, so only that specific failure falls
-back to `-source 17 -target 17`. The packaged helper is constructor-only,
-uses compile-time Minecraft/Forge stubs and has asserted classfile major
+back to `-source 17 -target 17`. The packaged helpers are small,
+use compile-time Minecraft/Forge stubs and has asserted classfile major
 version 61 (Java 17). This is not a general guarantee that arbitrary Java 25
 source can be compiled safely for Java 17.
 
@@ -181,11 +207,14 @@ modification is not a `/reload` change. On a backed-up test world:
    Genuine breaking and butchering should still produce their normal results.
 2. Verify locked/permission-denied pickup remains denied and allowed pickup
    retains its normal UX, block-entity NBT and placement.
-3. Try stacking raw, skinned, hanging and processed carcasses to 16.
-4. Partially shift-click stacks out of hand-held and placed backpacks; shrink,
+3. Shear a goat hide on the leather rack to completion and butcher a hoglin
+   on the hook and as a dead block; each completion should add exactly one
+   Cold Sweat goat fur or hoglin hide.
+4. Try stacking raw, skinned, hanging and processed carcasses to 16.
+5. Partially shift-click stacks out of hand-held and placed backpacks; shrink,
    grow, clear and remove stacks; switch all pages, close/reopen, relog and
    restart. Check counts against a second client's view and saved NBT.
-5. Load a legitimate older backpack and verify every page and item metadata
+6. Load a legitimate older backpack and verify every page and item metadata
    after native migration. Do not clear inventories to test or “repair” them.
 
 These are remaining verification steps, not checks already performed.

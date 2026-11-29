@@ -59,6 +59,7 @@ class CravingsCompatTest(unittest.TestCase):
                              re.findall(rb"CFG_(sweet|healthy|meaty|fishy|gross|fancy|hearty|raw)_foods", native)})
         self.assertEqual(categories, sorted(["sweet", "healthy", "meaty", "fishy", "gross", "fancy", "hearty", "raw"]))
         raw_ids = set()
+        raw_tags = {}
         registered = set()
         for path in (ROOT / "mods").glob("*.jar"):
             with ZipFile(path) as jar:
@@ -76,9 +77,18 @@ class CravingsCompatTest(unittest.TestCase):
                         value = value["id"] if isinstance(value, dict) else value
                         if not value.startswith("#"):
                             raw_ids.add(value)
+                            namespace = re.match(r"data/([^/]+)/", name)[1]
+                            raw_tags.setdefault(value, set()).add(f"#{namespace}:{tag[1]}")
         # Miner's Delight tags its prepared crunchy bar as raw insect meat; keep that snack.
         raw_ids = sorted((raw_ids & registered) - {"miners_delight:crunchy_bar"})
         self.assertGreater(len(raw_ids), 40)
+        with ZipFile(ROOT / "mods/Butchersdelight Foods beta 1.20.1 1.0.3.jar") as jar:
+            butcher_cuts = sorted(
+                "butchersdelightfoods:" + Path(name).stem for name in jar.namelist()
+                if re.fullmatch(r"assets/butchersdelightfoods/models/item/(?!cook|coock)[^/]+\.json", name))
+        # Every raw cut the carcass procedures summon, plus Farmer's Delight ham from pig/hoglin carcasses.
+        self.assertGreaterEqual(len(butcher_cuts), 15)
+        self.assertIn("butchersdelightfoods:llamma_ribs", butcher_cuts)
         config = tomllib.loads((ROOT / "server-config/new-world/serverconfig/Cravings/cravings-foods.toml").read_text())
         for section in config.values():
             self.assertEqual(section["Raw Foods"], [])
@@ -92,10 +102,25 @@ const context = {Java: {loadClass: () => ({})}, ServerEvents: {tags: () => {}, l
   Ingredient: {of: () => ({test: () => true})}, global: {lunchBasketPlaceableFood: () => false}};
 vm.createContext(context);
 vm.runInContext(fs.readFileSync('server-config/kubejs/server_scripts/craving_foods.js', 'utf8'), context);
+function rawStack(id, meat) {
+  const food = {getNutrition: () => 5, isMeat: () => meat};
+  return {id, item: {isEdible: () => true, getFoodProperties: () => food}, getUseAnimation: () => 'EAT'};
+}
+context.Ingredient.of = tag => ({test: stack => (input.tags[stack.id] || []).includes(tag)});
 for (const id of input.raw) {
-  const food = {getNutrition: () => 5, isMeat: () => false};
-  const stack = {id, item: {isEdible: () => true, getFoodProperties: () => food}, getUseAnimation: () => 'EAT'};
+  const stack = rawStack(id, false);
   assert.equal(context.cravingConsumable(stack), false, id);
+  const meatTagged = input.tags[id].some(tag => tag !== '#forge:pasta/raw_pasta');
+  assert.equal(context.cravingRaw(stack), meatTagged && !context.CRAVING_NOT_RAW.test(id.split(':')[1]),
+    id + ' raw craving');
+}
+for (const id of [...input.butcher, 'farmersdelight:ham', 'minecraft:porkchop', 'minecraft:beef', 'minecraft:cod']) {
+  assert.equal(context.cravingConsumable(rawStack(id, true)), false, id);
+  assert.equal(context.cravingRaw(rawStack(id, true)), true, id + ' must satisfy Raw');
+}
+for (const id of ['minecraft:rotten_flesh', 'farmersdelight:tomato_sauce', 'farmersdelight:pie_crust',
+    'alexsmobs:fish_oil', 'alexsmobs:emu_egg', 'create:dough', 'farmersrespite:green_tea_leaves']) {
+  assert.equal(context.cravingRaw(rawStack(id, id === 'minecraft:rotten_flesh')), false, id + ' is not raw meat');
 }
 // Native lists must agree with the audited categories; they are an OR path in upstream bytecode.
 context.Ingredient.of = () => ({test: () => false});
@@ -117,7 +142,8 @@ for (const section of Object.values(input.config)) {
 }
 """
         result = subprocess.run([node, "-e", script], cwd=ROOT, capture_output=True, text=True,
-                                input=json.dumps({"raw": raw_ids, "config": config}))
+                                input=json.dumps({"raw": raw_ids, "config": config, "butcher": butcher_cuts,
+                                               "tags": {k: sorted(v) for k, v in raw_tags.items()}}))
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
 
     def test_installed_mod_bytecode_transforms(self):

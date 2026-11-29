@@ -1,0 +1,13 @@
+{
+  "name": "Local Tavern",
+  "objectives": [
+    "farmerscontracts:hearty_meals_common",
+    "contracts_compat:tavern_drinks"
+  ],
+  "rewards": [
+    "farmerscontracts:currency"
+  ],
+  "bonus_rewards": [
+    "farmerscontracts:bonus_tavern"
+  ]
+}
