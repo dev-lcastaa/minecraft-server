@@ -93,6 +93,104 @@ const COOKING_COMPAT_RECIPES = {
     },
     "type": "farmersrespite:brewing"
   },
+  "cooking_compat:brewing/delightful_food_berry_matcha_latte_2": {
+    "base": {
+      "count": 1000,
+      "fluid": "kubejs:juice_delightful_food_berry_matcha_latte_stage_1"
+    },
+    "brewingtime": 200,
+    "conditions": [
+      {
+        "type": "delightful:enabled",
+        "value": "matcha_latte"
+      },
+      {
+        "type": "delightful:enabled",
+        "value": "berry_matcha_latte"
+      },
+      {
+        "tag": "forge:ice_cubes",
+        "type": "forge:tag_empty"
+      }
+    ],
+    "experience": 0.35,
+    "ingredients": [
+      {
+        "item": "minecraft:ice"
+      }
+    ],
+    "result": {
+      "count": 1000,
+      "fluid": "kubejs:juice_delightful_food_berry_matcha_latte_ready"
+    },
+    "type": "farmersrespite:brewing"
+  },
+  "cooking_compat:brewing/delightful_food_berry_matcha_latte_neapolitan_2": {
+    "base": {
+      "count": 1000,
+      "fluid": "kubejs:juice_delightful_food_berry_matcha_latte_neapolitan_stage_1"
+    },
+    "brewingtime": 200,
+    "conditions": [
+      {
+        "type": "delightful:enabled",
+        "value": "matcha_latte"
+      },
+      {
+        "type": "delightful:enabled",
+        "value": "berry_matcha_latte"
+      },
+      {
+        "type": "forge:not",
+        "value": {
+          "tag": "forge:ice_cubes",
+          "type": "forge:tag_empty"
+        }
+      }
+    ],
+    "experience": 0.35,
+    "ingredients": [
+      {
+        "tag": "forge:ice_cubes"
+      }
+    ],
+    "result": {
+      "count": 1000,
+      "fluid": "kubejs:juice_delightful_food_berry_matcha_latte_neapolitan_ready"
+    },
+    "type": "farmersrespite:brewing"
+  },
+  "cooking_compat:brewing/delightful_food_cooking_matcha_latte_2": {
+    "base": {
+      "count": 1000,
+      "fluid": "kubejs:juice_delightful_food_cooking_matcha_latte_stage_1"
+    },
+    "brewingtime": 100,
+    "conditions": [
+      {
+        "type": "delightful:enabled",
+        "value": "matcha_latte"
+      },
+      {
+        "type": "forge:not",
+        "value": {
+          "modid": "farmersrespite",
+          "type": "forge:mod_loaded"
+        }
+      }
+    ],
+    "experience": 0.35,
+    "ingredients": [
+      {
+        "tag": "forge:matcha"
+      }
+    ],
+    "result": {
+      "count": 1000,
+      "fluid": "kubejs:juice_delightful_food_cooking_matcha_latte_ready"
+    },
+    "type": "farmersrespite:brewing"
+  },
   "cooking_compat:brewing/delightful_food_prickly_pear_juice_from_prickly_pear_2": {
     "base": {
       "count": 1000,
@@ -1155,6 +1253,86 @@ const COOKING_COMPAT_RECIPES = {
     },
     "type": "farmersrespite:kettle_pouring"
   },
+  "cooking_compat:pouring/delightful_food_berry_matcha_latte": {
+    "amount": 1000,
+    "conditions": [
+      {
+        "type": "delightful:enabled",
+        "value": "matcha_latte"
+      },
+      {
+        "type": "delightful:enabled",
+        "value": "berry_matcha_latte"
+      },
+      {
+        "tag": "forge:ice_cubes",
+        "type": "forge:tag_empty"
+      }
+    ],
+    "container": {
+      "item": "minecraft:glass_bottle"
+    },
+    "fluid": "kubejs:juice_delightful_food_berry_matcha_latte_ready",
+    "output": {
+      "count": 1,
+      "item": "delightful:berry_matcha_latte"
+    },
+    "type": "farmersrespite:kettle_pouring"
+  },
+  "cooking_compat:pouring/delightful_food_berry_matcha_latte_neapolitan": {
+    "amount": 1000,
+    "conditions": [
+      {
+        "type": "delightful:enabled",
+        "value": "matcha_latte"
+      },
+      {
+        "type": "delightful:enabled",
+        "value": "berry_matcha_latte"
+      },
+      {
+        "type": "forge:not",
+        "value": {
+          "tag": "forge:ice_cubes",
+          "type": "forge:tag_empty"
+        }
+      }
+    ],
+    "container": {
+      "item": "minecraft:glass_bottle"
+    },
+    "fluid": "kubejs:juice_delightful_food_berry_matcha_latte_neapolitan_ready",
+    "output": {
+      "count": 1,
+      "item": "delightful:berry_matcha_latte"
+    },
+    "type": "farmersrespite:kettle_pouring"
+  },
+  "cooking_compat:pouring/delightful_food_cooking_matcha_latte": {
+    "amount": 1000,
+    "conditions": [
+      {
+        "type": "delightful:enabled",
+        "value": "matcha_latte"
+      },
+      {
+        "type": "forge:not",
+        "value": {
+          "modid": "farmersrespite",
+          "type": "forge:mod_loaded"
+        }
+      }
+    ],
+    "container": {
+      "item": "minecraft:glass_bottle"
+    },
+    "fluid": "kubejs:juice_delightful_food_cooking_matcha_latte_ready",
+    "output": {
+      "count": 1,
+      "item": "delightful:matcha_latte"
+    },
+    "type": "farmersrespite:kettle_pouring"
+  },
   "cooking_compat:pouring/delightful_food_melon_juice_from_mini_melon": {
     "amount": 1000,
     "conditions": [
@@ -1370,6 +1548,1874 @@ const COOKING_COMPAT_RECIPES = {
       "item": "unusualend:chorus_tea"
     },
     "type": "farmersrespite:kettle_pouring"
+  },
+  "cooking_compat:thirst_nourished/thirst_nourished_abnormals_delight_pickerelweed_juice_brew_1": {
+    "base": {
+      "count": 1000,
+      "fluid": "kubejs:juice_abnormals_delight_pickerelweed_juice_ready"
+    },
+    "brewingtime": 200,
+    "conditions": [
+      {
+        "modid": "upgrade_aquatic",
+        "type": "forge:mod_loaded"
+      }
+    ],
+    "experience": 0.35,
+    "ingredients": [
+      {
+        "item": "minecraft:sugar"
+      }
+    ],
+    "result": {
+      "count": 1000,
+      "fluid": "kubejs:thirst_nourished_abnormals_delight_pickerelweed_juice_ready_1"
+    },
+    "type": "farmersrespite:brewing"
+  },
+  "cooking_compat:thirst_nourished/thirst_nourished_abnormals_delight_pickerelweed_juice_pour_1": {
+    "amount": 1000,
+    "conditions": [
+      {
+        "modid": "upgrade_aquatic",
+        "type": "forge:mod_loaded"
+      }
+    ],
+    "container": {
+      "item": "minecraft:glass_bottle"
+    },
+    "fluid": "kubejs:thirst_nourished_abnormals_delight_pickerelweed_juice_ready_1",
+    "output": {
+      "count": 1,
+      "item": "kubejs:thirst_nourished_abnormals_delight_pickerelweed_juice"
+    },
+    "type": "farmersrespite:kettle_pouring"
+  },
+  "cooking_compat:thirst_nourished/thirst_nourished_biomeswevegone_aloe_vera_juice_brew_1": {
+    "base": {
+      "count": 1000,
+      "fluid": "kubejs:juice_biomeswevegone_aloe_vera_juice_ready"
+    },
+    "brewingtime": 200,
+    "experience": 0.35,
+    "ingredients": [
+      {
+        "item": "minecraft:sugar"
+      }
+    ],
+    "result": {
+      "count": 1000,
+      "fluid": "kubejs:thirst_nourished_biomeswevegone_aloe_vera_juice_ready_1"
+    },
+    "type": "farmersrespite:brewing"
+  },
+  "cooking_compat:thirst_nourished/thirst_nourished_biomeswevegone_aloe_vera_juice_pour_1": {
+    "amount": 250,
+    "container": {
+      "item": "minecraft:glass_bottle"
+    },
+    "fluid": "kubejs:thirst_nourished_biomeswevegone_aloe_vera_juice_ready_1",
+    "output": {
+      "count": 1,
+      "item": "kubejs:thirst_nourished_biomeswevegone_aloe_vera_juice"
+    },
+    "type": "farmersrespite:kettle_pouring"
+  },
+  "cooking_compat:thirst_nourished/thirst_nourished_create_builders_tea_brew_1": {
+    "base": {
+      "count": 1000,
+      "fluid": "create:tea"
+    },
+    "brewingtime": 200,
+    "experience": 0.35,
+    "ingredients": [
+      {
+        "item": "festive_delight:cinnamon_powder"
+      }
+    ],
+    "result": {
+      "count": 1000,
+      "fluid": "kubejs:thirst_nourished_create_builders_tea_ready_1"
+    },
+    "type": "farmersrespite:brewing"
+  },
+  "cooking_compat:thirst_nourished/thirst_nourished_create_builders_tea_pour_1": {
+    "amount": 250,
+    "container": {
+      "item": "minecraft:glass_bottle"
+    },
+    "fluid": "kubejs:thirst_nourished_create_builders_tea_ready_1",
+    "output": {
+      "count": 1,
+      "item": "kubejs:thirst_nourished_create_builders_tea"
+    },
+    "type": "farmersrespite:kettle_pouring"
+  },
+  "cooking_compat:thirst_nourished/thirst_nourished_delightful_azalea_tea_brew_1": {
+    "base": {
+      "count": 1000,
+      "fluid": "delightful:azalea_tea"
+    },
+    "brewingtime": 200,
+    "conditions": [
+      {
+        "type": "delightful:enabled",
+        "value": "azalea_tea"
+      },
+      {
+        "type": "forge:not",
+        "value": {
+          "tag": "minecraft:flowers/azalea",
+          "type": "forge:tag_empty"
+        }
+      },
+      {
+        "modid": "farmersrespite",
+        "type": "forge:mod_loaded"
+      }
+    ],
+    "experience": 0.35,
+    "ingredients": [
+      {
+        "item": "festive_delight:cinnamon_powder"
+      }
+    ],
+    "result": {
+      "count": 1000,
+      "fluid": "kubejs:thirst_nourished_delightful_azalea_tea_ready_1"
+    },
+    "type": "farmersrespite:brewing"
+  },
+  "cooking_compat:thirst_nourished/thirst_nourished_delightful_azalea_tea_pour_1": {
+    "amount": 250,
+    "conditions": [
+      {
+        "type": "delightful:enabled",
+        "value": "azalea_tea"
+      },
+      {
+        "type": "forge:not",
+        "value": {
+          "tag": "minecraft:flowers/azalea",
+          "type": "forge:tag_empty"
+        }
+      },
+      {
+        "modid": "farmersrespite",
+        "type": "forge:mod_loaded"
+      }
+    ],
+    "container": {
+      "item": "minecraft:glass_bottle"
+    },
+    "fluid": "kubejs:thirst_nourished_delightful_azalea_tea_ready_1",
+    "output": {
+      "count": 1,
+      "item": "kubejs:thirst_nourished_delightful_azalea_tea"
+    },
+    "type": "farmersrespite:kettle_pouring"
+  },
+  "cooking_compat:thirst_nourished/thirst_nourished_delightful_berry_matcha_latte_brew_1": {
+    "base": {
+      "count": 1000,
+      "fluid": "kubejs:juice_delightful_food_berry_matcha_latte_ready"
+    },
+    "brewingtime": 200,
+    "conditions": [
+      {
+        "type": "delightful:enabled",
+        "value": "matcha_latte"
+      },
+      {
+        "type": "delightful:enabled",
+        "value": "berry_matcha_latte"
+      },
+      {
+        "tag": "forge:ice_cubes",
+        "type": "forge:tag_empty"
+      }
+    ],
+    "experience": 0.35,
+    "ingredients": [
+      {
+        "item": "festive_delight:cinnamon_powder"
+      }
+    ],
+    "result": {
+      "count": 1000,
+      "fluid": "kubejs:thirst_nourished_delightful_berry_matcha_latte_ready_1"
+    },
+    "type": "farmersrespite:brewing"
+  },
+  "cooking_compat:thirst_nourished/thirst_nourished_delightful_berry_matcha_latte_brew_2": {
+    "base": {
+      "count": 1000,
+      "fluid": "kubejs:juice_delightful_food_berry_matcha_latte_neapolitan_ready"
+    },
+    "brewingtime": 200,
+    "conditions": [
+      {
+        "type": "delightful:enabled",
+        "value": "matcha_latte"
+      },
+      {
+        "type": "delightful:enabled",
+        "value": "berry_matcha_latte"
+      },
+      {
+        "type": "forge:not",
+        "value": {
+          "tag": "forge:ice_cubes",
+          "type": "forge:tag_empty"
+        }
+      }
+    ],
+    "experience": 0.35,
+    "ingredients": [
+      {
+        "item": "festive_delight:cinnamon_powder"
+      }
+    ],
+    "result": {
+      "count": 1000,
+      "fluid": "kubejs:thirst_nourished_delightful_berry_matcha_latte_ready_2"
+    },
+    "type": "farmersrespite:brewing"
+  },
+  "cooking_compat:thirst_nourished/thirst_nourished_delightful_berry_matcha_latte_pour_1": {
+    "amount": 1000,
+    "conditions": [
+      {
+        "type": "delightful:enabled",
+        "value": "matcha_latte"
+      },
+      {
+        "type": "delightful:enabled",
+        "value": "berry_matcha_latte"
+      },
+      {
+        "tag": "forge:ice_cubes",
+        "type": "forge:tag_empty"
+      }
+    ],
+    "container": {
+      "item": "minecraft:glass_bottle"
+    },
+    "fluid": "kubejs:thirst_nourished_delightful_berry_matcha_latte_ready_1",
+    "output": {
+      "count": 1,
+      "item": "kubejs:thirst_nourished_delightful_berry_matcha_latte"
+    },
+    "type": "farmersrespite:kettle_pouring"
+  },
+  "cooking_compat:thirst_nourished/thirst_nourished_delightful_berry_matcha_latte_pour_2": {
+    "amount": 1000,
+    "conditions": [
+      {
+        "type": "delightful:enabled",
+        "value": "matcha_latte"
+      },
+      {
+        "type": "delightful:enabled",
+        "value": "berry_matcha_latte"
+      },
+      {
+        "type": "forge:not",
+        "value": {
+          "tag": "forge:ice_cubes",
+          "type": "forge:tag_empty"
+        }
+      }
+    ],
+    "container": {
+      "item": "minecraft:glass_bottle"
+    },
+    "fluid": "kubejs:thirst_nourished_delightful_berry_matcha_latte_ready_2",
+    "output": {
+      "count": 1,
+      "item": "kubejs:thirst_nourished_delightful_berry_matcha_latte"
+    },
+    "type": "farmersrespite:kettle_pouring"
+  },
+  "cooking_compat:thirst_nourished/thirst_nourished_delightful_long_prickly_pear_juice_brew_1": {
+    "base": {
+      "count": 1000,
+      "fluid": "delightful:long_prickly_pear_juice"
+    },
+    "brewingtime": 200,
+    "conditions": [
+      {
+        "modid": "farmersrespite",
+        "type": "forge:mod_loaded"
+      },
+      {
+        "type": "delightful:enabled",
+        "value": "prickly_pear_juice"
+      },
+      {
+        "type": "delightful:enabled",
+        "value": "long_prickly_pear_juice"
+      },
+      {
+        "type": "forge:not",
+        "value": {
+          "tag": "forge:fruits/prickly_pear",
+          "type": "forge:tag_empty"
+        }
+      }
+    ],
+    "experience": 0.35,
+    "ingredients": [
+      {
+        "item": "minecraft:sugar"
+      }
+    ],
+    "result": {
+      "count": 1000,
+      "fluid": "kubejs:thirst_nourished_delightful_long_prickly_pear_juice_ready_1"
+    },
+    "type": "farmersrespite:brewing"
+  },
+  "cooking_compat:thirst_nourished/thirst_nourished_delightful_long_prickly_pear_juice_pour_1": {
+    "amount": 250,
+    "conditions": [
+      {
+        "modid": "farmersrespite",
+        "type": "forge:mod_loaded"
+      },
+      {
+        "type": "delightful:enabled",
+        "value": "prickly_pear_juice"
+      },
+      {
+        "type": "delightful:enabled",
+        "value": "long_prickly_pear_juice"
+      },
+      {
+        "type": "forge:not",
+        "value": {
+          "tag": "forge:fruits/prickly_pear",
+          "type": "forge:tag_empty"
+        }
+      }
+    ],
+    "container": {
+      "item": "minecraft:glass_bottle"
+    },
+    "fluid": "kubejs:thirst_nourished_delightful_long_prickly_pear_juice_ready_1",
+    "output": {
+      "count": 1,
+      "item": "kubejs:thirst_nourished_delightful_long_prickly_pear_juice"
+    },
+    "type": "farmersrespite:kettle_pouring"
+  },
+  "cooking_compat:thirst_nourished/thirst_nourished_delightful_matcha_latte_brew_1": {
+    "base": {
+      "count": 1000,
+      "fluid": "kubejs:juice_delightful_food_cooking_matcha_latte_ready"
+    },
+    "brewingtime": 200,
+    "conditions": [
+      {
+        "type": "delightful:enabled",
+        "value": "matcha_latte"
+      },
+      {
+        "type": "forge:not",
+        "value": {
+          "modid": "farmersrespite",
+          "type": "forge:mod_loaded"
+        }
+      }
+    ],
+    "experience": 0.35,
+    "ingredients": [
+      {
+        "item": "festive_delight:cinnamon_powder"
+      }
+    ],
+    "result": {
+      "count": 1000,
+      "fluid": "kubejs:thirst_nourished_delightful_matcha_latte_ready_1"
+    },
+    "type": "farmersrespite:brewing"
+  },
+  "cooking_compat:thirst_nourished/thirst_nourished_delightful_matcha_latte_brew_2": {
+    "base": {
+      "count": 1000,
+      "fluid": "delightful:matcha_latte"
+    },
+    "brewingtime": 200,
+    "conditions": [
+      {
+        "type": "delightful:enabled",
+        "value": "matcha_latte"
+      },
+      {
+        "modid": "farmersrespite",
+        "type": "forge:mod_loaded"
+      }
+    ],
+    "experience": 0.35,
+    "ingredients": [
+      {
+        "item": "festive_delight:cinnamon_powder"
+      }
+    ],
+    "result": {
+      "count": 1000,
+      "fluid": "kubejs:thirst_nourished_delightful_matcha_latte_ready_2"
+    },
+    "type": "farmersrespite:brewing"
+  },
+  "cooking_compat:thirst_nourished/thirst_nourished_delightful_matcha_latte_pour_1": {
+    "amount": 1000,
+    "conditions": [
+      {
+        "type": "delightful:enabled",
+        "value": "matcha_latte"
+      },
+      {
+        "type": "forge:not",
+        "value": {
+          "modid": "farmersrespite",
+          "type": "forge:mod_loaded"
+        }
+      }
+    ],
+    "container": {
+      "item": "minecraft:glass_bottle"
+    },
+    "fluid": "kubejs:thirst_nourished_delightful_matcha_latte_ready_1",
+    "output": {
+      "count": 1,
+      "item": "kubejs:thirst_nourished_delightful_matcha_latte"
+    },
+    "type": "farmersrespite:kettle_pouring"
+  },
+  "cooking_compat:thirst_nourished/thirst_nourished_delightful_matcha_latte_pour_2": {
+    "amount": 250,
+    "conditions": [
+      {
+        "type": "delightful:enabled",
+        "value": "matcha_latte"
+      },
+      {
+        "modid": "farmersrespite",
+        "type": "forge:mod_loaded"
+      }
+    ],
+    "container": {
+      "item": "minecraft:glass_bottle"
+    },
+    "fluid": "kubejs:thirst_nourished_delightful_matcha_latte_ready_2",
+    "output": {
+      "count": 1,
+      "item": "kubejs:thirst_nourished_delightful_matcha_latte"
+    },
+    "type": "farmersrespite:kettle_pouring"
+  },
+  "cooking_compat:thirst_nourished/thirst_nourished_delightful_prickly_pear_juice_brew_1": {
+    "base": {
+      "count": 1000,
+      "fluid": "kubejs:juice_delightful_food_prickly_pear_juice_from_cooked_prickly_pear_ready"
+    },
+    "brewingtime": 200,
+    "conditions": [
+      {
+        "type": "delightful:enabled",
+        "value": "prickly_pear_juice"
+      },
+      {
+        "item": "ecologics:cooked_prickly_pear",
+        "type": "forge:item_exists"
+      }
+    ],
+    "experience": 0.35,
+    "ingredients": [
+      {
+        "item": "minecraft:sugar"
+      }
+    ],
+    "result": {
+      "count": 1000,
+      "fluid": "kubejs:thirst_nourished_delightful_prickly_pear_juice_ready_1"
+    },
+    "type": "farmersrespite:brewing"
+  },
+  "cooking_compat:thirst_nourished/thirst_nourished_delightful_prickly_pear_juice_brew_2": {
+    "base": {
+      "count": 1000,
+      "fluid": "kubejs:juice_delightful_food_prickly_pear_juice_from_prickly_pear_ready"
+    },
+    "brewingtime": 200,
+    "conditions": [
+      {
+        "type": "delightful:enabled",
+        "value": "prickly_pear_juice"
+      },
+      {
+        "type": "forge:not",
+        "value": {
+          "tag": "forge:fruits/prickly_pear",
+          "type": "forge:tag_empty"
+        }
+      },
+      {
+        "type": "forge:not",
+        "value": {
+          "item": "ecologics:cooked_prickly_pear",
+          "type": "forge:item_exists"
+        }
+      }
+    ],
+    "experience": 0.35,
+    "ingredients": [
+      {
+        "item": "minecraft:sugar"
+      }
+    ],
+    "result": {
+      "count": 1000,
+      "fluid": "kubejs:thirst_nourished_delightful_prickly_pear_juice_ready_2"
+    },
+    "type": "farmersrespite:brewing"
+  },
+  "cooking_compat:thirst_nourished/thirst_nourished_delightful_prickly_pear_juice_brew_3": {
+    "base": {
+      "count": 1000,
+      "fluid": "delightful:prickly_pear_juice"
+    },
+    "brewingtime": 200,
+    "conditions": [
+      {
+        "modid": "farmersrespite",
+        "type": "forge:mod_loaded"
+      },
+      {
+        "type": "delightful:enabled",
+        "value": "prickly_pear_juice"
+      },
+      {
+        "type": "forge:not",
+        "value": {
+          "tag": "forge:fruits/prickly_pear",
+          "type": "forge:tag_empty"
+        }
+      }
+    ],
+    "experience": 0.35,
+    "ingredients": [
+      {
+        "item": "minecraft:sugar"
+      }
+    ],
+    "result": {
+      "count": 1000,
+      "fluid": "kubejs:thirst_nourished_delightful_prickly_pear_juice_ready_3"
+    },
+    "type": "farmersrespite:brewing"
+  },
+  "cooking_compat:thirst_nourished/thirst_nourished_delightful_prickly_pear_juice_pour_1": {
+    "amount": 1000,
+    "conditions": [
+      {
+        "type": "delightful:enabled",
+        "value": "prickly_pear_juice"
+      },
+      {
+        "item": "ecologics:cooked_prickly_pear",
+        "type": "forge:item_exists"
+      }
+    ],
+    "container": {
+      "item": "minecraft:glass_bottle"
+    },
+    "fluid": "kubejs:thirst_nourished_delightful_prickly_pear_juice_ready_1",
+    "output": {
+      "count": 1,
+      "item": "kubejs:thirst_nourished_delightful_prickly_pear_juice"
+    },
+    "type": "farmersrespite:kettle_pouring"
+  },
+  "cooking_compat:thirst_nourished/thirst_nourished_delightful_prickly_pear_juice_pour_2": {
+    "amount": 1000,
+    "conditions": [
+      {
+        "type": "delightful:enabled",
+        "value": "prickly_pear_juice"
+      },
+      {
+        "type": "forge:not",
+        "value": {
+          "tag": "forge:fruits/prickly_pear",
+          "type": "forge:tag_empty"
+        }
+      },
+      {
+        "type": "forge:not",
+        "value": {
+          "item": "ecologics:cooked_prickly_pear",
+          "type": "forge:item_exists"
+        }
+      }
+    ],
+    "container": {
+      "item": "minecraft:glass_bottle"
+    },
+    "fluid": "kubejs:thirst_nourished_delightful_prickly_pear_juice_ready_2",
+    "output": {
+      "count": 1,
+      "item": "kubejs:thirst_nourished_delightful_prickly_pear_juice"
+    },
+    "type": "farmersrespite:kettle_pouring"
+  },
+  "cooking_compat:thirst_nourished/thirst_nourished_delightful_prickly_pear_juice_pour_3": {
+    "amount": 250,
+    "conditions": [
+      {
+        "modid": "farmersrespite",
+        "type": "forge:mod_loaded"
+      },
+      {
+        "type": "delightful:enabled",
+        "value": "prickly_pear_juice"
+      },
+      {
+        "type": "forge:not",
+        "value": {
+          "tag": "forge:fruits/prickly_pear",
+          "type": "forge:tag_empty"
+        }
+      }
+    ],
+    "container": {
+      "item": "minecraft:glass_bottle"
+    },
+    "fluid": "kubejs:thirst_nourished_delightful_prickly_pear_juice_ready_3",
+    "output": {
+      "count": 1,
+      "item": "kubejs:thirst_nourished_delightful_prickly_pear_juice"
+    },
+    "type": "farmersrespite:kettle_pouring"
+  },
+  "cooking_compat:thirst_nourished/thirst_nourished_dungeonsdelight_spider_bubble_tea_brew_1": {
+    "base": {
+      "count": 1000,
+      "fluid": "kubejs:juice_dungeonsdelight_monster_cooking_drinks_spider_bubble_tea_ready"
+    },
+    "brewingtime": 200,
+    "experience": 0.35,
+    "ingredients": [
+      {
+        "item": "festive_delight:cinnamon_powder"
+      }
+    ],
+    "result": {
+      "count": 1000,
+      "fluid": "kubejs:thirst_nourished_dungeonsdelight_spider_bubble_tea_ready_1"
+    },
+    "type": "farmersrespite:brewing"
+  },
+  "cooking_compat:thirst_nourished/thirst_nourished_dungeonsdelight_spider_bubble_tea_pour_1": {
+    "amount": 1000,
+    "container": {
+      "item": "farmersdelight:milk_bottle"
+    },
+    "fluid": "kubejs:thirst_nourished_dungeonsdelight_spider_bubble_tea_ready_1",
+    "output": {
+      "count": 1,
+      "item": "kubejs:thirst_nourished_dungeonsdelight_spider_bubble_tea"
+    },
+    "type": "farmersrespite:kettle_pouring"
+  },
+  "cooking_compat:thirst_nourished/thirst_nourished_dungeonsdelight_taro_milk_tea_brew_1": {
+    "base": {
+      "count": 1000,
+      "fluid": "kubejs:juice_dungeonsdelight_monster_cooking_drinks_taro_milk_tea_ready"
+    },
+    "brewingtime": 200,
+    "experience": 0.35,
+    "ingredients": [
+      {
+        "item": "festive_delight:cinnamon_powder"
+      }
+    ],
+    "result": {
+      "count": 1000,
+      "fluid": "kubejs:thirst_nourished_dungeonsdelight_taro_milk_tea_ready_1"
+    },
+    "type": "farmersrespite:brewing"
+  },
+  "cooking_compat:thirst_nourished/thirst_nourished_dungeonsdelight_taro_milk_tea_pour_1": {
+    "amount": 1000,
+    "container": {
+      "item": "minecraft:glass_bottle"
+    },
+    "fluid": "kubejs:thirst_nourished_dungeonsdelight_taro_milk_tea_ready_1",
+    "output": {
+      "count": 1,
+      "item": "kubejs:thirst_nourished_dungeonsdelight_taro_milk_tea"
+    },
+    "type": "farmersrespite:kettle_pouring"
+  },
+  "cooking_compat:thirst_nourished/thirst_nourished_endersdelight_chorus_juice_brew_1": {
+    "base": {
+      "count": 1000,
+      "fluid": "kubejs:juice_endersdelight_chorus_juice_ready"
+    },
+    "brewingtime": 200,
+    "experience": 0.35,
+    "ingredients": [
+      {
+        "item": "minecraft:sugar"
+      }
+    ],
+    "result": {
+      "count": 1000,
+      "fluid": "kubejs:thirst_nourished_endersdelight_chorus_juice_ready_1"
+    },
+    "type": "farmersrespite:brewing"
+  },
+  "cooking_compat:thirst_nourished/thirst_nourished_endersdelight_chorus_juice_pour_1": {
+    "amount": 1000,
+    "container": {
+      "item": "minecraft:glass_bottle"
+    },
+    "fluid": "kubejs:thirst_nourished_endersdelight_chorus_juice_ready_1",
+    "output": {
+      "count": 1,
+      "item": "kubejs:thirst_nourished_endersdelight_chorus_juice"
+    },
+    "type": "farmersrespite:kettle_pouring"
+  },
+  "cooking_compat:thirst_nourished/thirst_nourished_farmersdelight_melon_juice_brew_1": {
+    "base": {
+      "count": 1000,
+      "fluid": "kubejs:juice_delightful_food_melon_juice_from_mini_melon_ready"
+    },
+    "brewingtime": 200,
+    "conditions": [
+      {
+        "type": "delightful:enabled",
+        "value": "mini_melon"
+      }
+    ],
+    "experience": 0.35,
+    "ingredients": [
+      {
+        "item": "minecraft:sugar"
+      }
+    ],
+    "result": {
+      "count": 1000,
+      "fluid": "kubejs:thirst_nourished_farmersdelight_melon_juice_ready_1"
+    },
+    "type": "farmersrespite:brewing"
+  },
+  "cooking_compat:thirst_nourished/thirst_nourished_farmersdelight_melon_juice_brew_2": {
+    "base": {
+      "count": 1000,
+      "fluid": "kubejs:juice_farmersdelight_melon_juice_ready"
+    },
+    "brewingtime": 200,
+    "experience": 0.35,
+    "ingredients": [
+      {
+        "item": "minecraft:sugar"
+      }
+    ],
+    "result": {
+      "count": 1000,
+      "fluid": "kubejs:thirst_nourished_farmersdelight_melon_juice_ready_2"
+    },
+    "type": "farmersrespite:brewing"
+  },
+  "cooking_compat:thirst_nourished/thirst_nourished_farmersdelight_melon_juice_brew_3": {
+    "base": {
+      "count": 1000,
+      "fluid": "farmersrespite:melon_juice"
+    },
+    "brewingtime": 200,
+    "experience": 0.35,
+    "ingredients": [
+      {
+        "item": "minecraft:sugar"
+      }
+    ],
+    "result": {
+      "count": 1000,
+      "fluid": "kubejs:thirst_nourished_farmersdelight_melon_juice_ready_3"
+    },
+    "type": "farmersrespite:brewing"
+  },
+  "cooking_compat:thirst_nourished/thirst_nourished_farmersdelight_melon_juice_pour_1": {
+    "amount": 1000,
+    "conditions": [
+      {
+        "type": "delightful:enabled",
+        "value": "mini_melon"
+      }
+    ],
+    "container": {
+      "item": "minecraft:glass_bottle"
+    },
+    "fluid": "kubejs:thirst_nourished_farmersdelight_melon_juice_ready_1",
+    "output": {
+      "count": 1,
+      "item": "kubejs:thirst_nourished_farmersdelight_melon_juice"
+    },
+    "type": "farmersrespite:kettle_pouring"
+  },
+  "cooking_compat:thirst_nourished/thirst_nourished_farmersdelight_melon_juice_pour_2": {
+    "amount": 1000,
+    "container": {
+      "item": "minecraft:glass_bottle"
+    },
+    "fluid": "kubejs:thirst_nourished_farmersdelight_melon_juice_ready_2",
+    "output": {
+      "count": 1,
+      "item": "kubejs:thirst_nourished_farmersdelight_melon_juice"
+    },
+    "type": "farmersrespite:kettle_pouring"
+  },
+  "cooking_compat:thirst_nourished/thirst_nourished_farmersdelight_melon_juice_pour_3": {
+    "amount": 250,
+    "container": {
+      "item": "minecraft:glass_bottle"
+    },
+    "fluid": "kubejs:thirst_nourished_farmersdelight_melon_juice_ready_3",
+    "output": {
+      "count": 1,
+      "item": "kubejs:thirst_nourished_farmersdelight_melon_juice"
+    },
+    "type": "farmersrespite:kettle_pouring"
+  },
+  "cooking_compat:thirst_nourished/thirst_nourished_farmersrespite_black_tea_brew_1": {
+    "base": {
+      "count": 1000,
+      "fluid": "farmersrespite:black_tea"
+    },
+    "brewingtime": 200,
+    "experience": 0.35,
+    "ingredients": [
+      {
+        "item": "festive_delight:cinnamon_powder"
+      }
+    ],
+    "result": {
+      "count": 1000,
+      "fluid": "kubejs:thirst_nourished_farmersrespite_black_tea_ready_1"
+    },
+    "type": "farmersrespite:brewing"
+  },
+  "cooking_compat:thirst_nourished/thirst_nourished_farmersrespite_black_tea_pour_1": {
+    "amount": 250,
+    "container": {
+      "item": "minecraft:glass_bottle"
+    },
+    "fluid": "kubejs:thirst_nourished_farmersrespite_black_tea_ready_1",
+    "output": {
+      "count": 1,
+      "item": "kubejs:thirst_nourished_farmersrespite_black_tea"
+    },
+    "type": "farmersrespite:kettle_pouring"
+  },
+  "cooking_compat:thirst_nourished/thirst_nourished_farmersrespite_dandelion_tea_brew_1": {
+    "base": {
+      "count": 1000,
+      "fluid": "farmersrespite:dandelion_tea"
+    },
+    "brewingtime": 200,
+    "experience": 0.35,
+    "ingredients": [
+      {
+        "item": "festive_delight:cinnamon_powder"
+      }
+    ],
+    "result": {
+      "count": 1000,
+      "fluid": "kubejs:thirst_nourished_farmersrespite_dandelion_tea_ready_1"
+    },
+    "type": "farmersrespite:brewing"
+  },
+  "cooking_compat:thirst_nourished/thirst_nourished_farmersrespite_dandelion_tea_pour_1": {
+    "amount": 250,
+    "container": {
+      "item": "minecraft:glass_bottle"
+    },
+    "fluid": "kubejs:thirst_nourished_farmersrespite_dandelion_tea_ready_1",
+    "output": {
+      "count": 1,
+      "item": "kubejs:thirst_nourished_farmersrespite_dandelion_tea"
+    },
+    "type": "farmersrespite:kettle_pouring"
+  },
+  "cooking_compat:thirst_nourished/thirst_nourished_farmersrespite_gamblers_tea_brew_1": {
+    "base": {
+      "count": 1000,
+      "fluid": "farmersrespite:gamblers_tea"
+    },
+    "brewingtime": 200,
+    "experience": 0.35,
+    "ingredients": [
+      {
+        "item": "festive_delight:cinnamon_powder"
+      }
+    ],
+    "result": {
+      "count": 1000,
+      "fluid": "kubejs:thirst_nourished_farmersrespite_gamblers_tea_ready_1"
+    },
+    "type": "farmersrespite:brewing"
+  },
+  "cooking_compat:thirst_nourished/thirst_nourished_farmersrespite_gamblers_tea_pour_1": {
+    "amount": 250,
+    "container": {
+      "item": "minecraft:glass_bottle"
+    },
+    "fluid": "kubejs:thirst_nourished_farmersrespite_gamblers_tea_ready_1",
+    "output": {
+      "count": 1,
+      "item": "kubejs:thirst_nourished_farmersrespite_gamblers_tea"
+    },
+    "type": "farmersrespite:kettle_pouring"
+  },
+  "cooking_compat:thirst_nourished/thirst_nourished_farmersrespite_green_tea_brew_1": {
+    "base": {
+      "count": 1000,
+      "fluid": "farmersrespite:green_tea"
+    },
+    "brewingtime": 200,
+    "experience": 0.35,
+    "ingredients": [
+      {
+        "item": "festive_delight:cinnamon_powder"
+      }
+    ],
+    "result": {
+      "count": 1000,
+      "fluid": "kubejs:thirst_nourished_farmersrespite_green_tea_ready_1"
+    },
+    "type": "farmersrespite:brewing"
+  },
+  "cooking_compat:thirst_nourished/thirst_nourished_farmersrespite_green_tea_pour_1": {
+    "amount": 250,
+    "container": {
+      "item": "minecraft:glass_bottle"
+    },
+    "fluid": "kubejs:thirst_nourished_farmersrespite_green_tea_ready_1",
+    "output": {
+      "count": 1,
+      "item": "kubejs:thirst_nourished_farmersrespite_green_tea"
+    },
+    "type": "farmersrespite:kettle_pouring"
+  },
+  "cooking_compat:thirst_nourished/thirst_nourished_farmersrespite_long_black_tea_brew_1": {
+    "base": {
+      "count": 1000,
+      "fluid": "farmersrespite:long_black_tea"
+    },
+    "brewingtime": 200,
+    "experience": 0.35,
+    "ingredients": [
+      {
+        "item": "festive_delight:cinnamon_powder"
+      }
+    ],
+    "result": {
+      "count": 1000,
+      "fluid": "kubejs:thirst_nourished_farmersrespite_long_black_tea_ready_1"
+    },
+    "type": "farmersrespite:brewing"
+  },
+  "cooking_compat:thirst_nourished/thirst_nourished_farmersrespite_long_black_tea_pour_1": {
+    "amount": 250,
+    "container": {
+      "item": "minecraft:glass_bottle"
+    },
+    "fluid": "kubejs:thirst_nourished_farmersrespite_long_black_tea_ready_1",
+    "output": {
+      "count": 1,
+      "item": "kubejs:thirst_nourished_farmersrespite_long_black_tea"
+    },
+    "type": "farmersrespite:kettle_pouring"
+  },
+  "cooking_compat:thirst_nourished/thirst_nourished_farmersrespite_long_dandelion_tea_brew_1": {
+    "base": {
+      "count": 1000,
+      "fluid": "farmersrespite:long_dandelion_tea"
+    },
+    "brewingtime": 200,
+    "experience": 0.35,
+    "ingredients": [
+      {
+        "item": "festive_delight:cinnamon_powder"
+      }
+    ],
+    "result": {
+      "count": 1000,
+      "fluid": "kubejs:thirst_nourished_farmersrespite_long_dandelion_tea_ready_1"
+    },
+    "type": "farmersrespite:brewing"
+  },
+  "cooking_compat:thirst_nourished/thirst_nourished_farmersrespite_long_dandelion_tea_pour_1": {
+    "amount": 250,
+    "container": {
+      "item": "minecraft:glass_bottle"
+    },
+    "fluid": "kubejs:thirst_nourished_farmersrespite_long_dandelion_tea_ready_1",
+    "output": {
+      "count": 1,
+      "item": "kubejs:thirst_nourished_farmersrespite_long_dandelion_tea"
+    },
+    "type": "farmersrespite:kettle_pouring"
+  },
+  "cooking_compat:thirst_nourished/thirst_nourished_farmersrespite_long_gamblers_tea_brew_1": {
+    "base": {
+      "count": 1000,
+      "fluid": "farmersrespite:long_gamblers_tea"
+    },
+    "brewingtime": 200,
+    "experience": 0.35,
+    "ingredients": [
+      {
+        "item": "festive_delight:cinnamon_powder"
+      }
+    ],
+    "result": {
+      "count": 1000,
+      "fluid": "kubejs:thirst_nourished_farmersrespite_long_gamblers_tea_ready_1"
+    },
+    "type": "farmersrespite:brewing"
+  },
+  "cooking_compat:thirst_nourished/thirst_nourished_farmersrespite_long_gamblers_tea_pour_1": {
+    "amount": 250,
+    "container": {
+      "item": "minecraft:glass_bottle"
+    },
+    "fluid": "kubejs:thirst_nourished_farmersrespite_long_gamblers_tea_ready_1",
+    "output": {
+      "count": 1,
+      "item": "kubejs:thirst_nourished_farmersrespite_long_gamblers_tea"
+    },
+    "type": "farmersrespite:kettle_pouring"
+  },
+  "cooking_compat:thirst_nourished/thirst_nourished_farmersrespite_long_green_tea_brew_1": {
+    "base": {
+      "count": 1000,
+      "fluid": "farmersrespite:long_green_tea"
+    },
+    "brewingtime": 200,
+    "experience": 0.35,
+    "ingredients": [
+      {
+        "item": "festive_delight:cinnamon_powder"
+      }
+    ],
+    "result": {
+      "count": 1000,
+      "fluid": "kubejs:thirst_nourished_farmersrespite_long_green_tea_ready_1"
+    },
+    "type": "farmersrespite:brewing"
+  },
+  "cooking_compat:thirst_nourished/thirst_nourished_farmersrespite_long_green_tea_pour_1": {
+    "amount": 250,
+    "container": {
+      "item": "minecraft:glass_bottle"
+    },
+    "fluid": "kubejs:thirst_nourished_farmersrespite_long_green_tea_ready_1",
+    "output": {
+      "count": 1,
+      "item": "kubejs:thirst_nourished_farmersrespite_long_green_tea"
+    },
+    "type": "farmersrespite:kettle_pouring"
+  },
+  "cooking_compat:thirst_nourished/thirst_nourished_farmersrespite_long_purulent_tea_brew_1": {
+    "base": {
+      "count": 1000,
+      "fluid": "farmersrespite:long_purulent_tea"
+    },
+    "brewingtime": 200,
+    "experience": 0.35,
+    "ingredients": [
+      {
+        "item": "festive_delight:cinnamon_powder"
+      }
+    ],
+    "result": {
+      "count": 1000,
+      "fluid": "kubejs:thirst_nourished_farmersrespite_long_purulent_tea_ready_1"
+    },
+    "type": "farmersrespite:brewing"
+  },
+  "cooking_compat:thirst_nourished/thirst_nourished_farmersrespite_long_purulent_tea_pour_1": {
+    "amount": 250,
+    "container": {
+      "item": "minecraft:glass_bottle"
+    },
+    "fluid": "kubejs:thirst_nourished_farmersrespite_long_purulent_tea_ready_1",
+    "output": {
+      "count": 1,
+      "item": "kubejs:thirst_nourished_farmersrespite_long_purulent_tea"
+    },
+    "type": "farmersrespite:kettle_pouring"
+  },
+  "cooking_compat:thirst_nourished/thirst_nourished_farmersrespite_long_rose_hip_tea_brew_1": {
+    "base": {
+      "count": 1000,
+      "fluid": "farmersrespite:long_rose_hip_tea"
+    },
+    "brewingtime": 200,
+    "experience": 0.35,
+    "ingredients": [
+      {
+        "item": "festive_delight:cinnamon_powder"
+      }
+    ],
+    "result": {
+      "count": 1000,
+      "fluid": "kubejs:thirst_nourished_farmersrespite_long_rose_hip_tea_ready_1"
+    },
+    "type": "farmersrespite:brewing"
+  },
+  "cooking_compat:thirst_nourished/thirst_nourished_farmersrespite_long_rose_hip_tea_pour_1": {
+    "amount": 250,
+    "container": {
+      "item": "minecraft:glass_bottle"
+    },
+    "fluid": "kubejs:thirst_nourished_farmersrespite_long_rose_hip_tea_ready_1",
+    "output": {
+      "count": 1,
+      "item": "kubejs:thirst_nourished_farmersrespite_long_rose_hip_tea"
+    },
+    "type": "farmersrespite:kettle_pouring"
+  },
+  "cooking_compat:thirst_nourished/thirst_nourished_farmersrespite_long_yellow_tea_brew_1": {
+    "base": {
+      "count": 1000,
+      "fluid": "farmersrespite:long_yellow_tea"
+    },
+    "brewingtime": 200,
+    "experience": 0.35,
+    "ingredients": [
+      {
+        "item": "festive_delight:cinnamon_powder"
+      }
+    ],
+    "result": {
+      "count": 1000,
+      "fluid": "kubejs:thirst_nourished_farmersrespite_long_yellow_tea_ready_1"
+    },
+    "type": "farmersrespite:brewing"
+  },
+  "cooking_compat:thirst_nourished/thirst_nourished_farmersrespite_long_yellow_tea_pour_1": {
+    "amount": 250,
+    "container": {
+      "item": "minecraft:glass_bottle"
+    },
+    "fluid": "kubejs:thirst_nourished_farmersrespite_long_yellow_tea_ready_1",
+    "output": {
+      "count": 1,
+      "item": "kubejs:thirst_nourished_farmersrespite_long_yellow_tea"
+    },
+    "type": "farmersrespite:kettle_pouring"
+  },
+  "cooking_compat:thirst_nourished/thirst_nourished_farmersrespite_purulent_tea_brew_1": {
+    "base": {
+      "count": 1000,
+      "fluid": "farmersrespite:purulent_tea"
+    },
+    "brewingtime": 200,
+    "experience": 0.35,
+    "ingredients": [
+      {
+        "item": "festive_delight:cinnamon_powder"
+      }
+    ],
+    "result": {
+      "count": 1000,
+      "fluid": "kubejs:thirst_nourished_farmersrespite_purulent_tea_ready_1"
+    },
+    "type": "farmersrespite:brewing"
+  },
+  "cooking_compat:thirst_nourished/thirst_nourished_farmersrespite_purulent_tea_pour_1": {
+    "amount": 250,
+    "container": {
+      "item": "minecraft:glass_bottle"
+    },
+    "fluid": "kubejs:thirst_nourished_farmersrespite_purulent_tea_ready_1",
+    "output": {
+      "count": 1,
+      "item": "kubejs:thirst_nourished_farmersrespite_purulent_tea"
+    },
+    "type": "farmersrespite:kettle_pouring"
+  },
+  "cooking_compat:thirst_nourished/thirst_nourished_farmersrespite_rose_hip_tea_brew_1": {
+    "base": {
+      "count": 1000,
+      "fluid": "farmersrespite:rose_hip_tea"
+    },
+    "brewingtime": 200,
+    "experience": 0.35,
+    "ingredients": [
+      {
+        "item": "festive_delight:cinnamon_powder"
+      }
+    ],
+    "result": {
+      "count": 1000,
+      "fluid": "kubejs:thirst_nourished_farmersrespite_rose_hip_tea_ready_1"
+    },
+    "type": "farmersrespite:brewing"
+  },
+  "cooking_compat:thirst_nourished/thirst_nourished_farmersrespite_rose_hip_tea_pour_1": {
+    "amount": 250,
+    "container": {
+      "item": "minecraft:glass_bottle"
+    },
+    "fluid": "kubejs:thirst_nourished_farmersrespite_rose_hip_tea_ready_1",
+    "output": {
+      "count": 1,
+      "item": "kubejs:thirst_nourished_farmersrespite_rose_hip_tea"
+    },
+    "type": "farmersrespite:kettle_pouring"
+  },
+  "cooking_compat:thirst_nourished/thirst_nourished_farmersrespite_strong_black_tea_brew_1": {
+    "base": {
+      "count": 1000,
+      "fluid": "farmersrespite:strong_black_tea"
+    },
+    "brewingtime": 200,
+    "experience": 0.35,
+    "ingredients": [
+      {
+        "item": "festive_delight:cinnamon_powder"
+      }
+    ],
+    "result": {
+      "count": 1000,
+      "fluid": "kubejs:thirst_nourished_farmersrespite_strong_black_tea_ready_1"
+    },
+    "type": "farmersrespite:brewing"
+  },
+  "cooking_compat:thirst_nourished/thirst_nourished_farmersrespite_strong_black_tea_pour_1": {
+    "amount": 250,
+    "container": {
+      "item": "minecraft:glass_bottle"
+    },
+    "fluid": "kubejs:thirst_nourished_farmersrespite_strong_black_tea_ready_1",
+    "output": {
+      "count": 1,
+      "item": "kubejs:thirst_nourished_farmersrespite_strong_black_tea"
+    },
+    "type": "farmersrespite:kettle_pouring"
+  },
+  "cooking_compat:thirst_nourished/thirst_nourished_farmersrespite_strong_gamblers_tea_brew_1": {
+    "base": {
+      "count": 1000,
+      "fluid": "farmersrespite:strong_gamblers_tea"
+    },
+    "brewingtime": 200,
+    "experience": 0.35,
+    "ingredients": [
+      {
+        "item": "festive_delight:cinnamon_powder"
+      }
+    ],
+    "result": {
+      "count": 1000,
+      "fluid": "kubejs:thirst_nourished_farmersrespite_strong_gamblers_tea_ready_1"
+    },
+    "type": "farmersrespite:brewing"
+  },
+  "cooking_compat:thirst_nourished/thirst_nourished_farmersrespite_strong_gamblers_tea_pour_1": {
+    "amount": 250,
+    "container": {
+      "item": "minecraft:glass_bottle"
+    },
+    "fluid": "kubejs:thirst_nourished_farmersrespite_strong_gamblers_tea_ready_1",
+    "output": {
+      "count": 1,
+      "item": "kubejs:thirst_nourished_farmersrespite_strong_gamblers_tea"
+    },
+    "type": "farmersrespite:kettle_pouring"
+  },
+  "cooking_compat:thirst_nourished/thirst_nourished_farmersrespite_strong_green_tea_brew_1": {
+    "base": {
+      "count": 1000,
+      "fluid": "farmersrespite:strong_green_tea"
+    },
+    "brewingtime": 200,
+    "experience": 0.35,
+    "ingredients": [
+      {
+        "item": "festive_delight:cinnamon_powder"
+      }
+    ],
+    "result": {
+      "count": 1000,
+      "fluid": "kubejs:thirst_nourished_farmersrespite_strong_green_tea_ready_1"
+    },
+    "type": "farmersrespite:brewing"
+  },
+  "cooking_compat:thirst_nourished/thirst_nourished_farmersrespite_strong_green_tea_pour_1": {
+    "amount": 250,
+    "container": {
+      "item": "minecraft:glass_bottle"
+    },
+    "fluid": "kubejs:thirst_nourished_farmersrespite_strong_green_tea_ready_1",
+    "output": {
+      "count": 1,
+      "item": "kubejs:thirst_nourished_farmersrespite_strong_green_tea"
+    },
+    "type": "farmersrespite:kettle_pouring"
+  },
+  "cooking_compat:thirst_nourished/thirst_nourished_farmersrespite_strong_melon_juice_brew_1": {
+    "base": {
+      "count": 1000,
+      "fluid": "farmersrespite:strong_melon_juice"
+    },
+    "brewingtime": 200,
+    "experience": 0.35,
+    "ingredients": [
+      {
+        "item": "minecraft:sugar"
+      }
+    ],
+    "result": {
+      "count": 1000,
+      "fluid": "kubejs:thirst_nourished_farmersrespite_strong_melon_juice_ready_1"
+    },
+    "type": "farmersrespite:brewing"
+  },
+  "cooking_compat:thirst_nourished/thirst_nourished_farmersrespite_strong_melon_juice_pour_1": {
+    "amount": 250,
+    "container": {
+      "item": "minecraft:glass_bottle"
+    },
+    "fluid": "kubejs:thirst_nourished_farmersrespite_strong_melon_juice_ready_1",
+    "output": {
+      "count": 1,
+      "item": "kubejs:thirst_nourished_farmersrespite_strong_melon_juice"
+    },
+    "type": "farmersrespite:kettle_pouring"
+  },
+  "cooking_compat:thirst_nourished/thirst_nourished_farmersrespite_strong_purulent_tea_brew_1": {
+    "base": {
+      "count": 1000,
+      "fluid": "farmersrespite:strong_purulent_tea"
+    },
+    "brewingtime": 200,
+    "experience": 0.35,
+    "ingredients": [
+      {
+        "item": "festive_delight:cinnamon_powder"
+      }
+    ],
+    "result": {
+      "count": 1000,
+      "fluid": "kubejs:thirst_nourished_farmersrespite_strong_purulent_tea_ready_1"
+    },
+    "type": "farmersrespite:brewing"
+  },
+  "cooking_compat:thirst_nourished/thirst_nourished_farmersrespite_strong_purulent_tea_pour_1": {
+    "amount": 250,
+    "container": {
+      "item": "minecraft:glass_bottle"
+    },
+    "fluid": "kubejs:thirst_nourished_farmersrespite_strong_purulent_tea_ready_1",
+    "output": {
+      "count": 1,
+      "item": "kubejs:thirst_nourished_farmersrespite_strong_purulent_tea"
+    },
+    "type": "farmersrespite:kettle_pouring"
+  },
+  "cooking_compat:thirst_nourished/thirst_nourished_farmersrespite_strong_rose_hip_tea_brew_1": {
+    "base": {
+      "count": 1000,
+      "fluid": "farmersrespite:strong_rose_hip_tea"
+    },
+    "brewingtime": 200,
+    "experience": 0.35,
+    "ingredients": [
+      {
+        "item": "festive_delight:cinnamon_powder"
+      }
+    ],
+    "result": {
+      "count": 1000,
+      "fluid": "kubejs:thirst_nourished_farmersrespite_strong_rose_hip_tea_ready_1"
+    },
+    "type": "farmersrespite:brewing"
+  },
+  "cooking_compat:thirst_nourished/thirst_nourished_farmersrespite_strong_rose_hip_tea_pour_1": {
+    "amount": 250,
+    "container": {
+      "item": "minecraft:glass_bottle"
+    },
+    "fluid": "kubejs:thirst_nourished_farmersrespite_strong_rose_hip_tea_ready_1",
+    "output": {
+      "count": 1,
+      "item": "kubejs:thirst_nourished_farmersrespite_strong_rose_hip_tea"
+    },
+    "type": "farmersrespite:kettle_pouring"
+  },
+  "cooking_compat:thirst_nourished/thirst_nourished_farmersrespite_strong_yellow_tea_brew_1": {
+    "base": {
+      "count": 1000,
+      "fluid": "farmersrespite:strong_yellow_tea"
+    },
+    "brewingtime": 200,
+    "experience": 0.35,
+    "ingredients": [
+      {
+        "item": "festive_delight:cinnamon_powder"
+      }
+    ],
+    "result": {
+      "count": 1000,
+      "fluid": "kubejs:thirst_nourished_farmersrespite_strong_yellow_tea_ready_1"
+    },
+    "type": "farmersrespite:brewing"
+  },
+  "cooking_compat:thirst_nourished/thirst_nourished_farmersrespite_strong_yellow_tea_pour_1": {
+    "amount": 250,
+    "container": {
+      "item": "minecraft:glass_bottle"
+    },
+    "fluid": "kubejs:thirst_nourished_farmersrespite_strong_yellow_tea_ready_1",
+    "output": {
+      "count": 1,
+      "item": "kubejs:thirst_nourished_farmersrespite_strong_yellow_tea"
+    },
+    "type": "farmersrespite:kettle_pouring"
+  },
+  "cooking_compat:thirst_nourished/thirst_nourished_farmersrespite_yellow_tea_brew_1": {
+    "base": {
+      "count": 1000,
+      "fluid": "farmersrespite:yellow_tea"
+    },
+    "brewingtime": 200,
+    "experience": 0.35,
+    "ingredients": [
+      {
+        "item": "festive_delight:cinnamon_powder"
+      }
+    ],
+    "result": {
+      "count": 1000,
+      "fluid": "kubejs:thirst_nourished_farmersrespite_yellow_tea_ready_1"
+    },
+    "type": "farmersrespite:brewing"
+  },
+  "cooking_compat:thirst_nourished/thirst_nourished_farmersrespite_yellow_tea_pour_1": {
+    "amount": 250,
+    "container": {
+      "item": "minecraft:glass_bottle"
+    },
+    "fluid": "kubejs:thirst_nourished_farmersrespite_yellow_tea_ready_1",
+    "output": {
+      "count": 1,
+      "item": "kubejs:thirst_nourished_farmersrespite_yellow_tea"
+    },
+    "type": "farmersrespite:kettle_pouring"
+  },
+  "cooking_compat:thirst_nourished/thirst_nourished_festive_delight_christmas_tea_brew_1": {
+    "base": {
+      "count": 1000,
+      "fluid": "kubejs:juice_festive_delight_tea_craft_ready"
+    },
+    "brewingtime": 200,
+    "experience": 0.35,
+    "ingredients": [
+      {
+        "item": "festive_delight:cinnamon_powder"
+      }
+    ],
+    "result": {
+      "count": 1000,
+      "fluid": "kubejs:thirst_nourished_festive_delight_christmas_tea_ready_1"
+    },
+    "type": "farmersrespite:brewing"
+  },
+  "cooking_compat:thirst_nourished/thirst_nourished_festive_delight_christmas_tea_pour_1": {
+    "amount": 1000,
+    "container": {
+      "item": "minecraft:glass_bottle"
+    },
+    "fluid": "kubejs:thirst_nourished_festive_delight_christmas_tea_ready_1",
+    "output": {
+      "count": 1,
+      "item": "kubejs:thirst_nourished_festive_delight_christmas_tea"
+    },
+    "type": "farmersrespite:kettle_pouring"
+  },
+  "cooking_compat:thirst_nourished/thirst_nourished_oceanic_delight_nautilus_juice_brew_1": {
+    "base": {
+      "count": 1000,
+      "fluid": "kubejs:juice_oceanic_delight_nautilus_juice_ready"
+    },
+    "brewingtime": 200,
+    "experience": 0.35,
+    "ingredients": [
+      {
+        "item": "minecraft:sugar"
+      }
+    ],
+    "result": {
+      "count": 1000,
+      "fluid": "kubejs:thirst_nourished_oceanic_delight_nautilus_juice_ready_1"
+    },
+    "type": "farmersrespite:brewing"
+  },
+  "cooking_compat:thirst_nourished/thirst_nourished_oceanic_delight_nautilus_juice_pour_1": {
+    "amount": 1000,
+    "container": {
+      "item": "minecraft:nautilus_shell"
+    },
+    "fluid": "kubejs:thirst_nourished_oceanic_delight_nautilus_juice_ready_1",
+    "output": {
+      "count": 1,
+      "item": "kubejs:thirst_nourished_oceanic_delight_nautilus_juice"
+    },
+    "type": "farmersrespite:kettle_pouring"
+  },
+  "cooking_compat:thirst_nourished/thirst_nourished_oceanic_delight_sea_grape_juice_brew_1": {
+    "base": {
+      "count": 1000,
+      "fluid": "kubejs:juice_oceanic_delight_sea_grape_juice_ready"
+    },
+    "brewingtime": 200,
+    "experience": 0.35,
+    "ingredients": [
+      {
+        "item": "minecraft:sugar"
+      }
+    ],
+    "result": {
+      "count": 1000,
+      "fluid": "kubejs:thirst_nourished_oceanic_delight_sea_grape_juice_ready_1"
+    },
+    "type": "farmersrespite:brewing"
+  },
+  "cooking_compat:thirst_nourished/thirst_nourished_oceanic_delight_sea_grape_juice_pour_1": {
+    "amount": 1000,
+    "container": {
+      "item": "minecraft:glass_bottle"
+    },
+    "fluid": "kubejs:thirst_nourished_oceanic_delight_sea_grape_juice_ready_1",
+    "output": {
+      "count": 1,
+      "item": "kubejs:thirst_nourished_oceanic_delight_sea_grape_juice"
+    },
+    "type": "farmersrespite:kettle_pouring"
+  },
+  "cooking_compat:thirst_nourished/thirst_nourished_unusualend_chorus_juice_brew_1": {
+    "base": {
+      "count": 1000,
+      "fluid": "kubejs:juice_unusualend_chorus_juice_farming_delight_ready"
+    },
+    "brewingtime": 200,
+    "conditions": [
+      {
+        "modid": "farmersdelight",
+        "type": "forge:mod_loaded"
+      }
+    ],
+    "experience": 0.35,
+    "ingredients": [
+      {
+        "item": "minecraft:sugar"
+      }
+    ],
+    "result": {
+      "count": 1000,
+      "fluid": "kubejs:thirst_nourished_unusualend_chorus_juice_ready_1"
+    },
+    "type": "farmersrespite:brewing"
+  },
+  "cooking_compat:thirst_nourished/thirst_nourished_unusualend_chorus_juice_brew_2": {
+    "base": {
+      "count": 1000,
+      "fluid": "kubejs:juice_unusualend_chorus_juice_ready"
+    },
+    "brewingtime": 200,
+    "experience": 0.35,
+    "ingredients": [
+      {
+        "item": "minecraft:sugar"
+      }
+    ],
+    "result": {
+      "count": 1000,
+      "fluid": "kubejs:thirst_nourished_unusualend_chorus_juice_ready_2"
+    },
+    "type": "farmersrespite:brewing"
+  },
+  "cooking_compat:thirst_nourished/thirst_nourished_unusualend_chorus_juice_pour_1": {
+    "amount": 1000,
+    "conditions": [
+      {
+        "modid": "farmersdelight",
+        "type": "forge:mod_loaded"
+      }
+    ],
+    "container": {
+      "item": "minecraft:glass_bottle"
+    },
+    "fluid": "kubejs:thirst_nourished_unusualend_chorus_juice_ready_1",
+    "output": {
+      "count": 1,
+      "item": "kubejs:thirst_nourished_unusualend_chorus_juice"
+    },
+    "type": "farmersrespite:kettle_pouring"
+  },
+  "cooking_compat:thirst_nourished/thirst_nourished_unusualend_chorus_juice_pour_2": {
+    "amount": 1000,
+    "container": {
+      "item": "minecraft:glass_bottle"
+    },
+    "fluid": "kubejs:thirst_nourished_unusualend_chorus_juice_ready_2",
+    "output": {
+      "count": 1,
+      "item": "kubejs:thirst_nourished_unusualend_chorus_juice"
+    },
+    "type": "farmersrespite:kettle_pouring"
+  },
+  "cooking_compat:thirst_nourished/thirst_nourished_unusualend_chorus_tea_brew_1": {
+    "base": {
+      "count": 1000,
+      "fluid": "kubejs:juice_unusualend_chorus_tea_farming_delight_ready"
+    },
+    "brewingtime": 200,
+    "conditions": [
+      {
+        "modid": "farmersdelight",
+        "type": "forge:mod_loaded"
+      }
+    ],
+    "experience": 0.35,
+    "ingredients": [
+      {
+        "item": "festive_delight:cinnamon_powder"
+      }
+    ],
+    "result": {
+      "count": 1000,
+      "fluid": "kubejs:thirst_nourished_unusualend_chorus_tea_ready_1"
+    },
+    "type": "farmersrespite:brewing"
+  },
+  "cooking_compat:thirst_nourished/thirst_nourished_unusualend_chorus_tea_brew_2": {
+    "base": {
+      "count": 1000,
+      "fluid": "kubejs:juice_unusualend_chorus_tea_recipe_ready"
+    },
+    "brewingtime": 200,
+    "experience": 0.35,
+    "ingredients": [
+      {
+        "item": "festive_delight:cinnamon_powder"
+      }
+    ],
+    "result": {
+      "count": 1000,
+      "fluid": "kubejs:thirst_nourished_unusualend_chorus_tea_ready_2"
+    },
+    "type": "farmersrespite:brewing"
+  },
+  "cooking_compat:thirst_nourished/thirst_nourished_unusualend_chorus_tea_pour_1": {
+    "amount": 1000,
+    "conditions": [
+      {
+        "modid": "farmersdelight",
+        "type": "forge:mod_loaded"
+      }
+    ],
+    "container": {
+      "item": "minecraft:glass_bottle"
+    },
+    "fluid": "kubejs:thirst_nourished_unusualend_chorus_tea_ready_1",
+    "output": {
+      "count": 1,
+      "item": "kubejs:thirst_nourished_unusualend_chorus_tea"
+    },
+    "type": "farmersrespite:kettle_pouring"
+  },
+  "cooking_compat:thirst_nourished/thirst_nourished_unusualend_chorus_tea_pour_2": {
+    "amount": 1000,
+    "container": {
+      "item": "minecraft:glass_bottle"
+    },
+    "fluid": "kubejs:thirst_nourished_unusualend_chorus_tea_ready_2",
+    "output": {
+      "count": 1,
+      "item": "kubejs:thirst_nourished_unusualend_chorus_tea"
+    },
+    "type": "farmersrespite:kettle_pouring"
+  },
+  "delightful:food/berry_matcha_latte": {
+    "base": {
+      "count": 1000,
+      "fluid": "minecraft:water"
+    },
+    "brewingtime": 200,
+    "conditions": [
+      {
+        "type": "delightful:enabled",
+        "value": "matcha_latte"
+      },
+      {
+        "type": "delightful:enabled",
+        "value": "berry_matcha_latte"
+      },
+      {
+        "tag": "forge:ice_cubes",
+        "type": "forge:tag_empty"
+      }
+    ],
+    "experience": 0,
+    "ingredients": [
+      {
+        "item": "delightful:matcha_latte"
+      },
+      {
+        "tag": "forge:berries"
+      }
+    ],
+    "result": {
+      "count": 1000,
+      "fluid": "kubejs:juice_delightful_food_berry_matcha_latte_stage_1"
+    },
+    "type": "farmersrespite:brewing"
+  },
+  "delightful:food/berry_matcha_latte_neapolitan": {
+    "base": {
+      "count": 1000,
+      "fluid": "minecraft:water"
+    },
+    "brewingtime": 200,
+    "conditions": [
+      {
+        "type": "delightful:enabled",
+        "value": "matcha_latte"
+      },
+      {
+        "type": "delightful:enabled",
+        "value": "berry_matcha_latte"
+      },
+      {
+        "type": "forge:not",
+        "value": {
+          "tag": "forge:ice_cubes",
+          "type": "forge:tag_empty"
+        }
+      }
+    ],
+    "experience": 0,
+    "ingredients": [
+      {
+        "item": "delightful:matcha_latte"
+      },
+      {
+        "tag": "forge:berries"
+      }
+    ],
+    "result": {
+      "count": 1000,
+      "fluid": "kubejs:juice_delightful_food_berry_matcha_latte_neapolitan_stage_1"
+    },
+    "type": "farmersrespite:brewing"
+  },
+  "delightful:food/cooking/matcha_latte": {
+    "base": {
+      "count": 1000,
+      "fluid": "minecraft:water"
+    },
+    "brewingtime": 100,
+    "conditions": [
+      {
+        "type": "delightful:enabled",
+        "value": "matcha_latte"
+      },
+      {
+        "type": "forge:not",
+        "value": {
+          "modid": "farmersrespite",
+          "type": "forge:mod_loaded"
+        }
+      }
+    ],
+    "experience": 0,
+    "ingredients": [
+      {
+        "tag": "forge:milk"
+      },
+      {
+        "item": "minecraft:honey_bottle"
+      }
+    ],
+    "result": {
+      "count": 1000,
+      "fluid": "kubejs:juice_delightful_food_cooking_matcha_latte_stage_1"
+    },
+    "type": "farmersrespite:brewing"
+  },
+  "delightful:food/cooking/nut_butter_bottle_from_salt": {
+    "conditions": [
+      {
+        "type": "delightful:enabled",
+        "value": "nut_butter_bottle"
+      },
+      {
+        "type": "forge:not",
+        "value": {
+          "tag": "forge:nuts",
+          "type": "forge:tag_empty"
+        }
+      },
+      {
+        "type": "forge:not",
+        "value": {
+          "modid": "vintagedelight",
+          "type": "forge:mod_loaded"
+        }
+      },
+      {
+        "item": "mekanism:salt",
+        "type": "forge:item_exists"
+      }
+    ],
+    "container": {
+      "item": "minecraft:glass_bottle"
+    },
+    "cookingtime": 200,
+    "experience": 0.35,
+    "ingredients": [
+      {
+        "tag": "forge:nuts"
+      },
+      {
+        "tag": "forge:nuts"
+      },
+      {
+        "tag": "forge:nuts"
+      },
+      {
+        "item": "minecraft:kelp"
+      },
+      {
+        "item": "mekanism:salt"
+      },
+      {
+        "item": "minecraft:sugar"
+      }
+    ],
+    "result": {
+      "item": "delightful:nut_butter_bottle"
+    },
+    "type": "farmersdelight:cooking"
   },
   "delightful:food/melon_juice_from_mini_melon": {
     "base": {
@@ -1996,6 +4042,32 @@ const COOKING_COMPAT_RECIPES = {
     },
     "type": "farmersrespite:brewing"
   },
+  "mekanismdelight:salted_rice_ball": {
+    "category": "misc",
+    "conditions": [
+      {
+        "item": "mekanismdelight:salted_rice_ball",
+        "type": "forge:item_exists"
+      },
+      {
+        "item": "mekanism:salt",
+        "type": "forge:item_exists"
+      }
+    ],
+    "ingredients": [
+      {
+        "item": "farmersdelight:cooked_rice"
+      },
+      {
+        "item": "mekanism:salt"
+      }
+    ],
+    "result": {
+      "count": 2,
+      "item": "mekanismdelight:salted_rice_ball"
+    },
+    "type": "minecraft:crafting_shapeless"
+  },
   "miners_delight:calamari_roll": {
     "conditions": [
       {
@@ -2295,7 +4367,7 @@ const COOKING_COMPAT_RECIPES = {
     "type": "farmersrespite:brewing"
   }
 }
-const COOKING_COMPAT_REMOVALS = ["create:filling/builders_tea", "delightful:integration/create/filling/azalea_tea", "delightful:integration/create/filling/long_prickly_pear_juice", "delightful:integration/create/filling/prickly_pear_juice", "farmersrespite:filling/black_tea", "farmersrespite:filling/dandelion_tea", "farmersrespite:filling/gamblers_tea", "farmersrespite:filling/green_tea", "farmersrespite:filling/long_black_tea", "farmersrespite:filling/long_dandelion_tea", "farmersrespite:filling/long_gamblers_tea", "farmersrespite:filling/long_green_tea", "farmersrespite:filling/long_purulent_tea", "farmersrespite:filling/long_rose_hip_tea", "farmersrespite:filling/long_yellow_tea", "farmersrespite:filling/melon_juice", "farmersrespite:filling/purulent_tea", "farmersrespite:filling/rose_hip_tea", "farmersrespite:filling/strong_black_tea", "farmersrespite:filling/strong_gamblers_tea", "farmersrespite:filling/strong_green_tea", "farmersrespite:filling/strong_melon_juice", "farmersrespite:filling/strong_purulent_tea", "farmersrespite:filling/strong_rose_hip_tea", "farmersrespite:filling/strong_yellow_tea", "farmersrespite:filling/yellow_tea"]
+const COOKING_COMPAT_REMOVALS = ["create:filling/builders_tea", "delightful:integration/brewinandchewin/pouring/matcha_latte", "delightful:integration/create/filling/azalea_tea", "delightful:integration/create/filling/long_prickly_pear_juice", "delightful:integration/create/filling/matcha_latte", "delightful:integration/create/filling/prickly_pear_juice", "farmersrespite:filling/black_tea", "farmersrespite:filling/dandelion_tea", "farmersrespite:filling/gamblers_tea", "farmersrespite:filling/green_tea", "farmersrespite:filling/long_black_tea", "farmersrespite:filling/long_dandelion_tea", "farmersrespite:filling/long_gamblers_tea", "farmersrespite:filling/long_green_tea", "farmersrespite:filling/long_purulent_tea", "farmersrespite:filling/long_rose_hip_tea", "farmersrespite:filling/long_yellow_tea", "farmersrespite:filling/melon_juice", "farmersrespite:filling/purulent_tea", "farmersrespite:filling/rose_hip_tea", "farmersrespite:filling/strong_black_tea", "farmersrespite:filling/strong_gamblers_tea", "farmersrespite:filling/strong_green_tea", "farmersrespite:filling/strong_melon_juice", "farmersrespite:filling/strong_purulent_tea", "farmersrespite:filling/strong_rose_hip_tea", "farmersrespite:filling/strong_yellow_tea", "farmersrespite:filling/yellow_tea"]
 function cookingMissingIngredient(ingredient) {
   if (Array.isArray(ingredient)) {
     var missing = null

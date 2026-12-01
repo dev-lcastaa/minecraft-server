@@ -1,18 +1,35 @@
 package serverfixes.hydration;
 
+import com.google.gson.Gson;
+import com.google.gson.reflect.TypeToken;
+import java.io.IOException;
+import java.io.InputStreamReader;
+import java.nio.charset.StandardCharsets;
 import java.util.IdentityHashMap;
 import java.util.List;
 import java.util.Map;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.TagKey;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.core.BlockPos;
+import net.minecraft.world.Container;
+import net.minecraft.world.Containers;
 import net.minecraft.world.food.FoodProperties;
+import net.minecraft.world.food.FoodData;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.inventory.AbstractContainerMenu;
+import net.minecraft.world.inventory.ClickType;
+import net.minecraft.world.inventory.FurnaceResultSlot;
+import net.minecraft.world.inventory.Slot;
+import net.minecraft.world.inventory.SmokerMenu;
 import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.entity.SmokerBlockEntity;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.item.crafting.Recipe;
@@ -29,6 +46,7 @@ import umpaz.farmersrespite.common.crafting.KettlePouringRecipe;
 
 public final class Cooking {
     private static final Map<Item, FoodProperties> BALANCED = new IdentityHashMap<>();
+    private static final Map<String, FoodTarget> FOOD_REBALANCE = loadFoodRebalance();
     private static final TagKey<Item> REGULAR = TagKey.m_203882_(Registries.f_256913_, new ResourceLocation("cravings:regular_food"));
     private static final TagKey<Item> BIG = TagKey.m_203882_(Registries.f_256913_, new ResourceLocation("cravings:big_meal"));
     private static final String OWNER = "CookingCompatOwner";
@@ -36,18 +54,101 @@ public final class Cooking {
     private static final String BREW = "CookingCompatBrewCredits";
     private static final String PENDING = "CookingCompatPendingServings";
     private static final String POT = "CookingCompatPotServings";
+    private static final ResourceLocation UNBOTTLED_SMOKE = new ResourceLocation("kubejs", "unbottled_liquid_smoke");
+    private static final ResourceLocation LIQUID_SMOKE = new ResourceLocation("kubejs", "liquid_smoke");
+    private static final ResourceLocation BBQ_FEAST = new ResourceLocation("skillet_compat", "bbq_ribs_feast");
+    private static final int SMOKER_OUTPUT = 2;
+
+    private static final class FoodTarget {
+        String tier;
+        Integer nutrition;
+        Float saturation;
+        Float experience;
+    }
 
     private Cooking() { }
 
+    private static boolean unbottledSmoke(ItemStack stack) {
+        return !stack.m_41619_() && UNBOTTLED_SMOKE.equals(ForgeRegistries.ITEMS.getKey(stack.m_41720_()));
+    }
+
+    public static boolean bottleSmokerOutput(AbstractContainerMenu menu, int slot, ClickType click, Player player) {
+        if (!(menu instanceof SmokerMenu) || slot != SMOKER_OUTPUT) return false;
+        Slot output = menu.m_38853_(slot);
+        if (!unbottledSmoke(output.m_7993_())) return false;
+        if (click != ClickType.PICKUP) return true;
+        ItemStack cursor = menu.m_142621_();
+        if (!cursor.m_150930_(Items.f_42590_)) return true;
+        if (!ForgeRegistries.ITEMS.containsKey(LIQUID_SMOKE))
+            throw new IllegalStateException("Missing bottled Liquid Smoke item");
+        ItemStack filled = new ItemStack(ForgeRegistries.ITEMS.getValue(LIQUID_SMOKE));
+        if (cursor.m_41613_() == 1) {
+            menu.m_142503_(filled);
+        } else {
+            var inventory = player.m_150109_();
+            int destination = inventory.m_36050_(filled);
+            if (destination < 0) destination = inventory.m_36062_();
+            if (destination < 0 || !inventory.m_36040_(destination, filled)) return true;
+            cursor.m_41774_(1);
+        }
+        output.f_40218_.m_7407_(SMOKER_OUTPUT, 1);
+        output.m_6654_();
+        return true;
+    }
+
+    public static boolean canPickUpCookingOutput(boolean allowed, Slot slot) {
+        return allowed && (!(slot instanceof FurnaceResultSlot) || !unbottledSmoke(slot.m_7993_()));
+    }
+
+    public static boolean canExtractCookingOutput(boolean allowed, BlockEntity furnace, int slot, ItemStack stack) {
+        return allowed && (!(furnace instanceof SmokerBlockEntity) || slot != SMOKER_OUTPUT || !unbottledSmoke(stack));
+    }
+
+    public static void dropFurnaceContents(Level level, BlockPos pos, Container furnace) {
+        if (furnace instanceof SmokerBlockEntity && unbottledSmoke(furnace.m_8020_(SMOKER_OUTPUT)))
+            furnace.m_8016_(SMOKER_OUTPUT);
+        Containers.m_19002_(level, pos, furnace);
+    }
+
+    private static Map<String, FoodTarget> loadFoodRebalance() {
+        var stream = Cooking.class.getResourceAsStream("/food_rebalance.json");
+        if (stream == null) throw new IllegalStateException("Missing food rebalance data");
+        try (var reader = new InputStreamReader(stream, StandardCharsets.UTF_8)) {
+            return new Gson().fromJson(reader, new TypeToken<Map<String, FoodTarget>>() {}.getType());
+        } catch (IOException error) {
+            throw new IllegalStateException("Cannot read food rebalance data", error);
+        }
+    }
+
     private static boolean eligible(ItemStack output) {
-        return !output.m_41619_() && (output.m_204117_(REGULAR) || output.m_204117_(BIG));
+        if (output.m_41619_()) return false;
+        if (output.m_204117_(REGULAR) || output.m_204117_(BIG)) return true;
+        if (!(output.m_41720_() instanceof BlockItem blockItem)
+                || !(blockItem.m_40614_() instanceof FeastBlock feast)
+                || !BBQ_FEAST.equals(ForgeRegistries.BLOCKS.getKey(feast))) return false;
+        FoodTarget target = FOOD_REBALANCE.get(foodId(output));
+        return target != null && target.experience != null
+            && target.nutrition != null && target.saturation != null;
+    }
+
+    private static boolean rewardEligible(ItemStack output) {
+        if (output.m_41619_()) return false;
+        String id = foodId(output);
+        return eligible(output) || drink(id);
+    }
+
+    private static String foodId(ItemStack stack) {
+        Item item = stack.m_41720_();
+        if (item instanceof BlockItem blockItem && blockItem.m_40614_() instanceof FeastBlock feast)
+            item = feast.servingItem.get();
+        return String.valueOf(ForgeRegistries.ITEMS.getKey(item));
     }
 
     public static float pointExperience(float original, Recipe<?> recipe, Level level) {
         if (recipe instanceof KettleRecipe brew) {
             for (Recipe<?> candidate : level.m_7465_().m_44051_()) {
                 if (candidate instanceof KettlePouringRecipe pour
-                        && pour.getFluid() == brew.getFluidOut().getFluid() && eligible(pour.getOutput()))
+                        && pour.getFluid() == brew.getFluidOut().getFluid() && rewardEligible(pour.getOutput()))
                     return CookingRules.pointExperience(original, true);
             }
             return original;
@@ -56,7 +157,8 @@ public final class Cooking {
     }
 
     public static boolean drink(String id) {
-        return CookingRules.drink(id);
+        FoodTarget target = FOOD_REBALANCE.get(id);
+        return target != null && "drink".equals(target.tier) || CookingRules.drink(id);
     }
 
     public static float saturation(String id, int nutrition, float original, boolean plated) {
@@ -74,9 +176,26 @@ public final class Cooking {
         String container = remainder == null ? "" : String.valueOf(ForgeRegistries.ITEMS.getKey(remainder));
         boolean plated = container.endsWith(":bowl") || container.endsWith("_bowl")
             || container.endsWith(":plate") || container.endsWith("_plate");
-        FoodProperties balanced = CookingRules.food(original, id, plated);
+        FoodTarget target = FOOD_REBALANCE.get(id);
+        FoodProperties balanced = "minecraft:honey_bottle".equals(id)
+            ? CookingRules.honeyFood(original)
+            : target != null && "drink".equals(target.tier) || CookingRules.drink(id)
+            ? CookingRules.drinkFood(original)
+            : target != null && target.nutrition != null && target.saturation != null
+            && target.nutrition > 0
+            ? CookingRules.rebalancedFood(original, target.nutrition, target.saturation, null)
+            : CookingRules.food(original, id, plated);
+        if (target != null && CookingRules.monsterFood(id, target.tier)) {
+            MobEffect hunger = ForgeRegistries.MOB_EFFECTS.getValue(new ResourceLocation("minecraft:hunger"));
+            if (hunger == null) throw new IllegalStateException("Missing Minecraft Hunger effect");
+            balanced = CookingRules.withHunger(balanced, hunger);
+        }
         BALANCED.put(item, balanced);
         return balanced;
+    }
+
+    public static void cakeBite(FoodData foodData, int nutrition, float saturationModifier) {
+        CookingRules.cakeBite(foodData, nutrition, saturationModifier);
     }
 
     public static void points(Player player, int count, boolean bigMeal) {
@@ -86,8 +205,30 @@ public final class Cooking {
     }
 
     public static void serving(ItemStack stack, Player player, int count) {
-        if (count > 0 && eligible(stack))
-            points(player, count, stack.m_204117_(BIG));
+        if (count <= 0) return;
+        String id = foodId(stack);
+        FoodTarget target = FOOD_REBALANCE.get(id);
+        boolean drink = drink(id);
+        if (!eligible(stack) && !drink) return;
+        int experience = CookingRules.servingExperienceHundredths(
+            target == null ? null : target.experience,
+            stack.m_204117_(BIG), drink);
+        if (experience > 0) points(player, count, experience);
+    }
+
+    public static void skilletServing(ItemStack stack, Player player, int count) {
+        if (stack.m_41619_() || count <= 0 || player == null
+                || player.m_9236_().m_5776_() || player.m_7500_()) return;
+        String id = String.valueOf(ForgeRegistries.ITEMS.getKey(stack.m_41720_()));
+        FoodTarget target = FOOD_REBALANCE.get(id);
+        if (target != null && target.experience != null)
+            points(player, count, Math.round(target.experience * 100));
+    }
+
+    private static void points(Player player, int count, int experienceHundredths) {
+        if (player == null || count <= 0 || player.m_9236_().m_5776_() || player.m_7500_()) return;
+        int reward = CookingRules.claimExperience(player.getPersistentData(), count, experienceHundredths);
+        if (reward > 0) player.m_6756_(reward);
     }
 
     public static void cooked(boolean success, BlockEntity pot, Recipe<?> recipe) {
@@ -122,18 +263,38 @@ public final class Cooking {
         if (player.m_9236_().m_5776_()) return;
         String id = String.valueOf(ForgeRegistries.ITEMS.getKey(stack.m_41720_()));
         if (!drink(id)) return;
-        if (stack.getFoodProperties(player) == null) {
-            player.m_36324_().m_38707_(2, saturation(id, 2, 0, false));
-        }
-        if (id.contains("strong_") || id.contains("honey")) {
-            MobEffect effect = ForgeRegistries.MOB_EFFECTS.getValue(new ResourceLocation("kubejs:liquid_nourishment"));
-            if (effect != null) player.m_7292_(new MobEffectInstance(effect, 12000));
-        }
+        if ("minecraft:honey_bottle".equals(id))
+            player.m_7292_(new MobEffectInstance(requiredEffect("kubejs:thirst"), 900));
+        if (id.startsWith("kubejs:thirst_nourished_"))
+            player.m_7292_(new MobEffectInstance(requiredEffect("kubejs:thirst_nourishment"), 1800));
+        if (isTea(id))
+            player.m_7292_(new MobEffectInstance(requiredEffect("farmersdelight:comfort"), 1200));
     }
 
-    public static float exhaustion(Player player, float amount) {
-        MobEffect effect = ForgeRegistries.MOB_EFFECTS.getValue(new ResourceLocation("kubejs:liquid_nourishment"));
-        return CookingRules.exhaustion(amount, effect != null && player.m_21023_(effect));
+    private static boolean isTea(String id) {
+        String path = id.substring(id.indexOf(':') + 1);
+        return path.contains("tea") || path.contains("matcha_latte");
+    }
+
+    private static MobEffect requiredEffect(String id) {
+        MobEffect effect = ForgeRegistries.MOB_EFFECTS.getValue(new ResourceLocation(id));
+        if (effect == null) throw new IllegalStateException("Missing cooking effect " + id);
+        return effect;
+    }
+
+    public static float thirstExhaustion(Player player, float amount) {
+        return CookingRules.thirstExhaustion(
+            amount, player.m_21023_(requiredEffect("kubejs:thirst_nourishment")));
+    }
+
+    public static float thirstEffectExhaustion(Player player) {
+        MobEffectInstance effect = player.m_21124_(requiredEffect("kubejs:thirst"));
+        return CookingRules.thirstEffectExhaustion(effect == null ? -1 : effect.m_19564_());
+    }
+
+    public static float thirstHungerEffectExhaustion(Player player) {
+        return CookingRules.thirstHungerEffectExhaustion(
+            player.m_21023_(requiredEffect("kubejs:thirst_nourishment")));
     }
 
     public static void skilletOwner(ItemStack remainder, BlockEntity skillet, Player player, int before) {
@@ -146,7 +307,7 @@ public final class Cooking {
     public static void skilletOutput(ItemStack output, BlockEntity skillet) {
         if (!(skillet.m_58904_() instanceof ServerLevel level) || !skillet.getPersistentData().m_128403_(OWNER)) return;
         Player player = level.m_46003_(skillet.getPersistentData().m_128342_(OWNER));
-        serving(output, player, output.m_41613_());
+        skilletServing(output, player, output.m_41613_());
     }
 
     public static void brewed(KettleBlockEntity kettle, boolean success) {
@@ -192,7 +353,8 @@ public final class Cooking {
         Player player = context.m_43723_();
         if (!result.m_19077_() || player == null
                 || before.m_41783_() != null && before.m_41783_().m_128471_(SPENT)) return;
-        if (context.m_43725_().m_8055_(context.m_8083_()).m_60734_() instanceof FeastBlock)
+        Block placed = context.m_43725_().m_8055_(context.m_8083_()).m_60734_();
+        if (placed instanceof FeastBlock && !BBQ_FEAST.equals(ForgeRegistries.BLOCKS.getKey(placed)))
             points(player, 1, true);
     }
 

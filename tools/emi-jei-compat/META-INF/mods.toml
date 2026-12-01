@@ -5,7 +5,7 @@ license="MIT"
 modId="emi_jei_compat"
 version="1.0.0"
 displayName="EMI/JEI Compatibility"
-description="Fixes EMI 1.1.24's JEI bridge against JEI 15.74 (kettle tank tooltip, recipe transfer pages)."
+description="Adds Skillet recipe displays and fixes EMI 1.1.24's JEI bridge against JEI 15.74."
 [[dependencies.emi_jei_compat]]
 modId="emi"
 mandatory=true
@@ -16,5 +16,11 @@ side="CLIENT"
 modId="jei"
 mandatory=true
 versionRange="[15.35,)"
+ordering="AFTER"
+side="CLIENT"
+[[dependencies.emi_jei_compat]]
+modId="skillet_compat"
+mandatory=true
+versionRange="[1.0.0,)"
 ordering="AFTER"
 side="CLIENT"

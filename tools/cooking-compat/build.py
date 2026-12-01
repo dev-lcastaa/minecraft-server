@@ -4,6 +4,7 @@ from copy import deepcopy
 from collections import defaultdict
 import json
 from pathlib import Path
+import tomllib
 from zipfile import ZipFile
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -47,7 +48,35 @@ def ingredients(recipe):
 
 
 def drink_item(item):
-    return "juice" in item or item.split(":")[-1].endswith("_tea")
+    path = item.split(":")[-1]
+    return "juice" in path or path.endswith("_tea") or path in ("matcha_latte", "berry_matcha_latte")
+
+
+def item_models(items):
+    remaining = set(items)
+    models = {}
+    for path in sorted((ROOT / "mods").glob("*.jar")):
+        with ZipFile(path) as jar:
+            for item in tuple(remaining):
+                namespace, name = item.split(":")
+                model_path = f"assets/{namespace}/models/item/{name}.json"
+                try:
+                    model = json.loads(jar.read(model_path))
+                except KeyError:
+                    continue
+                texture = model.get("textures", {}).get("layer0")
+                if texture is None:
+                    raise ValueError(f"Drink item has no layer0 texture: {item}")
+                models[item] = {
+                    "parent": model.get("parent", "minecraft:item/generated"),
+                    "texture": texture,
+                }
+                remaining.remove(item)
+        if not remaining:
+            break
+    if remaining:
+        raise ValueError(f"Drink items have no item model: {sorted(remaining)}")
+    return models
 
 
 def cutting_audit():
@@ -121,6 +150,11 @@ def build():
     juice_items = set()
     monster_items = set()
     items = {}
+    thirst_drink_rows = tomllib.loads(
+        (ROOT / "server-config/config/thirst/item_settings.toml").read_text()
+    )["Drinks"]["drinks"]
+    thirst_drinks = {row[0]: (row[1], row[2]) for row in thirst_drink_rows}
+    variants = []
     native_cutting, known_items, covered_cutting, expand_ingredient = cutting_audit()
     candidate_audit = {}
 
@@ -383,6 +417,71 @@ def build():
         r["output"]["item"] for r in list(originals.values()) + list(replacements.values())
         if r.get("type") == "farmersrespite:kettle_pouring" and isinstance(r.get("output"), dict)
     }
+    pouring_sources = defaultdict(list)
+    for ident, recipe in list(originals.items()) + list(replacements.items()):
+        output = recipe.get("output", {})
+        item = output.get("item") if isinstance(output, dict) else None
+        if (recipe.get("type") != "farmersrespite:kettle_pouring"
+                or item not in juice_items & thirst_drinks.keys()):
+            continue
+        source = {
+            "fluid": recipe["fluid"],
+            "amount": recipe["amount"],
+            "container": deepcopy(recipe.get("container", {"item": "minecraft:glass_bottle"})),
+            "conditions": deepcopy(recipe.get("conditions")),
+        }
+        source_key = json.dumps(source, sort_keys=True)
+        if all(json.dumps(existing, sort_keys=True) != source_key for existing in pouring_sources[item]):
+            pouring_sources[item].append(source)
+
+    variant_models = item_models(juice_items & thirst_drinks.keys())
+    for item in sorted(juice_items & thirst_drinks.keys()):
+        sources = pouring_sources[item]
+        if not sources:
+            raise ValueError(f"Configured tea/juice has no kettle pouring source: {item}")
+        namespace, path = item.split(":")
+        is_tea = "tea" in path or "matcha_latte" in path
+        ingredient = "festive_delight:cinnamon_powder" if is_tea else "minecraft:sugar"
+        verb = "Spiced" if is_tea else "Sweetened"
+        display = f"{verb} {path.replace('_', ' ').title()}"
+        variant_id = "kubejs:thirst_nourished_" + item.replace(":", "_").replace("/", "_")
+        variants.append({
+            "id": variant_id,
+            "base_item": item,
+            "display_name": display,
+            "ingredient": ingredient,
+            "hydration": thirst_drinks[item][0],
+            "quenching": thirst_drinks[item][1],
+            "source_fluids": sorted({source["fluid"] for source in sources}),
+            **variant_models[item],
+        })
+        items[variant_id] = display
+
+        for index, source in enumerate(sorted(sources, key=lambda value: json.dumps(value, sort_keys=True)), 1):
+            stem = variant_id.split(":")[1]
+            fluid = f"kubejs:{stem}_ready_{index}"
+            fluids[fluid] = display + " (Thirst Nourished)"
+            brew = {
+                "type": "farmersrespite:brewing",
+                "base": {"fluid": source["fluid"], "count": 1000},
+                "result": {"fluid": fluid, "count": 1000},
+                "ingredients": [{"item": ingredient}],
+                "brewingtime": 200,
+                "experience": 0.35,
+            }
+            pour = {
+                "type": "farmersrespite:kettle_pouring",
+                "fluid": fluid,
+                "amount": source["amount"],
+                "container": source["container"],
+                "output": {"item": variant_id, "count": 1},
+            }
+            if source["conditions"] is not None:
+                brew["conditions"] = deepcopy(source["conditions"])
+                pour["conditions"] = deepcopy(source["conditions"])
+            add(f"cooking_compat:thirst_nourished/{stem}_brew_{index}", brew)
+            add(f"cooking_compat:thirst_nourished/{stem}_pour_{index}", pour)
+
     for ident, recipe in originals.items():
         outputs = recipe.get("results", []) + [recipe.get("result", {}), recipe.get("output", {})]
         if any(isinstance(o, dict) and o.get("item") in juice_items & kettle_items for o in outputs):
@@ -414,6 +513,28 @@ def build():
             "conditions": [{"type": "forge:not", "value": {"type": "forge:mod_loaded", "modid": "neapolitan"}}],
         })
 
+    salted_rice_ball = deepcopy(originals["mekanismdelight:salted_rice_ball"])
+    salted_rice_ball["ingredients"] = [
+        {"item": "mekanism:salt"} if ingredient == {"tag": "forge:dusts/salt"} else ingredient
+        for ingredient in salted_rice_ball["ingredients"]
+    ]
+    salted_rice_ball.setdefault("conditions", []).append(
+        {"type": "forge:item_exists", "item": "mekanism:salt"})
+    add("mekanismdelight:salted_rice_ball", salted_rice_ball, "MekanismDelight salt rework")
+
+    nut_butter = deepcopy(originals["delightful:food/cooking/nut_butter_bottle_from_salt"])
+    nut_butter["ingredients"] = [
+        {"item": "mekanism:salt"} if ingredient == {"tag": "forge:salt"} else ingredient
+        for ingredient in nut_butter["ingredients"]
+    ]
+    nut_butter["conditions"] = [
+        condition for condition in nut_butter.get("conditions", [])
+        if not (isinstance(condition.get("value"), dict)
+                and condition["value"].get("tag") == "forge:salt")
+    ]
+    nut_butter["conditions"].append({"type": "forge:item_exists", "item": "mekanism:salt"})
+    add("delightful:food/cooking/nut_butter_bottle_from_salt", nut_butter, "Delightful salt rework")
+
     dump(PACK / "pack.mcmeta", {"pack": {"pack_format": 15, "description": "Cross-mod cutting, kettle juices and Ender Monster Pot recipes"}})
     for path in (PACK / "data").glob("*/recipes/**/*.json"):
         parts = path.relative_to(PACK / "data").parts
@@ -441,23 +562,34 @@ def build():
         "})\n"
         "StartupEvents.registry('item', event => {\n"
         "  event.create('kubejs:chorus_pie_filling').displayName('Chorus Pie Filling').texture('endersdelight:item/chorus_pie')\n"
+        "  var drinkAnimation = Java.loadClass('net.minecraft.world.item.UseAnim').DRINK\n"
+        "  " + "\n  ".join(
+            "event.create(" + json.dumps(variant["id"]) + ")"
+            + ".displayName(" + json.dumps(variant["display_name"]) + ")"
+            + ".maxStackSize(16).parentModel(" + json.dumps(variant["parent"]) + ")"
+            + ".texture(" + json.dumps(variant["texture"]) + ").glow(true)"
+            + ".food(food => food.hunger(0).saturation(0).alwaysEdible())"
+            + ".useAnimation(drinkAnimation)"
+            for variant in variants
+        ) + "\n"
         "})\n"
     )
     tooltip = (
         "// Generated by tools/cooking-compat/build.py.\n"
         "ItemEvents.tooltip(event => {\n"
         "  event.add(" + json.dumps(sorted(juice_items)) + ", Text.gray(\"Prepare and bottle in Farmer's Respite's Kettle; follow the recipe's base fluid.\"))\n"
+        "  event.add(" + json.dumps([variant["id"] for variant in variants])
+        + ", Text.aqua('Kettle upgrade: sugar for juice or cinnamon for tea; grants Thirst Nourishment for 1.5 minutes.'))\n"
         "  event.add(" + json.dumps(sorted(monster_items)) + ", Text.darkPurple(\"Prepared in Dungeons Delight's Monster Pot.\"))\n"
-        "  event.add(" + json.dumps(sorted(item for item in monster_items | juice_items if item.startswith("endersdelight:")))
-        + ", Text.darkPurple('Ender food: +2 hunger and increased saturation.'))\n"
         "  event.add('kubejs:chorus_pie_filling', Text.darkPurple('Monster Pot: add two sugar and one pie crust to finish.'))\n"
-        "  event.add(['minecraft:cooked_beef', 'minecraft:bread', 'minecraft:baked_potato'], Text.gray('Simple staple: reduced saturation; plated meals are more filling.'))\n"
-        "  event.add(" + json.dumps(sorted(item for item in known_items if item.startswith("farmersrespite:strong_")))
-        + ", Text.gold('Honey-strengthened: extra saturation and 10 minutes of Liquid Nourishment (75% less exhaustion).'))\n"
+        "  event.add('minecraft:honey_bottle', Text.gold('Restores hunger with 2 saturation; causes Thirst for 45 seconds.'))\n"
+        "  event.add(['minecraft:cooked_beef', 'minecraft:bread', 'minecraft:baked_potato'], Text.gray('Tier 1 staple: 2 hunger and 1.5 saturation.'))\n"
+        "  event.add(" + json.dumps(sorted(item for item in juice_items if "tea" in item or "matcha_latte" in item))
+        + ", Text.gray('Tea: thirst only; grants Comfort for 1 minute.'))\n"
         "  event.add(['doggytalents:rice_bowl', 'doggytalents:natto_rice'], Text.gray('Compatible with Doggy Talents food bowls; feeding returns the bowl.'))\n"
         "  event.add(['abnormals_delight:chocolate_cake_slice', 'abnormals_delight:banana_cake_slice'], Text.gray('Without Neapolitan: combine a cake slice with cocoa or a banana. Full cakes require Neapolitan.'))\n"
-        "  event.add('#cravings:regular_food', Text.gray('Pot/kettle/skillet: successful servings reward 0.35 XP points.'))\n"
-        "  event.add('#cravings:big_meal', Text.gray('Cooking rewards 0.70 XP points per serving or fresh feast placement.'))\n"
+        "  event.add('#cravings:regular_food', Text.gray('Eligible food servings at the skillet, Cooking Pot, Monster Pot and kettle earn tier XP (0.25 to 1.75). Kettle drinks: 0.35 XP per serving.'))\n"
+        "  event.add('#cravings:big_meal', Text.gray('Eligible food servings at the skillet, Cooking Pot, Monster Pot and kettle earn tier XP (0.25 to 1.75). Kettle drinks: 0.70 XP per serving.'))\n"
         "})\n"
     )
     for base in [ROOT / "server-config/kubejs", ROOT / "client-config/kubejs"]:
@@ -469,6 +601,7 @@ def build():
     dump(ROOT / "tools/cooking-compat/manifest.json", {
         "sources": provenance, "removals": sorted(removals),
         "juice_items": sorted(juice_items), "monster_items": sorted(monster_items),
+        "thirst_nourished_variants": variants,
         "conditional_food_limits": {
             "neapolitan:chocolate_cake": "Neapolitan is not installed; registered Abnormals Delight slices have fallback recipes.",
             "neapolitan:banana_cake": "Neapolitan is not installed; registered slices use Alex's Mobs bananas.",
@@ -482,7 +615,8 @@ def build():
             **candidate_audit,
         },
     })
-    print(f"Built {len(replacements)} recipes, {len(fluids)} fluids; {len(juice_items)} juices, {len(monster_items)} Monster Pot foods.")
+    print(f"Built {len(replacements)} recipes, {len(fluids)} fluids; {len(juice_items)} juice/tea drinks, "
+          f"{len(variants)} thirst upgrades, {len(monster_items)} Monster Pot foods.")
 
 
 if __name__ == "__main__":

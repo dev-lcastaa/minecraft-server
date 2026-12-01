@@ -1,0 +1,25 @@
+{
+  "amount": 1000,
+  "conditions": [
+    {
+      "type": "delightful:enabled",
+      "value": "matcha_latte"
+    },
+    {
+      "type": "forge:not",
+      "value": {
+        "modid": "farmersrespite",
+        "type": "forge:mod_loaded"
+      }
+    }
+  ],
+  "container": {
+    "item": "minecraft:glass_bottle"
+  },
+  "fluid": "kubejs:juice_delightful_food_cooking_matcha_latte_ready",
+  "output": {
+    "count": 1,
+    "item": "delightful:matcha_latte"
+  },
+  "type": "farmersrespite:kettle_pouring"
+}

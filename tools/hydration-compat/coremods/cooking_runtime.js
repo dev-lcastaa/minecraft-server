@@ -5,10 +5,14 @@ function initializeCoreMod() {
   var Insn = Java.type('org.objectweb.asm.tree.InsnNode');
   var Var = Java.type('org.objectweb.asm.tree.VarInsnNode');
   var Call = Java.type('org.objectweb.asm.tree.MethodInsnNode');
+  var Ldc = Java.type('org.objectweb.asm.tree.LdcInsnNode');
   var Field = Java.type('org.objectweb.asm.tree.FieldInsnNode');
+  var Jump = Java.type('org.objectweb.asm.tree.JumpInsnNode');
+  var Label = Java.type('org.objectweb.asm.tree.LabelNode');
   var owner = 'serverfixes/hydration/Cooking';
   var stack = 'Lnet/minecraft/world/item/ItemStack;';
   var player = 'Lnet/minecraft/world/entity/player/Player;';
+  var foodData = 'Lnet/minecraft/world/food/FoodData;';
   var blockEntity = 'Lnet/minecraft/world/level/block/entity/BlockEntity;';
   var kettle = 'Lumpaz/farmersrespite/common/block/entity/KettleBlockEntity;';
   var context = 'Lnet/minecraft/world/item/context/BlockPlaceContext;';
@@ -27,6 +31,16 @@ function initializeCoreMod() {
     if (!count) throw new Error('Cooking hook has no returns: ' + method.name);
     return method;
   }
+  function replaceCall(method, cls, name, desc, replacement) {
+    var nodes = method.instructions.toArray(), count = 0;
+    for (var i = 0; i < nodes.length; i++) {
+      if (!(nodes[i] instanceof Call) || nodes[i].owner !== cls
+          || nodes[i].name !== ASM.mapMethod(name) || nodes[i].desc !== desc) continue;
+      method.instructions.set(nodes[i], replacement()); count++;
+    }
+    if (count !== 1) throw new Error('Cooking call changed: ' + method.name + '/' + name + ': ' + count);
+    return method;
+  }
   function afterCall(method, name, patcher) {
     var nodes = method.instructions.toArray(), count = 0;
     for (var i = 0; i < nodes.length; i++) {
@@ -36,7 +50,49 @@ function initializeCoreMod() {
     if (count !== 1) throw new Error('Cooking call changed: ' + method.name + '/' + name + ': ' + count);
     return method;
   }
+  function replaceFloat(method, value, patcher) {
+    var nodes = method.instructions.toArray(), count = 0;
+    for (var i = 0; i < nodes.length; i++) {
+      if (!(nodes[i] instanceof Ldc) || Math.abs(nodes[i].cst.floatValue() - value) > 0.000001) continue;
+      method.instructions.insertBefore(nodes[i], patcher());
+      method.instructions.remove(nodes[i]);
+      count++;
+    }
+    if (count !== 1) throw new Error('Cooking float constant changed: ' + method.name + '/' + value + ': ' + count);
+    return method;
+  }
   var hooks = {};
+  hooks.cooking_smoker_bottle = target('net.minecraft.world.inventory.AbstractContainerMenu', 'm_150430_',
+    '(IILnet/minecraft/world/inventory/ClickType;' + player + ')V', function(m) {
+      var vanilla = new Label(), p = new List();
+      p.add(new Var(O.ALOAD, 0)); p.add(new Var(O.ILOAD, 1));
+      p.add(new Var(O.ALOAD, 3)); p.add(new Var(O.ALOAD, 4));
+      p.add(helper('bottleSmokerOutput', '(Lnet/minecraft/world/inventory/AbstractContainerMenu;ILnet/minecraft/world/inventory/ClickType;' + player + ')Z'));
+      p.add(new Jump(O.IFEQ, vanilla)); p.add(new Insn(O.RETURN)); p.add(vanilla);
+      m.instructions.insert(p); return m;
+    });
+  hooks.cooking_smoker_pickup = target('net.minecraft.world.inventory.Slot', 'm_8010_',
+    '(' + player + ')Z', function(m) {
+      return returns(m, O.IRETURN, function() {
+        var p = new List(); p.add(new Var(O.ALOAD, 0));
+        p.add(helper('canPickUpCookingOutput', '(ZLnet/minecraft/world/inventory/Slot;)Z')); return p;
+      });
+    });
+  hooks.cooking_smoker_automation = target('net.minecraft.world.level.block.entity.AbstractFurnaceBlockEntity', 'm_7155_',
+    '(I' + stack + 'Lnet/minecraft/core/Direction;)Z', function(m) {
+      return returns(m, O.IRETURN, function() {
+        var p = new List(); p.add(new Var(O.ALOAD, 0)); p.add(new Var(O.ILOAD, 1)); p.add(new Var(O.ALOAD, 2));
+        p.add(helper('canExtractCookingOutput', '(Z' + blockEntity + 'I' + stack + ')Z')); return p;
+      });
+    });
+  hooks.cooking_smoker_break = target('net.minecraft.world.level.block.AbstractFurnaceBlock', 'm_6810_',
+    '(Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/level/Level;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;Z)V',
+    function(m) {
+      var desc = '(Lnet/minecraft/world/level/Level;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/Container;)V';
+      return replaceCall(m, 'net/minecraft/world/Containers', 'm_19002_', desc, function() {
+        return helper('dropFurnaceContents', desc);
+      });
+    });
   hooks.cooking_food = target('net.minecraft.world.item.Item', 'm_41473_', '()Lnet/minecraft/world/food/FoodProperties;', function(m) {
     return returns(m, O.ARETURN, function() {
       var p = new List(); p.add(new Var(O.ALOAD, 0));
@@ -44,22 +100,27 @@ function initializeCoreMod() {
       return p;
     });
   });
-  hooks.cooking_exhaustion = target('net.minecraft.world.entity.player.Player', 'm_36399_', '(F)V', function(m) {
-    var p = new List(); p.add(new Var(O.ALOAD, 0)); p.add(new Var(O.FLOAD, 1));
-    p.add(helper('exhaustion', '(' + player + 'F)F')); p.add(new Var(O.FSTORE, 1));
-    m.instructions.insert(p); return m;
-  });
-  // Natural healing adds exhaustion directly to FoodData, bypassing Player.
-  hooks.cooking_regen_exhaustion = target('net.minecraft.world.food.FoodData', 'm_38710_', '(' + player + ')V', function(m) {
-    var nodes = m.instructions.toArray(), count = 0;
-    for (var i = 0; i < nodes.length; i++) {
-      if (!(nodes[i] instanceof Call) || nodes[i].name !== ASM.mapMethod('m_38703_')) continue;
-      var p = new List(); p.add(new Var(O.ALOAD, 1)); p.add(new Insn(O.SWAP));
-      p.add(helper('exhaustion', '(' + player + 'F)F')); m.instructions.insertBefore(nodes[i], p); count++;
-    }
-    if (count !== 2) throw new Error('Cooking natural healing changed: ' + count);
-    return m;
-  });
+  hooks.cooking_thirst_exhaustion = target('dev.ghen.thirst.content.thirst.PlayerThirst',
+    'addExhaustion', '(' + player + 'F)V', function(m) {
+      var p = new List(); p.add(new Var(O.ALOAD, 1)); p.add(new Var(O.FLOAD, 2));
+      p.add(helper('thirstExhaustion', '(' + player + 'F)F')); p.add(new Var(O.FSTORE, 2));
+      m.instructions.insert(p); return m;
+    });
+  hooks.cooking_thirst_tick = target('dev.ghen.thirst.content.thirst.PlayerThirst',
+    'tick', '(' + player + ')V', function(m) {
+      replaceFloat(m, 0.005, function() {
+        var p = new List(); p.add(new Var(O.ALOAD, 1));
+        p.add(helper('thirstHungerEffectExhaustion', '(' + player + ')F'));
+        return p;
+      });
+      return afterCall(m, 'updateExhaustion', function() {
+        var p = new List(); p.add(new Var(O.ALOAD, 0)); p.add(new Var(O.ALOAD, 1));
+        p.add(new Var(O.ALOAD, 1)); p.add(helper('thirstEffectExhaustion', '(' + player + ')F'));
+        p.add(new Call(O.INVOKEVIRTUAL, 'dev/ghen/thirst/content/thirst/PlayerThirst',
+          'addExhaustion', '(' + player + 'F)V', false));
+        return p;
+      });
+    });
   hooks.cooking_pot_hand = target('vectorwing.farmersdelight.common.block.CookingPotBlock', 'm_6227_',
     '(Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/level/Level;Lnet/minecraft/core/BlockPos;' + player + 'Lnet/minecraft/world/InteractionHand;Lnet/minecraft/world/phys/BlockHitResult;)' + result,
     function(m) {
@@ -67,6 +128,13 @@ function initializeCoreMod() {
         var p = new List(); p.add(new Insn(O.DUP)); p.add(new Var(O.ALOAD, 8));
         p.add(new Var(O.ALOAD, 4)); p.add(new Insn(O.ICONST_1));
         p.add(helper('potServing', '(' + stack + blockEntity + player + 'I)V')); return p;
+      });
+    });
+  hooks.cooking_cake_bite = target('net.minecraft.world.level.block.CakeBlock', 'm_51185_',
+    '(Lnet/minecraft/world/level/LevelAccessor;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;' + player + ')Lnet/minecraft/world/InteractionResult;',
+    function(m) {
+      return replaceCall(m, 'net/minecraft/world/food/FoodData', 'm_38707_', '(IF)V', function() {
+        return helper('cakeBite', '(' + foodData + 'IF)V');
       });
     });
   hooks.cooking_pot_slot = target('vectorwing.farmersdelight.common.block.entity.container.CookingPotResultSlot',
@@ -103,7 +171,7 @@ function initializeCoreMod() {
     function(m) {
       return afterCall(m, 'm_5874_', function() {
         var p = new List(); p.add(new Insn(O.DUP)); p.add(new Var(O.ALOAD, 1)); p.add(new Insn(O.ICONST_1));
-        p.add(helper('serving', '(' + stack + player + 'I)V')); return p;
+        p.add(helper('skilletServing', '(' + stack + player + 'I)V')); return p;
       });
     });
   hooks.cooking_kettle_brew = target('umpaz.farmersrespite.common.block.entity.KettleBlockEntity',

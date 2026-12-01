@@ -158,5 +158,19 @@ events.recipes({forEachRecipe: (filter, callback) => callback({
 })});
 assert.equal(serializedStack.result.tag.Purity, 3);
 assert.equal(serializedStack.result.tag.display.Name, 'Old tag');
+
+vm.runInContext(fs.readFileSync(root + '/server-config/kubejs/server_scripts/bbq_ingredients.js', 'utf8'), sandbox);
+const bbqRecipes = {};
+events.recipes({custom: json => ({id: id => {bbqRecipes[id] = structuredClone(json);}})});
+const smokeRecipe = bbqRecipes['kubejs:unbottled_liquid_smoke'];
+assert.equal(smokeRecipe.type, 'minecraft:smoking');
+assert.deepEqual(smokeRecipe.ingredient, {tag: 'minecraft:planks'});
+assert.equal(smokeRecipe.result, 'kubejs:unbottled_liquid_smoke');
+const sauceRecipe = bbqRecipes['kubejs:bbq_sauce'];
+assert.equal(sauceRecipe.type, 'farmersdelight:cooking');
+assert.deepEqual(sauceRecipe.ingredients.map(ingredient => ingredient.item).sort(),
+  ['kubejs:liquid_smoke', 'mekanism:salt', 'minecraft:honey_bottle', 'minecraft:sugar']);
+assert.deepEqual(sauceRecipe.result, {item: 'kubejs:bbq_sauce', count: 3});
+assert.deepEqual(sauceRecipe.container, {item: 'minecraft:glass_bottle'});
 assert.equal(serializedStack.result.Count, 1);
 console.log('Hydration recipe, effects, container, brewing and bowl fixtures passed');

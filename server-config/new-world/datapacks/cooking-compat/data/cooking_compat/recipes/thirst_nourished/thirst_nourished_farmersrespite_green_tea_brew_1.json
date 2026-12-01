@@ -1,0 +1,18 @@
+{
+  "base": {
+    "count": 1000,
+    "fluid": "farmersrespite:green_tea"
+  },
+  "brewingtime": 200,
+  "experience": 0.35,
+  "ingredients": [
+    {
+      "item": "festive_delight:cinnamon_powder"
+    }
+  ],
+  "result": {
+    "count": 1000,
+    "fluid": "kubejs:thirst_nourished_farmersrespite_green_tea_ready_1"
+  },
+  "type": "farmersrespite:brewing"
+}

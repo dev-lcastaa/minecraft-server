@@ -1,0 +1,12 @@
+{
+  "amount": 1000,
+  "container": {
+    "item": "minecraft:nautilus_shell"
+  },
+  "fluid": "kubejs:thirst_nourished_oceanic_delight_nautilus_juice_ready_1",
+  "output": {
+    "count": 1,
+    "item": "kubejs:thirst_nourished_oceanic_delight_nautilus_juice"
+  },
+  "type": "farmersrespite:kettle_pouring"
+}

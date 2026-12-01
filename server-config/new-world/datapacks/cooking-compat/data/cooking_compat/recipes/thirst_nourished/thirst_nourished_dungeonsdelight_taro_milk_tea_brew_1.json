@@ -1,0 +1,18 @@
+{
+  "base": {
+    "count": 1000,
+    "fluid": "kubejs:juice_dungeonsdelight_monster_cooking_drinks_taro_milk_tea_ready"
+  },
+  "brewingtime": 200,
+  "experience": 0.35,
+  "ingredients": [
+    {
+      "item": "festive_delight:cinnamon_powder"
+    }
+  ],
+  "result": {
+    "count": 1000,
+    "fluid": "kubejs:thirst_nourished_dungeonsdelight_taro_milk_tea_ready_1"
+  },
+  "type": "farmersrespite:brewing"
+}

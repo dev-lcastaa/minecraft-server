@@ -179,7 +179,9 @@ class ConfigOverridesTest(unittest.TestCase):
         config = load(SERVER, "thirst/item_settings.toml")
         drinks = config["Drinks"]["drinks"]
         foods = config["Foods"]["foods"]
-        self.assertEqual(len(drinks), 103)
+        manifest = json.loads((ROOT / "tools/cooking-compat/manifest.json").read_text())
+        variants = manifest["thirst_nourished_variants"]
+        self.assertEqual(len(drinks), 102 + len(variants))
         self.assertEqual(len(foods), 176)
         self.assertEqual(
             len({row[0] for row in drinks + foods}), len(drinks) + len(foods)
@@ -197,6 +199,10 @@ class ConfigOverridesTest(unittest.TestCase):
                 self.assertGreater(quenching, 0)
                 self.assertLessEqual(quenching, 22)
         values = {row[0]: row[1:] for row in drinks}
+        self.assertNotIn("minecraft:honey_bottle", values)
+        for variant in variants:
+            self.assertEqual(values[variant["id"]],
+                             [variant["hydration"], variant["quenching"]])
         self.assertEqual(values["farmersrespite:strong_coffee"], [6, 11])
         self.assertNotIn("farmersrespite:stong_coffee", values)
         self.assertNotIn("farmersrespite:strong_dandelion_tea", values)
@@ -286,6 +292,12 @@ class ConfigOverridesTest(unittest.TestCase):
             for row in config[group][key]
         }
         models = mod_item_models()
+        variants = {
+            variant["id"]: variant for variant in json.loads(
+                (ROOT / "tools/cooking-compat/manifest.json").read_text()
+            )["thirst_nourished_variants"]
+        }
+        startup = (ROOT / "server-config/kubejs/startup_scripts/cooking_compat.js").read_text()
         soup_namespaces = {
             "miners_delight", "mynethersdelight", "delightful",
             "alexsdelight", "alexscaves", "endersdelight", "unusualend",
@@ -301,6 +313,11 @@ class ConfigOverridesTest(unittest.TestCase):
         for item in configured:
             if not item.startswith("minecraft:"):
                 with self.subTest(item=item):
+                    if item in variants:
+                        self.assertIn(item, startup)
+                        self.assertIn(variants[item]["texture"], startup)
+                        self.assertIn(variants[item]["parent"], startup)
+                        continue
                     self.assertIn(item, models | downloaded_items)
         for item in models:
             namespace, name = item.split(":")

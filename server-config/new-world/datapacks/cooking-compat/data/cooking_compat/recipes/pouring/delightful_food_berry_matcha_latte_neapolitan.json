@@ -1,0 +1,29 @@
+{
+  "amount": 1000,
+  "conditions": [
+    {
+      "type": "delightful:enabled",
+      "value": "matcha_latte"
+    },
+    {
+      "type": "delightful:enabled",
+      "value": "berry_matcha_latte"
+    },
+    {
+      "type": "forge:not",
+      "value": {
+        "tag": "forge:ice_cubes",
+        "type": "forge:tag_empty"
+      }
+    }
+  ],
+  "container": {
+    "item": "minecraft:glass_bottle"
+  },
+  "fluid": "kubejs:juice_delightful_food_berry_matcha_latte_neapolitan_ready",
+  "output": {
+    "count": 1,
+    "item": "delightful:berry_matcha_latte"
+  },
+  "type": "farmersrespite:kettle_pouring"
+}

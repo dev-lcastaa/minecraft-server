@@ -1,0 +1,18 @@
+{
+  "base": {
+    "count": 1000,
+    "fluid": "kubejs:juice_oceanic_delight_nautilus_juice_ready"
+  },
+  "brewingtime": 200,
+  "experience": 0.35,
+  "ingredients": [
+    {
+      "item": "minecraft:sugar"
+    }
+  ],
+  "result": {
+    "count": 1000,
+    "fluid": "kubejs:thirst_nourished_oceanic_delight_nautilus_juice_ready_1"
+  },
+  "type": "farmersrespite:brewing"
+}

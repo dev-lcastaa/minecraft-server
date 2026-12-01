@@ -1,0 +1,22 @@
+{
+  "amount": 1000,
+  "conditions": [
+    {
+      "type": "delightful:enabled",
+      "value": "prickly_pear_juice"
+    },
+    {
+      "item": "ecologics:cooked_prickly_pear",
+      "type": "forge:item_exists"
+    }
+  ],
+  "container": {
+    "item": "minecraft:glass_bottle"
+  },
+  "fluid": "kubejs:thirst_nourished_delightful_prickly_pear_juice_ready_1",
+  "output": {
+    "count": 1,
+    "item": "kubejs:thirst_nourished_delightful_prickly_pear_juice"
+  },
+  "type": "farmersrespite:kettle_pouring"
+}

@@ -1,0 +1,26 @@
+{
+  "category": "misc",
+  "conditions": [
+    {
+      "item": "mekanismdelight:salted_rice_ball",
+      "type": "forge:item_exists"
+    },
+    {
+      "item": "mekanism:salt",
+      "type": "forge:item_exists"
+    }
+  ],
+  "ingredients": [
+    {
+      "item": "farmersdelight:cooked_rice"
+    },
+    {
+      "item": "mekanism:salt"
+    }
+  ],
+  "result": {
+    "count": 2,
+    "item": "mekanismdelight:salted_rice_ball"
+  },
+  "type": "minecraft:crafting_shapeless"
+}

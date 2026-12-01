@@ -1,0 +1,55 @@
+{
+  "conditions": [
+    {
+      "type": "delightful:enabled",
+      "value": "nut_butter_bottle"
+    },
+    {
+      "type": "forge:not",
+      "value": {
+        "tag": "forge:nuts",
+        "type": "forge:tag_empty"
+      }
+    },
+    {
+      "type": "forge:not",
+      "value": {
+        "modid": "vintagedelight",
+        "type": "forge:mod_loaded"
+      }
+    },
+    {
+      "item": "mekanism:salt",
+      "type": "forge:item_exists"
+    }
+  ],
+  "container": {
+    "item": "minecraft:glass_bottle"
+  },
+  "cookingtime": 200,
+  "experience": 0.35,
+  "ingredients": [
+    {
+      "tag": "forge:nuts"
+    },
+    {
+      "tag": "forge:nuts"
+    },
+    {
+      "tag": "forge:nuts"
+    },
+    {
+      "item": "minecraft:kelp"
+    },
+    {
+      "item": "mekanism:salt"
+    },
+    {
+      "item": "minecraft:sugar"
+    }
+  ],
+  "result": {
+    "item": "delightful:nut_butter_bottle"
+  },
+  "type": "farmersdelight:cooking"
+}

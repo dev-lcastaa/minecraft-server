@@ -20,7 +20,9 @@ class HydrationCompatTest(unittest.TestCase):
         module = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(module)
         report = module.audit()
-        self.assertEqual(report["configured_drink_ids"], 103)
+        config = tomllib.loads((ROOT / "server-config/config/thirst/item_settings.toml").read_text())
+        self.assertEqual(report["configured_drink_ids"], len(config["Drinks"]["drinks"]))
+        self.assertNotIn("minecraft:honey_bottle", {row[0] for row in config["Drinks"]["drinks"]})
         self.assertEqual(report["unsupported_output_shapes"], [])
         self.assertEqual(report["drink_ids_with_declared_recipes"], report["drink_ids_with_supported_output_shapes"])
         self.assertGreater(report["conditional_drink_ids"], 10)
@@ -32,6 +34,48 @@ class HydrationCompatTest(unittest.TestCase):
                         for folder in ("META-INF", "coremods")
                         for path in (SOURCE / folder).rglob("*") if path.is_file()}
             expected["pack.mcmeta"] = (SOURCE / "pack.mcmeta").read_bytes()
+            catalog = json.loads((ROOT / "tools/food-catalog/catalog.json").read_text())
+            expected_food = {
+                item["id"]: {
+                    "tier": item["tier"],
+                    "nutrition": item["target_nutrition"],
+                    "saturation": item["target_saturation"],
+                    "experience": item["experience_per_cook"],
+                }
+                for item in catalog["items"]
+                if item["experience_per_cook"] is not None or item["tier"] == "drink"
+            }
+            expected_food.update({
+                "kubejs:chicken_alfredo": {
+                    "tier": "tier_4", "nutrition": 10, "saturation": 14.0, "experience": 1.75,
+                },
+                "skillet_compat:bbq_ribs_serving": {
+                    "tier": "tier_4", "nutrition": 10, "saturation": 14.0, "experience": 1.75,
+                },
+            })
+            for item_id, _, _ in tomllib.loads(
+                    (ROOT / "server-config/config/thirst/item_settings.toml").read_text()
+            )["Drinks"]["drinks"]:
+                expected_food.setdefault(item_id, {
+                    "tier": "drink", "nutrition": None, "saturation": None, "experience": None,
+                })
+            expected["food_rebalance.json"] = json.dumps(expected_food, sort_keys=True).encode()
+            packaged_food = json.loads(jar.read("food_rebalance.json"))
+            drink_ids = {item["id"] for item in catalog["items"] if item["tier"] == "drink"}
+            configured_drinks = {
+                item_id for item_id, _, _ in tomllib.loads(
+                    (ROOT / "server-config/config/thirst/item_settings.toml").read_text()
+                )["Drinks"]["drinks"]
+            }
+            excluded_ids = {item["id"] for item in catalog["items"] if item["tier"] == "excluded"}
+            self.assertTrue(drink_ids)
+            self.assertTrue(drink_ids.union(configured_drinks).issubset(packaged_food))
+            self.assertTrue(all(packaged_food[item_id]["tier"] == "drink"
+                                and packaged_food[item_id]["nutrition"] is None
+                                and packaged_food[item_id]["saturation"] is None
+                                and packaged_food[item_id]["experience"] is None
+                                for item_id in drink_ids.union(configured_drinks)))
+            self.assertFalse(excluded_ids.intersection(packaged_food))
             datapack = ROOT / "server-config/new-world/datapacks/water-compat"
             expected.update({path.relative_to(datapack).as_posix(): path.read_bytes()
                              for path in (datapack / "data").rglob("*") if path.is_file()})
@@ -44,11 +88,27 @@ class HydrationCompatTest(unittest.TestCase):
             self.assertEqual(metadata["modLoader"], "lowcodefml")
             respite = next(d for d in metadata["dependencies"]["hydration_compat"] if d["modId"] == "farmersrespite")
             self.assertEqual(respite["versionRange"], "[1.20.1-2.1,1.20.1-2.2)")
-        for name in ("startup_scripts/hydration_hooks.js", "server_scripts/hydration_recipes.js"):
+        for name in ("startup_scripts/hydration_hooks.js", "server_scripts/hydration_recipes.js",
+                     "startup_scripts/bbq_ingredients.js", "server_scripts/bbq_ingredients.js",
+                     "startup_scripts/phase_six_foods.js", "server_scripts/phase_six_foods.js"):
             self.assertEqual((ROOT / "server-config/kubejs" / name).read_bytes(),
                              (ROOT / "client-config/kubejs" / name).read_bytes())
         self.assertEqual((ROOT / "server-config/kubejs/startup_scripts/cooking_rewards.js").read_bytes(),
                          (ROOT / "client-config/kubejs/startup_scripts/cooking_rewards.js").read_bytes())
+        rewards = (ROOT / "server-config/kubejs/startup_scripts/cooking_rewards.js").read_text()
+        self.assertIn("kubejs:thirst", rewards)
+        self.assertIn("kubejs:thirst_nourishment", rewards)
+        self.assertNotIn("liquid_nourishment", rewards)
+        for name in ("thirst.png", "thirst_nourishment.png"):
+            icon = ROOT / "client-config/kubejs/assets/kubejs/textures/mob_effect" / name
+            data = icon.read_bytes()
+            self.assertEqual(data[:8], b"\x89PNG\r\n\x1a\n")
+            self.assertEqual((int.from_bytes(data[16:20], "big"), int.from_bytes(data[20:24], "big")), (18, 18))
+        for name in ("unbottled_liquid_smoke.png", "liquid_smoke.png", "bbq_sauce.png", "chicken_alfredo.png"):
+            texture = ROOT / "client-config/kubejs/assets/kubejs/textures/item" / name
+            data = texture.read_bytes()
+            self.assertEqual(data[:8], b"\x89PNG\r\n\x1a\n")
+            self.assertEqual((int.from_bytes(data[16:20], "big"), int.from_bytes(data[20:24], "big")), (16, 16))
 
     def test_purification_conserves_containers_and_fluid(self):
         recipes = ROOT / "server-config/new-world/datapacks/water-compat/data/water_compat/recipes"
@@ -128,8 +188,9 @@ class KettleBoilTest {{ public static void main(String[] a) {{
         self.assertIn("hydration_create: installed bytecode verified", result.stdout)
         for key in ("kettle_pour_use", "kettle_boil", "skillet_block", "skillet_item"):
             self.assertIn(f"hydration_{key}: installed bytecode verified", result.stdout)
-        for key in ("food", "exhaustion", "regen_exhaustion", "pot_hand", "pot_slot", "skillet_owner", "skillet_output",
+        for key in ("food", "cake_bite", "pot_hand", "pot_slot", "skillet_owner", "skillet_output",
                     "skillet_hand", "kettle_brew", "kettle_hand", "kettle_pour_credit", "kettle_slot", "feast_place", "feast_drops",
+                    "thirst_exhaustion", "thirst_tick", "smoker_bottle", "smoker_pickup", "smoker_automation", "smoker_break",
                     "pot_points", "kettle_points", "monster_hand", "monster_slot", "monster_points",
                     "pot_credit", "monster_credit", "pot_save_credit", "monster_save_credit"):
             self.assertIn(f"cooking_{key}: installed bytecode verified", result.stdout)

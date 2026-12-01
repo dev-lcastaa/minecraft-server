@@ -2,6 +2,8 @@ package serverfixes.hydration;
 
 import net.minecraft.world.food.FoodProperties;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.world.effect.MobEffect;
+import net.minecraft.world.effect.MobEffectInstance;
 
 public final class CookingRules {
     private CookingRules() { }
@@ -9,31 +11,78 @@ public final class CookingRules {
     public static boolean drink(String id) {
         String name = id.substring(id.indexOf(':') + 1);
         return name.contains("juice") || name.endsWith("_tea") || name.contains("cider")
-            || name.contains("coffee") || name.contains("hot_cocoa") || name.equals("honey_bottle");
+            || name.contains("coffee") || name.contains("hot_cocoa") || name.contains("matcha_latte")
+            || name.equals("honey_bottle") || name.startsWith("thirst_nourished_");
+    }
+
+    public static boolean monsterFood(String id, String tier) {
+        return id.startsWith("dungeonsdelight:") && tier != null && tier.startsWith("tier_") && !drink(id);
     }
 
     public static float saturation(String id, int nutrition, float original, boolean plated) {
+        if (drink(id)) return 0;
         if (id.equals("minecraft:cooked_beef") || id.equals("minecraft:bread")
                 || id.equals("minecraft:baked_potato")) return 0.2F;
         if (id.startsWith("endersdelight:")) return Math.max(original + 0.4F, 1.2F);
-        if (drink(id)) return Math.max(original, id.contains("strong_") || id.contains("honey") ? 2.0F : 1.25F);
         return plated && nutrition > 0 ? Math.max(original + 0.25F, 1.0F) : original;
     }
 
     public static int nutrition(String id, int original) {
+        if (drink(id)) return 0;
         if (id.startsWith("endersdelight:")) return original + 2;
-        return drink(id) ? Math.max(original, 2) : original;
+        return original;
     }
 
     public static FoodProperties food(FoodProperties original, String id, boolean plated) {
+        if (id.equals("minecraft:honey_bottle")) return honeyFood(original);
+        if (drink(id)) return drinkFood(original);
         int nutrition = nutrition(id, original.m_38744_());
         float saturation = saturation(id, nutrition, original.m_38745_(), plated);
         if (nutrition == original.m_38744_() && saturation == original.m_38745_()) return original;
+        return build(original, nutrition, saturation, null);
+    }
+
+    public static FoodProperties drinkFood(FoodProperties original) {
+        if (original == null) return null;
+        return build(original, 0, 0, null);
+    }
+
+    public static FoodProperties honeyFood(FoodProperties original) {
+        if (original == null) return null;
+        int nutrition = original.m_38744_();
+        if (nutrition <= 0) throw new IllegalArgumentException("Honey bottle must restore hunger");
+        return build(original, nutrition, 1.0F / nutrition, null);
+    }
+
+    public static FoodProperties rebalancedFood(FoodProperties original, int nutrition,
+                                                 float effectiveSaturation, MobEffect hunger) {
+        float saturationModifier = effectiveSaturation / nutrition;
+        if (nutrition == original.m_38744_() && saturationModifier == original.m_38745_()
+                && hunger == null) return original;
+        return build(original, nutrition, saturationModifier,
+            hunger == null ? null : new MobEffectInstance(hunger, 600));
+    }
+
+    public static FoodProperties withHunger(FoodProperties original, MobEffect hunger) {
+        if (hunger == null || original.m_38749_().stream()
+                .anyMatch(pair -> pair.getFirst().m_19544_() == hunger)) return original;
+        return build(original, original.m_38744_(), original.m_38745_(),
+            new MobEffectInstance(hunger, 600));
+    }
+
+    public static void cakeBite(net.minecraft.world.food.FoodData foodData, int nutrition,
+                                float saturationModifier) {
+        foodData.m_38707_(2, 0.75F);
+    }
+
+    private static FoodProperties build(FoodProperties original, int nutrition, float saturation,
+                                        MobEffectInstance addedEffect) {
         FoodProperties.Builder builder = new FoodProperties.Builder().m_38760_(nutrition).m_38758_(saturation);
         if (original.m_38746_()) builder.m_38757_();
         if (original.m_38747_()) builder.m_38765_();
         if (original.m_38748_()) builder.m_38766_();
         original.m_38749_().forEach(pair -> builder.m_38762_(pair.getFirst(), pair.getSecond()));
+        if (addedEffect != null) builder.m_38762_(addedEffect, 0.8F);
         return builder.m_38767_();
     }
 
@@ -57,13 +106,31 @@ public final class CookingRules {
     }
 
     public static int claimExperience(CompoundTag ledger, int count, boolean bigMeal) {
+        return claimExperience(ledger, count, bigMeal ? 70 : 35);
+    }
+
+    public static int servingExperienceHundredths(Float tierExperience, boolean bigMeal, boolean drink) {
+        if (tierExperience != null) return Math.round(tierExperience * 100);
+        if (!drink) return 0;
+        return bigMeal ? 70 : 35;
+    }
+
+    public static int claimExperience(CompoundTag ledger, int count, int experienceHundredths) {
         // Store hundredths of a point so repeated fractional rewards stay exact.
-        int total = ledger.m_128451_("CookingCompatExperience") + count * (bigMeal ? 70 : 35);
+        int total = ledger.m_128451_("CookingCompatExperience") + count * experienceHundredths;
         ledger.m_128405_("CookingCompatExperience", total % 100);
         return total / 100;
     }
 
-    public static float exhaustion(float amount, boolean nourished) {
-        return nourished ? amount * 0.25F : amount;
+    public static float thirstExhaustion(float amount, boolean nourished) {
+        return nourished ? 0 : amount;
+    }
+
+    public static float thirstEffectExhaustion(int amplifier) {
+        return amplifier < 0 ? 0 : 0.005F * (amplifier + 1);
+    }
+
+    public static float thirstHungerEffectExhaustion(boolean nourished) {
+        return nourished ? 0 : 0.005F;
     }
 }

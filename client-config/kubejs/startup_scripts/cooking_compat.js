@@ -4,6 +4,12 @@ const COOKING_COMPAT_FLUIDS = {
   "kubejs:juice_abnormals_delight_pickerelweed_juice_ready": "Pickerelweed Juice",
   "kubejs:juice_abnormals_delight_pickerelweed_juice_stage_1": "Pickerelweed Juice (Brewing)",
   "kubejs:juice_biomeswevegone_aloe_vera_juice_ready": "Aloe Vera Juice",
+  "kubejs:juice_delightful_food_berry_matcha_latte_neapolitan_ready": "Berry Matcha Latte",
+  "kubejs:juice_delightful_food_berry_matcha_latte_neapolitan_stage_1": "Berry Matcha Latte (Brewing)",
+  "kubejs:juice_delightful_food_berry_matcha_latte_ready": "Berry Matcha Latte",
+  "kubejs:juice_delightful_food_berry_matcha_latte_stage_1": "Berry Matcha Latte (Brewing)",
+  "kubejs:juice_delightful_food_cooking_matcha_latte_ready": "Matcha Latte",
+  "kubejs:juice_delightful_food_cooking_matcha_latte_stage_1": "Matcha Latte (Brewing)",
   "kubejs:juice_delightful_food_melon_juice_from_mini_melon_ready": "Melon Juice",
   "kubejs:juice_delightful_food_prickly_pear_juice_from_cooked_prickly_pear_ready": "Prickly Pear Juice",
   "kubejs:juice_delightful_food_prickly_pear_juice_from_prickly_pear_ready": "Prickly Pear Juice",
@@ -31,7 +37,53 @@ const COOKING_COMPAT_FLUIDS = {
   "kubejs:juice_unusualend_chorus_tea_farming_delight_ready": "Chorus Tea",
   "kubejs:juice_unusualend_chorus_tea_farming_delight_stage_1": "Chorus Tea (Brewing)",
   "kubejs:juice_unusualend_chorus_tea_recipe_ready": "Chorus Tea",
-  "kubejs:juice_unusualend_chorus_tea_recipe_stage_1": "Chorus Tea (Brewing)"
+  "kubejs:juice_unusualend_chorus_tea_recipe_stage_1": "Chorus Tea (Brewing)",
+  "kubejs:thirst_nourished_abnormals_delight_pickerelweed_juice_ready_1": "Sweetened Pickerelweed Juice (Thirst Nourished)",
+  "kubejs:thirst_nourished_biomeswevegone_aloe_vera_juice_ready_1": "Sweetened Aloe Vera Juice (Thirst Nourished)",
+  "kubejs:thirst_nourished_create_builders_tea_ready_1": "Spiced Builders Tea (Thirst Nourished)",
+  "kubejs:thirst_nourished_delightful_azalea_tea_ready_1": "Spiced Azalea Tea (Thirst Nourished)",
+  "kubejs:thirst_nourished_delightful_berry_matcha_latte_ready_1": "Spiced Berry Matcha Latte (Thirst Nourished)",
+  "kubejs:thirst_nourished_delightful_berry_matcha_latte_ready_2": "Spiced Berry Matcha Latte (Thirst Nourished)",
+  "kubejs:thirst_nourished_delightful_long_prickly_pear_juice_ready_1": "Sweetened Long Prickly Pear Juice (Thirst Nourished)",
+  "kubejs:thirst_nourished_delightful_matcha_latte_ready_1": "Spiced Matcha Latte (Thirst Nourished)",
+  "kubejs:thirst_nourished_delightful_matcha_latte_ready_2": "Spiced Matcha Latte (Thirst Nourished)",
+  "kubejs:thirst_nourished_delightful_prickly_pear_juice_ready_1": "Sweetened Prickly Pear Juice (Thirst Nourished)",
+  "kubejs:thirst_nourished_delightful_prickly_pear_juice_ready_2": "Sweetened Prickly Pear Juice (Thirst Nourished)",
+  "kubejs:thirst_nourished_delightful_prickly_pear_juice_ready_3": "Sweetened Prickly Pear Juice (Thirst Nourished)",
+  "kubejs:thirst_nourished_dungeonsdelight_spider_bubble_tea_ready_1": "Spiced Spider Bubble Tea (Thirst Nourished)",
+  "kubejs:thirst_nourished_dungeonsdelight_taro_milk_tea_ready_1": "Spiced Taro Milk Tea (Thirst Nourished)",
+  "kubejs:thirst_nourished_endersdelight_chorus_juice_ready_1": "Sweetened Chorus Juice (Thirst Nourished)",
+  "kubejs:thirst_nourished_farmersdelight_melon_juice_ready_1": "Sweetened Melon Juice (Thirst Nourished)",
+  "kubejs:thirst_nourished_farmersdelight_melon_juice_ready_2": "Sweetened Melon Juice (Thirst Nourished)",
+  "kubejs:thirst_nourished_farmersdelight_melon_juice_ready_3": "Sweetened Melon Juice (Thirst Nourished)",
+  "kubejs:thirst_nourished_farmersrespite_black_tea_ready_1": "Spiced Black Tea (Thirst Nourished)",
+  "kubejs:thirst_nourished_farmersrespite_dandelion_tea_ready_1": "Spiced Dandelion Tea (Thirst Nourished)",
+  "kubejs:thirst_nourished_farmersrespite_gamblers_tea_ready_1": "Spiced Gamblers Tea (Thirst Nourished)",
+  "kubejs:thirst_nourished_farmersrespite_green_tea_ready_1": "Spiced Green Tea (Thirst Nourished)",
+  "kubejs:thirst_nourished_farmersrespite_long_black_tea_ready_1": "Spiced Long Black Tea (Thirst Nourished)",
+  "kubejs:thirst_nourished_farmersrespite_long_dandelion_tea_ready_1": "Spiced Long Dandelion Tea (Thirst Nourished)",
+  "kubejs:thirst_nourished_farmersrespite_long_gamblers_tea_ready_1": "Spiced Long Gamblers Tea (Thirst Nourished)",
+  "kubejs:thirst_nourished_farmersrespite_long_green_tea_ready_1": "Spiced Long Green Tea (Thirst Nourished)",
+  "kubejs:thirst_nourished_farmersrespite_long_purulent_tea_ready_1": "Spiced Long Purulent Tea (Thirst Nourished)",
+  "kubejs:thirst_nourished_farmersrespite_long_rose_hip_tea_ready_1": "Spiced Long Rose Hip Tea (Thirst Nourished)",
+  "kubejs:thirst_nourished_farmersrespite_long_yellow_tea_ready_1": "Spiced Long Yellow Tea (Thirst Nourished)",
+  "kubejs:thirst_nourished_farmersrespite_purulent_tea_ready_1": "Spiced Purulent Tea (Thirst Nourished)",
+  "kubejs:thirst_nourished_farmersrespite_rose_hip_tea_ready_1": "Spiced Rose Hip Tea (Thirst Nourished)",
+  "kubejs:thirst_nourished_farmersrespite_strong_black_tea_ready_1": "Spiced Strong Black Tea (Thirst Nourished)",
+  "kubejs:thirst_nourished_farmersrespite_strong_gamblers_tea_ready_1": "Spiced Strong Gamblers Tea (Thirst Nourished)",
+  "kubejs:thirst_nourished_farmersrespite_strong_green_tea_ready_1": "Spiced Strong Green Tea (Thirst Nourished)",
+  "kubejs:thirst_nourished_farmersrespite_strong_melon_juice_ready_1": "Sweetened Strong Melon Juice (Thirst Nourished)",
+  "kubejs:thirst_nourished_farmersrespite_strong_purulent_tea_ready_1": "Spiced Strong Purulent Tea (Thirst Nourished)",
+  "kubejs:thirst_nourished_farmersrespite_strong_rose_hip_tea_ready_1": "Spiced Strong Rose Hip Tea (Thirst Nourished)",
+  "kubejs:thirst_nourished_farmersrespite_strong_yellow_tea_ready_1": "Spiced Strong Yellow Tea (Thirst Nourished)",
+  "kubejs:thirst_nourished_farmersrespite_yellow_tea_ready_1": "Spiced Yellow Tea (Thirst Nourished)",
+  "kubejs:thirst_nourished_festive_delight_christmas_tea_ready_1": "Spiced Christmas Tea (Thirst Nourished)",
+  "kubejs:thirst_nourished_oceanic_delight_nautilus_juice_ready_1": "Sweetened Nautilus Juice (Thirst Nourished)",
+  "kubejs:thirst_nourished_oceanic_delight_sea_grape_juice_ready_1": "Sweetened Sea Grape Juice (Thirst Nourished)",
+  "kubejs:thirst_nourished_unusualend_chorus_juice_ready_1": "Sweetened Chorus Juice (Thirst Nourished)",
+  "kubejs:thirst_nourished_unusualend_chorus_juice_ready_2": "Sweetened Chorus Juice (Thirst Nourished)",
+  "kubejs:thirst_nourished_unusualend_chorus_tea_ready_1": "Spiced Chorus Tea (Thirst Nourished)",
+  "kubejs:thirst_nourished_unusualend_chorus_tea_ready_2": "Spiced Chorus Tea (Thirst Nourished)"
 }
 StartupEvents.registry('fluid', event => {
   Object.keys(COOKING_COMPAT_FLUIDS).forEach(id => {
@@ -40,4 +92,43 @@ StartupEvents.registry('fluid', event => {
 })
 StartupEvents.registry('item', event => {
   event.create('kubejs:chorus_pie_filling').displayName('Chorus Pie Filling').texture('endersdelight:item/chorus_pie')
+  var drinkAnimation = Java.loadClass('net.minecraft.world.item.UseAnim').DRINK
+  event.create("kubejs:thirst_nourished_abnormals_delight_pickerelweed_juice").displayName("Sweetened Pickerelweed Juice").maxStackSize(16).parentModel("farmersdelight:item/mug").texture("abnormals_delight:item/pickerelweed_juice").glow(true).food(food => food.hunger(0).saturation(0).alwaysEdible()).useAnimation(drinkAnimation)
+  event.create("kubejs:thirst_nourished_biomeswevegone_aloe_vera_juice").displayName("Sweetened Aloe Vera Juice").maxStackSize(16).parentModel("minecraft:item/generated").texture("biomeswevegone:item/aloe_vera_juice").glow(true).food(food => food.hunger(0).saturation(0).alwaysEdible()).useAnimation(drinkAnimation)
+  event.create("kubejs:thirst_nourished_create_builders_tea").displayName("Spiced Builders Tea").maxStackSize(16).parentModel("minecraft:item/generated").texture("create:item/builders_tea").glow(true).food(food => food.hunger(0).saturation(0).alwaysEdible()).useAnimation(drinkAnimation)
+  event.create("kubejs:thirst_nourished_delightful_azalea_tea").displayName("Spiced Azalea Tea").maxStackSize(16).parentModel("minecraft:item/generated").texture("delightful:item/azalea_tea").glow(true).food(food => food.hunger(0).saturation(0).alwaysEdible()).useAnimation(drinkAnimation)
+  event.create("kubejs:thirst_nourished_delightful_berry_matcha_latte").displayName("Spiced Berry Matcha Latte").maxStackSize(16).parentModel("minecraft:item/generated").texture("delightful:item/berry_matcha_latte").glow(true).food(food => food.hunger(0).saturation(0).alwaysEdible()).useAnimation(drinkAnimation)
+  event.create("kubejs:thirst_nourished_delightful_long_prickly_pear_juice").displayName("Sweetened Long Prickly Pear Juice").maxStackSize(16).parentModel("minecraft:item/generated").texture("delightful:item/prickly_pear_juice").glow(true).food(food => food.hunger(0).saturation(0).alwaysEdible()).useAnimation(drinkAnimation)
+  event.create("kubejs:thirst_nourished_delightful_matcha_latte").displayName("Spiced Matcha Latte").maxStackSize(16).parentModel("minecraft:item/generated").texture("delightful:item/matcha_latte").glow(true).food(food => food.hunger(0).saturation(0).alwaysEdible()).useAnimation(drinkAnimation)
+  event.create("kubejs:thirst_nourished_delightful_prickly_pear_juice").displayName("Sweetened Prickly Pear Juice").maxStackSize(16).parentModel("minecraft:item/generated").texture("delightful:item/prickly_pear_juice").glow(true).food(food => food.hunger(0).saturation(0).alwaysEdible()).useAnimation(drinkAnimation)
+  event.create("kubejs:thirst_nourished_dungeonsdelight_spider_bubble_tea").displayName("Spiced Spider Bubble Tea").maxStackSize(16).parentModel("minecraft:item/generated").texture("dungeonsdelight:item/spider_bubble_tea").glow(true).food(food => food.hunger(0).saturation(0).alwaysEdible()).useAnimation(drinkAnimation)
+  event.create("kubejs:thirst_nourished_dungeonsdelight_taro_milk_tea").displayName("Spiced Taro Milk Tea").maxStackSize(16).parentModel("minecraft:item/generated").texture("dungeonsdelight:item/taro_milk_tea").glow(true).food(food => food.hunger(0).saturation(0).alwaysEdible()).useAnimation(drinkAnimation)
+  event.create("kubejs:thirst_nourished_endersdelight_chorus_juice").displayName("Sweetened Chorus Juice").maxStackSize(16).parentModel("item/generated").texture("endersdelight:item/chorus_juice").glow(true).food(food => food.hunger(0).saturation(0).alwaysEdible()).useAnimation(drinkAnimation)
+  event.create("kubejs:thirst_nourished_farmersdelight_melon_juice").displayName("Sweetened Melon Juice").maxStackSize(16).parentModel("farmersdelight:item/mug").texture("farmersdelight:item/melon_juice").glow(true).food(food => food.hunger(0).saturation(0).alwaysEdible()).useAnimation(drinkAnimation)
+  event.create("kubejs:thirst_nourished_farmersrespite_black_tea").displayName("Spiced Black Tea").maxStackSize(16).parentModel("farmersdelight:item/mug").texture("farmersrespite:item/black_tea").glow(true).food(food => food.hunger(0).saturation(0).alwaysEdible()).useAnimation(drinkAnimation)
+  event.create("kubejs:thirst_nourished_farmersrespite_dandelion_tea").displayName("Spiced Dandelion Tea").maxStackSize(16).parentModel("farmersdelight:item/mug").texture("farmersrespite:item/dandelion_tea").glow(true).food(food => food.hunger(0).saturation(0).alwaysEdible()).useAnimation(drinkAnimation)
+  event.create("kubejs:thirst_nourished_farmersrespite_gamblers_tea").displayName("Spiced Gamblers Tea").maxStackSize(16).parentModel("farmersdelight:item/mug").texture("farmersrespite:item/gamblers_tea").glow(true).food(food => food.hunger(0).saturation(0).alwaysEdible()).useAnimation(drinkAnimation)
+  event.create("kubejs:thirst_nourished_farmersrespite_green_tea").displayName("Spiced Green Tea").maxStackSize(16).parentModel("farmersdelight:item/mug").texture("farmersrespite:item/green_tea").glow(true).food(food => food.hunger(0).saturation(0).alwaysEdible()).useAnimation(drinkAnimation)
+  event.create("kubejs:thirst_nourished_farmersrespite_long_black_tea").displayName("Spiced Long Black Tea").maxStackSize(16).parentModel("farmersdelight:item/mug").texture("farmersrespite:item/black_tea").glow(true).food(food => food.hunger(0).saturation(0).alwaysEdible()).useAnimation(drinkAnimation)
+  event.create("kubejs:thirst_nourished_farmersrespite_long_dandelion_tea").displayName("Spiced Long Dandelion Tea").maxStackSize(16).parentModel("farmersdelight:item/mug").texture("farmersrespite:item/dandelion_tea").glow(true).food(food => food.hunger(0).saturation(0).alwaysEdible()).useAnimation(drinkAnimation)
+  event.create("kubejs:thirst_nourished_farmersrespite_long_gamblers_tea").displayName("Spiced Long Gamblers Tea").maxStackSize(16).parentModel("farmersdelight:item/mug").texture("farmersrespite:item/gamblers_tea").glow(true).food(food => food.hunger(0).saturation(0).alwaysEdible()).useAnimation(drinkAnimation)
+  event.create("kubejs:thirst_nourished_farmersrespite_long_green_tea").displayName("Spiced Long Green Tea").maxStackSize(16).parentModel("farmersdelight:item/mug").texture("farmersrespite:item/green_tea").glow(true).food(food => food.hunger(0).saturation(0).alwaysEdible()).useAnimation(drinkAnimation)
+  event.create("kubejs:thirst_nourished_farmersrespite_long_purulent_tea").displayName("Spiced Long Purulent Tea").maxStackSize(16).parentModel("farmersdelight:item/mug").texture("farmersrespite:item/purulent_tea").glow(true).food(food => food.hunger(0).saturation(0).alwaysEdible()).useAnimation(drinkAnimation)
+  event.create("kubejs:thirst_nourished_farmersrespite_long_rose_hip_tea").displayName("Spiced Long Rose Hip Tea").maxStackSize(16).parentModel("farmersdelight:item/mug").texture("farmersrespite:item/rose_hip_tea").glow(true).food(food => food.hunger(0).saturation(0).alwaysEdible()).useAnimation(drinkAnimation)
+  event.create("kubejs:thirst_nourished_farmersrespite_long_yellow_tea").displayName("Spiced Long Yellow Tea").maxStackSize(16).parentModel("farmersdelight:item/mug").texture("farmersrespite:item/yellow_tea").glow(true).food(food => food.hunger(0).saturation(0).alwaysEdible()).useAnimation(drinkAnimation)
+  event.create("kubejs:thirst_nourished_farmersrespite_purulent_tea").displayName("Spiced Purulent Tea").maxStackSize(16).parentModel("farmersdelight:item/mug").texture("farmersrespite:item/purulent_tea").glow(true).food(food => food.hunger(0).saturation(0).alwaysEdible()).useAnimation(drinkAnimation)
+  event.create("kubejs:thirst_nourished_farmersrespite_rose_hip_tea").displayName("Spiced Rose Hip Tea").maxStackSize(16).parentModel("farmersdelight:item/mug").texture("farmersrespite:item/rose_hip_tea").glow(true).food(food => food.hunger(0).saturation(0).alwaysEdible()).useAnimation(drinkAnimation)
+  event.create("kubejs:thirst_nourished_farmersrespite_strong_black_tea").displayName("Spiced Strong Black Tea").maxStackSize(16).parentModel("farmersdelight:item/mug").texture("farmersrespite:item/black_tea").glow(true).food(food => food.hunger(0).saturation(0).alwaysEdible()).useAnimation(drinkAnimation)
+  event.create("kubejs:thirst_nourished_farmersrespite_strong_gamblers_tea").displayName("Spiced Strong Gamblers Tea").maxStackSize(16).parentModel("farmersdelight:item/mug").texture("farmersrespite:item/gamblers_tea").glow(true).food(food => food.hunger(0).saturation(0).alwaysEdible()).useAnimation(drinkAnimation)
+  event.create("kubejs:thirst_nourished_farmersrespite_strong_green_tea").displayName("Spiced Strong Green Tea").maxStackSize(16).parentModel("farmersdelight:item/mug").texture("farmersrespite:item/green_tea").glow(true).food(food => food.hunger(0).saturation(0).alwaysEdible()).useAnimation(drinkAnimation)
+  event.create("kubejs:thirst_nourished_farmersrespite_strong_melon_juice").displayName("Sweetened Strong Melon Juice").maxStackSize(16).parentModel("farmersdelight:item/mug").texture("farmersdelight:item/melon_juice").glow(true).food(food => food.hunger(0).saturation(0).alwaysEdible()).useAnimation(drinkAnimation)
+  event.create("kubejs:thirst_nourished_farmersrespite_strong_purulent_tea").displayName("Spiced Strong Purulent Tea").maxStackSize(16).parentModel("farmersdelight:item/mug").texture("farmersrespite:item/purulent_tea").glow(true).food(food => food.hunger(0).saturation(0).alwaysEdible()).useAnimation(drinkAnimation)
+  event.create("kubejs:thirst_nourished_farmersrespite_strong_rose_hip_tea").displayName("Spiced Strong Rose Hip Tea").maxStackSize(16).parentModel("farmersdelight:item/mug").texture("farmersrespite:item/rose_hip_tea").glow(true).food(food => food.hunger(0).saturation(0).alwaysEdible()).useAnimation(drinkAnimation)
+  event.create("kubejs:thirst_nourished_farmersrespite_strong_yellow_tea").displayName("Spiced Strong Yellow Tea").maxStackSize(16).parentModel("farmersdelight:item/mug").texture("farmersrespite:item/yellow_tea").glow(true).food(food => food.hunger(0).saturation(0).alwaysEdible()).useAnimation(drinkAnimation)
+  event.create("kubejs:thirst_nourished_farmersrespite_yellow_tea").displayName("Spiced Yellow Tea").maxStackSize(16).parentModel("farmersdelight:item/mug").texture("farmersrespite:item/yellow_tea").glow(true).food(food => food.hunger(0).saturation(0).alwaysEdible()).useAnimation(drinkAnimation)
+  event.create("kubejs:thirst_nourished_festive_delight_christmas_tea").displayName("Spiced Christmas Tea").maxStackSize(16).parentModel("item/generated").texture("festive_delight:item/christmas_tea").glow(true).food(food => food.hunger(0).saturation(0).alwaysEdible()).useAnimation(drinkAnimation)
+  event.create("kubejs:thirst_nourished_oceanic_delight_nautilus_juice").displayName("Sweetened Nautilus Juice").maxStackSize(16).parentModel("item/generated").texture("oceanic_delight:item/nautilus_kelp_juice").glow(true).food(food => food.hunger(0).saturation(0).alwaysEdible()).useAnimation(drinkAnimation)
+  event.create("kubejs:thirst_nourished_oceanic_delight_sea_grape_juice").displayName("Sweetened Sea Grape Juice").maxStackSize(16).parentModel("item/generated").texture("oceanic_delight:item/sea_grape_juice").glow(true).food(food => food.hunger(0).saturation(0).alwaysEdible()).useAnimation(drinkAnimation)
+  event.create("kubejs:thirst_nourished_unusualend_chorus_juice").displayName("Sweetened Chorus Juice").maxStackSize(16).parentModel("item/generated").texture("unusualend:item/chorus_juice").glow(true).food(food => food.hunger(0).saturation(0).alwaysEdible()).useAnimation(drinkAnimation)
+  event.create("kubejs:thirst_nourished_unusualend_chorus_tea").displayName("Spiced Chorus Tea").maxStackSize(16).parentModel("item/generated").texture("unusualend:item/tea").glow(true).food(food => food.hunger(0).saturation(0).alwaysEdible()).useAnimation(drinkAnimation)
 })

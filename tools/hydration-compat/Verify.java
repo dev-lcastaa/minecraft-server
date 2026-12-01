@@ -84,8 +84,12 @@ class Verify {
                     String desc = engine.eval("cooking." + key + ".target.methodDesc").toString();
                     Path path = cls.startsWith("net.minecraft.")
                         ? libraries.resolve("net/minecraftforge/forge/1.20.1-47.4.28/forge-1.20.1-47.4.28-client.jar")
-                        : root.resolve("mods/" + (cls.startsWith("umpaz.") ? "farmersrespite-1.20.1-2.1.2.jar"
+                        : root.resolve("mods/" + (cls.startsWith("dev.ghen.thirst.")
+                            ? "ThirstWasTaken-1.20.1-1.4.0.jar" : cls.startsWith("umpaz.") ? "farmersrespite-1.20.1-2.1.2.jar"
                             : cls.startsWith("net.yirmiri.") ? "forge-dungeonsdelight-1.20.1-1.3.1.jar" : "FarmersDelight-1.20.1-1.3.4.jar"));
+                    if (cls.equals("net.minecraft.world.level.block.CakeBlock")
+                            || cls.equals("net.minecraft.world.level.block.AbstractFurnaceBlock"))
+                        path = libraries.resolve("net/minecraft/client/1.20.1-20230612.114412/client-1.20.1-20230612.114412-srg.jar");
                     ClassNode node = new ClassNode();
                     try (var jar = new JarFile(path.toFile())) {
                         new ClassReader(jar.getInputStream(jar.getJarEntry(cls.replace('.', '/') + ".class"))).accept(node, 0);
@@ -103,6 +107,18 @@ class Verify {
                     if (key.endsWith("_points") && Arrays.stream(method.instructions.toArray()).noneMatch(n ->
                             n instanceof MethodInsnNode m && m.name.equals("splitAndSpawnExperience")))
                         throw new AssertionError("Small-recipe native XP spawning must remain: " + key);
+                    if (key.equals("cooking_cake_bite") && Arrays.stream(method.instructions.toArray()).noneMatch(n ->
+                            n instanceof MethodInsnNode m && m.owner.equals("serverfixes/hydration/Cooking")
+                                && m.name.equals("cakeBite")))
+                        throw new AssertionError("Cake bite food values were not replaced");
+                    if (key.equals("cooking_thirst_tick") && Arrays.stream(method.instructions.toArray()).noneMatch(n ->
+                            n instanceof MethodInsnNode m && m.owner.equals("serverfixes/hydration/Cooking")
+                                && m.name.equals("thirstHungerEffectExhaustion")))
+                        throw new AssertionError("Thirst Nourishment must suppress Hunger-driven thirst exhaustion");
+                    if (key.equals("cooking_thirst_tick") && Arrays.stream(method.instructions.toArray()).noneMatch(n ->
+                            n instanceof MethodInsnNode m && m.owner.equals("serverfixes/hydration/Cooking")
+                                && m.name.equals("thirstEffectExhaustion")))
+                        throw new AssertionError("Thirst effect exhaustion hook missing");
                     if (key.equals("cooking_kettle_hand") || key.equals("cooking_kettle_brew")) {
                         engine.eval("transforms." + (key.equals("cooking_kettle_hand") ? "hydration_kettle_pour_use" : "hydration_kettle") + ".transformer(method)");
                         method.maxStack += 8;

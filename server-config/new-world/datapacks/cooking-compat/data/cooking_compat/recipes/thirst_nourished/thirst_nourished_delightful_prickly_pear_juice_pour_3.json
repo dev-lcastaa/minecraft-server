@@ -1,0 +1,29 @@
+{
+  "amount": 250,
+  "conditions": [
+    {
+      "modid": "farmersrespite",
+      "type": "forge:mod_loaded"
+    },
+    {
+      "type": "delightful:enabled",
+      "value": "prickly_pear_juice"
+    },
+    {
+      "type": "forge:not",
+      "value": {
+        "tag": "forge:fruits/prickly_pear",
+        "type": "forge:tag_empty"
+      }
+    }
+  ],
+  "container": {
+    "item": "minecraft:glass_bottle"
+  },
+  "fluid": "kubejs:thirst_nourished_delightful_prickly_pear_juice_ready_3",
+  "output": {
+    "count": 1,
+    "item": "kubejs:thirst_nourished_delightful_prickly_pear_juice"
+  },
+  "type": "farmersrespite:kettle_pouring"
+}

@@ -1,0 +1,18 @@
+{
+  "amount": 1000,
+  "conditions": [
+    {
+      "modid": "upgrade_aquatic",
+      "type": "forge:mod_loaded"
+    }
+  ],
+  "container": {
+    "item": "minecraft:glass_bottle"
+  },
+  "fluid": "kubejs:thirst_nourished_abnormals_delight_pickerelweed_juice_ready_1",
+  "output": {
+    "count": 1,
+    "item": "kubejs:thirst_nourished_abnormals_delight_pickerelweed_juice"
+  },
+  "type": "farmersrespite:kettle_pouring"
+}

@@ -1,0 +1,29 @@
+{
+  "amount": 250,
+  "conditions": [
+    {
+      "type": "delightful:enabled",
+      "value": "azalea_tea"
+    },
+    {
+      "type": "forge:not",
+      "value": {
+        "tag": "minecraft:flowers/azalea",
+        "type": "forge:tag_empty"
+      }
+    },
+    {
+      "modid": "farmersrespite",
+      "type": "forge:mod_loaded"
+    }
+  ],
+  "container": {
+    "item": "minecraft:glass_bottle"
+  },
+  "fluid": "kubejs:thirst_nourished_delightful_azalea_tea_ready_1",
+  "output": {
+    "count": 1,
+    "item": "kubejs:thirst_nourished_delightful_azalea_tea"
+  },
+  "type": "farmersrespite:kettle_pouring"
+}

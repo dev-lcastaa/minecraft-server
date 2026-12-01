@@ -6,6 +6,7 @@ import os
 from pathlib import Path
 import shutil
 import subprocess
+import tomllib
 import unittest
 import uuid
 from zipfile import ZipFile
@@ -52,6 +53,10 @@ class CookingCompatTest(unittest.TestCase):
 
     def test_schema_limits_and_private_fluid_registration(self):
         fluids = self.manifest["fluids"]
+        upgrade_base_fluids = {
+            fluid for variant in self.manifest["thirst_nourished_variants"]
+            for fluid in variant["source_fluids"]
+        }
         for ident, recipe in self.recipes.items():
             with self.subTest(id=ident):
                 kind = recipe["type"]
@@ -64,12 +69,14 @@ class CookingCompatTest(unittest.TestCase):
                     self.assertEqual(recipe["base"]["count"], recipe["result"]["count"])
                     self.assertEqual(recipe["base"]["count"], 1000)
                     self.assertTrue(recipe["base"]["fluid"] == "minecraft:water"
-                                    or recipe["base"]["fluid"] in fluids)
+                                    or recipe["base"]["fluid"] in fluids
+                                    or recipe["base"]["fluid"] in upgrade_base_fluids)
                 elif kind == "farmersrespite:kettle_pouring":
                     self.assertTrue(recipe["fluid"] in fluids or recipe["fluid"] == "create:tea")
                     self.assertIn(recipe["amount"], (250, 1000))
                     self.assertEqual(recipe["output"]["count"], 1)
-                    self.assertTrue(recipe["fluid"].endswith("_ready") or recipe["fluid"] == "create:tea")
+                    self.assertTrue(recipe["fluid"].endswith("_ready") or "_ready_" in recipe["fluid"]
+                                    or recipe["fluid"] == "create:tea")
                 elif kind == "dungeonsdelight:monster_cooking":
                     self.assertLessEqual(len(recipe["ingredients"]), 6)
         startup = (ROOT / "server-config/kubejs/startup_scripts/cooking_compat.js").read_text()
@@ -281,6 +288,37 @@ class CookingCompatTest(unittest.TestCase):
         self.assertEqual(self.recipes["cooking_compat:pouring/builders_tea"]["fluid"], "create:tea")
         self.assertIn("delightful:integration/create/filling/azalea_tea", self.manifest["removals"])
 
+    def test_thirst_upgrades_are_separate_configured_kettle_drinks(self):
+        variants = self.manifest["thirst_nourished_variants"]
+        settings = tomllib.loads(
+            (ROOT / "server-config/config/thirst/item_settings.toml").read_text()
+        )["Drinks"]["drinks"]
+        values = {row[0]: row[1:] for row in settings}
+        startup = (ROOT / "server-config/kubejs/startup_scripts/cooking_compat.js").read_text()
+        for variant in variants:
+            with self.subTest(id=variant["id"]):
+                self.assertEqual(values[variant["id"]],
+                                 [variant["hydration"], variant["quenching"]])
+                self.assertEqual(variant["ingredient"],
+                                 "festive_delight:cinnamon_powder"
+                                 if "tea" in variant["base_item"] or "matcha_latte" in variant["base_item"]
+                                 else "minecraft:sugar")
+                pours = [recipe for recipe in self.recipes.values()
+                         if recipe["type"] == "farmersrespite:kettle_pouring"
+                         and recipe["output"]["item"] == variant["id"]]
+                self.assertTrue(pours)
+                for pour in pours:
+                    brew = next(recipe for recipe in self.recipes.values()
+                                if recipe["type"] == "farmersrespite:brewing"
+                                and recipe["result"]["fluid"] == pour["fluid"])
+                    self.assertEqual(brew["base"]["count"], 1000)
+                    self.assertEqual(brew["ingredients"], [{"item": variant["ingredient"]}])
+                    self.assertEqual(pour["output"]["count"], 1)
+        self.assertIn(".food(food => food.hunger(0).saturation(0).alwaysEdible())", startup)
+        self.assertIn(".useAnimation(drinkAnimation)", startup)
+        self.assertIn(".glow(true)", startup)
+        self.assertNotIn("minecraft:honey_bottle", values)
+
     def test_native_dog_food_compatibility_and_conditional_cake_fallbacks(self):
         self.assertEqual(tag("cooking_compat:dog_rice")["values"],
                          ["doggytalents:uncooked_rice", "farmersdelight:rice"])
@@ -339,9 +377,12 @@ class CookingCompatTest(unittest.TestCase):
         fixture = r"""
 const fs = require('fs'), vm = require('vm')
 let recipes = new Map(), removed = [], registrations = {}, callback, missing = new Set(), warnings = []
-let builder = {displayName(){return this},thinTexture(){return this},noBucket(){return this},noBlock(){return this},texture(){return this}}
+let builder = {displayName(){return this},thinTexture(){return this},noBucket(){return this},noBlock(){return this},
+  texture(){return this},maxStackSize(){return this},parentModel(){return this},glow(){return this},
+  food(){return this},useAnimation(){return this}}
 vm.runInNewContext(fs.readFileSync(process.argv[1], 'utf8'), {
-  StartupEvents:{registry(type, cb){ cb({create(id){ registrations[id] = type; return builder }}) }}
+  StartupEvents:{registry(type, cb){ cb({create(id){ registrations[id] = type; return builder }}) }},
+  Java:{loadClass(name){if(name !== 'net.minecraft.world.item.UseAnim') throw Error('Unexpected Java class ' + name); return {DRINK:'DRINK'}}}
 })
 vm.runInNewContext(fs.readFileSync(process.argv[2], 'utf8'), {
   ServerEvents:{recipes(cb){callback = cb}},
@@ -378,6 +419,8 @@ console.log(JSON.stringify({recipes:Object.fromEntries(recipes), registrations, 
         for ident in self.manifest["fluids"]:
             self.assertEqual(result["registrations"][ident], "fluid")
         self.assertEqual(result["registrations"]["kubejs:chorus_pie_filling"], "item")
+        for variant in self.manifest["thirst_nourished_variants"]:
+            self.assertEqual(result["registrations"][variant["id"]], "item")
         for ident in self.recipes:
             self.assertIn(ident, result["removed"])
         for ident in self.manifest["removals"]:

@@ -13,15 +13,28 @@ class EmiJeiCompatTest(unittest.TestCase):
     def test_jar_matches_sources_and_is_client_only(self):
         with ZipFile(JAR) as jar:
             expected = {p.relative_to(SOURCE).as_posix(): p.read_bytes()
-                        for d in ("META-INF", "coremods") for p in (SOURCE / d).rglob("*") if p.is_file()}
+                        for d in ("META-INF", "coremods", "assets")
+                        for p in (SOURCE / d).rglob("*") if p.is_file()}
             expected["pack.mcmeta"] = (SOURCE / "pack.mcmeta").read_bytes()
-            self.assertEqual(set(jar.namelist()), set(expected))
+            plugin_prefix = "clientfixes/emi/SkilletEmiPlugin"
+            plugin_classes = {name for name in jar.namelist()
+                              if name.startswith(plugin_prefix) and name.endswith(".class")}
+            plugin = plugin_prefix + ".class"
+            self.assertIn(plugin, plugin_classes)
+            plugin_class = jar.read(plugin)
+            self.assertTrue(plugin_class.startswith(b"\xca\xfe\xba\xbe"))
+            self.assertIn(b"dev/emi/emi/api/EmiEntrypoint", plugin_class)
+            self.assertEqual(set(jar.namelist()), set(expected) | plugin_classes)
             for name, data in expected.items():
                 self.assertEqual(jar.read(name), data, name)
+        mods_toml = (SOURCE / "META-INF/mods.toml").read_text()
+        self.assertIn('modId="skillet_compat"', mods_toml)
+        self.assertIn('side="CLIENT"', mods_toml)
         self.assertFalse((ROOT / "mods" / JAR.name).exists(), "EMI/JEI bridge fix is client-only")
         installed = {p.name for p in (ROOT / "mods").glob("*.jar")}
         self.assertIn("emi-1.1.24+1.20.1+forge.jar", installed)
         self.assertIn("jei-1.20.1-forge-15.74.0.234.jar", installed)
+        self.assertIn("skillet-compat-1.20.1-1.0.0.jar", installed)
 
     def test_coremod_applies_to_installed_emi_and_jei(self):
         classpath = os.environ.get("EMI_JEI_TEST_CLASSPATH")

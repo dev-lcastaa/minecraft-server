@@ -1,8 +1,10 @@
 import importlib.util
+import json
 import os
 from pathlib import Path
 import shutil
 import subprocess
+import tomllib
 import uuid
 from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
@@ -31,6 +33,40 @@ def compile_to(classes, *extra):
                     *map(str, (SOURCE / "src").rglob("*.java")), *map(str, extra)], check=True, cwd=ROOT)
 
 
+def food_rebalance():
+    spec = importlib.util.spec_from_file_location(
+        "food_catalog_build", ROOT / "tools/food-catalog/build.py")
+    catalog_builder = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(catalog_builder)
+    catalog = catalog_builder.build()
+    rebalance = {
+        item["id"]: {
+            "tier": item["tier"],
+            "nutrition": item["target_nutrition"],
+            "saturation": item["target_saturation"],
+            "experience": item["experience_per_cook"],
+        }
+        for item in catalog["items"]
+        if item["experience_per_cook"] is not None or item["tier"] == "drink"
+    }
+    drinks = tomllib.loads(
+        (ROOT / "server-config/config/thirst/item_settings.toml").read_text()
+    )["Drinks"]["drinks"]
+    for item_id, _, _ in drinks:
+        rebalance.setdefault(item_id, {
+            "tier": "drink", "nutrition": None, "saturation": None, "experience": None,
+        })
+    rebalance.update({
+        "kubejs:chicken_alfredo": {
+            "tier": "tier_4", "nutrition": 10, "saturation": 14.0, "experience": 1.75,
+        },
+        "skillet_compat:bbq_ribs_serving": {
+            "tier": "tier_4", "nutrition": 10, "saturation": 14.0, "experience": 1.75,
+        },
+    })
+    return rebalance
+
+
 def build():
     work = SOURCE / (".build-" + uuid.uuid4().hex)
     work.mkdir()
@@ -41,6 +77,8 @@ def build():
                     for path in (SOURCE / folder).rglob("*") if path.is_file()]
         target = ROOT / "mods" / JAR_NAME
         contents = {path.relative_to(SOURCE).as_posix(): path.read_bytes() for path in entries}
+        contents["food_rebalance.json"] = json.dumps(
+            food_rebalance(), sort_keys=True).encode()
         contents.update({path.relative_to(DATAPACK).as_posix(): path.read_bytes()
                          for path in (DATAPACK / "data").rglob("*") if path.is_file()})
         contents.update({path.relative_to(work).as_posix(): path.read_bytes()
@@ -55,7 +93,9 @@ def build():
         shutil.rmtree(work)
     (ROOT / "client-config/mods" / JAR_NAME).write_bytes(target.read_bytes())
     for name in ("startup_scripts/hydration_hooks.js", "server_scripts/hydration_recipes.js",
-                 "startup_scripts/cooking_rewards.js"):
+                 "startup_scripts/cooking_rewards.js", "startup_scripts/bbq_ingredients.js",
+                 "server_scripts/bbq_ingredients.js", "startup_scripts/phase_six_foods.js",
+                 "server_scripts/phase_six_foods.js"):
         relative = Path("kubejs") / name
         client = ROOT / "client-config" / relative
         client.parent.mkdir(parents=True, exist_ok=True)

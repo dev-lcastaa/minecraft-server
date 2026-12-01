@@ -1,0 +1,31 @@
+{
+  "base": {
+    "count": 1000,
+    "fluid": "kubejs:juice_delightful_food_cooking_matcha_latte_ready"
+  },
+  "brewingtime": 200,
+  "conditions": [
+    {
+      "type": "delightful:enabled",
+      "value": "matcha_latte"
+    },
+    {
+      "type": "forge:not",
+      "value": {
+        "modid": "farmersrespite",
+        "type": "forge:mod_loaded"
+      }
+    }
+  ],
+  "experience": 0.35,
+  "ingredients": [
+    {
+      "item": "festive_delight:cinnamon_powder"
+    }
+  ],
+  "result": {
+    "count": 1000,
+    "fluid": "kubejs:thirst_nourished_delightful_matcha_latte_ready_1"
+  },
+  "type": "farmersrespite:brewing"
+}

@@ -57,7 +57,7 @@ SHA-256: `230af45e645ebe36f621d0b4362afed6ad0faf940129f4363aaba8058f245576`
   Quark still suppresses Automatic Recipe Unlock when NERB is installed and Map
   Washing when Supplementaries is installed; their selected toggles remain True
   without overriding Quark's compatibility protection.
-- Thirst Was Taken: 103 drinks and 163 foods, verified against the live item
+- Thirst Was Taken: 140 drinks and 163 foods, verified against the live item
   registry. Includes milk buckets, Cold Sweat's filled waterskin, Doggy Talents
   drinks, Farmer's Respite strong hot cocoa, and the remaining Delight soups,
   salads, fruit, and jellies. Includes suspicious stew, bee soup, royal jelly, hot cocoa, all 23
@@ -154,9 +154,9 @@ hooks, custom juice fluids, or carcass stack sizes.
   Supplementaries planters. Crimson and warped fungi on rich soil or a planter
   become My Nether's Delight fungus colonies, and colonies grow on planters.
   Clients need the JAR so seed placement is not rejected locally.
-- `mods/emi-jei-compat-1.20.1-1.0.0.jar` (client only) fixes EMI's
-  "Error rendering tooltip" on an empty kettle tank and "Error Rendering" recipe
-  pages such as Brewing.
+- `mods/emi-jei-compat-1.20.1-1.0.0.jar` (client only) adds the Skillet recipe
+  category, documents Thirst Nourishment on upgraded drinks, and fixes EMI's
+  kettle tooltip and JEI bridge recipe-page errors.
 - `mods/lunar-events-compat-1.20.1-1.0.0.jar` runs the moon gameplay (Chaos
   fights, Peaceful, Horde, Baby Horde, Ender shulkers) and makes moons rise at
   the seasonal sunset and end at sunrise. Servers and clients both need it;
@@ -198,26 +198,53 @@ Restart; these changes cannot be installed with `/reload`.
   available; incompatibilities and gear/book restrictions remain.
   Rerolls cost one lapis and five XP points; repeated offers remain possible.
 
-## Food, honey drinks and cooking XP
+## Delights & Thirst update
 
-The updated cooking scripts and hydration compatibility JAR rebalance food
-saturation, move tea/juice recipes (including Christmas Tea) to kettles, and
-integrate Farmer's Delight rice with Doggy Talents recipes/bowls/feeding.
-Plain steak/bread/baked potatoes have lower saturation; plated meals and
-Ender's Delight foods are buffed, including +2 hunger for every edible
-Ender item. Zero-nutrition teas/juices now restore at least two hunger and
-positive saturation rather than merely having a nonzero multiplier.
+Close Minecraft, then merge the overlay into the **existing** Forge 1.20.1
+instance. When updating a previously aligned instance, make sure to replace the
+skillet, hydration, and EMI/JEI compatibility JARs even though their filenames
+have not changed. The container-label JAR remains client-only. Copy the
+updated `config/thirst/` and `kubejs/` files, including `kubejs/assets/` for the
+new item art and the 18×18 Thirst and Thirst Nourishment icons. Keep the updated
+`kubejs/server_scripts/skillet_recipes.js` so the skillet can route recipes in
+singleplayer. Do not copy any server datapacks over existing local saves.
+Restart the client and join after the server has been updated.
 
-Honey upgrades in the kettle produce Farmer's Respite strong drinks.
-All ten strong beverages give ten minutes of Liquid Nourishment, reducing
-exhaustion by 75%. Regular cooked servings award 0.35 XP points (like cooked
-meat); big meals award double, 0.70 points. Fractional XP persists and accumulates
-until a whole point can be awarded. Pots/kettles reward extraction; placed skillets
-reward their last manual loader and handheld skillets their user.
-Fresh feast placement awards 0.70 points, with a spent marker on broken drops
-to prevent ordinary break/re-place farming. Cooking rewards consume actual
-production credits, so reinserting meals or re-pouring prepared drinks cannot
-farm XP. Small-dish native point XP is preserved. Restart both sides.
+### Food, honey drinks and cooking XP
+
+The updated cooking scripts and hydration compatibility JAR apply the new
+food-tier nutrition and saturation targets. Configured Thirst drinks restore
+thirst only; teas and matcha lattes also grant Farmer's Delight Comfort for
+60 seconds. Dungeons Delight non-drink foods have an 80% chance to apply
+Hunger for 30 seconds. Tea/juice recipes (including Christmas Tea) use kettles,
+and Farmer's Delight rice integrates with Doggy Talents recipes, bowls and feeding.
+
+Honey bottles are not Thirst drinks. They keep their hunger restoration, add
+2 saturation, and apply harmful Thirst for 45 seconds. Kettle upgrades use
+cinnamon powder for tea and sugar for juice, producing distinct drink variants
+that grant Thirst Nourishment for 90 seconds. Thirst Nourishment stops thirst
+exhaustion without reducing hunger exhaustion. Skillet cooks award 0.25, 0.75,
+1.25 or 1.75 XP points
+based on the output tier for eligible foods cooked on the skillet, Cooking Pot,
+Monster Pot or kettle. Simple foods keep their native point-XP rewards. Drinks
+have no food tier, so kettle drinks retain the legacy 0.35/0.70 XP per regular
+or big serving. Fractional XP persists until a whole point can be awarded.
+The heated 3×3 skillet drops its XP when a cook finishes. Ordinary placed
+skillet searing rewards the last manual loader, and handheld skillets reward their user.
+Existing feasts still award 0.70 points on fresh placement; the BBQ Ribs Feast
+earns Tier 4 XP when collected from its Cooking Pot recipe. Broken drops carry
+a spent marker to prevent ordinary break/re-place farming. Pot/Monster Pot/kettle
+rewards consume production credits, so re-inserting meals or re-pouring prepared
+drinks cannot farm XP. Restart both sides.
+
+The BBQ ingredients use the updated client scripts, textures, and matching
+hydration compatibility JAR. In the smoker, click the unbottled result with
+an empty glass bottle on your cursor. Click once per bottle of Liquid Smoke.
+The updated skillet compatibility JAR adds the four-serving BBQ Ribs Feast.
+Chicken Alfredo is cooked in the Cooking Pot from Ad Astra cheese, raw pasta,
+milk, chicken, and Mekanism salt; the milk bucket is returned, and the bowl
+returns when the meal is eaten. The nut-butter bottle and salted rice ball
+recipes explicitly use Mekanism salt.
 
 Available Abnormals chocolate/banana cake slices have fallback recipes.
 As selected, this overlay adds no dependency mods or alternative full

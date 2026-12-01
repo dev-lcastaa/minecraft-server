@@ -1,6 +1,7 @@
 // Runtime hooks live in hydration-compat; this registry entry is shared by both sides.
 StartupEvents.registry('mob_effect', event => {
-  event.create('kubejs:liquid_nourishment').displayName('Liquid Nourishment').beneficial().color(0xE8B44B)
+  event.create('kubejs:thirst').displayName('Thirst').harmful().color(0xB84C58)
+  event.create('kubejs:thirst_nourishment').displayName('Thirst Nourishment').beneficial().color(0x57B9D2)
 })
 
 const CookingRuntime = Java.loadClass('serverfixes.hydration.Cooking')

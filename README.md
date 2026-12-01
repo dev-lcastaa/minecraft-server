@@ -763,41 +763,86 @@ explain the new preparation stations.
 
 #### Food, honey drinks and cooking rewards
 
-Import the updated cooking startup/server scripts and
-`hydration-compat-1.20.1-1.0.0.jar` on both sides, then restart.
-Plain steak, bread and baked potatoes retain their hunger values but use a
-0.20 saturation multiplier (3.2, 2 and 2 saturation respectively before caps).
-Bowl/plate meals receive at least a 1.0 multiplier and at least +0.25 over
-their previous multiplier. Juices/teas receive proper saturation; strong
-drinks have a minimum 2.0 multiplier. Original effects and containers remain.
-All edible Ender's Delight items receive **+2 hunger** and a saturation
-multiplier of at least 1.2 and at least +0.4 over their previous value.
-Zero-nutrition teas/juices receive at least two hunger, so the multiplier
-actually restores saturation: at least five normal, eight strong, or 4.8
-Ender saturation before vanilla caps. Foodless drinks receive equivalent
-restoration.
+The Phase 3 food rebalance is generated from
+[`food-catalog`](./tools/food-catalog/) and applied by
+`hydration-compat-1.20.1-1.0.0.jar`; install matching server/client JARs and
+restart. Tier 1 foods become 2 hunger / 1.5 effective saturation, Tier 2
+foods keep their current hunger clamped to 3–4 / 3 saturation, and Tier 3
+foods become 8 / 8.5. Tier 4 foods keep current hunger and gain 4 effective
+saturation. The vanilla cake block's individual bites use the Tier 1 target.
+All configured Thirst drinks restore thirst without hunger or saturation.
+Teas and matcha lattes also grant Farmer's Delight Comfort for **60 seconds**.
+Dungeons Delight non-drink foods have an 80% chance to apply Hunger for 30
+seconds, like rotten flesh.
 
-The native kettle honey upgrades use 1000 mB of an existing drink plus one
-honey bottle to produce 1000 mB of its strong version (normally four glasses).
-All ten Farmer's Respite strong beverages grant **10 minutes of Liquid
-Nourishment**, reducing exhaustion by **75%**, including natural healing.
-Christmas Tea/Matcha Latte are not automatically strong drinks just because
-their recipes contain honey.
+Honey bottles are not configured as thirst drinks. They retain their hunger
+restoration, provide **2 saturation**, and apply the harmful Thirst effect for
+**45 seconds**. Thirst increases thirst exhaustion at the same rate as vanilla
+Hunger increases food exhaustion. The beneficial **Thirst Nourishment** effect
+suppresses thirst exhaustion without reducing hunger exhaustion.
 
-Medium/big foods use the audited Cravings regular/big meal tags. Successful
-player extraction from pots/Monster Pots/kettles awards **0.35 XP points per
-regular serving**, like furnace-cooked meat, and **0.70 points per big meal**,
-including GUI/shift-click extraction. A placed skillet
-rewards its last successful manual loader if that player is still online in
-the dimension; a handheld skillet rewards its user. Four eligible servings
-award 1.4 regular or 2.8 big-meal points. Fractional XP accumulates in persistent
-player data until a whole point can be awarded, independent of player level.
-Fresh successful feast placement awards **0.70 points**;
-creative, cancelled and failed placement awards none. Broken feast drops
-carry a spent marker to prevent ordinary break/re-place XP farming.
+Kettles can upgrade tea with `festive_delight:cinnamon_powder` and juice with
+sugar into **38 distinct drink items**. Each variant keeps its base thirst
+values, is visually marked, and grants Thirst Nourishment for **90 seconds**.
+Teas retain their 60-second Comfort effect.
+
+Smoke wood planks in a vanilla smoker using normal fuel. With an empty glass
+bottle on your cursor, click the Unbottled Liquid Smoke in the output slot to
+fill one bottle. The unbottled result cannot be taken by hand, extracted by
+automation, or recovered by breaking the smoker. Liquid Smoke, sugar,
+Mekanism salt, and a honey bottle make three bottles of BBQ Sauce in the
+Cooking Pot. The Liquid Smoke and honey bottle return their two empty glass
+bottles; an empty bottle can also be used to collect sauce directly from the
+pot. Four cooked pork ribs and BBQ Sauce make a placeable four-serving BBQ Ribs
+Feast. Chicken Alfredo is cooked in the pot from Ad Astra cheese, Farmer's
+Delight raw pasta, milk, chicken, and Mekanism salt; the milk bucket is returned
+and the meal returns a bowl when eaten. The nut-butter bottle and salted rice
+ball recipes now use Mekanism salt explicitly.
+
+Eligible Tier 1–4 food servings award **0.25 / 0.75 / 1.25 / 1.75 XP
+points** at the skillet, Cooking Pot, Monster Pot and kettle, based on the
+output food's tier rather than its regular/big-meal tag. Simple foods keep
+their native point-XP rewards. Drinks have no food tier, so kettle drinks
+retain their legacy **0.35 / 0.70 XP** per regular/big serving. Fractional XP
+carries between servings. Ordinary searing on a placed skillet rewards the
+last successful manual loader if that player is still online in the dimension;
+a handheld skillet rewards its user. Four eligible servings award **1 / 3 / 5 / 7 points**
+at Tiers 1–4; four regular or big kettle drinks award 1.4 / 2.8 points,
+respectively. Fractional XP accumulates in persistent player data until a
+whole point can be awarded, independent of player level. Fresh successful feast
+placement still awards **0.70 points**;
+creative, cancelled and failed placement awards none for existing feasts; the
+BBQ Ribs Feast earns Tier 4 XP when its Cooking Pot output is collected instead.
+Broken feast drops carry a spent marker to prevent ordinary break/re-place XP farming.
 Pot/Monster Pot/kettle awards consume production credits created only by
 successful cooking/brewing; prefilled meals or re-pouring prepared drinks do
-not create XP. Small dishes keep their native point-XP rewards.
+not create XP.
+
+Sneak-right-click a placed skillet to open its 3×3 recipe grid. The slot in
+the pictured pan stays empty until a heated cook finishes. The 3×3 skillet
+accumulates fractional XP in the block and drops whole XP points on completion.
+Taking the meal (including shift-click) returns leftovers, such as empty buckets, to
+the collecting player's inventory. If the inventory is full, the excess drops
+at the player. Ordinary right-click searing is unchanged.
+After recipes load, eligible meals that need a 3×3 grid move to the skillet.
+Meals that also fit the 2×2 inventory grid can use either method. Drinks,
+storage unpacking and non-crafting stations keep their recipes.
+Build the skillet before building the client EMI integration; the EMI compiler
+uses the local skillet JAR.
+
+##### Delights & Thirst rollout
+
+1. Back up the world and stop the server. Rebuild and deploy the image with the
+   matching skillet and hydration JARs, updated cooking datapack, Thirst config,
+   and KubeJS scripts. Keep the replacement `skillet_recipes.js`: older copies
+   removed crafting recipes before the skillet could inspect them.
+2. With Minecraft closed, apply the [client overlay](./client-config/README.md#delights--thirst-update)
+   and restart clients. The EMI and container-label JARs are client-only.
+3. After the server is healthy, check for recipe or registry errors in the startup
+   log. In-game, confirm that bread uses the heated Skillet rather than the
+   crafting table, the Skillet category opens in EMI, a tea with cinnamon grants
+   Thirst Nourishment, and the smoker, BBQ Ribs Feast and Chicken Alfredo work.
+   Also verify that the two thirst effects show the new icons.
 
 Copper tools, weapons and armor (Vanilla Backport sword/pickaxe/axe/shovel/
 hoe/spear, armor, horse and nautilus armor, Delightful's copper knife and
@@ -935,12 +980,13 @@ The add-on requires the installed Thirst version reported by Forge as
 and clients before restarting. The KubeJS startup hook keeps temporary brewing
 state in its synchronous event callbacks; it does not load Java utility classes
 outside KubeJS's class allowlist.
-The installed vendor audit covers 153 declarative recipe outputs for 71 of
-the 103 configured drink IDs across 10 serializers, including conditional
+The installed vendor audit covers 150 declarative recipe outputs for 70 of
+the 140 configured drink IDs across 10 serializers, including conditional
 recipes that may not be active. No unsupported output shapes remain in that
-catalog. The remaining 32 IDs have no declarative production result; this
-count does not imply 103 verified active recipes. Runtime logs report changed,
-already-pure, and unsupported outputs. Already-pure outputs remain untouched.
+catalog. The remaining 70 IDs have no vendor-declared production result;
+generated kettle variants are covered by the cooking compatibility datapack.
+This count does not imply 140 verified active recipes. Runtime logs report
+changed, already-pure, and unsupported outputs. Already-pure outputs remain untouched.
 
 [`water-compat`](./server-config/new-world/datapacks/water-compat/) adds pot
 and kettle purification. A heated Farmer's Respite kettle holding water and no
@@ -965,12 +1011,17 @@ are ordinary blocks without persistent inventory. A coordinate-only reservoir
 would not safely survive moving/replacing blocks or support finite refills.
 Their existing behavior remains unchanged.
 
-#### EMI/JEI recipe viewer fixes
+#### EMI/JEI recipe viewer
 
 [`emi-jei-compat`](./tools/emi-jei-compat/) (client only, in
-`client-config/mods`) patches EMI 1.1.24's JEI bridge, which predates the
-installed JEI 15.74:
+`client-config/mods`) adds the Skillet recipe category and patches EMI 1.1.24's
+JEI bridge, which predates the installed JEI 15.74:
 
+- Skillet recipes show their 3×3 ingredients, returned containers, and output.
+  Hover over the progress arrow for the cook time. The skillet is also listed
+  as the workstation.
+- Thirst Nourishment information is attached to the upgraded tea and juice
+  entries, so the 1.5-minute effect is visible from their EMI pages.
 - Hovering an empty Farmer's Respite kettle tank no longer shows "Error
   rendering tooltip"; EMI treats the tank's null ingredient as empty.
 - Recipe pages with JEI recipe transfer, such as Brewing while the kettle is
@@ -980,7 +1031,47 @@ installed JEI 15.74:
 JEI cannot simply be downgraded: the method arrived in 15.35, and Polymorph
 requires JEI 15.57 or newer. EMI still lacks JEI's newer `IPlaceable.setPosition`
 and `IRecipeLayoutBuilder.createFocusLink`; a recipe page that calls them can
-still fail. Remove this patch once EMI implements the newer JEI API.
+still fail. Remove the bridge workarounds once EMI implements the newer JEI API.
+
+#### Container screen labels
+
+[`container-label-compat`](./tools/container-label-compat/) is client-only.
+It hides container titles and inventory headings on vanilla and installed
+modded screens, including cooking containers, Create and Mekanism machines.
+It changes label components at their drawing sites, not the underlying screen
+title or inventory name. Tooltips, buttons, recipe names, machine status and
+slot positions remain unchanged. Text baked into a texture is not affected.
+Install `client-config/mods/container-label-compat-1.20.1-1.0.0.jar` and restart
+Minecraft; the server does not need the patch or a restart.
+
+Rebuild after adding or updating GUI mods with
+`python3 tools/container-label-compat/build.py`. The build discovers container
+subclasses and their title drawing methods from the bundled Forge client and
+mod JARs. Validate against those actual classes with
+`python3 -m unittest tests.test_container_labels_compat`.
+
+#### Food and drink catalog
+
+[`food-catalog`](./tools/food-catalog/) records the live edible, drinkable and
+placeable-food registry, current nutrition and saturation, configured thirst
+values, and declared recipes from mod JARs and server datapacks. Recipe entries
+include their station, ingredient count, conditions and source. Nutrition is
+`null` when an item has no direct food properties, as with placeable meal
+blocks; the served food item is listed separately when registered.
+The complete human-readable list is [catalog.md](./tools/food-catalog/catalog.md);
+`catalog.json` is the detailed machine-readable manifest.
+
+The active Tier 1–4 assignments are based on recipe complexity and the reviewed
+named exceptions. Copper carrots, golden apples (including enchanted), raw and
+cooked Butcher's Delight meats, and cake slices are Tier 1; rock candy is Tier 2,
+pies are Tier 3 and whole cakes are Tier 4. The catalog records current and
+target hunger/saturation values and XP per cook; items without direct food
+properties use their serving item's or block's food values. Rebuild from its
+checked-in registry snapshot with `python3 tools/food-catalog/build.py`; the
+hydration and skillet builders package the data used at runtime. Validate with
+`python3 -m unittest tests.test_food_catalog tests.test_skillet_compat`.
+Refresh the live snapshot with `export_registry.js`, then pass the captured
+KubeJS log to the build command using `--registry-log <path>`.
 
 #### Planters and fungus colonies
 
@@ -1286,7 +1377,7 @@ redeploy. Other mod configs stay persistent in the volume.
 | `quark-common.toml` | `Automatic Tool Restock = false`, `Inventory Sorting = false` | Selected inventory profile |
 | `quark-common.toml` | `Quick Armor Swapping = true` | Sneak-right-click armor stands to exchange equipped armor |
 | `quark-common.toml` | `Villagers Use Simple Harvest = false` | Leave villager farming to Smarter Farmers; player harvesting stays enabled |
-| `thirst/item_settings.toml` | 103 explicit drink IDs and 176 food IDs | Add verified drinks, soups, cups, fruit, and moist foods from the installed pack |
+| `thirst/item_settings.toml` | 140 explicit drink IDs and 176 food IDs | Add verified drinks, soups, cups, fruit, and moist foods from the installed pack |
 | `thirst/common.toml`, `thirst/keyword.toml` | Preserve current balance; keyword matching off | Match client gameplay settings without matching decorative food-display items |
 | `mbackrooms/Mbackrooms-Config-Common.toml` | `partialLootKeeping = false` | Backrooms otherwise saves about 30% of inventory even outside its dimensions |
 | `chunky/config.json` | `updateInterval = 60` | Pregeneration progress logs once a minute instead of every second |
@@ -1326,7 +1417,7 @@ Oddities features remain disabled. The add-on itself contains no gameplay code;
 it unlocks the implementations already in Quark. Its mandatory Quark dependency
 is satisfied by the installed Quark 4.0-462.
 
-Thirst now has **103 drinks and 176 foods**, with identical server and client
+Thirst now has **140 drinks and 176 foods**, with identical server and client
 item settings. The November 4 expansion adds 44 drinks and 101 foods without
 changing the previous entries. The November 7 pass adds 52 more IDs: milk
 buckets, Cold Sweat's filled waterskin (`6/8`), Doggy Talents soy milk and sake,

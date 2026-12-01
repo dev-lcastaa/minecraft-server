@@ -1,0 +1,39 @@
+{
+  "base": {
+    "count": 1000,
+    "fluid": "delightful:long_prickly_pear_juice"
+  },
+  "brewingtime": 200,
+  "conditions": [
+    {
+      "modid": "farmersrespite",
+      "type": "forge:mod_loaded"
+    },
+    {
+      "type": "delightful:enabled",
+      "value": "prickly_pear_juice"
+    },
+    {
+      "type": "delightful:enabled",
+      "value": "long_prickly_pear_juice"
+    },
+    {
+      "type": "forge:not",
+      "value": {
+        "tag": "forge:fruits/prickly_pear",
+        "type": "forge:tag_empty"
+      }
+    }
+  ],
+  "experience": 0.35,
+  "ingredients": [
+    {
+      "item": "minecraft:sugar"
+    }
+  ],
+  "result": {
+    "count": 1000,
+    "fluid": "kubejs:thirst_nourished_delightful_long_prickly_pear_juice_ready_1"
+  },
+  "type": "farmersrespite:brewing"
+}
