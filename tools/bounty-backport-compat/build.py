@@ -223,6 +223,21 @@ def quark_flags(config):
     return flags
 
 
+def supplementaries_disabled_flags(config):
+    # Supplementaries/Moonlight feature() binds `<category>.<name> = false` (or `<feature>.enabled`) to flag <name>.
+    disabled = set()
+    def walk(section, name=None):
+        for key, value in section.items():
+            if isinstance(value, dict):
+                walk(value, key)
+            elif value is False and key == "enabled" and name:
+                disabled.add(name)
+            elif value is False and key != "enabled":
+                disabled.add(key)
+    walk(config)
+    return disabled
+
+
 def item_id(value):
     if isinstance(value, str):
         return value if ":" in value else f"minecraft:{value}"
@@ -589,6 +604,9 @@ def resources():
     flags = quark_flags(quark)
     mods.update("__quark_known__" + name for name in flags)
     mods.update("__quark__" + name for name, enabled in flags.items() if enabled)
+    supplementaries_off = supplementaries_disabled_flags(tomllib.loads(
+        (ROOT / "server-config/config/supplementaries-common.toml").read_text()))
+    mods.update("__supplementaries_off__" + name for name in supplementaries_off)
     disabled_items = {}
     for name, (_, recipe) in data.items():
         if "/recipes/" not in name or "/advancements/" in name:
@@ -599,6 +617,12 @@ def resources():
             disabled_items.update({item_id(output): f"Quark feature disabled: {', '.join(disabled_flags)}"
                                    for output in recipe_outputs(recipe)
                                    if item_id(output) and item_id(output).startswith("quark:")})
+        disabled_flags = [c["flag"] for c in recipe.get("conditions", []) + recipe.get("global_conditions", [])
+                          if c.get("type") == "supplementaries:flag" and c.get("flag") in supplementaries_off]
+        if disabled_flags:
+            disabled_items.update({item_id(output): f"Supplementaries feature disabled: {', '.join(disabled_flags)}"
+                                   for output in recipe_outputs(recipe)
+                                   if item_id(output) and item_id(output).startswith("supplementaries:")})
     data["__acquisition_world_refs__"] = ("installed jar placement resources", world_refs)
     data["__disabled_bounty_items__"] = ("authoritative server config and recipe flags", disabled_items)
     data["__namespace_jars__"] = ("asset namespace ownership", {k: sorted(v) for k, v in namespace_jars.items()})
@@ -614,8 +638,10 @@ def conditions_met(value, mods, condition=False):
     if not isinstance(value, dict):
         return True
     if not condition:
-        return conditions_met(value.get("conditions", []), mods, True)
+        return conditions_met(value.get("conditions", []) + value.get("global_conditions", []), mods, True)
     kind = value.get("type", "")
+    if kind == "supplementaries:flag":
+        return False if "__supplementaries_off__" + value.get("flag", "") in mods else None
     if kind in ("forge:mod_loaded", "neoforge:mod_loaded"):
         return value["modid"] in mods
     if kind == "forge:false":

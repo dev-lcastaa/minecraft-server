@@ -121,7 +121,7 @@ hooks, custom juice fluids, or carcass stack sizes.
 
 - Cooking compatibility moves juice preparation to Farmer's Respite kettles
   and Ender's Delight crafted foods to the Dungeons Delight Monster Pot.
-  Tooltips identify the required stations. New cutting recipes and shared
+  The recipe viewer shows stations and ingredients. New cutting recipes and shared
   tentacle ingredients are supplied by the server.
 - Jade season compatibility shows server-authoritative crop preferences,
   greenhouse/humidity information, and sapling growth requirements. Hold Shift
@@ -155,8 +155,8 @@ hooks, custom juice fluids, or carcass stack sizes.
   become My Nether's Delight fungus colonies, and colonies grow on planters.
   Clients need the JAR so seed placement is not rejected locally.
 - `mods/emi-jei-compat-1.20.1-1.0.0.jar` (client only) adds the Skillet recipe
-  category, documents Thirst Nourishment on upgraded drinks, and fixes EMI's
-  kettle tooltip and JEI bridge recipe-page errors.
+  category and fixes EMI's kettle tooltip and JEI bridge recipe-page errors.
+  Upgraded drinks show the Thirst Nourishment duration on their item tooltips.
 - `mods/lunar-events-compat-1.20.1-1.0.0.jar` runs the moon gameplay (Chaos
   fights, Peaceful, Horde, Baby Horde, Ender shulkers) and makes moons rise at
   the seasonal sunset and end at sunrise. Servers and clients both need it;
@@ -223,7 +223,9 @@ Honey bottles are not Thirst drinks. They keep their hunger restoration, add
 2 saturation, and apply harmful Thirst for 45 seconds. Kettle upgrades use
 cinnamon powder for tea and sugar for juice, producing distinct drink variants
 that grant Thirst Nourishment for 90 seconds. Thirst Nourishment stops thirst
-exhaustion without reducing hunger exhaustion. Skillet cooks award 0.25, 0.75,
+exhaustion without reducing hunger exhaustion. The thirst bar uses dark green
+drops for Thirst and blue drops with gold sparkles for Thirst Nourishment.
+Skillet cooks award 0.25, 0.75,
 1.25 or 1.75 XP points
 based on the output tier for eligible foods cooked on the skillet, Cooking Pot,
 Monster Pot or kettle. Simple foods keep their native point-XP rewards. Drinks
@@ -240,11 +242,24 @@ drinks cannot farm XP. Restart both sides.
 The BBQ ingredients use the updated client scripts, textures, and matching
 hydration compatibility JAR. In the smoker, click the unbottled result with
 an empty glass bottle on your cursor. Click once per bottle of Liquid Smoke.
+Unbottled smoke already in your inventory can also be crafted with an empty bottle.
 The updated skillet compatibility JAR adds the four-serving BBQ Ribs Feast.
 Chicken Alfredo is cooked in the Cooking Pot from Ad Astra cheese, raw pasta,
 milk, chicken, and Mekanism salt; the milk bucket is returned, and the bowl
 returns when the meal is eaten. The nut-butter bottle and salted rice ball
 recipes explicitly use Mekanism salt.
+Eight more meals use the Cooking Pot unless noted (tiers in brackets).
+Rack Roast [3] and Rib & Mushroom Pot [4] accept any cooked beef, pork or llama
+ribs, goat rack or sheep rack. Rack Roast adds potato, carrot, onion and salt;
+Rib & Mushroom Pot adds brown and red mushrooms, potato, onion and salt.
+Lobster Mac and Cheese [3] uses cooked lobster tail, raw pasta, cheese, milk and
+salt. Brisket Mac and Cheese [3] uses cooked beef, raw pasta, cheese, milk,
+salt and BBQ Sauce. Butter Chicken [4] uses raw chicken, animal fat, two
+onions, potato and salt. Mushroom-Stuffed Baked Potato [2] uses a baked potato,
+brown and red mushrooms, cheese, onion and salt. In the skillet, Ham & Potato
+Hash [3] uses either cooked or smoked ham with potato, egg, onion and salt, and
+Alex's Mobs Shrimp Fried Rice [3] uses raw shrimp, cooked rice, egg, onion and
+carrot; it has a new texture. Pot meals except the stuffed potato return a bowl.
 
 Available Abnormals chocolate/banana cake slices have fallback recipes.
 As selected, this overlay adds no dependency mods or alternative full

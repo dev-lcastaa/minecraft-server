@@ -22057,6 +22057,18 @@
       "unitWorth": 1800.0,
       "weightMult": 0.1
     },
+    "bounty_backport_compat_compat_supplies_objs_scp_ultimate_scp_1048fragment": {
+      "amount": {
+        "max": 1,
+        "min": 1
+      },
+      "content": "scp_ultimate:scp_1048fragment",
+      "rarity": "UNCOMMON",
+      "timeMult": 3.0,
+      "type": "item",
+      "unitWorth": 920.0,
+      "weightMult": 0.1
+    },
     "bounty_backport_compat_compat_supplies_objs_shutterup_acacia_shutter": {
       "amount": {
         "max": 32,
@@ -27775,5 +27787,5 @@
     }
   },
   "replace": false,
-  "weightMult": 0.01088850174216028
+  "weightMult": 0.0108837614279495
 }

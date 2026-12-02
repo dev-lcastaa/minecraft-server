@@ -14,6 +14,7 @@ SOURCE = Path(__file__).resolve().parent
 SNAPSHOT = SOURCE / "registry_snapshot.json"
 CATALOG = SOURCE / "catalog.json"
 MARKDOWN = SOURCE / "catalog.md"
+REVIEWED_TIERS = SOURCE / "reviewed_tiers.json"
 DRINK_CONFIG = ROOT / "server-config/config/thirst/item_settings.toml"
 MODS = ROOT / "mods"
 DERIVED_MOD_JARS = {
@@ -183,6 +184,14 @@ def _recipes_by_output(item_ids):
     found = {item_id: [] for item_id in item_ids}
     audit = json.loads((ROOT / "tools/skillet-compat/recipe-audit.json").read_text())
     routes = {entry["id"]: entry for entry in audit["recipes"] if entry["decision"] != "keep"}
+    routed = set()
+    def skillet(record, ident, ingredients):
+        routed.add(ident)
+        return dict(record, station="skillet",
+                    id=f"skillet_compat:{ident.replace(':', '/')}__skillet_01",
+                    recipe_type="skillet_compat:skillet_crafting",
+                    cook_time=100 if ingredients <= 2 else 200 if ingredients <= 4 else
+                    300 if ingredients <= 6 else 400, experience=0.75)
     for source, path, wrapper in recipe_sources():
         ident = _recipe_id(path)
         for recipe, conditions in _conditional_variants(wrapper):
@@ -203,25 +212,38 @@ def _recipes_by_output(item_ids):
                 }
                 route = routes.get(ident)
                 if record["station"] == "crafting_table" and route and output in route["outputs"]:
-                    found[output].append(dict(record, station="skillet",
-                        id=f"skillet_compat:{ident.replace(':', '/')}__skillet_01",
-                        recipe_type="skillet_compat:skillet_crafting",
-                        cook_time=100 if ingredients <= 2 else 200 if ingredients <= 4 else
-                        300 if ingredients <= 6 else 400, experience=0.75))
+                    found[output].append(skillet(record, ident, ingredients))
                     if route["decision"] == "move":
                         continue
                 found[output].append(record)
+    # Special recipes (e.g. suspicious stew) declare no result, so only the audit knows their output.
+    for ident, route in routes.items():
+        if ident in routed:
+            continue
+        for variant in route["variants"]:
+            for output in route["outputs"]:
+                if output in found:
+                    found[output].append(skillet({
+                        "recipe_type": variant["type"], "ingredient_count": variant["ingredient_slots"],
+                        "conditions": variant["conditions"], "source": variant["source"],
+                    }, ident, variant["ingredient_slots"]))
     for recipes in found.values():
         recipes.sort(key=lambda recipe: (
             recipe["id"], recipe["source"], recipe["recipe_type"]))
     return found
 
 
-def assign_tier(item, drink_ids):
+def reviewed_tiers():
+    return json.loads(REVIEWED_TIERS.read_text())
+
+
+def assign_tier(item, drink_ids, reviewed=None):
     if item["id"] in drink_ids or item["use_animation"] == "DRINK":
         return "drink", "drink item or configured thirst drink"
     if item["id"] in NON_FOOD_CONSUMABLES:
         return "excluded", "non-food consumable or mod display item"
+    if reviewed and item["id"] in reviewed:
+        return reviewed[item["id"]], "reviewed tier list"
 
     path = item["id"].split(":", 1)[1]
     if item["id"] in {"miners_delight:copper_carrot", "minecraft:golden_apple",
@@ -342,10 +364,12 @@ def render_markdown(catalog):
         f'{summary["recipe_records"]:,} declared recipe records are summarized by station '
         "and ingredient count. Recipe IDs, sources and conditions are in `catalog.json`.",
         "",
-        "Tier assignments and rebalance targets are now active. Values use vanilla hunger points "
-        "and effective saturation points. Tier 2 hunger keeps each item's current value clamped "
-        "to 3–4; Tier 4 keeps current hunger and adds 4 saturation. Drinks are unchanged in Phase 3. "
-        "Copper carrots, golden apples (including enchanted), Butcher's Delight meats and cake slices are Tier 1. "
+        "Tier assignments and rebalance targets are now active. Foods in `reviewed_tiers.json` use "
+        "their hand-reviewed tier; other foods use the automatic rules. Values use vanilla hunger points "
+        "and effective saturation points (saturation actually restored). Tier 2 hunger keeps each item's current value clamped "
+        "to 3–4; Tier 4 keeps current hunger and adds 4 saturation. Tiered foods stack to 32, 16, 8 "
+        "and 4 for Tiers 1–4. Drinks are unchanged in Phase 3. "
+        "Without a reviewed tier, copper carrots, golden apples (including enchanted), Butcher's Delight meats and cake slices are Tier 1. "
         "Rock candy is Tier 2, pies are Tier 3, and whole cakes "
         "are Tier 4. Items without direct food properties use their serving item's or block's food values.",
         "",
@@ -415,12 +439,14 @@ def build():
         raise ValueError("Thirst drinks missing from live registry: " + ", ".join(sorted(missing_drinks)))
 
     recipe_map = _recipes_by_output(registry_items)
+    reviewed = reviewed_tiers()
     catalog_items = []
     for item_id, snapshot in sorted(registry_items.items()):
         record = {
             "id": item_id,
             "nutrition": snapshot["nutrition"],
-            "saturation": round(snapshot["saturation"], 4)
+            # The export records nutrition x modifier; eating restores twice that.
+            "saturation": round(snapshot["saturation"] * 2, 4)
                 if snapshot["saturation"] is not None else None,
             "edible": snapshot["edible"],
             "placeable": snapshot["placeable"],
@@ -430,7 +456,8 @@ def build():
             "thirst": drink_settings.get(item_id),
             "recipes": recipe_map[item_id],
         }
-        record["tier"], record["tier_reason"] = assign_tier(record, set(drink_settings))
+        record["tier"], record["tier_reason"] = assign_tier(
+            record, set(drink_settings), reviewed)
         record["target_nutrition"], record["target_saturation"] = rebalance_values(
             record, record["tier"])
         record["experience_per_cook"] = XP_PER_COOK.get(record["tier"])

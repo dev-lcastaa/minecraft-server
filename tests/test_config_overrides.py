@@ -122,7 +122,7 @@ class ConfigOverridesTest(unittest.TestCase):
         self.assertNotIn("farmersdelight:honey_glazed_ham", config["Farmer's delight Compat"]["Sweet Foods"])
         self.assertIn("butchersdelightfoods:cooked_leg_cow", categories["Meaty Foods"])
         self.assertIn("supplementaries:candy", categories["Sweet Foods"])
-        self.assertIn("supplementaries:pancake", categories["Hearty Foods"])
+        self.assertNotIn("supplementaries:pancake", foods)
         self.assertTrue(any((ROOT / "mods").glob("Butchersdelight Foods *.jar")))
         self.assertNotIn("dungeonsdelight:blazing_blood_sausage", foods)
         self.assertTrue(config["Farmer's delight Compat"]["Farmer's Delight Compatibility"])

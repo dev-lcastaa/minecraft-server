@@ -51,6 +51,34 @@ class CookingCompatTest(unittest.TestCase):
         self.assertNotIn("replaceInput", script)
         self.assertNotIn("replaceOutput", script)
 
+    @unittest.skipUnless(shutil.which("node"), "Node.js is required for KubeJS callback fixtures")
+    def test_client_tooltips_keep_effects_without_duplicate_recipe_guidance(self):
+        fixture = """
+const fs = require('node:fs'), vm = require('node:vm')
+const tips = {}
+const plain = text => text
+for (const path of process.argv.slice(1)) {
+  vm.runInNewContext(fs.readFileSync(path, 'utf8'), {
+    Text: {aqua: plain, gold: plain, gray: plain, darkPurple: plain},
+    ItemEvents: {tooltip(callback) { callback({add(items, text) {
+      for (const item of [].concat(items)) (tips[item] ||= []).push(text)
+    }}) }}
+  })
+}
+console.log(JSON.stringify(tips))
+"""
+        scripts = ROOT / "client-config/kubejs/client_scripts"
+        tips = json.loads(subprocess.check_output([
+            "node", "-e", fixture, str(scripts / "cooking_compat_tooltips.js"),
+            str(scripts / "hydration_tooltips.js"),
+        ], text=True))
+        self.assertEqual(tips["farmersrespite:gamblers_tea"], ["Comfort for 1 minute. Restores thirst, not hunger."])
+        self.assertEqual(tips["kubejs:thirst_nourished_farmersdelight_melon_juice"], ["Thirst Nourishment for 1:30."])
+        for item in ("farmersdelight:melon_juice", "endersdelight:chorus_pie",
+                     "abnormals_delight:banana_cake_slice", "minecraft:bread", "minecraft:glass_bottle",
+                     "#cravings:regular_food", "#cravings:big_meal"):
+            self.assertNotIn(item, tips)
+
     def test_schema_limits_and_private_fluid_registration(self):
         fluids = self.manifest["fluids"]
         upgrade_base_fluids = {

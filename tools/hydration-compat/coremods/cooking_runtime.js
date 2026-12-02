@@ -10,6 +10,7 @@ function initializeCoreMod() {
   var Jump = Java.type('org.objectweb.asm.tree.JumpInsnNode');
   var Label = Java.type('org.objectweb.asm.tree.LabelNode');
   var owner = 'serverfixes/hydration/Cooking';
+  var stacks = 'serverfixes/hydration/FoodStacks';
   var stack = 'Lnet/minecraft/world/item/ItemStack;';
   var player = 'Lnet/minecraft/world/entity/player/Player;';
   var foodData = 'Lnet/minecraft/world/food/FoodData;';
@@ -97,6 +98,28 @@ function initializeCoreMod() {
     return returns(m, O.ARETURN, function() {
       var p = new List(); p.add(new Var(O.ALOAD, 0));
       p.add(helper('food', '(Lnet/minecraft/world/food/FoodProperties;Lnet/minecraft/world/item/Item;)Lnet/minecraft/world/food/FoodProperties;'));
+      return p;
+    });
+  });
+  hooks.cooking_item_stack_limit = target('net.minecraft.world.item.Item', 'm_41459_', '()I', function(m) {
+    return returns(m, O.IRETURN, function() {
+      var p = new List(); p.add(new Var(O.ALOAD, 0));
+      p.add(new Call(O.INVOKESTATIC, stacks, 'maxStackSize', '(ILnet/minecraft/world/item/Item;)I', false));
+      return p;
+    });
+  });
+  hooks.cooking_stack_limit = target('net.minecraft.world.item.ItemStack', 'm_41741_', '()I', function(m) {
+    return returns(m, O.IRETURN, function() {
+      var p = new List(); p.add(new Var(O.ALOAD, 0));
+      p.add(new Call(O.INVOKESTATIC, stacks, 'maxStackSize', '(I' + stack + ')I', false));
+      return p;
+    });
+  });
+  hooks.cooking_stacked_eating = target('net.minecraft.world.entity.LivingEntity', 'm_8095_', '()V', function(m) {
+    return afterCall(m, 'onItemUseFinish', function() {
+      var p = new List(); p.add(new Var(O.ALOAD, 0)); p.add(new Var(O.ALOAD, 2));
+      p.add(new Call(O.INVOKESTATIC, stacks, 'finishEating',
+        '(' + stack + 'Lnet/minecraft/world/entity/LivingEntity;' + stack + ')' + stack, false));
       return p;
     });
   });

@@ -65,12 +65,10 @@ class FoodCatalogTest(unittest.TestCase):
         self.assertEqual(len(skillet), 1)
         self.assertEqual(skillet[0]["ingredient_count"], 9)
         self.assertEqual(skillet[0]["cook_time"], 400)
-        self.assertEqual(skillet[0]["experience"], 1.25)
+        self.assertEqual(skillet[0]["experience"], 1.75)
 
     def test_tier_rules_handle_complexity_and_named_dish_families(self):
-        for item_id in ("miners_delight:copper_carrot", "minecraft:golden_apple",
-                        "minecraft:enchanted_golden_apple"):
-            self.assertEqual(self.items[item_id]["tier"], "tier_1", item_id)
+        self.assertEqual(self.items["minecraft:enchanted_golden_apple"]["tier"], "tier_1")
         simple = {
             "id": "minecraft:cooked_beef", "nutrition": 8, "use_animation": "EAT",
             "recipes": [{"ingredient_count": 1}],
@@ -105,6 +103,8 @@ class FoodCatalogTest(unittest.TestCase):
         self.assertEqual(BUILD.assign_tier(crust, set())[0], "tier_1")
 
         for item in self.catalog["items"]:
+            if item["tier_reason"] == "reviewed tier list":
+                continue
             path = item["id"].split(":", 1)[1]
             if BUILD.CAKE_NAMES.search(path):
                 self.assertEqual(item["tier"], "tier_1" if "cake_slice" in path else "tier_4", item["id"])
@@ -148,6 +148,21 @@ class FoodCatalogTest(unittest.TestCase):
                 recipe["experience"] == experience[tier]
                 for recipe in item["recipes"] if recipe["station"] == "skillet"), item["id"])
 
+    def test_reviewed_tiers_override_the_automatic_rules(self):
+        reviewed = BUILD.reviewed_tiers()
+        self.assertTrue(set(reviewed.values()) <= {"tier_1", "tier_2", "tier_3", "tier_4"})
+        for item_id, tier in reviewed.items():
+            if item_id in self.items:
+                self.assertEqual(self.items[item_id]["tier"], tier, item_id)
+        self.assertEqual(self.items["farmersdelight:apple_pie"]["tier"], "tier_2")
+        self.assertEqual(self.items["minecraft:golden_apple"]["tier"], "tier_3")
+        self.assertEqual(self.items["miners_delight:copper_carrot"]["tier"], "tier_2")
+        self.assertEqual(self.items["farmersdelight:shepherds_pie_block"]["tier"], "tier_4")
+
+    def test_saturation_values_are_what_eating_restores(self):
+        carrot = self.items["minecraft:golden_carrot"]
+        self.assertEqual((carrot["nutrition"], carrot["saturation"]), (6, 14.4))
+
     def test_simple_tiers_do_not_contain_five_input_foods(self):
         simple_exceptions = {
             "minecraft:golden_apple",
@@ -155,6 +170,8 @@ class FoodCatalogTest(unittest.TestCase):
             "miners_delight:copper_carrot",
         }
         for item in self.catalog["items"]:
+            if item["tier_reason"] == "reviewed tier list":
+                continue
             largest_recipe = max(
                 (recipe["ingredient_count"] for recipe in item["recipes"]),
                 default=0,

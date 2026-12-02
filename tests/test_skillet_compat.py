@@ -22,7 +22,7 @@ class SkilletRecipeAuditTest(unittest.TestCase):
         self.assertGreater(report["candidate_count"], 0)
         self.assertEqual(report["unique_edible_outputs"],
                          len({item for entry in report["recipes"] for item in entry["outputs"]}))
-        self.assertTrue(all(entry["decision"] in ("move", "share", "keep") and entry["decision_reason"]
+        self.assertTrue(all(entry["decision"] in ("move", "keep") and entry["decision_reason"]
                             for entry in report["recipes"]))
         self.assertGreater(sum(entry["decision"] == "move" for entry in report["recipes"]), 0)
 
@@ -75,27 +75,55 @@ class SkilletRecipeAuditTest(unittest.TestCase):
         self.assertEqual([conditions for _, conditions in variants],
                          [entry["conditions"] for entry in wrapped["recipes"]])
 
-    def test_packaged_routes_distinguish_grid_shape_drinks_and_unpacking(self):
+    def test_prepared_food_is_skillet_only(self):
         entries = AUDIT.audit()["recipes"]
         decisions = {entry["id"]: entry["decision"] for entry in entries}
-        self.assertEqual(decisions["minecraft:bread"], "move")  # Three slots in a row.
-        self.assertEqual(decisions["minecraft:mushroom_stew"], "share")
+        for recipe_id in (
+            "minecraft:bread",
+            "minecraft:mushroom_stew",  # Fits the 2x2 inventory grid, still skillet-only.
+            "minecraft:pumpkin_pie",
+            "minecraft:suspicious_stew",
+            "biomeswevegone:green_apple_pie",
+            "festive_delight:festive_chiken_block_craft",
+            "mynethersdelight:crafting/hot_wings_bucket",
+        ):
+            self.assertEqual(decisions[recipe_id], "move", recipe_id)
         self.assertEqual(decisions["minecraft:honey_bottle"], "keep")
         self.assertEqual(decisions["minecraft:dried_kelp"], "keep")
         self.assertEqual(decisions["alexscaves:frosted_gingerbread_door"], "keep")
+        self.assertEqual(decisions["farmersdelight:wheat_dough_from_water"], "keep")
+        self.assertNotIn("supplementaries:pancake", decisions)  # Disabled, so no recipe to route.
+        for path in ("server-config/config/supplementaries-common.toml",
+                     "client-config/config/supplementaries-common.toml"):
+            self.assertIs(tomllib.loads((ROOT / path).read_text())["building"]["pancake"], False)
+        hidden = json.loads((ROOT / "server-config/new-world/datapacks/modpack-fixes/data/c/tags/items/"
+                             "hidden_from_recipe_viewers.json").read_text())
+        self.assertIn("supplementaries:pancake", hidden["values"])
+        source = (SOURCE / "src/serverfixes/skillet/SkilletCompat.java").read_text()
+        self.assertNotIn("m_8004_(2, 2)", source)
+        reviewed = json.loads((ROOT / "tools/food-catalog/reviewed_tiers.json").read_text())
+        experience = {"tier_1": 0.25, "tier_2": 0.75, "tier_3": 1.25, "tier_4": 1.75}
         with ZipFile(ROOT / "mods/skillet-compat-1.20.1-1.0.0.jar") as jar:
             catalog = json.loads((ROOT / "tools/food-catalog/catalog.json").read_text())
             food_items = {item["id"]: item for item in catalog["items"]}
-            expected_routes = {
-                entry["id"]: {
-                    item_id: food_items[item_id]["experience_per_cook"]
-                    for item_id in entry["outputs"]
-                    if item_id in food_items and food_items[item_id]["experience_per_cook"] is not None
-                }
-                for entry in entries if entry["decision"] != "keep"
-            }
-            expected_routes = {recipe_id: outputs for recipe_id, outputs in expected_routes.items() if outputs}
-            self.assertEqual(json.loads(jar.read("skillet_meals.json")), expected_routes)
+            expected_routes = {}
+            for entry in entries:
+                if entry["decision"] == "keep":
+                    continue
+                outputs = {}
+                for item_id in entry["outputs"]:
+                    item = food_items.get(item_id)
+                    if item and item["experience_per_cook"] is not None:
+                        outputs[item_id] = item["experience_per_cook"]
+                    elif not item and item_id in reviewed:
+                        outputs[item_id] = experience[reviewed[item_id]]
+                if outputs:
+                    expected_routes[entry["id"]] = outputs
+            routes = json.loads(jar.read("skillet_meals.json"))
+            self.assertEqual(routes, expected_routes)
+            # A moved recipe without a route would vanish from both the grid and the skillet.
+            self.assertEqual({entry["id"] for entry in entries if entry["decision"] == "move"} - set(routes), set())
+            self.assertEqual(routes["minecraft:pumpkin_pie"], {"minecraft:pumpkin_pie": 1.25})
             for entry in entries:
                 if entry["decision"] == "keep":
                     continue
@@ -104,9 +132,7 @@ class SkilletRecipeAuditTest(unittest.TestCase):
                         continue
                     self.assertIn(food_items[item_id]["tier"], {"tier_1", "tier_2", "tier_3", "tier_4"})
                     self.assertEqual(food_items[item_id]["experience_per_cook"],
-                                     {"tier_1": 0.25, "tier_2": 0.75,
-                                      "tier_3": 1.25, "tier_4": 1.75}[
-                                          food_items[item_id]["tier"]])
+                                     experience[food_items[item_id]["tier"]])
             self.assertFalse(any("/recipes/" in name for name in jar.namelist()))
         drinks = {row["id"] for row in json.loads(
             (ROOT / "tools/food-catalog/registry_snapshot.json").read_text())["items"]
@@ -116,12 +142,7 @@ class SkilletRecipeAuditTest(unittest.TestCase):
         drinks.update(entry[0] for entry in configured["Drinks"]["drinks"])
         for entry in entries:
             if entry["decision"] == "move":
-                self.assertTrue(all(not AUDIT.fits_inventory(v["recipe"]) for v in entry["variants"]),
-                                entry["id"])
                 self.assertFalse(drinks.intersection(entry["outputs"]), entry["id"])
-            elif entry["decision"] == "share":
-                self.assertTrue(all(AUDIT.fits_inventory(v["recipe"]) for v in entry["variants"]),
-                                entry["id"])
             elif drinks.intersection(entry["outputs"]):
                 self.assertEqual(entry["decision"], "keep", entry["id"])
 

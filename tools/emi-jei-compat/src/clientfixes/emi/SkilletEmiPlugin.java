@@ -5,7 +5,6 @@ import dev.emi.emi.api.EmiEntrypoint;
 import dev.emi.emi.api.EmiPlugin;
 import dev.emi.emi.api.EmiRegistry;
 import dev.emi.emi.api.recipe.BasicEmiRecipe;
-import dev.emi.emi.api.recipe.EmiInfoRecipe;
 import dev.emi.emi.api.recipe.EmiRecipeCategory;
 import dev.emi.emi.api.render.EmiTexture;
 import dev.emi.emi.api.stack.EmiIngredient;
@@ -26,7 +25,6 @@ import net.minecraftforge.registries.ForgeRegistries;
 import serverfixes.skillet.SkilletRecipe;
 import vectorwing.farmersdelight.common.registry.ModItems;
 
-import java.util.ArrayList;
 import java.util.List;
 
 @EmiEntrypoint
@@ -37,6 +35,13 @@ public final class SkilletEmiPlugin implements EmiPlugin {
         "kubejs:liquid_smoke",
         "kubejs:bbq_sauce",
         "kubejs:chicken_alfredo",
+        "kubejs:rack_roast",
+        "kubejs:rib_mushroom_pot",
+        "kubejs:lobster_mac_and_cheese",
+        "kubejs:ham_and_potato_hash",
+        "kubejs:mushroom_stuffed_baked_potato",
+        "kubejs:brisket_mac_and_cheese",
+        "kubejs:butter_chicken",
         "skillet_compat:bbq_ribs_feast",
         "skillet_compat:bbq_ribs_serving",
     };
@@ -68,21 +73,16 @@ public final class SkilletEmiPlugin implements EmiPlugin {
             registry.addRecipe(new SkilletEmiRecipe(recipe));
         }
 
-        List<EmiIngredient> upgradedDrinks = new ArrayList<>();
+        boolean foundUpgradedDrink = false;
         for (var item : ForgeRegistries.ITEMS.getValues()) {
             ResourceLocation itemId = ForgeRegistries.ITEMS.getKey(item);
             if (itemId != null && itemId.m_135827_().equals("kubejs")
                     && itemId.m_135815_().startsWith("thirst_nourished_")) {
-                EmiStack drink = EmiStack.of(item);
-                upgradedDrinks.add(drink);
-                addMissingStack(registry, drink);
+                foundUpgradedDrink = true;
+                addMissingStack(registry, EmiStack.of(item));
             }
         }
-        if (upgradedDrinks.isEmpty()) throw new IllegalStateException("No Thirst Nourishment drinks registered");
-        registry.addRecipe(new EmiInfoRecipe(
-            upgradedDrinks,
-            List.of(Component.m_237115_("emi_jei_compat.info.thirst_nourishment")),
-            new ResourceLocation("emi_jei_compat", "thirst_nourishment")));
+        if (!foundUpgradedDrink) throw new IllegalStateException("No Thirst Nourishment drinks registered");
     }
 
     private static void addMissingStack(EmiRegistry registry, EmiStack stack) {

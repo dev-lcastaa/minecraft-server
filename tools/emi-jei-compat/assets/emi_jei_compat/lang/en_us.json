@@ -1,6 +1,5 @@
 {
   "emi_jei_compat.category.skillet": "Skillet",
   "emi_jei_compat.skillet.cook_time": "Cook time: %s s",
-  "emi_jei_compat.skillet.container_returned": "Returned container",
-  "emi_jei_compat.info.thirst_nourishment": "Adding sugar to juice or cinnamon to tea in a kettle grants Thirst Nourishment for 1.5 minutes."
+  "emi_jei_compat.skillet.container_returned": "Returned container"
 }

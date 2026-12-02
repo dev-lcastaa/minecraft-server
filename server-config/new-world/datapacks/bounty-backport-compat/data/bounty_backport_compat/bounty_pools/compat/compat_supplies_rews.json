@@ -24353,6 +24353,18 @@
       "unitWorth": 1800.0,
       "weightMult": 0.1
     },
+    "bounty_backport_compat_compat_supplies_rews_scp_ultimate_scp_1048fragment": {
+      "amount": {
+        "max": 1,
+        "min": 1
+      },
+      "content": "scp_ultimate:scp_1048fragment",
+      "rarity": "UNCOMMON",
+      "timeMult": 3.0,
+      "type": "item",
+      "unitWorth": 920.0,
+      "weightMult": 0.1
+    },
     "bounty_backport_compat_compat_supplies_rews_shutterup_acacia_shutter": {
       "amount": {
         "max": 8,
@@ -25377,18 +25389,6 @@
       "content": "supplementaries:lumisene_bottle",
       "rarity": "RARE",
       "repRequired": 10,
-      "timeMult": 3.0,
-      "type": "item",
-      "unitWorth": 120,
-      "weightMult": 0.1
-    },
-    "bounty_backport_compat_compat_supplies_rews_supplementaries_pancake": {
-      "amount": {
-        "max": 8,
-        "min": 2
-      },
-      "content": "supplementaries:pancake",
-      "rarity": "UNCOMMON",
       "timeMult": 3.0,
       "type": "item",
       "unitWorth": 120,

@@ -70,12 +70,16 @@ public final class SkilletCompat {
             for (Recipe<?> recipe : manager.m_44051_()) {
                 var outputs = MEALS.get(recipe.m_6423_().toString());
                 if (outputs != null && recipe instanceof CraftingRecipe meal && meal.m_8004_(3, 3)) {
-                    var outputKey = ForgeRegistries.ITEMS.getKey(
-                        meal.m_8043_(event.getRegistryAccess()).m_41720_());
+                    var result = meal.m_8043_(event.getRegistryAccess());
+                    var outputKey = ForgeRegistries.ITEMS.getKey(result.m_41720_());
                     Float experience = outputKey == null ? null : outputs.get(outputKey.toString());
+                    // Special recipes such as suspicious stew only know their output when assembled.
+                    if (experience == null && result.m_41619_() && outputs.size() == 1)
+                        experience = outputs.values().iterator().next();
                     if (experience != null) {
+                        // Routed meals are skillet-only; the crafting grid copy is dropped.
                         recipes.add(SkilletRecipe.fromCrafting(meal, experience));
-                        if (!meal.m_8004_(2, 2)) continue;
+                        continue;
                     }
                 }
                 recipes.add(recipe);

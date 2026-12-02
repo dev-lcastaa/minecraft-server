@@ -153,7 +153,7 @@ function reload() {
   loaded();
 }
 reload();
-const excluded = ['minecraft:stone', 'minecraft:potion', 'new_mod:warped_potion', 'minecraft:cod',
+const excluded = ['minecraft:stone', 'supplementaries:pancake', 'minecraft:potion', 'new_mod:warped_potion', 'minecraft:cod',
   'farmersdelight:cod_slice', 'new_mod:raw_trout', 'farmersrespite:green_tea_leaves',
   'farmersdelight:tomato_sauce', 'create:wheat_flour', 'new_mod:cookie_dough',
   'new_mod:uncooked_chicken_stew', 'new_mod:inedible_candy', 'new_mod:raw_tagged_fillet',
@@ -163,8 +163,7 @@ const raw = ['minecraft:cod', 'farmersdelight:cod_slice', 'new_mod:raw_trout', '
 const edible = Object.keys(items).filter(id => !excluded.includes(id));
 assert.deepEqual([...tags['cravings:foods']].sort(), edible.sort());
 assert.ok(tags['cravings:sweet'].includes('supplementaries:candy'));
-assert.ok(tags['cravings:hearty'].includes('supplementaries:pancake'));
-assert.ok(tags['cravings:big_meal'].includes('supplementaries:pancake'));
+assert.ok(!tags['cravings:foods'].includes('supplementaries:pancake'));
 assert.ok(tags['cravings:regular_food'].includes('minecraft:cooked_cod'));
 assert.ok(tags['cravings:big_meal'].includes('farmersdelight:fish_stew'));
 assert.ok(tags['cravings:regular_food'].includes('minecraft:cooked_beef'));

@@ -13,9 +13,16 @@ sys.path.insert(0, str(ROOT / "tools"))
 from recipe_sources import recipe_sources
 
 FOOD_CENSUS = ROOT / "tools/food-catalog/registry_snapshot.json"
+REVIEWED_TIERS = ROOT / "tools/food-catalog/reviewed_tiers.json"
 REPORT = Path(__file__).resolve().parent / "recipe-audit.json"
 CRAFTING_TYPES = {"minecraft:crafting_shaped", "minecraft:crafting_shapeless",
                   "the_bumblezone:container_shapeless_recipe_bz"}
+# Special crafting recipes whose output is computed in code rather than declared in JSON.
+SPECIAL_CRAFTING = {
+    "minecraft:crafting_special_suspiciousstew": (["minecraft:suspicious_stew"], 4),
+}
+# Edible bucket meals that the drink suffix rule would otherwise skip.
+BUCKET_MEALS = {"mynethersdelight:hot_wings_bucket"}
 RAW_OR_INTERMEDIATE = {
     "ad_astra:cheese",
     "biomeswevegone:baobab_fruit", "biomeswevegone:blooming_oddion", "biomeswevegone:green_apple",
@@ -33,7 +40,7 @@ RAW_OR_INTERMEDIATE = {
     "sons_of_sins:flesh_of_demise", "sons_of_sins:heart", "sons_of_sins:muscle", "sons_of_sins:ribs",
 }
 STORAGE_RECIPE_MARKERS = ("unpack", "uncompress", "from_crate", "from_storage", "storage/", "thatch_revert")
-RECIPE_REVERSAL_MARKERS = ("from_slices", "uncraft", "bucket_alt", "golden_apple_from_green_apple")
+RECIPE_REVERSAL_MARKERS = ("from_slices", "uncraft", "bucket_alt")
 INGREDIENT_OUTPUTS = {"alexscaves:block_of_frosting", "unusualend:chorus_petal"}
 NON_MEALS = {
     "minecraft:melon", "supplementaries:soap", "scp_ultimate:syringe",
@@ -83,6 +90,8 @@ def _conditional_recipe(data):
 
 
 def _outputs(recipe):
+    if recipe.get("type") in SPECIAL_CRAFTING:
+        return SPECIAL_CRAFTING[recipe["type"]][0]
     values = recipe.get("result", recipe.get("results", recipe.get("output", [])))
     if isinstance(values, str):
         return [values]
@@ -95,17 +104,11 @@ def _outputs(recipe):
 
 
 def _ingredient_count(recipe):
+    if recipe["type"] in SPECIAL_CRAFTING:
+        return SPECIAL_CRAFTING[recipe["type"]][1]
     if recipe["type"] == "minecraft:crafting_shaped":
         return sum(char != " " for row in recipe.get("pattern", []) for char in row)
     return len(recipe.get("ingredients", []))
-
-
-def fits_inventory(recipe):
-    if "pattern" not in recipe:
-        return _ingredient_count(recipe) <= 4
-    cells = [(x, y) for y, row in enumerate(recipe["pattern"])
-             for x, value in enumerate(row) if value != " "]
-    return all(max(axis) - min(axis) < 2 for axis in zip(*cells))
 
 
 def unpacks_storage(recipe):
@@ -130,7 +133,8 @@ def _decision(ident, outputs):
         return "non_meal", "keep", "Building materials and non-meal items remain in crafting."
     if output in RAW_OR_INTERMEDIATE:
         return "raw_or_intermediate", "keep", "Raw produce or a food ingredient stays in ordinary crafting."
-    if path.endswith("_juice") or path.endswith("_tea") or path.endswith("_bottle") or path.endswith("_bucket"):
+    if output not in BUCKET_MEALS and (path.endswith("_juice") or path.endswith("_tea")
+                                       or path.endswith("_bottle") or path.endswith("_bucket")):
         return "drink", "keep", "Drinks remain outside the skillet and use their drink-station recipes."
     if "dough" in path or "pie_crust" in path:
         return "intermediate", "keep", "Dough and crust are intermediate ingredients, not finished dishes."
@@ -142,6 +146,8 @@ def audit():
     food_ids = {row["id"] for row in snapshot}
     food_ids.update(json.loads((ROOT / "tools/bounty-backport-compat/coverage.json")
                                .read_text())["food_objective_exclusions"])
+    # Placeable pies and feasts are not edible items, but their recipes are still meals.
+    food_ids.update(json.loads(REVIEWED_TIERS.read_text()))
     drinks = {row["id"] for row in snapshot if row["use_animation"] == "DRINK"}
     drinks.update(entry[0] for entry in tomllib.loads(
         (ROOT / "server-config/config/thirst/item_settings.toml").read_text())["Drinks"]["drinks"])
@@ -150,7 +156,7 @@ def audit():
     for ident, variants in sorted(recipes.items()):
         for source, original in variants:
             for recipe, conditions in _conditional_recipe(original):
-                if recipe.get("type") not in CRAFTING_TYPES:
+                if recipe.get("type") not in CRAFTING_TYPES | set(SPECIAL_CRAFTING):
                     continue
                 outputs = sorted(set(_outputs(recipe)) & food_ids)
                 if not outputs:
@@ -177,11 +183,6 @@ def audit():
             classification, decision, reason = "drink", "keep", "Drink crafting is unchanged."
         elif any(unpacks_storage(v["recipe"]) for v in candidate["variants"]):
             classification, decision, reason = "storage_or_reversal", "keep", "Unpacks stored food."
-        elif decision == "move":
-            if all(fits_inventory(v["recipe"]) for v in candidate["variants"]):
-                decision, reason = "share", "Fits both the inventory crafting grid and the skillet."
-            elif any(fits_inventory(v["recipe"]) for v in candidate["variants"]):
-                raise ValueError(f"Conflicting crafting grid requirements: {candidate['id']}")
         candidate["classification"] = classification
         candidate["decision"] = decision
         candidate["decision_reason"] = reason

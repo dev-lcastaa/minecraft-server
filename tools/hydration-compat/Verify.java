@@ -102,7 +102,8 @@ class Verify {
                     method.maxStack += 12;
                     new Analyzer<BasicValue>(new BasicVerifier()).analyze(node.name, method);
                     long calls = Arrays.stream(method.instructions.toArray()).filter(n -> n instanceof MethodInsnNode m
-                        && m.owner.equals("serverfixes/hydration/Cooking")).count();
+                        && (m.owner.equals("serverfixes/hydration/Cooking")
+                            || m.owner.equals("serverfixes/hydration/FoodStacks"))).count();
                     if (calls < 1) throw new AssertionError("Cooking helper not injected: " + key);
                     if (key.endsWith("_points") && Arrays.stream(method.instructions.toArray()).noneMatch(n ->
                             n instanceof MethodInsnNode m && m.name.equals("splitAndSpawnExperience")))
@@ -126,6 +127,29 @@ class Verify {
                     }
                     System.out.println(key + ": installed bytecode verified");
                 }
+                engine.eval(Files.readString(root.resolve("tools/hydration-compat/coremods/thirst_hud.js")));
+                Object thirstHud = engine.eval("initializeCoreMod()");
+                engine.put("thirstHud", thirstHud);
+                String cls = engine.eval("thirstHud.hydration_thirst_hud.target.class").toString();
+                String methodName = engine.eval("thirstHud.hydration_thirst_hud.target.methodName").toString();
+                String desc = engine.eval("thirstHud.hydration_thirst_hud.target.methodDesc").toString();
+                ClassNode node = new ClassNode();
+                try (var jar = new JarFile(root.resolve("mods/ThirstWasTaken-1.20.1-1.4.0.jar").toFile())) {
+                    new ClassReader(jar.getInputStream(jar.getJarEntry(cls.replace('.', '/') + ".class"))).accept(node, 0);
+                }
+                var methods = node.methods.stream().filter(m -> m.name.equals(methodName) && m.desc.equals(desc)).toList();
+                if (methods.size() != 1) throw new AssertionError("Thirst HUD render method missing");
+                MethodNode method = methods.get(0);
+                engine.put("method", method);
+                engine.eval("thirstHud.hydration_thirst_hud.transformer(method)");
+                method.maxStack += 2;
+                new Analyzer<BasicValue>(new BasicVerifier()).analyze(node.name, method);
+                if (Arrays.stream(method.instructions.toArray()).noneMatch(n ->
+                        n instanceof FieldInsnNode f && f.getOpcode() == Opcodes.PUTSTATIC
+                            && f.owner.equals("dev/ghen/thirst/foundation/gui/ThirstBarRenderer")
+                            && f.name.equals("THIRST_ICONS")))
+                    throw new AssertionError("Thirst HUD texture selection hook missing");
+                System.out.println("hydration_thirst_hud: installed bytecode verified");
             }
         } finally {
             try (var paths = Files.walk(work)) {

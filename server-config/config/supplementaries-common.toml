@@ -1,3 +1,7 @@
+[building]
+# Pancakes are placeable but inedible; disabling the flag removes every pancake recipe.
+pancake = false
+
 [functional.cage]
 enabled = true
 allow_all_mobs = false

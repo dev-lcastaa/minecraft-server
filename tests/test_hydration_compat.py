@@ -4,6 +4,7 @@ import os
 from pathlib import Path
 import shutil
 import subprocess
+import struct
 import tomllib
 import unittest
 import uuid
@@ -31,7 +32,7 @@ class HydrationCompatTest(unittest.TestCase):
         self.assertEqual((ROOT / "mods" / JAR).read_bytes(), (ROOT / "client-config/mods" / JAR).read_bytes())
         with ZipFile(ROOT / "mods" / JAR) as jar:
             expected = {path.relative_to(SOURCE).as_posix(): path.read_bytes()
-                        for folder in ("META-INF", "coremods")
+                        for folder in ("META-INF", "coremods", "assets")
                         for path in (SOURCE / folder).rglob("*") if path.is_file()}
             expected["pack.mcmeta"] = (SOURCE / "pack.mcmeta").read_bytes()
             catalog = json.loads((ROOT / "tools/food-catalog/catalog.json").read_text())
@@ -53,11 +54,30 @@ class HydrationCompatTest(unittest.TestCase):
                     "tier": "tier_4", "nutrition": 10, "saturation": 14.0, "experience": 1.75,
                 },
             })
+            meal_targets = {
+                "tier_2": (4, 3.0, 0.75), "tier_3": (8, 8.5, 1.25), "tier_4": (10, 14.0, 1.75),
+            }
+            for item_id, tier in {
+                "kubejs:rack_roast": "tier_3", "kubejs:rib_mushroom_pot": "tier_4",
+                "kubejs:lobster_mac_and_cheese": "tier_3", "kubejs:ham_and_potato_hash": "tier_3",
+                "alexsmobs:shrimp_fried_rice": "tier_3", "kubejs:mushroom_stuffed_baked_potato": "tier_2",
+                "kubejs:brisket_mac_and_cheese": "tier_3", "kubejs:butter_chicken": "tier_4",
+            }.items():
+                nutrition, saturation, experience = meal_targets[tier]
+                expected_food[item_id] = {
+                    "tier": tier, "nutrition": nutrition, "saturation": saturation, "experience": experience,
+                }
             for item_id, _, _ in tomllib.loads(
                     (ROOT / "server-config/config/thirst/item_settings.toml").read_text()
             )["Drinks"]["drinks"]:
                 expected_food.setdefault(item_id, {
                     "tier": "drink", "nutrition": None, "saturation": None, "experience": None,
+                })
+            xp = {"tier_1": 0.25, "tier_2": 0.75, "tier_3": 1.25, "tier_4": 1.75}
+            for item_id, tier in json.loads(
+                    (ROOT / "tools/food-catalog/reviewed_tiers.json").read_text()).items():
+                expected_food.setdefault(item_id, {
+                    "tier": tier, "nutrition": None, "saturation": None, "experience": xp[tier],
                 })
             expected["food_rebalance.json"] = json.dumps(expected_food, sort_keys=True).encode()
             packaged_food = json.loads(jar.read("food_rebalance.json"))
@@ -81,6 +101,10 @@ class HydrationCompatTest(unittest.TestCase):
                              for path in (datapack / "data").rglob("*") if path.is_file()})
             self.assertEqual({n for n in jar.namelist() if not n.endswith(".class")}, set(expected))
             self.assertIn("serverfixes/hydration/KettleBoil.class", jar.namelist())
+            self.assertIn("coremods/thirst_hud.js", json.loads(jar.read("META-INF/coremods.json")).values())
+            for name in ("thirst_icons.png", "thirst_nourishment_icons.png"):
+                texture = jar.read(f"assets/hydration_compat/textures/gui/{name}")
+                self.assertEqual(struct.unpack_from(">II", texture, 16), (25, 9))
             for path, contents in expected.items():
                 self.assertEqual(jar.read(path), contents)
             self.assertEqual(json.loads(jar.read("pack.mcmeta"))["pack"]["pack_format"], 15)
@@ -194,6 +218,7 @@ class KettleBoilTest {{ public static void main(String[] a) {{
                     "pot_points", "kettle_points", "monster_hand", "monster_slot", "monster_points",
                     "pot_credit", "monster_credit", "pot_save_credit", "monster_save_credit"):
             self.assertIn(f"cooking_{key}: installed bytecode verified", result.stdout)
+        self.assertIn("hydration_thirst_hud: installed bytecode verified", result.stdout)
 
     def test_recipe_and_brewing_runtime_fixture(self):
         node = shutil.which("node")

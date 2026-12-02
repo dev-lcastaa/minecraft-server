@@ -51,15 +51,18 @@ def build():
         catalog_spec.loader.exec_module(catalog_builder)
         catalog = catalog_builder.build()
         food_items = {item["id"]: item for item in catalog["items"]}
+        reviewed = catalog_builder.reviewed_tiers()
         routes = {}
         for entry in report["recipes"]:
             if entry["decision"] == "keep":
                 continue
-            experiences = {
-                item_id: food_items[item_id]["experience_per_cook"]
-                for item_id in entry["outputs"]
-                if item_id in food_items and food_items[item_id]["experience_per_cook"] is not None
-            }
+            experiences = {}
+            for item_id in entry["outputs"]:
+                item = food_items.get(item_id)
+                if item and item["experience_per_cook"] is not None:
+                    experiences[item_id] = item["experience_per_cook"]
+                elif not item and item_id in reviewed:
+                    experiences[item_id] = catalog_builder.XP_PER_COOK[reviewed[item_id]]
             if experiences:
                 routes[entry["id"]] = experiences
         entries = {path.relative_to(SOURCE).as_posix(): path.read_bytes()

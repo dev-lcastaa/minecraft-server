@@ -2,6 +2,7 @@ package serverfixes.hydration;
 
 import net.minecraft.world.food.FoodProperties;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.Tag;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectInstance;
 
@@ -56,7 +57,8 @@ public final class CookingRules {
 
     public static FoodProperties rebalancedFood(FoodProperties original, int nutrition,
                                                  float effectiveSaturation, MobEffect hunger) {
-        float saturationModifier = effectiveSaturation / nutrition;
+        // Vanilla restores nutrition * modifier * 2 saturation.
+        float saturationModifier = effectiveSaturation / (2F * nutrition);
         if (nutrition == original.m_38744_() && saturationModifier == original.m_38745_()
                 && hunger == null) return original;
         return build(original, nutrition, saturationModifier,
@@ -72,7 +74,8 @@ public final class CookingRules {
 
     public static void cakeBite(net.minecraft.world.food.FoodData foodData, int nutrition,
                                 float saturationModifier) {
-        foodData.m_38707_(2, 0.75F);
+        // A cake bite is a Tier 1 serving: 2 hunger and 1.5 effective saturation.
+        foodData.m_38707_(2, 0.375F);
     }
 
     private static FoodProperties build(FoodProperties original, int nutrition, float saturation,
@@ -124,6 +127,10 @@ public final class CookingRules {
 
     public static float thirstExhaustion(float amount, boolean nourished) {
         return nourished ? 0 : amount;
+    }
+
+    public static boolean dirtyWater(CompoundTag tag) {
+        return tag != null && tag.m_128425_("Purity", Tag.f_178196_) && tag.m_128451_("Purity") == 0;
     }
 
     public static float thirstEffectExhaustion(int amplifier) {

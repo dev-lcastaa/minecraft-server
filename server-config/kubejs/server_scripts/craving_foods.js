@@ -5,6 +5,8 @@ var CRAVING_EXCLUDED = [
   'minecraft:cod', 'minecraft:salmon', 'minecraft:tropical_fish', 'minecraft:pufferfish',
   'minecraft:rabbit', 'minecraft:porkchop', 'minecraft:mutton', 'minecraft:chicken', 'minecraft:beef',
   'minecraft:rotten_flesh', 'minecraft:spider_eye',
+  // Disabled in Supplementaries config: placeable but inedible.
+  'supplementaries:pancake',
   'delightful:venison_chops', 'delightful:aged_roe',
   'abnormals_delight:duck_fillet', 'abnormals_delight:perch_slice', 'abnormals_delight:pike_slice',
   'abnormals_delight:venison_shanks', 'alexsdelight:bison_mince', 'alexsdelight:kangaroo_shank',
@@ -40,7 +42,6 @@ var CRAVING_FISH = /(^|_)(fish|cod|salmon|trout|perch|pike|catfish|lanternfish|t
 var CRAVING_NOT_RAW = /rotten|(^|_)(oil|egg|dough|flour|batter|pasta|noodles?|sauce|crust|powder|extract|lea(f|ves))(_|$)/
 var CRAVING_OVERRIDES = {
   'supplementaries:candy': ['sweet'],
-  'supplementaries:pancake': ['sweet', 'hearty'],
   'minecraft:pumpkin_pie': ['sweet', 'hearty'],
   'delightful:nut_butter_and_jam_sandwich': ['sweet', 'hearty'],
   'delightful:mutton_pie_slice': ['meaty', 'hearty'],
@@ -110,9 +111,8 @@ function cravingFoodRules(id, food, configured, drink) {
   var fallback = categories.length === 0
   if (fallback) categories.push(nutrition >= 6 ? 'hearty' : 'healthy')
   var cup = /_cup$/.test(path)
-  var big = id === 'supplementaries:pancake' ||
-    (!cup && (CRAVING_BIG_DISH.test(path) ||
-      (nutrition >= 10 && !/^(cooked|smoked|roasted)_/.test(path))))
+  var big = !cup && (CRAVING_BIG_DISH.test(path) ||
+    (nutrition >= 10 && !/^(cooked|smoked|roasted)_/.test(path)))
   var simple = !big && !cup && (CRAVING_SIMPLE_FOOD.test(path) || nutrition <= 4)
   return {categories: categories, tier: big ? 'big_meal' : simple ? 'simple_food' : 'regular_food', fallback: fallback}
 }

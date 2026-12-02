@@ -1,5 +1,5 @@
 {
-  "candidate_count": 434,
+  "candidate_count": 435,
   "recipe_id_conflicts": [
     {
       "id": "alexsmobs:kangaroo_burger",
@@ -187,12 +187,12 @@
       ]
     }
   ],
-  "recipe_variant_count": 469,
+  "recipe_variant_count": 470,
   "recipes": [
     {
       "classification": "prepared_food",
-      "decision": "share",
-      "decision_reason": "Fits both the inventory crafting grid and the skillet.",
+      "decision": "move",
+      "decision_reason": "Finished edible crafting-table food moves to the skillet.",
       "id": "abnormals_delight:autumnity/maple_cookie",
       "outputs": [
         "abnormals_delight:maple_cookie"
@@ -282,8 +282,8 @@
     },
     {
       "classification": "prepared_food",
-      "decision": "share",
-      "decision_reason": "Fits both the inventory crafting grid and the skillet.",
+      "decision": "move",
+      "decision_reason": "Finished edible crafting-table food moves to the skillet.",
       "id": "abnormals_delight:environmental/cherry_cookie",
       "outputs": [
         "abnormals_delight:cherry_cookie"
@@ -323,8 +323,8 @@
     },
     {
       "classification": "prepared_food",
-      "decision": "share",
-      "decision_reason": "Fits both the inventory crafting grid and the skillet.",
+      "decision": "move",
+      "decision_reason": "Finished edible crafting-table food moves to the skillet.",
       "id": "abnormals_delight:maple_glazed_bacon",
       "outputs": [
         "abnormals_delight:maple_glazed_bacon"
@@ -509,8 +509,8 @@
     },
     {
       "classification": "prepared_food",
-      "decision": "share",
-      "decision_reason": "Fits both the inventory crafting grid and the skillet.",
+      "decision": "move",
+      "decision_reason": "Finished edible crafting-table food moves to the skillet.",
       "id": "abnormals_delight:upgrade_aquatic/mulberry_cookie",
       "outputs": [
         "abnormals_delight:mulberry_cookie"
@@ -1059,8 +1059,8 @@
     },
     {
       "classification": "prepared_food",
-      "decision": "share",
-      "decision_reason": "Fits both the inventory crafting grid and the skillet.",
+      "decision": "move",
+      "decision_reason": "Finished edible crafting-table food moves to the skillet.",
       "id": "alexscaves:chocolate_ice_cream",
       "outputs": [
         "alexscaves:chocolate_ice_cream"
@@ -1162,8 +1162,8 @@
     },
     {
       "classification": "prepared_food",
-      "decision": "share",
-      "decision_reason": "Fits both the inventory crafting grid and the skillet.",
+      "decision": "move",
+      "decision_reason": "Finished edible crafting-table food moves to the skillet.",
       "id": "alexscaves:deep_sea_sushi_roll",
       "outputs": [
         "alexscaves:deep_sea_sushi_roll"
@@ -1201,8 +1201,8 @@
     },
     {
       "classification": "prepared_food",
-      "decision": "share",
-      "decision_reason": "Fits both the inventory crafting grid and the skillet.",
+      "decision": "move",
+      "decision_reason": "Finished edible crafting-table food moves to the skillet.",
       "id": "alexscaves:dinosaur_nugget",
       "outputs": [
         "alexscaves:dinosaur_nugget"
@@ -2293,8 +2293,8 @@
     },
     {
       "classification": "prepared_food",
-      "decision": "share",
-      "decision_reason": "Fits both the inventory crafting grid and the skillet.",
+      "decision": "move",
+      "decision_reason": "Finished edible crafting-table food moves to the skillet.",
       "id": "alexscaves:primordial_soup",
       "outputs": [
         "alexscaves:primordial_soup"
@@ -3595,8 +3595,8 @@
     },
     {
       "classification": "prepared_food",
-      "decision": "share",
-      "decision_reason": "Fits both the inventory crafting grid and the skillet.",
+      "decision": "move",
+      "decision_reason": "Finished edible crafting-table food moves to the skillet.",
       "id": "alexscaves:seething_stew",
       "outputs": [
         "alexscaves:seething_stew"
@@ -3633,8 +3633,8 @@
     },
     {
       "classification": "prepared_food",
-      "decision": "share",
-      "decision_reason": "Fits both the inventory crafting grid and the skillet.",
+      "decision": "move",
+      "decision_reason": "Finished edible crafting-table food moves to the skillet.",
       "id": "alexscaves:serene_salad",
       "outputs": [
         "alexscaves:serene_salad"
@@ -3671,8 +3671,8 @@
     },
     {
       "classification": "prepared_food",
-      "decision": "share",
-      "decision_reason": "Fits both the inventory crafting grid and the skillet.",
+      "decision": "move",
+      "decision_reason": "Finished edible crafting-table food moves to the skillet.",
       "id": "alexscaves:slam",
       "outputs": [
         "alexscaves:slam"
@@ -3710,8 +3710,8 @@
     },
     {
       "classification": "prepared_food",
-      "decision": "share",
-      "decision_reason": "Fits both the inventory crafting grid and the skillet.",
+      "decision": "move",
+      "decision_reason": "Finished edible crafting-table food moves to the skillet.",
       "id": "alexscaves:small_peppermint",
       "outputs": [
         "alexscaves:small_peppermint"
@@ -3743,8 +3743,8 @@
     },
     {
       "classification": "prepared_food",
-      "decision": "share",
-      "decision_reason": "Fits both the inventory crafting grid and the skillet.",
+      "decision": "move",
+      "decision_reason": "Finished edible crafting-table food moves to the skillet.",
       "id": "alexscaves:spelunkie",
       "outputs": [
         "alexscaves:spelunkie"
@@ -3908,8 +3908,8 @@
     },
     {
       "classification": "prepared_food",
-      "decision": "share",
-      "decision_reason": "Fits both the inventory crafting grid and the skillet.",
+      "decision": "move",
+      "decision_reason": "Finished edible crafting-table food moves to the skillet.",
       "id": "alexscaves:sweetberry_ice_cream",
       "outputs": [
         "alexscaves:sweetberry_ice_cream"
@@ -3941,8 +3941,8 @@
     },
     {
       "classification": "prepared_food",
-      "decision": "share",
-      "decision_reason": "Fits both the inventory crafting grid and the skillet.",
+      "decision": "move",
+      "decision_reason": "Finished edible crafting-table food moves to the skillet.",
       "id": "alexscaves:vanilla_ice_cream",
       "outputs": [
         "alexscaves:vanilla_ice_cream"
@@ -3974,8 +3974,8 @@
     },
     {
       "classification": "prepared_food",
-      "decision": "share",
-      "decision_reason": "Fits both the inventory crafting grid and the skillet.",
+      "decision": "move",
+      "decision_reason": "Finished edible crafting-table food moves to the skillet.",
       "id": "alexscaves:vesper_stew",
       "outputs": [
         "alexscaves:vesper_stew"
@@ -4237,8 +4237,8 @@
     },
     {
       "classification": "prepared_food",
-      "decision": "share",
-      "decision_reason": "Fits both the inventory crafting grid and the skillet.",
+      "decision": "move",
+      "decision_reason": "Finished edible crafting-table food moves to the skillet.",
       "id": "alexsdelight:bunfungus_sandwich",
       "outputs": [
         "alexsdelight:bunfungus_sandwich"
@@ -4366,8 +4366,8 @@
     },
     {
       "classification": "prepared_food",
-      "decision": "share",
-      "decision_reason": "Fits both the inventory crafting grid and the skillet.",
+      "decision": "move",
+      "decision_reason": "Finished edible crafting-table food moves to the skillet.",
       "id": "alexsdelight:maggot_salad_recipe_2",
       "outputs": [
         "alexsdelight:maggot_salad"
@@ -4510,8 +4510,8 @@
     },
     {
       "classification": "prepared_food",
-      "decision": "share",
-      "decision_reason": "Fits both the inventory crafting grid and the skillet.",
+      "decision": "move",
+      "decision_reason": "Finished edible crafting-table food moves to the skillet.",
       "id": "alexsmobs:mosquito_repellent_stew",
       "outputs": [
         "alexsmobs:mosquito_repellent_stew"
@@ -4548,8 +4548,8 @@
     },
     {
       "classification": "prepared_food",
-      "decision": "share",
-      "decision_reason": "Fits both the inventory crafting grid and the skillet.",
+      "decision": "move",
+      "decision_reason": "Finished edible crafting-table food moves to the skillet.",
       "id": "alexsmobs:sopa_de_macaco",
       "outputs": [
         "alexsmobs:sopa_de_macaco"
@@ -4586,8 +4586,8 @@
     },
     {
       "classification": "prepared_food",
-      "decision": "share",
-      "decision_reason": "Fits both the inventory crafting grid and the skillet.",
+      "decision": "move",
+      "decision_reason": "Finished edible crafting-table food moves to the skillet.",
       "id": "biomeswevegone:allium_oddion_soup",
       "outputs": [
         "biomeswevegone:allium_oddion_soup"
@@ -4669,9 +4669,50 @@
       ]
     },
     {
-      "classification": "storage_or_reversal",
-      "decision": "keep",
-      "decision_reason": "Slice assembly or a recipe reversal stays in ordinary crafting.",
+      "classification": "prepared_food",
+      "decision": "move",
+      "decision_reason": "Finished edible crafting-table food moves to the skillet.",
+      "id": "biomeswevegone:blueberry_pie",
+      "outputs": [
+        "biomeswevegone:blueberry_pie"
+      ],
+      "variants": [
+        {
+          "conditions": [],
+          "ingredient_slots": 3,
+          "recipe": {
+            "category": "misc",
+            "ingredients": [
+              {
+                "item": "biomeswevegone:blueberries"
+              },
+              {
+                "item": "minecraft:sugar"
+              },
+              [
+                {
+                  "tag": "forge:eggs"
+                },
+                {
+                  "tag": "forge:eggs"
+                }
+              ]
+            ],
+            "result": {
+              "item": "biomeswevegone:blueberry_pie"
+            },
+            "type": "minecraft:crafting_shapeless"
+          },
+          "source": "datapacks/bounty-backport-compat/data/biomeswevegone/recipes/blueberry_pie.json",
+          "source_mod_id": null,
+          "type": "minecraft:crafting_shapeless"
+        }
+      ]
+    },
+    {
+      "classification": "prepared_food",
+      "decision": "move",
+      "decision_reason": "Finished edible crafting-table food moves to the skillet.",
       "id": "biomeswevegone:golden_apple_from_green_apple",
       "outputs": [
         "minecraft:golden_apple"
@@ -4709,8 +4750,8 @@
     },
     {
       "classification": "prepared_food",
-      "decision": "share",
-      "decision_reason": "Fits both the inventory crafting grid and the skillet.",
+      "decision": "move",
+      "decision_reason": "Finished edible crafting-table food moves to the skillet.",
       "id": "biomeswevegone:green_apple_pie",
       "outputs": [
         "biomeswevegone:green_apple_pie"
@@ -4750,8 +4791,8 @@
     },
     {
       "classification": "prepared_food",
-      "decision": "share",
-      "decision_reason": "Fits both the inventory crafting grid and the skillet.",
+      "decision": "move",
+      "decision_reason": "Finished edible crafting-table food moves to the skillet.",
       "id": "biomeswevegone:white_puffball_stew",
       "outputs": [
         "biomeswevegone:white_puffball_stew"
@@ -4786,8 +4827,8 @@
     },
     {
       "classification": "prepared_food",
-      "decision": "share",
-      "decision_reason": "Fits both the inventory crafting grid and the skillet.",
+      "decision": "move",
+      "decision_reason": "Finished edible crafting-table food moves to the skillet.",
       "id": "cooking_compat:banana_cake_slice",
       "outputs": [
         "abnormals_delight:banana_cake_slice"
@@ -4826,8 +4867,8 @@
     },
     {
       "classification": "prepared_food",
-      "decision": "share",
-      "decision_reason": "Fits both the inventory crafting grid and the skillet.",
+      "decision": "move",
+      "decision_reason": "Finished edible crafting-table food moves to the skillet.",
       "id": "cooking_compat:chocolate_cake_slice",
       "outputs": [
         "abnormals_delight:chocolate_cake_slice"
@@ -5112,8 +5153,8 @@
     },
     {
       "classification": "prepared_food",
-      "decision": "share",
-      "decision_reason": "Fits both the inventory crafting grid and the skillet.",
+      "decision": "move",
+      "decision_reason": "Finished edible crafting-table food moves to the skillet.",
       "id": "delightful:food/cantaloupe_bread",
       "outputs": [
         "delightful:cantaloupe_bread"
@@ -5255,8 +5296,8 @@
     },
     {
       "classification": "prepared_food",
-      "decision": "share",
-      "decision_reason": "Fits both the inventory crafting grid and the skillet.",
+      "decision": "move",
+      "decision_reason": "Finished edible crafting-table food moves to the skillet.",
       "id": "delightful:food/cantaloupe_popsicle_from_cantaloupe",
       "outputs": [
         "delightful:cantaloupe_popsicle"
@@ -5494,8 +5535,8 @@
     },
     {
       "classification": "prepared_food",
-      "decision": "share",
-      "decision_reason": "Fits both the inventory crafting grid and the skillet.",
+      "decision": "move",
+      "decision_reason": "Finished edible crafting-table food moves to the skillet.",
       "id": "delightful:food/cheeseburger_from_hamburger",
       "outputs": [
         "delightful:cheeseburger"
@@ -5593,8 +5634,8 @@
     },
     {
       "classification": "prepared_food",
-      "decision": "share",
-      "decision_reason": "Fits both the inventory crafting grid and the skillet.",
+      "decision": "move",
+      "decision_reason": "Finished edible crafting-table food moves to the skillet.",
       "id": "delightful:food/cookie",
       "outputs": [
         "minecraft:cookie"
@@ -5781,8 +5822,8 @@
     },
     {
       "classification": "prepared_food",
-      "decision": "share",
-      "decision_reason": "Fits both the inventory crafting grid and the skillet.",
+      "decision": "move",
+      "decision_reason": "Finished edible crafting-table food moves to the skillet.",
       "id": "delightful:food/deluxe_cheeseburger_from_cheeseburger",
       "outputs": [
         "delightful:deluxe_cheeseburger"
@@ -5956,8 +5997,8 @@
     },
     {
       "classification": "prepared_food",
-      "decision": "share",
-      "decision_reason": "Fits both the inventory crafting grid and the skillet.",
+      "decision": "move",
+      "decision_reason": "Finished edible crafting-table food moves to the skillet.",
       "id": "delightful:food/glow_jam_cookie",
       "outputs": [
         "delightful:glow_jam_cookie"
@@ -5998,8 +6039,8 @@
     },
     {
       "classification": "prepared_food",
-      "decision": "share",
-      "decision_reason": "Fits both the inventory crafting grid and the skillet.",
+      "decision": "move",
+      "decision_reason": "Finished edible crafting-table food moves to the skillet.",
       "id": "delightful:food/honey_glazed_walnut",
       "outputs": [
         "delightful:honey_glazed_walnut"
@@ -6047,8 +6088,8 @@
     },
     {
       "classification": "prepared_food",
-      "decision": "share",
-      "decision_reason": "Fits both the inventory crafting grid and the skillet.",
+      "decision": "move",
+      "decision_reason": "Finished edible crafting-table food moves to the skillet.",
       "id": "delightful:food/marshmallow_stick_from_marshmallow",
       "outputs": [
         "delightful:marshmallow_stick"
@@ -6256,8 +6297,8 @@
     },
     {
       "classification": "prepared_food",
-      "decision": "share",
-      "decision_reason": "Fits both the inventory crafting grid and the skillet.",
+      "decision": "move",
+      "decision_reason": "Finished edible crafting-table food moves to the skillet.",
       "id": "delightful:food/melon_popsicle_from_mini_melon",
       "outputs": [
         "farmersdelight:melon_popsicle"
@@ -6348,8 +6389,8 @@
     },
     {
       "classification": "prepared_food",
-      "decision": "share",
-      "decision_reason": "Fits both the inventory crafting grid and the skillet.",
+      "decision": "move",
+      "decision_reason": "Finished edible crafting-table food moves to the skillet.",
       "id": "delightful:food/nut_butter_and_jam_sandwich",
       "outputs": [
         "delightful:nut_butter_and_jam_sandwich"
@@ -6636,8 +6677,8 @@
     },
     {
       "classification": "prepared_food",
-      "decision": "share",
-      "decision_reason": "Fits both the inventory crafting grid and the skillet.",
+      "decision": "move",
+      "decision_reason": "Finished edible crafting-table food moves to the skillet.",
       "id": "delightful:food/roe_blini",
       "outputs": [
         "delightful:roe_blini"
@@ -6709,8 +6750,8 @@
     },
     {
       "classification": "prepared_food",
-      "decision": "share",
-      "decision_reason": "Fits both the inventory crafting grid and the skillet.",
+      "decision": "move",
+      "decision_reason": "Finished edible crafting-table food moves to the skillet.",
       "id": "delightful:food/roe_blini_from_bread",
       "outputs": [
         "delightful:roe_blini"
@@ -6779,8 +6820,8 @@
     },
     {
       "classification": "prepared_food",
-      "decision": "share",
-      "decision_reason": "Fits both the inventory crafting grid and the skillet.",
+      "decision": "move",
+      "decision_reason": "Finished edible crafting-table food moves to the skillet.",
       "id": "delightful:food/roe_blini_from_bread_and_milk",
       "outputs": [
         "delightful:roe_blini"
@@ -6846,8 +6887,8 @@
     },
     {
       "classification": "prepared_food",
-      "decision": "share",
-      "decision_reason": "Fits both the inventory crafting grid and the skillet.",
+      "decision": "move",
+      "decision_reason": "Finished edible crafting-table food moves to the skillet.",
       "id": "delightful:food/roe_blini_from_milk",
       "outputs": [
         "delightful:roe_blini"
@@ -6916,8 +6957,8 @@
     },
     {
       "classification": "prepared_food",
-      "decision": "share",
-      "decision_reason": "Fits both the inventory crafting grid and the skillet.",
+      "decision": "move",
+      "decision_reason": "Finished edible crafting-table food moves to the skillet.",
       "id": "delightful:food/roe_roll",
       "outputs": [
         "delightful:roe_roll"
@@ -7264,8 +7305,8 @@
     },
     {
       "classification": "prepared_food",
-      "decision": "share",
-      "decision_reason": "Fits both the inventory crafting grid and the skillet.",
+      "decision": "move",
+      "decision_reason": "Finished edible crafting-table food moves to the skillet.",
       "id": "delightful:food/salmon_and_roe_blini_from_roe_blini",
       "outputs": [
         "delightful:salmon_and_roe_blini"
@@ -7629,8 +7670,8 @@
     },
     {
       "classification": "prepared_food",
-      "decision": "share",
-      "decision_reason": "Fits both the inventory crafting grid and the skillet.",
+      "decision": "move",
+      "decision_reason": "Finished edible crafting-table food moves to the skillet.",
       "id": "delightful:food/smore_from_chocolate",
       "outputs": [
         "delightful:smore"
@@ -7869,8 +7910,8 @@
     },
     {
       "classification": "prepared_food",
-      "decision": "share",
-      "decision_reason": "Fits both the inventory crafting grid and the skillet.",
+      "decision": "move",
+      "decision_reason": "Finished edible crafting-table food moves to the skillet.",
       "id": "delightful:food/wrapped_cantaloupe",
       "outputs": [
         "delightful:wrapped_cantaloupe"
@@ -7911,8 +7952,8 @@
     },
     {
       "classification": "prepared_food",
-      "decision": "share",
-      "decision_reason": "Fits both the inventory crafting grid and the skillet.",
+      "decision": "move",
+      "decision_reason": "Finished edible crafting-table food moves to the skillet.",
       "id": "delightful:integration/ars_nouveau/source_berry_cookie",
       "outputs": [
         "delightful:source_berry_cookie"
@@ -8173,6 +8214,53 @@
       "classification": "storage_or_reversal",
       "decision": "keep",
       "decision_reason": "Slice assembly or a recipe reversal stays in ordinary crafting.",
+      "id": "delightful:integration/biomeswevegone/blueberry_pie_from_slices",
+      "outputs": [
+        "biomeswevegone:blueberry_pie"
+      ],
+      "variants": [
+        {
+          "conditions": [
+            {
+              "type": "delightful:enabled",
+              "value": "blueberry_pie_slice"
+            },
+            {
+              "item": "biomeswevegone:blueberry_pie",
+              "type": "forge:item_exists"
+            }
+          ],
+          "ingredient_slots": 4,
+          "recipe": {
+            "ingredients": [
+              {
+                "item": "delightful:blueberry_pie_slice"
+              },
+              {
+                "item": "delightful:blueberry_pie_slice"
+              },
+              {
+                "item": "delightful:blueberry_pie_slice"
+              },
+              {
+                "item": "delightful:blueberry_pie_slice"
+              }
+            ],
+            "result": {
+              "item": "biomeswevegone:blueberry_pie"
+            },
+            "type": "minecraft:crafting_shapeless"
+          },
+          "source": "Delightful-1.20.1-3.8.1.jar",
+          "source_mod_id": "delightful",
+          "type": "minecraft:crafting_shapeless"
+        }
+      ]
+    },
+    {
+      "classification": "storage_or_reversal",
+      "decision": "keep",
+      "decision_reason": "Slice assembly or a recipe reversal stays in ordinary crafting.",
       "id": "delightful:integration/biomeswevegone/green_apple_pie_from_slices",
       "outputs": [
         "biomeswevegone:green_apple_pie"
@@ -8374,8 +8462,8 @@
     },
     {
       "classification": "prepared_food",
-      "decision": "share",
-      "decision_reason": "Fits both the inventory crafting grid and the skillet.",
+      "decision": "move",
+      "decision_reason": "Finished edible crafting-table food moves to the skillet.",
       "id": "delightful:integration/mynethersdelight/chilidog_from_cactus_chili",
       "outputs": [
         "mynethersdelight:chilidog"
@@ -8419,8 +8507,8 @@
     },
     {
       "classification": "prepared_food",
-      "decision": "share",
-      "decision_reason": "Fits both the inventory crafting grid and the skillet.",
+      "decision": "move",
+      "decision_reason": "Finished edible crafting-table food moves to the skillet.",
       "id": "delightful:integration/rottenleather/chunkwich",
       "outputs": [
         "delightful:chunkwich"
@@ -8573,8 +8661,8 @@
     },
     {
       "classification": "prepared_food",
-      "decision": "share",
-      "decision_reason": "Fits both the inventory crafting grid and the skillet.",
+      "decision": "move",
+      "decision_reason": "Finished edible crafting-table food moves to the skillet.",
       "id": "delightful:integration/unusualend/chorus_muffin",
       "outputs": [
         "delightful:chorus_muffin"
@@ -9009,8 +9097,8 @@
     },
     {
       "classification": "prepared_food",
-      "decision": "share",
-      "decision_reason": "Fits both the inventory crafting grid and the skillet.",
+      "decision": "move",
+      "decision_reason": "Finished edible crafting-table food moves to the skillet.",
       "id": "doggytalents:miso_soup",
       "outputs": [
         "doggytalents:miso_soup"
@@ -9048,8 +9136,8 @@
     },
     {
       "classification": "prepared_food",
-      "decision": "share",
-      "decision_reason": "Fits both the inventory crafting grid and the skillet.",
+      "decision": "move",
+      "decision_reason": "Finished edible crafting-table food moves to the skillet.",
       "id": "doggytalents:natto",
       "outputs": [
         "doggytalents:natto"
@@ -9084,8 +9172,8 @@
     },
     {
       "classification": "prepared_food",
-      "decision": "share",
-      "decision_reason": "Fits both the inventory crafting grid and the skillet.",
+      "decision": "move",
+      "decision_reason": "Finished edible crafting-table food moves to the skillet.",
       "id": "doggytalents:natto_rice",
       "outputs": [
         "doggytalents:natto_rice"
@@ -9122,8 +9210,8 @@
     },
     {
       "classification": "prepared_food",
-      "decision": "share",
-      "decision_reason": "Fits both the inventory crafting grid and the skillet.",
+      "decision": "move",
+      "decision_reason": "Finished edible crafting-table food moves to the skillet.",
       "id": "doggytalents:onigiri",
       "outputs": [
         "doggytalents:onigiri"
@@ -9201,8 +9289,8 @@
     },
     {
       "classification": "prepared_food",
-      "decision": "share",
-      "decision_reason": "Fits both the inventory crafting grid and the skillet.",
+      "decision": "move",
+      "decision_reason": "Finished edible crafting-table food moves to the skillet.",
       "id": "doggytalents:salmon_sushi",
       "outputs": [
         "doggytalents:salmon_sushi"
@@ -9395,8 +9483,8 @@
     },
     {
       "classification": "prepared_food",
-      "decision": "share",
-      "decision_reason": "Fits both the inventory crafting grid and the skillet.",
+      "decision": "move",
+      "decision_reason": "Finished edible crafting-table food moves to the skillet.",
       "id": "duckling:pumpkin_pie",
       "outputs": [
         "minecraft:pumpkin_pie"
@@ -9434,8 +9522,8 @@
     },
     {
       "classification": "prepared_food",
-      "decision": "share",
-      "decision_reason": "Fits both the inventory crafting grid and the skillet.",
+      "decision": "move",
+      "decision_reason": "Finished edible crafting-table food moves to the skillet.",
       "id": "dungeonsdelight:bubblegunk_from_shapeless",
       "outputs": [
         "dungeonsdelight:bubblegunk"
@@ -9471,8 +9559,8 @@
     },
     {
       "classification": "prepared_food",
-      "decision": "share",
-      "decision_reason": "Fits both the inventory crafting grid and the skillet.",
+      "decision": "move",
+      "decision_reason": "Finished edible crafting-table food moves to the skillet.",
       "id": "dungeonsdelight:integration/appledog/sculk_catblueberry",
       "outputs": [
         "dungeonsdelight:sculk_dogapple"
@@ -9515,8 +9603,8 @@
     },
     {
       "classification": "prepared_food",
-      "decision": "share",
-      "decision_reason": "Fits both the inventory crafting grid and the skillet.",
+      "decision": "move",
+      "decision_reason": "Finished edible crafting-table food moves to the skillet.",
       "id": "dungeonsdelight:integration/appledog/sculk_dogapple",
       "outputs": [
         "dungeonsdelight:sculk_dogapple"
@@ -9817,8 +9905,8 @@
     },
     {
       "classification": "prepared_food",
-      "decision": "share",
-      "decision_reason": "Fits both the inventory crafting grid and the skillet.",
+      "decision": "move",
+      "decision_reason": "Finished edible crafting-table food moves to the skillet.",
       "id": "dungeonsdelight:slicorice",
       "outputs": [
         "dungeonsdelight:slicorice"
@@ -9853,8 +9941,8 @@
     },
     {
       "classification": "prepared_food",
-      "decision": "share",
-      "decision_reason": "Fits both the inventory crafting grid and the skillet.",
+      "decision": "move",
+      "decision_reason": "Finished edible crafting-table food moves to the skillet.",
       "id": "dungeonsdelight:slime_bar_from_shapeless",
       "outputs": [
         "dungeonsdelight:slime_bar"
@@ -10365,8 +10453,8 @@
     },
     {
       "classification": "prepared_food",
-      "decision": "share",
-      "decision_reason": "Fits both the inventory crafting grid and the skillet.",
+      "decision": "move",
+      "decision_reason": "Finished edible crafting-table food moves to the skillet.",
       "id": "farmersdelight:bacon_sandwich",
       "outputs": [
         "farmersdelight:bacon_sandwich"
@@ -10404,8 +10492,8 @@
     },
     {
       "classification": "prepared_food",
-      "decision": "share",
-      "decision_reason": "Fits both the inventory crafting grid and the skillet.",
+      "decision": "move",
+      "decision_reason": "Finished edible crafting-table food moves to the skillet.",
       "id": "farmersdelight:barbecue_stick",
       "outputs": [
         "farmersdelight:barbecue_stick"
@@ -10744,8 +10832,8 @@
     },
     {
       "classification": "prepared_food",
-      "decision": "share",
-      "decision_reason": "Fits both the inventory crafting grid and the skillet.",
+      "decision": "move",
+      "decision_reason": "Finished edible crafting-table food moves to the skillet.",
       "id": "farmersdelight:chicken_sandwich",
       "outputs": [
         "farmersdelight:chicken_sandwich"
@@ -10946,8 +11034,8 @@
     },
     {
       "classification": "prepared_food",
-      "decision": "share",
-      "decision_reason": "Fits both the inventory crafting grid and the skillet.",
+      "decision": "move",
+      "decision_reason": "Finished edible crafting-table food moves to the skillet.",
       "id": "farmersdelight:cod_roll",
       "outputs": [
         "farmersdelight:cod_roll"
@@ -10983,8 +11071,8 @@
     },
     {
       "classification": "prepared_food",
-      "decision": "share",
-      "decision_reason": "Fits both the inventory crafting grid and the skillet.",
+      "decision": "move",
+      "decision_reason": "Finished edible crafting-table food moves to the skillet.",
       "id": "farmersdelight:egg_sandwich",
       "outputs": [
         "farmersdelight:egg_sandwich"
@@ -11280,8 +11368,8 @@
     },
     {
       "classification": "prepared_food",
-      "decision": "share",
-      "decision_reason": "Fits both the inventory crafting grid and the skillet.",
+      "decision": "move",
+      "decision_reason": "Finished edible crafting-table food moves to the skillet.",
       "id": "farmersdelight:honey_cookie",
       "outputs": [
         "farmersdelight:honey_cookie"
@@ -11722,8 +11810,8 @@
     },
     {
       "classification": "prepared_food",
-      "decision": "share",
-      "decision_reason": "Fits both the inventory crafting grid and the skillet.",
+      "decision": "move",
+      "decision_reason": "Finished edible crafting-table food moves to the skillet.",
       "id": "farmersdelight:mixed_salad",
       "outputs": [
         "farmersdelight:mixed_salad"
@@ -11761,8 +11849,8 @@
     },
     {
       "classification": "prepared_food",
-      "decision": "share",
-      "decision_reason": "Fits both the inventory crafting grid and the skillet.",
+      "decision": "move",
+      "decision_reason": "Finished edible crafting-table food moves to the skillet.",
       "id": "farmersdelight:mutton_wrap",
       "outputs": [
         "farmersdelight:mutton_wrap"
@@ -11869,8 +11957,8 @@
     },
     {
       "classification": "prepared_food",
-      "decision": "share",
-      "decision_reason": "Fits both the inventory crafting grid and the skillet.",
+      "decision": "move",
+      "decision_reason": "Finished edible crafting-table food moves to the skillet.",
       "id": "farmersdelight:nether_salad",
       "outputs": [
         "farmersdelight:nether_salad"
@@ -12309,8 +12397,8 @@
     },
     {
       "classification": "prepared_food",
-      "decision": "share",
-      "decision_reason": "Fits both the inventory crafting grid and the skillet.",
+      "decision": "move",
+      "decision_reason": "Finished edible crafting-table food moves to the skillet.",
       "id": "farmersdelight:salmon_roll",
       "outputs": [
         "farmersdelight:salmon_roll"
@@ -12442,8 +12530,8 @@
     },
     {
       "classification": "prepared_food",
-      "decision": "share",
-      "decision_reason": "Fits both the inventory crafting grid and the skillet.",
+      "decision": "move",
+      "decision_reason": "Finished edible crafting-table food moves to the skillet.",
       "id": "farmersdelight:stuffed_potato",
       "outputs": [
         "farmersdelight:stuffed_potato"
@@ -12582,8 +12670,8 @@
     },
     {
       "classification": "prepared_food",
-      "decision": "share",
-      "decision_reason": "Fits both the inventory crafting grid and the skillet.",
+      "decision": "move",
+      "decision_reason": "Finished edible crafting-table food moves to the skillet.",
       "id": "farmersdelight:sweet_berry_cookie",
       "outputs": [
         "farmersdelight:sweet_berry_cookie"
@@ -12772,8 +12860,8 @@
     },
     {
       "classification": "prepared_food",
-      "decision": "share",
-      "decision_reason": "Fits both the inventory crafting grid and the skillet.",
+      "decision": "move",
+      "decision_reason": "Finished edible crafting-table food moves to the skillet.",
       "id": "farmersrespite:chilidog_alt",
       "outputs": [
         "mynethersdelight:chilidog"
@@ -13120,8 +13208,8 @@
     },
     {
       "classification": "prepared_food",
-      "decision": "share",
-      "decision_reason": "Fits both the inventory crafting grid and the skillet.",
+      "decision": "move",
+      "decision_reason": "Finished edible crafting-table food moves to the skillet.",
       "id": "festive_delight:gingerbread_cookie_flake_craft",
       "outputs": [
         "festive_delight:gingerbread_cookie_flake"
@@ -13154,8 +13242,8 @@
     },
     {
       "classification": "prepared_food",
-      "decision": "share",
-      "decision_reason": "Fits both the inventory crafting grid and the skillet.",
+      "decision": "move",
+      "decision_reason": "Finished edible crafting-table food moves to the skillet.",
       "id": "festive_delight:gingerbread_cookie_sword_craft",
       "outputs": [
         "festive_delight:gingerbread_cookie_sword"
@@ -13188,8 +13276,8 @@
     },
     {
       "classification": "prepared_food",
-      "decision": "share",
-      "decision_reason": "Fits both the inventory crafting grid and the skillet.",
+      "decision": "move",
+      "decision_reason": "Finished edible crafting-table food moves to the skillet.",
       "id": "festive_delight:gingerbread_man_sugar_craft",
       "outputs": [
         "festive_delight:gingerbread_man"
@@ -13222,8 +13310,8 @@
     },
     {
       "classification": "prepared_food",
-      "decision": "share",
-      "decision_reason": "Fits both the inventory crafting grid and the skillet.",
+      "decision": "move",
+      "decision_reason": "Finished edible crafting-table food moves to the skillet.",
       "id": "festive_delight:ginnger_bread_man_creeper_sugar",
       "outputs": [
         "festive_delight:gingerbread_man_creeper"
@@ -13332,8 +13420,8 @@
     },
     {
       "classification": "prepared_food",
-      "decision": "share",
-      "decision_reason": "Fits both the inventory crafting grid and the skillet.",
+      "decision": "move",
+      "decision_reason": "Finished edible crafting-table food moves to the skillet.",
       "id": "mekanismdelight:alloy_jelly_medley",
       "outputs": [
         "mekanismdelight:alloy_jelly_medley"
@@ -13458,8 +13546,8 @@
     },
     {
       "classification": "prepared_food",
-      "decision": "share",
-      "decision_reason": "Fits both the inventory crafting grid and the skillet.",
+      "decision": "move",
+      "decision_reason": "Finished edible crafting-table food moves to the skillet.",
       "id": "mekanismdelight:plutonium_hamburger",
       "outputs": [
         "mekanismdelight:plutonium_hamburger"
@@ -13502,8 +13590,8 @@
     },
     {
       "classification": "prepared_food",
-      "decision": "share",
-      "decision_reason": "Fits both the inventory crafting grid and the skillet.",
+      "decision": "move",
+      "decision_reason": "Finished edible crafting-table food moves to the skillet.",
       "id": "mekanismdelight:polonium_hamburger",
       "outputs": [
         "mekanismdelight:polonium_hamburger"
@@ -13587,8 +13675,8 @@
     },
     {
       "classification": "prepared_food",
-      "decision": "share",
-      "decision_reason": "Fits both the inventory crafting grid and the skillet.",
+      "decision": "move",
+      "decision_reason": "Finished edible crafting-table food moves to the skillet.",
       "id": "mekanismdelight:salted_rice_ball",
       "outputs": [
         "mekanismdelight:salted_rice_ball"
@@ -13630,8 +13718,8 @@
     },
     {
       "classification": "prepared_food",
-      "decision": "share",
-      "decision_reason": "Fits both the inventory crafting grid and the skillet.",
+      "decision": "move",
+      "decision_reason": "Finished edible crafting-table food moves to the skillet.",
       "id": "mekanismdelight:sawdust_hamburger",
       "outputs": [
         "mekanismdelight:sawdust_hamburger"
@@ -14259,8 +14347,8 @@
     },
     {
       "classification": "prepared_food",
-      "decision": "share",
-      "decision_reason": "Fits both the inventory crafting grid and the skillet.",
+      "decision": "move",
+      "decision_reason": "Finished edible crafting-table food moves to the skillet.",
       "id": "minecraft:mushroom_stew",
       "outputs": [
         "minecraft:mushroom_stew"
@@ -14295,8 +14383,8 @@
     },
     {
       "classification": "prepared_food",
-      "decision": "share",
-      "decision_reason": "Fits both the inventory crafting grid and the skillet.",
+      "decision": "move",
+      "decision_reason": "Finished edible crafting-table food moves to the skillet.",
       "id": "minecraft:pumpkin_pie",
       "outputs": [
         "minecraft:pumpkin_pie"
@@ -14544,6 +14632,28 @@
       ]
     },
     {
+      "classification": "prepared_food",
+      "decision": "move",
+      "decision_reason": "Finished edible crafting-table food moves to the skillet.",
+      "id": "minecraft:suspicious_stew",
+      "outputs": [
+        "minecraft:suspicious_stew"
+      ],
+      "variants": [
+        {
+          "conditions": [],
+          "ingredient_slots": 4,
+          "recipe": {
+            "category": "misc",
+            "type": "minecraft:crafting_special_suspiciousstew"
+          },
+          "source": "client-1.20.1-20230612.114412-extra.jar",
+          "source_mod_id": null,
+          "type": "minecraft:crafting_special_suspiciousstew"
+        }
+      ]
+    },
+    {
       "classification": "storage_or_reversal",
       "decision": "keep",
       "decision_reason": "Unpacks stored food.",
@@ -14576,8 +14686,8 @@
     },
     {
       "classification": "prepared_food",
-      "decision": "share",
-      "decision_reason": "Fits both the inventory crafting grid and the skillet.",
+      "decision": "move",
+      "decision_reason": "Finished edible crafting-table food moves to the skillet.",
       "id": "miners_delight:alt_insect_wrap",
       "outputs": [
         "miners_delight:insect_wrap"
@@ -14620,8 +14730,8 @@
     },
     {
       "classification": "prepared_food",
-      "decision": "share",
-      "decision_reason": "Fits both the inventory crafting grid and the skillet.",
+      "decision": "move",
+      "decision_reason": "Finished edible crafting-table food moves to the skillet.",
       "id": "miners_delight:bat_cookie",
       "outputs": [
         "miners_delight:bat_cookie"
@@ -14931,8 +15041,8 @@
     },
     {
       "classification": "prepared_food",
-      "decision": "share",
-      "decision_reason": "Fits both the inventory crafting grid and the skillet.",
+      "decision": "move",
+      "decision_reason": "Finished edible crafting-table food moves to the skillet.",
       "id": "miners_delight:improvised_barbecue_stick",
       "outputs": [
         "miners_delight:improvised_barbecue_stick"
@@ -14970,8 +15080,8 @@
     },
     {
       "classification": "prepared_food",
-      "decision": "share",
-      "decision_reason": "Fits both the inventory crafting grid and the skillet.",
+      "decision": "move",
+      "decision_reason": "Finished edible crafting-table food moves to the skillet.",
       "id": "miners_delight:insect_sandwich",
       "outputs": [
         "miners_delight:insect_sandwich"
@@ -15050,8 +15160,8 @@
     },
     {
       "classification": "prepared_food",
-      "decision": "share",
-      "decision_reason": "Fits both the inventory crafting grid and the skillet.",
+      "decision": "move",
+      "decision_reason": "Finished edible crafting-table food moves to the skillet.",
       "id": "miners_delight:insect_wrap",
       "outputs": [
         "miners_delight:insect_wrap"
@@ -15227,8 +15337,8 @@
     },
     {
       "classification": "prepared_food",
-      "decision": "share",
-      "decision_reason": "Fits both the inventory crafting grid and the skillet.",
+      "decision": "move",
+      "decision_reason": "Finished edible crafting-table food moves to the skillet.",
       "id": "miners_delight:seasoned_arthropods",
       "outputs": [
         "miners_delight:seasoned_arthropods"
@@ -15268,8 +15378,8 @@
     },
     {
       "classification": "prepared_food",
-      "decision": "share",
-      "decision_reason": "Fits both the inventory crafting grid and the skillet.",
+      "decision": "move",
+      "decision_reason": "Finished edible crafting-table food moves to the skillet.",
       "id": "miners_delight:squid_sandwich",
       "outputs": [
         "miners_delight:squid_sandwich"
@@ -15335,8 +15445,8 @@
     },
     {
       "classification": "prepared_food",
-      "decision": "share",
-      "decision_reason": "Fits both the inventory crafting grid and the skillet.",
+      "decision": "move",
+      "decision_reason": "Finished edible crafting-table food moves to the skillet.",
       "id": "miners_delight:tentacles_on_a_stick",
       "outputs": [
         "miners_delight:tentacles_on_a_stick"
@@ -15538,8 +15648,8 @@
     },
     {
       "classification": "prepared_food",
-      "decision": "share",
-      "decision_reason": "Fits both the inventory crafting grid and the skillet.",
+      "decision": "move",
+      "decision_reason": "Finished edible crafting-table food moves to the skillet.",
       "id": "miners_delight:vegan_wrap",
       "outputs": [
         "miners_delight:vegan_wrap"
@@ -15645,8 +15755,8 @@
     },
     {
       "classification": "prepared_food",
-      "decision": "share",
-      "decision_reason": "Fits both the inventory crafting grid and the skillet.",
+      "decision": "move",
+      "decision_reason": "Finished edible crafting-table food moves to the skillet.",
       "id": "miners_delight:weird_caviar",
       "outputs": [
         "miners_delight:weird_caviar"
@@ -15684,8 +15794,8 @@
     },
     {
       "classification": "prepared_food",
-      "decision": "share",
-      "decision_reason": "Fits both the inventory crafting grid and the skillet.",
+      "decision": "move",
+      "decision_reason": "Finished edible crafting-table food moves to the skillet.",
       "id": "mynethersdelight:crafting/bacon_wrapped_sausage_stick",
       "outputs": [
         "mynethersdelight:bacon-wrapped_sausage_on_a_stick"
@@ -15720,8 +15830,8 @@
     },
     {
       "classification": "prepared_food",
-      "decision": "share",
-      "decision_reason": "Fits both the inventory crafting grid and the skillet.",
+      "decision": "move",
+      "decision_reason": "Finished edible crafting-table food moves to the skillet.",
       "id": "mynethersdelight:crafting/bleeding_tartar",
       "outputs": [
         "mynethersdelight:bleeding_tartar"
@@ -15759,8 +15869,8 @@
     },
     {
       "classification": "prepared_food",
-      "decision": "share",
-      "decision_reason": "Fits both the inventory crafting grid and the skillet.",
+      "decision": "move",
+      "decision_reason": "Finished edible crafting-table food moves to the skillet.",
       "id": "mynethersdelight:crafting/blue_tenderloin_steak",
       "outputs": [
         "mynethersdelight:blue_tenderloin_steak"
@@ -15891,8 +16001,8 @@
     },
     {
       "classification": "prepared_food",
-      "decision": "share",
-      "decision_reason": "Fits both the inventory crafting grid and the skillet.",
+      "decision": "move",
+      "decision_reason": "Finished edible crafting-table food moves to the skillet.",
       "id": "mynethersdelight:crafting/burnt_roll",
       "outputs": [
         "mynethersdelight:burnt_roll"
@@ -15924,8 +16034,8 @@
     },
     {
       "classification": "prepared_food",
-      "decision": "share",
-      "decision_reason": "Fits both the inventory crafting grid and the skillet.",
+      "decision": "move",
+      "decision_reason": "Finished edible crafting-table food moves to the skillet.",
       "id": "mynethersdelight:crafting/dried_ghast_with_milk",
       "outputs": [
         "mynethersdelight:dried_ghast_with_milk"
@@ -16000,8 +16110,8 @@
     },
     {
       "classification": "prepared_food",
-      "decision": "share",
-      "decision_reason": "Fits both the inventory crafting grid and the skillet.",
+      "decision": "move",
+      "decision_reason": "Finished edible crafting-table food moves to the skillet.",
       "id": "mynethersdelight:crafting/ghast_salad",
       "outputs": [
         "mynethersdelight:ghast_salad"
@@ -16166,9 +16276,9 @@
       ]
     },
     {
-      "classification": "drink",
-      "decision": "keep",
-      "decision_reason": "Drinks remain outside the skillet and use their drink-station recipes.",
+      "classification": "prepared_food",
+      "decision": "move",
+      "decision_reason": "Finished edible crafting-table food moves to the skillet.",
       "id": "mynethersdelight:crafting/hot_wings_bucket",
       "outputs": [
         "mynethersdelight:hot_wings_bucket"
@@ -16285,8 +16395,8 @@
     },
     {
       "classification": "prepared_food",
-      "decision": "share",
-      "decision_reason": "Fits both the inventory crafting grid and the skillet.",
+      "decision": "move",
+      "decision_reason": "Finished edible crafting-table food moves to the skillet.",
       "id": "mynethersdelight:crafting/hotcream_cone",
       "outputs": [
         "mynethersdelight:hot_cream_cone"
@@ -16325,8 +16435,8 @@
     },
     {
       "classification": "prepared_food",
-      "decision": "share",
-      "decision_reason": "Fits both the inventory crafting grid and the skillet.",
+      "decision": "move",
+      "decision_reason": "Finished edible crafting-table food moves to the skillet.",
       "id": "mynethersdelight:crafting/hotdog",
       "outputs": [
         "mynethersdelight:hotdog"
@@ -16358,8 +16468,8 @@
     },
     {
       "classification": "prepared_food",
-      "decision": "share",
-      "decision_reason": "Fits both the inventory crafting grid and the skillet.",
+      "decision": "move",
+      "decision_reason": "Finished edible crafting-table food moves to the skillet.",
       "id": "mynethersdelight:crafting/hotdog_with_mixed_salad",
       "outputs": [
         "mynethersdelight:hotdog_with_mixed_salad"
@@ -16395,8 +16505,8 @@
     },
     {
       "classification": "prepared_food",
-      "decision": "share",
-      "decision_reason": "Fits both the inventory crafting grid and the skillet.",
+      "decision": "move",
+      "decision_reason": "Finished edible crafting-table food moves to the skillet.",
       "id": "mynethersdelight:crafting/hotdog_with_nether_salad",
       "outputs": [
         "mynethersdelight:hotdog_with_nether_salad"
@@ -16572,8 +16682,8 @@
     },
     {
       "classification": "prepared_food",
-      "decision": "share",
-      "decision_reason": "Fits both the inventory crafting grid and the skillet.",
+      "decision": "move",
+      "decision_reason": "Finished edible crafting-table food moves to the skillet.",
       "id": "mynethersdelight:crafting/red_loin_on_a_stick",
       "outputs": [
         "mynethersdelight:red_loin_on_a_stick"
@@ -16705,8 +16815,8 @@
     },
     {
       "classification": "prepared_food",
-      "decision": "share",
-      "decision_reason": "Fits both the inventory crafting grid and the skillet.",
+      "decision": "move",
+      "decision_reason": "Finished edible crafting-table food moves to the skillet.",
       "id": "mynethersdelight:crafting/spicy_cotton",
       "outputs": [
         "mynethersdelight:spicy_cotton"
@@ -16744,8 +16854,8 @@
     },
     {
       "classification": "prepared_food",
-      "decision": "share",
-      "decision_reason": "Fits both the inventory crafting grid and the skillet.",
+      "decision": "move",
+      "decision_reason": "Finished edible crafting-table food moves to the skillet.",
       "id": "mynethersdelight:crafting/spicy_skewer",
       "outputs": [
         "mynethersdelight:spicy_skewer"
@@ -16825,8 +16935,8 @@
     },
     {
       "classification": "prepared_food",
-      "decision": "share",
-      "decision_reason": "Fits both the inventory crafting grid and the skillet.",
+      "decision": "move",
+      "decision_reason": "Finished edible crafting-table food moves to the skillet.",
       "id": "mynethersdelight:crafting/stuffed_pepper",
       "outputs": [
         "mynethersdelight:stuffed_pepper"
@@ -17040,8 +17150,8 @@
     },
     {
       "classification": "prepared_food",
-      "decision": "share",
-      "decision_reason": "Fits both the inventory crafting grid and the skillet.",
+      "decision": "move",
+      "decision_reason": "Finished edible crafting-table food moves to the skillet.",
       "id": "oceanic_delight:caviar_toast",
       "outputs": [
         "oceanic_delight:caviar_toast"
@@ -17074,8 +17184,8 @@
     },
     {
       "classification": "prepared_food",
-      "decision": "share",
-      "decision_reason": "Fits both the inventory crafting grid and the skillet.",
+      "decision": "move",
+      "decision_reason": "Finished edible crafting-table food moves to the skillet.",
       "id": "oceanic_delight:egg_roll",
       "outputs": [
         "oceanic_delight:egg_roll"
@@ -17358,8 +17468,8 @@
     },
     {
       "classification": "prepared_food",
-      "decision": "share",
-      "decision_reason": "Fits both the inventory crafting grid and the skillet.",
+      "decision": "move",
+      "decision_reason": "Finished edible crafting-table food moves to the skillet.",
       "id": "oceanic_delight:shrimp_roll",
       "outputs": [
         "oceanic_delight:shrimp_roll"
@@ -17517,8 +17627,8 @@
     },
     {
       "classification": "prepared_food",
-      "decision": "share",
-      "decision_reason": "Fits both the inventory crafting grid and the skillet.",
+      "decision": "move",
+      "decision_reason": "Finished edible crafting-table food moves to the skillet.",
       "id": "oceanic_delight:squid_salad",
       "outputs": [
         "oceanic_delight:squid_salad"
@@ -17907,8 +18017,8 @@
     },
     {
       "classification": "prepared_food",
-      "decision": "share",
-      "decision_reason": "Fits both the inventory crafting grid and the skillet.",
+      "decision": "move",
+      "decision_reason": "Finished edible crafting-table food moves to the skillet.",
       "id": "quark:cookie",
       "outputs": [
         "minecraft:cookie"
@@ -17956,8 +18066,8 @@
     },
     {
       "classification": "prepared_food",
-      "decision": "share",
-      "decision_reason": "Fits both the inventory crafting grid and the skillet.",
+      "decision": "move",
+      "decision_reason": "Finished edible crafting-table food moves to the skillet.",
       "id": "quark:tweaks/crafting/utility/bent/bread",
       "outputs": [
         "minecraft:bread"
@@ -17995,8 +18105,8 @@
     },
     {
       "classification": "prepared_food",
-      "decision": "share",
-      "decision_reason": "Fits both the inventory crafting grid and the skillet.",
+      "decision": "move",
+      "decision_reason": "Finished edible crafting-table food moves to the skillet.",
       "id": "quark:tweaks/crafting/utility/bent/cookie",
       "outputs": [
         "minecraft:cookie"
@@ -18525,8 +18635,8 @@
     },
     {
       "classification": "prepared_food",
-      "decision": "share",
-      "decision_reason": "Fits both the inventory crafting grid and the skillet.",
+      "decision": "move",
+      "decision_reason": "Finished edible crafting-table food moves to the skillet.",
       "id": "supplementaries:candy",
       "outputs": [
         "supplementaries:candy"
@@ -18596,106 +18706,6 @@
             "result": {
               "count": 1,
               "item": "supplementaries:lumisene_bottle"
-            },
-            "type": "minecraft:crafting_shapeless"
-          },
-          "source": "supplementaries-1.20-3.1.44-forge.jar",
-          "source_mod_id": null,
-          "type": "minecraft:crafting_shapeless"
-        }
-      ]
-    },
-    {
-      "classification": "prepared_food",
-      "decision": "share",
-      "decision_reason": "Fits both the inventory crafting grid and the skillet.",
-      "id": "supplementaries:pancake",
-      "outputs": [
-        "supplementaries:pancake"
-      ],
-      "variants": [
-        {
-          "conditions": [
-            {
-              "flag": "pancake",
-              "type": "supplementaries:flag"
-            },
-            {
-              "type": "forge:not",
-              "value": {
-                "modid": "farmersdelight",
-                "type": "forge:mod_loaded"
-              }
-            }
-          ],
-          "ingredient_slots": 4,
-          "recipe": {
-            "ingredients": [
-              {
-                "item": "minecraft:sugar"
-              },
-              {
-                "tag": "forge:milk"
-              },
-              {
-                "tag": "forge:grain"
-              },
-              {
-                "tag": "forge:eggs"
-              }
-            ],
-            "result": {
-              "count": 3,
-              "item": "supplementaries:pancake"
-            },
-            "type": "minecraft:crafting_shapeless"
-          },
-          "source": "supplementaries-1.20-3.1.44-forge.jar",
-          "source_mod_id": null,
-          "type": "minecraft:crafting_shapeless"
-        }
-      ]
-    },
-    {
-      "classification": "prepared_food",
-      "decision": "share",
-      "decision_reason": "Fits both the inventory crafting grid and the skillet.",
-      "id": "supplementaries:pancake_fd",
-      "outputs": [
-        "supplementaries:pancake"
-      ],
-      "variants": [
-        {
-          "conditions": [],
-          "ingredient_slots": 4,
-          "recipe": {
-            "global_conditions": [
-              {
-                "flag": "pancake",
-                "type": "supplementaries:flag"
-              },
-              {
-                "modid": "farmersdelight",
-                "type": "forge:mod_loaded"
-              }
-            ],
-            "ingredients": [
-              {
-                "item": "minecraft:sugar"
-              },
-              {
-                "tag": "forge:milk"
-              },
-              {
-                "tag": "forge:dough"
-              },
-              {
-                "tag": "forge:eggs"
-              }
-            ],
-            "result": {
-              "count": 3,
-              "item": "supplementaries:pancake"
             },
             "type": "minecraft:crafting_shapeless"
           },
@@ -18800,8 +18810,8 @@
     },
     {
       "classification": "prepared_food",
-      "decision": "share",
-      "decision_reason": "Fits both the inventory crafting grid and the skillet.",
+      "decision": "move",
+      "decision_reason": "Finished edible crafting-table food moves to the skillet.",
       "id": "the_bumblezone:bee_bread/from_bottle",
       "outputs": [
         "the_bumblezone:bee_bread"
@@ -18834,8 +18844,8 @@
     },
     {
       "classification": "prepared_food",
-      "decision": "share",
-      "decision_reason": "Fits both the inventory crafting grid and the skillet.",
+      "decision": "move",
+      "decision_reason": "Finished edible crafting-table food moves to the skillet.",
       "id": "the_bumblezone:bee_bread/from_bucket",
       "outputs": [
         "the_bumblezone:bee_bread"
@@ -19111,8 +19121,8 @@
     },
     {
       "classification": "prepared_food",
-      "decision": "share",
-      "decision_reason": "Fits both the inventory crafting grid and the skillet.",
+      "decision": "move",
+      "decision_reason": "Finished edible crafting-table food moves to the skillet.",
       "id": "unusualend:blob_stew_recipe",
       "outputs": [
         "unusualend:blob_stew"
@@ -19149,8 +19159,8 @@
     },
     {
       "classification": "prepared_food",
-      "decision": "share",
-      "decision_reason": "Fits both the inventory crafting grid and the skillet.",
+      "decision": "move",
+      "decision_reason": "Finished edible crafting-table food moves to the skillet.",
       "id": "unusualend:bluk_au_chocolat_recipe",
       "outputs": [
         "unusualend:bluk_au_chocolat"
@@ -19299,8 +19309,8 @@
     },
     {
       "classification": "prepared_food",
-      "decision": "share",
-      "decision_reason": "Fits both the inventory crafting grid and the skillet.",
+      "decision": "move",
+      "decision_reason": "Finished edible crafting-table food moves to the skillet.",
       "id": "unusualend:chorus_pie_recipe",
       "outputs": [
         "unusualend:chorus_pie"
@@ -19336,8 +19346,8 @@
     },
     {
       "classification": "prepared_food",
-      "decision": "share",
-      "decision_reason": "Fits both the inventory crafting grid and the skillet.",
+      "decision": "move",
+      "decision_reason": "Finished edible crafting-table food moves to the skillet.",
       "id": "unusualend:citrine_gum_recipe",
       "outputs": [
         "unusualend:citrine_gum"
@@ -19444,8 +19454,8 @@
     },
     {
       "classification": "prepared_food",
-      "decision": "share",
-      "decision_reason": "Fits both the inventory crafting grid and the skillet.",
+      "decision": "move",
+      "decision_reason": "Finished edible crafting-table food moves to the skillet.",
       "id": "unusualend:prismy_gum_recipe",
       "outputs": [
         "unusualend:prismatic_gum"
@@ -19478,8 +19488,8 @@
     },
     {
       "classification": "prepared_food",
-      "decision": "share",
-      "decision_reason": "Fits both the inventory crafting grid and the skillet.",
+      "decision": "move",
+      "decision_reason": "Finished edible crafting-table food moves to the skillet.",
       "id": "unusualend:shiny_gum_recipe",
       "outputs": [
         "unusualend:shiny_gum"
@@ -19512,8 +19522,8 @@
     },
     {
       "classification": "prepared_food",
-      "decision": "share",
-      "decision_reason": "Fits both the inventory crafting grid and the skillet.",
+      "decision": "move",
+      "decision_reason": "Finished edible crafting-table food moves to the skillet.",
       "id": "unusualend:warped_stew_recipe",
       "outputs": [
         "unusualend:warped_stew"
@@ -19552,5 +19562,5 @@
     }
   ],
   "source": "tools/food-catalog/registry_snapshot.json",
-  "unique_edible_outputs": 336
+  "unique_edible_outputs": 337
 }

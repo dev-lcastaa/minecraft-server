@@ -13,6 +13,16 @@ ROOT = SOURCE.parents[1]
 JAR_NAME = "hydration-compat-1.20.1-1.0.0.jar"
 DATAPACK = ROOT / "server-config/new-world/datapacks/water-compat"
 MOD_JARS = ("farmersrespite-1.20.1-2.1.2.jar", "FarmersDelight-1.20.1-1.3.4.jar")
+PHASE_SIX_MEAL_TIERS = {
+    "kubejs:rack_roast": "tier_3",
+    "kubejs:rib_mushroom_pot": "tier_4",
+    "kubejs:lobster_mac_and_cheese": "tier_3",
+    "kubejs:ham_and_potato_hash": "tier_3",
+    "alexsmobs:shrimp_fried_rice": "tier_3",
+    "kubejs:mushroom_stuffed_baked_potato": "tier_2",
+    "kubejs:brisket_mac_and_cheese": "tier_3",
+    "kubejs:butter_chicken": "tier_4",
+}
 
 
 def classpath():
@@ -56,6 +66,12 @@ def food_rebalance():
         rebalance.setdefault(item_id, {
             "tier": "drink", "nutrition": None, "saturation": None, "experience": None,
         })
+    # Placeable pies and feasts without item food values still need their tier for XP and stacking.
+    for item_id, tier in catalog_builder.reviewed_tiers().items():
+        rebalance.setdefault(item_id, {
+            "tier": tier, "nutrition": None, "saturation": None,
+            "experience": catalog_builder.XP_PER_COOK[tier],
+        })
     rebalance.update({
         "kubejs:chicken_alfredo": {
             "tier": "tier_4", "nutrition": 10, "saturation": 14.0, "experience": 1.75,
@@ -63,6 +79,15 @@ def food_rebalance():
         "skillet_compat:bbq_ribs_serving": {
             "tier": "tier_4", "nutrition": 10, "saturation": 14.0, "experience": 1.75,
         },
+    })
+    targets = {
+        "tier_2": {"nutrition": 4, "saturation": 3.0},
+        "tier_3": {"nutrition": 8, "saturation": 8.5},
+        "tier_4": {"nutrition": 10, "saturation": 14.0},
+    }
+    rebalance.update({
+        item_id: {"tier": tier, **targets[tier], "experience": catalog_builder.XP_PER_COOK[tier]}
+        for item_id, tier in PHASE_SIX_MEAL_TIERS.items()
     })
     return rebalance
 
@@ -73,7 +98,7 @@ def build():
     try:
         compile_to(work)
         entries = [SOURCE / "pack.mcmeta"]
-        entries += [path for folder in ("META-INF", "coremods")
+        entries += [path for folder in ("META-INF", "coremods", "assets")
                     for path in (SOURCE / folder).rglob("*") if path.is_file()]
         target = ROOT / "mods" / JAR_NAME
         contents = {path.relative_to(SOURCE).as_posix(): path.read_bytes() for path in entries}

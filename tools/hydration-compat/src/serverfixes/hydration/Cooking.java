@@ -19,6 +19,8 @@ import net.minecraft.world.food.FoodData;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.alchemy.PotionUtils;
+import net.minecraft.world.item.alchemy.Potions;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectInstance;
@@ -57,6 +59,12 @@ public final class Cooking {
     private static final ResourceLocation UNBOTTLED_SMOKE = new ResourceLocation("kubejs", "unbottled_liquid_smoke");
     private static final ResourceLocation LIQUID_SMOKE = new ResourceLocation("kubejs", "liquid_smoke");
     private static final ResourceLocation BBQ_FEAST = new ResourceLocation("skillet_compat", "bbq_ribs_feast");
+    private static final ResourceLocation DEFAULT_THIRST_ICONS =
+        new ResourceLocation("thirst", "textures/gui/thirst_icons.png");
+    private static final ResourceLocation THIRST_ICONS =
+        new ResourceLocation("hydration_compat", "textures/gui/thirst_icons.png");
+    private static final ResourceLocation THIRST_NOURISHMENT_ICONS =
+        new ResourceLocation("hydration_compat", "textures/gui/thirst_nourishment_icons.png");
     private static final int SMOKER_OUTPUT = 2;
 
     private static final class FoodTarget {
@@ -262,6 +270,8 @@ public final class Cooking {
     public static void finishedDrink(Player player, ItemStack stack) {
         if (player.m_9236_().m_5776_()) return;
         String id = String.valueOf(ForgeRegistries.ITEMS.getKey(stack.m_41720_()));
+        if (dirtyWater(stack))
+            player.m_7292_(new MobEffectInstance(requiredEffect("kubejs:thirst"), 900));
         if (!drink(id)) return;
         if ("minecraft:honey_bottle".equals(id))
             player.m_7292_(new MobEffectInstance(requiredEffect("kubejs:thirst"), 900));
@@ -269,6 +279,14 @@ public final class Cooking {
             player.m_7292_(new MobEffectInstance(requiredEffect("kubejs:thirst_nourishment"), 1800));
         if (isTea(id))
             player.m_7292_(new MobEffectInstance(requiredEffect("farmersdelight:comfort"), 1200));
+    }
+
+    private static boolean dirtyWater(ItemStack stack) {
+        ResourceLocation id = ForgeRegistries.ITEMS.getKey(stack.m_41720_());
+        if (new ResourceLocation("toughasnails", "dirty_water_bottle").equals(id)) return true;
+        return stack.m_150930_(Items.f_42589_)
+            && PotionUtils.m_43579_(stack) == Potions.f_43599_
+            && CookingRules.dirtyWater(stack.m_41783_());
     }
 
     private static boolean isTea(String id) {
@@ -285,6 +303,14 @@ public final class Cooking {
     public static float thirstExhaustion(Player player, float amount) {
         return CookingRules.thirstExhaustion(
             amount, player.m_21023_(requiredEffect("kubejs:thirst_nourishment")));
+    }
+
+    public static ResourceLocation thirstIcons(Player player) {
+        if (player == null) return DEFAULT_THIRST_ICONS;
+        if (player.m_21023_(requiredEffect("kubejs:thirst_nourishment")))
+            return THIRST_NOURISHMENT_ICONS;
+        if (player.m_21023_(requiredEffect("kubejs:thirst"))) return THIRST_ICONS;
+        return DEFAULT_THIRST_ICONS;
     }
 
     public static float thirstEffectExhaustion(Player player) {

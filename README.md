@@ -759,7 +759,7 @@ candidate lists and 684 installed cutting definitions across 673 paths.
 The mirrored [`startup script`](./server-config/kubejs/startup_scripts/cooking_compat.js)
 registers 31 custom fluids. Clients need the same script before connecting.
 The [`tooltips`](./client-config/kubejs/client_scripts/cooking_compat_tooltips.js)
-explain the new preparation stations.
+show custom drink effects. Use the recipe viewer for stations and ingredients.
 
 #### Food, honey drinks and cooking rewards
 
@@ -777,8 +777,9 @@ seconds, like rotten flesh.
 
 Honey bottles are not configured as thirst drinks. They retain their hunger
 restoration, provide **2 saturation**, and apply the harmful Thirst effect for
-**45 seconds**. Thirst increases thirst exhaustion at the same rate as vanilla
-Hunger increases food exhaustion. The beneficial **Thirst Nourishment** effect
+**45 seconds**, as does drinking bottled dirty water. Thirst increases thirst
+exhaustion at the same rate as vanilla Hunger increases food exhaustion.
+The beneficial **Thirst Nourishment** effect
 suppresses thirst exhaustion without reducing hunger exhaustion.
 
 Kettles can upgrade tea with `festive_delight:cinnamon_powder` and juice with
@@ -789,7 +790,8 @@ Teas retain their 60-second Comfort effect.
 Smoke wood planks in a vanilla smoker using normal fuel. With an empty glass
 bottle on your cursor, click the Unbottled Liquid Smoke in the output slot to
 fill one bottle. The unbottled result cannot be taken by hand, extracted by
-automation, or recovered by breaking the smoker. Liquid Smoke, sugar,
+automation, or recovered by breaking the smoker. If you already have unbottled
+smoke, combine it with an empty glass bottle in a crafting grid. Liquid Smoke, sugar,
 Mekanism salt, and a honey bottle make three bottles of BBQ Sauce in the
 Cooking Pot. The Liquid Smoke and honey bottle return their two empty glass
 bottles; an empty bottle can also be used to collect sauce directly from the
@@ -798,6 +800,18 @@ Feast. Chicken Alfredo is cooked in the pot from Ad Astra cheese, Farmer's
 Delight raw pasta, milk, chicken, and Mekanism salt; the milk bucket is returned
 and the meal returns a bowl when eaten. The nut-butter bottle and salted rice
 ball recipes now use Mekanism salt explicitly.
+Eight more meals use the Cooking Pot unless noted (tiers in brackets).
+Rack Roast [3] and Rib & Mushroom Pot [4] accept any cooked beef, pork or llama
+ribs, goat rack or sheep rack. Rack Roast adds potato, carrot, onion and salt;
+Rib & Mushroom Pot adds brown and red mushrooms, potato, onion and salt.
+Lobster Mac and Cheese [3] uses cooked lobster tail, raw pasta, cheese, milk and
+salt. Brisket Mac and Cheese [3] uses cooked beef, raw pasta, cheese, milk,
+salt and BBQ Sauce. Butter Chicken [4] uses raw chicken, animal fat, two
+onions, potato and salt. Mushroom-Stuffed Baked Potato [2] uses a baked potato,
+brown and red mushrooms, cheese, onion and salt. In the skillet, Ham & Potato
+Hash [3] uses either cooked or smoked ham with potato, egg, onion and salt, and
+Alex's Mobs Shrimp Fried Rice [3] uses raw shrimp, cooked rice, egg, onion and
+carrot; it has a new texture. Pot meals except the stuffed potato return a bowl.
 
 Eligible Tier 1–4 food servings award **0.25 / 0.75 / 1.25 / 1.75 XP
 points** at the skillet, Cooking Pot, Monster Pot and kettle, based on the
@@ -1020,8 +1034,8 @@ JEI bridge, which predates the installed JEI 15.74:
 - Skillet recipes show their 3×3 ingredients, returned containers, and output.
   Hover over the progress arrow for the cook time. The skillet is also listed
   as the workstation.
-- Thirst Nourishment information is attached to the upgraded tea and juice
-  entries, so the 1.5-minute effect is visible from their EMI pages.
+- Upgraded tea and juice tooltips show the Thirst Nourishment duration in
+  inventory and EMI. Their recipe pages show the ingredients.
 - Hovering an empty Farmer's Respite kettle tank no longer shows "Error
   rendering tooltip"; EMI treats the tank's null ingredient as empty.
 - Recipe pages with JEI recipe transfer, such as Brewing while the kettle is

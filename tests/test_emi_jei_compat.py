@@ -24,6 +24,7 @@ class EmiJeiCompatTest(unittest.TestCase):
             plugin_class = jar.read(plugin)
             self.assertTrue(plugin_class.startswith(b"\xca\xfe\xba\xbe"))
             self.assertIn(b"dev/emi/emi/api/EmiEntrypoint", plugin_class)
+            self.assertNotIn(b"emi_jei_compat.info.thirst_nourishment", plugin_class)
             self.assertEqual(set(jar.namelist()), set(expected) | plugin_classes)
             for name, data in expected.items():
                 self.assertEqual(jar.read(name), data, name)

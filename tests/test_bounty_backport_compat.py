@@ -172,6 +172,8 @@ class BountyBackportCompatTest(unittest.TestCase):
         self.assertFalse("quark:crab_leg" in selected)
         self.assertIn("quark:acacia_leaf_carpet", self.coverage["excluded_recipe_items"])
         self.assertEqual(self.coverage["excluded_recipe_items"]["quark:acacia_leaf_carpet"]["code"], "CONFIG_DISABLED")
+        self.assertNotIn("supplementaries:pancake", selected)
+        self.assertEqual(self.coverage["excluded_recipe_items"]["supplementaries:pancake"]["code"], "CONFIG_DISABLED")
         premium = build.entry("ad_astra:netherite_space_boots", "armorer", True)
         self.assertEqual(premium["amount"]["max"], 1)
         self.assertGreaterEqual(premium["unitWorth"], 80000)
@@ -217,7 +219,7 @@ class BountyBackportCompatTest(unittest.TestCase):
             identity for identity, reason in self.coverage["excluded_recipe_items"].items()
             if reason["code"] == "SUPPLY_DIVERSITY_CAP"
         }
-        self.assertEqual(len(cap_exclusions), 2350)
+        self.assertEqual(len(cap_exclusions), 2349)
         pool_paths = (SOURCE / "data/bounty_backport_compat/bounty_pools/compat").glob("*.json")
         self.assertFalse(any(
             cap_exclusions & {entry["content"] for entry in json.loads(path.read_text())["content"].values()}
@@ -246,7 +248,7 @@ class BountyBackportCompatTest(unittest.TestCase):
         self.assertEqual(self.coverage["audit"]["unaccounted_proven_candidates"], [])
         self.assertGreater(len(covered), 1000)
         self.assertNotIn("DIVERSITY_CAP", self.coverage["audit"]["exclusion_categories"])
-        self.assertEqual(self.coverage["audit"]["proven_exclusion_categories"]["SUPPLY_DIVERSITY_CAP"], 2350)
+        self.assertEqual(self.coverage["audit"]["proven_exclusion_categories"]["SUPPLY_DIVERSITY_CAP"], 2349)
         self.assertNotIn("UNCLASSIFIED", self.coverage["audit"]["exclusion_categories"])
         self.assertNotIn("UNVERIFIED_FUNCTIONAL_BLOCK", self.coverage["audit"]["exclusion_categories"])
         self.assertEqual(set(self.coverage["candidate_sources"]),

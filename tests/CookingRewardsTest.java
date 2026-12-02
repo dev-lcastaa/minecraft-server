@@ -64,8 +64,17 @@ class CookingRewardsTest {
         FoodProperties tierOne = CookingRules.rebalancedFood(
             new FoodProperties.Builder().m_38760_(8).m_38758_(0.8F).m_38767_(), 2, 1.5F, null);
         close(2, tierOne.m_38744_());
-        close(0.75, tierOne.m_38745_());
-        close(1.5, tierOne.m_38744_() * tierOne.m_38745_());
+        close(0.375, tierOne.m_38745_());
+        FoodData tierMeter = new FoodData();
+        tierMeter.m_38705_(10);
+        tierMeter.m_38717_(0);
+        tierMeter.m_38707_(tierOne.m_38744_(), tierOne.m_38745_());
+        close(1.5, tierMeter.m_38722_());
+        FoodProperties tierThree = CookingRules.rebalancedFood(
+            new FoodProperties.Builder().m_38760_(6).m_38758_(0.6F).m_38767_(), 8, 8.5F, null);
+        tierMeter.m_38717_(0);
+        tierMeter.m_38707_(tierThree.m_38744_(), tierThree.m_38745_());
+        close(8.5, tierMeter.m_38722_());
         FoodProperties monsterRebalanced = CookingRules.withHunger(
             tierOne, new TestEffect());
         if (monsterRebalanced.m_38749_().size() != 1)
@@ -81,9 +90,19 @@ class CookingRewardsTest {
         cakeMeter.m_38717_(0);
         CookingRules.cakeBite(cakeMeter, 2, 0.1F);
         close(12, cakeMeter.m_38702_());
-        close(3, cakeMeter.m_38722_());
+        close(1.5, cakeMeter.m_38722_());
         close(0, CookingRules.thirstExhaustion(4, true));
         close(4.0, CookingRules.thirstExhaustion(4, false));
+        CompoundTag water = new CompoundTag();
+        water.m_128359_("Potion", "minecraft:water");
+        if (CookingRules.dirtyWater(water))
+            throw new AssertionError("A water potion without a purity tag should not cause Thirst");
+        water.m_128405_("Purity", 0);
+        if (!CookingRules.dirtyWater(water))
+            throw new AssertionError("Dirty water should cause Thirst");
+        water.m_128405_("Purity", 1);
+        if (CookingRules.dirtyWater(water))
+            throw new AssertionError("Slightly dirty water should not cause Thirst");
         close(0, CookingRules.thirstEffectExhaustion(-1));
         close(0.005, CookingRules.thirstEffectExhaustion(0));
         close(0.01, CookingRules.thirstEffectExhaustion(1));

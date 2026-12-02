@@ -30802,6 +30802,20 @@
       "shepherd",
       "toolsmith"
     ],
+    "scp_ultimate:scp_1048fragment": [
+      "armorer",
+      "butcher",
+      "cleric",
+      "farmer",
+      "fisherman",
+      "fletcher",
+      "inventor",
+      "leatherer",
+      "librarian",
+      "mapper",
+      "shepherd",
+      "toolsmith"
+    ],
     "scp_ultimate:scp_143_tools_axe": [
       "toolsmith"
     ],
@@ -32052,20 +32066,6 @@
       "toolsmith"
     ],
     "supplementaries:lumisene_bottle": [
-      "armorer",
-      "butcher",
-      "cleric",
-      "farmer",
-      "fisherman",
-      "fletcher",
-      "inventor",
-      "leatherer",
-      "librarian",
-      "mapper",
-      "shepherd",
-      "toolsmith"
-    ],
-    "supplementaries:pancake": [
       "armorer",
       "butcher",
       "cleric",
@@ -37915,7 +37915,7 @@
     "exclusion_categories": {
       "BLOCK_ENTITY": 390,
       "CARCASS_OR_BUTCHERY_STATION": 89,
-      "CONFIG_DISABLED": 424,
+      "CONFIG_DISABLED": 425,
       "CONTAINER_OR_CONFIGURED_BLOCK": 488,
       "CREATIVE_OR_ADMIN": 548,
       "INACTIVE_OR_UNRESOLVED_CONDITION": 340,
@@ -37928,7 +37928,7 @@
       "RUNTIME_BLOCK_ENTITY": 312,
       "RUNTIME_UNREGISTERED": 3,
       "STATION_OR_STATEFUL_RESOURCE": 282,
-      "SUPPLY_DIVERSITY_CAP": 2350,
+      "SUPPLY_DIVERSITY_CAP": 2349,
       "UNPROVEN_FLUID_OR_CHEMICAL_CHAIN": 172,
       "UNPROVEN_INPUT_OR_SERIALIZER": 822,
       "UNPROVEN_LOOT_REACHABILITY_OR_STATE": 430
@@ -37939,14 +37939,14 @@
     "proven_exclusion_categories": {
       "BLOCK_ENTITY": 191,
       "CARCASS_OR_BUTCHERY_STATION": 3,
-      "CONFIG_DISABLED": 167,
+      "CONFIG_DISABLED": 168,
       "CONTAINER_OR_CONFIGURED_BLOCK": 265,
       "PRIVATE_FLUID_VEHICLE": 4,
       "PRIVATE_PROCESS_INTERMEDIATE": 2,
       "RUNTIME_BLOCK_ENTITY": 312,
       "RUNTIME_UNREGISTERED": 3,
       "STATION_OR_STATEFUL_RESOURCE": 210,
-      "SUPPLY_DIVERSITY_CAP": 2350
+      "SUPPLY_DIVERSITY_CAP": 2349
     },
     "unaccounted_proven_candidates": []
   },
@@ -462473,7 +462473,7 @@
     ],
     "supplementaries:pancake": [
       {
-        "active": true,
+        "active": false,
         "fluid_or_chemical": false,
         "kind": "recipe",
         "nbt": false,
@@ -462485,7 +462485,7 @@
         "type": "farmersdelight:cooking"
       },
       {
-        "active": true,
+        "active": false,
         "fluid_or_chemical": false,
         "kind": "recipe",
         "nbt": false,
@@ -571585,12 +571585,6 @@
         "scp_ultimate-1.2.2-forge-1.20.1.jar!assets/scp_ultimate/models/item/scp_1048c_spawn_egg.json"
       ]
     },
-    "scp_ultimate:scp_1048fragment": {
-      "code": "SUPPLY_DIVERSITY_CAP",
-      "proven": true,
-      "reason": "Shared supply pool is capped at 2500 items with deterministic namespace round-robin selection",
-      "source": "scp_ultimate-1.2.2-forge-1.20.1.jar!data/scp_ultimate/recipes/scp_1048craft.json"
-    },
     "scp_ultimate:scp_1048poster": {
       "code": "NO_SUPPORTED_ACQUISITION_EVIDENCE",
       "input_references": [],
@@ -580358,6 +580352,12 @@
         "supplementaries-1.20-3.1.44-forge.jar!assets/supplementaries/models/item/notice_board.json"
       ]
     },
+    "supplementaries:pancake": {
+      "code": "CONFIG_DISABLED",
+      "proven": true,
+      "reason": "Supplementaries feature disabled: pancake",
+      "source": "integrated_villages-1.3.2+1.20.1-forge.jar!data/integrated_villages/loot_tables/chests/airship_village/airship_village.json"
+    },
     "supplementaries:pancake_disc": {
       "code": "NO_SUPPORTED_ACQUISITION_EVIDENCE",
       "input_references": [],
@@ -588815,11 +588815,6 @@
     "supplementaries:lumisene_bottle": [
       "reviewed edible item"
     ],
-    "supplementaries:pancake": [
-      "#forge:pancakes",
-      "Item class with food properties",
-      "farmersdelight:cooking output"
-    ],
     "the_bumblezone:bee_bread": [
       "dish name: bread",
       "reviewed edible item"
@@ -588911,7 +588906,7 @@
     "librarian": 2,
     "mapper": 0,
     "shepherd": 0,
-    "supplies": 204,
+    "supplies": 203,
     "toolsmith": 0
   },
   "food_policy": "Farmer's Delight: Contracts & Feasts owns food deliveries. Items that are edible or drinkable (vanilla list, food tags, cooking/smoking/brewing/fermenting/serving recipes, dish names, FoodProperties bytecode) or requested by any farmerscontracts contract pool are removed from every Bountiful objective pool, including native Bountiful pools via same-path datapack overrides. Raw eggs, potions and inedible brewing ingredients remain objectives; food remains allowed as rewards.",
@@ -592606,7 +592601,7 @@
     "librarian": 85,
     "mapper": 63,
     "shepherd": 113,
-    "supplies": 2296,
+    "supplies": 2297,
     "toolsmith": 63
   },
   "policy": "Every acquisition-proven item is mapped to all applicable profession pools or shared delivery pools available to all twelve decrees, unless explicitly excluded for creative/admin, disabled content, station/container/NBT, unique progression, a runtime-confirmed BlockItem/EntityBlock safety veto, or the 2500-item shared supply cap. The cap uses deterministic namespace round-robin selection. Item models are acquisition-audit candidates, never obtainability proofs. Loot requires placement/living-class evidence; complete spawn/config/world reachability and procedural-only acquisition are not claimed. Native registry/block-entity checks still apply.",
@@ -651853,6 +651848,44 @@
       "type": "minecraft:crafting_shaped",
       "unitWorth": 1800.0
     },
+    "scp_ultimate:scp_1048fragment": {
+      "block_item": false,
+      "depth": 1,
+      "ingredients": [
+        {
+          "item": "minecraft:brown_wool"
+        },
+        {
+          "item": "minecraft:string"
+        },
+        {
+          "item": "minecraft:brown_wool"
+        },
+        {
+          "item": "minecraft:string"
+        },
+        {
+          "item": "scp_ultimate:scp_148_ingot"
+        },
+        {
+          "item": "minecraft:string"
+        },
+        {
+          "item": "minecraft:brown_wool"
+        },
+        {
+          "item": "minecraft:string"
+        },
+        {
+          "item": "minecraft:brown_wool"
+        }
+      ],
+      "kind": "recipe",
+      "output_count": 1,
+      "source": "scp_ultimate-1.2.2-forge-1.20.1.jar!data/scp_ultimate/recipes/scp_1048craft.json",
+      "type": "minecraft:crafting_shaped",
+      "unitWorth": 920.0
+    },
     "scp_ultimate:scp_143_tools_axe": {
       "block_item": false,
       "depth": 2,
@@ -653929,28 +653962,6 @@
       "loot_table": "idas:chests/tudor_pub/tudor_pub_barrel",
       "placement_source": "idas_forge-1.13.0+1.20.1.jar!data/idas/structures/tudor_pub/tudor_pub_bottom.nbt",
       "source": "idas_forge-1.13.0+1.20.1.jar!data/idas/loot_tables/chests/tudor_pub/tudor_pub_barrel.json",
-      "unitWorth": 120
-    },
-    "supplementaries:pancake": {
-      "block_item": true,
-      "conditions": [],
-      "depth": 0,
-      "entity_class_source": null,
-      "functions": [
-        {
-          "add": false,
-          "count": {
-            "max": 4,
-            "min": 1,
-            "type": "minecraft:uniform"
-          },
-          "function": "minecraft:set_count"
-        }
-      ],
-      "kind": "loot",
-      "loot_table": "integrated_villages:chests/airship_village/airship_village",
-      "placement_source": "integrated_villages-1.3.2+1.20.1-forge.jar!data/integrated_villages/structures/airship_village/ship/airship_village_mason.nbt",
-      "source": "integrated_villages-1.3.2+1.20.1-forge.jar!data/integrated_villages/loot_tables/chests/airship_village/airship_village.json",
       "unitWorth": 120
     },
     "supplementaries:planter": {

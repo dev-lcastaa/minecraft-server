@@ -8,6 +8,15 @@ ServerEvents.recipes(event => {
   }).id('kubejs:unbottled_liquid_smoke')
 
   event.custom({
+    type: 'minecraft:crafting_shapeless',
+    ingredients: [
+      { item: 'kubejs:unbottled_liquid_smoke' },
+      { item: 'minecraft:glass_bottle' }
+    ],
+    result: { item: 'kubejs:liquid_smoke' }
+  }).id('kubejs:bottle_liquid_smoke')
+
+  event.custom({
     type: 'farmersdelight:cooking',
     ingredients: [
       { item: 'kubejs:liquid_smoke' },

@@ -166,6 +166,13 @@ const smokeRecipe = bbqRecipes['kubejs:unbottled_liquid_smoke'];
 assert.equal(smokeRecipe.type, 'minecraft:smoking');
 assert.deepEqual(smokeRecipe.ingredient, {tag: 'minecraft:planks'});
 assert.equal(smokeRecipe.result, 'kubejs:unbottled_liquid_smoke');
+const bottleSmokeRecipe = bbqRecipes['kubejs:bottle_liquid_smoke'];
+assert.equal(bottleSmokeRecipe.type, 'minecraft:crafting_shapeless');
+assert.deepEqual(bottleSmokeRecipe.ingredients, [
+  {item: 'kubejs:unbottled_liquid_smoke'},
+  {item: 'minecraft:glass_bottle'}
+]);
+assert.deepEqual(bottleSmokeRecipe.result, {item: 'kubejs:liquid_smoke'});
 const sauceRecipe = bbqRecipes['kubejs:bbq_sauce'];
 assert.equal(sauceRecipe.type, 'farmersdelight:cooking');
 assert.deepEqual(sauceRecipe.ingredients.map(ingredient => ingredient.item).sort(),
