@@ -1,3 +1,4 @@
 {
-  "lunch_basket_foods": "coremods/lunch_basket_foods.js"
+  "lunch_basket_foods": "coremods/lunch_basket_foods.js",
+  "lunch_basket_slots": "coremods/lunch_basket_slots.js"
 }

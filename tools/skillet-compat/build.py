@@ -34,6 +34,27 @@ def compile_to(classes, *extra):
                     *map(str, (SOURCE / "src").rglob("*.java")), *map(str, extra)], check=True, cwd=ROOT)
 
 
+COOKBOOK_TABS = ("tier_1", "tier_2", "tier_3", "tier_4", "drinks", "monster_foods", "excluded")
+
+
+def cookbook_tags(catalog_items, extra_tiers):
+    """Ultimate Cookbook tab tags keyed by tab name, built from the reviewed food catalog."""
+    tags = {tab: set() for tab in COOKBOOK_TABS}
+    tiers = {item["id"]: item["tier"] for item in catalog_items}
+    tiers.update(extra_tiers)
+    for item_id, tier in tiers.items():
+        if tier == "drink":
+            tags["drinks"].add(item_id)
+        elif tier == "excluded":
+            tags["excluded"].add(item_id)
+        elif item_id.startswith("dungeonsdelight:"):
+            tags["monster_foods"].add(item_id)
+        else:
+            tags[tier].add(item_id)
+    return {tab: {"replace": False, "values": [{"id": item_id, "required": False} for item_id in sorted(ids)]}
+            for tab, ids in tags.items()}
+
+
 def build():
     work = SOURCE / (".build-" + uuid.uuid4().hex)
     work.mkdir()
@@ -65,10 +86,16 @@ def build():
                     experiences[item_id] = catalog_builder.XP_PER_COOK[reviewed[item_id]]
             if experiences:
                 routes[entry["id"]] = experiences
+        hydration_spec = importlib.util.spec_from_file_location(
+            "hydration_build", ROOT / "tools/hydration-compat/build.py")
+        hydration = importlib.util.module_from_spec(hydration_spec)
+        hydration_spec.loader.exec_module(hydration)
         entries = {path.relative_to(SOURCE).as_posix(): path.read_bytes()
-                   for folder in ("META-INF", "coremods", "assets")
+                   for folder in ("META-INF", "coremods", "assets", "data")
                    for path in (SOURCE / folder).rglob("*") if path.is_file()}
         entries["pack.mcmeta"] = (SOURCE / "pack.mcmeta").read_bytes()
+        for tab, tag in cookbook_tags(catalog["items"], hydration.PHASE_SIX_MEAL_TIERS).items():
+            entries[f"data/skillet_compat/tags/items/cookbook/{tab}.json"] = json.dumps(tag, indent=2).encode()
         entries["skillet_meals.json"] = json.dumps(routes, sort_keys=True).encode()
         entries.update({path.relative_to(classes).as_posix(): path.read_bytes()
                         for path in (classes / "serverfixes").rglob("*.class")})
@@ -91,7 +118,12 @@ def build():
                 "assets/skillet_compat/models/block/bbq_ribs_feast.json",
                 "assets/skillet_compat/models/item/bbq_ribs_feast.json",
                 "assets/skillet_compat/models/item/bbq_ribs_serving.json",
+                "assets/skillet_compat/models/item/ultimate_cookbook.json",
+                "assets/skillet_compat/textures/item/ultimate_cookbook.png",
+                "data/skillet_compat/recipes/ultimate_cookbook.json",
+                *(f"data/skillet_compat/tags/items/cookbook/{tab}.json" for tab in COOKBOOK_TABS),
                 "coremods/skillet_compat.js",
+                "serverfixes/skillet/UltimateCookbookItem.class",
                 "serverfixes/skillet/SkilletRuntime.class",
             }
             missing = required - set(jar.namelist())

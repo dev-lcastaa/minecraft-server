@@ -104,6 +104,7 @@ def build():
         contents = {path.relative_to(SOURCE).as_posix(): path.read_bytes() for path in entries}
         contents["food_rebalance.json"] = json.dumps(
             food_rebalance(), sort_keys=True).encode()
+        contents["stackable_ingredients.json"] = (ROOT / "tools/food-catalog/stackable_ingredients.json").read_bytes()
         contents.update({path.relative_to(DATAPACK).as_posix(): path.read_bytes()
                          for path in (DATAPACK / "data").rglob("*") if path.is_file()})
         contents.update({path.relative_to(work).as_posix(): path.read_bytes()

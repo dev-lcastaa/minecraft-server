@@ -116,6 +116,10 @@ class CookingRewardsTest {
         consume("unusualend:chorus_tea", 0, 1.25F, false, 10, 0);
         consume("farmersrespite:strong_black_tea", 0, 0.0F, false, 10, 0);
         consume("kubejs:thirst_nourished_farmersrespite_green_tea", 0, 0.0F, false, 10, 0);
+        close(0, CookingRules.nourishmentTicks("farmersrespite:strong_green_tea"));
+        close(1800, CookingRules.nourishmentTicks("kubejs:thirst_nourished_farmersrespite_green_tea"));
+        close(3600, CookingRules.nourishmentTicks("kubejs:thirst_nourished_farmersrespite_strong_green_tea"));
+        close(3600, CookingRules.nourishmentTicks("kubejs:thirst_nourished_strong_farmersrespite_dandelion_tea"));
         consume("minecraft:honey_bottle", 6, 0.1F, false, 16, 2);
         consume("minecraft:bread", 5, 0.6F, false, 15, 2);
         consume("minecraft:cooked_beef", 8, 0.8F, false, 18, 3.2F);

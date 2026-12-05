@@ -24,18 +24,21 @@
       }
     }
   ],
-  "experience": 0,
+  "experience": 0.35,
   "ingredients": [
     {
       "tag": "forge:fruits/prickly_pear"
     },
     {
       "tag": "forge:fruits/prickly_pear"
+    },
+    {
+      "item": "minecraft:sugar"
     }
   ],
   "result": {
     "count": 1000,
-    "fluid": "kubejs:juice_delightful_food_prickly_pear_juice_from_prickly_pear_stage_1"
+    "fluid": "kubejs:juice_delightful_food_prickly_pear_juice_from_prickly_pear_ready"
   },
   "type": "farmersrespite:brewing"
 }

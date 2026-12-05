@@ -2,6 +2,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const vm = require('node:vm');
 const root = process.argv[2];
+const rewardTiers = JSON.parse(fs.readFileSync(root + '/server-config/kubejs/config/craving_reward_tiers.json', 'utf8'));
 const categories = ['sweet', 'healthy', 'meaty', 'fishy', 'gross', 'fancy', 'hearty', 'raw'];
 const configured = {
   sweet: ['minecraft:cookie', 'farmersdelight:tomato_sauce', 'farmersdelight:honey_glazed_ham',
@@ -74,11 +75,23 @@ const items = {
   'new_mod:warped_potion': null,
   'minecraft:cake': null,
   'new_mod:pie': null,
-  'minecraft:stone': null
+  'minecraft:stone': null,
+  'kubejs:chicken_alfredo': food(0),
+  'new_mod:strong_tea': null,
+  'new_mod:long_tea': null,
+  'dungeonsdelight:logo_item': food(1),
+  'scp_ultimate:fine_syringe': food(1),
+  'scp_ultimate:scp_008_syringe': food(1),
+  'scp_ultimate:scp_420_j': food(1),
+  'scp_ultimate:scp_500': food(1),
+  'scp_ultimate:syringe': food(1),
+  'scp_ultimate:very_fine_syringe': food(1),
+  'supplementaries:soap': food(1)
 };
 const placeable = new Set(['minecraft:cake', 'new_mod:pie', 'supplementaries:pancake', 'farmersdelight:honey_glazed_ham']);
 const drinks = new Set(['new_mod:milk', 'farmersrespite:coffee', 'farmersrespite:purulent_tea',
-  'abnormals_delight:cherry_cream_soda', 'scp_ultimate:drink_4', 'scp_ultimate:drink_6', 'scp_ultimate:drink_20']);
+  'abnormals_delight:cherry_cream_soda', 'scp_ultimate:drink_4', 'scp_ultimate:drink_6', 'scp_ultimate:drink_20',
+  'new_mod:strong_tea', 'new_mod:long_tea']);
 let tagHandler;
 let loaded;
 let tooltip;
@@ -101,6 +114,10 @@ let main = stacks['minecraft:stone'];
 let offhand = main;
 const chimes = [];
 const context = {
+  JsonIO: {read: path => {
+    assert.equal(String(path), 'kubejs/config/craving_reward_tiers.json');
+    return new Map(Object.entries(rewardTiers));
+  }},
   global: {lunchBasketPlaceableFood: item => placeable.has(item.id)},
   Java: {loadClass: name => {
     if (name.endsWith('ConfigFileFoods')) return {SERVER: config};
@@ -157,30 +174,43 @@ const excluded = ['minecraft:stone', 'supplementaries:pancake', 'minecraft:potio
   'farmersdelight:cod_slice', 'new_mod:raw_trout', 'farmersrespite:green_tea_leaves',
   'farmersdelight:tomato_sauce', 'create:wheat_flour', 'new_mod:cookie_dough',
   'new_mod:uncooked_chicken_stew', 'new_mod:inedible_candy', 'new_mod:raw_tagged_fillet',
-  'new_mod:untagged_haunch', 'butchersdelightfoods:beeftenderloin', 'new_mod:rotten_meat', 'alexsmobs:fish_oil'];
+  'new_mod:untagged_haunch', 'butchersdelightfoods:beeftenderloin', 'new_mod:rotten_meat', 'alexsmobs:fish_oil',
+  'dungeonsdelight:logo_item', 'scp_ultimate:fine_syringe', 'scp_ultimate:scp_008_syringe',
+  'scp_ultimate:scp_420_j', 'scp_ultimate:scp_500', 'scp_ultimate:syringe',
+  'scp_ultimate:very_fine_syringe', 'supplementaries:soap'];
 const raw = ['minecraft:cod', 'farmersdelight:cod_slice', 'new_mod:raw_trout', 'new_mod:raw_tagged_fillet',
   'new_mod:untagged_haunch', 'butchersdelightfoods:beeftenderloin'];
 const edible = Object.keys(items).filter(id => !excluded.includes(id));
 assert.deepEqual([...tags['cravings:foods']].sort(), edible.sort());
 assert.ok(tags['cravings:sweet'].includes('supplementaries:candy'));
 assert.ok(!tags['cravings:foods'].includes('supplementaries:pancake'));
-assert.ok(tags['cravings:regular_food'].includes('minecraft:cooked_cod'));
-assert.ok(tags['cravings:big_meal'].includes('farmersdelight:fish_stew'));
-assert.ok(tags['cravings:regular_food'].includes('minecraft:cooked_beef'));
-assert.ok(tags['cravings:regular_food'].includes('miners_delight:fish_stew_cup'));
+assert.ok(tags['cravings:reward_tier_1'].includes('minecraft:cooked_cod'));
+assert.equal(tags['cravings:reward_tier_3'].includes('farmersdelight:fish_stew'),
+  rewardTiers['farmersdelight:fish_stew'] === 'tier_3');
+assert.equal(tags['cravings:reward_tier_1'].includes('minecraft:cooked_beef'),
+  rewardTiers['minecraft:cooked_beef'] === 'tier_1');
+assert.equal(tags['cravings:reward_tier_1'].includes('miners_delight:fish_stew_cup'),
+  rewardTiers['miners_delight:fish_stew_cup'] === 'tier_1');
 assert.ok(tags['cravings:fishy'].includes('minecraft:cooked_cod'));
 assert.ok(!tags['cravings:meaty'].includes('new_mod:raw_trout'));
 for (const id of edible) {
   assert.ok(categories.some(category => tags['cravings:' + category].includes(id)), id);
-  assert.equal(['simple_food', 'regular_food', 'big_meal'].filter(tier => tags['cravings:' + tier].includes(id)).length, 1);
+  assert.equal(['tier_1', 'tier_2', 'tier_3', 'tier_4']
+    .filter(tier => tags['cravings:reward_' + tier].includes(id)).length, 1);
 }
 assert.ok(tags['cravings:gross'].includes('new_mod:spider_stew'));
 assert.ok(tags['cravings:fancy'].includes('new_mod:golden_truffle_platter'));
 assert.ok(tags['cravings:sweet'].includes('new_mod:chocolate_pudding'));
 assert.deepEqual([...tags['cravings:raw']].sort(), [...raw].sort(), 'Raw meat and fish satisfy only the Raw craving');
+assert.ok(raw.every(id => tags['cravings:reward_tier_1'].includes(id)), 'Raw foods receive T1 reward scaling');
+assert.equal(context.cravingRewardTier('minecraft:cookie', false, false), rewardTiers['minecraft:cookie']);
+assert.equal(context.cravingRewardTier('new_mod:strong_tea', true, false), 'tier_2');
+assert.equal(context.cravingRewardTier('new_mod:long_tea', true, false), 'tier_1');
+assert.equal(context.cravingRewardTier('new_mod:unlisted_meal', false, false), 'tier_1');
 for (const id of excluded) {
   assert.ok(!Object.entries(tags).some(([tag, values]) => values.includes(id) &&
-    !(tag === 'cravings:raw' && raw.includes(id))), id + ' must have no meal craving tags');
+    !(raw.includes(id) && (tag === 'cravings:raw' || tag === 'cravings:reward_tier_1'))),
+  id + ' must have no meal craving tags');
 }
 for (const id of ['farmersrespite:green_tea_cookie', 'farmersrespite:coffee_cake_slice',
   'abnormals_delight:cherry_cream_soda', 'mekanismdelight:singular_shake', 'new_mod:donut']) {
@@ -212,7 +242,7 @@ assert.equal(JSON.stringify(tags), first);
 tags['cravings:foods'] = tags['cravings:foods'].filter(id => id !== 'new_mod:hidden_food');
 assert.throws(loaded, /not in food tag/);
 reload();
-tags['cravings:simple_food'].push('minecraft:cooked_cod');
+tags['cravings:reward_tier_2'].push('minecraft:cooked_cod');
 assert.throws(loaded, /coverage validation failed/);
 reload();
 tags['cravings:raw'].push('minecraft:cooked_cod');
@@ -257,9 +287,22 @@ offhand = stacks['supplementaries:candy'];
 tick();
 assert.equal(chimes.length, 4, 'Offhand matching food must ring');
 craving = 'Raw';
-assert.equal(hover('minecraft:cod').length, 1, 'Raw meat matches the Raw craving without a duration line');
+const rawTooltip = hover('minecraft:cod');
+assert.equal(rawTooltip.length, 2, 'Raw meat shows its XP multiplier without scaling nausea duration');
+assert.equal(rawTooltip[1].values[0], 'serverfixes.craving.xp', 'Raw tooltip labels the multiplier as XP');
 assert.equal(hover('farmersdelight:tomato_sauce').length, 0, 'Non-meat ingredients must not match Raw');
 assert.equal(hover('minecraft:cooked_cod').length, 0, 'Meals must not match Raw');
+tags['cravings:fishy'].push('kubejs:chicken_alfredo');
+tags['cravings:fancy'].push('kubejs:chicken_alfredo');
+tags['cravings:sweet'].push('kubejs:chicken_alfredo');
+for (const category of ['Fishy', 'Fancy']) {
+  craving = category;
+  assert.equal(hover('kubejs:chicken_alfredo').length, 2, category + ' has no level-II effect');
+}
+craving = 'Sweet';
+const tierFourTooltip = hover('kubejs:chicken_alfredo');
+assert.equal(tierFourTooltip.length, 3);
+assert.equal(tierFourTooltip[2].values[0], 'serverfixes.craving.level_two');
 context.Client.player = null;
 tick();
 assert.equal(hover('minecraft:cod').length, 0, 'Disconnected and menu tooltips must not ring');

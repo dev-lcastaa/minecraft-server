@@ -1,0 +1,28 @@
+{
+  "base": {
+    "count": 1000,
+    "fluid": "kubejs:thirst_nourished_delightful_matcha_latte_ready_2"
+  },
+  "brewingtime": 200,
+  "conditions": [
+    {
+      "type": "delightful:enabled",
+      "value": "matcha_latte"
+    },
+    {
+      "modid": "farmersrespite",
+      "type": "forge:mod_loaded"
+    }
+  ],
+  "experience": 0.35,
+  "ingredients": [
+    {
+      "item": "minecraft:honey_bottle"
+    }
+  ],
+  "result": {
+    "count": 1000,
+    "fluid": "kubejs:thirst_nourished_delightful_matcha_latte_strong_ready_2"
+  },
+  "type": "farmersrespite:brewing"
+}

@@ -59,6 +59,7 @@ public final class SkilletEmiPlugin implements EmiPlugin {
 
     @Override
     public void register(EmiRegistry registry) {
+        serverfixes.skillet.UltimateCookbookItem.opener = CookbookScreen::open;
         registry.addCategory(CATEGORY);
         registry.addWorkstation(CATEGORY, EmiStack.of(ModItems.SKILLET.get()));
         for (String id : PHASE_SIX_ITEMS) {

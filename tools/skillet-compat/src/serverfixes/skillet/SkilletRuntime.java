@@ -54,7 +54,7 @@ public final class SkilletRuntime {
         }
 
         if (state.cookTime < state.cookTimeTotal) state.cookTime++;
-        if (state.cookTime >= state.cookTimeTotal && state.inventory.getStackInSlot(SkilletState.OUTPUT).m_41619_()) {
+        if (state.cookTime >= state.cookTimeTotal) {
             finishCook(state, recipe, grid, level, pos);
         } else {
             state.save();
@@ -75,6 +75,12 @@ public final class SkilletRuntime {
                                    BlockPos pos) {
         ItemStack result = recipe.m_5874_(grid, level.m_9598_());
         if (result.m_41619_()) return;
+        // Keep cooking into a matching output stack (up to the dish's stack cap) instead of waiting for pickup.
+        ItemStack output = state.inventory.getStackInSlot(SkilletState.OUTPUT);
+        if (!fits(output, result)) {
+            state.save();
+            return;
+        }
 
         NonNullList<ItemStack> remainders = recipe.m_7457_(grid);
         int[] remainderSlots = allocateRemainders(state, remainders);
@@ -89,9 +95,11 @@ public final class SkilletRuntime {
             for (int i = 0; i < remainders.size(); i++) {
                 ItemStack remainder = remainders.get(i);
                 if (remainder.m_41619_()) continue;
-                state.inventory.setStackInSlot(remainderSlots[i], remainder);
+                ItemStack existing = state.inventory.getStackInSlot(remainderSlots[i]);
+                if (existing.m_41619_()) state.inventory.setStackInSlot(remainderSlots[i], remainder);
+                else state.inventory.setStackInSlot(remainderSlots[i], grown(existing, remainder));
             }
-            state.inventory.setStackInSlot(SkilletState.OUTPUT, result);
+            state.inventory.setStackInSlot(SkilletState.OUTPUT, output.m_41619_() ? result : grown(output, result));
             float totalExperience = state.pendingExperience + recipe.experience();
             experiencePoints = (int) Math.floor(totalExperience);
             state.pendingExperience = totalExperience;
@@ -115,14 +123,34 @@ public final class SkilletRuntime {
         }
     }
 
+    static boolean fits(ItemStack existing, ItemStack added) {
+        if (existing.m_41619_()) return true;
+        return ItemStack.m_150942_(existing, added)
+            && existing.m_41613_() + added.m_41613_() <= Math.min(existing.m_41741_(), 64);
+    }
+
+    private static ItemStack grown(ItemStack existing, ItemStack added) {
+        ItemStack merged = existing.m_41777_();
+        merged.m_41769_(added.m_41613_());
+        return merged;
+    }
+
+    // Containers returned by successive cooks stack in the remainder slots; a new slot is used only when needed.
     private static int[] allocateRemainders(SkilletState state, NonNullList<ItemStack> remainders) {
-        int next = 0;
+        ItemStack[] planned = new ItemStack[9];
+        for (int i = 0; i < 9; i++) planned[i] = state.inventory.getStackInSlot(SkilletState.remainderSlot(i)).m_41777_();
         int[] targets = new int[remainders.size()];
         for (int i = 0; i < remainders.size(); i++) {
-            if (remainders.get(i).m_41619_()) continue;
-            while (next < 9 && !state.inventory.getStackInSlot(SkilletState.remainderSlot(next)).m_41619_()) next++;
-            if (next == 9) return null;
-            targets[i] = SkilletState.remainderSlot(next++);
+            ItemStack remainder = remainders.get(i);
+            if (remainder.m_41619_()) continue;
+            int target = -1;
+            for (int j = 0; j < 9 && target < 0; j++)
+                if (!planned[j].m_41619_() && fits(planned[j], remainder)) target = j;
+            for (int j = 0; j < 9 && target < 0; j++)
+                if (planned[j].m_41619_()) target = j;
+            if (target < 0) return null;
+            planned[target] = planned[target].m_41619_() ? remainder.m_41777_() : grown(planned[target], remainder);
+            targets[i] = SkilletState.remainderSlot(target);
         }
         return targets;
     }

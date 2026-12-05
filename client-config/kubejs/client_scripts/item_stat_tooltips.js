@@ -1,7 +1,8 @@
 // Adds generated gray stat lines to every item, because most mods ship no descriptive tooltips:
 // - breakable items (tools, weapons, armor, shields, bows, ...): durability, enchantability,
 //   armor/toughness, mining level/speed for diggers and the repair material;
-// - every other item: food values, fuel value, block hardness/blast resistance/light and stack size.
+// - every other item: fuel value, block hardness/blast resistance/light and stack size.
+//   Food values are left to AppleSkin.
 // All lines are read from the item's own data, so they stay accurate for every mod.
 var $TieredItem = Java.loadClass('net.minecraft.world.item.TieredItem');
 var $DiggerItem = Java.loadClass('net.minecraft.world.item.DiggerItem');
@@ -53,14 +54,6 @@ function statGearLines(item) {
 
 function statItemLines(stack, item) {
   var lines = [];
-  if (item.isEdible()) {
-    var food = item.getFoodProperties();
-    var nutrition = food ? food.getNutrition() : 0;
-    if (nutrition > 0) {
-      lines.push('Food: ' + nutrition + ' hunger \u00b7 ' +
-        statFormat(nutrition * food.getSaturationModifier() * 2) + ' saturation');
-    }
-  }
   var burn = 0;
   try {
     burn = $ForgeHooks.getBurnTime(stack, null);

@@ -166,7 +166,6 @@ class ModpackFixesTest(unittest.TestCase):
             "Enchantability: ",
             "Mining level: ",
             "Repair material: ",
-            "Food: ",
             "Fuel: smelts ",
             "Hardness: ",
             "Blast resistance: ",
@@ -174,6 +173,7 @@ class ModpackFixesTest(unittest.TestCase):
         ):
             self.assertIn(label, script)
         self.assertNotIn("const ", script)
+        self.assertNotIn("Food: ", script)  # AppleSkin shows hunger and saturation.
 
     def test_clear_stray_lights_function(self):
         lines = [

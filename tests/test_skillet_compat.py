@@ -48,6 +48,29 @@ class SkilletRecipeAuditTest(unittest.TestCase):
         self.assertEqual(texture[:8], b"\x89PNG\r\n\x1a\n")
         self.assertEqual((int.from_bytes(texture[16:20], "big"), int.from_bytes(texture[20:24], "big")), (16, 16))
 
+    def test_ultimate_cookbook_recipe_and_tabs_are_packaged(self):
+        catalog = json.loads((ROOT / "tools/food-catalog/catalog.json").read_text())["items"]
+        with ZipFile(ROOT / "mods/skillet-compat-1.20.1-1.0.0.jar") as jar:
+            recipe = json.loads(jar.read("data/skillet_compat/recipes/ultimate_cookbook.json"))
+            tabs = {tab: {value["id"] for value in json.loads(
+                        jar.read(f"data/skillet_compat/tags/items/cookbook/{tab}.json"))["values"]}
+                    for tab in ("tier_1", "tier_2", "tier_3", "tier_4", "drinks", "monster_foods", "excluded")}
+            self.assertIn("serverfixes/skillet/UltimateCookbookItem.class", jar.namelist())
+        self.assertEqual(recipe["pattern"], ["LPP", "KSC", "LPP"])
+        self.assertEqual(recipe["key"], {
+            "L": {"item": "minecraft:leather"}, "P": {"item": "minecraft:paper"},
+            "K": {"item": "farmersdelight:skillet"}, "S": {"tag": "forge:salt"},
+            "C": {"item": "farmersdelight:cooking_pot"}})
+        self.assertEqual(recipe["result"], {"item": "skillet_compat:ultimate_cookbook"})
+        tab_of = {item_id: tab for tab, ids in tabs.items() for item_id in ids}
+        self.assertEqual(sum(map(len, tabs.values())), len(tab_of), "an item is in more than one tab")
+        for item in catalog:
+            expected = {"drink": "drinks", "excluded": "excluded"}.get(item["tier"], item["tier"])
+            if item["id"].startswith("dungeonsdelight:") and item["tier"].startswith("tier_"):
+                expected = "monster_foods"
+            self.assertEqual(tab_of[item["id"]], expected, item["id"])
+        self.assertEqual(tab_of["kubejs:butter_chicken"], "tier_4")
+
     def test_recipe_reversals_and_food_ingredients_stay_in_crafting(self):
         decisions = {entry["id"]: entry["decision"] for entry in AUDIT.audit()["recipes"]}
         for recipe_id in (
@@ -133,7 +156,8 @@ class SkilletRecipeAuditTest(unittest.TestCase):
                     self.assertIn(food_items[item_id]["tier"], {"tier_1", "tier_2", "tier_3", "tier_4"})
                     self.assertEqual(food_items[item_id]["experience_per_cook"],
                                      experience[food_items[item_id]["tier"]])
-            self.assertFalse(any("/recipes/" in name for name in jar.namelist()))
+            self.assertEqual([name for name in jar.namelist() if "/recipes/" in name],
+                             ["data/skillet_compat/recipes/ultimate_cookbook.json"])
         drinks = {row["id"] for row in json.loads(
             (ROOT / "tools/food-catalog/registry_snapshot.json").read_text())["items"]
                   if row["use_animation"] == "DRINK"}

@@ -193,88 +193,105 @@
   },
   "fluids": {
     "kubejs:juice_abnormals_delight_pickerelweed_juice_ready": "Pickerelweed Juice",
-    "kubejs:juice_abnormals_delight_pickerelweed_juice_stage_1": "Pickerelweed Juice (Brewing)",
     "kubejs:juice_biomeswevegone_aloe_vera_juice_ready": "Aloe Vera Juice",
     "kubejs:juice_delightful_food_berry_matcha_latte_neapolitan_ready": "Berry Matcha Latte",
-    "kubejs:juice_delightful_food_berry_matcha_latte_neapolitan_stage_1": "Berry Matcha Latte (Brewing)",
     "kubejs:juice_delightful_food_berry_matcha_latte_ready": "Berry Matcha Latte",
-    "kubejs:juice_delightful_food_berry_matcha_latte_stage_1": "Berry Matcha Latte (Brewing)",
     "kubejs:juice_delightful_food_cooking_matcha_latte_ready": "Matcha Latte",
-    "kubejs:juice_delightful_food_cooking_matcha_latte_stage_1": "Matcha Latte (Brewing)",
     "kubejs:juice_delightful_food_melon_juice_from_mini_melon_ready": "Melon Juice",
     "kubejs:juice_delightful_food_prickly_pear_juice_from_cooked_prickly_pear_ready": "Prickly Pear Juice",
     "kubejs:juice_delightful_food_prickly_pear_juice_from_prickly_pear_ready": "Prickly Pear Juice",
-    "kubejs:juice_delightful_food_prickly_pear_juice_from_prickly_pear_stage_1": "Prickly Pear Juice (Brewing)",
     "kubejs:juice_dungeonsdelight_monster_cooking_drinks_spider_bubble_tea_ready": "Spider Bubble Tea",
     "kubejs:juice_dungeonsdelight_monster_cooking_drinks_spider_bubble_tea_stage_1": "Spider Bubble Tea (Brewing)",
-    "kubejs:juice_dungeonsdelight_monster_cooking_drinks_spider_bubble_tea_stage_2": "Spider Bubble Tea (Brewing)",
     "kubejs:juice_dungeonsdelight_monster_cooking_drinks_taro_milk_tea_ready": "Taro Milk Tea",
     "kubejs:juice_dungeonsdelight_monster_cooking_drinks_taro_milk_tea_stage_1": "Taro Milk Tea (Brewing)",
-    "kubejs:juice_dungeonsdelight_monster_cooking_drinks_taro_milk_tea_stage_2": "Taro Milk Tea (Brewing)",
     "kubejs:juice_endersdelight_chorus_juice_ready": "Chorus Juice",
     "kubejs:juice_farmersdelight_melon_juice_ready": "Melon Juice",
     "kubejs:juice_farmersdelight_melon_juice_stage_1": "Melon Juice (Brewing)",
-    "kubejs:juice_farmersdelight_melon_juice_stage_2": "Melon Juice (Brewing)",
     "kubejs:juice_festive_delight_tea_craft_ready": "Christmas Tea",
-    "kubejs:juice_festive_delight_tea_craft_stage_1": "Christmas Tea (Brewing)",
     "kubejs:juice_oceanic_delight_nautilus_juice_ready": "Nautilus Juice",
-    "kubejs:juice_oceanic_delight_nautilus_juice_stage_1": "Nautilus Juice (Brewing)",
     "kubejs:juice_oceanic_delight_sea_grape_juice_ready": "Sea Grape Juice",
-    "kubejs:juice_oceanic_delight_sea_grape_juice_stage_1": "Sea Grape Juice (Brewing)",
     "kubejs:juice_unusualend_chorus_juice_farming_delight_ready": "Chorus Juice",
-    "kubejs:juice_unusualend_chorus_juice_farming_delight_stage_1": "Chorus Juice (Brewing)",
     "kubejs:juice_unusualend_chorus_juice_ready": "Chorus Juice",
-    "kubejs:juice_unusualend_chorus_juice_stage_1": "Chorus Juice (Brewing)",
     "kubejs:juice_unusualend_chorus_tea_farming_delight_ready": "Chorus Tea",
-    "kubejs:juice_unusualend_chorus_tea_farming_delight_stage_1": "Chorus Tea (Brewing)",
     "kubejs:juice_unusualend_chorus_tea_recipe_ready": "Chorus Tea",
-    "kubejs:juice_unusualend_chorus_tea_recipe_stage_1": "Chorus Tea (Brewing)",
     "kubejs:thirst_nourished_abnormals_delight_pickerelweed_juice_ready_1": "Sweetened Pickerelweed Juice (Thirst Nourished)",
+    "kubejs:thirst_nourished_abnormals_delight_pickerelweed_juice_strong_ready_1": "Strong Sweetened Pickerelweed Juice (Thirst Nourished)",
     "kubejs:thirst_nourished_biomeswevegone_aloe_vera_juice_ready_1": "Sweetened Aloe Vera Juice (Thirst Nourished)",
+    "kubejs:thirst_nourished_biomeswevegone_aloe_vera_juice_strong_ready_1": "Strong Sweetened Aloe Vera Juice (Thirst Nourished)",
     "kubejs:thirst_nourished_create_builders_tea_ready_1": "Spiced Builders Tea (Thirst Nourished)",
+    "kubejs:thirst_nourished_create_builders_tea_strong_ready_1": "Strong Spiced Builders Tea (Thirst Nourished)",
     "kubejs:thirst_nourished_delightful_azalea_tea_ready_1": "Spiced Azalea Tea (Thirst Nourished)",
+    "kubejs:thirst_nourished_delightful_azalea_tea_strong_ready_1": "Strong Spiced Azalea Tea (Thirst Nourished)",
     "kubejs:thirst_nourished_delightful_berry_matcha_latte_ready_1": "Spiced Berry Matcha Latte (Thirst Nourished)",
     "kubejs:thirst_nourished_delightful_berry_matcha_latte_ready_2": "Spiced Berry Matcha Latte (Thirst Nourished)",
+    "kubejs:thirst_nourished_delightful_berry_matcha_latte_strong_ready_1": "Strong Spiced Berry Matcha Latte (Thirst Nourished)",
+    "kubejs:thirst_nourished_delightful_berry_matcha_latte_strong_ready_2": "Strong Spiced Berry Matcha Latte (Thirst Nourished)",
     "kubejs:thirst_nourished_delightful_long_prickly_pear_juice_ready_1": "Sweetened Long Prickly Pear Juice (Thirst Nourished)",
+    "kubejs:thirst_nourished_delightful_long_prickly_pear_juice_strong_ready_1": "Strong Sweetened Long Prickly Pear Juice (Thirst Nourished)",
     "kubejs:thirst_nourished_delightful_matcha_latte_ready_1": "Spiced Matcha Latte (Thirst Nourished)",
     "kubejs:thirst_nourished_delightful_matcha_latte_ready_2": "Spiced Matcha Latte (Thirst Nourished)",
+    "kubejs:thirst_nourished_delightful_matcha_latte_strong_ready_1": "Strong Spiced Matcha Latte (Thirst Nourished)",
+    "kubejs:thirst_nourished_delightful_matcha_latte_strong_ready_2": "Strong Spiced Matcha Latte (Thirst Nourished)",
     "kubejs:thirst_nourished_delightful_prickly_pear_juice_ready_1": "Sweetened Prickly Pear Juice (Thirst Nourished)",
     "kubejs:thirst_nourished_delightful_prickly_pear_juice_ready_2": "Sweetened Prickly Pear Juice (Thirst Nourished)",
     "kubejs:thirst_nourished_delightful_prickly_pear_juice_ready_3": "Sweetened Prickly Pear Juice (Thirst Nourished)",
+    "kubejs:thirst_nourished_delightful_prickly_pear_juice_strong_ready_1": "Strong Sweetened Prickly Pear Juice (Thirst Nourished)",
+    "kubejs:thirst_nourished_delightful_prickly_pear_juice_strong_ready_2": "Strong Sweetened Prickly Pear Juice (Thirst Nourished)",
+    "kubejs:thirst_nourished_delightful_prickly_pear_juice_strong_ready_3": "Strong Sweetened Prickly Pear Juice (Thirst Nourished)",
     "kubejs:thirst_nourished_dungeonsdelight_spider_bubble_tea_ready_1": "Spiced Spider Bubble Tea (Thirst Nourished)",
+    "kubejs:thirst_nourished_dungeonsdelight_spider_bubble_tea_strong_ready_1": "Strong Spiced Spider Bubble Tea (Thirst Nourished)",
     "kubejs:thirst_nourished_dungeonsdelight_taro_milk_tea_ready_1": "Spiced Taro Milk Tea (Thirst Nourished)",
+    "kubejs:thirst_nourished_dungeonsdelight_taro_milk_tea_strong_ready_1": "Strong Spiced Taro Milk Tea (Thirst Nourished)",
     "kubejs:thirst_nourished_endersdelight_chorus_juice_ready_1": "Sweetened Chorus Juice (Thirst Nourished)",
+    "kubejs:thirst_nourished_endersdelight_chorus_juice_strong_ready_1": "Strong Sweetened Chorus Juice (Thirst Nourished)",
     "kubejs:thirst_nourished_farmersdelight_melon_juice_ready_1": "Sweetened Melon Juice (Thirst Nourished)",
     "kubejs:thirst_nourished_farmersdelight_melon_juice_ready_2": "Sweetened Melon Juice (Thirst Nourished)",
     "kubejs:thirst_nourished_farmersdelight_melon_juice_ready_3": "Sweetened Melon Juice (Thirst Nourished)",
+    "kubejs:thirst_nourished_farmersdelight_melon_juice_strong_ready_1": "Strong Sweetened Melon Juice (Thirst Nourished)",
+    "kubejs:thirst_nourished_farmersdelight_melon_juice_strong_ready_2": "Strong Sweetened Melon Juice (Thirst Nourished)",
     "kubejs:thirst_nourished_farmersrespite_black_tea_ready_1": "Spiced Black Tea (Thirst Nourished)",
     "kubejs:thirst_nourished_farmersrespite_dandelion_tea_ready_1": "Spiced Dandelion Tea (Thirst Nourished)",
+    "kubejs:thirst_nourished_farmersrespite_dandelion_tea_strong_ready_1": "Strong Spiced Dandelion Tea (Thirst Nourished)",
     "kubejs:thirst_nourished_farmersrespite_gamblers_tea_ready_1": "Spiced Gamblers Tea (Thirst Nourished)",
     "kubejs:thirst_nourished_farmersrespite_green_tea_ready_1": "Spiced Green Tea (Thirst Nourished)",
     "kubejs:thirst_nourished_farmersrespite_long_black_tea_ready_1": "Spiced Long Black Tea (Thirst Nourished)",
+    "kubejs:thirst_nourished_farmersrespite_long_black_tea_strong_ready_1": "Strong Spiced Long Black Tea (Thirst Nourished)",
     "kubejs:thirst_nourished_farmersrespite_long_dandelion_tea_ready_1": "Spiced Long Dandelion Tea (Thirst Nourished)",
+    "kubejs:thirst_nourished_farmersrespite_long_dandelion_tea_strong_ready_1": "Strong Spiced Long Dandelion Tea (Thirst Nourished)",
     "kubejs:thirst_nourished_farmersrespite_long_gamblers_tea_ready_1": "Spiced Long Gamblers Tea (Thirst Nourished)",
+    "kubejs:thirst_nourished_farmersrespite_long_gamblers_tea_strong_ready_1": "Strong Spiced Long Gamblers Tea (Thirst Nourished)",
     "kubejs:thirst_nourished_farmersrespite_long_green_tea_ready_1": "Spiced Long Green Tea (Thirst Nourished)",
+    "kubejs:thirst_nourished_farmersrespite_long_green_tea_strong_ready_1": "Strong Spiced Long Green Tea (Thirst Nourished)",
     "kubejs:thirst_nourished_farmersrespite_long_purulent_tea_ready_1": "Spiced Long Purulent Tea (Thirst Nourished)",
+    "kubejs:thirst_nourished_farmersrespite_long_purulent_tea_strong_ready_1": "Strong Spiced Long Purulent Tea (Thirst Nourished)",
     "kubejs:thirst_nourished_farmersrespite_long_rose_hip_tea_ready_1": "Spiced Long Rose Hip Tea (Thirst Nourished)",
+    "kubejs:thirst_nourished_farmersrespite_long_rose_hip_tea_strong_ready_1": "Strong Spiced Long Rose Hip Tea (Thirst Nourished)",
     "kubejs:thirst_nourished_farmersrespite_long_yellow_tea_ready_1": "Spiced Long Yellow Tea (Thirst Nourished)",
+    "kubejs:thirst_nourished_farmersrespite_long_yellow_tea_strong_ready_1": "Strong Spiced Long Yellow Tea (Thirst Nourished)",
     "kubejs:thirst_nourished_farmersrespite_purulent_tea_ready_1": "Spiced Purulent Tea (Thirst Nourished)",
     "kubejs:thirst_nourished_farmersrespite_rose_hip_tea_ready_1": "Spiced Rose Hip Tea (Thirst Nourished)",
-    "kubejs:thirst_nourished_farmersrespite_strong_black_tea_ready_1": "Spiced Strong Black Tea (Thirst Nourished)",
-    "kubejs:thirst_nourished_farmersrespite_strong_gamblers_tea_ready_1": "Spiced Strong Gamblers Tea (Thirst Nourished)",
-    "kubejs:thirst_nourished_farmersrespite_strong_green_tea_ready_1": "Spiced Strong Green Tea (Thirst Nourished)",
-    "kubejs:thirst_nourished_farmersrespite_strong_melon_juice_ready_1": "Sweetened Strong Melon Juice (Thirst Nourished)",
-    "kubejs:thirst_nourished_farmersrespite_strong_purulent_tea_ready_1": "Spiced Strong Purulent Tea (Thirst Nourished)",
-    "kubejs:thirst_nourished_farmersrespite_strong_rose_hip_tea_ready_1": "Spiced Strong Rose Hip Tea (Thirst Nourished)",
-    "kubejs:thirst_nourished_farmersrespite_strong_yellow_tea_ready_1": "Spiced Strong Yellow Tea (Thirst Nourished)",
+    "kubejs:thirst_nourished_farmersrespite_strong_black_tea_ready_1": "Strong Spiced Black Tea (Thirst Nourished)",
+    "kubejs:thirst_nourished_farmersrespite_strong_gamblers_tea_ready_1": "Strong Spiced Gamblers Tea (Thirst Nourished)",
+    "kubejs:thirst_nourished_farmersrespite_strong_green_tea_ready_1": "Strong Spiced Green Tea (Thirst Nourished)",
+    "kubejs:thirst_nourished_farmersrespite_strong_melon_juice_ready_1": "Strong Sweetened Melon Juice (Thirst Nourished)",
+    "kubejs:thirst_nourished_farmersrespite_strong_purulent_tea_ready_1": "Strong Spiced Purulent Tea (Thirst Nourished)",
+    "kubejs:thirst_nourished_farmersrespite_strong_rose_hip_tea_ready_1": "Strong Spiced Rose Hip Tea (Thirst Nourished)",
+    "kubejs:thirst_nourished_farmersrespite_strong_yellow_tea_ready_1": "Strong Spiced Yellow Tea (Thirst Nourished)",
     "kubejs:thirst_nourished_farmersrespite_yellow_tea_ready_1": "Spiced Yellow Tea (Thirst Nourished)",
     "kubejs:thirst_nourished_festive_delight_christmas_tea_ready_1": "Spiced Christmas Tea (Thirst Nourished)",
+    "kubejs:thirst_nourished_festive_delight_christmas_tea_strong_ready_1": "Strong Spiced Christmas Tea (Thirst Nourished)",
     "kubejs:thirst_nourished_oceanic_delight_nautilus_juice_ready_1": "Sweetened Nautilus Juice (Thirst Nourished)",
+    "kubejs:thirst_nourished_oceanic_delight_nautilus_juice_strong_ready_1": "Strong Sweetened Nautilus Juice (Thirst Nourished)",
     "kubejs:thirst_nourished_oceanic_delight_sea_grape_juice_ready_1": "Sweetened Sea Grape Juice (Thirst Nourished)",
+    "kubejs:thirst_nourished_oceanic_delight_sea_grape_juice_strong_ready_1": "Strong Sweetened Sea Grape Juice (Thirst Nourished)",
     "kubejs:thirst_nourished_unusualend_chorus_juice_ready_1": "Sweetened Chorus Juice (Thirst Nourished)",
     "kubejs:thirst_nourished_unusualend_chorus_juice_ready_2": "Sweetened Chorus Juice (Thirst Nourished)",
+    "kubejs:thirst_nourished_unusualend_chorus_juice_strong_ready_1": "Strong Sweetened Chorus Juice (Thirst Nourished)",
+    "kubejs:thirst_nourished_unusualend_chorus_juice_strong_ready_2": "Strong Sweetened Chorus Juice (Thirst Nourished)",
     "kubejs:thirst_nourished_unusualend_chorus_tea_ready_1": "Spiced Chorus Tea (Thirst Nourished)",
-    "kubejs:thirst_nourished_unusualend_chorus_tea_ready_2": "Spiced Chorus Tea (Thirst Nourished)"
+    "kubejs:thirst_nourished_unusualend_chorus_tea_ready_2": "Spiced Chorus Tea (Thirst Nourished)",
+    "kubejs:thirst_nourished_unusualend_chorus_tea_strong_ready_1": "Strong Spiced Chorus Tea (Thirst Nourished)",
+    "kubejs:thirst_nourished_unusualend_chorus_tea_strong_ready_2": "Strong Spiced Chorus Tea (Thirst Nourished)"
   },
   "items": {
     "kubejs:chorus_pie_filling": "Chorus Pie Filling",
@@ -303,17 +320,41 @@
     "kubejs:thirst_nourished_farmersrespite_long_yellow_tea": "Spiced Long Yellow Tea",
     "kubejs:thirst_nourished_farmersrespite_purulent_tea": "Spiced Purulent Tea",
     "kubejs:thirst_nourished_farmersrespite_rose_hip_tea": "Spiced Rose Hip Tea",
-    "kubejs:thirst_nourished_farmersrespite_strong_black_tea": "Spiced Strong Black Tea",
-    "kubejs:thirst_nourished_farmersrespite_strong_gamblers_tea": "Spiced Strong Gamblers Tea",
-    "kubejs:thirst_nourished_farmersrespite_strong_green_tea": "Spiced Strong Green Tea",
-    "kubejs:thirst_nourished_farmersrespite_strong_melon_juice": "Sweetened Strong Melon Juice",
-    "kubejs:thirst_nourished_farmersrespite_strong_purulent_tea": "Spiced Strong Purulent Tea",
-    "kubejs:thirst_nourished_farmersrespite_strong_rose_hip_tea": "Spiced Strong Rose Hip Tea",
-    "kubejs:thirst_nourished_farmersrespite_strong_yellow_tea": "Spiced Strong Yellow Tea",
+    "kubejs:thirst_nourished_farmersrespite_strong_black_tea": "Strong Spiced Black Tea",
+    "kubejs:thirst_nourished_farmersrespite_strong_gamblers_tea": "Strong Spiced Gamblers Tea",
+    "kubejs:thirst_nourished_farmersrespite_strong_green_tea": "Strong Spiced Green Tea",
+    "kubejs:thirst_nourished_farmersrespite_strong_melon_juice": "Strong Sweetened Melon Juice",
+    "kubejs:thirst_nourished_farmersrespite_strong_purulent_tea": "Strong Spiced Purulent Tea",
+    "kubejs:thirst_nourished_farmersrespite_strong_rose_hip_tea": "Strong Spiced Rose Hip Tea",
+    "kubejs:thirst_nourished_farmersrespite_strong_yellow_tea": "Strong Spiced Yellow Tea",
     "kubejs:thirst_nourished_farmersrespite_yellow_tea": "Spiced Yellow Tea",
     "kubejs:thirst_nourished_festive_delight_christmas_tea": "Spiced Christmas Tea",
     "kubejs:thirst_nourished_oceanic_delight_nautilus_juice": "Sweetened Nautilus Juice",
     "kubejs:thirst_nourished_oceanic_delight_sea_grape_juice": "Sweetened Sea Grape Juice",
+    "kubejs:thirst_nourished_strong_abnormals_delight_pickerelweed_juice": "Strong Sweetened Pickerelweed Juice",
+    "kubejs:thirst_nourished_strong_biomeswevegone_aloe_vera_juice": "Strong Sweetened Aloe Vera Juice",
+    "kubejs:thirst_nourished_strong_create_builders_tea": "Strong Spiced Builders Tea",
+    "kubejs:thirst_nourished_strong_delightful_azalea_tea": "Strong Spiced Azalea Tea",
+    "kubejs:thirst_nourished_strong_delightful_berry_matcha_latte": "Strong Spiced Berry Matcha Latte",
+    "kubejs:thirst_nourished_strong_delightful_long_prickly_pear_juice": "Strong Sweetened Long Prickly Pear Juice",
+    "kubejs:thirst_nourished_strong_delightful_matcha_latte": "Strong Spiced Matcha Latte",
+    "kubejs:thirst_nourished_strong_delightful_prickly_pear_juice": "Strong Sweetened Prickly Pear Juice",
+    "kubejs:thirst_nourished_strong_dungeonsdelight_spider_bubble_tea": "Strong Spiced Spider Bubble Tea",
+    "kubejs:thirst_nourished_strong_dungeonsdelight_taro_milk_tea": "Strong Spiced Taro Milk Tea",
+    "kubejs:thirst_nourished_strong_endersdelight_chorus_juice": "Strong Sweetened Chorus Juice",
+    "kubejs:thirst_nourished_strong_farmersrespite_dandelion_tea": "Strong Spiced Dandelion Tea",
+    "kubejs:thirst_nourished_strong_farmersrespite_long_black_tea": "Strong Spiced Long Black Tea",
+    "kubejs:thirst_nourished_strong_farmersrespite_long_dandelion_tea": "Strong Spiced Long Dandelion Tea",
+    "kubejs:thirst_nourished_strong_farmersrespite_long_gamblers_tea": "Strong Spiced Long Gamblers Tea",
+    "kubejs:thirst_nourished_strong_farmersrespite_long_green_tea": "Strong Spiced Long Green Tea",
+    "kubejs:thirst_nourished_strong_farmersrespite_long_purulent_tea": "Strong Spiced Long Purulent Tea",
+    "kubejs:thirst_nourished_strong_farmersrespite_long_rose_hip_tea": "Strong Spiced Long Rose Hip Tea",
+    "kubejs:thirst_nourished_strong_farmersrespite_long_yellow_tea": "Strong Spiced Long Yellow Tea",
+    "kubejs:thirst_nourished_strong_festive_delight_christmas_tea": "Strong Spiced Christmas Tea",
+    "kubejs:thirst_nourished_strong_oceanic_delight_nautilus_juice": "Strong Sweetened Nautilus Juice",
+    "kubejs:thirst_nourished_strong_oceanic_delight_sea_grape_juice": "Strong Sweetened Sea Grape Juice",
+    "kubejs:thirst_nourished_strong_unusualend_chorus_juice": "Strong Sweetened Chorus Juice",
+    "kubejs:thirst_nourished_strong_unusualend_chorus_tea": "Strong Spiced Chorus Tea",
     "kubejs:thirst_nourished_unusualend_chorus_juice": "Sweetened Chorus Juice",
     "kubejs:thirst_nourished_unusualend_chorus_tea": "Spiced Chorus Tea"
   },
@@ -375,7 +416,7 @@
     "endersdelight:uncanny_cookies",
     "endersdelight:veil_of_flames_risotto"
   ],
-  "recipe_count": 216,
+  "recipe_count": 311,
   "removals": [
     "create:filling/builders_tea",
     "delightful:integration/brewinandchewin/pouring/matcha_latte",
@@ -409,24 +450,9 @@
   "sources": {
     "abnormals_delight:pickerelweed_juice": "abnormals_delight:pickerelweed_juice",
     "biomeswevegone:aloe_vera_juice": "biomeswevegone:aloe_vera_juice",
-    "cooking_compat:brewing/abnormals_delight_pickerelweed_juice_2": "abnormals_delight:pickerelweed_juice",
-    "cooking_compat:brewing/delightful_food_berry_matcha_latte_2": "delightful:food/berry_matcha_latte",
-    "cooking_compat:brewing/delightful_food_berry_matcha_latte_neapolitan_2": "delightful:food/berry_matcha_latte_neapolitan",
-    "cooking_compat:brewing/delightful_food_cooking_matcha_latte_2": "delightful:food/cooking/matcha_latte",
-    "cooking_compat:brewing/delightful_food_prickly_pear_juice_from_prickly_pear_2": "delightful:food/prickly_pear_juice_from_prickly_pear",
     "cooking_compat:brewing/dungeonsdelight_monster_cooking_drinks_spider_bubble_tea_2": "dungeonsdelight:monster_cooking/drinks/spider_bubble_tea",
-    "cooking_compat:brewing/dungeonsdelight_monster_cooking_drinks_spider_bubble_tea_3": "dungeonsdelight:monster_cooking/drinks/spider_bubble_tea",
     "cooking_compat:brewing/dungeonsdelight_monster_cooking_drinks_taro_milk_tea_2": "dungeonsdelight:monster_cooking/drinks/taro_milk_tea",
-    "cooking_compat:brewing/dungeonsdelight_monster_cooking_drinks_taro_milk_tea_3": "dungeonsdelight:monster_cooking/drinks/taro_milk_tea",
     "cooking_compat:brewing/farmersdelight_melon_juice_2": "farmersdelight:melon_juice",
-    "cooking_compat:brewing/farmersdelight_melon_juice_3": "farmersdelight:melon_juice",
-    "cooking_compat:brewing/festive_delight_tea_craft_2": "festive_delight:tea_craft",
-    "cooking_compat:brewing/oceanic_delight_nautilus_juice_2": "oceanic_delight:nautilus_juice",
-    "cooking_compat:brewing/oceanic_delight_sea_grape_juice_2": "oceanic_delight:sea_grape_juice",
-    "cooking_compat:brewing/unusualend_chorus_juice_2": "unusualend:chorus_juice",
-    "cooking_compat:brewing/unusualend_chorus_juice_farming_delight_2": "unusualend:chorus_juice_farming_delight",
-    "cooking_compat:brewing/unusualend_chorus_tea_farming_delight_2": "unusualend:chorus_tea_farming_delight",
-    "cooking_compat:brewing/unusualend_chorus_tea_recipe_2": "unusualend:chorus_tea_recipe",
     "cooking_compat:cutting/alexscaves_curly_fern_dye": "alexscaves:lime_dye_from_curly_fern",
     "cooking_compat:cutting/alexscaves_flytrap_dye": "alexscaves:red_dye_from_flytrap",
     "cooking_compat:cutting/biomeswevegone_blue_rose_bush_dye": "minecraft:blue_dye_from_bwg_2_dye_tag",
@@ -520,6 +546,7 @@
       "source_fluids": [
         "kubejs:juice_abnormals_delight_pickerelweed_juice_ready"
       ],
+      "strong": false,
       "texture": "abnormals_delight:item/pickerelweed_juice"
     },
     {
@@ -533,6 +560,7 @@
       "source_fluids": [
         "kubejs:juice_biomeswevegone_aloe_vera_juice_ready"
       ],
+      "strong": false,
       "texture": "biomeswevegone:item/aloe_vera_juice"
     },
     {
@@ -546,6 +574,7 @@
       "source_fluids": [
         "create:tea"
       ],
+      "strong": false,
       "texture": "create:item/builders_tea"
     },
     {
@@ -559,6 +588,7 @@
       "source_fluids": [
         "delightful:azalea_tea"
       ],
+      "strong": false,
       "texture": "delightful:item/azalea_tea"
     },
     {
@@ -573,6 +603,7 @@
         "kubejs:juice_delightful_food_berry_matcha_latte_neapolitan_ready",
         "kubejs:juice_delightful_food_berry_matcha_latte_ready"
       ],
+      "strong": false,
       "texture": "delightful:item/berry_matcha_latte"
     },
     {
@@ -586,6 +617,7 @@
       "source_fluids": [
         "delightful:long_prickly_pear_juice"
       ],
+      "strong": false,
       "texture": "delightful:item/prickly_pear_juice"
     },
     {
@@ -600,6 +632,7 @@
         "delightful:matcha_latte",
         "kubejs:juice_delightful_food_cooking_matcha_latte_ready"
       ],
+      "strong": false,
       "texture": "delightful:item/matcha_latte"
     },
     {
@@ -615,6 +648,7 @@
         "kubejs:juice_delightful_food_prickly_pear_juice_from_cooked_prickly_pear_ready",
         "kubejs:juice_delightful_food_prickly_pear_juice_from_prickly_pear_ready"
       ],
+      "strong": false,
       "texture": "delightful:item/prickly_pear_juice"
     },
     {
@@ -628,6 +662,7 @@
       "source_fluids": [
         "kubejs:juice_dungeonsdelight_monster_cooking_drinks_spider_bubble_tea_ready"
       ],
+      "strong": false,
       "texture": "dungeonsdelight:item/spider_bubble_tea"
     },
     {
@@ -641,6 +676,7 @@
       "source_fluids": [
         "kubejs:juice_dungeonsdelight_monster_cooking_drinks_taro_milk_tea_ready"
       ],
+      "strong": false,
       "texture": "dungeonsdelight:item/taro_milk_tea"
     },
     {
@@ -654,6 +690,7 @@
       "source_fluids": [
         "kubejs:juice_endersdelight_chorus_juice_ready"
       ],
+      "strong": false,
       "texture": "endersdelight:item/chorus_juice"
     },
     {
@@ -669,6 +706,7 @@
         "kubejs:juice_delightful_food_melon_juice_from_mini_melon_ready",
         "kubejs:juice_farmersdelight_melon_juice_ready"
       ],
+      "strong": false,
       "texture": "farmersdelight:item/melon_juice"
     },
     {
@@ -682,6 +720,7 @@
       "source_fluids": [
         "farmersrespite:black_tea"
       ],
+      "strong": false,
       "texture": "farmersrespite:item/black_tea"
     },
     {
@@ -695,6 +734,7 @@
       "source_fluids": [
         "farmersrespite:dandelion_tea"
       ],
+      "strong": false,
       "texture": "farmersrespite:item/dandelion_tea"
     },
     {
@@ -708,6 +748,7 @@
       "source_fluids": [
         "farmersrespite:gamblers_tea"
       ],
+      "strong": false,
       "texture": "farmersrespite:item/gamblers_tea"
     },
     {
@@ -721,6 +762,7 @@
       "source_fluids": [
         "farmersrespite:green_tea"
       ],
+      "strong": false,
       "texture": "farmersrespite:item/green_tea"
     },
     {
@@ -734,6 +776,7 @@
       "source_fluids": [
         "farmersrespite:long_black_tea"
       ],
+      "strong": false,
       "texture": "farmersrespite:item/black_tea"
     },
     {
@@ -747,6 +790,7 @@
       "source_fluids": [
         "farmersrespite:long_dandelion_tea"
       ],
+      "strong": false,
       "texture": "farmersrespite:item/dandelion_tea"
     },
     {
@@ -760,6 +804,7 @@
       "source_fluids": [
         "farmersrespite:long_gamblers_tea"
       ],
+      "strong": false,
       "texture": "farmersrespite:item/gamblers_tea"
     },
     {
@@ -773,6 +818,7 @@
       "source_fluids": [
         "farmersrespite:long_green_tea"
       ],
+      "strong": false,
       "texture": "farmersrespite:item/green_tea"
     },
     {
@@ -786,6 +832,7 @@
       "source_fluids": [
         "farmersrespite:long_purulent_tea"
       ],
+      "strong": false,
       "texture": "farmersrespite:item/purulent_tea"
     },
     {
@@ -799,6 +846,7 @@
       "source_fluids": [
         "farmersrespite:long_rose_hip_tea"
       ],
+      "strong": false,
       "texture": "farmersrespite:item/rose_hip_tea"
     },
     {
@@ -812,6 +860,7 @@
       "source_fluids": [
         "farmersrespite:long_yellow_tea"
       ],
+      "strong": false,
       "texture": "farmersrespite:item/yellow_tea"
     },
     {
@@ -825,6 +874,7 @@
       "source_fluids": [
         "farmersrespite:purulent_tea"
       ],
+      "strong": false,
       "texture": "farmersrespite:item/purulent_tea"
     },
     {
@@ -838,11 +888,12 @@
       "source_fluids": [
         "farmersrespite:rose_hip_tea"
       ],
+      "strong": false,
       "texture": "farmersrespite:item/rose_hip_tea"
     },
     {
       "base_item": "farmersrespite:strong_black_tea",
-      "display_name": "Spiced Strong Black Tea",
+      "display_name": "Strong Spiced Black Tea",
       "hydration": 10,
       "id": "kubejs:thirst_nourished_farmersrespite_strong_black_tea",
       "ingredient": "festive_delight:cinnamon_powder",
@@ -851,11 +902,15 @@
       "source_fluids": [
         "farmersrespite:strong_black_tea"
       ],
+      "strengthens": [
+        "kubejs:thirst_nourished_farmersrespite_black_tea"
+      ],
+      "strong": true,
       "texture": "farmersrespite:item/black_tea"
     },
     {
       "base_item": "farmersrespite:strong_gamblers_tea",
-      "display_name": "Spiced Strong Gamblers Tea",
+      "display_name": "Strong Spiced Gamblers Tea",
       "hydration": 6,
       "id": "kubejs:thirst_nourished_farmersrespite_strong_gamblers_tea",
       "ingredient": "festive_delight:cinnamon_powder",
@@ -864,11 +919,15 @@
       "source_fluids": [
         "farmersrespite:strong_gamblers_tea"
       ],
+      "strengthens": [
+        "kubejs:thirst_nourished_farmersrespite_gamblers_tea"
+      ],
+      "strong": true,
       "texture": "farmersrespite:item/gamblers_tea"
     },
     {
       "base_item": "farmersrespite:strong_green_tea",
-      "display_name": "Spiced Strong Green Tea",
+      "display_name": "Strong Spiced Green Tea",
       "hydration": 10,
       "id": "kubejs:thirst_nourished_farmersrespite_strong_green_tea",
       "ingredient": "festive_delight:cinnamon_powder",
@@ -877,24 +936,34 @@
       "source_fluids": [
         "farmersrespite:strong_green_tea"
       ],
+      "strengthens": [
+        "kubejs:thirst_nourished_farmersrespite_green_tea"
+      ],
+      "strong": true,
       "texture": "farmersrespite:item/green_tea"
     },
     {
       "base_item": "farmersrespite:strong_melon_juice",
-      "display_name": "Sweetened Strong Melon Juice",
+      "display_name": "Strong Sweetened Melon Juice",
       "hydration": 8,
       "id": "kubejs:thirst_nourished_farmersrespite_strong_melon_juice",
       "ingredient": "minecraft:sugar",
       "parent": "farmersdelight:item/mug",
       "quenching": 13,
       "source_fluids": [
-        "farmersrespite:strong_melon_juice"
+        "farmersrespite:strong_melon_juice",
+        "kubejs:juice_delightful_food_melon_juice_from_mini_melon_ready",
+        "kubejs:juice_farmersdelight_melon_juice_ready"
       ],
+      "strengthens": [
+        "kubejs:thirst_nourished_farmersdelight_melon_juice"
+      ],
+      "strong": true,
       "texture": "farmersdelight:item/melon_juice"
     },
     {
       "base_item": "farmersrespite:strong_purulent_tea",
-      "display_name": "Spiced Strong Purulent Tea",
+      "display_name": "Strong Spiced Purulent Tea",
       "hydration": 10,
       "id": "kubejs:thirst_nourished_farmersrespite_strong_purulent_tea",
       "ingredient": "festive_delight:cinnamon_powder",
@@ -903,11 +972,15 @@
       "source_fluids": [
         "farmersrespite:strong_purulent_tea"
       ],
+      "strengthens": [
+        "kubejs:thirst_nourished_farmersrespite_purulent_tea"
+      ],
+      "strong": true,
       "texture": "farmersrespite:item/purulent_tea"
     },
     {
       "base_item": "farmersrespite:strong_rose_hip_tea",
-      "display_name": "Spiced Strong Rose Hip Tea",
+      "display_name": "Strong Spiced Rose Hip Tea",
       "hydration": 12,
       "id": "kubejs:thirst_nourished_farmersrespite_strong_rose_hip_tea",
       "ingredient": "festive_delight:cinnamon_powder",
@@ -916,11 +989,15 @@
       "source_fluids": [
         "farmersrespite:strong_rose_hip_tea"
       ],
+      "strengthens": [
+        "kubejs:thirst_nourished_farmersrespite_rose_hip_tea"
+      ],
+      "strong": true,
       "texture": "farmersrespite:item/rose_hip_tea"
     },
     {
       "base_item": "farmersrespite:strong_yellow_tea",
-      "display_name": "Spiced Strong Yellow Tea",
+      "display_name": "Strong Spiced Yellow Tea",
       "hydration": 10,
       "id": "kubejs:thirst_nourished_farmersrespite_strong_yellow_tea",
       "ingredient": "festive_delight:cinnamon_powder",
@@ -929,6 +1006,10 @@
       "source_fluids": [
         "farmersrespite:strong_yellow_tea"
       ],
+      "strengthens": [
+        "kubejs:thirst_nourished_farmersrespite_yellow_tea"
+      ],
+      "strong": true,
       "texture": "farmersrespite:item/yellow_tea"
     },
     {
@@ -942,6 +1023,7 @@
       "source_fluids": [
         "farmersrespite:yellow_tea"
       ],
+      "strong": false,
       "texture": "farmersrespite:item/yellow_tea"
     },
     {
@@ -955,6 +1037,7 @@
       "source_fluids": [
         "kubejs:juice_festive_delight_tea_craft_ready"
       ],
+      "strong": false,
       "texture": "festive_delight:item/christmas_tea"
     },
     {
@@ -968,6 +1051,7 @@
       "source_fluids": [
         "kubejs:juice_oceanic_delight_nautilus_juice_ready"
       ],
+      "strong": false,
       "texture": "oceanic_delight:item/nautilus_kelp_juice"
     },
     {
@@ -981,6 +1065,7 @@
       "source_fluids": [
         "kubejs:juice_oceanic_delight_sea_grape_juice_ready"
       ],
+      "strong": false,
       "texture": "oceanic_delight:item/sea_grape_juice"
     },
     {
@@ -995,6 +1080,7 @@
         "kubejs:juice_unusualend_chorus_juice_farming_delight_ready",
         "kubejs:juice_unusualend_chorus_juice_ready"
       ],
+      "strong": false,
       "texture": "unusualend:item/chorus_juice"
     },
     {
@@ -1009,6 +1095,421 @@
         "kubejs:juice_unusualend_chorus_tea_farming_delight_ready",
         "kubejs:juice_unusualend_chorus_tea_recipe_ready"
       ],
+      "strong": false,
+      "texture": "unusualend:item/tea"
+    },
+    {
+      "base_item": "abnormals_delight:pickerelweed_juice",
+      "display_name": "Strong Sweetened Pickerelweed Juice",
+      "hydration": 8,
+      "id": "kubejs:thirst_nourished_strong_abnormals_delight_pickerelweed_juice",
+      "ingredient": "minecraft:sugar",
+      "parent": "farmersdelight:item/mug",
+      "quenching": 13,
+      "source_fluids": [
+        "kubejs:juice_abnormals_delight_pickerelweed_juice_ready"
+      ],
+      "strengthens": [
+        "kubejs:thirst_nourished_abnormals_delight_pickerelweed_juice"
+      ],
+      "strong": true,
+      "texture": "abnormals_delight:item/pickerelweed_juice"
+    },
+    {
+      "base_item": "biomeswevegone:aloe_vera_juice",
+      "display_name": "Strong Sweetened Aloe Vera Juice",
+      "hydration": 8,
+      "id": "kubejs:thirst_nourished_strong_biomeswevegone_aloe_vera_juice",
+      "ingredient": "minecraft:sugar",
+      "parent": "minecraft:item/generated",
+      "quenching": 13,
+      "source_fluids": [
+        "kubejs:juice_biomeswevegone_aloe_vera_juice_ready"
+      ],
+      "strengthens": [
+        "kubejs:thirst_nourished_biomeswevegone_aloe_vera_juice"
+      ],
+      "strong": true,
+      "texture": "biomeswevegone:item/aloe_vera_juice"
+    },
+    {
+      "base_item": "create:builders_tea",
+      "display_name": "Strong Spiced Builders Tea",
+      "hydration": 12,
+      "id": "kubejs:thirst_nourished_strong_create_builders_tea",
+      "ingredient": "festive_delight:cinnamon_powder",
+      "parent": "minecraft:item/generated",
+      "quenching": 22,
+      "source_fluids": [
+        "create:tea"
+      ],
+      "strengthens": [
+        "kubejs:thirst_nourished_create_builders_tea"
+      ],
+      "strong": true,
+      "texture": "create:item/builders_tea"
+    },
+    {
+      "base_item": "delightful:azalea_tea",
+      "display_name": "Strong Spiced Azalea Tea",
+      "hydration": 10,
+      "id": "kubejs:thirst_nourished_strong_delightful_azalea_tea",
+      "ingredient": "festive_delight:cinnamon_powder",
+      "parent": "minecraft:item/generated",
+      "quenching": 14,
+      "source_fluids": [
+        "delightful:azalea_tea"
+      ],
+      "strengthens": [
+        "kubejs:thirst_nourished_delightful_azalea_tea"
+      ],
+      "strong": true,
+      "texture": "delightful:item/azalea_tea"
+    },
+    {
+      "base_item": "delightful:berry_matcha_latte",
+      "display_name": "Strong Spiced Berry Matcha Latte",
+      "hydration": 8,
+      "id": "kubejs:thirst_nourished_strong_delightful_berry_matcha_latte",
+      "ingredient": "festive_delight:cinnamon_powder",
+      "parent": "minecraft:item/generated",
+      "quenching": 13,
+      "source_fluids": [
+        "kubejs:juice_delightful_food_berry_matcha_latte_neapolitan_ready",
+        "kubejs:juice_delightful_food_berry_matcha_latte_ready"
+      ],
+      "strengthens": [
+        "kubejs:thirst_nourished_delightful_berry_matcha_latte"
+      ],
+      "strong": true,
+      "texture": "delightful:item/berry_matcha_latte"
+    },
+    {
+      "base_item": "delightful:long_prickly_pear_juice",
+      "display_name": "Strong Sweetened Long Prickly Pear Juice",
+      "hydration": 8,
+      "id": "kubejs:thirst_nourished_strong_delightful_long_prickly_pear_juice",
+      "ingredient": "minecraft:sugar",
+      "parent": "minecraft:item/generated",
+      "quenching": 13,
+      "source_fluids": [
+        "delightful:long_prickly_pear_juice"
+      ],
+      "strengthens": [
+        "kubejs:thirst_nourished_delightful_long_prickly_pear_juice"
+      ],
+      "strong": true,
+      "texture": "delightful:item/prickly_pear_juice"
+    },
+    {
+      "base_item": "delightful:matcha_latte",
+      "display_name": "Strong Spiced Matcha Latte",
+      "hydration": 8,
+      "id": "kubejs:thirst_nourished_strong_delightful_matcha_latte",
+      "ingredient": "festive_delight:cinnamon_powder",
+      "parent": "minecraft:item/generated",
+      "quenching": 13,
+      "source_fluids": [
+        "delightful:matcha_latte",
+        "kubejs:juice_delightful_food_cooking_matcha_latte_ready"
+      ],
+      "strengthens": [
+        "kubejs:thirst_nourished_delightful_matcha_latte"
+      ],
+      "strong": true,
+      "texture": "delightful:item/matcha_latte"
+    },
+    {
+      "base_item": "delightful:prickly_pear_juice",
+      "display_name": "Strong Sweetened Prickly Pear Juice",
+      "hydration": 8,
+      "id": "kubejs:thirst_nourished_strong_delightful_prickly_pear_juice",
+      "ingredient": "minecraft:sugar",
+      "parent": "minecraft:item/generated",
+      "quenching": 13,
+      "source_fluids": [
+        "delightful:prickly_pear_juice",
+        "kubejs:juice_delightful_food_prickly_pear_juice_from_cooked_prickly_pear_ready",
+        "kubejs:juice_delightful_food_prickly_pear_juice_from_prickly_pear_ready"
+      ],
+      "strengthens": [
+        "kubejs:thirst_nourished_delightful_prickly_pear_juice"
+      ],
+      "strong": true,
+      "texture": "delightful:item/prickly_pear_juice"
+    },
+    {
+      "base_item": "dungeonsdelight:spider_bubble_tea",
+      "display_name": "Strong Spiced Spider Bubble Tea",
+      "hydration": 10,
+      "id": "kubejs:thirst_nourished_strong_dungeonsdelight_spider_bubble_tea",
+      "ingredient": "festive_delight:cinnamon_powder",
+      "parent": "minecraft:item/generated",
+      "quenching": 14,
+      "source_fluids": [
+        "kubejs:juice_dungeonsdelight_monster_cooking_drinks_spider_bubble_tea_ready"
+      ],
+      "strengthens": [
+        "kubejs:thirst_nourished_dungeonsdelight_spider_bubble_tea"
+      ],
+      "strong": true,
+      "texture": "dungeonsdelight:item/spider_bubble_tea"
+    },
+    {
+      "base_item": "dungeonsdelight:taro_milk_tea",
+      "display_name": "Strong Spiced Taro Milk Tea",
+      "hydration": 10,
+      "id": "kubejs:thirst_nourished_strong_dungeonsdelight_taro_milk_tea",
+      "ingredient": "festive_delight:cinnamon_powder",
+      "parent": "minecraft:item/generated",
+      "quenching": 14,
+      "source_fluids": [
+        "kubejs:juice_dungeonsdelight_monster_cooking_drinks_taro_milk_tea_ready"
+      ],
+      "strengthens": [
+        "kubejs:thirst_nourished_dungeonsdelight_taro_milk_tea"
+      ],
+      "strong": true,
+      "texture": "dungeonsdelight:item/taro_milk_tea"
+    },
+    {
+      "base_item": "endersdelight:chorus_juice",
+      "display_name": "Strong Sweetened Chorus Juice",
+      "hydration": 8,
+      "id": "kubejs:thirst_nourished_strong_endersdelight_chorus_juice",
+      "ingredient": "minecraft:sugar",
+      "parent": "item/generated",
+      "quenching": 13,
+      "source_fluids": [
+        "kubejs:juice_endersdelight_chorus_juice_ready"
+      ],
+      "strengthens": [
+        "kubejs:thirst_nourished_endersdelight_chorus_juice"
+      ],
+      "strong": true,
+      "texture": "endersdelight:item/chorus_juice"
+    },
+    {
+      "base_item": "farmersrespite:dandelion_tea",
+      "display_name": "Strong Spiced Dandelion Tea",
+      "hydration": 12,
+      "id": "kubejs:thirst_nourished_strong_farmersrespite_dandelion_tea",
+      "ingredient": "festive_delight:cinnamon_powder",
+      "parent": "farmersdelight:item/mug",
+      "quenching": 22,
+      "source_fluids": [
+        "farmersrespite:dandelion_tea"
+      ],
+      "strengthens": [
+        "kubejs:thirst_nourished_farmersrespite_dandelion_tea"
+      ],
+      "strong": true,
+      "texture": "farmersrespite:item/dandelion_tea"
+    },
+    {
+      "base_item": "farmersrespite:long_black_tea",
+      "display_name": "Strong Spiced Long Black Tea",
+      "hydration": 10,
+      "id": "kubejs:thirst_nourished_strong_farmersrespite_long_black_tea",
+      "ingredient": "festive_delight:cinnamon_powder",
+      "parent": "farmersdelight:item/mug",
+      "quenching": 14,
+      "source_fluids": [
+        "farmersrespite:long_black_tea"
+      ],
+      "strengthens": [
+        "kubejs:thirst_nourished_farmersrespite_long_black_tea"
+      ],
+      "strong": true,
+      "texture": "farmersrespite:item/black_tea"
+    },
+    {
+      "base_item": "farmersrespite:long_dandelion_tea",
+      "display_name": "Strong Spiced Long Dandelion Tea",
+      "hydration": 12,
+      "id": "kubejs:thirst_nourished_strong_farmersrespite_long_dandelion_tea",
+      "ingredient": "festive_delight:cinnamon_powder",
+      "parent": "farmersdelight:item/mug",
+      "quenching": 22,
+      "source_fluids": [
+        "farmersrespite:long_dandelion_tea"
+      ],
+      "strengthens": [
+        "kubejs:thirst_nourished_farmersrespite_long_dandelion_tea"
+      ],
+      "strong": true,
+      "texture": "farmersrespite:item/dandelion_tea"
+    },
+    {
+      "base_item": "farmersrespite:long_gamblers_tea",
+      "display_name": "Strong Spiced Long Gamblers Tea",
+      "hydration": 6,
+      "id": "kubejs:thirst_nourished_strong_farmersrespite_long_gamblers_tea",
+      "ingredient": "festive_delight:cinnamon_powder",
+      "parent": "farmersdelight:item/mug",
+      "quenching": 11,
+      "source_fluids": [
+        "farmersrespite:long_gamblers_tea"
+      ],
+      "strengthens": [
+        "kubejs:thirst_nourished_farmersrespite_long_gamblers_tea"
+      ],
+      "strong": true,
+      "texture": "farmersrespite:item/gamblers_tea"
+    },
+    {
+      "base_item": "farmersrespite:long_green_tea",
+      "display_name": "Strong Spiced Long Green Tea",
+      "hydration": 10,
+      "id": "kubejs:thirst_nourished_strong_farmersrespite_long_green_tea",
+      "ingredient": "festive_delight:cinnamon_powder",
+      "parent": "farmersdelight:item/mug",
+      "quenching": 14,
+      "source_fluids": [
+        "farmersrespite:long_green_tea"
+      ],
+      "strengthens": [
+        "kubejs:thirst_nourished_farmersrespite_long_green_tea"
+      ],
+      "strong": true,
+      "texture": "farmersrespite:item/green_tea"
+    },
+    {
+      "base_item": "farmersrespite:long_purulent_tea",
+      "display_name": "Strong Spiced Long Purulent Tea",
+      "hydration": 10,
+      "id": "kubejs:thirst_nourished_strong_farmersrespite_long_purulent_tea",
+      "ingredient": "festive_delight:cinnamon_powder",
+      "parent": "farmersdelight:item/mug",
+      "quenching": 14,
+      "source_fluids": [
+        "farmersrespite:long_purulent_tea"
+      ],
+      "strengthens": [
+        "kubejs:thirst_nourished_farmersrespite_long_purulent_tea"
+      ],
+      "strong": true,
+      "texture": "farmersrespite:item/purulent_tea"
+    },
+    {
+      "base_item": "farmersrespite:long_rose_hip_tea",
+      "display_name": "Strong Spiced Long Rose Hip Tea",
+      "hydration": 12,
+      "id": "kubejs:thirst_nourished_strong_farmersrespite_long_rose_hip_tea",
+      "ingredient": "festive_delight:cinnamon_powder",
+      "parent": "farmersdelight:item/mug",
+      "quenching": 22,
+      "source_fluids": [
+        "farmersrespite:long_rose_hip_tea"
+      ],
+      "strengthens": [
+        "kubejs:thirst_nourished_farmersrespite_long_rose_hip_tea"
+      ],
+      "strong": true,
+      "texture": "farmersrespite:item/rose_hip_tea"
+    },
+    {
+      "base_item": "farmersrespite:long_yellow_tea",
+      "display_name": "Strong Spiced Long Yellow Tea",
+      "hydration": 10,
+      "id": "kubejs:thirst_nourished_strong_farmersrespite_long_yellow_tea",
+      "ingredient": "festive_delight:cinnamon_powder",
+      "parent": "farmersdelight:item/mug",
+      "quenching": 14,
+      "source_fluids": [
+        "farmersrespite:long_yellow_tea"
+      ],
+      "strengthens": [
+        "kubejs:thirst_nourished_farmersrespite_long_yellow_tea"
+      ],
+      "strong": true,
+      "texture": "farmersrespite:item/yellow_tea"
+    },
+    {
+      "base_item": "festive_delight:christmas_tea",
+      "display_name": "Strong Spiced Christmas Tea",
+      "hydration": 10,
+      "id": "kubejs:thirst_nourished_strong_festive_delight_christmas_tea",
+      "ingredient": "festive_delight:cinnamon_powder",
+      "parent": "item/generated",
+      "quenching": 14,
+      "source_fluids": [
+        "kubejs:juice_festive_delight_tea_craft_ready"
+      ],
+      "strengthens": [
+        "kubejs:thirst_nourished_festive_delight_christmas_tea"
+      ],
+      "strong": true,
+      "texture": "festive_delight:item/christmas_tea"
+    },
+    {
+      "base_item": "oceanic_delight:nautilus_juice",
+      "display_name": "Strong Sweetened Nautilus Juice",
+      "hydration": 8,
+      "id": "kubejs:thirst_nourished_strong_oceanic_delight_nautilus_juice",
+      "ingredient": "minecraft:sugar",
+      "parent": "item/generated",
+      "quenching": 13,
+      "source_fluids": [
+        "kubejs:juice_oceanic_delight_nautilus_juice_ready"
+      ],
+      "strengthens": [
+        "kubejs:thirst_nourished_oceanic_delight_nautilus_juice"
+      ],
+      "strong": true,
+      "texture": "oceanic_delight:item/nautilus_kelp_juice"
+    },
+    {
+      "base_item": "oceanic_delight:sea_grape_juice",
+      "display_name": "Strong Sweetened Sea Grape Juice",
+      "hydration": 8,
+      "id": "kubejs:thirst_nourished_strong_oceanic_delight_sea_grape_juice",
+      "ingredient": "minecraft:sugar",
+      "parent": "item/generated",
+      "quenching": 13,
+      "source_fluids": [
+        "kubejs:juice_oceanic_delight_sea_grape_juice_ready"
+      ],
+      "strengthens": [
+        "kubejs:thirst_nourished_oceanic_delight_sea_grape_juice"
+      ],
+      "strong": true,
+      "texture": "oceanic_delight:item/sea_grape_juice"
+    },
+    {
+      "base_item": "unusualend:chorus_juice",
+      "display_name": "Strong Sweetened Chorus Juice",
+      "hydration": 8,
+      "id": "kubejs:thirst_nourished_strong_unusualend_chorus_juice",
+      "ingredient": "minecraft:sugar",
+      "parent": "item/generated",
+      "quenching": 13,
+      "source_fluids": [
+        "kubejs:juice_unusualend_chorus_juice_farming_delight_ready",
+        "kubejs:juice_unusualend_chorus_juice_ready"
+      ],
+      "strengthens": [
+        "kubejs:thirst_nourished_unusualend_chorus_juice"
+      ],
+      "strong": true,
+      "texture": "unusualend:item/chorus_juice"
+    },
+    {
+      "base_item": "unusualend:chorus_tea",
+      "display_name": "Strong Spiced Chorus Tea",
+      "hydration": 10,
+      "id": "kubejs:thirst_nourished_strong_unusualend_chorus_tea",
+      "ingredient": "festive_delight:cinnamon_powder",
+      "parent": "item/generated",
+      "quenching": 14,
+      "source_fluids": [
+        "kubejs:juice_unusualend_chorus_tea_farming_delight_ready",
+        "kubejs:juice_unusualend_chorus_tea_recipe_ready"
+      ],
+      "strengthens": [
+        "kubejs:thirst_nourished_unusualend_chorus_tea"
+      ],
+      "strong": true,
       "texture": "unusualend:item/tea"
     }
   ]

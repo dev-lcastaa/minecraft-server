@@ -9,6 +9,10 @@ from zipfile import ZipFile
 
 ROOT = Path(__file__).resolve().parents[2]
 PACK = ROOT / "server-config/new-world/datapacks/cooking-compat"
+THIRST_SETTINGS = [ROOT / "server-config/config/thirst/item_settings.toml",
+                   ROOT / "client-config/config/thirst/item_settings.toml"]
+KETTLE_INPUTS = 4
+HONEY = {"item": "minecraft:honey_bottle"}
 
 
 def dump(path, value):
@@ -50,6 +54,18 @@ def ingredients(recipe):
 def drink_item(item):
     path = item.split(":")[-1]
     return "juice" in path or path.endswith("_tea") or path in ("matcha_latte", "berry_matcha_latte")
+
+
+def sync_thirst_settings(variants):
+    """Keep Thirst's generated thirst_nourished rows in step with the variant items on both sides."""
+    rows = sorted(f'\t\t["{v["id"]}", {v["hydration"]}, {v["quenching"]}],' for v in variants)
+    for path in THIRST_SETTINGS:
+        lines = path.read_text().split("\n")
+        generated = [i for i, line in enumerate(lines) if line.startswith('\t\t["kubejs:thirst_nourished_')]
+        if not generated or generated != list(range(generated[0], generated[-1] + 1)):
+            raise ValueError(f"thirst_nourished rows must be one contiguous block: {path}")
+        lines[generated[0]:generated[-1] + 1] = rows
+        path.write_text("\n".join(lines))
 
 
 def item_models(items):
@@ -340,9 +356,10 @@ def build():
             add(ident, updated, ident)
             monster_items.add(recipe["result"]["item"])
 
-    # Kettle recipes only accept two item ingredients and fluid outputs.
-    # Private, unbottleable intermediate fluids preserve larger recipes'
-    # ingredient multiplicities without pretending Ingredient.count works.
+    # The kettle's 2x2 grid (hydration-compat kettle_slots) accepts four item
+    # ingredients and fluid outputs. Private, unbottleable intermediate fluids
+    # preserve larger recipes' ingredient multiplicities without pretending
+    # Ingredient.count works.
     for ident, recipe in originals.items():
         result = recipe.get("result", {})
         if not isinstance(result, dict) or not drink_item(result.get("item", "")):
@@ -366,22 +383,22 @@ def build():
             raise ValueError(f"juice yield cannot divide kettle tank: {ident}")
         stem = ident.replace(":", "_").replace("/", "_")
         base = "minecraft:water"
-        for index in range(0, len(inputs), 2):
-            last = index + 2 >= len(inputs)
-            fluid = "kubejs:juice_" + stem + ("_ready" if last else f"_stage_{index // 2 + 1}")
+        for index in range(0, len(inputs), KETTLE_INPUTS):
+            last = index + KETTLE_INPUTS >= len(inputs)
+            fluid = "kubejs:juice_" + stem + ("_ready" if last else f"_stage_{index // KETTLE_INPUTS + 1}")
             fluids[fluid] = (result["item"].split(":")[1].replace("_", " ").title()
                              + ("" if last else " (Brewing)"))
             brew = {
                 "type": "farmersrespite:brewing",
                 "base": {"fluid": base, "count": volume},
                 "result": {"fluid": fluid, "count": volume},
-                "ingredients": inputs[index:index + 2],
+                "ingredients": inputs[index:index + KETTLE_INPUTS],
                 "brewingtime": recipe.get("cookingtime", 200),
                 "experience": recipe.get("experience", 0.35) if last else 0,
             }
             if "conditions" in recipe:
                 brew["conditions"] = deepcopy(recipe["conditions"])
-            stage_id = ident if index == 0 else "cooking_compat:brewing/" + stem + f"_{index // 2 + 1}"
+            stage_id = ident if index == 0 else "cooking_compat:brewing/" + stem + f"_{index // KETTLE_INPUTS + 1}"
             add(stage_id, brew, ident)
             base = fluid
         # Batch output (e.g. four aloe juices) is poured one container at a
@@ -435,6 +452,7 @@ def build():
             pouring_sources[item].append(source)
 
     variant_models = item_models(juice_items & thirst_drinks.keys())
+    ready_fluids = defaultdict(list)
     for item in sorted(juice_items & thirst_drinks.keys()):
         sources = pouring_sources[item]
         if not sources:
@@ -443,12 +461,15 @@ def build():
         is_tea = "tea" in path or "matcha_latte" in path
         ingredient = "festive_delight:cinnamon_powder" if is_tea else "minecraft:sugar"
         verb = "Spiced" if is_tea else "Sweetened"
-        display = f"{verb} {path.replace('_', ' ').title()}"
+        strong = path.startswith("strong_")
+        name = path.removeprefix("strong_").replace("_", " ").title()
+        display = f"Strong {verb} {name}" if strong else f"{verb} {name}"
         variant_id = "kubejs:thirst_nourished_" + item.replace(":", "_").replace("/", "_")
         variants.append({
             "id": variant_id,
             "base_item": item,
             "display_name": display,
+            "strong": strong,
             "ingredient": ingredient,
             "hydration": thirst_drinks[item][0],
             "quenching": thirst_drinks[item][1],
@@ -461,6 +482,7 @@ def build():
             stem = variant_id.split(":")[1]
             fluid = f"kubejs:{stem}_ready_{index}"
             fluids[fluid] = display + " (Thirst Nourished)"
+            ready_fluids[variant_id].append((source, fluid))
             brew = {
                 "type": "farmersrespite:brewing",
                 "base": {"fluid": source["fluid"], "count": 1000},
@@ -481,6 +503,79 @@ def build():
                 pour["conditions"] = deepcopy(source["conditions"])
             add(f"cooking_compat:thirst_nourished/{stem}_brew_{index}", brew)
             add(f"cooking_compat:thirst_nourished/{stem}_pour_{index}", pour)
+
+    # Strong = honey, as in Farmer's Respite. Every Spiced/Sweetened drink has a
+    # Strong form giving double Thirst Nourishment: brew the base drink with its
+    # spice/sugar and honey in one go, or add honey to the finished upgrade.
+    # Drinks with a native strong tea/juice reuse that Strong variant.
+    native_strong = {
+        recipe["base"]["fluid"]: recipe["result"]["fluid"] for recipe in originals.values()
+        if recipe.get("type") == "farmersrespite:brewing" and recipe.get("ingredients") == [HONEY]
+    }
+    by_fluid = {(source["fluid"], source["amount"], json.dumps(source["container"], sort_keys=True)): (variant, fluid)
+                for variant in variants if variant["strong"]
+                for source, fluid in ready_fluids[variant["id"]]}
+    for variant in [variant for variant in variants if not variant["strong"]]:
+        stem = variant["id"].split(":")[1]
+        targets = {}
+        for source, ready in ready_fluids[variant["id"]]:
+            key = (native_strong.get(source["fluid"]), source["amount"],
+                   json.dumps(source["container"], sort_keys=True))
+            targets[ready] = by_fluid.get(key)
+        natives = {target[0]["id"] for target in targets.values() if target}
+        if len(natives) > 1:
+            raise ValueError(f"ambiguous native strong drink for {variant['id']}: {natives}")
+        if natives:
+            strong = next(target[0] for target in targets.values() if target)
+        else:
+            strong = {
+                **variant,
+                "id": "kubejs:thirst_nourished_strong_" + stem.removeprefix("thirst_nourished_"),
+                "display_name": "Strong " + variant["display_name"],
+                "strong": True,
+                "source_fluids": [],
+            }
+            variants.append(strong)
+            items[strong["id"]] = strong["display_name"]
+        strong.setdefault("strengthens", []).append(variant["id"])
+        for index, (source, ready) in enumerate(ready_fluids[variant["id"]], 1):
+            if targets[ready]:
+                fluid = targets[ready][1]
+            else:
+                fluid = f"kubejs:{stem}_strong_ready_{index}"
+                fluids[fluid] = strong["display_name"] + " (Thirst Nourished)"
+                pour = {
+                    "type": "farmersrespite:kettle_pouring", "fluid": fluid, "amount": source["amount"],
+                    "container": source["container"], "output": {"item": strong["id"], "count": 1},
+                }
+                if source["conditions"] is not None:
+                    pour["conditions"] = deepcopy(source["conditions"])
+                add(f"cooking_compat:thirst_nourished/{stem}_strong_pour_{index}", pour)
+                strong["source_fluids"] = sorted(set(strong["source_fluids"]) | {source["fluid"]})
+            for kind, base, inputs in (("strong_brew", source["fluid"], [{"item": variant["ingredient"]}, HONEY]),
+                                       ("strengthen", ready, [HONEY])):
+                brew = {
+                    "type": "farmersrespite:brewing",
+                    "base": {"fluid": base, "count": 1000},
+                    "result": {"fluid": fluid, "count": 1000},
+                    "ingredients": inputs,
+                    "brewingtime": 200,
+                    "experience": 0.35,
+                }
+                if source["conditions"] is not None:
+                    brew["conditions"] = deepcopy(source["conditions"])
+                add(f"cooking_compat:thirst_nourished/{stem}_{kind}_{index}", brew)
+
+    brewing_keys = defaultdict(list)
+    for ident, recipe in {**originals, **replacements}.items():
+        if recipe.get("type") == "farmersrespite:brewing":
+            key = json.dumps([recipe["base"], sorted(json.dumps(i, sort_keys=True) for i in recipe["ingredients"])],
+                             sort_keys=True)
+            brewing_keys[key].append(ident)
+    clashes = {key: idents for key, idents in brewing_keys.items() if len(idents) > 1}
+    if clashes:
+        raise ValueError(f"kettle recipes share a fluid and ingredients: {clashes}")
+    sync_thirst_settings(variants)
 
     for ident, recipe in originals.items():
         outputs = recipe.get("results", []) + [recipe.get("result", {}), recipe.get("output", {})]
@@ -577,8 +672,10 @@ def build():
     tooltip = (
         "// Generated by tools/cooking-compat/build.py.\n"
         "ItemEvents.tooltip(event => {\n"
-        "  event.add(" + json.dumps([variant["id"] for variant in variants])
+        "  event.add(" + json.dumps([variant["id"] for variant in variants if not variant["strong"]])
         + ", Text.aqua('Thirst Nourishment for 1:30.'))\n"
+        "  event.add(" + json.dumps([variant["id"] for variant in variants if variant["strong"]])
+        + ", Text.aqua('Thirst Nourishment for 3:00.'))\n"
         "  event.add('minecraft:honey_bottle', Text.gold('Causes Thirst for 45 seconds.'))\n"
         "  event.add(" + json.dumps(sorted(item for item in juice_items if "tea" in item or "matcha_latte" in item))
         + ", Text.gray('Comfort for 1 minute. Restores thirst, not hunger.'))\n"

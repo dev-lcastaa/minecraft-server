@@ -1,0 +1,18 @@
+{
+  "base": {
+    "count": 1000,
+    "fluid": "kubejs:thirst_nourished_oceanic_delight_nautilus_juice_ready_1"
+  },
+  "brewingtime": 200,
+  "experience": 0.35,
+  "ingredients": [
+    {
+      "item": "minecraft:honey_bottle"
+    }
+  ],
+  "result": {
+    "count": 1000,
+    "fluid": "kubejs:thirst_nourished_oceanic_delight_nautilus_juice_strong_ready_1"
+  },
+  "type": "farmersrespite:brewing"
+}

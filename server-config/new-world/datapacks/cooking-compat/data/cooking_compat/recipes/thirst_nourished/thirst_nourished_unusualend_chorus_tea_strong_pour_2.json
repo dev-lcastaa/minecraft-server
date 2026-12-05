@@ -1,0 +1,12 @@
+{
+  "amount": 1000,
+  "container": {
+    "item": "minecraft:glass_bottle"
+  },
+  "fluid": "kubejs:thirst_nourished_unusualend_chorus_tea_strong_ready_2",
+  "output": {
+    "count": 1,
+    "item": "kubejs:thirst_nourished_strong_unusualend_chorus_tea"
+  },
+  "type": "farmersrespite:kettle_pouring"
+}

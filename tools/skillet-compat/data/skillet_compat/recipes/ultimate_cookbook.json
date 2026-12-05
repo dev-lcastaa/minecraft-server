@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "LPP",
+    "KSC",
+    "LPP"
+  ],
+  "key": {
+    "L": {"item": "minecraft:leather"},
+    "P": {"item": "minecraft:paper"},
+    "K": {"item": "farmersdelight:skillet"},
+    "S": {"tag": "forge:salt"},
+    "C": {"item": "farmersdelight:cooking_pot"}
+  },
+  "result": {"item": "skillet_compat:ultimate_cookbook"}
+}

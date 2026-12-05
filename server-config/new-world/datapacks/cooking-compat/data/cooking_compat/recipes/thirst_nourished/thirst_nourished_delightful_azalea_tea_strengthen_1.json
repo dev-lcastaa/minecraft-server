@@ -1,0 +1,35 @@
+{
+  "base": {
+    "count": 1000,
+    "fluid": "kubejs:thirst_nourished_delightful_azalea_tea_ready_1"
+  },
+  "brewingtime": 200,
+  "conditions": [
+    {
+      "type": "delightful:enabled",
+      "value": "azalea_tea"
+    },
+    {
+      "type": "forge:not",
+      "value": {
+        "tag": "minecraft:flowers/azalea",
+        "type": "forge:tag_empty"
+      }
+    },
+    {
+      "modid": "farmersrespite",
+      "type": "forge:mod_loaded"
+    }
+  ],
+  "experience": 0.35,
+  "ingredients": [
+    {
+      "item": "minecraft:honey_bottle"
+    }
+  ],
+  "result": {
+    "count": 1000,
+    "fluid": "kubejs:thirst_nourished_delightful_azalea_tea_strong_ready_1"
+  },
+  "type": "farmersrespite:brewing"
+}

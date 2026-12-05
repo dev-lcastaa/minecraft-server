@@ -4,18 +4,21 @@
     "fluid": "minecraft:water"
   },
   "brewingtime": 200,
-  "experience": 0,
+  "experience": 0.35,
   "ingredients": [
     {
       "item": "oceanic_delight:sea_grape"
     },
     {
       "item": "oceanic_delight:sea_grape"
+    },
+    {
+      "item": "minecraft:sugar"
     }
   ],
   "result": {
     "count": 1000,
-    "fluid": "kubejs:juice_oceanic_delight_sea_grape_juice_stage_1"
+    "fluid": "kubejs:juice_oceanic_delight_sea_grape_juice_ready"
   },
   "type": "farmersrespite:brewing"
 }

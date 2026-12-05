@@ -150,6 +150,45 @@ class Verify {
                             && f.name.equals("THIRST_ICONS")))
                     throw new AssertionError("Thirst HUD texture selection hook missing");
                 System.out.println("hydration_thirst_hud: installed bytecode verified");
+                engine.eval(Files.readString(root.resolve("tools/hydration-compat/coremods/kettle_slots.js")));
+                engine.put("kettleSlots", engine.eval("initializeCoreMod()"));
+                for (String key : engine.eval("Object.keys(kettleSlots).join(',')").toString().split(",")) {
+                    String slotCls = engine.eval("kettleSlots." + key + ".target.class").toString();
+                    String slotName = engine.eval("kettleSlots." + key + ".target.methodName").toString();
+                    String slotDesc = engine.eval("kettleSlots." + key + ".target.methodDesc").toString();
+                    ClassNode slotNode = new ClassNode();
+                    try (var jar = new JarFile(root.resolve("mods/farmersrespite-1.20.1-2.1.2.jar").toFile())) {
+                        new ClassReader(jar.getInputStream(jar.getJarEntry(slotCls.replace('.', '/') + ".class"))).accept(slotNode, 0);
+                    }
+                    var slotMethods = slotNode.methods.stream()
+                        .filter(m -> m.name.equals(slotName) && m.desc.equals(slotDesc)).toList();
+                    if (slotMethods.size() != 1) throw new AssertionError("Kettle slot hook missing: " + key);
+                    MethodNode slotMethod = slotMethods.get(0);
+                    engine.put("method", slotMethod);
+                    if (key.equals("kettle_slots_brew")) {
+                        engine.eval("transforms.hydration_kettle.transformer(method)");
+                        engine.eval("cooking.cooking_kettle_brew.transformer(method)");
+                    }
+                    engine.eval("kettleSlots." + key + ".transformer(method)");
+                    for (var insn : slotMethod.instructions) {
+                        if (insn.getOpcode() == org.objectweb.asm.Opcodes.BIPUSH
+                                && ((org.objectweb.asm.tree.IntInsnNode) insn).operand != (byte) ((org.objectweb.asm.tree.IntInsnNode) insn).operand)
+                            throw new AssertionError(key + ": BIPUSH constant out of byte range");
+                    }
+                    if (key.equals("kettle_slots_jei_background") && slotMethod.instructions.toArray().length > 0
+                            && java.util.Arrays.stream(slotMethod.instructions.toArray())
+                                .noneMatch(i -> i instanceof org.objectweb.asm.tree.IntInsnNode n && n.operand == 135))
+                        throw new AssertionError("JEI kettle background must be 135 wide");
+                    slotMethod.maxStack += 12;
+                    new Analyzer<BasicValue>(new BasicVerifier()).analyze(slotNode.name, slotMethod);
+                    System.out.println(key + ": installed bytecode verified");
+                }
+                MethodNode emptyKettle = new MethodNode();
+                engine.put("method", emptyKettle);
+                boolean slotsFailed = false;
+                try { engine.eval("kettleSlots.kettle_slots_menu.transformer(method)"); }
+                catch (javax.script.ScriptException expected) { slotsFailed = true; }
+                if (!slotsFailed) throw new AssertionError("Changed kettle methods must fail loudly");
             }
         } finally {
             try (var paths = Files.walk(work)) {

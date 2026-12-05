@@ -1,5 +1,18 @@
 {
   "emi_jei_compat.category.skillet": "Skillet",
   "emi_jei_compat.skillet.cook_time": "Cook time: %s s",
-  "emi_jei_compat.skillet.container_returned": "Returned container"
+  "emi_jei_compat.skillet.container_returned": "Returned container",
+  "emi_jei_compat.cookbook.search": "Search...",
+  "emi_jei_compat.cookbook.count": "%s dishes",
+  "emi_jei_compat.cookbook.page": "<   %s / %s   >",
+  "emi_jei_compat.cookbook.empty": "No dishes here yet.",
+  "emi_jei_compat.cookbook.tab_tooltip": "%s (%s)",
+  "emi_jei_compat.cookbook.tab.tier_1": "Tier 1 Foods",
+  "emi_jei_compat.cookbook.tab.tier_2": "Tier 2 Foods",
+  "emi_jei_compat.cookbook.tab.tier_3": "Tier 3 Foods",
+  "emi_jei_compat.cookbook.tab.tier_4": "Tier 4 Foods",
+  "emi_jei_compat.cookbook.tab.drinks": "Drinks",
+  "emi_jei_compat.cookbook.tab.monster_foods": "Monster Foods",
+  "emi_jei_compat.cookbook.tab.unsorted": "Unsorted",
+  "emi_jei_compat.cookbook.tab.search": "Search Results"
 }

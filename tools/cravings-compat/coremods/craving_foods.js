@@ -66,9 +66,9 @@ function initializeCoreMod() {
     food.instructions.add(new InsnNode(O.IRETURN));
     node.methods.add(food);
 
-    var scale = newMethod('serverfixes$scaleDuration', scaleDesc);
-    var code = scale.instructions;
-    code.add(new VarInsnNode(O.ALOAD, 2));
+    var usedItem = newMethod('serverfixes$getUsedItem', '(L' + entity + ';)L' + stack + ';');
+    var code = usedItem.instructions;
+    code.add(new VarInsnNode(O.ALOAD, 0));
     code.add(new FieldInsnNode(O.GETSTATIC, variables, 'PLAYER_VARIABLES',
       'Lnet/minecraftforge/common/capabilities/Capability;'));
     call(code, O.INVOKEVIRTUAL, entity, 'getCapability',
@@ -90,29 +90,84 @@ function initializeCoreMod() {
     call(code, O.INVOKEINTERFACE, registry, 'getValue', '(L' + location + ';)Ljava/lang/Object;', false, true);
     code.add(new TypeInsnNode(O.CHECKCAST, item));
     call(code, O.INVOKESPECIAL, stack, '<init>', '(Lnet/minecraft/world/level/ItemLike;)V');
-    code.add(new VarInsnNode(O.ASTORE, 3));
-    var simple = new LabelNode();
-    var regular = new LabelNode();
-    tagTest(code, 3, 'big_meal');
-    code.add(new JumpInsnNode(O.IFEQ, simple));
-    // Forge's coremod sandbox blocks java.lang.Double, so build 2.0 from an int.
-    code.add(new VarInsnNode(O.DLOAD, 0));
-    code.add(new InsnNode(O.ICONST_2));
+    code.add(new InsnNode(O.ARETURN));
+    node.methods.add(usedItem);
+
+    var multiplier = newMethod('serverfixes$rewardMultiplier', '(L' + stack + ';)D');
+    code = multiplier.instructions;
+    var tier1 = new LabelNode();
+    var tier2 = new LabelNode();
+    var tier3 = new LabelNode();
+    var tier4 = new LabelNode();
+    tagTest(code, 0, 'reward_tier_1');
+    code.add(new JumpInsnNode(O.IFNE, tier1));
+    tagTest(code, 0, 'reward_tier_2');
+    code.add(new JumpInsnNode(O.IFNE, tier2));
+    tagTest(code, 0, 'reward_tier_3');
+    code.add(new JumpInsnNode(O.IFNE, tier3));
+    tagTest(code, 0, 'reward_tier_4');
+    code.add(new JumpInsnNode(O.IFNE, tier4));
+    // Unknown items are conservatively treated as T1; the KubeJS registry audit warns about them.
+    code.add(new InsnNode(O.ICONST_1));
     code.add(new InsnNode(O.I2D));
-    code.add(new InsnNode(O.DMUL));
-    code.add(new InsnNode(O.DRETURN));
-    code.add(simple);
-    tagTest(code, 3, 'simple_food');
-    code.add(new JumpInsnNode(O.IFEQ, regular));
-    code.add(new VarInsnNode(O.DLOAD, 0));
     code.add(new InsnNode(O.ICONST_2));
     code.add(new InsnNode(O.I2D));
     code.add(new InsnNode(O.DDIV));
     code.add(new InsnNode(O.DRETURN));
-    code.add(regular);
+    code.add(tier1);
+    code.add(new InsnNode(O.ICONST_1));
+    code.add(new InsnNode(O.I2D));
+    code.add(new InsnNode(O.ICONST_2));
+    code.add(new InsnNode(O.I2D));
+    code.add(new InsnNode(O.DDIV));
+    code.add(new InsnNode(O.DRETURN));
+    code.add(tier2);
+    code.add(new InsnNode(O.ICONST_1));
+    code.add(new InsnNode(O.I2D));
+    code.add(new InsnNode(O.DRETURN));
+    code.add(tier3);
+    code.add(new InsnNode(O.ICONST_2));
+    code.add(new InsnNode(O.I2D));
+    code.add(new InsnNode(O.DRETURN));
+    code.add(tier4);
+    code.add(new InsnNode(O.ICONST_3));
+    code.add(new InsnNode(O.I2D));
+    code.add(new InsnNode(O.DRETURN));
+    node.methods.add(multiplier);
+
+    var isTier4 = newMethod('serverfixes$isRewardTier4', '(L' + stack + ';)Z');
+    tagTest(isTier4.instructions, 0, 'reward_tier_4');
+    isTier4.instructions.add(new InsnNode(O.IRETURN));
+    node.methods.add(isTier4);
+
+    var scale = newMethod('serverfixes$scaleDuration', scaleDesc);
+    code = scale.instructions;
+    code.add(new VarInsnNode(O.ALOAD, 2));
+    call(code, O.INVOKESTATIC, eating, 'serverfixes$getUsedItem', '(L' + entity + ';)L' + stack + ';');
+    code.add(new VarInsnNode(O.ASTORE, 3));
     code.add(new VarInsnNode(O.DLOAD, 0));
+    code.add(new VarInsnNode(O.ALOAD, 3));
+    call(code, O.INVOKESTATIC, eating, 'serverfixes$rewardMultiplier', '(L' + stack + ';)D');
+    code.add(new InsnNode(O.DMUL));
     code.add(new InsnNode(O.DRETURN));
     node.methods.add(scale);
+
+    var boostLevel = newMethod('serverfixes$boostEffectLevel', scaleDesc);
+    code = boostLevel.instructions;
+    code.add(new VarInsnNode(O.ALOAD, 2));
+    call(code, O.INVOKESTATIC, eating, 'serverfixes$getUsedItem', '(L' + entity + ';)L' + stack + ';');
+    call(code, O.INVOKESTATIC, eating, 'serverfixes$isRewardTier4', '(L' + stack + ';)Z');
+    var unchanged = new LabelNode();
+    code.add(new JumpInsnNode(O.IFEQ, unchanged));
+    code.add(new VarInsnNode(O.DLOAD, 0));
+    code.add(new InsnNode(O.ICONST_1));
+    code.add(new InsnNode(O.I2D));
+    code.add(new InsnNode(O.DADD));
+    code.add(new InsnNode(O.DRETURN));
+    code.add(unchanged);
+    code.add(new VarInsnNode(O.DLOAD, 0));
+    code.add(new InsnNode(O.DRETURN));
+    node.methods.add(boostLevel);
   }
 
   function foodGate(node) {
@@ -152,6 +207,38 @@ function initializeCoreMod() {
     // Fishy also times its advancement eligibility window with the base reward duration.
     var expected = (category === 'Fishy' ? 3 : 2) + 2;
     if (count !== expected || xp !== 2) throw new Error('Cravings reward layout changed: ' + count + '/' + xp);
+    if (['Sweet', 'Healthy', 'Meaty', 'Gross', 'Hearty'].indexOf(category) >= 0) {
+      var levels = 0;
+      Java.from(method.instructions.toArray()).forEach(function(insn) {
+        if (insn instanceof FieldInsnNode && insn.getOpcode() === O.GETFIELD &&
+            insn.owner === variables + '$MapVariables' &&
+            String(insn.name).indexOf(category.toLowerCase() + '_') === 0 &&
+            /_level$/.test(String(insn.name))) {
+          var code = new InsnList();
+          code.add(new VarInsnNode(O.ALOAD, 7));
+          call(code, O.INVOKESTATIC, eating, 'serverfixes$boostEffectLevel', scaleDesc);
+          method.instructions.insert(insn, code);
+          levels++;
+        }
+      });
+      if (levels !== 2) throw new Error('Cravings effect-level layout changed for ' + category + ': ' + levels);
+    }
+    return method;
+  }
+
+  function rawRewardXP(method) {
+    var count = 0;
+    Java.from(method.instructions.toArray()).forEach(function(insn) {
+      if (insn instanceof FieldInsnNode && insn.getOpcode() === O.GETFIELD &&
+          insn.owner === variables + '$MapVariables' && insn.name === 'raw_xp_amount') {
+        var code = new InsnList();
+        code.add(new VarInsnNode(O.ALOAD, 7));
+        call(code, O.INVOKESTATIC, eating, 'serverfixes$scaleDuration', scaleDesc);
+        method.instructions.insert(insn, code);
+        count++;
+      }
+    });
+    if (count !== 2) throw new Error('Cravings Raw XP layout changed: ' + count);
     return method;
   }
 
@@ -233,6 +320,11 @@ function initializeCoreMod() {
       transformer: function(method) { return rewardDuration(method, category); }
     };
   });
+  transforms.RawXP = {
+    target: {type: 'METHOD', class: 'net.dyrohc.cravings.procedures.RawSatisfiedProcedure',
+      methodName: 'execute', methodDesc: '(Lnet/minecraft/world/level/LevelAccessor;DDDL' + entity + ';)V'},
+    transformer: rawRewardXP
+  };
   // Farmer's Delight pies already emit Finish; feasts and displays return servings to eat normally.
   ['net.minecraft.world.level.block.CakeBlock',
     'net.mehvahdjukaar.supplementaries.common.block.blocks.PancakeBlock',

@@ -1,0 +1,21 @@
+{
+  "base": {
+    "count": 1000,
+    "fluid": "farmersrespite:yellow_tea"
+  },
+  "brewingtime": 200,
+  "experience": 0.35,
+  "ingredients": [
+    {
+      "item": "festive_delight:cinnamon_powder"
+    },
+    {
+      "item": "minecraft:honey_bottle"
+    }
+  ],
+  "result": {
+    "count": 1000,
+    "fluid": "kubejs:thirst_nourished_farmersrespite_strong_yellow_tea_ready_1"
+  },
+  "type": "farmersrespite:brewing"
+}

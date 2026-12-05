@@ -32,8 +32,9 @@ public final class KettleBoil {
     public static void tick(Level level, BlockPos pos, BlockState state, KettleBlockEntity kettle) {
         if (level.m_5776_()) return;
         FluidStack fluid = kettle.getFluidTank().getFluid();
-        boolean idle = kettle.getInventory().getStackInSlot(0).m_41619_()
-            && kettle.getInventory().getStackInSlot(1).m_41619_();
+        boolean idle = true;
+        for (int input = 0; input < KettleSlots.INPUTS; input++)
+            idle &= KettleSlots.input(kettle.getInventory(), input).m_41619_();
         if (!shouldBoil(!fluid.isEmpty() && fluid.getFluid().m_6212_(Fluids.f_76193_), fluid.getAmount(),
                 purity(fluid), kettle.isHeated(level, pos), idle)) {
             PROGRESS.remove(kettle);

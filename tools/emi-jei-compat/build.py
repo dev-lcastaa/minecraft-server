@@ -67,6 +67,8 @@ def build():
                 "META-INF/mods.toml",
                 "coremods/emi_jei.js",
                 "assets/emi_jei_compat/lang/en_us.json",
+                "assets/emi_jei_compat/textures/gui/cookbook.png",
+                "clientfixes/emi/CookbookScreen.class",
             }
             missing = required - set(jar.namelist())
             if missing:

@@ -16,10 +16,11 @@ class EmiJeiCompatTest(unittest.TestCase):
                         for d in ("META-INF", "coremods", "assets")
                         for p in (SOURCE / d).rglob("*") if p.is_file()}
             expected["pack.mcmeta"] = (SOURCE / "pack.mcmeta").read_bytes()
-            plugin_prefix = "clientfixes/emi/SkilletEmiPlugin"
             plugin_classes = {name for name in jar.namelist()
-                              if name.startswith(plugin_prefix) and name.endswith(".class")}
-            plugin = plugin_prefix + ".class"
+                              if name.startswith("clientfixes/emi/") and name.endswith(".class")}
+            plugin = "clientfixes/emi/SkilletEmiPlugin.class"
+            self.assertIn("clientfixes/emi/CookbookScreen.class", plugin_classes)
+            self.assertIn(b"serverfixes/skillet/UltimateCookbookItem", jar.read(plugin))
             self.assertIn(plugin, plugin_classes)
             plugin_class = jar.read(plugin)
             self.assertTrue(plugin_class.startswith(b"\xca\xfe\xba\xbe"))

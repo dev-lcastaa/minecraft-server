@@ -10,18 +10,24 @@
       "type": "forge:mod_loaded"
     }
   ],
-  "experience": 0,
+  "experience": 1.0,
   "ingredients": [
     {
       "item": "minecraft:chorus_fruit"
     },
     {
       "item": "minecraft:chorus_fruit"
+    },
+    {
+      "item": "minecraft:chorus_fruit"
+    },
+    {
+      "item": "unusualend:chorus_petal"
     }
   ],
   "result": {
     "count": 1000,
-    "fluid": "kubejs:juice_unusualend_chorus_tea_farming_delight_stage_1"
+    "fluid": "kubejs:juice_unusualend_chorus_tea_farming_delight_ready"
   },
   "type": "farmersrespite:brewing"
 }

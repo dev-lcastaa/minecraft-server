@@ -15,6 +15,7 @@ from zipfile import ZipFile
 ROOT = Path(__file__).resolve().parents[1]
 PACK = ROOT / "server-config/new-world/datapacks/cooking-compat"
 BUILD = ROOT / "tools/cooking-compat/build.py"
+HONEY = {"item": "minecraft:honey_bottle"}
 SPEC = importlib.util.spec_from_file_location("cooking_builder", BUILD)
 BUILDER = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(BUILDER)
@@ -74,6 +75,8 @@ console.log(JSON.stringify(tips))
         ], text=True))
         self.assertEqual(tips["farmersrespite:gamblers_tea"], ["Comfort for 1 minute. Restores thirst, not hunger."])
         self.assertEqual(tips["kubejs:thirst_nourished_farmersdelight_melon_juice"], ["Thirst Nourishment for 1:30."])
+        self.assertEqual(tips["kubejs:thirst_nourished_farmersrespite_strong_melon_juice"], ["Thirst Nourishment for 3:00."])
+        self.assertEqual(tips["kubejs:thirst_nourished_strong_farmersrespite_dandelion_tea"], ["Thirst Nourishment for 3:00."])
         for item in ("farmersdelight:melon_juice", "endersdelight:chorus_pie",
                      "abnormals_delight:banana_cake_slice", "minecraft:bread", "minecraft:glass_bottle",
                      "#cravings:regular_food", "#cravings:big_meal"):
@@ -90,7 +93,7 @@ console.log(JSON.stringify(tips))
                 kind = recipe["type"]
                 if kind == "farmersrespite:brewing":
                     self.assertGreater(len(recipe["ingredients"]), 0)
-                    self.assertLessEqual(len(recipe["ingredients"]), 2)
+                    self.assertLessEqual(len(recipe["ingredients"]), 4)
                     self.assertIn("brewingtime", recipe)
                     self.assertNotIn("cookingtime", recipe)
                     self.assertIn(recipe["result"]["fluid"], fluids)
@@ -331,17 +334,27 @@ console.log(JSON.stringify(tips))
                                  "festive_delight:cinnamon_powder"
                                  if "tea" in variant["base_item"] or "matcha_latte" in variant["base_item"]
                                  else "minecraft:sugar")
+                self.assertEqual(variant["strong"], "strong_" in variant["id"])
                 pours = [recipe for recipe in self.recipes.values()
                          if recipe["type"] == "farmersrespite:kettle_pouring"
                          and recipe["output"]["item"] == variant["id"]]
                 self.assertTrue(pours)
                 for pour in pours:
-                    brew = next(recipe for recipe in self.recipes.values()
-                                if recipe["type"] == "farmersrespite:brewing"
-                                and recipe["result"]["fluid"] == pour["fluid"])
-                    self.assertEqual(brew["base"]["count"], 1000)
-                    self.assertEqual(brew["ingredients"], [{"item": variant["ingredient"]}])
+                    brews = [recipe for recipe in self.recipes.values()
+                             if recipe["type"] == "farmersrespite:brewing"
+                             and recipe["result"]["fluid"] == pour["fluid"]]
+                    self.assertTrue(brews)
+                    for brew in brews:
+                        self.assertEqual(brew["base"]["count"], 1000)
+                        self.assertIn(brew["ingredients"], [[{"item": variant["ingredient"]}],
+                                                            [{"item": variant["ingredient"]}, HONEY], [HONEY]])
+                        # Honey (Farmer's Respite's "strong") is what makes an upgrade Strong.
+                        self.assertEqual(HONEY in brew["ingredients"] or "strong_" in brew["base"]["fluid"],
+                                         variant["strong"])
                     self.assertEqual(pour["output"]["count"], 1)
+        weak = [variant for variant in variants if not variant["strong"]]
+        strengthened = [item for variant in variants for item in variant.get("strengthens", [])]
+        self.assertEqual(sorted(strengthened), sorted(variant["id"] for variant in weak))
         self.assertIn(".food(food => food.hunger(0).saturation(0).alwaysEdible())", startup)
         self.assertIn(".useAnimation(drinkAnimation)", startup)
         self.assertIn(".glow(true)", startup)

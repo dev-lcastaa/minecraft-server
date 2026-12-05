@@ -80,6 +80,13 @@ class HydrationCompatTest(unittest.TestCase):
                     "tier": tier, "nutrition": None, "saturation": None, "experience": xp[tier],
                 })
             expected["food_rebalance.json"] = json.dumps(expected_food, sort_keys=True).encode()
+            ingredients = json.loads((ROOT / "tools/food-catalog/stackable_ingredients.json").read_text())
+            expected["stackable_ingredients.json"] = json.dumps(ingredients, indent=2).encode() + b"\n"
+            self.assertEqual(ingredients, sorted(set(ingredients)))
+            for item_id in ("minecraft:beef", "farmersdelight:wheat_dough", "farmersdelight:tomato", "minecraft:apple"):
+                self.assertIn(item_id, ingredients)
+            for item_id in ("minecraft:cooked_beef", "farmersdelight:tomato_sauce", "kubejs:chicken_alfredo"):
+                self.assertNotIn(item_id, ingredients)
             packaged_food = json.loads(jar.read("food_rebalance.json"))
             drink_ids = {item["id"] for item in catalog["items"] if item["tier"] == "drink"}
             configured_drinks = {
@@ -219,7 +226,10 @@ class KettleBoilTest {{ public static void main(String[] a) {{
                     "pot_credit", "monster_credit", "pot_save_credit", "monster_save_credit"):
             self.assertIn(f"cooking_{key}: installed bytecode verified", result.stdout)
         self.assertIn("hydration_thirst_hud: installed bytecode verified", result.stdout)
-
+        for key in ("handler", "changed", "has_input", "brew", "drops", "load", "matches", "json", "insert",
+                    "extract", "menu", "quick_move", "clear", "result_index", "grid_width", "menu_size", "screen",
+                    "recipe_book", "jei_transfer", "jei_background", "jei_layout", "jei_draw", "jei_tooltip"):
+            self.assertIn(f"kettle_slots_{key}: installed bytecode verified", result.stdout)
     def test_recipe_and_brewing_runtime_fixture(self):
         node = shutil.which("node")
         self.assertTrue(node, "Node is required for the script execution fixture")

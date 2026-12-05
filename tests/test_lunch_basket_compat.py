@@ -1,5 +1,6 @@
 import json
 import os
+import re
 from pathlib import Path
 import shutil
 import subprocess
@@ -27,15 +28,22 @@ class LunchBasketCompatTest(unittest.TestCase):
         with ZipFile(server) as jar:
             expected = {
                 path.relative_to(SOURCE).as_posix(): path.read_bytes()
-                for folder in ("META-INF", "coremods", "data")
+                for folder in ("META-INF", "coremods", "data", "assets")
                 for path in (SOURCE / folder).rglob("*") if path.is_file()
             }
             expected["pack.mcmeta"] = (SOURCE / "pack.mcmeta").read_bytes()
-            self.assertEqual(set(jar.namelist()), set(expected))
+            classes = {name for name in jar.namelist() if name.endswith(".class")}
+            self.assertEqual(
+                {name.split("$")[0].removesuffix(".class") for name in classes},
+                {path.relative_to(SOURCE / "src").with_suffix("").as_posix() for path in (SOURCE / "src").rglob("*.java")},
+            )
+            self.assertEqual(set(jar.namelist()) - classes, set(expected))
             for name, content in expected.items():
                 self.assertEqual(jar.read(name), content, name)
             coremods = json.loads(jar.read("META-INF/coremods.json"))
             self.assertIn(coremods["lunch_basket_foods"], jar.namelist())
+            self.assertIn(coremods["lunch_basket_slots"], jar.namelist())
+            self.assertIn("assets/lunch_basket_compat/textures/gui/lunch_basket.png", jar.namelist())
             tag = json.loads(jar.read("data/serverfixes/tags/items/lunch_basket_foods.json"))
             self.assertFalse(tag["replace"])
             self.assertEqual(
@@ -155,6 +163,40 @@ assert.throws(loaded, /food tag is empty/);
              str(SOURCE / "coremods/lunch_basket_foods.js"), str(jars[0])],
             check=True, cwd=ROOT, capture_output=True, text=True,
         )
+
+    def test_basket_texture_frames_match_slot_layout(self):
+        from PIL import Image
+        script = (SOURCE / "coremods/lunch_basket_slots.js").read_text()
+        grid_x = int(re.search(r"GRID_X = (\d+)", script).group(1))
+        grid_y = int(re.search(r"GRID_Y = (\d+)", script).group(1))
+        self.assertEqual(int(re.search(r"SLOTS = (\d+)", script).group(1)), 18)
+        image = Image.open(SOURCE / "assets/lunch_basket_compat/textures/gui/lunch_basket.png").convert("RGB")
+        for row in range(3):
+            for column in range(6):
+                x, y = grid_x + 18 * column, grid_y + 18 * row
+                with self.subTest(row=row, column=column):
+                    # Slot frames: dark top-left border one pixel outside the item, white bottom-right edge.
+                    self.assertLess(sum(image.getpixel((x - 1, y - 1))), 200)
+                    self.assertGreater(sum(image.getpixel((x + 16, y + 16))), 700)
+                    self.assertLess(abs(sum(image.getpixel((x + 8, y + 8))) - 3 * 139), 12)
+
+    def test_slot_expansion_bytecode(self):
+        libraries = Path(os.environ.get("MC_LIBRARIES", Path.home() / ".local/share/ModrinthApp/meta/libraries"))
+        jars = sorted((libraries / "org/openjdk/nashorn").rglob("*.jar")) + sorted((libraries / "org/ow2/asm").rglob("*9.9.1.jar"))
+        if not jars:
+            self.skipTest("Minecraft libraries with Nashorn/ASM are required")
+        java = os.environ.get("JAVA", shutil.which("java"))
+        supplementaries = list((ROOT / "mods").glob("supplementaries-*.jar"))
+        self.assertEqual(len(supplementaries), 1)
+        result = subprocess.run(
+            [java, "-cp", os.pathsep.join(map(str, jars)), str(ROOT / "tests/LunchBasketSlotsTest.java"),
+             str(SOURCE / "coremods/lunch_basket_slots.js"), str(supplementaries[0])],
+            cwd=ROOT, capture_output=True, text=True,
+        )
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        for key in ("tile_slots", "item_slots", "item_resize", "menu_layout", "menu_shift_click",
+                    "screen_texture", "screen_slots", "tooltip_columns", "tooltip_rows", "hud"):
+            self.assertIn(f"lunch_basket_{key}: installed bytecode verified", result.stdout)
 
 
 if __name__ == "__main__":

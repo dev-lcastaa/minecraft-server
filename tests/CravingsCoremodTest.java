@@ -58,6 +58,7 @@ class CravingsCoremodTest {
                 ClassNode helpers = null;
                 int durationCalls = 0;
                 int xpCalls = 0;
+                int levelCalls = 0;
                 int placedCalls = 0;
                 for (String key : transforms.keySet()) {
                     var transform = (ScriptObjectMirror)transforms.get(key);
@@ -80,7 +81,11 @@ class CravingsCoremodTest {
                     for (MethodNode method : node.methods) {
                         if ((method.access & (Opcodes.ACC_ABSTRACT | Opcodes.ACC_NATIVE)) != 0) continue;
                         method.maxStack += 16;
-                        new Analyzer<>(new BasicVerifier()).analyze(node.name, method);
+                        try {
+                            new Analyzer<>(new BasicVerifier()).analyze(node.name, method);
+                        } catch (Exception e) {
+                            throw new AssertionError("Invalid transformed method " + node.name + "." + method.name, e);
+                        }
                         for (var instruction : method.instructions) {
                             if (instruction instanceof MethodInsnNode call) {
                                 if (call.name.equals("serverfixes$scaleDuration")) {
@@ -96,29 +101,48 @@ class CravingsCoremodTest {
                                     if (field.name.endsWith("_xp_amount")) xpCalls++;
                                     else durationCalls++;
                                 }
+                                if (call.name.equals("serverfixes$boostEffectLevel")) {
+                                    var load = call.getPrevious();
+                                    if (!(load instanceof org.objectweb.asm.tree.VarInsnNode local) || local.var != 7 ||
+                                            !(load.getPrevious() instanceof org.objectweb.asm.tree.FieldInsnNode field) ||
+                                            !field.name.endsWith("_level")) {
+                                        throw new AssertionError("Effect level boost must use the consumed item's tier");
+                                    }
+                                    levelCalls++;
+                                }
                                 if (call.name.equals("onItemUseFinish")) placedCalls++;
                             }
                         }
                     }
                     if (name.endsWith(".EatingCheckProcedure")) helpers = node;
                 }
-                if (durationCalls != 15 || xpCalls != 14 || placedCalls != 5) {
-                    throw new AssertionError("Expected 15 duration, 14 XP and 5 placed-food paths, got " +
-                        durationCalls + "/" + xpCalls + "/" + placedCalls);
+                if (durationCalls != 15 || xpCalls != 16 || levelCalls != 10 || placedCalls != 5) {
+                    throw new AssertionError("Expected 15 duration, 16 XP, 10 effect-level and 5 placed-food paths, got " +
+                        durationCalls + "/" + xpCalls + "/" + levelCalls + "/" + placedCalls);
                 }
-                if (transforms.containsKey("RawDuration")) throw new AssertionError("Raw Nausea must be unchanged");
+                if (!transforms.containsKey("RawXP")) throw new AssertionError("Raw XP scaling hook is missing");
                 if (helpers == null) throw new AssertionError("Food helpers missing");
                 saveHelpers(directory, helpers);
                 Class<?> helperClass = loader.loadClass("net.dyrohc.cravings.procedures.EatingCheckProcedure");
                 Class<?> entity = loader.loadClass("net.minecraft.world.entity.Entity");
                 var scale = helperClass.getMethod("serverfixes$scaleDuration", double.class, entity);
                 var constructor = entity.getConstructor(String.class);
-                for (String id : new String[]{"simple", "regular", "big"}) {
-                    double multiplier = id.equals("simple") ? 0.5 : id.equals("big") ? 2 : 1;
+                for (String id : new String[]{"tier_1", "tier_2", "tier_3", "tier_4", "unlisted"}) {
+                    double multiplier = switch (id) {
+                        case "tier_2" -> 1;
+                        case "tier_3" -> 2;
+                        case "tier_4" -> 3;
+                        default -> 0.5;
+                    };
                     for (double base : new double[]{0, 3, 8, 6000, 1200}) {
                         double actual = (double)scale.invoke(null, base, constructor.newInstance(id));
                         if (actual != base * multiplier) throw new AssertionError(id + ": " + actual);
                     }
+                }
+                var boost = helperClass.getMethod("serverfixes$boostEffectLevel", double.class, entity);
+                if (!boost.invoke(null, 0.0, constructor.newInstance("tier_4")).equals(1.0) ||
+                        !boost.invoke(null, 0.0, constructor.newInstance("tier_3")).equals(0.0)) {
+                    throw new AssertionError("Only T4 foods should increase effect level");
                 }
                 Class<?> item = loader.loadClass("net.minecraft.world.item.Item");
                 var food = helperClass.getMethod("serverfixes$isFood", item);
@@ -132,8 +156,8 @@ class CravingsCoremodTest {
                         throw new AssertionError("Food gate: " + test[0]);
                     }
                 }
-                System.out.println("Cravings installed-bytecode and duration tests passed: 15 reward/advancement paths, " +
-                    "14 XP paths, 5 placed-food paths, 15 exact scalings, 6 audited food gates");
+                System.out.println("Cravings installed-bytecode and reward tests passed: 15 duration, 16 XP, " +
+                    "10 effect-level paths, 5 placed-food paths, tier multipliers and food gates");
             }
         } finally {
             try (var paths = Files.walk(directory)) {
@@ -217,8 +241,11 @@ class CravingsCoremodTest {
                     public ItemStack(net.minecraft.world.level.ItemLike item) { this.item = (Item)item; }
                     public boolean m_204117_(net.minecraft.tags.TagKey tag) {
                         return switch (tag.id) {
-                            case "cravings:simple_food" -> item.id.equals("simple");
-                            case "cravings:big_meal" -> item.id.equals("big");
+                            case "cravings:reward_tier_1" -> item.id.equals("tier_1") || item.id.equals("unlisted") ||
+                                item.id.equals("raw_meat");
+                            case "cravings:reward_tier_2" -> item.id.equals("tier_2");
+                            case "cravings:reward_tier_3" -> item.id.equals("tier_3");
+                            case "cravings:reward_tier_4" -> item.id.equals("tier_4");
                             case "cravings:foods" -> item.id.equals("ordinary_food") || item.id.equals("placed") || item.id.equals("drink");
                             case "cravings:raw" -> item.id.equals("raw_meat");
                             default -> false;

@@ -17,18 +17,21 @@
       }
     }
   ],
-  "experience": 0,
+  "experience": 0.35,
   "ingredients": [
     {
       "tag": "forge:milk"
     },
     {
       "item": "minecraft:honey_bottle"
+    },
+    {
+      "tag": "forge:matcha"
     }
   ],
   "result": {
     "count": 1000,
-    "fluid": "kubejs:juice_delightful_food_cooking_matcha_latte_stage_1"
+    "fluid": "kubejs:juice_delightful_food_cooking_matcha_latte_ready"
   },
   "type": "farmersrespite:brewing"
 }

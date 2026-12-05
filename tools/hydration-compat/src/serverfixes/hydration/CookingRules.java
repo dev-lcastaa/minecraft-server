@@ -16,6 +16,12 @@ public final class CookingRules {
             || name.equals("honey_bottle") || name.startsWith("thirst_nourished_");
     }
 
+    /** Spiced/Sweetened drinks nourish for 1:30; Strong (honey) ones for 3:00. */
+    public static int nourishmentTicks(String id) {
+        if (!id.startsWith("kubejs:thirst_nourished_")) return 0;
+        return id.contains("strong_") ? 3600 : 1800;
+    }
+
     public static boolean monsterFood(String id, String tier) {
         return id.startsWith("dungeonsdelight:") && tier != null && tier.startsWith("tier_") && !drink(id);
     }

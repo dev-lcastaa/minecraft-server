@@ -1,6 +1,8 @@
 {
   "serverfixes.craving.matches": "Satisfies your %s craving",
   "serverfixes.craving.duration": "Craving reward duration and XP: %sx",
+  "serverfixes.craving.xp": "Raw craving XP: %sx",
+  "serverfixes.craving.level_two": "Grants level II buffs",
   "serverfixes.craving.sweet": "Sweet",
   "serverfixes.craving.healthy": "Healthy",
   "serverfixes.craving.meaty": "Meaty",

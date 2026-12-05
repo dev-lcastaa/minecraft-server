@@ -103,6 +103,8 @@ public final class SkilletCompat {
             BBQ_RIBS_SERVING::get, false, true));
     private static final RegistryObject<Item> BBQ_RIBS_FEAST_ITEM = ITEMS.register("bbq_ribs_feast",
         () -> new BlockItem(BBQ_RIBS_FEAST.get(), new Item.Properties()));
+    static final RegistryObject<Item> ULTIMATE_COOKBOOK =
+        ITEMS.register("ultimate_cookbook", UltimateCookbookItem::new);
     private static final RegistryObject<SkilletRecipe.Serializer> SKILLET_SERIALIZER =
         SERIALIZERS.register("skillet_crafting", () -> SkilletRecipe.Serializer.INSTANCE);
     static final RegistryObject<MenuType<SkilletMenu>> SKILLET_MENU =
@@ -115,8 +117,14 @@ public final class SkilletCompat {
         SERIALIZERS.register(modBus);
         MENUS.register(modBus);
         modBus.addListener(this::registerRecipeTypes);
+        modBus.addListener(this::addCreativeItems);
         MinecraftForge.EVENT_BUS.register(this);
         DistExecutor.safeRunWhenOn(net.minecraftforge.api.distmarker.Dist.CLIENT, () -> SkilletClient::register);
+    }
+
+    private void addCreativeItems(net.minecraftforge.event.BuildCreativeModeTabContentsEvent event) {
+        if (event.getTabKey().equals(net.minecraft.world.item.CreativeModeTabs.f_256869_))
+            event.m_246326_(ULTIMATE_COOKBOOK.get());
     }
 
     private void registerRecipeTypes(net.minecraftforge.registries.RegisterEvent event) {

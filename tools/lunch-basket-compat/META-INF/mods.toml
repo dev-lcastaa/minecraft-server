@@ -6,7 +6,7 @@ license="MIT"
 modId="lunch_basket_compat"
 version="1.0.0"
 displayName="Lunch Basket Food Compatibility"
-description="Allows registered foods and placeable meals in Supplementaries lunch baskets."
+description="Allows registered foods and placeable meals in Supplementaries lunch baskets and expands them to 18 slots."
 
 [[dependencies.lunch_basket_compat]]
 modId="supplementaries"

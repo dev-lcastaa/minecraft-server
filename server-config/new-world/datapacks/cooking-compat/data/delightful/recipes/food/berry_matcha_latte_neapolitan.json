@@ -21,18 +21,21 @@
       }
     }
   ],
-  "experience": 0,
+  "experience": 0.35,
   "ingredients": [
     {
       "item": "delightful:matcha_latte"
     },
     {
       "tag": "forge:berries"
+    },
+    {
+      "tag": "forge:ice_cubes"
     }
   ],
   "result": {
     "count": 1000,
-    "fluid": "kubejs:juice_delightful_food_berry_matcha_latte_neapolitan_stage_1"
+    "fluid": "kubejs:juice_delightful_food_berry_matcha_latte_neapolitan_ready"
   },
   "type": "farmersrespite:brewing"
 }

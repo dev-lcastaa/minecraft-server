@@ -275,8 +275,9 @@ public final class Cooking {
         if (!drink(id)) return;
         if ("minecraft:honey_bottle".equals(id))
             player.m_7292_(new MobEffectInstance(requiredEffect("kubejs:thirst"), 900));
-        if (id.startsWith("kubejs:thirst_nourished_"))
-            player.m_7292_(new MobEffectInstance(requiredEffect("kubejs:thirst_nourishment"), 1800));
+        int nourishment = CookingRules.nourishmentTicks(id);
+        if (nourishment > 0)
+            player.m_7292_(new MobEffectInstance(requiredEffect("kubejs:thirst_nourishment"), nourishment));
         if (isTea(id))
             player.m_7292_(new MobEffectInstance(requiredEffect("farmersdelight:comfort"), 1200));
     }

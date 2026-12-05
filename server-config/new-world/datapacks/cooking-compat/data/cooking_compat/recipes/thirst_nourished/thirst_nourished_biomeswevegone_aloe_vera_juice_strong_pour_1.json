@@ -1,0 +1,12 @@
+{
+  "amount": 250,
+  "container": {
+    "item": "minecraft:glass_bottle"
+  },
+  "fluid": "kubejs:thirst_nourished_biomeswevegone_aloe_vera_juice_strong_ready_1",
+  "output": {
+    "count": 1,
+    "item": "kubejs:thirst_nourished_strong_biomeswevegone_aloe_vera_juice"
+  },
+  "type": "farmersrespite:kettle_pouring"
+}

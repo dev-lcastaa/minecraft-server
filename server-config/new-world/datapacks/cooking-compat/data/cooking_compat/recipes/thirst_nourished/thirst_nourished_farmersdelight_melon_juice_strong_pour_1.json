@@ -1,0 +1,18 @@
+{
+  "amount": 1000,
+  "conditions": [
+    {
+      "type": "delightful:enabled",
+      "value": "mini_melon"
+    }
+  ],
+  "container": {
+    "item": "minecraft:glass_bottle"
+  },
+  "fluid": "kubejs:thirst_nourished_farmersdelight_melon_juice_strong_ready_1",
+  "output": {
+    "count": 1,
+    "item": "kubejs:thirst_nourished_farmersrespite_strong_melon_juice"
+  },
+  "type": "farmersrespite:kettle_pouring"
+}

@@ -402,9 +402,9 @@ every item, read from the item's own data:
 - breakable items (tools, weapons, armor, shields, bows, …): durability (hidden in
   F3+H advanced mode, where vanilla already shows it), armor and toughness,
   mining level and speed, enchantability, and repair material;
-- all other items: food hunger/saturation, fuel value (items smelted), block
-  hardness, blast resistance, and light level, and stack size, so every item
-  shows at least one line. Enchanted books also show Enchantment Descriptions text.
+- all other items: fuel value (items smelted), block hardness, blast
+  resistance, and light level, and stack size, so every item shows at least one
+  line. Food hunger/saturation is left to AppleSkin. Enchanted books also show Enchantment Descriptions text.
 
 It was checked against all 11,935 registered items on node004: every item
 receives at least one line, with no errors.
@@ -650,35 +650,38 @@ drink receives at least one native craving category and exactly one duration
 tier. Uncooked dishes and inedible crafting ingredients are excluded. Raw meat
 and fish (every Butcher's Delight / Butcher's Delight Foods carcass cut, Forge
 raw-meat tags, and edible meat/fish items) satisfy only the native **Raw**
-craving (10 XP, 0.5 saturation, 30 s nausea) and never a meal category; rotten
+craving (10 base XP, scaled to 5 as T1; 0.5 saturation; 30 s nausea) and never
+a meal category; rotten
 food, eggs, oils, dough, flour, pasta, sauces and crusts are never raw. The Raw
 list is built by the registry script (the toml lists stay empty) and startup
-fails if it is empty or overlaps another category. Sweet, savory and drink classifications
-are audited rather than blindly preserving incorrect configured/native
-memberships. Cravings 1.2.1 has no separate Drink or Savory category: beverages
-are assigned by contents, and savory meals use Meaty/Hearty and other appropriate
-native categories. New foods use ingredient/dish names and food properties; otherwise nutrition
-assigns Healthy for small foods or Hearty for filling foods, with a warning
-listing those fallback assignments for review. Startup independently checks
-the complete item registry and reports missing coverage or conflicting tiers.
+fails if it is empty or overlaps a meal category. All eight non-food consumables
+(soap, the SCP syringes/pills and the Dungeons Delight logo item) are excluded.
+Sweet, savory and drink classifications are audited rather than blindly
+preserving incorrect configured/native memberships. Cravings 1.2.1 has no
+separate Drink or Savory category: beverages are assigned by contents, and
+savory meals use Meaty/Hearty and other appropriate native categories. Food
+reward tiers come from the food catalog and reviewed tier list; the registry
+script logs unknown runtime foods and conservatively treats them as T1 until
+the catalog is rebuilt.
 
 - Supplementaries candy satisfies **Sweet**.
 - Supplementaries pancakes satisfy **Hearty** and count as a big meal when
   eaten from a placed stack. They are not edible from the hand.
-- Simple foods (small snacks, cookies, candy and berries) receive
-  **0.5x** the configured base buff duration and XP: normally **2.5 minutes**.
-- Regular foods, such as cooked beef, bread and smaller soup/stew cups, retain
-  **1x / 5 minutes**.
-- Big dishes (soups, stews, pasta, curries, platters and other large prepared
-  meals) receive **2x / 10 minutes** and double XP. Farmer's Delight fish stew
-  grants 10 minutes of Water Breathing; raw fish satisfies only Raw.
-- These tiers apply to the effect duration and XP orb of all seven beneficial
-  cravings (for example Fishy's 5 XP becomes 10 for fish stew; halves round down).
-  Raw keeps its native reward and is satisfied only by raw meat/fish.
-  Saturation, effect levels, streak bonuses (`Bonus XP` and bonus duration),
-  craving frequency, consequences, achievements and container returns are
-  preserved. Streak bonuses remain additive, after scaling the base.
-  Fishy's advancement eligibility window scales with its base reward timer.
+- **T1** foods receive **0.5x** the configured base buff duration and XP:
+  normally **2.5 minutes**. All raw meats/fish count as T1 for Raw XP; Raw's
+  nausea remains at its configured 30 seconds.
+- **T2** foods receive **1x / 5 minutes**. Normal and Long drinks are T1;
+  Strong drinks are T2.
+- **T3** foods receive **2x / 10 minutes** and double the base XP.
+- **T4** foods receive **3x / 15 minutes**, triple the base XP, and level II
+  Speed, Haste, Strength, Resistance or Health Boost effects. Night Vision and
+  Water Breathing have no stronger level, so their duration alone scales.
+- Tier multipliers apply to the base duration and XP reward of all seven
+  beneficial cravings and to Raw XP (halves truncate as whole XP). Saturation,
+  streak bonuses (`Bonus XP`, bonus duration and bonus level), craving
+  frequency, consequences, achievements and container returns are preserved.
+  Streak bonuses remain additive, after scaling the base. Fishy's advancement
+  eligibility window scales with its base reward timer.
 
 Eating placed vanilla cake, pancakes, Ender's Delight pies, My Nether's Delight
 magma cake and Oceanic Delight sponge cake now emits the missing consumption
@@ -693,7 +696,8 @@ plays the same amethyst resonance as a new craving when hovering a matching
 food or switching to one in either hand. A shared **2-second cooldown** prevents
 ringing while repeatedly hovering or holding the same item. Matching tooltips
 show a green craving confirmation and the duration multiplier; Raw omits the
-multiplier.
+duration multiplier but displays its XP multiplier. T4 foods that grant a
+levelable buff also show that it becomes level II.
 
 Install `mods/cravings-compat-1.20.1-1.0.0.jar` and the updated lunch basket
 overlay on **both server and clients**, including the server/client
@@ -708,6 +712,7 @@ Rebuild the identical server/client JARs and synchronize singleplayer scripts:
 
 ```sh
 python3 tools/lunch-basket-compat/build.py
+python3 tools/food-catalog/build.py
 python3 tools/cravings-compat/build.py
 python3 -m unittest discover -s tests -p 'test_cravings_compat.py'
 ```

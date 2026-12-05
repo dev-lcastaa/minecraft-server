@@ -21,6 +21,14 @@ function cravingMatchingKey(stack, craving) {
   return Ingredient.of('#cravings:' + craving.toLowerCase()).test(stack) ? craving + ':' + stack.id : ''
 }
 
+function cravingRewardMultiplier(stack) {
+  var multipliers = [0.5, 1, 2, 3]
+  for (var i = 0; i < multipliers.length; i++) {
+    if (Ingredient.of('#cravings:reward_tier_' + (i + 1)).test(stack)) return multipliers[i]
+  }
+  throw new Error('Cravings feedback: matching food has no reward tier: ' + stack.id)
+}
+
 function cravingNotify(key) {
   if (key && cravingFeedbackTick - cravingLastChime >= 40) {
     Client.player.playSound(cravingChime, 1, 1)
@@ -60,10 +68,14 @@ ItemEvents.tooltip(event => {
     }
     if (!key) return
     lines.add(Text.translate('serverfixes.craving.matches', Text.translate('serverfixes.craving.' + craving.toLowerCase())).green())
-    if (craving !== 'Raw') {
-      var multiplier = Ingredient.of('#cravings:big_meal').test(stack) ? 2 :
-        Ingredient.of('#cravings:simple_food').test(stack) ? 0.5 : 1
+    var multiplier = cravingRewardMultiplier(stack)
+    if (craving === 'Raw') {
+      lines.add(Text.translate('serverfixes.craving.xp', String(multiplier)).gray())
+    } else {
       lines.add(Text.translate('serverfixes.craving.duration', String(multiplier)).gray())
+      if (multiplier === 3 && craving !== 'Fishy' && craving !== 'Fancy') {
+        lines.add(Text.translate('serverfixes.craving.level_two').gray())
+      }
     }
   })
 })

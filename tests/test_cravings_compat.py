@@ -38,6 +38,23 @@ class CravingsCompatTest(unittest.TestCase):
             path = Path("kubejs") / name
             self.assertEqual((ROOT / "server-config" / path).read_bytes(),
                              (ROOT / "client-config" / path).read_bytes())
+        tier_file = Path("kubejs/config/craving_reward_tiers.json")
+        self.assertEqual((ROOT / "server-config" / tier_file).read_bytes(),
+                         (ROOT / "client-config" / tier_file).read_bytes())
+
+    def test_reward_tier_map_follows_reviewed_catalog_tiers(self):
+        tiers = json.loads((ROOT / "server-config/kubejs/config/craving_reward_tiers.json").read_text())
+        catalog = json.loads((ROOT / "tools/food-catalog/catalog.json").read_text())
+        reviewed = json.loads((ROOT / "tools/food-catalog/reviewed_tiers.json").read_text())
+        for item in catalog["items"]:
+            if item["tier"] in {"tier_1", "tier_2", "tier_3", "tier_4"}:
+                self.assertEqual(tiers[item["id"]], item["tier"], item["id"])
+        for item_id, tier in reviewed.items():
+            if tier in {"tier_1", "tier_2", "tier_3", "tier_4"}:
+                self.assertEqual(tiers[item_id], tier, item_id)
+        self.assertEqual(tiers["kubejs:butter_chicken"], "tier_4")
+        self.assertEqual(tiers["kubejs:chicken_alfredo"], "tier_4")
+        self.assertEqual(tiers["skillet_compat:bbq_ribs_serving"], "tier_4")
 
     def test_registry_coverage_tiers_and_feedback(self):
         node = shutil.which("node")
@@ -98,7 +115,8 @@ class CravingsCompatTest(unittest.TestCase):
         script = """
 const assert = require('node:assert/strict'), fs = require('node:fs'), vm = require('node:vm');
 const input = JSON.parse(fs.readFileSync(0, 'utf8'));
-const context = {Java: {loadClass: () => ({})}, ServerEvents: {tags: () => {}, loaded: () => {}},
+const context = {JsonIO: {read: () => new Map(Object.entries(input.rewardTiers))},
+  Java: {loadClass: () => ({})}, ServerEvents: {tags: () => {}, loaded: () => {}},
   Ingredient: {of: () => ({test: () => true})}, global: {lunchBasketPlaceableFood: () => false}};
 vm.createContext(context);
 vm.runInContext(fs.readFileSync('server-config/kubejs/server_scripts/craving_foods.js', 'utf8'), context);
@@ -143,6 +161,7 @@ for (const section of Object.values(input.config)) {
 """
         result = subprocess.run([node, "-e", script], cwd=ROOT, capture_output=True, text=True,
                                 input=json.dumps({"raw": raw_ids, "config": config, "butcher": butcher_cuts,
+                                               "rewardTiers": json.loads((ROOT / "server-config/kubejs/config/craving_reward_tiers.json").read_text()),
                                                "tags": {k: sorted(v) for k, v in raw_tags.items()}}))
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
 
@@ -158,7 +177,7 @@ for (const section of Object.values(input.config)) {
             cwd=ROOT, capture_output=True, text=True,
         )
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
-        self.assertIn("Cravings installed-bytecode and duration tests passed", result.stdout)
+        self.assertIn("Cravings installed-bytecode and reward tests passed", result.stdout)
 
 
 if __name__ == "__main__":

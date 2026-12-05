@@ -50,6 +50,15 @@ public final class FoodStacks {
         } catch (IOException error) {
             throw new IllegalStateException("Cannot read food rebalance data", error);
         }
+        // Raw ingredients (produce, dough, raw meat and fish) keep their normal stack size.
+        var ingredients = FoodStacks.class.getResourceAsStream("/stackable_ingredients.json");
+        if (ingredients == null) throw new IllegalStateException("Missing stackable ingredient data");
+        try (var reader = new InputStreamReader(ingredients, StandardCharsets.UTF_8)) {
+            for (JsonElement id : new Gson().fromJson(reader, com.google.gson.JsonArray.class))
+                result.remove(id.getAsString());
+        } catch (IOException error) {
+            throw new IllegalStateException("Cannot read stackable ingredient data", error);
+        }
         limits = Map.copyOf(result);
         return limits;
     }

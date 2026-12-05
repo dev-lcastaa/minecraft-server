@@ -4,18 +4,24 @@
     "fluid": "minecraft:water"
   },
   "brewingtime": 200,
-  "experience": 0,
+  "experience": 0.35,
   "ingredients": [
     {
       "item": "minecraft:honey_bottle"
     },
     {
       "item": "minecraft:sweet_berries"
+    },
+    {
+      "item": "festive_delight:cinnamon_powder"
+    },
+    {
+      "item": "festive_delight:cinnamon_powder"
     }
   ],
   "result": {
     "count": 1000,
-    "fluid": "kubejs:juice_festive_delight_tea_craft_stage_1"
+    "fluid": "kubejs:juice_festive_delight_tea_craft_ready"
   },
   "type": "farmersrespite:brewing"
 }

@@ -1,5 +1,7 @@
 {
   "block.skillet_compat.bbq_ribs_feast": "BBQ Ribs Feast",
   "container.skillet_compat.skillet": "Skillet",
-  "item.skillet_compat.bbq_ribs_serving": "BBQ Ribs"
+  "item.skillet_compat.bbq_ribs_serving": "BBQ Ribs",
+  "item.skillet_compat.ultimate_cookbook": "Ultimate Cookbook",
+  "item.skillet_compat.ultimate_cookbook.needs_emi": "The Ultimate Cookbook needs EMI installed."
 }
