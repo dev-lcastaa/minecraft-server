@@ -68,7 +68,8 @@ def build():
     for script in ("startup_scripts/bulk_storage.js", "server_scripts/storage_drinks.js"):
         relative = Path("kubejs") / script
         shutil.copyfile(ROOT / "server-config" / relative, ROOT / "client-config" / relative)
-    for name in ("supplementaries-common.toml", "easymagic-server.toml"):
+    for name in ("supplementaries-common.toml", "easymagic-server.toml",
+                 "mbackrooms/Mbackrooms-Config-Common.toml"):
         shutil.copyfile(ROOT / "server-config/config" / name, ROOT / "client-config/config" / name)
     print(f"Built and mirrored {JAR_NAME}, storage scripts and configs")
 

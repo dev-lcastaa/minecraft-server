@@ -1398,7 +1398,7 @@ redeploy. Other mod configs stay persistent in the volume.
 | `quark-common.toml` | `Villagers Use Simple Harvest = false` | Leave villager farming to Smarter Farmers; player harvesting stays enabled |
 | `thirst/item_settings.toml` | 140 explicit drink IDs and 176 food IDs | Add verified drinks, soups, cups, fruit, and moist foods from the installed pack |
 | `thirst/common.toml`, `thirst/keyword.toml` | Preserve current balance; keyword matching off | Match client gameplay settings without matching decorative food-display items |
-| `mbackrooms/Mbackrooms-Config-Common.toml` | `partialLootKeeping = false` | Backrooms otherwise saves about 30% of inventory even outside its dimensions |
+| `mbackrooms/Mbackrooms-Config-Common.toml` | `partialLootKeeping = false`, `setSpawpointWhenEnteringBackrooms = false` | Disable random retention outside the Backrooms and preserve bed spawns on entry |
 | `chunky/config.json` | `updateInterval = 60` | Pregeneration progress logs once a minute instead of every second |
 | `amc.json` | 36 Alex's Mobs spawn weights lowered (e.g. gazelle 40→20, elephant 30→15, tiger 30→21, kangaroo 25→12); all other settings are the live server's values | AM animals outweighed vanilla animals in savanna, jungle, cherry grove, swamp, beach, and ocean pools; works with the `modpack-fixes` spawn-balance modifiers. The full file is synced, so make AM config edits here, not in the volume |
 
@@ -1503,6 +1503,32 @@ keep a random subset of inventory on respawn. Backrooms' loot-retention feature 
 entirely, not merely set to a zero random percentage (tagged items could otherwise
 still be retained). Test main inventory, armor, offhand, and Better Inventory
 storage after respawning; modded storage is not covered by the gamerule alone.
+
+**Backrooms deaths are exempt from item and XP loss.** The
+[`pack-overhaul compatibility hooks`](./tools/pack-overhaul-compat/coremods/backrooms_death.js)
+preserve main inventory, armor, offhand, Better Inventory storage, XP level,
+total XP and progress within the current level for deaths in any `mbackrooms`
+dimension. The normal death screen remains; respawning uses the saved bed or
+respawn anchor, with vanilla's Overworld spawn fallback when it is unavailable.
+Quark's death-totem handling is skipped for these deaths, including updates to
+the previous totem's recovery record. The world gamerule is not changed, and
+deaths in other dimensions keep their existing penalties and recovery totems.
+
+The hooks also stop all four native Backrooms teleporter paths from replacing
+the player's spawn; two paths ignored the mod's spawn-setting config. If an
+existing save already has a Backrooms spawn, a Backrooms death clears that
+obsolete spawn and uses the Overworld fallback, with a server warning. A bed
+spawn overwritten before this fix cannot be reconstructed: sleep in your bed
+again to restore it.
+
+Rebuild with `python3 tools/pack-overhaul-compat/build.py`, then validate with
+`python3 -m unittest tests.test_pack_overhaul_compat`. Install the matching
+pack-overhaul JAR and Backrooms config and restart. Multiplayer needs the
+server update; local client installation alone enables this in singleplayer.
+In-game, test a Backrooms death with armor, offhand, extra inventory slots and
+partial XP progress, then an ordinary Overworld death to confirm unchanged
+penalties. Review these bytecode hooks before updating Backrooms, Better
+Inventory, Quark or Minecraft.
 
 Before a rollout, gracefully stop the server and back up the volume. Rebuild and
 redeploy to include these files in the image. For a live config-only rollout,

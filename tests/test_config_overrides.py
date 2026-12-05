@@ -352,6 +352,7 @@ class ConfigOverridesTest(unittest.TestCase):
     def test_death_retention_and_existing_overrides(self):
         backrooms = load(SERVER, "mbackrooms/Mbackrooms-Config-Common.toml")
         self.assertFalse(backrooms["Loot Settings"]["partialLootKeeping"])
+        self.assertFalse(backrooms["General Settings"]["setSpawpointWhenEnteringBackrooms"])
         backport = load(SERVER, "vanillabackport-common.toml")
         self.assertFalse(backport["Mounts of Mayhem"]["has_zombie_horses"])
         with (SERVER / "chunky/config.json").open() as stream:

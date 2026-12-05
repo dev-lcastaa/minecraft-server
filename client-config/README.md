@@ -96,8 +96,14 @@ SHA-256: `230af45e645ebe36f621d0b4362afed6ad0faf940129f4363aaba8058f245576`
   (one third of vanilla speed). Clients must also install
   `betterdays-1.20.1-3.3.4.5-FORGE.jar` from
   https://modrinth.com/mod/betterdays so the sun moves smoothly.
-- Backrooms: disable its 30% partial-loot retention. The server still determines
-  multiplayer death drops. This also applies to a local singleplayer world.
+- Backrooms: deaths keep all inventory, Better Inventory storage and exact XP,
+  with the normal death screen followed by bed/anchor respawn. If the spawn is
+  unavailable, use the normal Overworld spawn fallback. The pack-overhaul
+  compatibility JAR prevents Backrooms teleporters from replacing your spawn
+  and skips Quark death-totem handling for these deaths. Deaths outside the
+  Backrooms remain unchanged; its random 30% partial-loot retention stays off.
+  Restart Minecraft after installing the JAR and config. Multiplayer requires
+  the corresponding server update; the client alone changes only singleplayer.
 - Vanilla Backport: preserve disabled natural zombie horses to avoid duplicating
   Zombie Horse Spawn.
 

@@ -175,8 +175,157 @@ loaded();
                          (ROOT / "client-config/mods" / JAR_NAME).read_bytes())
         with ZipFile(ROOT / "mods" / JAR_NAME) as jar:
             self.assertIn("serverfixes/overhaul/Compat.class", jar.namelist())
+            self.assertIn("serverfixes/overhaul/BackroomsDeath.class", jar.namelist())
+            for relative in ("META-INF/coremods.json", "coremods/backrooms_death.js"):
+                self.assertEqual(jar.read(relative), (SOURCE / relative).read_bytes())
             self.assertEqual(json.loads(jar.read("pack.mcmeta"))["pack"]["pack_format"], 15)
         for relative in ("kubejs/startup_scripts/bulk_storage.js", "kubejs/server_scripts/storage_drinks.js",
-                         "config/easymagic-server.toml", "config/supplementaries-common.toml"):
+                         "config/easymagic-server.toml", "config/supplementaries-common.toml",
+                         "config/mbackrooms/Mbackrooms-Config-Common.toml"):
             self.assertEqual((ROOT / "server-config" / relative).read_bytes(),
                              (ROOT / "client-config" / relative).read_bytes())
+
+    def test_backrooms_death_preserves_inventory_extra_slots_and_exact_xp(self):
+        spec = importlib.util.spec_from_file_location("overhaul_build", SOURCE / "build.py")
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        cp = module.classpath()
+        self.assertIsNotNone(cp, "Forge SRG libraries required")
+        stubs = {
+            "net.minecraft.resources.ResourceLocation":
+                'public record ResourceLocation(String namespace, String path) { '
+                'public String m_135827_() {return namespace;} }',
+            "net.minecraft.resources.ResourceKey":
+                'public record ResourceKey<T>(ResourceLocation id) { public ResourceLocation m_135782_() {return id;} }',
+            "net.minecraft.core.BlockPos": 'public record BlockPos(int x,int y,int z) {}',
+            "net.minecraft.world.level.GameRules":
+                'public class GameRules { public static class BooleanValue {} public static class Key<T> {} '
+                'public static final Key<BooleanValue> f_46133_=new Key<>(), OTHER=new Key<>(); '
+                'public boolean keep,other; public boolean m_46207_(Key<BooleanValue> key) {return key==f_46133_?keep:other;} }',
+            "net.minecraft.world.level.Level":
+                'public class Level { public static final net.minecraft.resources.ResourceKey<Level> f_46428_='
+                'new net.minecraft.resources.ResourceKey<>(new net.minecraft.resources.ResourceLocation("minecraft","overworld")); '
+                'public final net.minecraft.resources.ResourceKey<Level> dimension; public final GameRules rules; '
+                'public Level(net.minecraft.resources.ResourceKey<Level> d,GameRules r) {dimension=d;rules=r;} '
+                'public net.minecraft.resources.ResourceKey<Level> m_46472_() {return dimension;} '
+                'public GameRules m_46469_() {return rules;} }',
+            "net.minecraft.world.entity.Entity":
+                'public class Entity { public net.minecraft.world.level.Level level; '
+                'public net.minecraft.world.level.Level m_9236_() {return level;} }',
+            "net.minecraft.world.entity.LivingEntity":
+                'public class LivingEntity extends Entity { protected void m_5907_() {} }',
+            "net.minecraft.world.item.ItemStack":
+                'public record ItemStack(String id,int count,String nbt) { '
+                'public static final ItemStack f_41583_=new ItemStack("air",0,""); }',
+            "net.minecraft.nbt.CompoundTag":
+                'public class CompoundTag { public Object value; public CompoundTag(Object v) {value=v;} }',
+            "net.minecraft.world.entity.player.Inventory":
+                'public class Inventory { public net.minecraft.world.item.ItemStack[] items=new net.minecraft.world.item.ItemStack[41]; '
+                'public int dropped; public void m_36071_() {for(var item:items) if(item!=null) dropped++; '
+                'java.util.Arrays.fill(items,null);} public void m_36006_(Inventory old) {items=old.items.clone();} }',
+            "net.minecraft.world.entity.player.Player":
+                'public class Player extends net.minecraft.world.entity.LivingEntity '
+                'implements dev.fallingcloud.betterinventory.inv.LoadoutHolder { '
+                'public Inventory f_36093_=new Inventory(); public int f_36078_,f_36079_,score; public float f_36080_; '
+                'public boolean creative; public dev.fallingcloud.betterinventory.inv.PlayerLoadout loadout; '
+                'public Inventory m_150109_() {return f_36093_;} public boolean m_5833_() {return creative;} '
+                'public void m_36345_() {} public int m_36344_() {return score;} public void m_36397_(int s) {score=s;} '
+                'public void betterinventory$setLoadout(dev.fallingcloud.betterinventory.inv.PlayerLoadout l) {loadout=l;} '
+                'public void m_5907_() {} public int m_213860_() {return -1;} }',
+            "net.minecraft.server.level.ServerPlayer":
+                'public class ServerPlayer extends net.minecraft.world.entity.player.Player { '
+                'public net.minecraft.resources.ResourceKey<net.minecraft.world.level.Level> spawnDimension; '
+                'public net.minecraft.core.BlockPos spawn; public int spawnChanges; '
+                'public net.minecraft.resources.ResourceKey<net.minecraft.world.level.Level> m_8963_() {return spawnDimension;} '
+                'public void m_9158_(net.minecraft.resources.ResourceKey<net.minecraft.world.level.Level> d,'
+                'net.minecraft.core.BlockPos p,float a,boolean forced,boolean notify) {spawnDimension=d;spawn=p;spawnChanges++;} '
+                'public void m_9015_(ServerPlayer old,boolean alive) {} }',
+            "dev.fallingcloud.betterinventory.inv.LoadoutHolder":
+                'public interface LoadoutHolder {void betterinventory$setLoadout(PlayerLoadout loadout);}',
+            "dev.fallingcloud.betterinventory.inv.handler.ItemStackHandler":
+                'public class ItemStackHandler { public net.minecraft.world.item.ItemStack[] items=new net.minecraft.world.item.ItemStack[4]; '
+                'public void setStackInSlot(int slot,net.minecraft.world.item.ItemStack stack) {items[slot]=stack;} }',
+            "dev.fallingcloud.betterinventory.inv.PlayerLoadout":
+                'public class PlayerLoadout { public net.minecraft.world.item.ItemStack[] gear=new net.minecraft.world.item.ItemStack[12]; '
+                'public dev.fallingcloud.betterinventory.inv.handler.ItemStackHandler offhandStore='
+                'new dev.fallingcloud.betterinventory.inv.handler.ItemStackHandler(); '
+                'public int activeOffhand,lockedTool; public boolean dirty; '
+                'public static PlayerLoadout existing(net.minecraft.world.entity.player.Player p) {return p.loadout;} '
+                'public static PlayerLoadout of(net.minecraft.world.entity.player.Player p) {return p.loadout;} '
+                'public net.minecraft.nbt.CompoundTag serializeNBT() {return new net.minecraft.nbt.CompoundTag(this);} '
+                'public void deserializeNBT(net.minecraft.nbt.CompoundTag tag) {var old=(PlayerLoadout)tag.value; '
+                'gear=old.gear.clone();offhandStore.items=old.offhandStore.items.clone();activeOffhand=old.activeOffhand;} }',
+            "dev.fallingcloud.betterinventory.logic.PlayerHooks":
+                'public class PlayerHooks {public static void onClone(net.minecraft.world.entity.player.Player old,'
+                'net.minecraft.world.entity.player.Player replacement,boolean death) {}}',
+        }
+        fixture = """
+import net.minecraft.resources.*;
+import net.minecraft.world.level.*;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.server.level.ServerPlayer;
+import dev.fallingcloud.betterinventory.inv.PlayerLoadout;
+import dev.fallingcloud.betterinventory.logic.PlayerHooks;
+import serverfixes.overhaul.BackroomsDeath;
+class BackroomsRetentionTest {
+  static void check(boolean value) {if(!value) throw new AssertionError();}
+  static ServerPlayer player(ResourceKey<Level> dimension,GameRules rules) {
+    var p=new ServerPlayer(); p.level=new Level(dimension,rules); p.spawnDimension=Level.f_46428_;
+    p.spawn=new net.minecraft.core.BlockPos(10,65,20);p.loadout=new PlayerLoadout();return p;
+  }
+  public static void main(String[] args) {
+    var rules=new GameRules();
+    for(String level:new String[]{"level_zero","level_one","level_two","level_pools","level_stairs"}) {
+      var dimension=new ResourceKey<Level>(new ResourceLocation("mbackrooms",level));
+      var old=player(dimension,rules);
+      for(int i=0;i<41;i++) old.f_36093_.items[i]=new ItemStack("slot"+i,64,"{custom:1}");
+      for(int i=0;i<12;i++) old.loadout.gear[i]=new ItemStack("gear"+i,1,"{enchanted:1}");
+      for(int i=0;i<4;i++) old.loadout.offhandStore.items[i]=new ItemStack("offhand"+i,1,"{custom:2}");
+      old.loadout.activeOffhand=2;
+      old.f_36078_=42;old.f_36079_=4547;old.f_36080_=0.625F;old.score=123;
+      old.m_5907_();check(old.f_36093_.dropped==0 && old.f_36093_.items[40]!=null);
+      check(old.m_213860_()==0);
+      var replacement=player(Level.f_46428_,rules);
+      replacement.m_9015_(old,false);
+      check(java.util.Arrays.equals(old.f_36093_.items,replacement.f_36093_.items));
+      check(replacement.f_36078_==42 && replacement.f_36079_==4547
+          && replacement.f_36080_==0.625F && replacement.score==123);
+      PlayerHooks.onClone(old,replacement,true);
+      check(java.util.Arrays.equals(old.loadout.gear,replacement.loadout.gear));
+      for(int i=0;i<4;i++) check(replacement.loadout.offhandStore.items[i].equals(
+          i==2?ItemStack.f_41583_:old.loadout.offhandStore.items[i]));
+      var bed=old.spawn;BackroomsDeath.prepareRespawn(old,false);
+      check(old.spawn==bed && old.spawnChanges==0);
+      old.spawnDimension=dimension;BackroomsDeath.prepareRespawn(old,true);
+      check(old.spawnChanges==0);
+      BackroomsDeath.prepareRespawn(old,false);
+      check(old.spawnDimension.equals(Level.f_46428_) && old.spawn==null && old.spawnChanges==1);
+      check(!rules.keep);
+    }
+    var outside=player(Level.f_46428_,rules);outside.f_36078_=42;
+    outside.f_36093_.items[0]=new ItemStack("diamond",1,"");
+    check(outside.m_213860_()==100);outside.m_5907_();check(outside.f_36093_.dropped==1);
+    var replacement=player(Level.f_46428_,rules);replacement.m_9015_(outside,false);
+    check(replacement.f_36078_==0 && replacement.f_36079_==0);
+    check(!BackroomsDeath.protectedPlayer(new net.minecraft.world.entity.player.Player()));
+    rules.keep=true;check(outside.m_213860_()==0);
+    check(BackroomsDeath.keepInventory(rules,GameRules.f_46133_,outside));
+    var protectedPlayer=player(new ResourceKey<>(new ResourceLocation("mbackrooms","level_zero")),rules);
+    check(!BackroomsDeath.keepInventory(rules,GameRules.OTHER,protectedPlayer));
+    System.out.println("Exact inventory, extra slots, XP and saved spawn retention passed");
+  }
+}
+"""
+        with tempfile.TemporaryDirectory(prefix="backrooms-death-test-") as temporary:
+            folder = Path(temporary)
+            for name, body in stubs.items():
+                path = folder / (name.replace(".", "/") + ".java")
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_text("package " + name.rsplit(".", 1)[0] + "; " + body)
+            (folder / "BackroomsRetentionTest.java").write_text(fixture)
+            jar_cp = str(ROOT / "mods" / JAR_NAME) + os.pathsep + cp
+            self.run_checked(["java", "-m", "jdk.compiler/com.sun.tools.javac.Main", "-source", "17", "-target", "17", "-proc:none",
+                              "-cp", jar_cp, "-d", str(folder), *map(str, folder.rglob("*.java"))])
+            self.run_checked(["java", "-cp", cp, str(ROOT / "tests/BackroomsDeathCoremodTest.java"),
+                              str(ROOT), str(folder)])
+            self.run_checked(["java", "-cp", str(folder) + os.pathsep + jar_cp, "BackroomsRetentionTest"])
