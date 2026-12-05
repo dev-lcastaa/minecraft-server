@@ -175,6 +175,16 @@ Ecliptic Seasons' clear-after-sleep. Better Days must be installed on clients
 together with the matching `config/betterdays-common.toml` from the client
 overlay. Restart the server after changing the config.
 
+**Phantoms follow the slower day.** Vanilla counts the phantom timer in real
+ticks, so it would trigger after about one slowed in-game day without sleep.
+The [`pack-overhaul compatibility hooks`](./tools/pack-overhaul-compat/coremods/phantom_rest.js)
+make the timer advance only when the dimension's day time advances. Phantoms can
+appear after about three in-game days without rest, as in vanilla. Fast-forwards
+and `/time` jumps never add extra time. When a sleep-skipped night reaches
+morning, Forge's sleep-finished event resets the timer for every player in that
+dimension, including players who stayed awake. If nobody sleeps, the timer keeps
+counting. With `doDaylightCycle` off, the timer does not advance.
+
 ### November 7, 2026 Enhanced Celestials compatibility fix
 
 Keep Enhanced Celestials 2 only; the original Enhanced Celestials cannot load

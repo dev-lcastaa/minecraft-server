@@ -5,7 +5,7 @@ license="MIT"
 modId="pack_overhaul_compat"
 version="1.0.0"
 displayName="Pack Overhaul Compatibility"
-description="Table-only enchanting diversity, native sack inventory interactions, and penalty-free Backrooms deaths."
+description="Table-only enchanting diversity, native sack inventory interactions, penalty-free Backrooms deaths, and phantom rest timing that counts skipped nights as sleep."
 [[dependencies.pack_overhaul_compat]]
 modId="minecraft"
 mandatory=true

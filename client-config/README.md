@@ -96,6 +96,10 @@ SHA-256: `230af45e645ebe36f621d0b4362afed6ad0faf940129f4363aaba8058f245576`
   (one third of vanilla speed). Clients must also install
   `betterdays-1.20.1-3.3.4.5-FORGE.jar` from
   https://modrinth.com/mod/betterdays so the sun moves smoothly.
+- Phantoms: the pack-overhaul compatibility JAR counts insomnia in in-game time
+  (phantoms after about three slowed days without rest). It also resets everyone
+  in the dimension when a sleep fast-forward reaches morning. Multiplayer only
+  needs it on the server. Install it locally for singleplayer.
 - Backrooms: deaths keep all inventory, Better Inventory storage and exact XP,
   with the normal death screen followed by bed/anchor respawn. If the spawn is
   unavailable, use the normal Overworld spawn fallback. The pack-overhaul

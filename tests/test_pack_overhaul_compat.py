@@ -176,7 +176,8 @@ loaded();
         with ZipFile(ROOT / "mods" / JAR_NAME) as jar:
             self.assertIn("serverfixes/overhaul/Compat.class", jar.namelist())
             self.assertIn("serverfixes/overhaul/BackroomsDeath.class", jar.namelist())
-            for relative in ("META-INF/coremods.json", "coremods/backrooms_death.js"):
+            self.assertIn("serverfixes/overhaul/PhantomRest.class", jar.namelist())
+            for relative in ("META-INF/coremods.json", "coremods/backrooms_death.js", "coremods/phantom_rest.js"):
                 self.assertEqual(jar.read(relative), (SOURCE / relative).read_bytes())
             self.assertEqual(json.loads(jar.read("pack.mcmeta"))["pack"]["pack_format"], 15)
         for relative in ("kubejs/startup_scripts/bulk_storage.js", "kubejs/server_scripts/storage_drinks.js",
@@ -329,3 +330,70 @@ class BackroomsRetentionTest {
             self.run_checked(["java", "-cp", cp, str(ROOT / "tests/BackroomsDeathCoremodTest.java"),
                               str(ROOT), str(folder)])
             self.run_checked(["java", "-cp", str(folder) + os.pathsep + jar_cp, "BackroomsRetentionTest"])
+
+    def test_phantom_rest_counts_day_time_and_resets_everyone_after_sleep(self):
+        spec = importlib.util.spec_from_file_location("overhaul_build", SOURCE / "build.py")
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        cp = module.classpath()
+        self.assertIsNotNone(cp, "Forge SRG libraries required")
+        self.run_checked(["java", "-cp", cp, str(ROOT / "tests/PhantomRestCoremodTest.java"), str(ROOT)])
+        stubs = {
+            "net.minecraft.resources.ResourceLocation": "public class ResourceLocation {}",
+            "net.minecraft.stats.Stat": "public class Stat<T> { public final T value; public Stat(T v) {value=v;} }",
+            "net.minecraft.stats.StatType":
+                "public class StatType<T> { public Stat<T> m_12902_(T value) {return new Stat<>(value);} }",
+            "net.minecraft.stats.Stats":
+                "public class Stats { public static final net.minecraft.resources.ResourceLocation f_12992_="
+                "new net.minecraft.resources.ResourceLocation(); public static final "
+                "StatType<net.minecraft.resources.ResourceLocation> f_12988_=new StatType<>(); }",
+            "net.minecraft.world.level.Level":
+                "public class Level { public long dayTime; public long m_46468_() {return dayTime;} }",
+            "net.minecraft.server.level.ServerLevel":
+                "public class ServerLevel extends net.minecraft.world.level.Level { "
+                "public java.util.List<ServerPlayer> players=new java.util.ArrayList<>(); "
+                "public java.util.List<ServerPlayer> m_6907_() {return players;} }",
+            "net.minecraft.world.entity.player.Player":
+                "public class Player { public int rest; "
+                "public void m_36220_(net.minecraft.resources.ResourceLocation s) {rest++;} "
+                "public void m_36222_(net.minecraft.resources.ResourceLocation s,int n) {rest+=n;} }",
+            "net.minecraft.server.level.ServerPlayer":
+                "public class ServerPlayer extends net.minecraft.world.entity.player.Player { "
+                "public net.minecraft.world.level.Level level; public net.minecraft.world.level.Level m_9236_() {return level;} "
+                "public void m_7166_(net.minecraft.stats.Stat<?> s) "
+                "{if(s.value==net.minecraft.stats.Stats.f_12992_) rest=0;} }",
+        }
+        fixture = """
+import net.minecraft.server.level.*;
+import net.minecraft.stats.Stats;
+import serverfixes.overhaul.PhantomRest;
+class PhantomRestBehaviorTest {
+  static void check(boolean value) {if(!value) throw new AssertionError();}
+  public static void main(String[] args) {
+    var level=new ServerLevel();var sleeper=new ServerPlayer();var awake=new ServerPlayer();
+    sleeper.level=level;awake.level=level;level.players.add(sleeper);level.players.add(awake);
+    for(int tick=0;tick<9;tick++) {
+      if(tick%3==0) level.dayTime++;
+      PhantomRest.tickAwake(awake,Stats.f_12992_);
+    }
+    check(awake.rest==2);
+    level.dayTime+=24000;PhantomRest.tickAwake(awake,Stats.f_12992_);check(awake.rest==3);
+    level.dayTime-=100;PhantomRest.tickAwake(awake,Stats.f_12992_);check(awake.rest==3);
+    sleeper.rest=50000;PhantomRest.sleepFinished(level);check(sleeper.rest==0 && awake.rest==0);
+    var client=new net.minecraft.world.entity.player.Player();PhantomRest.tickAwake(client,Stats.f_12992_);
+    check(client.rest==1);
+    System.out.println("Phantom rest timing and sleep reset passed");
+  }
+}
+"""
+        with tempfile.TemporaryDirectory(prefix="phantom-rest-test-") as temporary:
+            folder = Path(temporary)
+            for name, body in stubs.items():
+                path = folder / (name.replace(".", "/") + ".java")
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_text("package " + name.rsplit(".", 1)[0] + "; " + body)
+            (folder / "PhantomRestBehaviorTest.java").write_text(fixture)
+            jar = ROOT / "mods" / JAR_NAME
+            self.run_checked(["java", "-m", "jdk.compiler/com.sun.tools.javac.Main", "-source", "17", "-target", "17",
+                              "-proc:none", "-cp", str(jar), "-d", str(folder), *map(str, folder.rglob("*.java"))])
+            self.run_checked(["java", "-cp", str(folder) + os.pathsep + str(jar), "PhantomRestBehaviorTest"])
