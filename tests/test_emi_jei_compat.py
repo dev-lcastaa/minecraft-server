@@ -38,6 +38,50 @@ class EmiJeiCompatTest(unittest.TestCase):
         self.assertIn("jei-1.20.1-forge-15.74.0.234.jar", installed)
         self.assertIn("skillet-compat-1.20.1-1.0.0.jar", installed)
 
+    def test_long_effect_descriptions_scroll_inside_the_page(self):
+        import importlib.util
+        import re
+        import tempfile
+        spec = importlib.util.spec_from_file_location("emi_build", SOURCE / "build.py")
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        cp = os.pathsep.join([str(JAR), module.classpath()])
+        fixture = """
+class ScrollTest {
+  static void check(boolean value, String message) {if (!value) throw new AssertionError(message);}
+  public static void main(String[] args) throws Exception {
+    Class<?> info = Class.forName("clientfixes.emi.ScrollingEffectInfo");
+    var clamp = info.getDeclaredMethod("clamp", int.class, int.class);
+    var thumb = info.getDeclaredMethod("thumb", int.class, int.class, int.class);
+    var visible = info.getDeclaredField("VISIBLE");
+    clamp.setAccessible(true); thumb.setAccessible(true); visible.setAccessible(true);
+    int shown = visible.getInt(null), track = shown * 9;
+    check((int) clamp.invoke(null, -3, 36) == 0, "no scrolling above the first line");
+    check((int) clamp.invoke(null, 99, 36) == 36 - shown, "last page ends on the last line");
+    check((int) clamp.invoke(null, 5, shown) == 0, "short text never scrolls");
+    int[] top = (int[]) thumb.invoke(null, 0, 36, track), bottom = (int[]) thumb.invoke(null, 36 - shown, 36, track);
+    check(top[0] == 0 && top[1] >= 8 && top[1] < track, "thumb starts at the top and shows the visible share");
+    check(bottom[0] + bottom[1] == track, "thumb reaches the bottom at the end");
+  }
+}
+"""
+        with tempfile.TemporaryDirectory() as temporary:
+            path = Path(temporary) / "ScrollTest.java"
+            path.write_text(fixture)
+            result = subprocess.run(["java", "-cp", cp, str(path)], capture_output=True, text=True)
+            self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        plugin = (SOURCE / "src/clientfixes/emi/EffectInfoScrollPlugin.java").read_text()
+        self.assertIn("registry.removeRecipes", plugin)
+        self.assertIn("ScrollingEffectInfo::onMouseScrolled", plugin)
+        # EMIffect is a client-only download; check the reflected names against it when the local profile has it.
+        profile = Path.home() / ".local/share/ModrinthApp/profiles/Forge 1.20.1/mods"
+        emiffect = next(iter(sorted(profile.glob("emiffect-forge-*.jar"))), None)
+        if emiffect:
+            with ZipFile(emiffect) as jar:
+                names = set(jar.namelist())
+            for constant in re.findall(r'"(io\.github\.prismwork\.emiffect\.[\w.]+)"', plugin):
+                self.assertIn(constant.replace(".", "/") + ".class", names)
+
     def test_coremod_applies_to_installed_emi_and_jei(self):
         classpath = os.environ.get("EMI_JEI_TEST_CLASSPATH")
         if not classpath:

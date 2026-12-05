@@ -69,6 +69,8 @@ def build():
                 "assets/emi_jei_compat/lang/en_us.json",
                 "assets/emi_jei_compat/textures/gui/cookbook.png",
                 "clientfixes/emi/CookbookScreen.class",
+                "clientfixes/emi/EffectInfoScrollPlugin.class",
+                "clientfixes/emi/ScrollingEffectInfo.class",
             }
             missing = required - set(jar.namelist())
             if missing:

@@ -1,11 +1,8 @@
-import importlib.util
 import json
-import os
 from pathlib import Path
 import re
 import unittest
 from zipfile import ZipFile
-import zlib
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -13,40 +10,6 @@ PACK = ROOT / "server-config/new-world/datapacks/modpack-fixes"
 DATA = PACK / "data"
 TOTEM_SCRIPT = ROOT / "server-config/kubejs/startup_scripts/htn_extra_totems.js"
 
-
-
-def read_png_rgba(data):
-    """Decodes a non-interlaced 8-bit RGBA PNG into (width, height, rows of raw bytes)."""
-    position, chunks = 8, b""
-    while position < len(data):
-        length = int.from_bytes(data[position:position + 4], "big")
-        kind = data[position + 4:position + 8]
-        body = data[position + 8:position + 8 + length]
-        if kind == b"IHDR":
-            width, height = int.from_bytes(body[:4], "big"), int.from_bytes(body[4:8], "big")
-            assert body[8] == 8 and body[9] == 6 and body[12] == 0, "expected 8-bit RGBA"
-        elif kind == b"IDAT":
-            chunks += body
-        position += 12 + length
-    raw, stride, rows, previous = zlib.decompress(chunks), width * 4, [], bytes(width * 4)
-    for y in range(height):
-        kind, line = raw[y * (stride + 1)], bytearray(raw[y * (stride + 1) + 1:(y + 1) * (stride + 1)])
-        for x in range(stride):
-            left = line[x - 4] if x >= 4 else 0
-            up, corner = previous[x], previous[x - 4] if x >= 4 else 0
-            if kind == 1:
-                line[x] = (line[x] + left) & 255
-            elif kind == 2:
-                line[x] = (line[x] + up) & 255
-            elif kind == 3:
-                line[x] = (line[x] + (left + up) // 2) & 255
-            elif kind == 4:
-                estimate = left + up - corner
-                pa, pb, pc = abs(estimate - left), abs(estimate - up), abs(estimate - corner)
-                line[x] = (line[x] + (left if pa <= pb and pa <= pc else up if pb <= pc else corner)) & 255
-        rows.append(bytes(line))
-        previous = line
-    return width, height, rows
 
 def load(relative):
     return json.loads((DATA / relative).read_text())
@@ -172,63 +135,6 @@ class ModpackFixesTest(unittest.TestCase):
         for key in ("effect.kubejs.thirst.description", "effect.kubejs.thirst_nourishment.description",
                     "effect.alexscaves.irradiated.description", "effect.mynethersdelight.b_pungent.description"):
             self.assertIn(key, descriptions)
-
-    def test_effect_descriptions_fit_emiffect_page(self):
-        # EMIffect wraps descriptions at 110 px and grows its page 9 px per line, but EMI clips the
-        # page to the window, so anything past 12 lines hangs out of the panel.
-        spec = importlib.util.spec_from_file_location("season_build", ROOT / "tools/jade-season-compat/build.py")
-        module = importlib.util.module_from_spec(spec)
-        spec.loader.exec_module(module)
-        cp = module.classpath()
-        srg = next((Path(entry) for entry in (cp or "").split(os.pathsep) if entry.endswith("-srg.jar")), None)
-        extra = srg and srg.with_name(srg.name.replace("-srg.jar", "-extra.jar"))
-        if not extra or not extra.exists():
-            self.skipTest("Minecraft client extra jar not found")
-        with ZipFile(extra) as jar:
-            providers = json.loads(jar.read("assets/minecraft/font/include/default.json"))["providers"]
-            chars = next(p for p in providers if p["file"].endswith("font/ascii.png"))["chars"]
-            width, height, rows = read_png_rgba(jar.read("assets/minecraft/textures/font/ascii.png"))
-        cell = width // 16
-        advance = {" ": 4}
-        for row, line in enumerate(chars):
-            for column, char in enumerate(line):
-                if char == "\0" or char == " ":
-                    continue
-                columns = [x for x in range(cell) if any(rows[row * cell + y][(column * cell + x) * 4 + 3]
-                                                         for y in range(cell))]
-                advance[char] = (max(columns) + 1 if columns else 0) + 1
-
-        def lines(text):
-            count = 0
-            for paragraph in re.sub("\u00a7.", "", text).split("\n"):
-                current = 0
-                count += 1
-                for word in paragraph.split(" "):
-                    size = sum(advance.get(char, 6) for char in word)
-                    if current and current + 4 + size > 110:
-                        count += 1
-                        current = size
-                    else:
-                        current = current + 4 + size if current else size
-            return count
-
-        descriptions = {}
-        for jar_path in sorted([*(ROOT / "mods").glob("*.jar"), *(ROOT / "client-config/mods").glob("*.jar")]):
-            with ZipFile(jar_path) as jar:
-                for name in jar.namelist():
-                    if re.fullmatch(r"assets/[^/]+/lang/en_us\.json", name):
-                        try:
-                            entries = json.loads(jar.read(name).decode("utf-8-sig"))
-                        except ValueError:
-                            continue
-                        descriptions.update({key: value for key, value in entries.items()
-                                             if key.startswith("effect.") and key.endswith(".description")})
-        for path in (ROOT / "client-config/kubejs/assets").glob("*/lang/en_us.json"):
-            descriptions.update({key: value for key, value in json.loads(path.read_text()).items()
-                                 if key.startswith("effect.") and key.endswith(".description")})
-        self.assertIn("effect.the_bumblezone.wrath_of_the_hive.description", descriptions)
-        too_long = {key: lines(text) for key, text in descriptions.items() if lines(text) > 12}
-        self.assertEqual(too_long, {})
 
     def test_spawn_balance_modifiers(self):
         modifiers = sorted((DATA / "serverfixes/forge/biome_modifier/spawn_balance").rglob("*.json"))
