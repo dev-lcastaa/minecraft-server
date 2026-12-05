@@ -116,7 +116,9 @@ SHA-256: `230af45e645ebe36f621d0b4362afed6ad0faf940129f4363aaba8058f245576`
   drinks warm you by 5 (`modpack-fixes` datapack, server only).
 - Effect descriptions: `kubejs/assets/<mod>/lang/en_us.json` adds
   `effect.<mod>.<id>.description` text for the 101 effects that had none. EMIffect
-  shows it in EMI's status effect info. Client only.
+  shows it in EMI's status effect info. Bumblezone's four longest descriptions
+  are rewritten shorter there too, so every description fits in 12 lines and no
+  text spills out of EMI's panel. Client only.
 - Backrooms: deaths keep all inventory, Better Inventory storage and exact XP,
   with the normal death screen followed by bed/anchor respawn. If the spawn is
   unavailable, use the normal Overworld spawn fallback. The pack-overhaul

@@ -1,0 +1,6 @@
+{
+  "effect.the_bumblezone.wrath_of_the_hive.description": "Nearby Bumblezone bees grow stronger and attack you, and nearby Brood Blocks spawn bees faster.\n\nGained by hurting bees, breaking Brood or Honey Blocks, or taking honey without Protection of the Hive.",
+  "effect.the_bumblezone.protection_of_the_hive.description": "Calms bees angry at you and makes them attack whoever hits you. Blocks Wrath of the Hive once, then ends.\n\nSometimes gained by feeding bees or Brood Blocks honey foods.",
+  "effect.the_bumblezone.paralyzed.description": "Freezes the mob in place and stops its AI. Some mobs, like Witches, can still act.\n\nGained from Neurotoxins weapons, many Bee Stinger hits, or rarely Bee Soup.",
+  "effect.the_bumblezone.beenergized.description": "Flying mobs fly faster, and the Bumblebee Chestplate flies longer.\n\nGained from Bee Bread, Bee Soup, Royal Jelly, or Luminescence Wax after Essence of the Bees."
+}
