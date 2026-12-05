@@ -1,0 +1,127 @@
+[
+ {
+  "items": [
+   "cold_sweat:boiler"
+  ],
+  "text": "A thermal source block fueled with burnable items that warms the area around it. Placing a smokestack on top spreads the heat over a larger area."
+ },
+ {
+  "items": [
+   "cold_sweat:hearth"
+  ],
+  "text": "A thermal source block that heats or cools the surrounding area, depending on the fuel it is given. Keeps nearby players comfortable."
+ },
+ {
+  "items": [
+   "cold_sweat:icebox"
+  ],
+  "text": "A thermal source block fueled with cooling items that chills the area around it. Placing a smokestack on top spreads the cooling over a larger area."
+ },
+ {
+  "items": [
+   "cold_sweat:smokestack"
+  ],
+  "text": "Place on top of a boiler or icebox to carry its heating or cooling effect over a larger area."
+ },
+ {
+  "items": [
+   "cold_sweat:sewing_table"
+  ],
+  "text": "Used to insulate armor. Place armor and insulating material such as hoglin hide, goat fur or chameleon molt in it to add temperature protection."
+ },
+ {
+  "items": [
+   "cold_sweat:thermolith"
+  ],
+  "text": "Detects the temperature of its surroundings and outputs a redstone signal depending on it."
+ },
+ {
+  "items": [
+   "cold_sweat:thermometer"
+  ],
+  "text": "Item that shows the temperature of your surroundings."
+ },
+ {
+  "items": [
+   "cold_sweat:waterskin",
+   "cold_sweat:filled_waterskin"
+  ],
+  "text": "A waterskin carries water. Right-click water to fill it and drink it to cool down; it also hydrates."
+ },
+ {
+  "items": [
+   "cold_sweat:soulspring_lamp"
+  ],
+  "text": "A lamp fueled with soul-based fuel such as soul sprouts. Carry it in your inventory to help keep your body temperature comfortable."
+ },
+ {
+  "items": [
+   "cold_sweat:soul_sprout"
+  ],
+  "text": "A soul sprout, a plant used as fuel for the soulspring lamp."
+ },
+ {
+  "items": [
+   "cold_sweat:slush_bucket"
+  ],
+  "text": "A bucket of slush, a cold material that can be placed in the world."
+ },
+ {
+  "items": [
+   "cold_sweat:insulated_minecart",
+   "cold_sweat:minecart_insulation"
+  ],
+  "text": "A minecart that keeps riders at a comfortable temperature, and the insulation material used to make it."
+ },
+ {
+  "items": [
+   "cold_sweat:chameleon_spawn_egg"
+  ],
+  "text": "Spawns a chameleon."
+ },
+ {
+  "items": [
+   "cold_sweat:chameleon_molt"
+  ],
+  "text": "Shed skin dropped by chameleons, used for insulating armor at the sewing table."
+ },
+ {
+  "items": [
+   "cold_sweat:chameleon_helmet",
+   "cold_sweat:chameleon_chestplate",
+   "cold_sweat:chameleon_leggings",
+   "cold_sweat:chameleon_boots"
+  ],
+  "text": "Chameleon armor, which gives some protection against temperature extremes."
+ },
+ {
+  "items": [
+   "cold_sweat:goat_fur"
+  ],
+  "text": "Fur dropped by goats, used for insulating armor and crafting goat fur armor."
+ },
+ {
+  "items": [
+   "cold_sweat:goat_fur_helmet",
+   "cold_sweat:goat_fur_chestplate",
+   "cold_sweat:goat_fur_leggings",
+   "cold_sweat:goat_fur_boots"
+  ],
+  "text": "Goat fur armor, which provides cold resistance."
+ },
+ {
+  "items": [
+   "cold_sweat:hoglin_hide"
+  ],
+  "text": "Hide dropped by hoglins, used for crafting hoglin armor and insulating armor."
+ },
+ {
+  "items": [
+   "cold_sweat:hoglin_helmet",
+   "cold_sweat:hoglin_chestplate",
+   "cold_sweat:hoglin_leggings",
+   "cold_sweat:hoglin_boots"
+  ],
+  "text": "Hoglin armor, which gives heat protection."
+ }
+]

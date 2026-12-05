@@ -1,0 +1,2051 @@
+[
+ {
+  "items": [
+   "scp_ultimate:aditem_1",
+   "scp_ultimate:aditem_2"
+  ],
+  "text": "Small collectible items from the SCP Ultimate mod, used as ingredients or curiosities themed on SCP Foundation lore."
+ },
+ {
+  "items": [
+   "scp_ultimate:alarm_1"
+  ],
+  "text": "A Foundation-style alarm block. Place it and power it with redstone to sound a facility alarm."
+ },
+ {
+  "items": [
+   "scp_ultimate:ammo_1"
+  ],
+  "text": "5.7x28mm ammunition. Used as ammo for the FN P90 submachine gun."
+ },
+ {
+  "items": [
+   "scp_ultimate:armored_heavy_sliding_door_double_new_1",
+   "scp_ultimate:armored_heavy_sliding_door_double_new_2",
+   "scp_ultimate:armored_heavy_sliding_door_double_new_3",
+   "scp_ultimate:armored_heavy_sliding_door_double_new_4"
+  ],
+  "text": "Large armored double-wide sliding doors in four visual styles. They slide open when powered or opened by a keycard reader or remote control panel."
+ },
+ {
+  "items": [
+   "scp_ultimate:armored_sliding_door_double_item",
+   "scp_ultimate:armored_sliding_door_new_1",
+   "scp_ultimate:armored_sliding_door_new_2",
+   "scp_ultimate:armored_sliding_door_new_3",
+   "scp_ultimate:armored_sliding_door_new_4",
+   "scp_ultimate:armored_sliding_door_item"
+  ],
+  "text": "Armored sliding doors of the containment-facility style, single and double widths in several designs. They slide open with redstone, keycard readers or remote door control panels."
+ },
+ {
+  "items": [
+   "scp_ultimate:barbed_wire"
+  ],
+  "text": "Barbed wire fence decoration that damages and slows entities that touch it. Useful for perimeter defence."
+ },
+ {
+  "items": [
+   "scp_ultimate:bed_1"
+  ],
+  "text": "A plain iron-framed bed. Sleep in it to pass the night and set your spawn point."
+ },
+ {
+  "items": [
+   "scp_ultimate:bench_1"
+  ],
+  "text": "A decorative bench. Right-click to sit on it."
+ },
+ {
+  "items": [
+   "scp_ultimate:blood_block"
+  ],
+  "text": "A decorative block of blood-stained texture for horror and containment-breach builds."
+ },
+ {
+  "items": [
+   "scp_ultimate:board"
+  ],
+  "text": "A decorative board or notice-board block for offices and facility builds."
+ },
+ {
+  "items": [
+   "scp_ultimate:bricks_1",
+   "scp_ultimate:bricks_slab",
+   "scp_ultimate:bricks_stairs"
+  ],
+  "text": "White brick building blocks with matching slab and stair variants, used for clean facility interiors."
+ },
+ {
+  "items": [
+   "scp_ultimate:building_ceiling_block",
+   "scp_ultimate:building_ceiling_block_2",
+   "scp_ultimate:building_ceiling_block_3"
+  ],
+  "text": "Building ceiling tiles as a full block, stairs and slab. Decorative blocks for facility ceilings."
+ },
+ {
+  "items": [
+   "scp_ultimate:cabinet_1",
+   "scp_ultimate:cabinet_2"
+  ],
+  "text": "Office cabinets in full and half-height versions. Right-click to open and store items."
+ },
+ {
+  "items": [
+   "scp_ultimate:cafeteria_table"
+  ],
+  "text": "A decorative cafeteria table for facility mess halls."
+ },
+ {
+  "items": [
+   "scp_ultimate:camera"
+  ],
+  "text": "A security camera. Place on a wall or ceiling as decoration or surveillance props."
+ },
+ {
+  "items": [
+   "scp_ultimate:class_d_spawn_egg"
+  ],
+  "text": "Spawns a Class D Personnel, the expendable orange-jumpsuit test subjects of the SCP Foundation."
+ },
+ {
+  "items": [
+   "scp_ultimate:class_d_uniform_armor_boots",
+   "scp_ultimate:class_d_uniform_armor_chestplate",
+   "scp_ultimate:class_d_uniform_armor_leggings"
+  ],
+  "text": "Class D uniform armor pieces: boots, shirt and pants. Craftable cosmetic-style armor with light protection."
+ },
+ {
+  "items": [
+   "scp_ultimate:coffee_machine"
+  ],
+  "text": "A coffee machine. Right-click to use it and make coffee."
+ },
+ {
+  "items": [
+   "scp_ultimate:comp_1",
+   "scp_ultimate:comp_2"
+  ],
+  "text": "Decorative office computer, in off and on versions. Right-click to switch between them."
+ },
+ {
+  "items": [
+   "scp_ultimate:concrete_wall",
+   "scp_ultimate:concrete_wall_buttom",
+   "scp_ultimate:concrete_wall_buttom_pipes",
+   "scp_ultimate:concrete_wall_pipes_2",
+   "scp_ultimate:concrete_wall_slab",
+   "scp_ultimate:concrete_wall_stairs",
+   "scp_ultimate:concrete_wall_stripe",
+   "scp_ultimate:concrete_wall_stripe_2",
+   "scp_ultimate:concrete_wall_top",
+   "scp_ultimate:concrete_wall_top_pipes"
+  ],
+  "text": "Concrete wall building blocks for facility interiors, in plain, striped, pipe-patterned, top and bottom trim, slab and stair shapes."
+ },
+ {
+  "items": [
+   "scp_ultimate:concrete_wall_zone_1_wall_1",
+   "scp_ultimate:concrete_wall_zone_1_wall_2",
+   "scp_ultimate:concrete_wall_zone_1_wall_3",
+   "scp_ultimate:concrete_wall_zone_1_wall_4",
+   "scp_ultimate:concrete_wall_zone_2_wall_1",
+   "scp_ultimate:concrete_wall_zone_2_wall_2",
+   "scp_ultimate:concrete_wall_zone_2_wall_3",
+   "scp_ultimate:concrete_wall_zone_2_wall_4",
+   "scp_ultimate:concrete_wall_zone_3_wall_1",
+   "scp_ultimate:concrete_wall_zone_3_wall_2",
+   "scp_ultimate:concrete_wall_zone_3_wall_3",
+   "scp_ultimate:concrete_wall_zone_3_wall_4",
+   "scp_ultimate:concrete_wall_zone_4_wall_1",
+   "scp_ultimate:concrete_wall_zone_4_wall_2",
+   "scp_ultimate:concrete_wall_zone_4_wall_3",
+   "scp_ultimate:concrete_wall_zone_4_wall_4"
+  ],
+  "text": "Concrete wall blocks marked with coloured containment zone stripes (orange, blue, red and green), each in several wall types. Decorative facility building blocks."
+ },
+ {
+  "items": [
+   "scp_ultimate:couch_1"
+  ],
+  "text": "A decorative couch. Right-click to sit."
+ },
+ {
+  "items": [
+   "scp_ultimate:cup"
+  ],
+  "text": "An empty cup used with the coffee machine and for holding drinks."
+ },
+ {
+  "items": [
+   "scp_ultimate:drainage"
+  ],
+  "text": "A decorative floor drain block for facility and sewer builds."
+ },
+ {
+  "items": [
+   "scp_ultimate:drink_1",
+   "scp_ultimate:drink_2",
+   "scp_ultimate:drink_3",
+   "scp_ultimate:drink_4",
+   "scp_ultimate:drink_5",
+   "scp_ultimate:drink_6",
+   "scp_ultimate:drink_7",
+   "scp_ultimate:drink_8",
+   "scp_ultimate:drink_9",
+   "scp_ultimate:drink_10",
+   "scp_ultimate:drink_11",
+   "scp_ultimate:drink_12",
+   "scp_ultimate:drink_13",
+   "scp_ultimate:drink_14",
+   "scp_ultimate:drink_15",
+   "scp_ultimate:drink_16",
+   "scp_ultimate:drink_17",
+   "scp_ultimate:drink_18",
+   "scp_ultimate:drink_19",
+   "scp_ultimate:drink_20",
+   "scp_ultimate:drink_21",
+   "scp_ultimate:drink_22",
+   "scp_ultimate:drink_23"
+  ],
+  "text": "Drinks produced by SCP-294, each made by requesting a matching liquid. Drinking one grants an effect fitting its theme, and some are harmful."
+ },
+ {
+  "items": [
+   "scp_ultimate:empty_1",
+   "scp_ultimate:empty_air_1",
+   "scp_ultimate:empty_smoke_1"
+  ],
+  "text": "Empty placeholder container items used by the mod's gas, liquid and smoke devices."
+ },
+ {
+  "items": [
+   "scp_ultimate:empty_syringe"
+  ],
+  "text": "An empty syringe. Used to draw samples, such as the SCP-008 infection, and as a crafting ingredient."
+ },
+ {
+  "items": [
+   "scp_ultimate:fine_syringe"
+  ],
+  "text": "A syringe filled with a fine sample, used as a mod ingredient and for injecting."
+ },
+ {
+  "items": [
+   "scp_ultimate:fan_1",
+   "scp_ultimate:fan_1off"
+  ],
+  "text": "ELO-IID ventilation fan, in running and stopped versions. Decorative and can be powered by redstone."
+ },
+ {
+  "items": [
+   "scp_ultimate:fence_corner",
+   "scp_ultimate:fence_end",
+   "scp_ultimate:fence_none",
+   "scp_ultimate:fence_straight",
+   "scp_ultimate:fence_t_corner",
+   "scp_ultimate:fence_x_corner",
+   "scp_ultimate:iron_fence"
+  ],
+  "text": "Iron fence pieces that connect to neighbouring fences and walls to form corners, ends, T and X joints. Used for fencing off containment areas."
+ },
+ {
+  "items": [
+   "scp_ultimate:flesh_1"
+  ],
+  "text": "A block of flesh, the organic growth associated with SCP-008 and SCP-035 themed builds."
+ },
+ {
+  "items": [
+   "scp_ultimate:floor_lamp_1",
+   "scp_ultimate:floor_lamp_2",
+   "scp_ultimate:floor_lamp_22",
+   "scp_ultimate:floor_lamp_item"
+  ],
+  "text": "A standing floor lamp that lights an area. Variants cover its on and off states."
+ },
+ {
+  "items": [
+   "scp_ultimate:fluorescent_lamp_broken",
+   "scp_ultimate:fluorescent_lamp_off",
+   "scp_ultimate:fluorescent_lamp_on"
+  ],
+  "text": "Fluorescent tube lamp in lit, unlit and broken states, a typical facility ceiling light."
+ },
+ {
+  "items": [
+   "scp_ultimate:foundation_block",
+   "scp_ultimate:foundation_block_2"
+  ],
+  "text": "Foundation-branded building blocks, decorative blocks for SCP Foundation builds."
+ },
+ {
+  "items": [
+   "scp_ultimate:gasmask_helmet"
+  ],
+  "text": "A gas mask helmet. Wear it to protect against gases such as those from SCP-008-related hazards."
+ },
+ {
+  "items": [
+   "scp_ultimate:gate",
+   "scp_ultimate:gate_separated"
+  ],
+  "text": "Metal grate blocks, a full and a separated variant, for facility floors, vents and barriers."
+ },
+ {
+  "items": [
+   "scp_ultimate:gear"
+  ],
+  "text": "A mechanical gear, a crafting ingredient for machines and devices in the mod."
+ },
+ {
+  "items": [
+   "scp_ultimate:gel_block",
+   "scp_ultimate:gel_block_1"
+  ],
+  "text": "A decorative gel block with a slimy appearance."
+ },
+ {
+  "items": [
+   "scp_ultimate:hazard_block"
+  ],
+  "text": "A hazard-striped block, a warning marker for dangerous zones."
+ },
+ {
+  "items": [
+   "scp_ultimate:heavy_door_11",
+   "scp_ultimate:heavy_door_12",
+   "scp_ultimate:heavy_door_13",
+   "scp_ultimate:heavy_door_14",
+   "scp_ultimate:heavy_door_item"
+  ],
+  "text": "Heavy sliding doors of the containment-facility style, single width in several designs. They slide open when powered by redstone or keycard readers."
+ },
+ {
+  "items": [
+   "scp_ultimate:heavy_door_double_item",
+   "scp_ultimate:heavy_sliding_door_double_new_1",
+   "scp_ultimate:heavy_sliding_door_double_new_2",
+   "scp_ultimate:heavy_sliding_door_double_new_3",
+   "scp_ultimate:heavy_sliding_door_double_new_4"
+  ],
+  "text": "Heavy double-wide sliding doors in several designs. They slide open when powered by redstone, keycard readers or remote control panels."
+ },
+ {
+  "items": [
+   "scp_ultimate:heavy_sliding_door_new_1",
+   "scp_ultimate:heavy_sliding_door_new_2",
+   "scp_ultimate:heavy_sliding_door_new_3",
+   "scp_ultimate:heavy_sliding_door_new_4"
+  ],
+  "text": "Heavy single-width sliding doors in four designs. They slide open when powered by redstone, keycard readers or remote control panels."
+ },
+ {
+  "items": [
+   "scp_ultimate:heavy_iron_block",
+   "scp_ultimate:heavy_iron_block_dark",
+   "scp_ultimate:heavy_iron_slab",
+   "scp_ultimate:heavy_iron_slab_dark",
+   "scp_ultimate:heavy_iron_stairs",
+   "scp_ultimate:heavy_iron_stairs_dark"
+  ],
+  "text": "Heavy Containment Zone building blocks in light and dark finishes, as full blocks, slabs and stairs."
+ },
+ {
+  "items": [
+   "scp_ultimate:high_strength_reinforced_steel"
+  ],
+  "text": "A very sturdy reinforced steel building block for strong containment walls."
+ },
+ {
+  "items": [
+   "scp_ultimate:iron_frame"
+  ],
+  "text": "An iron construct frame, a structural block used as a base for building machines and tools."
+ },
+ {
+  "items": [
+   "scp_ultimate:iron_wall",
+   "scp_ultimate:iron_wall_2"
+  ],
+  "text": "Iron wall blocks, an old and a new style, for industrial facility walls."
+ },
+ {
+  "items": [
+   "scp_ultimate:ironchair"
+  ],
+  "text": "A decorative iron chair. Right-click to sit."
+ },
+ {
+  "items": [
+   "scp_ultimate:irontable"
+  ],
+  "text": "A decorative iron table."
+ },
+ {
+  "items": [
+   "scp_ultimate:lamp_1",
+   "scp_ultimate:lamp_11",
+   "scp_ultimate:lamp_111",
+   "scp_ultimate:lamp_2",
+   "scp_ultimate:lamp_22",
+   "scp_ultimate:lamp_222",
+   "scp_ultimate:lamp_4",
+   "scp_ultimate:lamp_44"
+  ],
+  "text": "Lamps for ceilings, walls and tables, in a small size too, each with on and off versions. Used to light facility interiors."
+ },
+ {
+  "items": [
+   "scp_ultimate:level_1_keycard",
+   "scp_ultimate:level_2_keycard",
+   "scp_ultimate:level_3_keycard",
+   "scp_ultimate:level_4_keycard",
+   "scp_ultimate:level_5_keycard"
+  ],
+  "text": "Keycards with increasing clearance, levels 1 to 5. Hold one to open keycard readers and doors that require that level or lower."
+ },
+ {
+  "items": [
+   "scp_ultimate:omni_keycard"
+  ],
+  "text": "The Omni Keycard, which opens every keycard reader and door regardless of clearance level."
+ },
+ {
+  "items": [
+   "scp_ultimate:locker_1",
+   "scp_ultimate:locker_2"
+  ],
+  "text": "Armored lockers that store items. Right-click to open."
+ },
+ {
+  "items": [
+   "scp_ultimate:metal_block",
+   "scp_ultimate:metal_wall_block",
+   "scp_ultimate:metalsheet",
+   "scp_ultimate:metalsheetslab",
+   "scp_ultimate:metalsheetstairs",
+   "scp_ultimate:metal_roof",
+   "scp_ultimate:metal_box_1",
+   "scp_ultimate:metal_plane_1",
+   "scp_ultimate:metal_panel_floor_1",
+   "scp_ultimate:reinforced_iron",
+   "scp_ultimate:rusty_reinforced_iron",
+   "scp_ultimate:rottingplanks"
+  ],
+  "text": "Metal and worn building blocks for industrial facility builds, including sheets with slab and stairs, panelling, armored and corroded iron and rotting planks."
+ },
+ {
+  "items": [
+   "scp_ultimate:metal_crate_1",
+   "scp_ultimate:metal_crate_2",
+   "scp_ultimate:metal_crate_3",
+   "scp_ultimate:metal_crate_4",
+   "scp_ultimate:metal_crate_5",
+   "scp_ultimate:metal_crate_6",
+   "scp_ultimate:metal_crate_7",
+   "scp_ultimate:metal_crate_8"
+  ],
+  "text": "Metal storage crates in eight designs. Decorative crates for warehouses and facilities."
+ },
+ {
+  "items": [
+   "scp_ultimate:microchip"
+  ],
+  "text": "A microchip, a crafting ingredient for electronic devices such as keycard readers and computers."
+ },
+ {
+  "items": [
+   "scp_ultimate:mirror_1"
+  ],
+  "text": "A mirror block for decoration."
+ },
+ {
+  "items": [
+   "scp_ultimate:mirror_2"
+  ],
+  "text": "A portal-like mirror surface block used for decoration."
+ },
+ {
+  "items": [
+   "scp_ultimate:music_disc_1"
+  ],
+  "text": "A music disc from the mod. Play it in a jukebox."
+ },
+ {
+  "items": [
+   "scp_ultimate:new_glass_1",
+   "scp_ultimate:reinforced_glass"
+  ],
+  "text": "Observation and reinforced glass for containment cell windows, with a sturdy look."
+ },
+ {
+  "items": [
+   "scp_ultimate:nightvisiongoggles_helmet"
+  ],
+  "text": "Night vision goggles. Wear them on your head to see in the dark."
+ },
+ {
+  "items": [
+   "scp_ultimate:office_ceiling",
+   "scp_ultimate:office_ceiling_grate",
+   "scp_ultimate:office_floor",
+   "scp_ultimate:office_floor_slab",
+   "scp_ultimate:office_floor_stairs"
+  ],
+  "text": "Office ceiling and floor building blocks, including a ceiling grate and floor slab and stairs. Used for office interiors."
+ },
+ {
+  "items": [
+   "scp_ultimate:office_plant"
+  ],
+  "text": "A decorative potted office plant."
+ },
+ {
+  "items": [
+   "scp_ultimate:orderer"
+  ],
+  "text": "The Pointer, a tool used to mark and give orders to the mod's personnel."
+ },
+ {
+  "items": [
+   "scp_ultimate:p_90"
+  ],
+  "text": "An FN P90 submachine gun. Fires 5.7x28mm ammo; right-click to shoot."
+ },
+ {
+  "items": [
+   "scp_ultimate:pipe",
+   "scp_ultimate:pipe_1",
+   "scp_ultimate:pipe_1_corner_1",
+   "scp_ultimate:pipe_1_corner_2",
+   "scp_ultimate:pipe_corner_1",
+   "scp_ultimate:pipe_corner_2",
+   "scp_ultimate:rusty_pipe",
+   "scp_ultimate:rusty_pipe_1",
+   "scp_ultimate:rusty_pipe_1_corner_1",
+   "scp_ultimate:rusty_pipe_1_corner_2",
+   "scp_ultimate:rusty_pipe_corner_1",
+   "scp_ultimate:rusty_pipe_corner_2"
+  ],
+  "text": "Decorative pipes in clean and rusty versions, vertical and horizontal with corners. Place them to link into industrial pipework."
+ },
+ {
+  "items": [
+   "scp_ultimate:pipe_e",
+   "scp_ultimate:pipe_f",
+   "scp_ultimate:pipe_i",
+   "scp_ultimate:pipe_l",
+   "scp_ultimate:pipe_lc",
+   "scp_ultimate:pipe_lcc",
+   "scp_ultimate:pipe_lt",
+   "scp_ultimate:pipe_ltc",
+   "scp_ultimate:pipe_n",
+   "scp_ultimate:pipe_s",
+   "scp_ultimate:pipe_t",
+   "scp_ultimate:pipe_tc",
+   "scp_ultimate:pipe_tx",
+   "scp_ultimate:pipe_txc",
+   "scp_ultimate:pipe_txcc",
+   "scp_ultimate:pipe_x",
+   "scp_ultimate:pipe_xc"
+  ],
+  "text": "SCP-015 pipe-network segments in different straight, corner, T and X connection shapes. The pipe crawler lives in these pipes."
+ },
+ {
+  "items": [
+   "scp_ultimate:playing_card"
+  ],
+  "text": "A playing card, a small collectible item."
+ },
+ {
+  "items": [
+   "scp_ultimate:pocket_dimension_bricks"
+  ],
+  "text": "Pocket Dimension bricks, dark decaying blocks from SCP-106's pocket dimension for horror builds."
+ },
+ {
+  "items": [
+   "scp_ultimate:power_1"
+  ],
+  "text": "A power block that provides a redstone signal for facility machines."
+ },
+ {
+  "items": [
+   "scp_ultimate:pump"
+  ],
+  "text": "A support beam block used for structural decoration."
+ },
+ {
+  "items": [
+   "scp_ultimate:rat_spawn_egg"
+  ],
+  "text": "Spawns a rat, a small hostile vermin."
+ },
+ {
+  "items": [
+   "scp_ultimate:rat_tail"
+  ],
+  "text": "A rat tail, dropped by rats. Used as a crafting ingredient and for the Rat Drink."
+ },
+ {
+  "items": [
+   "scp_ultimate:remote_door_control_panel_1",
+   "scp_ultimate:remote_door_control_panel_2"
+  ],
+  "text": "Remote door control panel. Place it and link it to doors to open and close them remotely."
+ },
+ {
+  "items": [
+   "scp_ultimate:reticular_grid"
+  ],
+  "text": "A reticular grid block, a decorative lattice for facility builds."
+ },
+ {
+  "items": [
+   "scp_ultimate:rusty_iron_door",
+   "scp_ultimate:rusty_iron_door_2"
+  ],
+  "text": "Corroded and rusty iron doors. Open like an iron door, with an aged look."
+ },
+ {
+  "items": [
+   "scp_ultimate:rustygrate",
+   "scp_ultimate:rustyhandrail",
+   "scp_ultimate:rustyhandrailcorner"
+  ],
+  "text": "Rusty grating and handrail pieces, including a corner handrail, for aged industrial builds."
+ },
+ {
+  "items": [
+   "scp_ultimate:sacrificial_pedestal_1",
+   "scp_ultimate:sacrificial_pedestal_2"
+  ],
+  "text": "A sacrificial pedestal, an altar-like block for ritual-themed builds."
+ },
+ {
+  "items": [
+   "scp_ultimate:sco_035spawner",
+   "scp_ultimate:scp_002spawn",
+   "scp_ultimate:scp_005spawn",
+   "scp_ultimate:scp_006spawn",
+   "scp_ultimate:scp_008spawn",
+   "scp_ultimate:scp_009spawn",
+   "scp_ultimate:scp_015spawn",
+   "scp_ultimate:scp_019spawner",
+   "scp_ultimate:scp_023spawn",
+   "scp_ultimate:scp_027spawn",
+   "scp_ultimate:scp_049spawner",
+   "scp_ultimate:scp_053spawn",
+   "scp_ultimate:scp_058spawn",
+   "scp_ultimate:scp_063spawn",
+   "scp_ultimate:scp_066spawn"
+  ],
+  "text": "Containment Protocol items for individual SCPs. Right-click or place to spawn the matching SCP object or entity, which is held by the Foundation."
+ },
+ {
+  "items": [
+   "scp_ultimate:scp_002_poster",
+   "scp_ultimate:scp_005poster",
+   "scp_ultimate:scp_006poster",
+   "scp_ultimate:scp_008poster",
+   "scp_ultimate:scp_009poster",
+   "scp_ultimate:scp_015_poster",
+   "scp_ultimate:scp_019_poster",
+   "scp_ultimate:scp_023poster",
+   "scp_ultimate:scp_027poster",
+   "scp_ultimate:scp_035_poster",
+   "scp_ultimate:scp_049_poster",
+   "scp_ultimate:scp_053poster",
+   "scp_ultimate:scp_058poster",
+   "scp_ultimate:scp_063poster",
+   "scp_ultimate:scp_066poster"
+  ],
+  "text": "Posters describing SCP objects. Hang them on walls as decoration."
+ },
+ {
+  "items": [
+   "scp_ultimate:scp_002fragment",
+   "scp_ultimate:scp_005frgament",
+   "scp_ultimate:scp_006fragment",
+   "scp_ultimate:scp_008fragment",
+   "scp_ultimate:scp_009fragment",
+   "scp_ultimate:scp_015fragment",
+   "scp_ultimate:scp_019fragment",
+   "scp_ultimate:scp_023fragment",
+   "scp_ultimate:scp_027fragment",
+   "scp_ultimate:scp_035fragment",
+   "scp_ultimate:scp_049fragment",
+   "scp_ultimate:scp_053fragment",
+   "scp_ultimate:scp_058fragment",
+   "scp_ultimate:scp_063frgament",
+   "scp_ultimate:scp_066fragment"
+  ],
+  "text": "Fragments of an SCP's containment protocol. Combine the fragments in crafting to make the matching containment item."
+ },
+ {
+  "items": [
+   "scp_ultimate:scp_005"
+  ],
+  "text": "SCP-005, the Skeleton Key. Right-click a locked door to open it."
+ },
+ {
+  "items": [
+   "scp_ultimate:scp_006_bucket"
+  ],
+  "text": "A bucket of SCP-006, the Fountain of Youth water, which has healing properties."
+ },
+ {
+  "items": [
+   "scp_ultimate:scp_008",
+   "scp_ultimate:scp_008off"
+  ],
+  "text": "SCP-008 canister, a container of the zombie-infection pathogen, in active and inactive versions. Handle with a gas mask."
+ },
+ {
+  "items": [
+   "scp_ultimate:scp_008_syringe"
+  ],
+  "text": "A syringe containing SCP-008. Injecting it infects the target with the zombie plague."
+ },
+ {
+  "items": [
+   "scp_ultimate:scp_009"
+  ],
+  "text": "SCP-009, the red ice that spreads and harms living things. Handle with care."
+ },
+ {
+  "items": [
+   "scp_ultimate:scp_015_crawler_spawn_egg"
+  ],
+  "text": "Spawns the SCP-015 pipe crawler, a hostile creature that lives in the pipes."
+ },
+ {
+  "items": [
+   "scp_ultimate:scp_019"
+  ],
+  "text": "SCP-019, the Pot of Obsidian, a hazardous container from the Foundation. Place it with care."
+ },
+ {
+  "items": [
+   "scp_ultimate:scp_0191_spawn_egg"
+  ],
+  "text": "Spawns an SCP-019-2 creature, the hostile entity from SCP-019."
+ },
+ {
+  "items": [
+   "scp_ultimate:scp_023_spawn_egg"
+  ],
+  "text": "Spawns SCP-023, the Black Shuck, a hostile black dog that hunts its marked victims."
+ },
+ {
+  "items": [
+   "scp_ultimate:scp_027_spawn_egg"
+  ],
+  "text": "Spawns SCP-027, the Vermin God, a hostile creature that commands rats."
+ },
+ {
+  "items": [
+   "scp_ultimate:scp_035_helmet"
+  ],
+  "text": "SCP-035, the possessive mask. Wearing it as a helmet is dangerous because it corrupts the wearer."
+ },
+ {
+  "items": [
+   "scp_ultimate:scp_035_mob_spawn_egg"
+  ],
+  "text": "Spawns SCP-035-1, a mob possessed by the mask of SCP-035."
+ },
+ {
+  "items": [
+   "scp_ultimate:scp_0491_spawn_egg"
+  ],
+  "text": "Spawns SCP-049-1, a zombie-like victim created by SCP-049."
+ },
+ {
+  "items": [
+   "scp_ultimate:scp_049_spawn_egg"
+  ],
+  "text": "Spawns SCP-049, the Plague Doctor, a hostile entity that attacks players."
+ },
+ {
+  "items": [
+   "scp_ultimate:scp_053_spawn_egg"
+  ],
+  "text": "Spawns SCP-053, a little girl whose presence is dangerous to those around her."
+ },
+ {
+  "items": [
+   "scp_ultimate:scp_058_spawn_egg"
+  ],
+  "text": "Spawns SCP-058, the Heart of Darkness, a hostile creature."
+ },
+ {
+  "items": [
+   "scp_ultimate:scp_063"
+  ],
+  "text": "SCP-063, a Foundation item from the SCP collection. Use or place it to trigger its effect."
+ },
+ {
+  "items": [
+   "scp_ultimate:scp_066_spawn_egg"
+  ],
+  "text": "Spawns SCP-066, Eric's Toy, a mob that plays loud noises."
+ },
+ {
+  "items": [
+   "scp_ultimate:scp_073_spawn_egg",
+   "scp_ultimate:scp_076_spawn_egg",
+   "scp_ultimate:scp_080_spawn_egg",
+   "scp_ultimate:scp_0871_spawn_egg",
+   "scp_ultimate:scp_093mob_spawn_egg",
+   "scp_ultimate:scp_0961_spawn_egg",
+   "scp_ultimate:scp_098_spawn_egg",
+   "scp_ultimate:scp_1000_spawn_egg",
+   "scp_ultimate:scp_1001_spawn_egg",
+   "scp_ultimate:scp_1002_spawn_egg",
+   "scp_ultimate:scp_100_spawn_egg",
+   "scp_ultimate:scp_1048_spawn_egg",
+   "scp_ultimate:scp_1048a_spawn_egg",
+   "scp_ultimate:scp_1048b_spawn_egg",
+   "scp_ultimate:scp_1048c_spawn_egg",
+   "scp_ultimate:scp_106_spawn_egg",
+   "scp_ultimate:scp_111_spawn_egg",
+   "scp_ultimate:scp_131_spawn_egg",
+   "scp_ultimate:scp_1440_spawn_egg",
+   "scp_ultimate:scp_14991_spawn_egg",
+   "scp_ultimate:scp_1507_spawn_egg",
+   "scp_ultimate:scp_1728_spawn_egg",
+   "scp_ultimate:scp_173_spawn_egg",
+   "scp_ultimate:scp_178_spawn_egg",
+   "scp_ultimate:scp_179_spawn_egg",
+   "scp_ultimate:scp_217_infected_class_d_spawn_egg",
+   "scp_ultimate:scp_250_spawn_egg",
+   "scp_ultimate:scp_273_spawn_egg",
+   "scp_ultimate:scp_280_spawn_egg",
+   "scp_ultimate:scp_346_spawn_egg",
+   "scp_ultimate:scp_35414_spawn_egg",
+   "scp_ultimate:scp_35415_spawn_egg",
+   "scp_ultimate:scp_35416_spawn_egg",
+   "scp_ultimate:scp_35418_spawn_egg",
+   "scp_ultimate:scp_3541_spawn_egg",
+   "scp_ultimate:scp_3542_spawn_egg",
+   "scp_ultimate:scp_3543_spawn_egg",
+   "scp_ultimate:scp_3544_spawn_egg",
+   "scp_ultimate:scp_372_spawn_egg",
+   "scp_ultimate:scp_457_spawn_egg",
+   "scp_ultimate:scp_472_spawn_egg",
+   "scp_ultimate:scp_524_spawn_egg",
+   "scp_ultimate:scp_529_spawn_egg",
+   "scp_ultimate:scp_538_spawn_egg"
+  ],
+  "text": "Spawn eggs for SCP Ultimate entities (SCP-073, 076, 096, 106, 173 and many more). Use on a block to spawn the matching SCP creature. Creative-mode item."
+ },
+ {
+  "items": [
+   "scp_ultimate:scp_073poster",
+   "scp_ultimate:scp_076poster",
+   "scp_ultimate:scp_079poster",
+   "scp_ultimate:scp_080poster",
+   "scp_ultimate:scp_087_poster",
+   "scp_ultimate:scp_093poster",
+   "scp_ultimate:scp_096_poster",
+   "scp_ultimate:scp_098poster",
+   "scp_ultimate:scp_1000poster",
+   "scp_ultimate:scp_100poster",
+   "scp_ultimate:scp_1025poster",
+   "scp_ultimate:scp_1032poster",
+   "scp_ultimate:scp_1048poster",
+   "scp_ultimate:scp_106_poster",
+   "scp_ultimate:scp_109poster",
+   "scp_ultimate:scp_111poster",
+   "scp_ultimate:scp_122poster",
+   "scp_ultimate:scp_124poster",
+   "scp_ultimate:scp_127poster",
+   "scp_ultimate:scp_131poster",
+   "scp_ultimate:scp_143_poster",
+   "scp_ultimate:scp_1440poster",
+   "scp_ultimate:scp_148poster",
+   "scp_ultimate:scp_1499poster",
+   "scp_ultimate:scp_1507poster",
+   "scp_ultimate:scp_151poster",
+   "scp_ultimate:scp_1728poster",
+   "scp_ultimate:scp_173_poster",
+   "scp_ultimate:scp_178poster",
+   "scp_ultimate:scp_179poster",
+   "scp_ultimate:scp_195poster",
+   "scp_ultimate:scp_207poster",
+   "scp_ultimate:scp_217poster",
+   "scp_ultimate:scp_2317poster",
+   "scp_ultimate:scp_250poster",
+   "scp_ultimate:scp_2521poster",
+   "scp_ultimate:scp_261poster",
+   "scp_ultimate:scp_268poster",
+   "scp_ultimate:scp_273poster",
+   "scp_ultimate:scp_280poster",
+   "scp_ultimate:scp_287poster",
+   "scp_ultimate:scp_294poster",
+   "scp_ultimate:scp_310poster",
+   "scp_ultimate:scp_330poster",
+   "scp_ultimate:scp_346poster",
+   "scp_ultimate:scp_354poster",
+   "scp_ultimate:scp_3668poster",
+   "scp_ultimate:scp_372poster",
+   "scp_ultimate:scp_409poster",
+   "scp_ultimate:scp_420jposter",
+   "scp_ultimate:scp_426poster",
+   "scp_ultimate:scp_427poster",
+   "scp_ultimate:scp_457poster",
+   "scp_ultimate:scp_458poster",
+   "scp_ultimate:scp_472poster",
+   "scp_ultimate:scp_500poster",
+   "scp_ultimate:scp_50aejposter",
+   "scp_ultimate:scp_512poster",
+   "scp_ultimate:scp_513poster",
+   "scp_ultimate:scp_524poster",
+   "scp_ultimate:scp_529poster",
+   "scp_ultimate:scp_538poster"
+  ],
+  "text": "Decorative poster that shows an SCP's file picture. Place it on a wall like a painting to decorate a containment area or base."
+ },
+ {
+  "items": [
+   "scp_ultimate:scp_073fragment",
+   "scp_ultimate:scp_076fragment",
+   "scp_ultimate:scp_079fragment",
+   "scp_ultimate:scp_080fragment",
+   "scp_ultimate:scp_087fragment",
+   "scp_ultimate:scp_093fragment",
+   "scp_ultimate:scp_096fragment",
+   "scp_ultimate:scp_098fragment",
+   "scp_ultimate:scp_1000fragment",
+   "scp_ultimate:scp_100fragment",
+   "scp_ultimate:scp_1025fragment",
+   "scp_ultimate:scp_1032fragment",
+   "scp_ultimate:scp_1048fragment",
+   "scp_ultimate:scp_106fragment",
+   "scp_ultimate:scp_109fragment",
+   "scp_ultimate:scp_111fragment",
+   "scp_ultimate:scp_122fragment",
+   "scp_ultimate:scp_124fragment",
+   "scp_ultimate:scp_127fragment",
+   "scp_ultimate:scp_131fragment",
+   "scp_ultimate:scp_1437fragment",
+   "scp_ultimate:scp_143fragment",
+   "scp_ultimate:scp_1440fragment",
+   "scp_ultimate:scp_148fragment",
+   "scp_ultimate:scp_1499fragment",
+   "scp_ultimate:scp_1507fragment",
+   "scp_ultimate:scp_151fragment",
+   "scp_ultimate:scp_1728fragment",
+   "scp_ultimate:scp_173fragment",
+   "scp_ultimate:scp_178frgament",
+   "scp_ultimate:scp_179fragment",
+   "scp_ultimate:scp_195fragment",
+   "scp_ultimate:scp_207frgament",
+   "scp_ultimate:scp_217fragment",
+   "scp_ultimate:scp_2317fragment",
+   "scp_ultimate:scp_250fragment",
+   "scp_ultimate:scp_2521fragment",
+   "scp_ultimate:scp_261fragment",
+   "scp_ultimate:scp_268fragment",
+   "scp_ultimate:scp_273fragment",
+   "scp_ultimate:scp_280fragment",
+   "scp_ultimate:scp_287fragment",
+   "scp_ultimate:scp_294fragment",
+   "scp_ultimate:scp_310fragment",
+   "scp_ultimate:scp_330fragment",
+   "scp_ultimate:scp_346fragment",
+   "scp_ultimate:scp_354fragment",
+   "scp_ultimate:scp_3668fragment",
+   "scp_ultimate:scp_372fragment",
+   "scp_ultimate:scp_409fragment",
+   "scp_ultimate:scp_420jfragment",
+   "scp_ultimate:scp_426fragment",
+   "scp_ultimate:scp_427fragment",
+   "scp_ultimate:scp_457fragment",
+   "scp_ultimate:scp_458frgament",
+   "scp_ultimate:scp_472fragment",
+   "scp_ultimate:scp_500fragment",
+   "scp_ultimate:scp_50_ae_jfragment",
+   "scp_ultimate:scp_512fragment",
+   "scp_ultimate:scp_513fragment",
+   "scp_ultimate:scp_524fragment",
+   "scp_ultimate:scp_529fragment",
+   "scp_ultimate:scp_538fragment"
+  ],
+  "text": "A crafting component named after an SCP. Craft it by surrounding an SCP-148 Telekill ingot with items tied to that SCP; it is the key piece used to obtain that SCP's item or protocol."
+ },
+ {
+  "items": [
+   "scp_ultimate:scp_073spawn",
+   "scp_ultimate:scp_076spawn",
+   "scp_ultimate:scp_079spawn",
+   "scp_ultimate:scp_080spawn",
+   "scp_ultimate:scp_087spawn",
+   "scp_ultimate:scp_093spawn",
+   "scp_ultimate:scp_096spawn",
+   "scp_ultimate:scp_098spawn",
+   "scp_ultimate:scp_1000spawn",
+   "scp_ultimate:scp_100spawn",
+   "scp_ultimate:scp_1025spawn",
+   "scp_ultimate:scp_1032frspawn",
+   "scp_ultimate:scp_1048spawn",
+   "scp_ultimate:scp_106spawn",
+   "scp_ultimate:scp_109spawn",
+   "scp_ultimate:scp_111spawn",
+   "scp_ultimate:scp_122spawn",
+   "scp_ultimate:scp_124spawn",
+   "scp_ultimate:scp_127spawn",
+   "scp_ultimate:scp_131spawn",
+   "scp_ultimate:scp_1437spawn",
+   "scp_ultimate:scp_143spawner",
+   "scp_ultimate:scp_1440spawn",
+   "scp_ultimate:scp_148spawn",
+   "scp_ultimate:scp_1499spawn",
+   "scp_ultimate:scp_1507spawn",
+   "scp_ultimate:scp_151spawn",
+   "scp_ultimate:scp_1728spawn",
+   "scp_ultimate:scp_173spawner",
+   "scp_ultimate:scp_178spawn",
+   "scp_ultimate:scp_179spawn",
+   "scp_ultimate:scp_195spawn",
+   "scp_ultimate:scp_207spawn",
+   "scp_ultimate:scp_217spawn",
+   "scp_ultimate:scp_2317spawn",
+   "scp_ultimate:scp_250spawn",
+   "scp_ultimate:scp_2521spawn",
+   "scp_ultimate:scp_261spawn",
+   "scp_ultimate:scp_268spawn",
+   "scp_ultimate:scp_273spawn",
+   "scp_ultimate:scp_280spawn",
+   "scp_ultimate:scp_287spawn",
+   "scp_ultimate:scp_294spawn",
+   "scp_ultimate:scp_310spawn",
+   "scp_ultimate:scp_330spawn",
+   "scp_ultimate:scp_346spawn",
+   "scp_ultimate:scp_354spawn",
+   "scp_ultimate:scp_3668spawn",
+   "scp_ultimate:scp_372spawn",
+   "scp_ultimate:scp_409spawn",
+   "scp_ultimate:scp_420jspawn",
+   "scp_ultimate:scp_426spawn",
+   "scp_ultimate:scp_427spawn",
+   "scp_ultimate:scp_457spawn",
+   "scp_ultimate:scp_458spawn",
+   "scp_ultimate:scp_472spawn",
+   "scp_ultimate:scp_500spawn",
+   "scp_ultimate:scp_50_ae_jspawn",
+   "scp_ultimate:scp_512spawn",
+   "scp_ultimate:scp_513spawn",
+   "scp_ultimate:scp_524spawn",
+   "scp_ultimate:scp_529spawn"
+  ],
+  "text": "Containment Protocol for an SCP. Use it on the ground to generate that SCP's containment structure, which holds the SCP object or creature. Each protocol has a structure size listed in its tooltip."
+ },
+ {
+  "items": [
+   "scp_ultimate:scp_330candy_1",
+   "scp_ultimate:scp_330candy_2",
+   "scp_ultimate:scp_330candy_3",
+   "scp_ultimate:scp_330candy_4",
+   "scp_ultimate:scp_330candy_5",
+   "scp_ultimate:scp_330candy_6"
+  ],
+  "text": "Colored candies from SCP-330, Take Only Two. Eat one to get a short-lived effect; taking too many is harmful."
+ },
+ {
+  "items": [
+   "scp_ultimate:scp_148_gear_armor_boots",
+   "scp_ultimate:scp_148_gear_armor_chestplate",
+   "scp_ultimate:scp_148_gear_armor_helmet",
+   "scp_ultimate:scp_148_gear_armor_leggings"
+  ],
+  "text": "Telekill armor set crafted from SCP-148 Telekill ingots: helmet, chestplate, leggings and boots."
+ },
+ {
+  "items": [
+   "scp_ultimate:scp_076_coffin"
+  ],
+  "text": "Coffin of SCP-076 (Able), a Keter-class entity. Place it as a block in an SCP-076 containment site."
+ },
+ {
+  "items": [
+   "scp_ultimate:scp_076_sword"
+  ],
+  "text": "SCP-076's sword, a powerful melee weapon obtained from the SCP-076 containment structure."
+ },
+ {
+  "items": [
+   "scp_ultimate:scp_079"
+  ],
+  "text": "SCP-079, the Old AI. Place it as a block; it is an old computer intelligence found in its containment structure."
+ },
+ {
+  "items": [
+   "scp_ultimate:scp_0791"
+  ],
+  "text": "Variant block of SCP-079, the Old AI, used in its containment structure."
+ },
+ {
+  "items": [
+   "scp_ultimate:scp_0792"
+  ],
+  "text": "Variant block of SCP-079, the Old AI, used in its containment structure."
+ },
+ {
+  "items": [
+   "scp_ultimate:scp_087_floor"
+  ],
+  "text": "Floor block from SCP-087, the Stairwell. Used to build the endless dark staircase structure."
+ },
+ {
+  "items": [
+   "scp_ultimate:scp_087_stairs"
+  ],
+  "text": "Stairs block from SCP-087, the Stairwell, used to build its deep, dark stairway."
+ },
+ {
+  "items": [
+   "scp_ultimate:scp_093"
+  ],
+  "text": "SCP-093, the Red Sea Object (Euclid). A disc-shaped object that leads to another dimension, entered from its containment structure."
+ },
+ {
+  "items": [
+   "scp_ultimate:scp_1023_arc"
+  ],
+  "text": "SCP-1023-ARC, a broken Telekill sword. It can be repaired using Telekill Alloy (SCP-148)."
+ },
+ {
+  "items": [
+   "scp_ultimate:scp_1025"
+  ],
+  "text": "SCP-1025, the Encyclopedia of Common Diseases. Right-click to read it; reading it can afflict you with the diseases it describes."
+ },
+ {
+  "items": [
+   "scp_ultimate:scp_1032"
+  ],
+  "text": "SCP-1032-RU, the Revengeful Apple. A food item with strange effects, obtained from its containment structure."
+ },
+ {
+  "items": [
+   "scp_ultimate:scp_106_corrosion"
+  ],
+  "text": "Corrosion block left behind by SCP-106, the Old Man. Part of its decaying containment area."
+ },
+ {
+  "items": [
+   "scp_ultimate:scp_109"
+  ],
+  "text": "SCP-109, the Infinite Canteen. A canteen that supplies endless water; right-click to drink."
+ },
+ {
+  "items": [
+   "scp_ultimate:scp_111egg"
+  ],
+  "text": "SCP-111 Egg, laid by the Dragon Snail (SCP-111). Obtained from its containment structure."
+ },
+ {
+  "items": [
+   "scp_ultimate:scp_122"
+  ],
+  "text": "SCP-122, No More Monsters. A block that, when active, keeps hostile monsters away from its area."
+ },
+ {
+  "items": [
+   "scp_ultimate:scp_122off"
+  ],
+  "text": "SCP-122 in its switched-off state. Place or interact with it to toggle the No More Monsters effect."
+ },
+ {
+  "items": [
+   "scp_ultimate:scp_124"
+  ],
+  "text": "SCP-124, Fertile Soil. A special soil block that speeds up plant growth."
+ },
+ {
+  "items": [
+   "scp_ultimate:scp_127"
+  ],
+  "text": "SCP-127, the Living Gun. A ranged weapon that fires and reloads on its own; obtained from its containment structure."
+ },
+ {
+  "items": [
+   "scp_ultimate:scp_1437_void"
+  ],
+  "text": "Void block of SCP-1437, A Hole To Another Place. Part of its very deep containment structure."
+ },
+ {
+  "items": [
+   "scp_ultimate:scp_143_leaves"
+  ],
+  "text": "Leaves of the SCP-143 Bladewood tree, a tree with blade-like foliage found in its containment structure."
+ },
+ {
+  "items": [
+   "scp_ultimate:scp_143_log"
+  ],
+  "text": "Log of the SCP-143 Bladewood tree. Can be crafted into Bladewood planks."
+ },
+ {
+  "items": [
+   "scp_ultimate:scp_143_planks"
+  ],
+  "text": "Bladewood planks made from SCP-143 logs, used as a building block and crafting material."
+ },
+ {
+  "items": [
+   "scp_ultimate:scp_143_sapling"
+  ],
+  "text": "Sapling that grows an SCP-143 Bladewood tree when planted."
+ },
+ {
+  "items": [
+   "scp_ultimate:scp_143_slab"
+  ],
+  "text": "Bladewood slab, a half-height building block crafted from Bladewood planks."
+ },
+ {
+  "items": [
+   "scp_ultimate:scp_143_stairs"
+  ],
+  "text": "Bladewood stairs, crafted from Bladewood planks."
+ },
+ {
+  "items": [
+   "scp_ultimate:scp_143_tools_axe"
+  ],
+  "text": "Bladewood Axe. Bladewood tool for chopping wood."
+ },
+ {
+  "items": [
+   "scp_ultimate:scp_143_tools_hoe"
+  ],
+  "text": "Bladewood Hoe. Bladewood tool for tilling soil."
+ },
+ {
+  "items": [
+   "scp_ultimate:scp_143_tools_pickaxe"
+  ],
+  "text": "Bladewood Pickaxe. Bladewood tool for mining."
+ },
+ {
+  "items": [
+   "scp_ultimate:scp_143_tools_shovel"
+  ],
+  "text": "Bladewood Shovel. Bladewood tool for digging."
+ },
+ {
+  "items": [
+   "scp_ultimate:scp_143_tools_sword"
+  ],
+  "text": "Bladewood Sword. A melee weapon crafted from Bladewood."
+ },
+ {
+  "items": [
+   "scp_ultimate:scp_148_ingot"
+  ],
+  "text": "SCP-148, Telekill Alloy ingot. An anomalous material smelted from Raw Telekill; it is the key to obtaining other SCPs and crafts Telekill armor."
+ },
+ {
+  "items": [
+   "scp_ultimate:scp_148_raw"
+  ],
+  "text": "Raw Telekill, the unrefined Telekill Alloy. Smelt it in a furnace to get a Telekill ingot (SCP-148)."
+ },
+ {
+  "items": [
+   "scp_ultimate:scp_1499_helmet"
+  ],
+  "text": "SCP-1499, the Gas Mask. Wear it on your head; it grants access to the SCP-1499-1 dimension."
+ },
+ {
+  "items": [
+   "scp_ultimate:scp_151"
+  ],
+  "text": "SCP-151, the Painting (Euclid). A cursed painting block found in its containment structure."
+ },
+ {
+  "items": [
+   "scp_ultimate:scp_1728_knife"
+  ],
+  "text": "SCP-1728 Knife, the knife of the Buttery Decapitated Highwayman. A melee weapon."
+ },
+ {
+  "items": [
+   "scp_ultimate:scp_178glasses_helmet"
+  ],
+  "text": "SCP-178, the 3D Glasses. Wear them on your head to see SCP-178-1 entities that are otherwise invisible."
+ },
+ {
+  "items": [
+   "scp_ultimate:scp_195"
+  ],
+  "text": "SCP-195, Medicinal Whiskey. A drinkable item with unusual effects; right-click to drink."
+ },
+ {
+  "items": [
+   "scp_ultimate:scp_207"
+  ],
+  "text": "SCP-207, a Bottle of Coca-Cola. Right-click to drink; it gives temporary effects with harmful side effects."
+ },
+ {
+  "items": [
+   "scp_ultimate:scp_217"
+  ],
+  "text": "SCP-217 Sample, a piece of the Clockwork Virus (Keter). Handle with care; it can infect."
+ },
+ {
+  "items": [
+   "scp_ultimate:scp_2317_door_1"
+  ],
+  "text": "SCP-2317 Door, a door block that leads to the Devourer of Worlds' containment area."
+ },
+ {
+  "items": [
+   "scp_ultimate:scp_2521_description"
+  ],
+  "text": "SCP-2521 Description, an item or block describing the anomaly of SCP-2521."
+ },
+ {
+  "items": [
+   "scp_ultimate:scp_261"
+  ],
+  "text": "SCP-261, the Pan-Dimensional Vending Machine. Place it and interact to buy items."
+ },
+ {
+  "items": [
+   "scp_ultimate:scp_268_helmet"
+  ],
+  "text": "SCP-268, the Cap of Neglect. Wear it on your head to become unnoticed by nearby creatures."
+ },
+ {
+  "items": [
+   "scp_ultimate:scp_273_pillar"
+  ],
+  "text": "Pillar block used in SCP-273's (Human Phoenix) containment structure."
+ },
+ {
+  "items": [
+   "scp_ultimate:scp_287"
+  ],
+  "text": "SCP-287, Clark's Third Favorite Sword. A melee weapon obtained from its containment structure."
+ },
+ {
+  "items": [
+   "scp_ultimate:scp_294"
+  ],
+  "text": "SCP-294, the Coffee Machine. Place it and interact to select and receive a drink."
+ },
+ {
+  "items": [
+   "scp_ultimate:scp_310"
+  ],
+  "text": "SCP-310, the Eternal Flame. A flame block that never goes out."
+ },
+ {
+  "items": [
+   "scp_ultimate:scp_310_fire"
+  ],
+  "text": "Fire created by SCP-310, the Eternal Flame. It burns permanently."
+ },
+ {
+  "items": [
+   "scp_ultimate:scp_330"
+  ],
+  "text": "SCP-330, Take Only Two. A bowl of candy; right-click to take a piece, but taking more than two is dangerous."
+ },
+ {
+  "items": [
+   "scp_ultimate:scp_354_bucket"
+  ],
+  "text": "SCP-354 Bucket, used to scoop up liquid from SCP-354, the Red Pool."
+ },
+ {
+  "items": [
+   "scp_ultimate:scp_3668"
+  ],
+  "text": "SCP-3668, Provenance (Safe). An anomalous object obtained from its containment structure."
+ },
+ {
+  "items": [
+   "scp_ultimate:scp_3668_0"
+  ],
+  "text": "SCP-3668-0, a component of the SCP-3668 anomaly."
+ },
+ {
+  "items": [
+   "scp_ultimate:scp_409"
+  ],
+  "text": "SCP-409, the Contagious Crystal (Keter). A crystal that spreads and turns things into more crystal."
+ },
+ {
+  "items": [
+   "scp_ultimate:scp_409crystal"
+  ],
+  "text": "SCP-409 Crystal, a crystal block spawned by SCP-409 that spreads its contagious crystallization."
+ },
+ {
+  "items": [
+   "scp_ultimate:scp_420_j"
+  ],
+  "text": "SCP-420-J, an item consumed for temporary effects. Obtained from its containment structure."
+ },
+ {
+  "items": [
+   "scp_ultimate:scp_426"
+  ],
+  "text": "SCP-426, I am a Toaster. An item that talks about itself in first person; obtained from its containment structure."
+ },
+ {
+  "items": [
+   "scp_ultimate:scp_427"
+  ],
+  "text": "SCP-427, the Lovecraftian Locket. Use it to gain healing at the cost of a slow transformation; obtained from its containment structure."
+ },
+ {
+  "items": [
+   "scp_ultimate:scp_458"
+  ],
+  "text": "Pizza Slice from SCP-458, the Never-Ending Pizza Box. Eat it to restore hunger."
+ },
+ {
+  "items": [
+   "scp_ultimate:scp_458_box"
+  ],
+  "text": "SCP-458, the Never-Ending Pizza Box. Open it to get Pizza Slices again and again."
+ },
+ {
+  "items": [
+   "scp_ultimate:scp_500"
+  ],
+  "text": "SCP-500, Panacea. Right-click to eat a pill that cures diseases and negative effects."
+ },
+ {
+  "items": [
+   "scp_ultimate:scp_50_aej"
+  ],
+  "text": "SCP-50-AE-J, the Patriotic Deagle. A powerful ranged weapon obtained from its containment structure."
+ },
+ {
+  "items": [
+   "scp_ultimate:scp_512"
+  ],
+  "text": "SCP-512, the Gravity Nullifying Umbrella. Hold it to slow your fall."
+ },
+ {
+  "items": [
+   "scp_ultimate:scp_5121"
+  ],
+  "text": "SCP-512 variant, the Gravity Nullifying Umbrella. Hold it to slow your fall."
+ },
+ {
+  "items": [
+   "scp_ultimate:scp_513"
+  ],
+  "text": "SCP-513, the Cow Bell. Ring it to attract SCP-513-1; ringing it is dangerous."
+ },
+ {
+  "items": [
+   "scp_ultimate:scp_538spawn",
+   "scp_ultimate:scp_548spawn",
+   "scp_ultimate:scp_573spawn",
+   "scp_ultimate:scp_594spawn",
+   "scp_ultimate:scp_682spawn",
+   "scp_ultimate:scp_714spawn",
+   "scp_ultimate:scp_718spawn",
+   "scp_ultimate:scp_772spawn",
+   "scp_ultimate:scp_789spawn",
+   "scp_ultimate:scp_811spawn",
+   "scp_ultimate:scp_822spawn",
+   "scp_ultimate:scp_843spawn",
+   "scp_ultimate:scp_860spawn",
+   "scp_ultimate:scp_872spawn",
+   "scp_ultimate:scp_912spawn",
+   "scp_ultimate:scp_914spawn",
+   "scp_ultimate:scp_939spawn",
+   "scp_ultimate:scp_966spawn",
+   "scp_ultimate:scp_997spawn",
+   "scp_ultimate:scp_999spawn"
+  ],
+  "text": "A containment protocol item for an SCP object. Using it brings the matching SCP entity or object into the world, so it is mainly a creative or admin-style way to place SCPs."
+ },
+ {
+  "items": [
+   "scp_ultimate:scp_548fragment",
+   "scp_ultimate:scp_573fragment",
+   "scp_ultimate:scp_594fragment",
+   "scp_ultimate:scp_682fragment",
+   "scp_ultimate:scp_714fragment",
+   "scp_ultimate:scp_718fragment",
+   "scp_ultimate:scp_772fragment",
+   "scp_ultimate:scp_789fragment",
+   "scp_ultimate:scp_811fragment",
+   "scp_ultimate:scp_822fragment",
+   "scp_ultimate:scp_843fragment",
+   "scp_ultimate:scp_860fragment",
+   "scp_ultimate:scp_872fragment",
+   "scp_ultimate:scp_912fragment",
+   "scp_ultimate:scp_914fragment",
+   "scp_ultimate:scp_939fragment",
+   "scp_ultimate:scp_966fragment",
+   "scp_ultimate:scp_997fragment",
+   "scp_ultimate:scp_999fragment"
+  ],
+  "text": "A fragment of a specific SCP object, used as a crafting component for that SCP's item or containment protocol."
+ },
+ {
+  "items": [
+   "scp_ultimate:scp_548poster",
+   "scp_ultimate:scp_573poster",
+   "scp_ultimate:scp_594poster",
+   "scp_ultimate:scp_682poster",
+   "scp_ultimate:scp_714poster",
+   "scp_ultimate:scp_718poster",
+   "scp_ultimate:scp_772poster",
+   "scp_ultimate:scp_789_jposter",
+   "scp_ultimate:scp_811poster",
+   "scp_ultimate:scp_822poster",
+   "scp_ultimate:scp_843poster",
+   "scp_ultimate:scp_860poster",
+   "scp_ultimate:scp_872poster",
+   "scp_ultimate:scp_912poster",
+   "scp_ultimate:scp_914poster",
+   "scp_ultimate:scp_939poster",
+   "scp_ultimate:scp_966poster",
+   "scp_ultimate:scp_997poster",
+   "scp_ultimate:scp_999poster",
+   "scp_ultimate:scp_poster_blank",
+   "scp_ultimate:scp_sign_1",
+   "scp_ultimate:scp_sign_2"
+  ],
+  "text": "Decorative wall poster showing an SCP file (or a blank one). Placed on walls for a Foundation facility look, in small and big sizes."
+ },
+ {
+  "items": [
+   "scp_ultimate:scp_548_spawn_egg",
+   "scp_ultimate:scp_594_spawn_egg",
+   "scp_ultimate:scp_682_spawn_egg",
+   "scp_ultimate:scp_718_spawn_egg",
+   "scp_ultimate:scp_772_spawn_egg",
+   "scp_ultimate:scp_772grub_spawn_egg",
+   "scp_ultimate:scp_811_spawn_egg",
+   "scp_ultimate:scp_843_spawn_egg",
+   "scp_ultimate:scp_8602_spawn_egg",
+   "scp_ultimate:scp_872_spawn_egg",
+   "scp_ultimate:scp_939_spawn_egg",
+   "scp_ultimate:scp_966_spawn_egg",
+   "scp_ultimate:scp_999_spawn_egg",
+   "scp_ultimate:scp_guard_spawn_egg",
+   "scp_ultimate:scp_scientist_spawn_egg"
+  ],
+  "text": "Spawn eggs for the SCP creatures and Foundation staff of the SCP Ultimate mod. Use on a block to spawn the matching mob."
+ },
+ {
+  "items": [
+   "scp_ultimate:scp_573"
+  ],
+  "text": "SCP-573, an item from the SCP Ultimate mod, a Foundation object that can be held or placed in an SCP display case."
+ },
+ {
+  "items": [
+   "scp_ultimate:scp_594_wool"
+  ],
+  "text": "Wool from SCP-594, the Electric Sheep. Used as a crafting material."
+ },
+ {
+  "items": [
+   "scp_ultimate:scp_714_chestplate"
+  ],
+  "text": "SCP-714, the Jaded Ring, worn in the chest slot. It is an SCP armor-type item that gives protective effects while worn."
+ },
+ {
+  "items": [
+   "scp_ultimate:scp_822"
+  ],
+  "text": "SCP-822, an SCP object item from the SCP Ultimate mod."
+ },
+ {
+  "items": [
+   "scp_ultimate:scp_822top"
+  ],
+  "text": "SCP-822 Top, a part of SCP-822 used in its crafting or construction."
+ },
+ {
+  "items": [
+   "scp_ultimate:scp_843_sapling"
+  ],
+  "text": "SCP-843 sapling. Plant it on soil to grow the SCP-843 tree from the SCP Ultimate mod."
+ },
+ {
+  "items": [
+   "scp_ultimate:scp_8602_tail"
+  ],
+  "text": "Tail of SCP-860-2, the Forest Knight. Dropped by SCP-860-2 and used as a crafting material."
+ },
+ {
+  "items": [
+   "scp_ultimate:scp_860_door"
+  ],
+  "text": "SCP-860 door. A door that leads into the SCP-860 forest dimension when opened with the matching key."
+ },
+ {
+  "items": [
+   "scp_ultimate:scp_860_key"
+  ],
+  "text": "SCP-860, the Blue Key. Use it on the SCP-860 door to enter the SCP-860-1 forest."
+ },
+ {
+  "items": [
+   "scp_ultimate:scp_860dirt",
+   "scp_ultimate:scp_860grass"
+  ],
+  "text": "Dirt and grass blocks from the SCP-860 forest, used as terrain blocks."
+ },
+ {
+  "items": [
+   "scp_ultimate:scp_912_armor_helmet",
+   "scp_ultimate:scp_912_armor_chestplate",
+   "scp_ultimate:scp_912_armor_leggings",
+   "scp_ultimate:scp_912_armor_boots"
+  ],
+  "text": "SCP-912 armor set, a four-piece suit of armor from the SCP Ultimate mod. Wear all pieces for the best protection."
+ },
+ {
+  "items": [
+   "scp_ultimate:scp_914_block",
+   "scp_ultimate:scp_914_block_2"
+  ],
+  "text": "SCP-914 machine blocks. SCP-914 is a clockwork device that refines items placed inside it, with the mode set by its knob."
+ },
+ {
+  "items": [
+   "scp_ultimate:scp_914_clockwork"
+  ],
+  "text": "Clockwork component used to craft the SCP-914 machine."
+ },
+ {
+  "items": [
+   "scp_ultimate:scp_939_claw"
+  ],
+  "text": "Claw of SCP-939. Dropped by SCP-939 and used as a crafting material."
+ },
+ {
+  "items": [
+   "scp_ultimate:scp_997"
+  ],
+  "text": "SCP-997, an SCP object item from the SCP Ultimate mod."
+ },
+ {
+  "items": [
+   "scp_ultimate:scp_battery"
+  ],
+  "text": "SCP Battery, an energy item used to power SCP devices and some crafting recipes."
+ },
+ {
+  "items": [
+   "scp_ultimate:scp_catalogue"
+  ],
+  "text": "SCP-000-J, the SCP catalogue. A book-like item listing SCP objects; right-click to read it."
+ },
+ {
+  "items": [
+   "scp_ultimate:scp_crafter"
+  ],
+  "text": "SCP Crafter, a special crafting block. Right-click it to open a GUI for making SCP-related items."
+ },
+ {
+  "items": [
+   "scp_ultimate:scpbutton_1",
+   "scp_ultimate:scpbutton_11"
+  ],
+  "text": "SCP Button. A facility-style button that gives a redstone signal when pressed; the second form is the activated look."
+ },
+ {
+  "items": [
+   "scp_ultimate:scpkeycard_1lvl_1",
+   "scp_ultimate:scpkeycard_1lvl_2",
+   "scp_ultimate:scpkeycard_1lvl_3",
+   "scp_ultimate:scpkeycard_1lvl_4",
+   "scp_ultimate:scpkeycard_1lvl_5",
+   "scp_ultimate:scpkeycard_1lvl_6",
+   "scp_ultimate:scpkeycard_11"
+  ],
+  "text": "Keycard reader blocks for Levels 1 to 5 and Omni. Swipe the matching or higher keycard on them to give a redstone signal and open doors; the last form is the activated look."
+ },
+ {
+  "items": [
+   "scp_ultimate:scrap_iron"
+  ],
+  "text": "Scrap iron, a salvage material used in crafting SCP-related items."
+ },
+ {
+  "items": [
+   "scp_ultimate:servers_1"
+  ],
+  "text": "Decorative server rack block for facility rooms."
+ },
+ {
+  "items": [
+   "scp_ultimate:shelf_1",
+   "scp_ultimate:shelf_13d",
+   "scp_ultimate:shelf_1ammo",
+   "scp_ultimate:shelf_1apple",
+   "scp_ultimate:shelf_1battery",
+   "scp_ultimate:shelf_1blank",
+   "scp_ultimate:shelf_1book",
+   "scp_ultimate:shelf_1candy_1",
+   "scp_ultimate:shelf_1candy_2",
+   "scp_ultimate:shelf_1candy_3",
+   "scp_ultimate:shelf_1candy_4",
+   "scp_ultimate:shelf_1candy_5",
+   "scp_ultimate:shelf_1candy_6",
+   "scp_ultimate:shelf_1card",
+   "scp_ultimate:shelf_1catalogue",
+   "scp_ultimate:shelf_1chip",
+   "scp_ultimate:shelf_1classdboot",
+   "scp_ultimate:shelf_1classdchest",
+   "scp_ultimate:shelf_1classdleg",
+   "scp_ultimate:shelf_1claw",
+   "scp_ultimate:shelf_1cup",
+   "scp_ultimate:shelf_1disk",
+   "scp_ultimate:shelf_1drink_1",
+   "scp_ultimate:shelf_1drink_10",
+   "scp_ultimate:shelf_1drink_11",
+   "scp_ultimate:shelf_1drink_12",
+   "scp_ultimate:shelf_1drink_13",
+   "scp_ultimate:shelf_1drink_14",
+   "scp_ultimate:shelf_1drink_15",
+   "scp_ultimate:shelf_1drink_16",
+   "scp_ultimate:shelf_1drink_17",
+   "scp_ultimate:shelf_1drink_18",
+   "scp_ultimate:shelf_1drink_19",
+   "scp_ultimate:shelf_1drink_2",
+   "scp_ultimate:shelf_1drink_20",
+   "scp_ultimate:shelf_1drink_21",
+   "scp_ultimate:shelf_1drink_22",
+   "scp_ultimate:shelf_1drink_23",
+   "scp_ultimate:shelf_1drink_3",
+   "scp_ultimate:shelf_1drink_4",
+   "scp_ultimate:shelf_1drink_5",
+   "scp_ultimate:shelf_1drink_6",
+   "scp_ultimate:shelf_1drink_7",
+   "scp_ultimate:shelf_1drink_8",
+   "scp_ultimate:shelf_1drink_9",
+   "scp_ultimate:shelf_1gasmask",
+   "scp_ultimate:shelf_1gear",
+   "scp_ultimate:shelf_1hat",
+   "scp_ultimate:shelf_1knife",
+   "scp_ultimate:shelf_1lvl_1",
+   "scp_ultimate:shelf_1lvl_2",
+   "scp_ultimate:shelf_1lvl_3",
+   "scp_ultimate:shelf_1lvl_4",
+   "scp_ultimate:shelf_1lvl_5",
+   "scp_ultimate:shelf_1lvl_6",
+   "scp_ultimate:shelf_1night",
+   "scp_ultimate:shelf_1p_90",
+   "scp_ultimate:shelf_1paper",
+   "scp_ultimate:shelf_1pistol",
+   "scp_ultimate:shelf_1pizza",
+   "scp_ultimate:shelf_1rattail",
+   "scp_ultimate:shelf_1raw",
+   "scp_ultimate:shelf_1scp_005",
+   "scp_ultimate:shelf_1scp_006",
+   "scp_ultimate:shelf_1scp_035",
+   "scp_ultimate:shelf_1scp_063",
+   "scp_ultimate:shelf_1scp_076",
+   "scp_ultimate:shelf_1scp_093",
+   "scp_ultimate:shelf_1scp_1023",
+   "scp_ultimate:shelf_1scp_109",
+   "scp_ultimate:shelf_1scp_127",
+   "scp_ultimate:shelf_1scp_143axe",
+   "scp_ultimate:shelf_1scp_143hoe",
+   "scp_ultimate:shelf_1scp_143pic",
+   "scp_ultimate:shelf_1scp_143showel",
+   "scp_ultimate:shelf_1scp_143sword",
+   "scp_ultimate:shelf_1scp_1499",
+   "scp_ultimate:shelf_1scp_195",
+   "scp_ultimate:shelf_1scp_207",
+   "scp_ultimate:shelf_1scp_217",
+   "scp_ultimate:shelf_1scp_287",
+   "scp_ultimate:shelf_1scp_354",
+   "scp_ultimate:shelf_1scp_420",
+   "scp_ultimate:shelf_1scp_427",
+   "scp_ultimate:shelf_1scp_500",
+   "scp_ultimate:shelf_1scp_512",
+   "scp_ultimate:shelf_1scp_5121",
+   "scp_ultimate:shelf_1scp_513",
+   "scp_ultimate:shelf_1scp_573",
+   "scp_ultimate:shelf_1scp_714",
+   "scp_ultimate:shelf_1scp_860",
+   "scp_ultimate:shelf_1scp_912boot",
+   "scp_ultimate:shelf_1scp_912chest",
+   "scp_ultimate:shelf_1scp_912head",
+   "scp_ultimate:shelf_1scp_912leg",
+   "scp_ultimate:shelf_1seed",
+   "scp_ultimate:shelf_1shield",
+   "scp_ultimate:shelf_1sulf",
+   "scp_ultimate:shelf_1syr_0",
+   "scp_ultimate:shelf_1syr_1",
+   "scp_ultimate:shelf_1syr_2",
+   "scp_ultimate:shelf_1syr_3",
+   "scp_ultimate:shelf_1syr_4",
+   "scp_ultimate:shelf_1tail",
+   "scp_ultimate:shelf_1telekill",
+   "scp_ultimate:shelf_1telekillaxe",
+   "scp_ultimate:shelf_1telekillboot",
+   "scp_ultimate:shelf_1telekillchest",
+   "scp_ultimate:shelf_1telekillhead",
+   "scp_ultimate:shelf_1telekillhoe",
+   "scp_ultimate:shelf_1telekillleg",
+   "scp_ultimate:shelf_1telekillpic",
+   "scp_ultimate:shelf_1telekillshowel",
+   "scp_ultimate:shelf_1telekillsword",
+   "scp_ultimate:shelf_1wrench"
+  ],
+  "text": "SCP Display Case, a decorative glass case that shows a particular item or SCP object on a shelf. Each variant displays a different item, and they are purely for decoration."
+ },
+ {
+  "items": [
+   "scp_ultimate:sliding_door_11",
+   "scp_ultimate:sliding_door_14",
+   "scp_ultimate:sliding_door_item",
+   "scp_ultimate:sliding_door_new_1",
+   "scp_ultimate:sliding_door_new_2",
+   "scp_ultimate:sliding_door_new_3",
+   "scp_ultimate:sliding_door_new_4"
+  ],
+  "text": "Facility-style single sliding doors. Place them in a doorway; they slide open when activated (by hand or a redstone signal depending on the variant)."
+ },
+ {
+  "items": [
+   "scp_ultimate:sliding_door_double_item",
+   "scp_ultimate:sliding_door_double_new_1",
+   "scp_ultimate:sliding_door_double_new_2",
+   "scp_ultimate:sliding_door_double_new_3",
+   "scp_ultimate:sliding_door_double_new_4"
+  ],
+  "text": "Facility-style double sliding doors with two panels that slide apart. Place them in a wide doorway and open them like the single versions."
+ },
+ {
+  "items": [
+   "scp_ultimate:smoke_block"
+  ],
+  "text": "Smoker Block, a block that releases smoke when powered. Used for atmosphere and effects."
+ },
+ {
+  "items": [
+   "scp_ultimate:smoke_block_1",
+   "scp_ultimate:smoke_block_1off",
+   "scp_ultimate:smoke_block_2",
+   "scp_ultimate:smoke_block_2off",
+   "scp_ultimate:smoke_block_3",
+   "scp_ultimate:smoke_block_3off",
+   "scp_ultimate:smoke_block_4",
+   "scp_ultimate:smoke_block_4off",
+   "scp_ultimate:smoke_block_5",
+   "scp_ultimate:smoke_block_5off",
+   "scp_ultimate:smoke_block_6",
+   "scp_ultimate:smoke_block_6off"
+  ],
+  "text": "Decorative smoke blocks that emit smoke particles, in several colours; the off variants are the inactive versions."
+ },
+ {
+  "items": [
+   "scp_ultimate:steel"
+  ],
+  "text": "Steel ingot, a metal material used to craft SCP blocks, tools and devices."
+ },
+ {
+  "items": [
+   "scp_ultimate:steel_floor_1",
+   "scp_ultimate:steel_floor_dark_1"
+  ],
+  "text": "Steel floor blocks in light and dark finishes, for facility floors and walls."
+ },
+ {
+  "items": [
+   "scp_ultimate:steel_floor_slab",
+   "scp_ultimate:steel_floor_slab_dark_1"
+  ],
+  "text": "Slab versions of the steel floor blocks, in light and dark."
+ },
+ {
+  "items": [
+   "scp_ultimate:steel_stairs_1",
+   "scp_ultimate:steel_stairs_dark_1"
+  ],
+  "text": "Stair versions of the steel floor blocks, in light and dark."
+ },
+ {
+  "items": [
+   "scp_ultimate:stonechair",
+   "scp_ultimate:stonechair_3",
+   "scp_ultimate:woodchair"
+  ],
+  "text": "Decorative chairs in stone, office and wood styles. Right-click to sit on them."
+ },
+ {
+  "items": [
+   "scp_ultimate:stonetable",
+   "scp_ultimate:stonetable_3",
+   "scp_ultimate:woodtable"
+  ],
+  "text": "Decorative tables in stone, office and wood styles."
+ },
+ {
+  "items": [
+   "scp_ultimate:sulfuric_acid_bucket"
+  ],
+  "text": "Bucket of sulfuric acid, a hazardous liquid. Place it to make an acid pool that damages those who touch it."
+ },
+ {
+  "items": [
+   "scp_ultimate:syringe"
+  ],
+  "text": "Syringe, a medical tool. Right-click to inject yourself or use on a target for the effect of its contents."
+ },
+ {
+  "items": [
+   "scp_ultimate:very_fine_syringe"
+  ],
+  "text": "Very Fine Syringe, a more precise syringe used in crafting and SCP-related procedures."
+ },
+ {
+  "items": [
+   "scp_ultimate:telekill_axe",
+   "scp_ultimate:telekill_hoe",
+   "scp_ultimate:telekill_pickaxe",
+   "scp_ultimate:telekill_shovel",
+   "scp_ultimate:telekill_sword"
+  ],
+  "text": "Telekill alloy tools and sword, a full tool set crafted from Telekill ingots."
+ },
+ {
+  "items": [
+   "scp_ultimate:telekill_block"
+  ],
+  "text": "Telekill Alloy Block, a storage block crafted from Telekill alloy ingots."
+ },
+ {
+  "items": [
+   "scp_ultimate:telekill_ore_1",
+   "scp_ultimate:telekill_ore_2"
+  ],
+  "text": "Telekill Ore and Deepslate Telekill Ore. Mine them with a strong pickaxe to obtain Telekill material."
+ },
+ {
+  "items": [
+   "scp_ultimate:terminal_1",
+   "scp_ultimate:terminal_2",
+   "scp_ultimate:terminal_3",
+   "scp_ultimate:terminal_4"
+  ],
+  "text": "Decorative computer terminals in four styles for facility rooms."
+ },
+ {
+  "items": [
+   "scp_ultimate:tesla_1"
+  ],
+  "text": "Tesla, a decorative tesla coil block for facility settings."
+ },
+ {
+  "items": [
+   "scp_ultimate:tesla_gate"
+  ],
+  "text": "Tesla Gate, a trap block that zaps nearby players or mobs with electricity when triggered."
+ },
+ {
+  "items": [
+   "scp_ultimate:tesla_trap_activated",
+   "scp_ultimate:tesla_trap_deactivated",
+   "scp_ultimate:tesla_trap_ready"
+  ],
+  "text": "Tesla Trap block in its activated, deactivated and ready states. It discharges electricity at entities that come close."
+ },
+ {
+  "items": [
+   "scp_ultimate:thebox_1"
+  ],
+  "text": "The Box, a decorative box block for facility scenes."
+ },
+ {
+  "items": [
+   "scp_ultimate:tile_dark_stairs",
+   "scp_ultimate:tile_small_stairs",
+   "scp_ultimate:tile_stairs"
+  ],
+  "text": "Stairs matching the tile blocks, in dark, small and regular styles."
+ },
+ {
+  "items": [
+   "scp_ultimate:tiles",
+   "scp_ultimate:tiles_dark",
+   "scp_ultimate:tiles_small"
+  ],
+  "text": "Facility tile blocks in regular, dark and small-tile styles, used for floors and walls."
+ },
+ {
+  "items": [
+   "scp_ultimate:tiles_dark_slab",
+   "scp_ultimate:tiles_slab",
+   "scp_ultimate:tiles_small_slab"
+  ],
+  "text": "Slabs matching the tile blocks, in dark, regular and small styles."
+ },
+ {
+  "items": [
+   "scp_ultimate:toilet_1"
+  ],
+  "text": "Decorative toilet block. Right-click to flush."
+ },
+ {
+  "items": [
+   "scp_ultimate:toilet_2"
+  ],
+  "text": "SCP-789-J, the toilet. A decorative toilet block that is an SCP object."
+ },
+ {
+  "items": [
+   "scp_ultimate:trash_bin"
+  ],
+  "text": "Trash Bin. Right-click to open it and throw items away."
+ },
+ {
+  "items": [
+   "scp_ultimate:uhpc_block_with_steel_fibers"
+  ],
+  "text": "UHPC Block With Steel Fibers, a very strong building block of ultra-high-performance concrete."
+ },
+ {
+  "items": [
+   "scp_ultimate:ventilation",
+   "scp_ultimate:ventilation_2"
+  ],
+  "text": "Ventilation blocks (floor/ceiling grill and wall version) for a facility look."
+ },
+ {
+  "items": [
+   "scp_ultimate:ventilation_fan"
+  ],
+  "text": "Ventilation Fan, a decorative animated fan block."
+ },
+ {
+  "items": [
+   "scp_ultimate:water_cooler",
+   "scp_ultimate:water_cooler_upper",
+   "scp_ultimate:watercooleritem"
+  ],
+  "text": "Water Cooler, a decorative office water dispenser that is placed as two blocks tall."
+ },
+ {
+  "items": [
+   "scp_ultimate:wrench"
+  ],
+  "text": "Wrench, a tool used to work on SCP machines and devices."
+ }
+]

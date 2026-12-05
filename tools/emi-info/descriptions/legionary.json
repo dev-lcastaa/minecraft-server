@@ -1,0 +1,9 @@
+[
+{"items": ["cudgel", "cudgel_gui", "cudgel_handheld"], "text": "The Cudgel, a blunt melee weapon. The gui and handheld entries are the model variants of the same item."},
+{"items": ["forgotten_bone", "gold_shards"], "text": "Crafting materials from Legionary: Forgotten Bone and Gold Shards, used to craft its gear and decor."},
+{"items": ["forgotten_bone_crate"], "text": "A decorative storage-style crate crafted from Forgotten Bones."},
+{"items": ["golden_chain", "golden_lantern", "golden_soul_lantern", "golden_cupric_lantern"], "text": "Golden decorative lighting: a chain plus lanterns in normal, soul and cupric flame variants. Place or hang them as light sources."},
+{"items": ["thermal_stone"], "text": "A trinket carried to help the holder resist extreme temperatures."},
+{"items": ["unbreakable_head"], "text": "The head of The Unbreakable, a Legionary boss. Can be placed as a trophy or worn as decoration."},
+{"items": ["unbreakable_spawn_egg"], "text": "Spawns The Unbreakable, a Legionary boss mob."}
+]

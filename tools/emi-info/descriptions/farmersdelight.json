@@ -1,0 +1,844 @@
+[
+ {
+  "items": [
+   "acacia_cabinet",
+   "bamboo_cabinet",
+   "birch_cabinet",
+   "cherry_cabinet",
+   "crimson_cabinet",
+   "dark_oak_cabinet",
+   "jungle_cabinet",
+   "mangrove_cabinet",
+   "oak_cabinet",
+   "spruce_cabinet",
+   "warped_cabinet"
+  ],
+  "text": "Wooden storage cabinet in several wood types. Holds a small inventory, can be placed on walls or ceilings, and shows its contents when opened."
+ },
+ {
+  "items": [
+   "black_hanging_canvas_sign",
+   "blue_hanging_canvas_sign",
+   "brown_hanging_canvas_sign",
+   "cyan_hanging_canvas_sign",
+   "gray_hanging_canvas_sign",
+   "green_hanging_canvas_sign",
+   "light_blue_hanging_canvas_sign",
+   "light_gray_hanging_canvas_sign",
+   "lime_hanging_canvas_sign",
+   "magenta_hanging_canvas_sign",
+   "orange_hanging_canvas_sign",
+   "pink_hanging_canvas_sign",
+   "purple_hanging_canvas_sign",
+   "red_hanging_canvas_sign",
+   "white_hanging_canvas_sign",
+   "yellow_hanging_canvas_sign"
+  ],
+  "text": "Hanging sign made from canvas in a dye colour. Place it under a block or fence and right-click to edit the text; dye it to change colour."
+ },
+ {
+  "items": [
+   "black_canvas_sign",
+   "blue_canvas_sign",
+   "brown_canvas_sign",
+   "canvas_sign",
+   "cyan_canvas_sign",
+   "gray_canvas_sign",
+   "green_canvas_sign",
+   "light_blue_canvas_sign",
+   "light_gray_canvas_sign",
+   "lime_canvas_sign",
+   "magenta_canvas_sign",
+   "orange_canvas_sign",
+   "pink_canvas_sign",
+   "purple_canvas_sign",
+   "red_canvas_sign",
+   "white_canvas_sign",
+   "yellow_canvas_sign"
+  ],
+  "text": "Wall or standing sign made from canvas in a dye colour. Right-click to edit the text; dye it to change colour."
+ },
+ {
+  "items": [
+   "hanging_canvas_sign"
+  ],
+  "text": "Undyed hanging sign made from canvas. Place it under a block or fence and right-click to edit the text."
+ },
+ {
+  "items": [
+   "diamond_knife",
+   "flint_knife",
+   "golden_knife",
+   "iron_knife",
+   "netherite_knife"
+  ],
+  "text": "Knife used on a Cutting Board to slice food and harvest items quickly, and as a tool for cutting straw, hay and similar blocks. Different materials differ in durability and speed."
+ },
+ {
+  "items": [
+   "beetroot_crate",
+   "cabbage_crate",
+   "carrot_crate",
+   "onion_crate",
+   "potato_crate",
+   "tomato_crate"
+  ],
+  "text": "Storage block that compactly holds 9 of a crop. Craft it from the crop and break it down again to get the items back."
+ },
+ {
+  "items": [
+   "wild_beetroots",
+   "wild_cabbages",
+   "wild_carrots",
+   "wild_onions",
+   "wild_potatoes",
+   "wild_rice",
+   "wild_tomatoes"
+  ],
+  "text": "Wild version of a crop that grows naturally in the world. Break it to get the crop or seeds so you can start farming."
+ },
+ {
+  "items": [
+   "apple_cider"
+  ],
+  "text": "Sweet drink made from apples, a bottle of sugar-sweetened juice. Drinking it gives a short Absorption effect."
+ },
+ {
+  "items": [
+   "apple_pie"
+  ],
+  "text": "Whole apple pie placed as a block. Cut it with a knife to get slices; each slice can be eaten."
+ },
+ {
+  "items": [
+   "apple_pie_slice"
+  ],
+  "text": "Slice of apple pie, cut from a whole pie. Eat it as a quick snack."
+ },
+ {
+  "items": [
+   "bacon"
+  ],
+  "text": "Raw bacon, obtained by cutting raw porkchop on a Cutting Board. Cook it in a Skillet or Stove, or in a furnace."
+ },
+ {
+  "items": [
+   "bacon_and_eggs"
+  ],
+  "text": "Hearty prepared meal of bacon and fried eggs. Crafted from cooked bacon, a fried egg and a bowl; grants Comfort."
+ },
+ {
+  "items": [
+   "bacon_sandwich"
+  ],
+  "text": "Sandwich of cooked bacon, cabbage leaf and tomato on bread. Crafted from ingredients and gives a lasting meal."
+ },
+ {
+  "items": [
+   "baked_cod_stew"
+  ],
+  "text": "Stew of cod, potato, egg and tomato sauce, cooked in a Cooking Pot with a bowl. Grants the Comfort effect."
+ },
+ {
+  "items": [
+   "bamboo_basket"
+  ],
+  "text": "Basket woven from bamboo that holds items. Placed as a block it acts as a storage container and can collect items dropped into it."
+ },
+ {
+  "items": [
+   "barbecue_stick"
+  ],
+  "text": "Skewered meal of meat and vegetables, crafted from a stick and ingredients. Grants a boost to Nourishment."
+ },
+ {
+  "items": [
+   "beef_patty"
+  ],
+  "text": "Cooked patty made from minced beef; cook minced beef on a Skillet or in a furnace. Used in hamburgers."
+ },
+ {
+  "items": [
+   "beef_stew"
+  ],
+  "text": "Hearty stew of beef, carrots and potatoes. Cook it in a Cooking Pot with a bowl; grants the Comfort effect."
+ },
+ {
+  "items": [
+   "bone_broth"
+  ],
+  "text": "Rich broth made by boiling bones in a Cooking Pot with a bowl; grants Comfort. Also used to make other recipes."
+ },
+ {
+  "items": [
+   "brown_mushroom_colony"
+  ],
+  "text": "Compact block of brown mushrooms that grows in dark places. Place it to grow mushrooms and harvest them with a Knife."
+ },
+ {
+  "items": [
+   "cabbage"
+  ],
+  "text": "Leafy vegetable crop. Plant cabbage seeds on farmland; cut it with a Knife for cabbage leaves, or eat it raw."
+ },
+ {
+  "items": [
+   "cabbage_leaf"
+  ],
+  "text": "Leaf cut from cabbage. Eaten on its own or used in salads, rolls and sandwiches."
+ },
+ {
+  "items": [
+   "cabbage_rolls"
+  ],
+  "text": "Cabbage leaves wrapped around meat, prepared on a Cooking Pot; grants Nourishment."
+ },
+ {
+  "items": [
+   "cabbage_seeds"
+  ],
+  "text": "Seeds for growing cabbage. Plant on tilled farmland; obtain by breaking wild cabbages."
+ },
+ {
+  "items": [
+   "cake_slice"
+  ],
+  "text": "Slice of a cake. Cut a cake with a knife to get the slices; each can be eaten."
+ },
+ {
+  "items": [
+   "canvas"
+  ],
+  "text": "Woven fabric crafted from string. Used to make canvas signs and other building items."
+ },
+ {
+  "items": [
+   "canvas_rug"
+  ],
+  "text": "Decorative rug made from canvas. Lay it on the floor for decoration; dye with colours."
+ },
+ {
+  "items": [
+   "chicken_cuts"
+  ],
+  "text": "Raw chicken cut into pieces with a Knife on a Cutting Board. Cook before eating."
+ },
+ {
+  "items": [
+   "chicken_sandwich"
+  ],
+  "text": "Sandwich of cooked chicken cuts, cabbage leaf and tomato on bread."
+ },
+ {
+  "items": [
+   "chicken_soup"
+  ],
+  "text": "Warming soup from chicken, vegetables and a bowl cooked in a Cooking Pot; grants Comfort."
+ },
+ {
+  "items": [
+   "chocolate_pie"
+  ],
+  "text": "Whole chocolate pie placed as a block. Cut it with a knife to get slices."
+ },
+ {
+  "items": [
+   "chocolate_pie_slice"
+  ],
+  "text": "Slice of chocolate pie, cut from a whole pie. Eat it as a snack."
+ },
+ {
+  "items": [
+   "cod_roll"
+  ],
+  "text": "Roll of cod and kelp wrapped in rice, crafted from ingredients; grants a mild meal."
+ },
+ {
+  "items": [
+   "cod_slice"
+  ],
+  "text": "Raw cod slice cut from raw cod on a Cutting Board. Cook it before eating."
+ },
+ {
+  "items": [
+   "cooked_bacon"
+  ],
+  "text": "Bacon cooked in a Skillet, Stove or furnace. A filling meat food and ingredient."
+ },
+ {
+  "items": [
+   "cooked_chicken_cuts"
+  ],
+  "text": "Chicken cuts cooked in a Skillet, Stove or furnace. Used in sandwiches and soups."
+ },
+ {
+  "items": [
+   "cooked_cod_slice"
+  ],
+  "text": "Cod slice cooked in a Skillet, Stove or furnace. A quick fish snack and ingredient."
+ },
+ {
+  "items": [
+   "cooked_mutton_chops"
+  ],
+  "text": "Mutton chops cooked in a Skillet, Stove or furnace. A filling meat food and ingredient."
+ },
+ {
+  "items": [
+   "cooked_rice"
+  ],
+  "text": "Rice cooked in a Cooking Pot with a bowl. A staple ingredient in many dishes."
+ },
+ {
+  "items": [
+   "cooked_salmon_slice"
+  ],
+  "text": "Salmon slice cooked in a Skillet, Stove or furnace. A quick fish snack and ingredient."
+ },
+ {
+  "items": [
+   "cooking_pot"
+  ],
+  "text": "Place on top of a heat source (Stove, campfire, or other) to cook multi-ingredient meals. Put ingredients and a container in, then collect the dish."
+ },
+ {
+  "items": [
+   "cutting_board"
+  ],
+  "text": "Block for slicing food and preparing ingredients. Place an item on it and use a Knife, axe, pickaxe, shovel or shears to process it."
+ },
+ {
+  "items": [
+   "debug_pumpkin_pie"
+  ],
+  "text": "Debug test item for pumpkin pie. Not obtainable in normal survival play."
+ },
+ {
+  "items": [
+   "dog_food"
+  ],
+  "text": "Meat-based food for tamed wolves. Feed it to a dog to heal it and give a temporary effect."
+ },
+ {
+  "items": [
+   "dumplings"
+  ],
+  "text": "Dumplings of minced meat and cabbage wrapped in dough, cooked in a Cooking Pot; grants Comfort."
+ },
+ {
+  "items": [
+   "egg_sandwich"
+  ],
+  "text": "Sandwich with a fried egg, bread, and vegetables."
+ },
+ {
+  "items": [
+   "fish_stew"
+  ],
+  "text": "Stew of fish and vegetables, cooked in a Cooking Pot with a bowl; grants Comfort."
+ },
+ {
+  "items": [
+   "fried_egg"
+  ],
+  "text": "An egg cooked in a Skillet, Stove or furnace. A simple food and ingredient."
+ },
+ {
+  "items": [
+   "fried_rice"
+  ],
+  "text": "Rice stir-fried with egg and vegetables in a Cooking Pot; a filling meal granting Nourishment."
+ },
+ {
+  "items": [
+   "fruit_salad"
+  ],
+  "text": "Mixed fruit in a bowl, crafted from fruit; grants Nourishment."
+ },
+ {
+  "items": [
+   "full_tatami_mat"
+  ],
+  "text": "Large tatami mat. Place it on the floor as a Japanese-style bed or decoration."
+ },
+ {
+  "items": [
+   "gleaming_salad"
+  ],
+  "text": "Bowl of Gleaming Salad, served from the block by right-click with a bowl. Eaten for a boost to Nourishment."
+ },
+ {
+  "items": [
+   "gleaming_salad_block"
+  ],
+  "text": "Feast block of a large gleaming salad. Place it and right-click with a Bowl to serve portions."
+ },
+ {
+  "items": [
+   "glow_berry_custard"
+  ],
+  "text": "Sweet custard made from glow berries, milk and eggs; gives Night Vision for a time."
+ },
+ {
+  "items": [
+   "grilled_salmon"
+  ],
+  "text": "Salmon grilled with seasoning, crafted in a Cooking Pot; grants Nourishment."
+ },
+ {
+  "items": [
+   "half_tatami_mat"
+  ],
+  "text": "Small tatami mat. Place it on the floor; two halves form a full mat."
+ },
+ {
+  "items": [
+   "ham"
+  ],
+  "text": "Raw ham cut from a pork leg. Cook it to get smoked ham."
+ },
+ {
+  "items": [
+   "hamburger"
+  ],
+  "text": "Burger with a beef patty, cabbage and tomato in bread. Crafted from ingredients."
+ },
+ {
+  "items": [
+   "honey_cookie"
+  ],
+  "text": "Sweet cookie made with honey, crafted from honey bottle and wheat dough."
+ },
+ {
+  "items": [
+   "honey_glazed_ham"
+  ],
+  "text": "Plate of honey glazed ham, served from the block with a bowl or plate. Eaten for a lasting meal."
+ },
+ {
+  "items": [
+   "honey_glazed_ham_block"
+  ],
+  "text": "Feast block of a honey glazed ham. Place it and right-click with a Bowl to serve portions."
+ },
+ {
+  "items": [
+   "horse_feed"
+  ],
+  "text": "Nutritious feed for horses. Feed it to a horse to heal it and give a temporary boost."
+ },
+ {
+  "items": [
+   "hot_cocoa"
+  ],
+  "text": "Warm cocoa drink made from cocoa and milk; grants Comfort and removes some negative effects."
+ },
+ {
+  "items": [
+   "kelp_roll"
+  ],
+  "text": "Rolled kelp with fish and rice. Cut with a Knife into slices."
+ },
+ {
+  "items": [
+   "kelp_roll_slice"
+  ],
+  "text": "Slice of kelp roll, cut with a Knife. Eat as a snack."
+ },
+ {
+  "items": [
+   "melon_juice"
+  ],
+  "text": "Juice from melon slices. Drinking it gives a refreshing boost."
+ },
+ {
+  "items": [
+   "melon_popsicle"
+  ],
+  "text": "Cool treat from melon and ice on a stick; grants Speed for a short time."
+ },
+ {
+  "items": [
+   "milk_bottle"
+  ],
+  "text": "Milk in a bottle. Drinking it cures negative effects, and it is used in recipes."
+ },
+ {
+  "items": [
+   "minced_beef"
+  ],
+  "text": "Beef minced on a Cutting Board. Used for patties, pasta and meatballs."
+ },
+ {
+  "items": [
+   "mixed_salad"
+  ],
+  "text": "Bowl of mixed greens and vegetables; grants Nourishment."
+ },
+ {
+  "items": [
+   "mug"
+  ],
+  "text": "Drinking vessel crafted from glass and used for hot drinks."
+ },
+ {
+  "items": [
+   "mushroom_rice"
+  ],
+  "text": "Rice and mushrooms cooked in a Cooking Pot with a bowl; grants Nourishment."
+ },
+ {
+  "items": [
+   "mutton_chops"
+  ],
+  "text": "Raw mutton chops cut from raw mutton on a Cutting Board. Cook before eating."
+ },
+ {
+  "items": [
+   "mutton_wrap"
+  ],
+  "text": "Wrap of cooked mutton chops with cabbage and onion; a hearty meal."
+ },
+ {
+  "items": [
+   "nether_salad"
+  ],
+  "text": "Salad made with nether fungus and warped/crimson ingredients; a fire-themed meal."
+ },
+ {
+  "items": [
+   "noodle_soup"
+  ],
+  "text": "Soup of pasta and meat cooked in a Cooking Pot; grants Comfort."
+ },
+ {
+  "items": [
+   "onion"
+  ],
+  "text": "Root vegetable crop. Plant it on farmland; also used in soups and stews."
+ },
+ {
+  "items": [
+   "onion_soup"
+  ],
+  "text": "Soup of onions cooked in a Cooking Pot; grants Comfort."
+ },
+ {
+  "items": [
+   "organic_compost"
+  ],
+  "text": "Compost block that turns into rich soil. Keep damp and with a decomposition process; used to improve farmland."
+ },
+ {
+  "items": [
+   "pasta_with_meatballs"
+  ],
+  "text": "Pasta with minced beef meatballs, cooked in a Cooking Pot; grants Comfort."
+ },
+ {
+  "items": [
+   "pasta_with_mutton_chop"
+  ],
+  "text": "Pasta served with mutton chops, cooked in a Cooking Pot; grants Comfort."
+ },
+ {
+  "items": [
+   "pie_crust"
+  ],
+  "text": "Pastry base for pies, crafted from wheat dough. Fill it to make pies."
+ },
+ {
+  "items": [
+   "pumpkin_pie_slice"
+  ],
+  "text": "Slice of pumpkin pie. Cut a pumpkin pie with a knife to get slices; eat as a snack."
+ },
+ {
+  "items": [
+   "pumpkin_slice"
+  ],
+  "text": "Slice of pumpkin cut on a Cutting Board with a Knife. Used in pumpkin recipes."
+ },
+ {
+  "items": [
+   "pumpkin_soup"
+  ],
+  "text": "Soup made from pumpkin, cooked in a Cooking Pot; grants Comfort."
+ },
+ {
+  "items": [
+   "ratatouille"
+  ],
+  "text": "Vegetable stew of tomato, onion and more, cooked in a Cooking Pot; grants Comfort."
+ },
+ {
+  "items": [
+   "raw_pasta"
+  ],
+  "text": "Uncooked pasta made from wheat dough on a Cutting Board. Cook it in a Cooking Pot."
+ },
+ {
+  "items": [
+   "red_mushroom_colony"
+  ],
+  "text": "Compact block of red mushrooms that grows in dark places. Place it to grow mushrooms and harvest them with a Knife."
+ },
+ {
+  "items": [
+   "rice"
+  ],
+  "text": "Grain from rice paddies. Plant it in water, or use as food and ingredient."
+ },
+ {
+  "items": [
+   "rice_bag"
+  ],
+  "text": "Compact storage of 9 Rice. Craft it from rice and break it down to get the items back."
+ },
+ {
+  "items": [
+   "rice_bale"
+  ],
+  "text": "Decorative storage block made from rice panicles. Can be crafted back into the panicles."
+ },
+ {
+  "items": [
+   "rice_panicle"
+  ],
+  "text": "Plant part of rice. Harvest it from rice crops; used to craft rice bales or straw."
+ },
+ {
+  "items": [
+   "rice_roll_medley_block"
+  ],
+  "text": "Feast block of rice rolls. Place it and right-click with a Bowl to serve portions."
+ },
+ {
+  "items": [
+   "rich_soil"
+  ],
+  "text": "Fertile soil block that boosts mushroom and crop growth. Made from organic compost."
+ },
+ {
+  "items": [
+   "rich_soil_farmland"
+  ],
+  "text": "Rich soil tilled for farming. Crops planted on it grow quickly, and it stays hydrated."
+ },
+ {
+  "items": [
+   "roast_chicken"
+  ],
+  "text": "Plate of roast chicken, served from the block with a bowl. Eaten for a lasting meal."
+ },
+ {
+  "items": [
+   "roast_chicken_block"
+  ],
+  "text": "Feast block of a roast chicken. Place it and right-click with a Bowl to serve portions."
+ },
+ {
+  "items": [
+   "roasted_mutton_chops"
+  ],
+  "text": "Mutton chops roasted with seasoning in a Cooking Pot; grants Nourishment."
+ },
+ {
+  "items": [
+   "rope"
+  ],
+  "text": "Climbable rope. Place it down a block, or on a rope fence; hang it from a block to climb."
+ },
+ {
+  "items": [
+   "rope_fence"
+  ],
+  "text": "Fence made from rope. Connects to other fences and rope blocks; can hold leads."
+ },
+ {
+  "items": [
+   "rope_fence_gate"
+  ],
+  "text": "Gate made from rope that fits rope fences."
+ },
+ {
+  "items": [
+   "rotten_tomato"
+  ],
+  "text": "Spoiled tomato produced from a tomato, used as a fertilizer or throwing item."
+ },
+ {
+  "items": [
+   "safety_net"
+  ],
+  "text": "Net that catches falling entities, reducing fall damage when you land on it."
+ },
+ {
+  "items": [
+   "salmon_roll"
+  ],
+  "text": "Salmon roll wrapped in rice and kelp; a light meal."
+ },
+ {
+  "items": [
+   "salmon_slice"
+  ],
+  "text": "Raw salmon slice cut from raw salmon on a Cutting Board. Cook it before eating."
+ },
+ {
+  "items": [
+   "sandy_shrub"
+  ],
+  "text": "Dry shrub that grows in desert and similar biomes. Decorative."
+ },
+ {
+  "items": [
+   "shepherds_pie"
+  ],
+  "text": "Plate of shepherd's pie served from the block with a bowl; a lasting meal."
+ },
+ {
+  "items": [
+   "shepherds_pie_block"
+  ],
+  "text": "Feast block of a shepherd's pie. Place it and right-click with a Bowl to serve portions."
+ },
+ {
+  "items": [
+   "skillet"
+  ],
+  "text": "Pan for cooking on a heat source like Stove or campfire. Place it and drop food on it, or hold it to cook; also usable as a weapon."
+ },
+ {
+  "items": [
+   "skillet_cooking"
+  ],
+  "text": "Skillet that is currently cooking an item on a heat source."
+ },
+ {
+  "items": [
+   "smoked_ham"
+  ],
+  "text": "Ham cooked in a Stove, Skillet or furnace; a filling meat food and ingredient."
+ },
+ {
+  "items": [
+   "squid_ink_pasta"
+  ],
+  "text": "Pasta with squid ink and fish, cooked in a Cooking Pot; grants Comfort."
+ },
+ {
+  "items": [
+   "steak_and_potatoes"
+  ],
+  "text": "Hearty plate of steak and baked potatoes, cooked in a Cooking Pot with a bowl."
+ },
+ {
+  "items": [
+   "stove"
+  ],
+  "text": "Cooking block that is fueled by wood, coal or other items. Cook items on top with a Skillet or Cooking Pot."
+ },
+ {
+  "items": [
+   "straw"
+  ],
+  "text": "Dry crop stalks from harvesting grain. Used for roofs, mats, bales and as bedding."
+ },
+ {
+  "items": [
+   "straw_bale"
+  ],
+  "text": "Decorative bale made from straw. Crops, animals and fall damage interact with it like hay; it can be crafted back into straw."
+ },
+ {
+  "items": [
+   "stuffed_potato"
+  ],
+  "text": "Baked potato stuffed with meat, cooked in a Cooking Pot; grants Nourishment."
+ },
+ {
+  "items": [
+   "stuffed_pumpkin"
+  ],
+  "text": "Bowl of stuffed pumpkin served from the block; a lasting meal."
+ },
+ {
+  "items": [
+   "stuffed_pumpkin_block"
+  ],
+  "text": "Feast block of a stuffed pumpkin. Place it and right-click with a Bowl to serve portions."
+ },
+ {
+  "items": [
+   "sweet_berry_cheesecake"
+  ],
+  "text": "Whole sweet berry cheesecake placed as a block. Cut it with a knife to get slices."
+ },
+ {
+  "items": [
+   "sweet_berry_cheesecake_slice"
+  ],
+  "text": "Slice of sweet berry cheesecake; eat as a snack."
+ },
+ {
+  "items": [
+   "sweet_berry_cookie"
+  ],
+  "text": "Cookie made with sweet berries and wheat dough."
+ },
+ {
+  "items": [
+   "tatami"
+  ],
+  "text": "Rice-straw flooring block for building Japanese-style rooms. Craft it from straw."
+ },
+ {
+  "items": [
+   "tomato"
+  ],
+  "text": "Crop that grows on climbable vines from tomato seeds. Used in sauces and salads."
+ },
+ {
+  "items": [
+   "tomato_sauce"
+  ],
+  "text": "Sauce made from tomatoes in a Cooking Pot. Used in many recipes."
+ },
+ {
+  "items": [
+   "tomato_seeds"
+  ],
+  "text": "Seeds for growing tomato vines. Found in wild tomatoes; plant on farmland."
+ },
+ {
+  "items": [
+   "tree_bark"
+  ],
+  "text": "Bark stripped from logs with an axe on a Cutting Board. Used as a crafting ingredient."
+ },
+ {
+  "items": [
+   "vegetable_noodles"
+  ],
+  "text": "Noodles with vegetables, cooked in a Cooking Pot; grants Nourishment."
+ },
+ {
+  "items": [
+   "vegetable_soup"
+  ],
+  "text": "Soup of mixed vegetables, cooked in a Cooking Pot; grants Comfort."
+ },
+ {
+  "items": [
+   "wheat_dough"
+  ],
+  "text": "Dough made from wheat and water; used to bake bread, pie crusts, and pasta."
+ },
+ {
+  "items": [
+   "wooden_basket"
+  ],
+  "text": "Basket that stores items. Used as a mobile container that can be placed."
+ }
+]

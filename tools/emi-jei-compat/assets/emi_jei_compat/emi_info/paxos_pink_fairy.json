@@ -1,0 +1,14 @@
+[
+ {
+  "items": [
+   "paxos_pink_fairy:bottled_fairy"
+  ],
+  "text": "A fairy captured in a bottle. Right-click it to release the fairy."
+ },
+ {
+  "items": [
+   "paxos_pink_fairy:pink_fairy_spawn_egg"
+  ],
+  "text": "Spawns a Pink Fairy."
+ }
+]

@@ -1,0 +1,57 @@
+[
+ {
+  "items": [
+   "endofherobrine:blackstone_totem",
+   "endofherobrine:netherrack_totem"
+  ],
+  "text": "Totem blocks of the Herobrine mod. They are placed in rituals or structures to summon or interact with Herobrine."
+ },
+ {
+  "items": [
+   "endofherobrine:cursed_head",
+   "endofherobrine:herobrine_head"
+  ],
+  "text": "Decorative head blocks tied to Herobrine. Place them or wear them."
+ },
+ {
+  "items": [
+   "endofherobrine:cracked_stone_bricks",
+   "endofherobrine:mossy_cobblestone",
+   "endofherobrine:mossy_stone_bricks",
+   "endofherobrine:glowstone",
+   "endofherobrine:glowing_obsidian"
+  ],
+  "text": "Block variants from End of Herobrine, mainly found in the mod's structures and used for building."
+ },
+ {
+  "items": [
+   "endofherobrine:patimuss_door"
+  ],
+  "text": "A decorative door added by End of Herobrine."
+ },
+ {
+  "items": [
+   "endofherobrine:builder_spawn_egg",
+   "endofherobrine:lurker_spawn_egg",
+   "endofherobrine:pigman_spawn_egg"
+  ],
+  "text": "Spawn eggs for the mod's hostile Herobrine-related mobs. Use on the ground to spawn one."
+ },
+ {
+  "items": [
+   "endofherobrine:chicken_spawn_egg",
+   "endofherobrine:cow_spawn_egg",
+   "endofherobrine:husk_spawn_egg",
+   "endofherobrine:pig_spawn_egg",
+   "endofherobrine:rabbit_spawn_egg",
+   "endofherobrine:sheep_spawn_egg",
+   "endofherobrine:silverfish_spawn_egg",
+   "endofherobrine:skeleton_spawn_egg",
+   "endofherobrine:stray_spawn_egg",
+   "endofherobrine:villager_spawn_egg",
+   "endofherobrine:zombie_spawn_egg",
+   "endofherobrine:zombie_villager_spawn_egg"
+  ],
+  "text": "Spawn eggs for the mod's corrupted or altered versions of vanilla mobs. Use on the ground to spawn one."
+ }
+]

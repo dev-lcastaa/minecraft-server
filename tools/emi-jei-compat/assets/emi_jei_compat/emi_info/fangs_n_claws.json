@@ -1,0 +1,196 @@
+[
+ {
+  "items": [
+   "fangs_n_claws:beartrap"
+  ],
+  "text": "A trap placed on the ground that clamps shut on any creature stepping on it, holding it in place and hurting it."
+ },
+ {
+  "items": [
+   "fangs_n_claws:black_horn",
+   "fangs_n_claws:evil_eye",
+   "fangs_n_claws:giant_feather",
+   "fangs_n_claws:chitin",
+   "fangs_n_claws:fur",
+   "fangs_n_claws:scorpion_sting",
+   "fangs_n_claws:long_fang",
+   "fangs_n_claws:heavy_claw",
+   "fangs_n_claws:spectral_essence",
+   "fangs_n_claws:vile_fat"
+  ],
+  "text": "Crafting materials dropped by Fangs n Claws creatures, used to make the mod's armor, weapons and other gear."
+ },
+ {
+  "items": [
+   "fangs_n_claws:blowgun",
+   "fangs_n_claws:blowgun_pulling_0",
+   "fangs_n_claws:blowgun_pulling_1",
+   "fangs_n_claws:blowgun_pulling_2"
+  ],
+  "text": "A ranged weapon that shoots darts. Hold right-click to draw and release to fire. The numbered entries are drawing animation variants."
+ },
+ {
+  "items": [
+   "fangs_n_claws:poisonous_dart"
+  ],
+  "text": "Ammunition for the blowgun that poisons the target on hit."
+ },
+ {
+  "items": [
+   "fangs_n_claws:catching_claw",
+   "fangs_n_claws:catching_claw_cast",
+   "fangs_n_claws:catching_claw_netherite"
+  ],
+  "text": "A fishing-rod-like claw weapon that can be cast out and used to pull targets toward you. The netherite version is stronger and more durable."
+ },
+ {
+  "items": [
+   "fangs_n_claws:cave_ogre_spawn_egg",
+   "fangs_n_claws:dart_goblin_spawn_egg",
+   "fangs_n_claws:desert_scorpion_spawn_egg",
+   "fangs_n_claws:evil_bat_spawn_egg",
+   "fangs_n_claws:fire_ghost_spawn_egg",
+   "fangs_n_claws:frost_scorpion_spawn_egg",
+   "fangs_n_claws:ghost_spawn_egg",
+   "fangs_n_claws:goblin_spawn_egg",
+   "fangs_n_claws:golem_spawn_egg",
+   "fangs_n_claws:hell_ogre_spawn_egg",
+   "fangs_n_claws:horse_bat_spawn_egg",
+   "fangs_n_claws:ice_golem_spawn_egg",
+   "fangs_n_claws:imp_spawn_egg",
+   "fangs_n_claws:mimic_spawn_egg",
+   "fangs_n_claws:nether_scorpion_spawn_egg",
+   "fangs_n_claws:nightmare_horse_spawn_egg",
+   "fangs_n_claws:ogre_spawn_egg",
+   "fangs_n_claws:owlbear_spawn_egg",
+   "fangs_n_claws:purple_worm_spawn_egg",
+   "fangs_n_claws:scorpion_spawn_egg",
+   "fangs_n_claws:shrike_spawn_egg",
+   "fangs_n_claws:silver_skeleton_spawn_egg",
+   "fangs_n_claws:skeleton_horse_spawn_egg",
+   "fangs_n_claws:werevillager_spawn_egg",
+   "fangs_n_claws:werewolf_spawn_egg",
+   "fangs_n_claws:wild_wolf_spawn_egg",
+   "fangs_n_claws:zombie_horse_spawn_egg"
+  ],
+  "text": "Spawn eggs for the creatures added by Fangs n Claws. Use on a block to spawn the matching mob."
+ },
+ {
+  "items": [
+   "fangs_n_claws:cooked_owlbear_meat",
+   "fangs_n_claws:owlbear_meat"
+  ],
+  "text": "Meat dropped by owlbears. Eat it raw, or cook it in a furnace, smoker or campfire for a better food."
+ },
+ {
+  "items": [
+   "fangs_n_claws:decrepit_pitchfork",
+   "fangs_n_claws:decrepit_pitchfork_in_hand",
+   "fangs_n_claws:fire_pitchfork",
+   "fangs_n_claws:fire_pitchfork_in_hand",
+   "fangs_n_claws:hellfire_pitchfork",
+   "fangs_n_claws:hellfire_pitchfork_in_hand"
+  ],
+  "text": "Pitchfork weapons that can be thrown or used in melee. The fire and hellfire versions set targets ablaze. The in-hand entries are model variants."
+ },
+ {
+  "items": [
+   "fangs_n_claws:fang_dagger",
+   "fangs_n_claws:fang_dagger_backstab",
+   "fangs_n_claws:netherite_dagger",
+   "fangs_n_claws:netherite_dagger_backstab"
+  ],
+  "text": "Daggers that deal extra damage when striking an enemy from behind. The netherite dagger is the stronger upgrade. Backstab entries are model variants."
+ },
+ {
+  "items": [
+   "fangs_n_claws:fur_boots",
+   "fangs_n_claws:fur_chestplate",
+   "fangs_n_claws:fur_helmet",
+   "fangs_n_claws:fur_leggings"
+  ],
+  "text": "Warm fur armor set, crafted from fur."
+ },
+ {
+  "items": [
+   "fangs_n_claws:owl_boots",
+   "fangs_n_claws:owl_chestplate",
+   "fangs_n_claws:owl_helmet",
+   "fangs_n_claws:owl_leggings"
+  ],
+  "text": "Owlbear armor set, crafted from owlbear materials such as giant feathers."
+ },
+ {
+  "items": [
+   "fangs_n_claws:scorpion_boots",
+   "fangs_n_claws:scorpion_chestplate",
+   "fangs_n_claws:scorpion_helmet",
+   "fangs_n_claws:scorpion_leggings"
+  ],
+  "text": "Scorpion armor set, crafted from scorpion chitin."
+ },
+ {
+  "items": [
+   "fangs_n_claws:shrike_boots",
+   "fangs_n_claws:shrike_chestplate",
+   "fangs_n_claws:shrike_helmet",
+   "fangs_n_claws:shrike_leggings"
+  ],
+  "text": "Shrike armor set, an upgraded armor made at a smithing table with the Shrike smithing template."
+ },
+ {
+  "items": [
+   "fangs_n_claws:shrike_upgrade_smithing_template"
+  ],
+  "text": "A smithing template used to upgrade armor into Shrike armor at a smithing table."
+ },
+ {
+  "items": [
+   "fangs_n_claws:ghost_block"
+  ],
+  "text": "A spectral block dropped by or related to ghosts; a decorative block from Fangs n Claws."
+ },
+ {
+  "items": [
+   "fangs_n_claws:horse_blanket",
+   "fangs_n_claws:sturdy_saddle"
+  ],
+  "text": "Mount gear: the horse blanket and sturdy saddle can be equipped on rideable animals for extra protection or utility."
+ },
+ {
+  "items": [
+   "fangs_n_claws:silver_sword"
+  ],
+  "text": "A sword made of silver, especially effective against undead and ghostly creatures."
+ },
+ {
+  "items": [
+   "fangs_n_claws:snow_duvet"
+  ],
+  "text": "A cozy duvet material from frosty creatures, used in crafting."
+ },
+ {
+  "items": [
+   "fangs_n_claws:tomahawk"
+  ],
+  "text": "A throwing axe. Use it to hurl at enemies from a distance."
+ },
+ {
+  "items": [
+   "fangs_n_claws:totem_of_frost"
+  ],
+  "text": "A totem that unleashes freezing effects when used, harming nearby enemies."
+ },
+ {
+  "items": [
+   "fangs_n_claws:velocity_arrow"
+  ],
+  "text": "A fast-flying arrow that travels farther and flatter than a regular arrow."
+ },
+ {
+  "items": [
+   "fangs_n_claws:vile_lantern"
+  ],
+  "text": "A decorative lantern crafted with vile fat, giving off light."
+ }
+]

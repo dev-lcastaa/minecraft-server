@@ -1,0 +1,37 @@
+[
+ {
+  "items": [
+   "geckolib:bat_spawn_egg",
+   "geckolib:bike_spawn_egg",
+   "geckolib:cool_kid_spawn_egg",
+   "geckolib:fake_glass_spawn_egg",
+   "geckolib:gremlin_spawn_egg",
+   "geckolib:mutant_zombie_spawn_egg",
+   "geckolib:parasite_spawn_egg",
+   "geckolib:race_car_spawn_egg"
+  ],
+  "text": "GeckoLib example-entity spawn eggs. They spawn test creatures that demonstrate the library's animations and are not part of normal gameplay."
+ },
+ {
+  "items": [
+   "geckolib:botarium",
+   "geckolib:fertilizer",
+   "geckolib:gecko_habitat",
+   "geckolib:jack_in_the_box"
+  ],
+  "text": "GeckoLib example items and blocks used to demonstrate animated block and item models (Botarium, Fertilizer, Gecko Habitat, Jack-in-the-Box). Right-click or place them to see the animations."
+ },
+ {
+  "items": [
+   "geckolib:gecko_armor_boots",
+   "geckolib:gecko_armor_chestplate",
+   "geckolib:gecko_armor_helmet",
+   "geckolib:gecko_armor_leggings",
+   "geckolib:wolf_armor_boots",
+   "geckolib:wolf_armor_chestplate",
+   "geckolib:wolf_armor_helmet",
+   "geckolib:wolf_armor_leggings"
+  ],
+  "text": "Example armor pieces from GeckoLib that show off animated armor models (Gecko and Wolf sets). Wear them to see the models; they are demo items."
+ }
+]

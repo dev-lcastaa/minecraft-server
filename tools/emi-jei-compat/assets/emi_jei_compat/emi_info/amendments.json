@@ -1,0 +1,14 @@
+[
+ {
+  "items": [
+   "amendments:dragon_charge"
+  ],
+  "text": "A fire charge variant made with dragon's breath. It can be thrown from a dispenser or used like a fire charge."
+ },
+ {
+  "items": [
+   "amendments:dye_bottle"
+  ],
+  "text": "A bottle holding dye. Use it to dye blocks and sheep, or craft with it to color items."
+ }
+]

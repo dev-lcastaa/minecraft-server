@@ -1,0 +1,196 @@
+[
+ {
+  "items": [
+   "acacia_bookshelf_with_door",
+   "bamboo_bookshelf_with_door",
+   "birch_bookshelf_with_door",
+   "cherry_bookshelf_with_door",
+   "crimson_bookshelf_with_door",
+   "dark_oak_bookshelf_with_door",
+   "jungle_bookshelf_with_door",
+   "mangrove_bookshelf_with_door",
+   "oak_bookshelf_with_door",
+   "spruce_bookshelf_with_door",
+   "warped_bookshelf_with_door"
+  ],
+  "text": "A bookshelf with a small cabinet door, made in every vanilla wood type. Holds items like a storage block; right-click to open."
+ },
+ {
+  "items": [
+   "acacia_cabinet_with_glass_doors",
+   "bamboo_cabinet_with_glass_doors",
+   "birch_cabinet_with_glass_doors",
+   "cherry_cabinet_with_glass_doors",
+   "crimson_cabinet_with_glass_doors",
+   "dark_oak_cabinet_with_glass_doors",
+   "jungle_cabinet_with_glass_doors",
+   "mangrove_cabinet_with_glass_doors",
+   "oak_cabinet_with_glass_doors",
+   "spruce_cabinet_with_glass_doors",
+   "warped_cabinet_with_glass_doors"
+  ],
+  "text": "A wooden cabinet with glass doors that shows its contents, made in every wood type. Right-click to open and store items."
+ },
+ {
+  "items": [
+   "acacia_cabinet_with_polished_andesite_countertop",
+   "acacia_cabinet_with_polished_blackstone_countertop",
+   "acacia_cabinet_with_polished_deepslate_countertop",
+   "acacia_cabinet_with_polished_diorite_countertop",
+   "acacia_cabinet_with_stone_bricks_countertop",
+   "bamboo_cabinet_with_polished_andesite_countertop",
+   "bamboo_cabinet_with_polished_blackstone_countertop",
+   "bamboo_cabinet_with_polished_deepslate_countertop",
+   "bamboo_cabinet_with_polished_diorite_countertop",
+   "bamboo_cabinet_with_stone_bricks_countertop",
+   "birch_cabinet_with_polished_andesite_countertop",
+   "birch_cabinet_with_polished_blackstone_countertop",
+   "birch_cabinet_with_polished_deepslate_countertop",
+   "birch_cabinet_with_polished_diorite_countertop",
+   "birch_cabinet_with_stone_bricks_countertop",
+   "cherry_cabinet_with_polished_andesite_countertop",
+   "cherry_cabinet_with_polished_blackstone_countertop",
+   "cherry_cabinet_with_polished_deepslate_countertop",
+   "cherry_cabinet_with_polished_diorite_countertop",
+   "cherry_cabinet_with_stone_bricks_countertop",
+   "crimson_cabinet_with_polished_andesite_countertop",
+   "crimson_cabinet_with_polished_blackstone_countertop",
+   "crimson_cabinet_with_polished_deepslate_countertop",
+   "crimson_cabinet_with_polished_diorite_countertop",
+   "crimson_cabinet_with_stone_bricks_countertop",
+   "dark_oak_cabinet_with_polished_andesite_countertop",
+   "dark_oak_cabinet_with_polished_blackstone_countertop",
+   "dark_oak_cabinet_with_polished_deepslate_countertop",
+   "dark_oak_cabinet_with_polished_diorite_countertop",
+   "dark_oak_cabinet_with_stone_bricks_countertop",
+   "jungle_cabinet_with_polished_andesite_countertop",
+   "jungle_cabinet_with_polished_blackstone_countertop",
+   "jungle_cabinet_with_polished_deepslate_countertop",
+   "jungle_cabinet_with_polished_diorite_countertop",
+   "jungle_cabinet_with_stone_bricks_countertop",
+   "mangrove_cabinet_with_polished_andesite_countertop",
+   "mangrove_cabinet_with_polished_blackstone_countertop",
+   "mangrove_cabinet_with_polished_deepslate_countertop",
+   "mangrove_cabinet_with_polished_diorite_countertop",
+   "mangrove_cabinet_with_stone_bricks_countertop",
+   "oak_cabinet_with_polished_andesite_countertop",
+   "oak_cabinet_with_polished_blackstone_countertop",
+   "oak_cabinet_with_polished_deepslate_countertop",
+   "oak_cabinet_with_polished_diorite_countertop",
+   "oak_cabinet_with_stone_bricks_countertop",
+   "spruce_cabinet_with_polished_andesite_countertop",
+   "spruce_cabinet_with_polished_blackstone_countertop",
+   "spruce_cabinet_with_polished_deepslate_countertop",
+   "spruce_cabinet_with_polished_diorite_countertop",
+   "spruce_cabinet_with_stone_bricks_countertop",
+   "warped_cabinet_with_polished_andesite_countertop",
+   "warped_cabinet_with_polished_blackstone_countertop",
+   "warped_cabinet_with_polished_deepslate_countertop",
+   "warped_cabinet_with_polished_diorite_countertop",
+   "warped_cabinet_with_stone_bricks_countertop"
+  ],
+  "text": "A kitchen-style cabinet topped with a polished stone countertop (andesite, diorite, blackstone, deepslate or stone bricks), made in every wood type. Right-click to open and store items."
+ },
+ {
+  "items": [
+   "acacia_drawer_with_books",
+   "bamboo_drawer_with_books",
+   "birch_drawer_with_books",
+   "cherry_drawer_with_books",
+   "crimson_drawer_with_books",
+   "dark_oak_drawer_with_books",
+   "jungle_drawer_with_books",
+   "mangrove_drawer_with_books",
+   "oak_drawer_with_books",
+   "spruce_drawer_with_books",
+   "warped_drawer_with_books"
+  ],
+  "text": "A wooden drawer unit with books displayed on top, made in every wood type. Right-click to open and store items."
+ },
+ {
+  "items": [
+   "acacia_drawer_with_door",
+   "bamboo_drawer_with_door",
+   "birch_drawer_with_door",
+   "cherry_drawer_with_door",
+   "crimson_drawer_with_door",
+   "dark_oak_drawer_with_door",
+   "jungle_drawer_with_door",
+   "mangrove_drawer_with_door",
+   "oak_drawer_with_door",
+   "spruce_drawer_with_door",
+   "warped_drawer_with_door"
+  ],
+  "text": "A wooden drawer unit with a cabinet door beneath, made in every wood type. Right-click to open and store items."
+ },
+ {
+  "items": [
+   "acacia_drawer",
+   "bamboo_drawer",
+   "birch_drawer",
+   "cherry_drawer",
+   "crimson_drawer",
+   "dark_oak_drawer",
+   "jungle_drawer",
+   "mangrove_drawer",
+   "oak_drawer",
+   "spruce_drawer",
+   "warped_drawer"
+  ],
+  "text": "A plain wooden drawer unit, made in every wood type. Right-click to open and store items."
+ },
+ {
+  "items": [
+   "acacia_single_door_cabinet",
+   "bamboo_single_door_cabinet",
+   "birch_single_door_cabinet",
+   "cherry_single_door_cabinet",
+   "crimson_single_door_cabinet",
+   "dark_oak_single_door_cabinet",
+   "jungle_single_door_cabinet",
+   "mangrove_single_door_cabinet",
+   "oak_single_door_cabinet",
+   "spruce_single_door_cabinet",
+   "warped_single_door_cabinet"
+  ],
+  "text": "A single-door wooden cabinet, made in every wood type. Right-click to open and store items."
+ },
+ {
+  "items": [
+   "glass_acacia_cabinet",
+   "glass_bamboo_cabinet",
+   "glass_birch_cabinet",
+   "glass_cherry_cabinet",
+   "glass_crimson_cabinet",
+   "glass_dark_oak_cabinet",
+   "glass_jungle_cabinet",
+   "glass_mangrove_cabinet",
+   "glass_oak_cabinet",
+   "glass_spruce_cabinet",
+   "glass_warped_cabinet"
+  ],
+  "text": "A glass-fronted wooden cabinet, made in every wood type. Right-click to open and store items."
+ },
+ {
+  "items": [
+   "small_acacia_drawers",
+   "small_bamboo_drawers",
+   "small_birch_drawers",
+   "small_cherry_drawers",
+   "small_crimson_drawers",
+   "small_dark_oak_drawers",
+   "small_jungle_drawers",
+   "small_mangrove_drawers",
+   "small_oak_drawers",
+   "small_spruce_drawers",
+   "small_warped_drawers"
+  ],
+  "text": "Small wooden drawers for compact storage, made in every wood type. Right-click to open and store items."
+ },
+ {
+  "items": [
+   "oak_pantry_cabinet"
+  ],
+  "text": "A tall oak pantry cabinet for storing food and kitchen goods. Right-click to open and store items."
+ }
+]

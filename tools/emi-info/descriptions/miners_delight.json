@@ -1,0 +1,18 @@
+[
+{"items": ["arthropod", "spider_leg", "cooked_arthropod", "baked_spider_leg"], "text": "Cave critter meats from Miner's Delight: raw arthropod and spider leg are dropped by cave creatures, and cooking them gives a safer, better food."},
+{"items": ["squid", "glow_squid", "baked_squid", "tentacles", "baked_tentacles", "tentacles_on_a_stick"], "text": "Squid ingredients and dishes: squid and glow squid meat, tentacles, and the baked or skewered cooked forms. Eaten as food or used in recipes."},
+{"items": ["bat_wing", "smoked_bat_wing", "bat_cookie", "bat_rolls"], "text": "Bat wing is dropped by bats; it can be smoked or used in recipes such as bat cookies and bat rolls."},
+{"items": ["bat_soup", "bat_soup_cup", "cave_soup", "cave_soup_cup", "insect_stew", "insect_stew_cup", "rock_soup_cup", "spicy_hoglin_stew_cup", "strider_stew_cup", "spicy_noodle_soup_cup"], "text": "Hearty stews and soups of Miner's Delight. Cup versions are portable and drunk from a copper cup. Eating gives a good meal, often with a bonus effect."},
+{"items": ["baked_cod_stew_cup", "beef_stew_cup", "beetroot_soup_cup", "bone_broth_cup", "chicken_soup_cup", "egg_soup_cup", "fish_stew_cup", "mushroom_stew_cup", "noodle_soup_cup", "onion_soup_cup", "pumpkin_soup_cup", "rabbit_stew_cup", "vegetable_soup_cup"], "text": "Cup versions of classic soups and stews, served in a copper cup so they can be carried and consumed easily. Returns the empty cup when finished."},
+{"items": ["milk_cup", "water_cup", "powder_snow_cup"], "text": "Liquids served in a copper cup. Drink them for their usual effect, or use them as an ingredient. Returns the empty cup when finished."},
+{"items": ["copper_cup"], "text": "A copper cup used as a container for soups, stews and drinks in Miner's Delight recipes."},
+{"items": ["copper_pot"], "text": "A cooking pot made of copper, used to prepare soups, stews and other dishes."},
+{"items": ["baked_cave_carrot", "cave_carrot", "cave_carrot_crate", "copper_carrot", "wild_cave_carrots"], "text": "Cave carrots grow wild in caves and can be eaten or cooked. Crates store a stack of them. The copper carrot is a special variant used in recipes."},
+{"items": ["bowl_of_stuffed_squid", "stuffed_squid", "glow_ink_pasta", "takoyaki", "squid_sandwich"], "text": "Prepared seafood meals made with squid and ink, eaten as filling food."},
+{"items": ["cave_hamburger", "insect_sandwich", "insect_wrap", "vegan_hamburger", "vegan_wrap"], "text": "Handheld meals made from cave ingredients: burgers, sandwiches and wraps, eaten as quick, filling food."},
+{"items": ["crunchy_bar", "nutritional_bar", "golden_nutritional_bar"], "text": "Compact snack bars made for miners. The golden version is richer and gives a stronger effect."},
+{"items": ["fake_meatloaf", "plate_of_fake_meatloaf", "glazed_arachnid_limbs", "plate_of_glazed_arachnid_limbs", "pasta_with_veggieballs", "vegan_steak_and_potatoes", "seasoned_arthropods"], "text": "Full prepared dishes, eaten as filling meals. Plate versions are served on a plate that is returned or used while eating."},
+{"items": ["vegan_patty", "gossypium", "moss", "silverfish_eggs", "weird_caviar"], "text": "Odd cave-foraged ingredients and food components used in Miner's Delight recipes."},
+{"items": ["improvised_barbecue_stick"], "text": "A makeshift skewer used to hold food over a heat source, used in barbecue recipes."},
+{"items": ["sticky_basket"], "text": "A sticky basket for storing items, crafted with slime ingredients."}
+]

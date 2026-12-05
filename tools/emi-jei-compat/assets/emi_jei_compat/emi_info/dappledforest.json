@@ -1,0 +1,112 @@
+[
+ {
+  "items": [
+   "dappledforest:black_wool_slab",
+   "dappledforest:blue_wool_slab",
+   "dappledforest:brown_wool_slab",
+   "dappledforest:cyan_wool_slab",
+   "dappledforest:gray_wool_slab",
+   "dappledforest:green_wool_slab",
+   "dappledforest:light_blue_wool_slab",
+   "dappledforest:light_gray_wool_slab",
+   "dappledforest:lime_wool_slab",
+   "dappledforest:magenta_wool_slab",
+   "dappledforest:orange_wool_slab",
+   "dappledforest:pink_wool_slab",
+   "dappledforest:purple_wool_slab",
+   "dappledforest:red_wool_slab",
+   "dappledforest:white_wool_slab",
+   "dappledforest:yellow_wool_slab"
+  ],
+  "text": "Slabs made of wool in every dye colour, for soft decorative building."
+ },
+ {
+  "items": [
+   "dappledforest:black_wool_stairs",
+   "dappledforest:blue_wool_stairs",
+   "dappledforest:brown_wool_stairs",
+   "dappledforest:cyan_wool_stairs",
+   "dappledforest:gray_wool_stairs",
+   "dappledforest:green_wool_stairs",
+   "dappledforest:light_blue_wool_stairs",
+   "dappledforest:light_gray_wool_stairs",
+   "dappledforest:lime_wool_stairs",
+   "dappledforest:magenta_wool_stairs",
+   "dappledforest:orange_wool_stairs",
+   "dappledforest:pink_wool_stairs",
+   "dappledforest:purple_wool_stairs",
+   "dappledforest:red_wool_stairs",
+   "dappledforest:white_wool_stairs",
+   "dappledforest:yellow_wool_stairs"
+  ],
+  "text": "Stairs made of wool in every dye colour, for soft decorative building."
+ },
+ {
+  "items": [
+   "dappledforest:golden_poplar_leaves",
+   "dappledforest:orange_poplar_leaves",
+   "dappledforest:poplar_leaves",
+   "dappledforest:red_poplar_leaves"
+  ],
+  "text": "Autumn-coloured poplar leaves (golden, orange, yellow and red) that form the canopy of poplar trees in Dappled Forest biomes."
+ },
+ {
+  "items": [
+   "dappledforest:golden_poplar_sapling",
+   "dappledforest:orange_poplar_sapling",
+   "dappledforest:red_poplar_sapling",
+   "dappledforest:yellow_poplar_sapling"
+  ],
+  "text": "Saplings for each colour of poplar tree. Plant on dirt and let grow, with bone meal to speed it up."
+ },
+ {
+  "items": [
+   "dappledforest:poplar_log",
+   "dappledforest:poplar_wood",
+   "dappledforest:stripped_poplar_log",
+   "dappledforest:stripped_poplar_wood",
+   "dappledforest:poplar_planks"
+  ],
+  "text": "Poplar logs, wood, their stripped versions and planks, from poplar trees found in dappled forests. Use them as normal building wood."
+ },
+ {
+  "items": [
+   "dappledforest:poplar_button",
+   "dappledforest:poplar_door",
+   "dappledforest:poplar_fence",
+   "dappledforest:poplar_fence_gate",
+   "dappledforest:poplar_hanging_sign",
+   "dappledforest:poplar_pressure_plate",
+   "dappledforest:poplar_sign",
+   "dappledforest:poplar_slab",
+   "dappledforest:poplar_stairs",
+   "dappledforest:poplar_trapdoor"
+  ],
+  "text": "Poplar wood building blocks: button, door, fence, fence gate, signs, pressure plate, slab, stairs and trapdoor."
+ },
+ {
+  "items": [
+   "dappledforest:john_block"
+  ],
+  "text": "A novelty decorative block added by Dappled Forest."
+ },
+ {
+  "items": [
+   "dappledforest:red_shrub",
+   "dappledforest:yellow_shrub"
+  ],
+  "text": "Decorative shrubs that grow in dappled forest biomes. Can be placed for decoration."
+ },
+ {
+  "items": [
+   "dappledforest:shelf_mushroom"
+  ],
+  "text": "A decorative bracket mushroom that grows on tree trunks in the forest."
+ },
+ {
+  "items": [
+   "dappledforest:steppe_dirt"
+  ],
+  "text": "A variant of dirt found in the steppe-like areas of Dappled Forest biomes."
+ }
+]

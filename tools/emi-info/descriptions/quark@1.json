@@ -1,0 +1,762 @@
+[
+{
+"items": [
+"abacus"
+],
+"text": "Use it on a block to count the distance between that block and the one you are looking at, up to 48 blocks. The result is shown as the matching numbered abacus."
+},
+{
+"items": [
+"abacus_0",
+"abacus_1",
+"abacus_2",
+"abacus_3",
+"abacus_4",
+"abacus_5",
+"abacus_6",
+"abacus_7",
+"abacus_8",
+"abacus_9",
+"abacus_10",
+"abacus_11",
+"abacus_12",
+"abacus_13",
+"abacus_14",
+"abacus_15",
+"abacus_16",
+"abacus_17",
+"abacus_18",
+"abacus_19",
+"abacus_20",
+"abacus_21",
+"abacus_22",
+"abacus_23",
+"abacus_24",
+"abacus_25",
+"abacus_26",
+"abacus_27",
+"abacus_28",
+"abacus_29",
+"abacus_30",
+"abacus_31",
+"abacus_32",
+"abacus_33",
+"abacus_34",
+"abacus_35",
+"abacus_36",
+"abacus_37",
+"abacus_38",
+"abacus_39",
+"abacus_40",
+"abacus_41",
+"abacus_42",
+"abacus_43",
+"abacus_44",
+"abacus_45",
+"abacus_46",
+"abacus_47",
+"abacus_48",
+"abacus_unset"
+],
+"text": "Display states of the Abacus showing the measured distance in blocks (0 to 48) or no measurement. They are not obtained separately; use the normal Abacus."
+},
+{
+"items": [
+"acacia_bookshelf",
+"ancient_bookshelf",
+"azalea_bookshelf",
+"bamboo_bookshelf",
+"birch_bookshelf",
+"blossom_bookshelf",
+"cherry_bookshelf",
+"crimson_bookshelf",
+"dark_oak_bookshelf"
+],
+"text": "Bookshelves made from different wood types. They look different but still count as bookshelves for boosting an enchanting table."
+},
+{
+"items": [
+"acacia_chest",
+"ancient_chest",
+"azalea_chest",
+"bamboo_chest",
+"birch_chest",
+"blossom_chest",
+"cherry_chest",
+"crimson_chest",
+"dark_oak_chest"
+],
+"text": "Storage chests in various wood types. They work like a normal chest but match the wood they are made from."
+},
+{
+"items": [
+"acacia_trapped_chest",
+"ancient_trapped_chest",
+"azalea_trapped_chest",
+"bamboo_trapped_chest",
+"birch_trapped_chest",
+"blossom_trapped_chest",
+"cherry_trapped_chest",
+"crimson_trapped_chest",
+"dark_oak_trapped_chest"
+],
+"text": "Trapped chests in various wood types. They emit a redstone signal while opened, like a normal trapped chest."
+},
+{
+"items": [
+"acacia_hedge",
+"ancient_hedge",
+"azalea_hedge",
+"birch_hedge",
+"blue_blossom_hedge",
+"cherry_hedge",
+"dark_oak_hedge"
+],
+"text": "Leaf hedges: thin, wall-like blocks made from a log and leaves that connect to neighbouring hedges and posts. Good for fences and garden decoration."
+},
+{
+"items": [
+"acacia_ladder",
+"ancient_ladder",
+"azalea_ladder",
+"bamboo_ladder",
+"birch_ladder",
+"blossom_ladder",
+"cherry_ladder",
+"crimson_ladder",
+"dark_oak_ladder"
+],
+"text": "Ladders in different wood types. They climb exactly like a regular ladder."
+},
+{
+"items": [
+"acacia_leaf_carpet",
+"ancient_leaf_carpet",
+"azalea_leaf_carpet",
+"blue_blossom_leaf_carpet",
+"birch_leaf_carpet",
+"cherry_leaf_carpet",
+"dark_oak_leaf_carpet"
+],
+"text": "Thin carpets made from leaves, crafted from the matching leaf blocks. Useful for decorating ground, roofs and gardens."
+},
+{
+"items": [
+"acacia_post",
+"ancient_post",
+"azalea_post",
+"bamboo_post",
+"birch_post",
+"blossom_post",
+"cherry_post",
+"crimson_post",
+"dark_oak_post"
+],
+"text": "Thin wooden posts made from logs or stems, used as decorative beams, supports and fence-like pillars."
+},
+{
+"items": [
+"acacia_slab",
+"birch_slab",
+"cherry_slab",
+"dark_oak_slab",
+"ancient_planks_slab",
+"azalea_planks_slab",
+"blossom_planks_slab"
+],
+"text": "Slabs for the wood plank types that need them, such as Acacia, Birch, Cherry and Dark Oak or the Ashen, Azalea and Trumpet woods."
+},
+{
+"items": [
+"acacia_vertical_slab",
+"ancient_planks_vertical_slab",
+"azalea_planks_vertical_slab",
+"bamboo_mosaic_vertical_slab",
+"bamboo_planks_vertical_slab",
+"bamboo_vertical_slab",
+"birch_vertical_slab",
+"blossom_planks_vertical_slab",
+"cherry_vertical_slab",
+"crimson_vertical_slab",
+"dark_oak_vertical_slab"
+],
+"text": "Vertical slabs for wooden planks. They are half-blocks placed on their side and are crafted from the matching slabs."
+},
+{
+"items": [
+"ancient_boat",
+"azalea_boat",
+"blossom_boat"
+],
+"text": "Boats made from Ashen, Azalea and Trumpet planks. They work like vanilla boats."
+},
+{
+"items": [
+"ancient_chest_boat",
+"azalea_chest_boat",
+"blossom_chest_boat"
+],
+"text": "Boats with a chest made from Ashen, Azalea and Trumpet planks. They carry items while you sail."
+},
+{
+"items": [
+"ancient_button",
+"azalea_button",
+"blossom_button"
+],
+"text": "Wooden buttons for Ashen, Azalea and Trumpet wood. They give a short redstone pulse when pressed."
+},
+{
+"items": [
+"ancient_door",
+"azalea_door",
+"blossom_door"
+],
+"text": "Doors for Ashen, Azalea and Trumpet wood. They open by hand or with redstone."
+},
+{
+"items": [
+"ancient_fence",
+"azalea_fence",
+"blossom_fence"
+],
+"text": "Fences for Ashen, Azalea and Trumpet wood. They stop mobs and players from walking through."
+},
+{
+"items": [
+"ancient_fence_gate",
+"azalea_fence_gate",
+"blossom_fence_gate"
+],
+"text": "Fence gates for Ashen, Azalea and Trumpet wood."
+},
+{
+"items": [
+"ancient_hanging_sign",
+"azalea_hanging_sign",
+"blossom_hanging_sign"
+],
+"text": "Hanging signs for Ashen, Azalea and Trumpet wood. They can hold text and hang from blocks."
+},
+{
+"items": [
+"ancient_sign",
+"azalea_sign",
+"blossom_sign"
+],
+"text": "Signs for Ashen, Azalea and Trumpet wood. They can be written on."
+},
+{
+"items": [
+"ancient_pressure_plate",
+"azalea_pressure_plate",
+"blossom_pressure_plate"
+],
+"text": "Wooden pressure plates for Ashen, Azalea and Trumpet wood. They give a redstone signal when stepped on."
+},
+{
+"items": [
+"ancient_trapdoor",
+"azalea_trapdoor",
+"blossom_trapdoor"
+],
+"text": "Trapdoors for Ashen, Azalea and Trumpet wood."
+},
+{
+"items": [
+"ancient_planks",
+"azalea_planks",
+"blossom_planks"
+],
+"text": "Planks crafted from Ashen, Azalea and Trumpet logs. The base building block for these wood types."
+},
+{
+"items": [
+"ancient_planks_stairs",
+"azalea_planks_stairs",
+"blossom_planks_stairs"
+],
+"text": "Stairs for Ashen, Azalea and Trumpet planks."
+},
+{
+"items": [
+"ancient_log",
+"azalea_log",
+"blossom_log"
+],
+"text": "Logs from Ashen, Azalea and Trumpet trees. Craft them into planks. Ashen trees grow from saplings sniffed up by Sniffers."
+},
+{
+"items": [
+"ancient_wood",
+"azalea_wood",
+"blossom_wood"
+],
+"text": "Wood blocks with bark on all sides, crafted from Ashen, Azalea and Trumpet logs."
+},
+{
+"items": [
+"ancient_leaves"
+],
+"text": "Leaves of the Ashen tree. They can drop Ashen saplings and Enchanted Fruit when the tree is felled."
+},
+{
+"items": [
+"ancient_sapling"
+],
+"text": "Sapling for the Ashen tree. It can sometimes be sniffed up by a Sniffer."
+},
+{
+"items": [
+"blue_blossom_leaves"
+],
+"text": "Leaves of the Frosty Trumpet tree, a blue-leaved tree of the Blossom type found in snowy areas."
+},
+{
+"items": [
+"blue_blossom_sapling"
+],
+"text": "Sapling that grows a Frosty Trumpet tree with blue blossom leaves."
+},
+{
+"items": [
+"ancient_fruit"
+],
+"text": "Falls from Ashen Trees when they are chopped down. Eating it gives a small amount of experience."
+},
+{
+"items": [
+"ancient_tome"
+],
+"text": "Upgrades an item or book's enchantment by one level, up to one above the normal cap. Rarely found in dungeons and strongholds."
+},
+{
+"items": [
+"andesite_bricks",
+"calcite_bricks",
+"cobblestone_bricks",
+"blackstone_bricks",
+"blue_nether_bricks",
+"diorite_bricks"
+],
+"text": "Decorative brick blocks in Andesite, Calcite, Cobblestone, Blackstone, Blue Nether and Diorite. They are crafted from the matching stone."
+},
+{
+"items": [
+"andesite_bricks_slab",
+"calcite_bricks_slab",
+"cobblestone_bricks_slab",
+"blackstone_bricks_slab",
+"blue_nether_bricks_slab",
+"diorite_bricks_slab"
+],
+"text": "Slabs of the Quark brick blocks (Andesite, Calcite, Cobblestone, Blackstone, Blue Nether and Diorite)."
+},
+{
+"items": [
+"andesite_bricks_stairs",
+"calcite_bricks_stairs",
+"cobblestone_bricks_stairs",
+"blackstone_bricks_stairs",
+"blue_nether_bricks_stairs"
+],
+"text": "Stairs of the Quark brick blocks (Andesite, Calcite, Cobblestone, Blackstone and Blue Nether)."
+},
+{
+"items": [
+"andesite_bricks_vertical_slab",
+"calcite_bricks_vertical_slab",
+"cobblestone_bricks_vertical_slab",
+"blackstone_bricks_vertical_slab",
+"blue_nether_bricks_vertical_slab"
+],
+"text": "Vertical slabs of the Quark brick blocks (Andesite, Calcite, Cobblestone, Blackstone and Blue Nether)."
+},
+{
+"items": [
+"andesite_bricks_wall",
+"calcite_bricks_wall",
+"cobblestone_bricks_wall",
+"blackstone_bricks_wall",
+"blue_nether_bricks_wall",
+"calcite_wall"
+],
+"text": "Walls for Quark's Andesite, Calcite, Cobblestone, Blackstone and Blue Nether brick blocks and for plain Calcite."
+},
+{
+"items": [
+"andesite_pillar",
+"calcite_pillar"
+],
+"text": "Pillar blocks of Andesite and Calcite, crafted from the matching stone for decorative columns."
+},
+{
+"items": [
+"andesite_slab",
+"calcite_slab",
+"cobblestone_slab",
+"brick_slab",
+"cut_red_sandstone_slab",
+"cut_sandstone_slab",
+"cut_soul_sandstone_slab",
+"dark_prismarine_slab"
+],
+"text": "Slab versions of stone blocks that lack a vanilla slab, such as Andesite, Calcite, Cobblestone, Brick and Cut Sandstone types."
+},
+{
+"items": [
+"calcite_stairs"
+],
+"text": "Stairs crafted from Calcite."
+},
+{
+"items": [
+"andesite_vertical_slab",
+"blackstone_vertical_slab",
+"brick_vertical_slab",
+"calcite_vertical_slab",
+"cobbled_deepslate_vertical_slab",
+"cobblestone_vertical_slab",
+"cut_copper_vertical_slab",
+"cut_red_sandstone_vertical_slab",
+"cut_sandstone_vertical_slab",
+"cut_soul_sandstone_vertical_slab",
+"dark_prismarine_vertical_slab",
+"deepslate_brick_vertical_slab",
+"deepslate_tile_vertical_slab"
+],
+"text": "Vertical slabs for various stone blocks. They are half-blocks placed on their side and are crafted from the matching slabs."
+},
+{
+"items": [
+"apple_crate",
+"beetroot_crate",
+"carrot_crate"
+],
+"text": "Compact storage blocks for apples, beetroots and carrots. Craft nine items into a crate and break it down again later."
+},
+{
+"items": [
+"axolotl_bucket_blue",
+"axolotl_bucket_cyan",
+"axolotl_bucket_gold",
+"axolotl_bucket_wild"
+],
+"text": "Display variants of a Bucket of Axolotl for the Blue, Cyan, Gold and Wild colours. Obtain by using a water bucket on an axolotl."
+},
+{
+"items": [
+"backpack"
+],
+"text": "Wear it in the chest slot to gain three extra rows of inventory space. Crafted from leather, Ravager Hide, a chest and an iron ingot."
+},
+{
+"items": [
+"backpack_locked"
+],
+"text": "Internal state of the Backpack while its contents are in use. It is not obtained separately."
+},
+{
+"items": [
+"bamboo_mat"
+],
+"text": "A woven mat block made from bamboo and sticks, used as a decorative building block."
+},
+{
+"items": [
+"bamboo_mat_carpet"
+],
+"text": "A thin bamboo mat used as a decorative floor covering."
+},
+{
+"items": [
+"berry_sack",
+"cocoa_beans_sack"
+],
+"text": "Compact storage blocks for sweet berries and cocoa beans. Craft nine items into a sack and break it down again later."
+},
+{
+"items": [
+"black_corundum",
+"blue_corundum"
+],
+"text": "Corundum crystals. They are found underground in large clusters, grow upward when placed deep underground, and can be waxed to stop growth."
+},
+{
+"items": [
+"black_corundum_cluster",
+"blue_corundum_cluster"
+],
+"text": "Crystal clusters that grow with the matching Corundum. They can redirect beacon beams."
+},
+{
+"items": [
+"black_corundum_pane",
+"blue_corundum_pane"
+],
+"text": "Thin sheets of Corundum crystal, used to craft corundum blocks."
+},
+{
+"items": [
+"black_crystal_lamp",
+"blue_crystal_lamp"
+],
+"text": "Glowing lamps crafted from dye, redstone, glowstone dust and an amethyst block."
+},
+{
+"items": [
+"black_frame_empty",
+"blue_frame_empty",
+"brown_frame_empty",
+"colored_frame_empty",
+"cyan_frame_empty"
+],
+"text": "Coloured item frames. Place and put items inside like a normal item frame."
+},
+{
+"items": [
+"black_frame_map",
+"blue_frame_map",
+"brown_frame_map",
+"colored_frame_map",
+"cyan_frame_map"
+],
+"text": "Coloured item frames that hold maps. Use them like a normal item frame holding a map."
+},
+{
+"items": [
+"black_framed_glass",
+"blue_framed_glass",
+"brown_framed_glass",
+"cyan_framed_glass"
+],
+"text": "Dyed framed glass blocks, crafted by combining framed glass with a dye."
+},
+{
+"items": [
+"black_framed_glass_pane",
+"blue_framed_glass_pane",
+"brown_framed_glass_pane",
+"cyan_framed_glass_pane"
+],
+"text": "Dyed framed glass panes, thin windows with a coloured border."
+},
+{
+"items": [
+"black_shard",
+"blue_shard",
+"brown_shard",
+"clear_shard",
+"cyan_shard"
+],
+"text": "Shards of glass in different colours. They are decorative items related to glass and framed glass."
+},
+{
+"items": [
+"black_shingles",
+"blue_shingles",
+"brown_shingles",
+"cyan_shingles"
+],
+"text": "Terracotta shingles crafted from dyed terracotta. Roof-style building blocks."
+},
+{
+"items": [
+"black_shingles_slab",
+"blue_shingles_slab",
+"brown_shingles_slab",
+"cyan_shingles_slab"
+],
+"text": "Slabs for coloured terracotta shingles."
+},
+{
+"items": [
+"black_shingles_stairs",
+"blue_shingles_stairs",
+"brown_shingles_stairs",
+"cyan_shingles_stairs"
+],
+"text": "Stairs for coloured terracotta shingles."
+},
+{
+"items": [
+"black_shingles_vertical_slab",
+"blue_shingles_vertical_slab",
+"brown_shingles_vertical_slab",
+"cyan_shingles_vertical_slab"
+],
+"text": "Vertical slabs for coloured terracotta shingles."
+},
+{
+"items": [
+"black_stool",
+"blue_stool",
+"brown_stool",
+"cyan_stool"
+],
+"text": "Stools crafted from wool and wooden slabs. You can sit on them. A block placed on top turns the stool into a table."
+},
+{
+"items": [
+"blackstone_furnace"
+],
+"text": "A furnace made from blackstone. If the block under it produces soul fire when lit, the furnace will too."
+},
+{
+"items": [
+"deepslate_furnace"
+],
+"text": "A furnace made from deepslate. It smelts like a normal furnace."
+},
+{
+"items": [
+"blaze_lantern"
+],
+"text": "A lantern made from blaze rods and blaze powder. It burns forever, like Netherrack."
+},
+{
+"items": [
+"bonded_leather"
+],
+"text": "A compact block crafted from nine leather."
+},
+{
+"items": [
+"bonded_rabbit_hide"
+],
+"text": "A compact block crafted from nine rabbit hides."
+},
+{
+"items": [
+"bonded_ravager_hide"
+],
+"text": "A compact block crafted from nine Ravager Hides."
+},
+{
+"items": [
+"bottled_cloud"
+],
+"text": "Made by using a Glass Bottle at cloud level. Right-click it on the air to create a temporary block that other blocks can be placed on."
+},
+{
+"items": [
+"cactus_block"
+],
+"text": "A compact block crafted from cactus. It can be broken back down into cactus."
+},
+{
+"items": [
+"carved_mud_bricks",
+"chiseled_andesite_bricks",
+"chiseled_calcite_bricks",
+"chiseled_diorite_bricks",
+"chiseled_dripstone_bricks",
+"chiseled_granite_bricks",
+"chiseled_jasper_bricks",
+"chiseled_limestone_bricks",
+"chiseled_myalite_bricks",
+"chiseled_shale_bricks",
+"chiseled_tuff_bricks"
+],
+"text": "Chiseled decorative bricks of various stones, crafted from the matching brick slabs."
+},
+{
+"items": [
+"chiseled_soul_sandstone",
+"cut_soul_sandstone"
+],
+"text": "Soul sandstone variants. Chiseled and cut soul sandstone are decorative blocks made from soul sandstone."
+},
+{
+"items": [
+"charcoal_block"
+],
+"text": "A compact block crafted from charcoal. It burns forever like Netherrack."
+},
+{
+"items": [
+"chorus_fruit_block"
+],
+"text": "A compact block crafted from chorus fruit. It can be broken back down into fruit."
+},
+{
+"items": [
+"chorus_twist"
+],
+"text": "A food made from chorus fruit. Eating it may teleport you, like chorus fruit."
+},
+{
+"items": [
+"chorus_weeds"
+],
+"text": "A plant found in the barrens of the outer End islands. It teleports and reproduces over time and may spawn Endermites when trampled."
+},
+{
+"items": [
+"chute"
+],
+"text": "Drops any items fed into it from a hopper or dropper into the world directly below."
+},
+{
+"items": [
+"cloud"
+],
+"text": "A solid cloud block found high in the sky. Collect it with a Glass Bottle to get a Cloud in a Bottle."
+},
+{
+"items": [
+"cooked_crab_leg"
+],
+"text": "Food made by cooking Raw Crab Legs. Smelt in a furnace, smoker or campfire."
+},
+{
+"items": [
+"crab_bucket",
+"crab_bucket_blue",
+"crab_bucket_green"
+],
+"text": "A bucket holding a captured crab. Use a water bucket on a crab to catch it; right-click to release it."
+},
+{
+"items": [
+"crab_leg"
+],
+"text": "Dropped by crabs. It can be eaten raw or cooked for better food."
+},
+{
+"items": [
+"crab_shell"
+],
+"text": "Dropped by crabs. Used in brewing to make the Resilience potion."
+},
+{
+"items": [
+"crab_spawn_egg"
+],
+"text": "Spawns a crab. Crabs live on beaches and can be bred with wheat, chicken or any fish."
+},
+{
+"items": [
+"crafter"
+],
+"text": "A redstone crafting block. It crafts items automatically when powered, using the ingredients placed in it."
+},
+{
+"items": [
+"crate"
+],
+"text": "Storage block that holds many items regardless of stack size. Great for unstackables and varied loose items."
+},
+{
+"items": [
+"cut_vine"
+],
+"text": "Made by using shears on the tip of a vine, which stops it from growing further."
+},
+{
+"items": [
+"diamond_heart"
+],
+"text": "Obtained by breaking a Stoneling's shell underground; the Stoneling survives. Use it on raw stone to make a new Stoneling."
+}
+]

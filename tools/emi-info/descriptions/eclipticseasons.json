@@ -1,0 +1,23 @@
+[
+{"items": ["autumn_greenhouse_core", "spring_greenhouse_core", "summer_greenhouse_core", "winter_greenhouse_core"], "text": "Seasonal greenhouse core. Used in a greenhouse structure to make plants inside behave as if it were that season."},
+{"items": ["autumn_greenhouse_essence", "spring_greenhouse_essence", "summer_greenhouse_essence", "winter_greenhouse_essence"], "text": "Seasonal essence, used to craft the matching greenhouse core."},
+{"items": ["bamboo_wind_chimes", "paper_wind_chimes", "wind_chimes"], "text": "Decorative wind chimes that ring in the breeze and hint at the weather. Hang them under a block."},
+{"items": ["block_in_wooden_grate_block"], "text": "A wooden grate humidifier that raises humidity for plants in a greenhouse."},
+{"items": ["broom"], "text": "A tool used to sweep away snow and similar weather buildup."},
+{"items": ["calendar"], "text": "Shows the current day and season when used. Place or hold it to check the date."},
+{"items": ["dehumidifier"], "text": "A greenhouse block that lowers humidity for plants inside."},
+{"items": ["empty"], "text": "An empty placeholder item used by greenhouse mechanics."},
+{"items": ["greenhouse_core_container"], "text": "A container used to hold a greenhouse core, powering the greenhouse."},
+{"items": ["growth_detector"], "text": "A redstone block that outputs a signal depending on the growth of the crop in front of it in this season."},
+{"items": ["humidity_tank"], "text": "A tank that supplies humidity to a greenhouse so plants can grow in off-season conditions."},
+{"items": ["hyetometer", "hyetometer_stage_0", "hyetometer_stage_1", "hyetometer_stage_2", "hyetometer_stage_3", "hyetometer_stage_4"], "text": "Measures rainfall. Hold it to see the current precipitation level; its icon changes with the level."},
+{"items": ["hygrometer", "hygrometer_stage_0", "hygrometer_stage_1", "hygrometer_stage_2", "hygrometer_stage_3", "hygrometer_stage_4"], "text": "Measures humidity. Hold it to see the current humidity level; its icon changes with the level."},
+{"items": ["pinwheel_blue", "pinwheel_lime", "pinwheel_orange"], "text": "Decorative pinwheels that spin with the wind."},
+{"items": ["salt_wand"], "text": "A wand that uses salt, used to melt snow or interact with weather effects."},
+{"items": ["season_quest_ceiling_hanging_sign", "season_quest_wall_hanging_sign"], "text": "A hanging sign tied to the seasonal quest. Place it from the ceiling or on a wall."},
+{"items": ["season_sensor"], "text": "A redstone block that outputs a signal depending on the current season."},
+{"items": ["seasonal_prayer_scroll"], "text": "A scroll used to pray for a particular season or weather."},
+{"items": ["seasons_chronicle"], "text": "A guide book for Ecliptic Seasons explaining seasons, weather and greenhouses."},
+{"items": ["snowless_hometown"], "text": "A decoration item related to snowless regions."},
+{"items": ["thermometer", "thermometer_stage_0", "thermometer_stage_1", "thermometer_stage_2", "thermometer_stage_3", "thermometer_stage_4", "thermometer_stage_5"], "text": "Measures temperature. Hold it to read the current temperature; its icon changes with the level."}
+]

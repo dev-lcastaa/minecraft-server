@@ -1,0 +1,855 @@
+[
+ {
+  "items": [
+   "aeronos_door",
+   "aeronos_fence",
+   "aeronos_fence_gate",
+   "aeronos_ladder",
+   "aeronos_planks",
+   "aeronos_slab",
+   "aeronos_stairs",
+   "aeronos_trapdoor",
+   "strophar_door",
+   "strophar_fence",
+   "strophar_fence_gate",
+   "strophar_ladder",
+   "strophar_planks",
+   "strophar_slab",
+   "strophar_stairs",
+   "strophar_trapdoor"
+  ],
+  "text": "Building blocks made from Aeronos and Strophar, the giant glowing mushrooms of Venus. Craft them from the planks like normal wood-style blocks."
+ },
+ {
+  "items": [
+   "aeronos_cap",
+   "aeronos_stem",
+   "strophar_cap",
+   "strophar_stem"
+  ],
+  "text": "Stem and cap blocks of the huge Aeronos and Strophar mushrooms that grow in the Venus biomes. Craft the stems into planks."
+ },
+ {
+  "items": [
+   "aeronos_mushroom",
+   "strophar_mushroom"
+  ],
+  "text": "A small glowing mushroom of Venus. It grows in the dark Venus biomes and can be placed as decoration."
+ },
+ {
+  "items": [
+   "glacian_button",
+   "glacian_door",
+   "glacian_fence",
+   "glacian_fence_gate",
+   "glacian_planks",
+   "glacian_pressure_plate",
+   "glacian_slab",
+   "glacian_stairs",
+   "glacian_trapdoor"
+  ],
+  "text": "Wooden building blocks crafted from Glacian planks, the wood of the frozen Glacio planet. Used like regular wood blocks."
+ },
+ {
+  "items": [
+   "glacian_log",
+   "stripped_glacian_log"
+  ],
+  "text": "Log of the Glacian trees found on Glacio. Craft it into Glacian planks; stripped by using an axe."
+ },
+ {
+  "items": [
+   "glacian_leaves"
+  ],
+  "text": "Leaves of the Glacian tree on Glacio. Break them to sometimes get saplings or sticks."
+ },
+ {
+  "items": [
+   "glacian_fur"
+  ],
+  "text": "Soft fur sheared or dropped from Glacian Rams on Glacio. Used as a crafting material."
+ },
+ {
+  "items": [
+   "black_flag",
+   "blue_flag",
+   "brown_flag",
+   "cyan_flag",
+   "gray_flag",
+   "green_flag",
+   "light_blue_flag",
+   "light_gray_flag",
+   "lime_flag",
+   "magenta_flag",
+   "orange_flag",
+   "pink_flag",
+   "purple_flag",
+   "red_flag",
+   "white_flag",
+   "yellow_flag"
+  ],
+  "text": "A decorative flag in 16 colours. Place it on the ground to plant it, for example to mark a landing site on another planet."
+ },
+ {
+  "items": [
+   "small_black_industrial_lamp",
+   "small_blue_industrial_lamp",
+   "small_brown_industrial_lamp",
+   "small_cyan_industrial_lamp",
+   "small_gray_industrial_lamp",
+   "small_green_industrial_lamp",
+   "small_light_blue_industrial_lamp",
+   "small_light_gray_industrial_lamp",
+   "small_lime_industrial_lamp",
+   "small_magenta_industrial_lamp",
+   "small_orange_industrial_lamp",
+   "small_pink_industrial_lamp",
+   "small_purple_industrial_lamp",
+   "small_red_industrial_lamp",
+   "small_white_industrial_lamp",
+   "small_yellow_industrial_lamp"
+  ],
+  "text": "A small, compact industrial lamp in 16 colours. Gives off light and is used for sci-fi style lighting and decoration."
+ },
+ {
+  "items": [
+   "black_industrial_lamp",
+   "blue_industrial_lamp",
+   "brown_industrial_lamp",
+   "cyan_industrial_lamp",
+   "gray_industrial_lamp",
+   "green_industrial_lamp",
+   "light_blue_industrial_lamp",
+   "light_gray_industrial_lamp",
+   "lime_industrial_lamp",
+   "magenta_industrial_lamp",
+   "orange_industrial_lamp",
+   "pink_industrial_lamp",
+   "purple_industrial_lamp",
+   "red_industrial_lamp",
+   "white_industrial_lamp",
+   "yellow_industrial_lamp"
+  ],
+  "text": "A bright industrial lamp in 16 colours, crafted from dye and a lamp base. Used for space-station and base lighting."
+ },
+ {
+  "items": [
+   "calorite_plating",
+   "desh_plating",
+   "iron_plating",
+   "ostrum_plating",
+   "steel_plating"
+  ],
+  "text": "Decorative metal plating block. Used as a building block and as a base for plating slabs, stairs, buttons and pressure plates."
+ },
+ {
+  "items": [
+   "calorite_plating_slab",
+   "calorite_plating_stairs",
+   "desh_plating_slab",
+   "desh_plating_stairs",
+   "iron_plating_slab",
+   "iron_plating_stairs",
+   "ostrum_plating_slab",
+   "ostrum_plating_stairs",
+   "steel_plating_slab",
+   "steel_plating_stairs"
+  ],
+  "text": "Slab and stair variants of the metal plating blocks, used for building space bases and rockets."
+ },
+ {
+  "items": [
+   "calorite_plating_button",
+   "calorite_plating_pressure_plate",
+   "desh_plating_button",
+   "desh_plating_pressure_plate",
+   "iron_plating_button",
+   "iron_plating_pressure_plate",
+   "ostrum_plating_button",
+   "ostrum_plating_pressure_plate",
+   "steel_plating_button",
+   "steel_plating_pressure_plate"
+  ],
+  "text": "Metal plating buttons and pressure plates that give a redstone signal. Pressing or stepping on them powers adjacent redstone components."
+ },
+ {
+  "items": [
+   "calorite_sliding_door",
+   "desh_sliding_door",
+   "iron_sliding_door",
+   "ostrum_sliding_door",
+   "steel_sliding_door"
+  ],
+  "text": "Automatic-style sliding doors in iron, steel, desh, ostrum and calorite. They open and close with a sliding motion when given redstone power or used."
+ },
+ {
+  "items": [
+   "airlock"
+  ],
+  "text": "A large sliding door that seals oxygen inside a base. Place it in a sealed room wall to move between vacuum and breathable air."
+ },
+ {
+  "items": [
+   "reinforced_door"
+  ],
+  "text": "A strong reinforced door that holds in oxygen, used for sealed bases on other planets."
+ },
+ {
+  "items": [
+   "steel_door",
+   "steel_trapdoor"
+  ],
+  "text": "Steel doors and trapdoors. They are sturdy and hold in oxygen in sealed rooms."
+ },
+ {
+  "items": [
+   "calorite_factory_block",
+   "desh_factory_block",
+   "etrium_factory_block",
+   "iron_factory_block",
+   "ostrum_factory_block",
+   "steel_factory_block"
+  ],
+  "text": "Industrial factory-style decorative block in various metals. Used for space-station building."
+ },
+ {
+  "items": [
+   "calorite_panel",
+   "desh_panel",
+   "etrium_panel",
+   "iron_panel",
+   "ostrum_panel",
+   "steel_panel"
+  ],
+  "text": "Decorative metal panel block in various metals, used for building space bases and stations."
+ },
+ {
+  "items": [
+   "calorite_plateblock",
+   "desh_plateblock",
+   "etrium_plateblock",
+   "iron_plateblock",
+   "ostrum_plateblock",
+   "steel_plateblock"
+  ],
+  "text": "Block form of a metal plate, in various metals. Used for decoration and station building."
+ },
+ {
+  "items": [
+   "calorite_pillar",
+   "desh_pillar",
+   "glacio_pillar",
+   "glowing_calorite_pillar",
+   "glowing_desh_pillar",
+   "glowing_iron_pillar",
+   "glowing_ostrum_pillar",
+   "glowing_steel_pillar",
+   "iron_pillar",
+   "marked_iron_pillar",
+   "mars_pillar",
+   "mercury_pillar",
+   "moon_pillar",
+   "ostrum_pillar",
+   "permafrost_pillar",
+   "steel_pillar",
+   "venus_pillar"
+  ],
+  "text": "Decorative pillar blocks. Planet-stone and metal pillars are used for building; glowing and marked metal pillars emit light or carry markings."
+ },
+ {
+  "items": [
+   "calorite_plate",
+   "desh_plate",
+   "etrium_plate",
+   "iron_plate",
+   "ostrum_plate",
+   "steel_plate"
+  ],
+  "text": "A crafting plate made by pressing an ingot in the Compressor (or hammering). Used for rockets, engines, tanks and suits."
+ },
+ {
+  "items": [
+   "etrium_rod",
+   "iron_rod",
+   "steel_rod"
+  ],
+  "text": "A rod made by compressing an ingot. Used in crafting rockets and machines."
+ },
+ {
+  "items": [
+   "calorite_ingot",
+   "desh_ingot",
+   "etrium_ingot",
+   "ostrum_ingot",
+   "steel_ingot"
+  ],
+  "text": "Metal ingot used in Ad Astra crafting. Made by smelting its raw material or alloying in a furnace or Etrionic Blast Furnace."
+ },
+ {
+  "items": [
+   "calorite_nugget",
+   "desh_nugget",
+   "etrium_nugget",
+   "ostrum_nugget",
+   "steel_nugget"
+  ],
+  "text": "A small nugget of metal. Nine combine into an ingot."
+ },
+ {
+  "items": [
+   "calorite_block",
+   "desh_block",
+   "etrium_block",
+   "ostrum_block",
+   "steel_block"
+  ],
+  "text": "Storage block of nine ingots. Can be crafted back into ingots."
+ },
+ {
+  "items": [
+   "encased_calorite_block",
+   "encased_desh_block",
+   "encased_etrium_block",
+   "encased_iron_block",
+   "encased_ostrum_block",
+   "encased_steel_block"
+  ],
+  "text": "Decorative encased metal block, crafted from plates and a metal block. Used for building."
+ },
+ {
+  "items": [
+   "raw_calorite",
+   "raw_desh",
+   "raw_ostrum"
+  ],
+  "text": "Raw ore chunk dropped by the matching ore. Smelt it into an ingot."
+ },
+ {
+  "items": [
+   "raw_calorite_block",
+   "raw_desh_block",
+   "raw_ostrum_block"
+  ],
+  "text": "Storage block of nine raw ore chunks."
+ },
+ {
+  "items": [
+   "deepslate_calorite_ore",
+   "deepslate_desh_ore",
+   "deepslate_ice_shard_ore",
+   "deepslate_ostrum_ore",
+   "glacio_coal_ore",
+   "glacio_copper_ore",
+   "glacio_ice_shard_ore",
+   "glacio_iron_ore",
+   "glacio_lapis_ore",
+   "mars_diamond_ore",
+   "mars_ice_shard_ore",
+   "mars_iron_ore",
+   "mars_ostrum_ore",
+   "mercury_iron_ore",
+   "moon_cheese_ore",
+   "moon_desh_ore",
+   "moon_ice_shard_ore",
+   "moon_iron_ore",
+   "venus_calorite_ore",
+   "venus_coal_ore",
+   "venus_diamond_ore",
+   "venus_gold_ore"
+  ],
+  "text": "Ore found on other planets. Mine with a suitable pickaxe to get raw ore, ice shards, cheese, or gems; some ores need a better pickaxe."
+ },
+ {
+  "items": [
+   "ice_shard"
+  ],
+  "text": "A shard of ice found in ores on other planets. Used to make water in the Water Pump and as cryo fuel, and for creating oxygen."
+ },
+ {
+  "items": [
+   "cheese"
+  ],
+  "text": "Edible cheese found in Moon Cheese Ore. It can be eaten."
+ },
+ {
+  "items": [
+   "cheese_block"
+  ],
+  "text": "A block of cheese, crafted from cheese."
+ },
+ {
+  "items": [
+   "gas_tank",
+   "large_gas_tank"
+  ],
+  "text": "Tanks that hold gas such as oxygen. Carry or place them to store gas for suits and machines."
+ },
+ {
+  "items": [
+   "calorite_tank",
+   "desh_tank",
+   "ostrum_tank",
+   "steel_tank"
+  ],
+  "text": "Fluid tank for rockets, made in steel, desh, ostrum and calorite. Higher tiers hold more fuel and are needed for higher rocket tiers."
+ },
+ {
+  "items": [
+   "calorite_engine",
+   "desh_engine",
+   "ostrum_engine",
+   "steel_engine"
+  ],
+  "text": "Rocket engine in steel, desh, ostrum and calorite. Higher tiers are used for higher tier rockets."
+ },
+ {
+  "items": [
+   "engine_frame"
+  ],
+  "text": "A frame used in crafting rocket engines."
+ },
+ {
+  "items": [
+   "rocket_fin",
+   "rocket_nose_cone"
+  ],
+  "text": "Rocket part used for crafting the rocket. Combine with tanks, engines and plates in the NASA Workbench."
+ },
+ {
+  "items": [
+   "nasa_workbench"
+  ],
+  "text": "The NASA Workbench is used to build rockets. Place all required parts in its slots to assemble a rocket."
+ },
+ {
+  "items": [
+   "tier_1_rocket",
+   "tier_2_rocket",
+   "tier_3_rocket",
+   "tier_4_rocket"
+  ],
+  "text": "A rocket that carries you to other planets. Fill with fuel, right-click to enter and press the launch key; higher tiers reach farther planets."
+ },
+ {
+  "items": [
+   "tier_1_rover"
+  ],
+  "text": "A drivable moon rover with a built-in tank. Right-click to board and drive across planet surfaces."
+ },
+ {
+  "items": [
+   "launch_pad"
+  ],
+  "text": "A launch pad for rockets. Place a rocket on it and it will fuel it and make launching easier."
+ },
+ {
+  "items": [
+   "fuel_bucket",
+   "cryo_fuel_bucket",
+   "oil_bucket",
+   "hydrogen_bucket",
+   "oxygen_bucket"
+  ],
+  "text": "A bucket of fluid used by Ad Astra machines: fuel and cryo fuel power rockets, oil is refined into fuel, hydrogen and oxygen are gases."
+ },
+ {
+  "items": [
+   "fuel_refinery"
+  ],
+  "text": "Refines oil into rocket fuel. Needs power and a supply of oil."
+ },
+ {
+  "items": [
+   "cryo_freezer"
+  ],
+  "text": "Turns ice shards and other materials into cryo fuel, needed for high-tier rockets. Needs power."
+ },
+ {
+  "items": [
+   "oxygen_loader"
+  ],
+  "text": "Converts water into oxygen and loads oxygen into tanks and items. Needs power."
+ },
+ {
+  "items": [
+   "oxygen_distributor"
+  ],
+  "text": "Spreads oxygen through a sealed room so you can breathe without a suit. Needs power, oxygen and a closed room."
+ },
+ {
+  "items": [
+   "oxygen_sensor"
+  ],
+  "text": "Outputs a redstone signal if its space is filled with oxygen."
+ },
+ {
+  "items": [
+   "oxygen_gear"
+  ],
+  "text": "Helps with breathing in space when worn with a suit."
+ },
+ {
+  "items": [
+   "gravity_normalizer"
+  ],
+  "text": "Normalizes gravity inside a sealed room so it matches Earth. Needs power."
+ },
+ {
+  "items": [
+   "water_pump"
+  ],
+  "text": "Pumps water from nearby water sources into attached pipes or tanks. Needs power."
+ },
+ {
+  "items": [
+   "compressor"
+  ],
+  "text": "Compresses ingots into plates and rods. Needs power."
+ },
+ {
+  "items": [
+   "etrionic_blast_furnace"
+  ],
+  "text": "A powered blast furnace that makes alloys like steel and higher-tier metals. Needs power."
+ },
+ {
+  "items": [
+   "coal_generator"
+  ],
+  "text": "Burns coal and other fuel to generate energy for machines."
+ },
+ {
+  "items": [
+   "solar_panel"
+  ],
+  "text": "Generates energy from sunlight. Place it in the sun and link it to machines with cables."
+ },
+ {
+  "items": [
+   "photovoltaic_etrium_cell",
+   "photovoltaic_vesnium_cell"
+  ],
+  "text": "Photovoltaic cells used to craft solar panels."
+ },
+ {
+  "items": [
+   "energizer"
+  ],
+  "text": "Charges items and tools with energy. Needs power."
+ },
+ {
+  "items": [
+   "etrionic_capacitor",
+   "etrionic_capacitor_off"
+  ],
+  "text": "An energy storage capacitor that can store a large amount of energy."
+ },
+ {
+  "items": [
+   "etrionic_core"
+  ],
+  "text": "A crafting component for high-tech machines."
+ },
+ {
+  "items": [
+   "desh_cable",
+   "steel_cable",
+   "cable_duct"
+  ],
+  "text": "Energy transfer cables, carrying energy between machines and generators. The cable duct hides a cable inside a duct."
+ },
+ {
+  "items": [
+   "desh_fluid_pipe",
+   "ostrum_fluid_pipe",
+   "fluid_pipe_duct"
+  ],
+  "text": "Fluid transport pipes that move fluids such as oil or fuel between machines. The pipe duct hides a pipe inside."
+ },
+ {
+  "items": [
+   "vent"
+  ],
+  "text": "A vent that lets air or oxygen pass through, used in oxygen systems."
+ },
+ {
+  "items": [
+   "fan"
+  ],
+  "text": "A fan used in crafting machines and rockets."
+ },
+ {
+  "items": [
+   "wheel"
+  ],
+  "text": "A wheel used in crafting the rover."
+ },
+ {
+  "items": [
+   "astrodux"
+  ],
+  "text": "A guidebook item that explains Ad Astra and its space progression. Right-click to open."
+ },
+ {
+  "items": [
+   "radio"
+  ],
+  "text": "A decorative radio that can play music. Right-click to use."
+ },
+ {
+  "items": [
+   "ti_69"
+  ],
+  "text": "A decorative calculator. Right-click to use."
+ },
+ {
+  "items": [
+   "earth_globe",
+   "glacio_globe",
+   "mars_globe",
+   "mercury_globe",
+   "moon_globe",
+   "venus_globe"
+  ],
+  "text": "A decorative globe of a planet. Place it on a surface to display it."
+ },
+ {
+  "items": [
+   "space_painting"
+  ],
+  "text": "A set of space-themed paintings. Place it on a wall like a normal painting."
+ },
+ {
+  "items": [
+   "rendered_item"
+  ],
+  "text": "A technical placeholder item used for rendering. It is not meant to be obtained normally."
+ },
+ {
+  "items": [
+   "wrench"
+  ],
+  "text": "Used to rotate, dismantle and configure Ad Astra machines and pipes."
+ },
+ {
+  "items": [
+   "zip_gun"
+  ],
+  "text": "A gun that fires Ad Astra projectiles. Aim and use it to shoot."
+ },
+ {
+  "items": [
+   "infernal_spire_block"
+  ],
+  "text": "A block of rock found in the Infernal biome of Venus."
+ },
+ {
+  "items": [
+   "sky_stone"
+  ],
+  "text": "A decorative stone block."
+ },
+ {
+  "items": [
+   "conglomerate",
+   "polished_conglomerate"
+  ],
+  "text": "A decorative stone of Mars. Polished conglomerate is made by smelting or polishing it."
+ },
+ {
+  "items": [
+   "jet_suit",
+   "jet_suit_boots",
+   "jet_suit_helmet",
+   "jet_suit_pants"
+  ],
+  "text": "The Jet Suit is the top-tier space suit with a built-in jetpack. It allows flight in space and survival on all planets. Needs oxygen and fuel."
+ },
+ {
+  "items": [
+   "netherite_space_boots",
+   "netherite_space_helmet",
+   "netherite_space_pants",
+   "netherite_space_suit"
+  ],
+  "text": "Netherite space suit pieces, resistant to extreme heat and damage. Wear all pieces to survive in space with an oxygen tank."
+ },
+ {
+  "items": [
+   "space_boots",
+   "space_helmet",
+   "space_pants",
+   "space_suit"
+  ],
+  "text": "Space suit pieces needed to survive on other planets. Wear all four and supply oxygen to breathe in space."
+ },
+ {
+  "items": [
+   "corrupted_lunarian_spawn_egg",
+   "glacian_ram_spawn_egg",
+   "lunarian_spawn_egg",
+   "lunarian_wandering_trader_spawn_egg",
+   "martian_raptor_spawn_egg",
+   "mogler_spawn_egg",
+   "pygro_brute_spawn_egg",
+   "pygro_spawn_egg",
+   "star_crawler_spawn_egg",
+   "sulfur_creeper_spawn_egg",
+   "zombified_mogler_spawn_egg",
+   "zombified_pygro_spawn_egg"
+  ],
+  "text": "Spawn eggs for Ad Astra creatures. Use on a block to spawn the matching mob."
+ },
+ {
+  "items": [
+   "glacio_cobblestone",
+   "glacio_cobblestone_slab",
+   "glacio_cobblestone_stairs",
+   "mars_cobblestone",
+   "mars_cobblestone_slab",
+   "mars_cobblestone_stairs",
+   "mercury_cobblestone",
+   "mercury_cobblestone_slab",
+   "mercury_cobblestone_stairs",
+   "moon_cobblestone",
+   "moon_cobblestone_slab",
+   "moon_cobblestone_stairs",
+   "venus_cobblestone",
+   "venus_cobblestone_slab",
+   "venus_cobblestone_stairs"
+  ],
+  "text": "Cobblestone variants of the planetary stones. Obtained by mining the matching stone; slabs and stairs are decorative."
+ },
+ {
+  "items": [
+   "glacio_stone",
+   "glacio_stone_slab",
+   "glacio_stone_stairs",
+   "mars_stone",
+   "mars_stone_slab",
+   "mars_stone_stairs",
+   "mercury_stone",
+   "mercury_stone_slab",
+   "mercury_stone_stairs",
+   "moon_stone",
+   "moon_stone_slab",
+   "moon_stone_stairs",
+   "venus_stone",
+   "venus_stone_slab",
+   "venus_stone_stairs"
+  ],
+  "text": "Natural stone of other planets, with slab and stair variants. Mine it to get its cobblestone or smelt for stone."
+ },
+ {
+  "items": [
+   "polished_glacio_stone",
+   "polished_glacio_stone_slab",
+   "polished_glacio_stone_stairs",
+   "polished_mars_stone",
+   "polished_mars_stone_slab",
+   "polished_mars_stone_stairs",
+   "polished_mercury_stone",
+   "polished_mercury_stone_slab",
+   "polished_mercury_stone_stairs",
+   "polished_moon_stone",
+   "polished_moon_stone_slab",
+   "polished_moon_stone_stairs",
+   "polished_permafrost",
+   "polished_permafrost_slab",
+   "polished_permafrost_stairs",
+   "polished_venus_stone",
+   "polished_venus_stone_slab",
+   "polished_venus_stone_stairs"
+  ],
+  "text": "Polished stone blocks in many planetary stones with slab and stair forms. Used for building."
+ },
+ {
+  "items": [
+   "chiseled_glacio_stone_bricks",
+   "chiseled_glacio_stone_slab",
+   "chiseled_glacio_stone_stairs",
+   "chiseled_mars_stone_bricks",
+   "chiseled_mars_stone_slab",
+   "chiseled_mars_stone_stairs",
+   "chiseled_mercury_stone_bricks",
+   "chiseled_mercury_stone_slab",
+   "chiseled_mercury_stone_stairs",
+   "chiseled_moon_stone_bricks",
+   "chiseled_moon_stone_slab",
+   "chiseled_moon_stone_stairs",
+   "chiseled_permafrost_brick_slab",
+   "chiseled_permafrost_brick_stairs",
+   "chiseled_permafrost_bricks",
+   "chiseled_venus_stone_bricks",
+   "chiseled_venus_stone_slab",
+   "chiseled_venus_stone_stairs",
+   "cracked_glacio_stone_bricks",
+   "cracked_mars_stone_bricks",
+   "cracked_mercury_stone_bricks",
+   "cracked_moon_stone_bricks",
+   "cracked_permafrost_bricks",
+   "cracked_venus_sandstone_bricks",
+   "cracked_venus_stone_bricks"
+  ],
+  "text": "Chiseled and cracked variants of planet stone bricks for decoration."
+ },
+ {
+  "items": [
+   "glacio_stone_brick_slab",
+   "glacio_stone_brick_stairs",
+   "glacio_stone_brick_wall",
+   "glacio_stone_bricks",
+   "mars_stone_brick_slab",
+   "mars_stone_brick_stairs",
+   "mars_stone_brick_wall",
+   "mars_stone_bricks",
+   "mercury_stone_brick_slab",
+   "mercury_stone_brick_stairs",
+   "mercury_stone_brick_wall",
+   "mercury_stone_bricks",
+   "moon_stone_brick_slab",
+   "moon_stone_brick_stairs",
+   "moon_stone_brick_wall",
+   "moon_stone_bricks",
+   "permafrost_brick_slab",
+   "permafrost_brick_stairs",
+   "permafrost_brick_wall",
+   "permafrost_bricks",
+   "venus_sandstone_brick_slab",
+   "venus_sandstone_brick_stairs",
+   "venus_sandstone_bricks",
+   "venus_stone_brick_slab",
+   "venus_stone_brick_stairs",
+   "venus_stone_brick_wall",
+   "venus_stone_bricks"
+  ],
+  "text": "Brick-style blocks of planet stones, with slab, stair and wall forms. Used for building and decoration."
+ },
+ {
+  "items": [
+   "permafrost",
+   "permafrost_tiles"
+  ],
+  "text": "Frozen permafrost blocks of Glacio, with tile variants. Used for building."
+ },
+ {
+  "items": [
+   "mars_sand",
+   "moon_sand",
+   "venus_sand"
+  ],
+  "text": "Sand of other planets. Falls like regular sand."
+ },
+ {
+  "items": [
+   "moon_deepslate"
+  ],
+  "text": "Deepslate on the Moon found at deep levels."
+ },
+ {
+  "items": [
+   "venus_sandstone"
+  ],
+  "text": "Sandstone made from Venus sand, used for building."
+ }
+]

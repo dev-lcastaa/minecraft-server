@@ -1,0 +1,515 @@
+[
+ {
+  "items": [
+   "mbackrooms:0",
+   "mbackrooms:1",
+   "mbackrooms:2",
+   "mbackrooms:3",
+   "mbackrooms:4",
+   "mbackrooms:5",
+   "mbackrooms:6",
+   "mbackrooms:7",
+   "mbackrooms:8",
+   "mbackrooms:9"
+  ],
+  "text": "Decorative number blocks (0-9) used for signage and labelling in the Backrooms. Place them on walls or floors."
+ },
+ {
+  "items": [
+   "mbackrooms:a_variant_zero_wall",
+   "mbackrooms:b_variant_zero_wall",
+   "mbackrooms:c_variant_zero_wall",
+   "mbackrooms:d_variant_zero_wall",
+   "mbackrooms:default_zero_wall",
+   "mbackrooms:zero_wall",
+   "mbackrooms:zero_bottom_wall"
+  ],
+  "text": "Yellow wallpaper wall blocks of Level 0, the Lobby. Variants differ in stains and wear; used to build Backrooms-style rooms."
+ },
+ {
+  "items": [
+   "mbackrooms:base_hole_wall",
+   "mbackrooms:bottom_hole_wall"
+  ],
+  "text": "Level 0 wall blocks with a hole in them. A decorative variant of the Level 0 wallpaper."
+ },
+ {
+  "items": [
+   "mbackrooms:corner_bottom",
+   "mbackrooms:corner_top"
+  ],
+  "text": "Level 0 corner trim pieces for the bottom or top of walls. Decorative building blocks."
+ },
+ {
+  "items": [
+   "mbackrooms:walkway",
+   "mbackrooms:cross_walkway"
+  ],
+  "text": "Level 0 thin wall pieces (straight and cross-shaped) for building narrow partitions."
+ },
+ {
+  "items": [
+   "mbackrooms:zero_ceiling",
+   "mbackrooms:zero_ceiling_mid"
+  ],
+  "text": "Level 0 ceiling tile blocks used to roof Backrooms-style hallways."
+ },
+ {
+  "items": [
+   "mbackrooms:zero_floor"
+  ],
+  "text": "Level 0 damp carpet floor block, the classic Backrooms flooring."
+ },
+ {
+  "items": [
+   "mbackrooms:zero_lamp"
+  ],
+  "text": "A Level 0 fluorescent ceiling lamp. Emits light for Backrooms-style rooms."
+ },
+ {
+  "items": [
+   "mbackrooms:zero_trophy",
+   "mbackrooms:one_trophy"
+  ],
+  "text": "A decorative trophy for Level 0 or Level 1, rewarding progress through the Backrooms levels."
+ },
+ {
+  "items": [
+   "mbackrooms:acidified_water_bucket"
+  ],
+  "text": "A bucket of acidified water, a hazardous liquid found in the Backrooms. Place it to create acidic water."
+ },
+ {
+  "items": [
+   "mbackrooms:ak"
+  ],
+  "text": "A decorative rifle prop found in the Backrooms."
+ },
+ {
+  "items": [
+   "mbackrooms:almond_water"
+  ],
+  "text": "Almond Water, the Backrooms' signature drink. Right-click to drink; found as loot in Backrooms crates and cabinets."
+ },
+ {
+  "items": [
+   "mbackrooms:juice"
+  ],
+  "text": "A drink found in the Backrooms. Right-click to drink; found as loot in crates and cabinets."
+ },
+ {
+  "items": [
+   "mbackrooms:food_can"
+  ],
+  "text": "A can of food found as loot in the Backrooms. Eat it to restore hunger."
+ },
+ {
+  "items": [
+   "mbackrooms:water_can"
+  ],
+  "text": "A can of water found in Backrooms loot. Use it to drink."
+ },
+ {
+  "items": [
+   "mbackrooms:armor_crate",
+   "mbackrooms:cardboard_box",
+   "mbackrooms:duffle_bag",
+   "mbackrooms:pools_crate",
+   "mbackrooms:cabinet",
+   "mbackrooms:cabinet_mid",
+   "mbackrooms:locker"
+  ],
+  "text": "Storage furniture of the Backrooms: crates, boxes, bags, cabinets and lockers. Open them for loot or use them for storage."
+ },
+ {
+  "items": [
+   "mbackrooms:battery"
+  ],
+  "text": "A battery used to power Backrooms devices. Recharge it in the Battery Charger Block."
+ },
+ {
+  "items": [
+   "mbackrooms:charger_block"
+  ],
+  "text": "A charger block that recharges Batteries. Place it and put a battery inside with power."
+ },
+ {
+  "items": [
+   "mbackrooms:black_chalk",
+   "mbackrooms:blue_chalk",
+   "mbackrooms:chalk",
+   "mbackrooms:green_chalk",
+   "mbackrooms:purple_chalk",
+   "mbackrooms:red_chalk",
+   "mbackrooms:yellow_chalk"
+  ],
+  "text": "Chalk in several colours. Right-click a block face to draw a chalk mark, useful for marking your route through the Backrooms."
+ },
+ {
+  "items": [
+   "mbackrooms:chalk_mark_block"
+  ],
+  "text": "The mark left on a wall when using chalk. Not meant to be crafted directly."
+ },
+ {
+  "items": [
+   "mbackrooms:broken_terminal",
+   "mbackrooms:terminal"
+  ],
+  "text": "A computer terminal prop (working or broken) found in Backrooms levels. Decorative; some tie into the story."
+ },
+ {
+  "items": [
+   "mbackrooms:calendar"
+  ],
+  "text": "A calendar crafted from paper and red dye. A decorative wall item."
+ },
+ {
+  "items": [
+   "mbackrooms:custom_helmet",
+   "mbackrooms:custom_chestplate",
+   "mbackrooms:custom_leggings",
+   "mbackrooms:custom_boots"
+  ],
+  "text": "Custom armour pieces used as cosmetic outfits in the Backrooms."
+ },
+ {
+  "items": [
+   "mbackrooms:death_rat_spawn_egg",
+   "mbackrooms:howler_spawn_egg",
+   "mbackrooms:smiler_spawn_egg",
+   "mbackrooms:ss_spawn_egg"
+  ],
+  "text": "Spawn eggs for Backrooms entities: Death Rat, Howler, Smiler and Skin Stealer. Use on a block to spawn the hostile creature."
+ },
+ {
+  "items": [
+   "mbackrooms:detector"
+  ],
+  "text": "A basic detector with no usable information. Combine with a Hard Drive to make a Laboratory Detector."
+ },
+ {
+  "items": [
+   "mbackrooms:hard_drive"
+  ],
+  "text": "A hard drive that can be combined with an empty Detector to make a Laboratory Detector."
+ },
+ {
+  "items": [
+   "mbackrooms:lab_detector"
+  ],
+  "text": "A Laboratory Detector made from a Detector and a Hard Drive. Combine with a High Capacity Hard Drive to create a Portal Detector."
+ },
+ {
+  "items": [
+   "mbackrooms:high_capacity_hard_drive"
+  ],
+  "text": "A large hard drive. Combine with a Laboratory Detector to make a Portal Detector."
+ },
+ {
+  "items": [
+   "mbackrooms:portal_detector"
+  ],
+  "text": "A Portal Detector made from a Laboratory Detector and a High Capacity Hard Drive. Use it to locate Backrooms portals."
+ },
+ {
+  "items": [
+   "mbackrooms:double_pipe",
+   "mbackrooms:lil_pipes",
+   "mbackrooms:pipe"
+  ],
+  "text": "Pipe blocks used in Levels 1 and 2 to decorate industrial hallways."
+ },
+ {
+  "items": [
+   "mbackrooms:down_arrow",
+   "mbackrooms:down_arrows",
+   "mbackrooms:left_arrow",
+   "mbackrooms:left_arrows",
+   "mbackrooms:right_arrow",
+   "mbackrooms:right_arrows"
+  ],
+  "text": "Painted arrow signs pointing in a direction. Place them on walls to guide players."
+ },
+ {
+  "items": [
+   "mbackrooms:elevator_bottom_wall",
+   "mbackrooms:elevator_wall",
+   "mbackrooms:elevator_glass"
+  ],
+  "text": "Elevator wall, floor and glass pieces for building Backrooms elevators."
+ },
+ {
+  "items": [
+   "mbackrooms:elevator_door",
+   "mbackrooms:elevator_door_b",
+   "mbackrooms:locked_door",
+   "mbackrooms:locked_top_door",
+   "mbackrooms:mbm_door"
+  ],
+  "text": "Doors found in Backrooms facilities: elevator doors, locked doors and the M.B.M door. Open with a redstone signal or by interacting where allowed."
+ },
+ {
+  "items": [
+   "mbackrooms:elevator_floor",
+   "mbackrooms:level_one_teleporter",
+   "mbackrooms:level_two_teleporter",
+   "mbackrooms:over_world_teleporter",
+   "mbackrooms:level_pools_teleporter"
+  ],
+  "text": "Teleporter blocks that transport you between the Backrooms levels and the Overworld. Step on or interact with them to travel."
+ },
+ {
+  "items": [
+   "mbackrooms:exit_sign"
+  ],
+  "text": "A glowing exit sign. A decorative block for Backrooms hallways."
+ },
+ {
+  "items": [
+   "mbackrooms:fade0",
+   "mbackrooms:fade1",
+   "mbackrooms:fade2",
+   "mbackrooms:fade3",
+   "mbackrooms:fade4",
+   "mbackrooms:fade5",
+   "mbackrooms:fade6",
+   "mbackrooms:fade7"
+  ],
+  "text": "Dark fade blocks that shade walls in gradually darker steps. Decorative blocks for ominous Backrooms atmosphere."
+ },
+ {
+  "items": [
+   "mbackrooms:floor_sixteen"
+  ],
+  "text": "A Floor Sixteen sign block, decorative lore marking from the Backrooms."
+ },
+ {
+  "items": [
+   "mbackrooms:floppy_disk",
+   "mbackrooms:paper_1",
+   "mbackrooms:paper_2",
+   "mbackrooms:paper_3",
+   "mbackrooms:paper_4",
+   "mbackrooms:paper_code"
+  ],
+  "text": "Lore and puzzle items found in the Backrooms, such as floppy disks and papers with notes or codes. Right-click to read."
+ },
+ {
+  "items": [
+   "mbackrooms:gribouilli",
+   "mbackrooms:help",
+   "mbackrooms:helps",
+   "mbackrooms:jump",
+   "mbackrooms:run",
+   "mbackrooms:smile",
+   "mbackrooms:noeuille"
+  ],
+  "text": "Creepy scribbled drawings and warnings that can be placed on walls. Decorative blocks for horror atmosphere."
+ },
+ {
+  "items": [
+   "mbackrooms:half_brick_wall"
+  ],
+  "text": "Level 2 brick wall block, used for the pipe dream maintenance tunnels."
+ },
+ {
+  "items": [
+   "mbackrooms:hazmat_helmet",
+   "mbackrooms:hazmat_chestplate",
+   "mbackrooms:hazmat_leggings",
+   "mbackrooms:hazmat_boots"
+  ],
+  "text": "A white hazmat suit crafted from white wool. Protects against the hazards of the Backrooms."
+ },
+ {
+  "items": [
+   "mbackrooms:reinforced_hazmat_helmet",
+   "mbackrooms:reinforced_hazmat_chestplate",
+   "mbackrooms:reinforced_hazmat_leggings",
+   "mbackrooms:reinforced_hazmat_boots"
+  ],
+  "text": "A reinforced version of the hazmat suit with better protection. Crafted from a standard hazmat piece."
+ },
+ {
+  "items": [
+   "mbackrooms:scuba_hazmat_helmet",
+   "mbackrooms:scuba_hazmat_chestplate",
+   "mbackrooms:scuba_hazmat_leggings",
+   "mbackrooms:scuba_hazmat_boots"
+  ],
+  "text": "Hazmat suit pieces for diving. Craft a hazmat piece with an iron ingot and a prismarine shard to make it work underwater."
+ },
+ {
+  "items": [
+   "mbackrooms:upgrading_station"
+  ],
+  "text": "A station used to upgrade items, such as improving hazmat gear. Crafted from an anvil, barrel, iron, stone and stick."
+ },
+ {
+  "items": [
+   "mbackrooms:mattress_ground",
+   "mbackrooms:mattress_wall"
+  ],
+  "text": "A mattress block placed on the ground or on a wall. Decorative furniture."
+ },
+ {
+  "items": [
+   "mbackrooms:marker",
+   "mbackrooms:marker_corner",
+   "mbackrooms:portal_marker",
+   "mbackrooms:portal_marker_corner"
+  ],
+  "text": "Marker blocks that outline spaces such as portals. Placed by the generation to mark layouts."
+ },
+ {
+  "items": [
+   "mbackrooms:mbm_indicator"
+  ],
+  "text": "An M.B.M. indicator crafted from an iron ingot and redstone. Place it to show status for M.B.M. equipment."
+ },
+ {
+  "items": [
+   "mbackrooms:mould"
+  ],
+  "text": "A patch of mould that grows in damp Backrooms rooms. Decorative block."
+ },
+ {
+  "items": [
+   "mbackrooms:mrcable"
+  ],
+  "text": "Mr. Cable, a decorative cable block. Place it on walls and ceilings."
+ },
+ {
+  "items": [
+   "mbackrooms:music_disc_liminal",
+   "mbackrooms:music_disc_pools"
+  ],
+  "text": "Music discs: Liminal by Ikigen Medya and Substance without shape by Amurich. Play them in a jukebox."
+ },
+ {
+  "items": [
+   "mbackrooms:observation_glass",
+   "mbackrooms:observation_glass_1",
+   "mbackrooms:observation_glass_2"
+  ],
+  "text": "Observation glass windows for Backrooms facilities. Transparent building blocks."
+ },
+ {
+  "items": [
+   "mbackrooms:one_floor",
+   "mbackrooms:one_tiles",
+   "mbackrooms:one_tiles_slab",
+   "mbackrooms:one_tiles_stairs",
+   "mbackrooms:one_wall",
+   "mbackrooms:one_yellow_wall"
+  ],
+  "text": "Level 1 building blocks: concrete floors, tiles, slab, stairs and walls. Used to build the Level 1 parking garage."
+ },
+ {
+  "items": [
+   "mbackrooms:one_garage_door",
+   "mbackrooms:one_garage_door_glass"
+  ],
+  "text": "A Level 1 garage door, plain or with a window. Used in the parking garage."
+ },
+ {
+  "items": [
+   "mbackrooms:one_lamp"
+  ],
+  "text": "A Level 1 ceiling lamp. Emits light."
+ },
+ {
+  "items": [
+   "mbackrooms:one_marked",
+   "mbackrooms:one_marked_floor",
+   "mbackrooms:one_marked_floor_cross",
+   "mbackrooms:one_marked_floor_t",
+   "mbackrooms:one_marked_floor_turn"
+  ],
+  "text": "Painted Level 1 walls and floor markings (straight, cross, T and turn). Decorative building blocks for garages."
+ },
+ {
+  "items": [
+   "mbackrooms:ventilation"
+  ],
+  "text": "A Level 1 ventilation grate block. Decorative."
+ },
+ {
+  "items": [
+   "mbackrooms:pipe_dream_andesite",
+   "mbackrooms:pipe_dream_andesite_slab",
+   "mbackrooms:pipe_dream_andesite_stairs",
+   "mbackrooms:pipe_dream_brick",
+   "mbackrooms:pipe_dream_brick_slab",
+   "mbackrooms:pipe_dream_brick_stairs",
+   "mbackrooms:pipe_dream_granite",
+   "mbackrooms:pipe_dream_granite_slab",
+   "mbackrooms:pipe_dream_granite_stairs",
+   "mbackrooms:pipe_dream_polished_granite",
+   "mbackrooms:pipe_dream_polished_granite_slab",
+   "mbackrooms:pipe_dream_polished_granite_stairs",
+   "mbackrooms:pipe_dream_stone",
+   "mbackrooms:pipe_dream_stone_slab",
+   "mbackrooms:pipe_dream_stone_stairs"
+  ],
+  "text": "Level 2 (Pipe Dream) building blocks with slabs and stairs in andesite, brick, granite, polished granite and stone."
+ },
+ {
+  "items": [
+   "mbackrooms:pipe_dream_lamp"
+  ],
+  "text": "A Level 2 lamp. Emits light in the Pipe Dream tunnels."
+ },
+ {
+  "items": [
+   "mbackrooms:pools_floor",
+   "mbackrooms:pools_floor_slab",
+   "mbackrooms:pools_floor_stairs",
+   "mbackrooms:pools_wall",
+   "mbackrooms:pools_wall_slab",
+   "mbackrooms:pools_wall_stairs"
+  ],
+  "text": "Level 37 (the Poolrooms) tiled floor and wall blocks with matching slabs and stairs."
+ },
+ {
+  "items": [
+   "mbackrooms:thirtyseven_lamp"
+  ],
+  "text": "A Level 37 lamp. Emits light in the Poolrooms."
+ },
+ {
+  "items": [
+   "mbackrooms:portal",
+   "mbackrooms:portal_frame",
+   "mbackrooms:portal_frame_2"
+  ],
+  "text": "Portal blocks and frames used to link the Backrooms to other dimensions or levels."
+ },
+ {
+  "items": [
+   "mbackrooms:rat_nest"
+  ],
+  "text": "A rat nest block found in the Backrooms. Decorative."
+ },
+ {
+  "items": [
+   "mbackrooms:rover"
+  ],
+  "text": "A Rover block, a small robot-like prop for Backrooms scenes."
+ },
+ {
+  "items": [
+   "mbackrooms:seven_tv",
+   "mbackrooms:six_tv",
+   "mbackrooms:tv"
+  ],
+  "text": "Old static TV blocks that play static noise. Decorative props for Backrooms rooms."
+ },
+ {
+  "items": [
+   "mbackrooms:water_blocker"
+  ],
+  "text": "A functional block used in Backrooms builds to hold back water."
+ }
+]

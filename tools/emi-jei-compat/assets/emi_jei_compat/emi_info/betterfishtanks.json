@@ -1,0 +1,229 @@
+[
+ {
+  "items": [
+   "betterfishtanks:aquarist_table"
+  ],
+  "text": "Crafting station for fish tank gear. Right-click to open it."
+ },
+ {
+  "items": [
+   "betterfishtanks:common_fish_egg",
+   "betterfishtanks:epic_fish_egg",
+   "betterfishtanks:exotic_fish_egg",
+   "betterfishtanks:legendary_fish_egg",
+   "betterfishtanks:rare_fish_egg",
+   "betterfishtanks:uncommon_fish_egg"
+  ],
+  "text": "Fish eggs of a given rarity (common to legendary). Place them in a fish tank to hatch a fish of that rarity; higher rarities give rarer fish."
+ },
+ {
+  "items": [
+   "betterfishtanks:cooked_minishrimp",
+   "betterfishtanks:raw_minishrimp"
+  ],
+  "text": "Minishrimp is a small shrimp item. The raw form is used as fish tank food or cooked for eating."
+ },
+ {
+  "items": [
+   "betterfishtanks:driedkelp_container",
+   "betterfishtanks:flakes_container",
+   "betterfishtanks:minishrimp_container",
+   "betterfishtanks:pellets_container"
+  ],
+  "text": "A container of fish food. Use it to feed the fish in a fish tank."
+ },
+ {
+  "items": [
+   "betterfishtanks:pellet_mix"
+  ],
+  "text": "A mix of ingredients used to make fish food pellets."
+ },
+ {
+  "items": [
+   "betterfishtanks:glass_container"
+  ],
+  "text": "An empty glass container used to craft and hold fish food."
+ },
+ {
+  "items": [
+   "betterfishtanks:fish_bag_empty",
+   "betterfishtanks:fish_bag_full",
+   "betterfishtanks:fish_bag_item",
+   "betterfishtanks:random_fish_bag"
+  ],
+  "text": "Bag used to carry fish. Right-click a fish to catch it, then right-click a tank to release it. Random fish bags contain a random fish."
+ },
+ {
+  "items": [
+   "betterfishtanks:fish_tank_block"
+  ],
+  "text": "A glass fish tank that holds fish and decorations. Add fish via fish bags or eggs, and feed them with fish food."
+ },
+ {
+  "items": [
+   "betterfishtanks:guide_book"
+  ],
+  "text": "The guide book for the mod, explaining how to build and care for a fish tank."
+ },
+ {
+  "items": [
+   "betterfishtanks:shipwreck_stripped_acacia_log",
+   "betterfishtanks:shipwreck_stripped_bamboo_block",
+   "betterfishtanks:shipwreck_stripped_birch_log",
+   "betterfishtanks:shipwreck_stripped_cherry_log",
+   "betterfishtanks:shipwreck_stripped_dark_oak_log",
+   "betterfishtanks:shipwreck_stripped_jungle_log",
+   "betterfishtanks:shipwreck_stripped_mangrove_log",
+   "betterfishtanks:shipwreck_stripped_oak_log",
+   "betterfishtanks:shipwreck_stripped_spruce_log"
+  ],
+  "text": "Decorative shipwreck wood for fish tanks, in many wood types. Place inside a tank as scenery."
+ },
+ {
+  "items": [
+   "betterfishtanks:tiny_branch_acacia_log",
+   "betterfishtanks:tiny_branch_bamboo_block",
+   "betterfishtanks:tiny_branch_birch_log",
+   "betterfishtanks:tiny_branch_cherry_log",
+   "betterfishtanks:tiny_branch_dark_oak_log",
+   "betterfishtanks:tiny_branch_jungle_log",
+   "betterfishtanks:tiny_branch_mangrove_log",
+   "betterfishtanks:tiny_branch_oak_log",
+   "betterfishtanks:tiny_branch_spruce_log",
+   "betterfishtanks:tiny_branch_stripped_acacia_log",
+   "betterfishtanks:tiny_branch_stripped_bamboo_block",
+   "betterfishtanks:tiny_branch_stripped_birch_log",
+   "betterfishtanks:tiny_branch_stripped_cherry_log",
+   "betterfishtanks:tiny_branch_stripped_dark_oak_log",
+   "betterfishtanks:tiny_branch_stripped_jungle_log",
+   "betterfishtanks:tiny_branch_stripped_mangrove_log",
+   "betterfishtanks:tiny_branch_stripped_oak_log",
+   "betterfishtanks:tiny_branch_stripped_spruce_log"
+  ],
+  "text": "Tiny decorative branches for fish tank scenery, in many wood types (stripped or not)."
+ },
+ {
+  "items": [
+   "betterfishtanks:small_branch_acacia_log",
+   "betterfishtanks:small_branch_bamboo_block",
+   "betterfishtanks:small_branch_birch_log",
+   "betterfishtanks:small_branch_cherry_log",
+   "betterfishtanks:small_branch_dark_oak_log",
+   "betterfishtanks:small_branch_jungle_log",
+   "betterfishtanks:small_branch_mangrove_log",
+   "betterfishtanks:small_branch_oak_log",
+   "betterfishtanks:small_branch_spruce_log",
+   "betterfishtanks:small_branch_stripped_acacia_log",
+   "betterfishtanks:small_branch_stripped_bamboo_block",
+   "betterfishtanks:small_branch_stripped_birch_log",
+   "betterfishtanks:small_branch_stripped_cherry_log",
+   "betterfishtanks:small_branch_stripped_dark_oak_log",
+   "betterfishtanks:small_branch_stripped_jungle_log",
+   "betterfishtanks:small_branch_stripped_mangrove_log",
+   "betterfishtanks:small_branch_stripped_oak_log",
+   "betterfishtanks:small_branch_stripped_spruce_log"
+  ],
+  "text": "Small decorative branches for fish tank scenery, in many wood types (stripped or not)."
+ },
+ {
+  "items": [
+   "betterfishtanks:medium_branch_acacia_log",
+   "betterfishtanks:medium_branch_bamboo_block",
+   "betterfishtanks:medium_branch_birch_log",
+   "betterfishtanks:medium_branch_cherry_log",
+   "betterfishtanks:medium_branch_dark_oak_log",
+   "betterfishtanks:medium_branch_jungle_log",
+   "betterfishtanks:medium_branch_mangrove_log",
+   "betterfishtanks:medium_branch_oak_log",
+   "betterfishtanks:medium_branch_spruce_log",
+   "betterfishtanks:medium_branch_stripped_acacia_log",
+   "betterfishtanks:medium_branch_stripped_bamboo_block",
+   "betterfishtanks:medium_branch_stripped_birch_log",
+   "betterfishtanks:medium_branch_stripped_cherry_log",
+   "betterfishtanks:medium_branch_stripped_dark_oak_log",
+   "betterfishtanks:medium_branch_stripped_jungle_log",
+   "betterfishtanks:medium_branch_stripped_mangrove_log",
+   "betterfishtanks:medium_branch_stripped_oak_log",
+   "betterfishtanks:medium_branch_stripped_spruce_log"
+  ],
+  "text": "Medium decorative branches for fish tank scenery, in many wood types (stripped or not)."
+ },
+ {
+  "items": [
+   "betterfishtanks:tiny_stone_andesite",
+   "betterfishtanks:tiny_stone_calcite",
+   "betterfishtanks:tiny_stone_deepslate",
+   "betterfishtanks:tiny_stone_diorite",
+   "betterfishtanks:tiny_stone_dripstone_block",
+   "betterfishtanks:tiny_stone_granite",
+   "betterfishtanks:tiny_stone_stone",
+   "betterfishtanks:tiny_stone_tuff"
+  ],
+  "text": "Tiny decorative stones for fish tank scenery, in many stone types."
+ },
+ {
+  "items": [
+   "betterfishtanks:small_stone_andesite",
+   "betterfishtanks:small_stone_calcite",
+   "betterfishtanks:small_stone_deepslate",
+   "betterfishtanks:small_stone_diorite",
+   "betterfishtanks:small_stone_dripstone_block",
+   "betterfishtanks:small_stone_granite",
+   "betterfishtanks:small_stone_stone",
+   "betterfishtanks:small_stone_tuff"
+  ],
+  "text": "Small decorative stones for fish tank scenery, in many stone types."
+ },
+ {
+  "items": [
+   "betterfishtanks:structure_cave_andesite_amethyst_block",
+   "betterfishtanks:structure_cave_andesite_diamond_block",
+   "betterfishtanks:structure_cave_andesite_emerald_block",
+   "betterfishtanks:structure_cave_andesite_lapis_block",
+   "betterfishtanks:structure_cave_andesite_redstone_block",
+   "betterfishtanks:structure_cave_calcite_amethyst_block",
+   "betterfishtanks:structure_cave_calcite_diamond_block",
+   "betterfishtanks:structure_cave_calcite_emerald_block",
+   "betterfishtanks:structure_cave_calcite_lapis_block",
+   "betterfishtanks:structure_cave_calcite_redstone_block",
+   "betterfishtanks:structure_cave_deepslate_amethyst_block",
+   "betterfishtanks:structure_cave_deepslate_diamond_block",
+   "betterfishtanks:structure_cave_deepslate_emerald_block",
+   "betterfishtanks:structure_cave_deepslate_lapis_block",
+   "betterfishtanks:structure_cave_deepslate_redstone_block",
+   "betterfishtanks:structure_cave_diorite_amethyst_block",
+   "betterfishtanks:structure_cave_diorite_diamond_block",
+   "betterfishtanks:structure_cave_diorite_emerald_block",
+   "betterfishtanks:structure_cave_diorite_lapis_block",
+   "betterfishtanks:structure_cave_diorite_redstone_block",
+   "betterfishtanks:structure_cave_dripstone_block_amethyst_block",
+   "betterfishtanks:structure_cave_dripstone_block_diamond_block",
+   "betterfishtanks:structure_cave_dripstone_block_emerald_block",
+   "betterfishtanks:structure_cave_dripstone_block_lapis_block",
+   "betterfishtanks:structure_cave_dripstone_block_redstone_block",
+   "betterfishtanks:structure_cave_granite_amethyst_block",
+   "betterfishtanks:structure_cave_granite_diamond_block",
+   "betterfishtanks:structure_cave_granite_emerald_block",
+   "betterfishtanks:structure_cave_granite_lapis_block",
+   "betterfishtanks:structure_cave_granite_redstone_block",
+   "betterfishtanks:structure_cave_stone_amethyst_block",
+   "betterfishtanks:structure_cave_stone_diamond_block",
+   "betterfishtanks:structure_cave_stone_emerald_block",
+   "betterfishtanks:structure_cave_stone_lapis_block",
+   "betterfishtanks:structure_cave_stone_redstone_block",
+   "betterfishtanks:structure_cave_tuff_amethyst_block",
+   "betterfishtanks:structure_cave_tuff_diamond_block",
+   "betterfishtanks:structure_cave_tuff_emerald_block",
+   "betterfishtanks:structure_cave_tuff_lapis_block",
+   "betterfishtanks:structure_cave_tuff_redstone_block"
+  ],
+  "text": "A decorative cave structure for fish tanks, made of a base stone with an ore or crystal block. Place inside a tank as scenery."
+ },
+ {
+  "items": [
+   "betterfishtanks:tower_mossy_stone_bricks",
+   "betterfishtanks:tower_stone_bricks"
+  ],
+  "text": "A decorative stone-brick tower for fish tank scenery."
+ }
+]

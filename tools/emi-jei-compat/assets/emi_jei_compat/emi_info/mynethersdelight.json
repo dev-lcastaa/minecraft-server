@@ -1,0 +1,233 @@
+[
+ {
+  "items": [
+   "mynethersdelight:blackstone_bricks_cabinet",
+   "mynethersdelight:nether_bricks_cabinet",
+   "mynethersdelight:red_nether_bricks_cabinet",
+   "mynethersdelight:powdery_cabinet"
+  ],
+  "text": "Storage cabinets made from Nether brick, red Nether brick, blackstone brick or Powdery wood. Work like Farmer's Delight cabinets: store items and look good on kitchen walls."
+ },
+ {
+  "items": [
+   "mynethersdelight:blackstone_cooking_pot"
+  ],
+  "text": "A cooking pot made of blackstone that works like the Farmer's Delight cooking pot, simmering ingredients into meals over a heat source below it."
+ },
+ {
+  "items": [
+   "mynethersdelight:blazefire"
+  ],
+  "text": "Nether kitchen fire item tied to the Blazier. Check its recipe and uses in EMI."
+ },
+ {
+  "items": [
+   "mynethersdelight:blazier"
+  ],
+  "text": "Nether cooking station crafted from blaze rods and a Nether brick. It has several heat modes (live flame, embers, blazing, white-hot) that change how fast food cooks on it."
+ },
+ {
+  "items": [
+   "mynethersdelight:nether_bricks_stove",
+   "mynethersdelight:nether_bricks_soul_stove"
+  ],
+  "text": "Nether brick stoves that heat cooking pots and skillets placed on top. The soul version burns with soul fire and a stove can be lit with flint and steel."
+ },
+ {
+  "items": [
+   "mynethersdelight:bleeding_tartar",
+   "mynethersdelight:blue_tenderloin_steak",
+   "mynethersdelight:cooked_loin",
+   "mynethersdelight:hoglin_loin",
+   "mynethersdelight:red_loin_on_a_stick",
+   "mynethersdelight:roast_ear"
+  ],
+  "text": "Meat dishes from hoglin and Nether ingredients. Raw hoglin loin is dropped by hoglins and cooked in a furnace or on a stick into hearty meals."
+ },
+ {
+  "items": [
+   "mynethersdelight:bacon-wrapped_sausage_on_a_stick",
+   "mynethersdelight:hot_wings",
+   "mynethersdelight:hot_wings_bucket",
+   "mynethersdelight:hotdog",
+   "mynethersdelight:hotdog_with_mixed_salad",
+   "mynethersdelight:hotdog_with_nether_salad",
+   "mynethersdelight:chilidog",
+   "mynethersdelight:nether_burger",
+   "mynethersdelight:roasted_sausage",
+   "mynethersdelight:sausage_and_potatoes",
+   "mynethersdelight:hoglin_sausage"
+  ],
+  "text": "Hearty Nether foods built around hoglin sausage and spicy meat: hotdogs, burgers, wings and sausage meals. Cook them at a stove or cooking pot and eat them for a filling meal."
+ },
+ {
+  "items": [
+   "mynethersdelight:boiled_egg",
+   "mynethersdelight:deviled_egg",
+   "mynethersdelight:scotch_eggs",
+   "mynethersdelight:egg_soup",
+   "mynethersdelight:golden_egg",
+   "mynethersdelight:enchanted_golden_egg"
+  ],
+  "text": "Egg-based foods. Boiled, deviled and scotch eggs and egg soup are crafted dishes. Golden and enchanted golden eggs are special foods that remove harmful effects."
+ },
+ {
+  "items": [
+   "mynethersdelight:bread_loaf",
+   "mynethersdelight:slices_of_bread",
+   "mynethersdelight:toasts",
+   "mynethersdelight:breakfast_sampler",
+   "mynethersdelight:ghast_sourdough",
+   "mynethersdelight:ghast_dough",
+   "mynethersdelight:burnt_roll"
+  ],
+  "text": "Baking items: ghast dough and sourdough, bread loaves, slices, toast and burnt rolls. Cook dough in a furnace or Blazier, slice it with a knife to make sandwiches and breakfast plates."
+ },
+ {
+  "items": [
+   "mynethersdelight:bullet_pepper",
+   "mynethersdelight:bullet_pepper_crate",
+   "mynethersdelight:pepper_powder",
+   "mynethersdelight:stuffed_pepper"
+  ],
+  "text": "Fiery Nether crops and products. Bullet peppers are grown on Resurgent Soil; crates store them, pepper powder spices dishes, and stuffed peppers make a hot meal."
+ },
+ {
+  "items": [
+   "mynethersdelight:cold_striderloaf",
+   "mynethersdelight:striderloaf",
+   "mynethersdelight:plate_of_cold_striderloaf",
+   "mynethersdelight:plate_of_striderloaf",
+   "mynethersdelight:minced_strider",
+   "mynethersdelight:strider_slice",
+   "mynethersdelight:strider_stew",
+   "mynethersdelight:strider_with_grilled_fungus",
+   "mynethersdelight:strider_egg",
+   "mynethersdelight:strider_rock"
+  ],
+  "text": "Strider-based dishes. Strider meat is obtained through careful hunting, minced and baked into loaves, stews and grilled meals; some can also be bartered with piglins."
+ },
+ {
+  "items": [
+   "mynethersdelight:crimson_fungus_colony",
+   "mynethersdelight:warped_fungus_colony"
+  ],
+  "text": "Fungus colonies that grow when a Nether fungus sits on top of Resurgent Soil. Harvest them as a bulk food ingredient."
+ },
+ {
+  "items": [
+   "mynethersdelight:crimson_stroganoff",
+   "mynethersdelight:spicy_curry",
+   "mynethersdelight:spicy_hoglin_stew",
+   "mynethersdelight:spicy_noodle_soup",
+   "mynethersdelight:spicy_skewer",
+   "mynethersdelight:rock_soup",
+   "mynethersdelight:sizzling_pudding"
+  ],
+  "text": "Spicy Nether comfort meals served in bowls, from stews and curry to noodles and pudding. Cook them in a cooking pot or skillet and eat them to enjoy their bonus effects."
+ },
+ {
+  "items": [
+   "mynethersdelight:dried_ghast_with_milk",
+   "mynethersdelight:ghast_salad",
+   "mynethersdelight:ghasta",
+   "mynethersdelight:ghasta_with_cream",
+   "mynethersdelight:plate_of_ghasta_with_cream",
+   "mynethersdelight:fries_ghasta",
+   "mynethersdelight:ghasmati",
+   "mynethersdelight:twisted_ghasta",
+   "mynethersdelight:giant_takoyaki"
+  ],
+  "text": "Ghast-themed meals using ghast meat and Ghast-based pasta. Combine the ingredients in a cooking pot; plated versions can be eaten from a plate for a larger meal."
+ },
+ {
+  "items": [
+   "mynethersdelight:fried_hoglin_chop",
+   "mynethersdelight:roast_stuffed_hoglin",
+   "mynethersdelight:raw_stuffed_hoglin",
+   "mynethersdelight:plate_of_stuffed_hoglin",
+   "mynethersdelight:plate_of_stuffed_hoglin_ham",
+   "mynethersdelight:plate_of_stuffed_hoglin_snout"
+  ],
+  "text": "Large stuffed hoglin feast. Raw stuffed hoglin is cooked into a roast that you carve into servings with a knife; plates of ham or snout are served as meals."
+ },
+ {
+  "items": [
+   "mynethersdelight:hoglin_hide"
+  ],
+  "text": "Leather-like hide dropped when hoglins are hunted carefully with a light weapon. Used as a trophy and as a source of leather."
+ },
+ {
+  "items": [
+   "mynethersdelight:golden_trophy",
+   "mynethersdelight:hoglin_trophy",
+   "mynethersdelight:skoglin_trophy",
+   "mynethersdelight:zoglin_trophy",
+   "mynethersdelight:waxed_hoglin_trophy"
+  ],
+  "text": "Decorative trophy heads of hoglin and relatives, obtained through careful hunting. Waxed trophies are preserved so they do not weather."
+ },
+ {
+  "items": [
+   "mynethersdelight:hot_cream",
+   "mynethersdelight:hot_cream_cone",
+   "mynethersdelight:tear_popsicle"
+  ],
+  "text": "Nether treats: hot cream and a hot cream cone give burning effects when eaten, and the tear popsicle is a frozen ghast tear snack."
+ },
+ {
+  "items": [
+   "mynethersdelight:letios_compost",
+   "mynethersdelight:resurgent_soil",
+   "mynethersdelight:resurgent_soil_farmland"
+  ],
+  "text": "Nether growing medium. Resurgent Soil and its farmland grow and spread nearby plants and fungi and hydrate from nearby heat; Leteos Compost is the fertiliser used to make it."
+ },
+ {
+  "items": [
+   "mynethersdelight:magma_cake",
+   "mynethersdelight:magma_cake_block",
+   "mynethersdelight:magma_cake_slice"
+  ],
+  "text": "A cake of magma cream. Place the block, cut slices from it, and eat them; frogs are drawn to magma cake and slices."
+ },
+ {
+  "items": [
+   "mynethersdelight:powder_cannon"
+  ],
+  "text": "Stalk of powdery cane found in Crimson Forests; its berries are explosive on contact. Cut it with a knife to get a stick and a chance of gunpowder."
+ },
+ {
+  "items": [
+   "mynethersdelight:powdery_button",
+   "mynethersdelight:powdery_door",
+   "mynethersdelight:powdery_fence",
+   "mynethersdelight:powdery_fence_gate",
+   "mynethersdelight:powdery_hanging_sign",
+   "mynethersdelight:powdery_mosaic",
+   "mynethersdelight:powdery_mosaic_slab",
+   "mynethersdelight:powdery_mosaic_stairs",
+   "mynethersdelight:powdery_planks",
+   "mynethersdelight:powdery_pressure_plate",
+   "mynethersdelight:powdery_sign",
+   "mynethersdelight:powdery_slab",
+   "mynethersdelight:powdery_stairs",
+   "mynethersdelight:powdery_trapdoor",
+   "mynethersdelight:powdery_torch"
+  ],
+  "text": "Powdery building set made from powdery cane: planks, stairs, slabs, doors, fences, signs, mosaic and a torch. Used for decorative Nether builds."
+ },
+ {
+  "items": [
+   "mynethersdelight:spicy_cotton"
+  ],
+  "text": "Spicy cotton crafted from two ghasta, a hot spice and a blaze rod. Used as an ingredient in Nether cooking recipes."
+ },
+ {
+  "items": [
+   "mynethersdelight:powdery_block",
+   "mynethersdelight:stripped_powdery_block"
+  ],
+  "text": "Decorative blocks of powdery cane, plain and stripped. Cut with a knife to get sticks and sometimes gunpowder."
+ }
+]

@@ -1,0 +1,23 @@
+[
+{"items": ["christmas_tea"], "text": "A warm festive drink. Drink it for a comforting boost."},
+{"items": ["cinnamon_bush", "cinnamon_bushripe"], "text": "A cinnamon bush crop. Plant it, wait until it ripens, then harvest it for cinnamon sticks."},
+{"items": ["cinnamon_powder"], "text": "Ground cinnamon used as a baking ingredient in festive recipes."},
+{"items": ["cinnamon_sticks"], "text": "Cinnamon harvested from ripe cinnamon bushes. Used in festive food and drinks and ground into powder."},
+{"items": ["creeper_cutter", "flake_cutter", "gingerbread_man_cutter", "sword_cutter"], "text": "Cookie cutters. Use them on gingerbread dough to shape cookies in creeper, snowflake, gingerbread man or sword designs."},
+{"items": ["festive_chicken_block", "festive_chicken_stage_0", "festive_chicken_stage_1", "festive_chicken_stage_2", "festive_chicken_stage_3", "festive_chicken_stage_leftover"], "text": "A whole festive roast chicken placed as a feast block. Right-click to carve and serve portions with a plate until only leftovers remain."},
+{"items": ["festive_chiken"], "text": "A plated serving of festive chicken, eaten as a hearty meal."},
+{"items": ["gingerbread_bricks", "gingerbread_bricks_slab", "gingerbread_bricks_stairs", "gingerbread_bricks_wall", "polished_gingerbread_block", "gingerbread_pillar"], "text": "Decorative gingerbread building blocks, including bricks, slabs, stairs, walls, pillar and polished blocks."},
+{"items": ["gingerbread_bricks_creeper", "gingerbread_bricks_decorations", "gingerbread_bricks_diamond", "gingerbread_bricks_snow"], "text": "Decorated gingerbread bricks with icing patterns such as creeper, diamond, snow and other decorations."},
+{"items": ["gingerbread_door", "gingerbread_trapdoor"], "text": "Gingerbread door and trapdoor for festive builds."},
+{"items": ["gingerbread_cookie_base_flake", "gingerbread_cookie_base_sword", "gingerbread_cookie_creeper", "gingerbread_man_base"], "text": "Baked gingerbread cookie bases in several shapes. Decorate them with sugar icing to finish the cookie."},
+{"items": ["gingerbread_cookie_dough_creeper", "gingerbread_man_dough", "snow_bread_cookie_dough", "sword_bread_cookie_dough"], "text": "Gingerbread cookie dough shaped with a cookie cutter. Bake it to get a cookie base."},
+{"items": ["gingerbread_cookie_flake", "gingerbread_cookie_sword", "gingerbread_man", "gingerbread_man_creeper", "sus_bread"], "text": "Finished decorated gingerbread cookies in different shapes. Eat them as a festive snack."},
+{"items": ["gingerbread_dough", "spead_gingerbread", "spead_gingerbread_1", "spead_gingerbread_2", "spread_ginger_bread_dough"], "text": "Gingerbread dough and its rolled-out stages. Flatten it with a Rolling Pin, then cut it with a cookie cutter."},
+{"items": ["longevity_noodle"], "text": "A festive noodle dish symbolising long life. Eat it as a meal."},
+{"items": ["rolling_pin"], "text": "Kitchen tool used to roll out gingerbread dough before cutting it into cookies."},
+{"items": ["salmon_verrines"], "text": "A layered salmon dish served in a small glass, eaten as a festive meal."},
+{"items": ["spring_rolls"], "text": "Crispy rolls with filling, eaten as a festive food."},
+{"items": ["sugar_cane"], "text": "A festive sugar cane item used in candy-style recipes."},
+{"items": ["sugar_icing"], "text": "Sweet icing used to decorate gingerbread cookies and blocks."},
+{"items": ["sugar_icing_block", "sugar_icing_block_2"], "text": "Decorative blocks of hardened sugar icing."}
+]

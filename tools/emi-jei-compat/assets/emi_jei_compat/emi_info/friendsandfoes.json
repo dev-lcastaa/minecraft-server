@@ -1,0 +1,115 @@
+[
+ {
+  "items": [
+   "friendsandfoes:acacia_beehive",
+   "friendsandfoes:bamboo_beehive",
+   "friendsandfoes:birch_beehive",
+   "friendsandfoes:cherry_beehive",
+   "friendsandfoes:crimson_beehive",
+   "friendsandfoes:dark_oak_beehive",
+   "friendsandfoes:jungle_beehive",
+   "friendsandfoes:mangrove_beehive",
+   "friendsandfoes:spruce_beehive",
+   "friendsandfoes:warped_beehive"
+  ],
+  "text": "Beehives in every wood type. They work like the vanilla beehive: bees live inside and produce honey and honeycomb."
+ },
+ {
+  "items": [
+   "friendsandfoes:barnacle_spawn_egg",
+   "friendsandfoes:copper_golem_spawn_egg",
+   "friendsandfoes:crab_spawn_egg",
+   "friendsandfoes:glare_spawn_egg",
+   "friendsandfoes:iceologer_spawn_egg",
+   "friendsandfoes:illusioner_spawn_egg",
+   "friendsandfoes:mauler_spawn_egg",
+   "friendsandfoes:moobloom_spawn_egg",
+   "friendsandfoes:penguin_spawn_egg",
+   "friendsandfoes:rascal_spawn_egg",
+   "friendsandfoes:tuff_golem_spawn_egg",
+   "friendsandfoes:wildfire_spawn_egg"
+  ],
+  "text": "Spawn eggs for the mobs added by Friends&Foes. Use on a block to spawn the matching mob."
+ },
+ {
+  "items": [
+   "friendsandfoes:barnacle_tooth"
+  ],
+  "text": "A tooth dropped by barnacles, used in crafting."
+ },
+ {
+  "items": [
+   "friendsandfoes:buttercup"
+  ],
+  "text": "A small yellow flower found in meadows, also eaten by Moobloom cows."
+ },
+ {
+  "items": [
+   "friendsandfoes:copper_button",
+   "friendsandfoes:exposed_copper_button",
+   "friendsandfoes:weathered_copper_button",
+   "friendsandfoes:oxidized_copper_button",
+   "friendsandfoes:waxed_copper_button",
+   "friendsandfoes:waxed_exposed_copper_button",
+   "friendsandfoes:waxed_weathered_copper_button",
+   "friendsandfoes:waxed_oxidized_copper_button"
+  ],
+  "text": "Copper buttons that oxidize over time like other copper. Waxing stops the oxidation. Activates redstone when pressed."
+ },
+ {
+  "items": [
+   "friendsandfoes:exposed_lightning_rod",
+   "friendsandfoes:weathered_lightning_rod",
+   "friendsandfoes:oxidized_lightning_rod",
+   "friendsandfoes:waxed_exposed_lightning_rod",
+   "friendsandfoes:waxed_lightning_rod",
+   "friendsandfoes:waxed_oxidized_lightning_rod",
+   "friendsandfoes:waxed_weathered_lightning_rod"
+  ],
+  "text": "Lightning rods at different stages of copper oxidation. They still attract lightning strikes; waxed versions stay at their current stage."
+ },
+ {
+  "items": [
+   "friendsandfoes:crab_claw",
+   "friendsandfoes:crab_egg",
+   "friendsandfoes:penguin_egg",
+   "friendsandfoes:penguin_feather"
+  ],
+  "text": "Drops and items from crabs and penguins. Eggs can be placed to hatch into the baby mob, claws and feathers are used in crafting."
+ },
+ {
+  "items": [
+   "friendsandfoes:music_disc_around_the_corner"
+  ],
+  "text": "A music disc added by Friends&Foes. Play it in a jukebox."
+ },
+ {
+  "items": [
+   "friendsandfoes:totem_of_freezing",
+   "friendsandfoes:totem_of_illusion"
+  ],
+  "text": "Totems dropped by the Iceologer (freezing) and Illusioner (illusion). Hold in hand to activate their effect when you would otherwise die."
+ },
+ {
+  "items": [
+   "friendsandfoes:wildfire_crown",
+   "friendsandfoes:wildfire_crown_fragment"
+  ],
+  "text": "The wildfire crown is a headpiece crafted from fragments dropped by wildfires. Fragments are the crafting ingredient."
+ },
+ {
+  "items": [
+   "friendsandfoes:wildfire_crown_amethyst_trim",
+   "friendsandfoes:wildfire_crown_copper_trim",
+   "friendsandfoes:wildfire_crown_diamond_trim",
+   "friendsandfoes:wildfire_crown_emerald_trim",
+   "friendsandfoes:wildfire_crown_gold_trim",
+   "friendsandfoes:wildfire_crown_iron_trim",
+   "friendsandfoes:wildfire_crown_lapis_trim",
+   "friendsandfoes:wildfire_crown_netherite_trim",
+   "friendsandfoes:wildfire_crown_quartz_trim",
+   "friendsandfoes:wildfire_crown_redstone_trim"
+  ],
+  "text": "Visual trim variants of the wildfire crown, shown when the crown is trimmed with the matching material."
+ }
+]

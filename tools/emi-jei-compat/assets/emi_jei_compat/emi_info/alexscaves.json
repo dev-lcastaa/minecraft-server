@@ -1,0 +1,1760 @@
+[
+ {
+  "items": [
+   "alexscaves:abyssal_altar"
+  ],
+  "text": "An altar found in the Abyssal Chasm. Right-click it with a Gazing Pearl to summon a Deep One Mage, which then hands out gifts or fights depending on the pearl's mood."
+ },
+ {
+  "items": [
+   "alexscaves:abyssmarine",
+   "alexscaves:abyssmarine_bricks",
+   "alexscaves:abyssmarine_pillar",
+   "alexscaves:abyssmarine_tiles"
+  ],
+  "text": "Dark decorative stone from the Abyssal Chasm. Found in deep-sea ruins and crafted into bricks, pillars and tiles for building."
+ },
+ {
+  "items": [
+   "alexscaves:abyssmarine_brick_slab",
+   "alexscaves:abyssmarine_slab"
+  ],
+  "text": "Slabs in Abyssmarine and Abyssmarine Brick styles, used for building with the dark deep-sea stone."
+ },
+ {
+  "items": [
+   "alexscaves:abyssmarine_brick_stairs",
+   "alexscaves:abyssmarine_stairs"
+  ],
+  "text": "Stairs in Abyssmarine and Abyssmarine Brick styles, used for building with the dark deep-sea stone."
+ },
+ {
+  "items": [
+   "alexscaves:abyssmarine_brick_wall",
+   "alexscaves:abyssmarine_wall"
+  ],
+  "text": "Walls in Abyssmarine and Abyssmarine Brick styles, used for building with the dark deep-sea stone."
+ },
+ {
+  "items": [
+   "alexscaves:acid_bucket"
+  ],
+  "text": "A bucket of corrosive acid from the Toxic Caves. Place it to make acid pools that damage creatures and corrode many blocks."
+ },
+ {
+  "items": [
+   "alexscaves:acidic_radrock"
+  ],
+  "text": "Radrock soaked in acid, found around the acid lakes of the Toxic Caves. It is a block that glows toxic green."
+ },
+ {
+  "items": [
+   "alexscaves:advancement_tab_icon"
+  ],
+  "text": "Icon item used only for the Alex's Caves advancement tab. It is not meant to be obtained or used in normal play."
+ },
+ {
+  "items": [
+   "alexscaves:alex_meal"
+  ],
+  "text": "A tongue-in-cheek junk meal from the mod's author. Eat it to restore hunger."
+ },
+ {
+  "items": [
+   "alexscaves:amber"
+  ],
+  "text": "Block of golden fossilised tree resin found in the Amber Monolith of the Primordial Caves. Sometimes contains trapped prehistoric creatures."
+ },
+ {
+  "items": [
+   "alexscaves:amber_curiosity"
+  ],
+  "text": "A decorative amber block with a small preserved curiosity inside. Found in Primordial Caves and used as a decoration."
+ },
+ {
+  "items": [
+   "alexscaves:amber_monolith"
+  ],
+  "text": "A tall glowing amber pillar found in the Primordial Caves, often with an ancient creature trapped inside."
+ },
+ {
+  "items": [
+   "alexscaves:ambersol"
+  ],
+  "text": "A glowing sun-like amber lamp block found in the Primordial Caves. It gives off bright light and is used as a natural light source."
+ },
+ {
+  "items": [
+   "alexscaves:ancient_leaves"
+  ],
+  "text": "Leaves of the ancient pewen trees of the Primordial Caves. Used for decoration and to keep ancient trees alive."
+ },
+ {
+  "items": [
+   "alexscaves:ancient_sapling"
+  ],
+  "text": "Sapling for the ancient pewen tree. Plant it on soil to grow a prehistoric tree."
+ },
+ {
+  "items": [
+   "alexscaves:archaic_vine"
+  ],
+  "text": "A prehistoric vine found hanging in the Primordial Caves. Climb it like a vine or use it for decoration."
+ },
+ {
+  "items": [
+   "alexscaves:atlatitan_egg",
+   "alexscaves:grottoceratops_egg"
+  ],
+  "text": "Dinosaur eggs found in the Primordial Caves. Place the egg and keep it warm to hatch a baby dinosaur, which can later be tamed with food."
+ },
+ {
+  "items": [
+   "alexscaves:azure_magnet"
+  ],
+  "text": "A powerful azure magnet used in the Magnetic Caves. It attracts or repels metal and magnetic things when charged by magnetic activators."
+ },
+ {
+  "items": [
+   "alexscaves:azure_neodymium_ingot"
+  ],
+  "text": "An ingot of azure neodymium, a blue magnetic metal found in the Magnetic Caves. Used to craft magnetic tools and blocks."
+ },
+ {
+  "items": [
+   "alexscaves:azure_neodymium_node"
+  ],
+  "text": "A node of azure neodymium that creates a magnetic field. It pulls or pushes metal objects and works with scarlet nodes."
+ },
+ {
+  "items": [
+   "alexscaves:azure_neodymium_pillar"
+  ],
+  "text": "A decorative pillar made from azure neodymium, a blue magnetic metal of the Magnetic Caves."
+ },
+ {
+  "items": [
+   "alexscaves:baleen_bone"
+  ],
+  "text": "A bone covered in baleen from the deep sea. Used as a crafting material."
+ },
+ {
+  "items": [
+   "alexscaves:beholder"
+  ],
+  "text": "A mechanical eye block. When placed on the face of a wall it detects entities in front of it and can be used to create tracking and hologram effects."
+ },
+ {
+  "items": [
+   "alexscaves:bioluminescent_torch"
+  ],
+  "text": "A glowing torch from the Abyssal Chasm that works underwater."
+ },
+ {
+  "items": [
+   "alexscaves:bioluminesscence"
+  ],
+  "text": "A glowing bioluminescent block found in the dark depths of the Abyssal Chasm. Gives off light."
+ },
+ {
+  "items": [
+   "alexscaves:biome_treat"
+  ],
+  "text": "A candy that locates a cave biome. Right-click to bind it, then eat it to be pointed toward the biome; it is made from sweets."
+ },
+ {
+  "items": [
+   "alexscaves:block_of_azure_neodymium",
+   "alexscaves:block_of_scarlet_neodymium"
+  ],
+  "text": "Storage blocks of azure or scarlet neodymium, the magnetic metals of the Magnetic Caves. Crafted from nine ingots."
+ },
+ {
+  "items": [
+   "alexscaves:block_of_chiseled_chocolate",
+   "alexscaves:block_of_chocolate",
+   "alexscaves:block_of_frosted_chocolate",
+   "alexscaves:block_of_polished_chocolate"
+  ],
+  "text": "Building blocks of chocolate found in the Candy Cavity. Come in plain, polished, chiseled and frosted variants."
+ },
+ {
+  "items": [
+   "alexscaves:block_of_chocolate_frosting",
+   "alexscaves:block_of_frosting",
+   "alexscaves:block_of_vanilla_frosting"
+  ],
+  "text": "Soft sugary frosting blocks found in the Candy Cavity. Used for building and decoration."
+ },
+ {
+  "items": [
+   "alexscaves:block_of_pearl"
+  ],
+  "text": "A decorative storage block crafted from pearls."
+ },
+ {
+  "items": [
+   "alexscaves:block_of_uranium"
+  ],
+  "text": "A storage block of uranium, a radioactive material from the Toxic Caves. Crafted from uranium and glows green."
+ },
+ {
+  "items": [
+   "alexscaves:bone_nodule",
+   "alexscaves:bone_ribs",
+   "alexscaves:bone_worms",
+   "alexscaves:hollow_bone",
+   "alexscaves:heavy_bone"
+  ],
+  "text": "Decorative bone blocks and remains found in the Forlorn Hollows. Used for building and decoration."
+ },
+ {
+  "items": [
+   "alexscaves:burrowing_arrow"
+  ],
+  "text": "An arrow that digs into blocks on impact. Used to mine or tunnel when fired from a bow."
+ },
+ {
+  "items": [
+   "alexscaves:cake_layer"
+  ],
+  "text": "A layer of cake found in the Candy Cavity. Place it as a decorative block or eat it."
+ },
+ {
+  "items": [
+   "alexscaves:candy_cane",
+   "alexscaves:caramel",
+   "alexscaves:caramel_apple",
+   "alexscaves:chocolate_ice_cream",
+   "alexscaves:chocolate_ice_cream_scoop",
+   "alexscaves:hot_chocolate_bottle",
+   "alexscaves:jelly_bean",
+   "alexscaves:large_peppermint",
+   "alexscaves:lollipop_bunch",
+   "alexscaves:gumball_pile",
+   "alexscaves:green_soylent",
+   "alexscaves:cookie_block"
+  ],
+  "text": "Candy-themed foods and treats from the Candy Cavity. Eat them for hunger, and some give special effects."
+ },
+ {
+  "items": [
+   "alexscaves:candy_cane_block",
+   "alexscaves:chiseled_candy_cane_block"
+  ],
+  "text": "Candy cane building blocks found in the Candy Cavity, used for building and decoration."
+ },
+ {
+  "items": [
+   "alexscaves:candy_cane_hook",
+   "alexscaves:candy_cane_hook_active",
+   "alexscaves:candy_cane_pole"
+  ],
+  "text": "Candy cane pieces for sweet decoration and traversal in the Candy Cavity."
+ },
+ {
+  "items": [
+   "alexscaves:carmine_froglight"
+  ],
+  "text": "A glowing red froglight found in the Candy Cavity region and used for decoration."
+ },
+ {
+  "items": [
+   "alexscaves:cave_book"
+  ],
+  "text": "The Cave Compendium, a book for documenting rare cave biomes you have discovered. Right-click to open it."
+ },
+ {
+  "items": [
+   "alexscaves:cave_codex"
+  ],
+  "text": "A translated cave tablet. Made by translating a Cave Tablet at a Spelunkery Table and used to craft cave biome maps."
+ },
+ {
+  "items": [
+   "alexscaves:cave_map",
+   "alexscaves:cave_map_filled",
+   "alexscaves:cave_map_inventory",
+   "alexscaves:cave_map_loading"
+  ],
+  "text": "A map that shows where a cave biome is located. Right-click to use and follow it to find the cave."
+ },
+ {
+  "items": [
+   "alexscaves:cave_painting_ambersol",
+   "alexscaves:cave_painting_dark",
+   "alexscaves:cave_painting_dino_nuggets",
+   "alexscaves:cave_painting_enderman",
+   "alexscaves:cave_painting_footprint",
+   "alexscaves:cave_painting_footprints",
+   "alexscaves:cave_painting_friendship",
+   "alexscaves:cave_painting_grottoceratops",
+   "alexscaves:cave_painting_grottoceratops_friend",
+   "alexscaves:cave_painting_hunt",
+   "alexscaves:cave_painting_mystery_1",
+   "alexscaves:cave_painting_mystery_2",
+   "alexscaves:cave_painting_mystery_3",
+   "alexscaves:cave_painting_mystery_4",
+   "alexscaves:cave_painting_mystery_5",
+   "alexscaves:cave_painting_mystery_6",
+   "alexscaves:cave_painting_mystery_7",
+   "alexscaves:cave_painting_mystery_8",
+   "alexscaves:cave_painting_mystery_9",
+   "alexscaves:cave_painting_pewen",
+   "alexscaves:cave_painting_portal",
+   "alexscaves:cave_painting_relicheirus",
+   "alexscaves:cave_painting_relicheirus_slash",
+   "alexscaves:cave_painting_subterranodon",
+   "alexscaves:cave_painting_subterranodon_ride",
+   "alexscaves:cave_painting_tree_stars",
+   "alexscaves:cave_painting_tremorsaurus",
+   "alexscaves:cave_painting_tremorsaurus_friend",
+   "alexscaves:cave_painting_trilocaris",
+   "alexscaves:cave_painting_vallumraptor_chest",
+   "alexscaves:cave_painting_vallumraptor_friend"
+  ],
+  "text": "Prehistoric cave paintings that can be hung on walls like paintings. Each shows a different scene from the Primordial Caves."
+ },
+ {
+  "items": [
+   "alexscaves:cave_tablet"
+  ],
+  "text": "An ancient tablet from an Underground Cabin. Translate it at a Spelunkery Table to make a Cave Codex."
+ },
+ {
+  "items": [
+   "alexscaves:charred_remnant"
+  ],
+  "text": "A burnt leftover found in the Forlorn Hollows. Used as a crafting material."
+ },
+ {
+  "items": [
+   "alexscaves:cinder_block",
+   "alexscaves:cinder_brick"
+  ],
+  "text": "Grey building blocks and bricks from the Toxic Caves. Used for building."
+ },
+ {
+  "items": [
+   "alexscaves:cinder_block_slab"
+  ],
+  "text": "A slab of Cinder Block, used for building."
+ },
+ {
+  "items": [
+   "alexscaves:cinder_block_stairs"
+  ],
+  "text": "Stairs made of Cinder Block, used for building."
+ },
+ {
+  "items": [
+   "alexscaves:cinder_block_wall"
+  ],
+  "text": "A wall made of Cinder Block, used for building."
+ },
+ {
+  "items": [
+   "alexscaves:cloak_of_darkness",
+   "alexscaves:hood_of_darkness"
+  ],
+  "text": "Armour pieces of the Forlorn Hollows. They grant stealth in the dark and make you hard to see when wearing them."
+ },
+ {
+  "items": [
+   "alexscaves:confection_oven"
+  ],
+  "text": "A candy-making machine used in the Candy Cavity to turn ingredients into sweets and treats."
+ },
+ {
+  "items": [
+   "alexscaves:conversion_crucible"
+  ],
+  "text": "A crucible used to convert chemicals and materials using acid and the Toxic Caves' resources."
+ },
+ {
+  "items": [
+   "alexscaves:cooked_dinosaur_chop",
+   "alexscaves:cooked_lanternfish",
+   "alexscaves:cooked_mussel",
+   "alexscaves:cooked_radgill",
+   "alexscaves:cooked_trilocaris_tail",
+   "alexscaves:cooked_tripodfish"
+  ],
+  "text": "Cooked meats and seafood from Alex's Caves. Made by cooking the raw version in a furnace, smoker or campfire, and eaten to restore hunger."
+ },
+ {
+  "items": [
+   "alexscaves:copper_valve"
+  ],
+  "text": "A copper valve used with fluid and drain mechanisms. Controls the flow of liquid."
+ },
+ {
+  "items": [
+   "alexscaves:coprolith",
+   "alexscaves:coprolith_coal_ore"
+  ],
+  "text": "Fossilised dung rock from the Primordial Caves. Coprolith Coal Ore is a coal ore found in it."
+ },
+ {
+  "items": [
+   "alexscaves:coprolith_slab"
+  ],
+  "text": "A slab of Coprolith, used for building."
+ },
+ {
+  "items": [
+   "alexscaves:coprolith_stairs"
+  ],
+  "text": "Stairs made of Coprolith, used for building."
+ },
+ {
+  "items": [
+   "alexscaves:coprolith_wall"
+  ],
+  "text": "A wall made of Coprolith, used for building."
+ },
+ {
+  "items": [
+   "alexscaves:corrodent_teeth"
+  ],
+  "text": "Teeth dropped by corrodents in the Abyssal Chasm. Used for crafting."
+ },
+ {
+  "items": [
+   "alexscaves:curly_fern",
+   "alexscaves:cycad",
+   "alexscaves:fiddlehead",
+   "alexscaves:flytrap",
+   "alexscaves:dusk_anemone",
+   "alexscaves:frostmint",
+   "alexscaves:licoroot",
+   "alexscaves:licoroot_sprout",
+   "alexscaves:licoroot_vine",
+   "alexscaves:giant_sweetberry"
+  ],
+  "text": "Plants from the caves of Alex's Caves. Some can be eaten or used to craft."
+ },
+ {
+  "items": [
+   "alexscaves:dark_tatters"
+  ],
+  "text": "Dark scraps of cloth from the Forlorn Hollows. Used to craft the Cloak and Hood of Darkness."
+ },
+ {
+  "items": [
+   "alexscaves:darkened_apple"
+  ],
+  "text": "A strange apple from the Forlorn Hollows. Eating it grants darkness-related effects."
+ },
+ {
+  "items": [
+   "alexscaves:deep_sea_sushi_roll"
+  ],
+  "text": "A sushi roll made from deep-sea ingredients. Eat to restore hunger."
+ },
+ {
+  "items": [
+   "alexscaves:depth_charge"
+  ],
+  "text": "An explosive charge that detonates underwater. Used to blast open stone deep beneath the sea."
+ },
+ {
+  "items": [
+   "alexscaves:depth_glass"
+  ],
+  "text": "A thick glass block from the Abyssal Chasm. It is strong and can be used underwater."
+ },
+ {
+  "items": [
+   "alexscaves:desolate_dagger"
+  ],
+  "text": "A dagger from the Forlorn Hollows that deals damage and drains the life of enemies."
+ },
+ {
+  "items": [
+   "alexscaves:dinosaur_chop"
+  ],
+  "text": "Raw meat dropped by dinosaurs of the Primordial Caves. Cook it before eating."
+ },
+ {
+  "items": [
+   "alexscaves:dinosaur_nugget",
+   "alexscaves:dinosaur_nugget_1",
+   "alexscaves:dinosaur_nugget_2",
+   "alexscaves:dinosaur_nugget_3"
+  ],
+  "text": "Dino nuggets, food from the Primordial Caves. Eat them to restore hunger."
+ },
+ {
+  "items": [
+   "alexscaves:dinosaur_pottery_sherd",
+   "alexscaves:footprint_pottery_sherd",
+   "alexscaves:guardian_pottery_sherd",
+   "alexscaves:hero_pottery_sherd"
+  ],
+  "text": "Pottery sherds used on decorated pots, adding a design to a pot face. Found in cave structures."
+ },
+ {
+  "items": [
+   "alexscaves:dinosaur_train"
+  ],
+  "text": "A toy dinosaur train piece from the Candy Cavity. A decorative item."
+ },
+ {
+  "items": [
+   "alexscaves:disc_fragment_fusion",
+   "alexscaves:disc_fragment_tasty"
+  ],
+  "text": "Fragments of a music disc. Combine them to craft the full music disc."
+ },
+ {
+  "items": [
+   "alexscaves:diving_boots",
+   "alexscaves:diving_chestplate",
+   "alexscaves:diving_helmet",
+   "alexscaves:diving_leggings"
+  ],
+  "text": "Heavy diving armour for exploring the Abyssal Chasm. Lets you survive deep underwater and resist pressure; the full set grants extra underwater abilities."
+ },
+ {
+  "items": [
+   "alexscaves:dough_block"
+  ],
+  "text": "A block of soft dough from the Candy Cavity, used for building and baking."
+ },
+ {
+  "items": [
+   "alexscaves:drain"
+  ],
+  "text": "A drain block that sucks fluid away from nearby blocks. Used to clear liquids."
+ },
+ {
+  "items": [
+   "alexscaves:dreadbow",
+   "alexscaves:dreadbow_inventory",
+   "alexscaves:dreadbow_pulling_0_inventory",
+   "alexscaves:dreadbow_pulling_1_inventory",
+   "alexscaves:dreadbow_pulling_2_inventory"
+  ],
+  "text": "A bow from the Forlorn Hollows that fires arrows with dark energy that also fire a spectral arrow shot. Draw it like a normal bow."
+ },
+ {
+  "items": [
+   "alexscaves:energized_galena_azure",
+   "alexscaves:energized_galena_neutral",
+   "alexscaves:energized_galena_scarlet"
+  ],
+  "text": "Galena blocks charged with magnetic energy. Used in the Magnetic Caves to power magnetic machinery."
+ },
+ {
+  "items": [
+   "alexscaves:enigmatic_engine"
+  ],
+  "text": "A strange machine that powers magnetic devices. Used with magnets in the Magnetic Caves."
+ },
+ {
+  "items": [
+   "alexscaves:extinction_spear",
+   "alexscaves:extinction_spear_inventory",
+   "alexscaves:extinction_spear_throwing"
+  ],
+  "text": "A powerful spear from the Primordial Caves. Hold right-click to throw it, and it damages enemies hard."
+ },
+ {
+  "items": [
+   "alexscaves:fern_thatch"
+  ],
+  "text": "A thatch block made from ferns, used for building and decoration."
+ },
+ {
+  "items": [
+   "alexscaves:ferrouslime_ball"
+  ],
+  "text": "A magnetic ferrous slimeball from the Magnetic Caves. Used for crafting and magnetic mechanisms."
+ },
+ {
+  "items": [
+   "alexscaves:fertilizer"
+  ],
+  "text": "Fertiliser that boosts plant growth. Use it on plants like bone meal."
+ },
+ {
+  "items": [
+   "alexscaves:fissile_core"
+  ],
+  "text": "A radioactive core from the Toxic Caves. Used to craft nuclear materials and machines."
+ },
+ {
+  "items": [
+   "alexscaves:floater"
+  ],
+  "text": "A buoyant item that floats on water. Used for decorating or marking positions."
+ },
+ {
+  "items": [
+   "alexscaves:flood_basalt"
+  ],
+  "text": "A dark volcanic rock formed from flows of lava in the Forlorn Hollows. Used for building."
+ },
+ {
+  "items": [
+   "alexscaves:forsaken_idol"
+  ],
+  "text": "An ancient idol found in the Forlorn Hollows. Used as decoration."
+ },
+ {
+  "items": [
+   "alexscaves:frosted_gingerbread_block",
+   "alexscaves:frosted_gingerbread_bricks",
+   "alexscaves:gingerbread_block",
+   "alexscaves:gingerbread_bricks"
+  ],
+  "text": "Gingerbread building blocks from the Candy Cavity, with plain and frosted variants."
+ },
+ {
+  "items": [
+   "alexscaves:frosted_gingerbread_brick_slab",
+   "alexscaves:frosted_gingerbread_slab",
+   "alexscaves:gingerbread_brick_slab",
+   "alexscaves:gingerbread_slab"
+  ],
+  "text": "Slabs in gingerbread and frosted gingerbread styles, used for building."
+ },
+ {
+  "items": [
+   "alexscaves:frosted_gingerbread_brick_stairs",
+   "alexscaves:frosted_gingerbread_stairs",
+   "alexscaves:gingerbread_brick_stairs",
+   "alexscaves:gingerbread_stairs"
+  ],
+  "text": "Stairs in gingerbread and frosted gingerbread styles, used for building."
+ },
+ {
+  "items": [
+   "alexscaves:frosted_gingerbread_brick_wall",
+   "alexscaves:frosted_gingerbread_wall",
+   "alexscaves:gingerbread_brick_wall",
+   "alexscaves:gingerbread_wall"
+  ],
+  "text": "Walls in gingerbread and frosted gingerbread styles, used for building."
+ },
+ {
+  "items": [
+   "alexscaves:frosted_gingerbread_door",
+   "alexscaves:gingerbread_door"
+  ],
+  "text": "Gingerbread and frosted gingerbread doors, used for sweet builds."
+ },
+ {
+  "items": [
+   "alexscaves:frostmint_spear",
+   "alexscaves:frostmint_spear_inventory",
+   "alexscaves:frostmint_spear_throwing"
+  ],
+  "text": "A spear made of frostmint. Throw it to deal damage and freeze enemies."
+ },
+ {
+  "items": [
+   "alexscaves:galena",
+   "alexscaves:galena_bricks",
+   "alexscaves:galena_pillar"
+  ],
+  "text": "Galena is a grey metallic stone from the Magnetic Caves. Used for building as bricks and pillars."
+ },
+ {
+  "items": [
+   "alexscaves:galena_brick_slab",
+   "alexscaves:galena_slab"
+  ],
+  "text": "Slabs of Galena and Galena Brick, used for building."
+ },
+ {
+  "items": [
+   "alexscaves:galena_brick_stairs",
+   "alexscaves:galena_stairs"
+  ],
+  "text": "Stairs of Galena and Galena Brick, used for building."
+ },
+ {
+  "items": [
+   "alexscaves:galena_brick_wall",
+   "alexscaves:galena_wall"
+  ],
+  "text": "Walls of Galena and Galena Brick, used for building."
+ },
+ {
+  "items": [
+   "alexscaves:galena_gauntlet"
+  ],
+  "text": "A gauntlet made of galena that uses magnetism. Use it to pull yourself toward metal blocks or pull metal toward you."
+ },
+ {
+  "items": [
+   "alexscaves:galena_iron_ore"
+  ],
+  "text": "An iron ore found within galena in the Magnetic Caves. Mine it for iron."
+ },
+ {
+  "items": [
+   "alexscaves:galena_spire"
+  ],
+  "text": "A spire of galena found in the Magnetic Caves. Used for decoration."
+ },
+ {
+  "items": [
+   "alexscaves:game_controller"
+  ],
+  "text": "A game controller that lets you control a hologram projector. Use it for interactive mechanisms."
+ },
+ {
+  "items": [
+   "alexscaves:gazing_pearl"
+  ],
+  "text": "A pearl that looks around with a creature's eye. Used with the Abyssal Altar."
+ },
+ {
+  "items": [
+   "alexscaves:gelatin_blue",
+   "alexscaves:gelatin_green",
+   "alexscaves:gelatin_pink",
+   "alexscaves:gelatin_red",
+   "alexscaves:gelatin_yellow"
+  ],
+  "text": "Gelatin in different colours from the Candy Cavity. Eat it or use it for crafting sweets."
+ },
+ {
+  "items": [
+   "alexscaves:geothermal_vent",
+   "alexscaves:geothermal_vent_medium",
+   "alexscaves:geothermal_vent_thin"
+  ],
+  "text": "Vents that release hot steam and heat in the Primordial Caves. They can burn creatures standing on them."
+ },
+ {
+  "items": [
+   "alexscaves:gingerbarrel"
+  ],
+  "text": "A gingerbread barrel that stores items in the Candy Cavity."
+ },
+ {
+  "items": [
+   "alexscaves:gingerbread_boots",
+   "alexscaves:gingerbread_chestplate",
+   "alexscaves:gingerbread_helmet",
+   "alexscaves:gingerbread_leggings"
+  ],
+  "text": "Gingerbread armour. Sweet-themed armour from the Candy Cavity."
+ },
+ {
+  "items": [
+   "alexscaves:gingerbread_crumbs"
+  ],
+  "text": "Crumbs of gingerbread. Used as a crafting ingredient and in sweets."
+ },
+ {
+  "items": [
+   "alexscaves:glow_ink_bomb",
+   "alexscaves:ink_bomb"
+  ],
+  "text": "Throwable bombs that burst into ink on impact. The glow version leaves a glowing ink cloud."
+ },
+ {
+  "items": [
+   "alexscaves:gobthumper"
+  ],
+  "text": "A mechanical thumper that taps the ground and attracts creatures. Used in caves."
+ },
+ {
+  "items": [
+   "alexscaves:gossamer_worm_bucket",
+   "alexscaves:lanternfish_bucket"
+  ],
+  "text": "A bucket holding a live deep-sea creature. Use it on water to release it."
+ },
+ {
+  "items": [
+   "alexscaves:guano",
+   "alexscaves:guano_block",
+   "alexscaves:guano_layer"
+  ],
+  "text": "Bat droppings found in the Forlorn Hollows. Guano can be used for fertiliser and building."
+ },
+ {
+  "items": [
+   "alexscaves:guanostone",
+   "alexscaves:guanostone_bricks",
+   "alexscaves:guanostone_chiseled",
+   "alexscaves:guanostone_tiles"
+  ],
+  "text": "Guanostone is a stone found in the Forlorn Hollows. Used for building in several styles."
+ },
+ {
+  "items": [
+   "alexscaves:guanostone_brick_slab",
+   "alexscaves:guanostone_slab"
+  ],
+  "text": "Slabs of Guanostone and Guanostone Brick, used for building."
+ },
+ {
+  "items": [
+   "alexscaves:guanostone_brick_stairs",
+   "alexscaves:guanostone_stairs"
+  ],
+  "text": "Stairs of Guanostone and Guanostone Brick, used for building."
+ },
+ {
+  "items": [
+   "alexscaves:guanostone_brick_wall",
+   "alexscaves:guanostone_wall"
+  ],
+  "text": "Walls of Guanostone and Guanostone Brick, used for building."
+ },
+ {
+  "items": [
+   "alexscaves:guanostone_redstone_ore"
+  ],
+  "text": "A redstone ore found within guanostone in the Forlorn Hollows. Mine it for redstone."
+ },
+ {
+  "items": [
+   "alexscaves:gummy_ring_blue",
+   "alexscaves:gummy_ring_green",
+   "alexscaves:gummy_ring_pink",
+   "alexscaves:gummy_ring_red",
+   "alexscaves:gummy_ring_yellow"
+  ],
+  "text": "Gummy rings in various colours from the Candy Cavity. Eat them to restore hunger."
+ },
+ {
+  "items": [
+   "alexscaves:hazmat_block",
+   "alexscaves:hazmat_skull_block",
+   "alexscaves:hazmat_warning_block"
+  ],
+  "text": "Decorative hazmat blocks from the Toxic Caves with warning designs."
+ },
+ {
+  "items": [
+   "alexscaves:hazmat_boots",
+   "alexscaves:hazmat_chestplate",
+   "alexscaves:hazmat_leggings",
+   "alexscaves:hazmat_mask"
+  ],
+  "text": "Hazmat armour that protects you from radiation in the Toxic Caves. Wear the full set to resist toxic effects."
+ },
+ {
+  "items": [
+   "alexscaves:heart_of_iron"
+  ],
+  "text": "A heart made of iron from the Magnetic Caves. Used to craft magnetic items."
+ },
+ {
+  "items": [
+   "alexscaves:heavyweight"
+  ],
+  "text": "A heavy item used in the Magnetic Caves. It is used as a weight in machinery."
+ },
+ {
+  "items": [
+   "alexscaves:holocoder",
+   "alexscaves:holocoder_bound"
+  ],
+  "text": "A tool for recording and binding holograms. Use it to bind to a hologram projector."
+ },
+ {
+  "items": [
+   "alexscaves:hologram_projector"
+  ],
+  "text": "A block that projects a hologram of a recorded creature or item. Bind it with a Holocoder."
+ },
+ {
+  "items": [
+   "alexscaves:immortal_embryo"
+  ],
+  "text": "A mysterious embryo from the Primordial Caves. Used in rare crafting."
+ },
+ {
+  "items": [
+   "alexscaves:lanternfish"
+  ],
+  "text": "A glowing deep-sea fish from the Abyssal Chasm. Cook it before eating, or catch it with a bucket."
+ },
+ {
+  "items": [
+   "alexscaves:licowitch_radiant_essence"
+  ],
+  "text": "A cheap knock-off of radiant essence, dropped by licowitches in the Candy Cavity. It is mostly a novelty item."
+ },
+ {
+  "items": [
+   "alexscaves:limestone",
+   "alexscaves:limestone_chiseled",
+   "alexscaves:limestone_pillar"
+  ],
+  "text": "Limestone is a pale stone found in the Primordial Caves, used for building."
+ },
+ {
+  "items": [
+   "alexscaves:limestone_slab"
+  ],
+  "text": "A slab of Limestone, used for building."
+ },
+ {
+  "items": [
+   "alexscaves:limestone_stairs"
+  ],
+  "text": "Stairs made of Limestone, used for building."
+ },
+ {
+  "items": [
+   "alexscaves:limestone_wall"
+  ],
+  "text": "A wall made of Limestone, used for building."
+ },
+ {
+  "items": [
+   "alexscaves:limestone_spear",
+   "alexscaves:limestone_spear_inventory",
+   "alexscaves:limestone_spear_throwing"
+  ],
+  "text": "A spear made of limestone. Hold right-click to throw it at enemies."
+ },
+ {
+  "items": [
+   "alexscaves:magic_conch"
+  ],
+  "text": "A conch that calls creatures of the deep. Use it to summon a sea creature."
+ },
+ {
+  "items": [
+   "alexscaves:magnetic_activator"
+  ],
+  "text": "A block that switches magnetic devices on and off with redstone."
+ },
+ {
+  "items": [
+   "alexscaves:magnetic_levitation_rail"
+  ],
+  "text": "A rail that uses magnetism to move minecarts quickly. Used for Magnetic Caves transport."
+ },
+ {
+  "items": [
+   "alexscaves:magnetic_light"
+  ],
+  "text": "A light block powered by magnetism from the Magnetic Caves."
+ },
+ {
+  "items": [
+   "alexscaves:marine_snow"
+  ],
+  "text": "Snow-like particles of the deep sea collected in the Abyssal Chasm. Used for decoration."
+ },
+ {
+  "items": [
+   "alexscaves:metal_barrel"
+  ],
+  "text": "A metal barrel that stores items or fluids."
+ },
+ {
+  "items": [
+   "alexscaves:metal_rebar"
+  ],
+  "text": "Metal rebar bars used for building and decoration."
+ },
+ {
+  "items": [
+   "alexscaves:metal_scaffolding",
+   "alexscaves:rusty_scaffolding"
+  ],
+  "text": "Climbable scaffolding blocks made of metal, used for building tall structures. Metal scaffolding is crafted from iron and the rusty version is found in Alex's Caves' Abyssal and Toxic biomes."
+ },
+ {
+  "items": [
+   "alexscaves:metal_swarf"
+  ],
+  "text": "Metal shavings dropped by Magnetron-related machining, such as Ferrouslimes and iron-rich creatures. Used as a crafting ingredient for magnetic and metallic items."
+ },
+ {
+  "items": [
+   "alexscaves:midnight_anemone",
+   "alexscaves:twilight_anemone"
+  ],
+  "text": "Glowing deep-sea plants that grow in the Abyssal Chasm. Place them as bioluminescent decoration."
+ },
+ {
+  "items": [
+   "alexscaves:moth_ball"
+  ],
+  "text": "A moth-repelling ball. Use it to fend off Gloomoths and similar pests, or as an ingredient for related crafting."
+ },
+ {
+  "items": [
+   "alexscaves:moth_dust"
+  ],
+  "text": "Dust dropped by Gloomoths. Used as an ingredient for Moth Balls and Gloomoth-related items."
+ },
+ {
+  "items": [
+   "alexscaves:muck"
+  ],
+  "text": "A soft, slow block found in the Abyssal Chasm that sinks entities and hinders movement. Dropped or collected from the deep sea floor."
+ },
+ {
+  "items": [
+   "alexscaves:music_disc_fusion",
+   "alexscaves:music_disc_tasty"
+  ],
+  "text": "Music discs added by Alex's Caves. Play them in a jukebox; they are found as loot in cave structures of the mod."
+ },
+ {
+  "items": [
+   "alexscaves:mussel"
+  ],
+  "text": "A shellfish found on the deep sea floor of the Abyssal Chasm. Can be collected and sometimes holds a Pearl."
+ },
+ {
+  "items": [
+   "alexscaves:pearl"
+  ],
+  "text": "A pearl taken from Mussels in the Abyssal Chasm. Used in crafting and as a decorative valuable."
+ },
+ {
+  "items": [
+   "alexscaves:notor_gizmo"
+  ],
+  "text": "A mechanical part dropped by Notors. Used to craft the Telecore and related Magnetic Caves machinery."
+ },
+ {
+  "items": [
+   "alexscaves:nuclear_bomb"
+  ],
+  "text": "A powerful nuclear explosive. Place it and trigger it with redstone or a Remote Detonator to cause a huge, radioactive blast. Handle with extreme care."
+ },
+ {
+  "items": [
+   "alexscaves:nuclear_furnace_component"
+  ],
+  "text": "A key crafting part used to build the Nuclear Bomb and other nuclear machinery in Toxic Caves."
+ },
+ {
+  "items": [
+   "alexscaves:nuclear_siren"
+  ],
+  "text": "A siren block that blares a warning alarm when powered by redstone or a nuclear event."
+ },
+ {
+  "items": [
+   "alexscaves:occult_gem"
+  ],
+  "text": "A gem used in Forlorn Hollows crafting, dropped by hollow creatures such as Underzealots. Used to make occult tools and totems."
+ },
+ {
+  "items": [
+   "alexscaves:ominous_catalyst"
+  ],
+  "text": "A catalyst crafting item found in the Forlorn Hollows, used to make strange occult gear."
+ },
+ {
+  "items": [
+   "alexscaves:ortholance",
+   "alexscaves:ortholance_charging",
+   "alexscaves:ortholance_inventory"
+  ],
+  "text": "A long spear-like weapon from the Abyssal Chasm. Hold right-click to charge and release to thrust forward at enemies."
+ },
+ {
+  "items": [
+   "alexscaves:packed_galena",
+   "alexscaves:tough_hide"
+  ],
+  "text": "Packed Galena is a dense decorative stone block from Magnetic Caves. Tough Hide is a sturdy hide dropped by large cave creatures and used for crafting armor."
+ },
+ {
+  "items": [
+   "alexscaves:peering_coprolith"
+  ],
+  "text": "A coprolith block with an eye-like pattern that watches nearby players. Decorative block from Forlorn Hollows."
+ },
+ {
+  "items": [
+   "alexscaves:peppermint_powder",
+   "alexscaves:small_peppermint"
+  ],
+  "text": "Peppermint candy items from the Candy Cavity. Peppermint Powder is made from crushed peppermint and used in sweet recipes."
+ },
+ {
+  "items": [
+   "alexscaves:pewen_boat",
+   "alexscaves:pewen_chest_boat"
+  ],
+  "text": "Boats made from Pewen wood. The chest version has extra storage for carrying items."
+ },
+ {
+  "items": [
+   "alexscaves:pewen_branch",
+   "alexscaves:thornwood_branch"
+  ],
+  "text": "A decorative branch block that attaches to logs of the Pewen or Thornwood tree to add detail."
+ },
+ {
+  "items": [
+   "alexscaves:pewen_button",
+   "alexscaves:pewen_door",
+   "alexscaves:pewen_fence",
+   "alexscaves:pewen_fence_gate",
+   "alexscaves:pewen_pressure_plate",
+   "alexscaves:pewen_slab",
+   "alexscaves:pewen_stairs",
+   "alexscaves:pewen_trapdoor",
+   "alexscaves:pewen_sign",
+   "alexscaves:pewen_hanging_sign",
+   "alexscaves:pewen_planks"
+  ],
+  "text": "Building blocks crafted from Pewen planks, the pine-like wood of the Primordial Caves. Used for construction, doors, signs and redstone."
+ },
+ {
+  "items": [
+   "alexscaves:pewen_log",
+   "alexscaves:pewen_wood",
+   "alexscaves:stripped_pewen_log",
+   "alexscaves:stripped_pewen_wood"
+  ],
+  "text": "Logs and wood of the Pewen tree that grows in the Primordial Caves. Stripped with an axe for a smoother look."
+ },
+ {
+  "items": [
+   "alexscaves:pewen_pines",
+   "alexscaves:pine_nuts"
+  ],
+  "text": "Pewen Pines are leaf-like foliage of the Pewen tree. Pine Nuts are an edible seed harvested from it."
+ },
+ {
+  "items": [
+   "alexscaves:pewen_sap"
+  ],
+  "text": "Sticky sap collected from Pewen trees. Used as an ingredient for sweet and sticky recipes."
+ },
+ {
+  "items": [
+   "alexscaves:pewen_sapling"
+  ],
+  "text": "A sapling that grows into a Pewen tree. Plant it on dirt."
+ },
+ {
+  "items": [
+   "alexscaves:ping_pong_sponge"
+  ],
+  "text": "A bouncy sponge block. Entities that land on it bounce back up."
+ },
+ {
+  "items": [
+   "alexscaves:polarity_armor_trim_smithing_template"
+  ],
+  "text": "Smithing template that applies the Polarity trim to armor at a smithing table. Found in Magnetic Caves."
+ },
+ {
+  "items": [
+   "alexscaves:polymer_plate"
+  ],
+  "text": "A plate of plastic-like polymer used in crafting machinery and other tech items."
+ },
+ {
+  "items": [
+   "alexscaves:porous_coprolith",
+   "alexscaves:smooth_coprolith",
+   "alexscaves:smooth_coprolith_slab",
+   "alexscaves:smooth_coprolith_stairs",
+   "alexscaves:smooth_coprolith_wall"
+  ],
+  "text": "Coprolith stone blocks from the Forlorn Hollows. Porous coprolith is the rough natural form; the smooth versions come as stairs, slabs and walls for building."
+ },
+ {
+  "items": [
+   "alexscaves:primal_magma"
+  ],
+  "text": "A hot magma block found in the Primordial Caves that burns entities standing on it."
+ },
+ {
+  "items": [
+   "alexscaves:primitive_club",
+   "alexscaves:primitive_club_inventory"
+  ],
+  "text": "A crude heavy club from the Primordial Caves. Hits hard and knocks back enemies."
+ },
+ {
+  "items": [
+   "alexscaves:primordial_helmet",
+   "alexscaves:primordial_pants",
+   "alexscaves:primordial_tunic"
+  ],
+  "text": "Primitive armor set made from Primordial Caves materials. Worn together for a prehistoric look and protection."
+ },
+ {
+  "items": [
+   "alexscaves:primordial_soup"
+  ],
+  "text": "A bubbling prehistoric soup found in the Primordial Caves, used in crafting and consumption."
+ },
+ {
+  "items": [
+   "alexscaves:pure_darkness"
+  ],
+  "text": "A condensed substance of pure shadow from the Forlorn Hollows. Used in occult crafting."
+ },
+ {
+  "items": [
+   "alexscaves:purple_soda_bottle",
+   "alexscaves:purple_soda_bottle_rocket"
+  ],
+  "text": "A bottle of purple soda from the Candy Cavity. Drink it, or turn it into a launchable bottle rocket."
+ },
+ {
+  "items": [
+   "alexscaves:purple_soda_bucket"
+  ],
+  "text": "A bucket of purple soda. Place it to create purple soda liquid in the Candy Cavity."
+ },
+ {
+  "items": [
+   "alexscaves:quarry"
+  ],
+  "text": "A drilling machine that mines blocks automatically when placed and powered."
+ },
+ {
+  "items": [
+   "alexscaves:quarry_smasher"
+  ],
+  "text": "A tool that crushes and breaks apart rocks, used with the Quarry."
+ },
+ {
+  "items": [
+   "alexscaves:radgill",
+   "alexscaves:radgill_bucket",
+   "alexscaves:spawn_egg_radgill"
+  ],
+  "text": "The Radgill is a glowing irradiated fish found in the Toxic Caves. Catch it with a bucket or use its spawn egg."
+ },
+ {
+  "items": [
+   "alexscaves:radiant_essence"
+  ],
+  "text": "A glowing essence used in Toxic Caves crafting, often dropped by radioactive creatures."
+ },
+ {
+  "items": [
+   "alexscaves:radon_bottle"
+  ],
+  "text": "A bottle of radon gas. Used to create Radon Lamps and other glowing items."
+ },
+ {
+  "items": [
+   "alexscaves:radon_lamp_black",
+   "alexscaves:radon_lamp_blue",
+   "alexscaves:radon_lamp_brown",
+   "alexscaves:radon_lamp_cyan",
+   "alexscaves:radon_lamp_gray",
+   "alexscaves:radon_lamp_green",
+   "alexscaves:radon_lamp_light_blue",
+   "alexscaves:radon_lamp_light_gray",
+   "alexscaves:radon_lamp_lime",
+   "alexscaves:radon_lamp_magenta",
+   "alexscaves:radon_lamp_orange",
+   "alexscaves:radon_lamp_pink",
+   "alexscaves:radon_lamp_purple",
+   "alexscaves:radon_lamp_red",
+   "alexscaves:radon_lamp_white",
+   "alexscaves:radon_lamp_yellow"
+  ],
+  "text": "Glowing lamps filled with radon, available in all dye colors. They give off bright light and are used as decoration."
+ },
+ {
+  "items": [
+   "alexscaves:radrock",
+   "alexscaves:radrock_bricks",
+   "alexscaves:radrock_chiseled",
+   "alexscaves:radrock_slab",
+   "alexscaves:radrock_stairs",
+   "alexscaves:radrock_wall",
+   "alexscaves:radrock_brick_slab",
+   "alexscaves:radrock_brick_stairs",
+   "alexscaves:radrock_brick_wall"
+  ],
+  "text": "Radrock is a radioactive stone found in the Toxic Caves. It comes as bricks, chiseled blocks, slabs, stairs and walls for building."
+ },
+ {
+  "items": [
+   "alexscaves:radrock_uranium_ore",
+   "alexscaves:uranium",
+   "alexscaves:uranium_rod",
+   "alexscaves:uranium_shard"
+  ],
+  "text": "Radioactive uranium from the Toxic Caves. Mine Radrock Uranium Ore for Uranium Shards and use it to make uranium items and nuclear machinery."
+ },
+ {
+  "items": [
+   "alexscaves:rainbounce_boots"
+  ],
+  "text": "Boots that make you bounce from the Candy Cavity. Wear them to rebound off of the ground when falling."
+ },
+ {
+  "items": [
+   "alexscaves:raw_azure_neodymium",
+   "alexscaves:raw_scarlet_neodymium"
+  ],
+  "text": "Raw neodymium ore mined from the Magnetic Caves, in Azure and Scarlet polarities. Smelt it into ingots."
+ },
+ {
+  "items": [
+   "alexscaves:scarlet_neodymium_ingot",
+   "alexscaves:scarlet_neodymium_node",
+   "alexscaves:scarlet_neodymium_pillar",
+   "alexscaves:scarlet_magnet"
+  ],
+  "text": "Scarlet neodymium items from the Magnetic Caves. Used to craft magnets and build magnetic structures that attract or repel metal."
+ },
+ {
+  "items": [
+   "alexscaves:raygun"
+  ],
+  "text": "A sci-fi weapon that fires radiation beams. Right-click to shoot; it uses uranium as ammunition."
+ },
+ {
+  "items": [
+   "alexscaves:relicheirus_egg",
+   "alexscaves:subterranodon_egg",
+   "alexscaves:tremorsaurus_egg",
+   "alexscaves:tremorzilla_egg",
+   "alexscaves:vallumraptor_egg"
+  ],
+  "text": "Dinosaur eggs from the Primordial Caves. Place them and keep them warm to hatch a baby dinosaur."
+ },
+ {
+  "items": [
+   "alexscaves:remote_detonator",
+   "alexscaves:remote_detonator_active"
+  ],
+  "text": "A detonator that links to Nuclear Bombs. Sneak-use on a bomb to link it, then right-click to detonate it from afar."
+ },
+ {
+  "items": [
+   "alexscaves:resistor_shield"
+  ],
+  "text": "A shield from the Magnetic Caves that resists magnetic forces and blocks attacks."
+ },
+ {
+  "items": [
+   "alexscaves:rock_candy_black",
+   "alexscaves:rock_candy_blue",
+   "alexscaves:rock_candy_brown",
+   "alexscaves:rock_candy_cyan",
+   "alexscaves:rock_candy_gray",
+   "alexscaves:rock_candy_green",
+   "alexscaves:rock_candy_light_blue",
+   "alexscaves:rock_candy_light_gray",
+   "alexscaves:rock_candy_lime",
+   "alexscaves:rock_candy_magenta",
+   "alexscaves:rock_candy_orange",
+   "alexscaves:rock_candy_pink",
+   "alexscaves:rock_candy_purple",
+   "alexscaves:rock_candy_red",
+   "alexscaves:rock_candy_white",
+   "alexscaves:rock_candy_yellow"
+  ],
+  "text": "Crystalline sugar candy found in the Candy Cavity in many colors. Used for decoration and sweet crafting."
+ },
+ {
+  "items": [
+   "alexscaves:rusty_barrel",
+   "alexscaves:waste_drum"
+  ],
+  "text": "Barrels of toxic waste found in the Toxic Caves. Hold waste liquid and items, and break to leak hazards."
+ },
+ {
+  "items": [
+   "alexscaves:rusty_rebar"
+  ],
+  "text": "Rusted metal rebar found in the Toxic Caves, used as decoration."
+ },
+ {
+  "items": [
+   "alexscaves:rusty_scrap_metal",
+   "alexscaves:rusty_scrap_metal_plate",
+   "alexscaves:scrap_metal",
+   "alexscaves:scrap_metal_plate"
+  ],
+  "text": "Metal scrap blocks and plates from Toxic Caves ruins. Used for industrial-style construction."
+ },
+ {
+  "items": [
+   "alexscaves:sack_of_sating",
+   "alexscaves:sack_of_sating_chewing",
+   "alexscaves:sack_of_sating_open"
+  ],
+  "text": "A sack of candy that you can eat from. Hold right-click to chew; it restores hunger over time."
+ },
+ {
+  "items": [
+   "alexscaves:sea_glass_shards"
+  ],
+  "text": "Shards of glass found in the Abyssal Chasm. Used for crafting glass items and decoration."
+ },
+ {
+  "items": [
+   "alexscaves:sea_pig",
+   "alexscaves:sea_pig_bucket",
+   "alexscaves:spawn_egg_sea_pig"
+  ],
+  "text": "Sea Pigs are small creatures of the Abyssal Chasm. Catch them with a bucket or spawn them with the egg."
+ },
+ {
+  "items": [
+   "alexscaves:sea_staff",
+   "alexscaves:sea_staff_inventory"
+  ],
+  "text": "A staff that conjures a bubble to trap and carry enemies underwater. Right-click to cast."
+ },
+ {
+  "items": [
+   "alexscaves:seeking_arrow"
+  ],
+  "text": "An arrow that homes in on nearby targets. Fire it from a bow."
+ },
+ {
+  "items": [
+   "alexscaves:seething_stew",
+   "alexscaves:serene_salad",
+   "alexscaves:vesper_stew"
+  ],
+  "text": "Edible dishes made from Alex's Caves ingredients that give potion effects when eaten."
+ },
+ {
+  "items": [
+   "alexscaves:shadow_silk"
+  ],
+  "text": "A thin dark silk obtained in the Forlorn Hollows, used for crafting occult items."
+ },
+ {
+  "items": [
+   "alexscaves:sharpened_candy_cane"
+  ],
+  "text": "A sharp candy cane weapon from the Candy Cavity that damages enemies."
+ },
+ {
+  "items": [
+   "alexscaves:shot_gum"
+  ],
+  "text": "A candy weapon that fires sticky gum pellets from the Candy Cavity."
+ },
+ {
+  "items": [
+   "alexscaves:siren_light"
+  ],
+  "text": "A flashing alarm light that spins and gives off light when powered by redstone."
+ },
+ {
+  "items": [
+   "alexscaves:slam"
+  ],
+  "text": "A heavy hammer-like weapon that smashes the ground and enemies around you."
+ },
+ {
+  "items": [
+   "alexscaves:smooth_bone",
+   "alexscaves:smooth_bone_slab",
+   "alexscaves:smooth_bone_stairs",
+   "alexscaves:smooth_bone_wall",
+   "alexscaves:thin_bone"
+  ],
+  "text": "Polished bone building blocks from the Primordial Caves, available as full blocks, slabs, stairs and walls. Thin Bone is a smaller bone piece for crafting."
+ },
+ {
+  "items": [
+   "alexscaves:smooth_limestone",
+   "alexscaves:smooth_limestone_slab",
+   "alexscaves:smooth_limestone_stairs",
+   "alexscaves:smooth_limestone_wall"
+  ],
+  "text": "Smooth limestone blocks from the Primordial Caves, in block, slab, stairs and wall forms."
+ },
+ {
+  "items": [
+   "alexscaves:spawn_egg_atlatitan",
+   "alexscaves:spawn_egg_boundroid",
+   "alexscaves:spawn_egg_brainiac",
+   "alexscaves:spawn_egg_candicorn",
+   "alexscaves:spawn_egg_caniac",
+   "alexscaves:spawn_egg_caramel_cube",
+   "alexscaves:spawn_egg_corrodent",
+   "alexscaves:spawn_egg_deep_one",
+   "alexscaves:spawn_egg_deep_one_knight",
+   "alexscaves:spawn_egg_deep_one_mage",
+   "alexscaves:spawn_egg_ferrouslime",
+   "alexscaves:spawn_egg_forsaken",
+   "alexscaves:spawn_egg_gammaroach",
+   "alexscaves:spawn_egg_gingerbread_man",
+   "alexscaves:spawn_egg_gloomoth",
+   "alexscaves:spawn_egg_gossamer_worm",
+   "alexscaves:spawn_egg_grottoceratops",
+   "alexscaves:spawn_egg_gum_worm",
+   "alexscaves:spawn_egg_gumbeeper",
+   "alexscaves:spawn_egg_gummy_bear",
+   "alexscaves:spawn_egg_hullbreaker",
+   "alexscaves:spawn_egg_lanternfish",
+   "alexscaves:spawn_egg_licowitch",
+   "alexscaves:spawn_egg_luxtructosaurus",
+   "alexscaves:spawn_egg_magnetron",
+   "alexscaves:spawn_egg_mine_guardian",
+   "alexscaves:spawn_egg_notor",
+   "alexscaves:spawn_egg_nucleeper",
+   "alexscaves:spawn_egg_raycat",
+   "alexscaves:spawn_egg_relicheirus",
+   "alexscaves:spawn_egg_subterranodon",
+   "alexscaves:spawn_egg_sweetish_fish",
+   "alexscaves:spawn_egg_teletor",
+   "alexscaves:spawn_egg_tremorsaurus",
+   "alexscaves:spawn_egg_tremorzilla",
+   "alexscaves:spawn_egg_trilocaris",
+   "alexscaves:spawn_egg_tripodfish",
+   "alexscaves:spawn_egg_underzealot",
+   "alexscaves:spawn_egg_vallumraptor",
+   "alexscaves:spawn_egg_vesper",
+   "alexscaves:spawn_egg_watcher"
+  ],
+  "text": "Spawn eggs for Alex's Caves creatures. Use one on a block to spawn the matching mob. Creative-mode item."
+ },
+ {
+  "items": [
+   "alexscaves:spelunkery_table"
+  ],
+  "text": "A table for creating and upgrading cave maps and tools. Right-click to open its interface."
+ },
+ {
+  "items": [
+   "alexscaves:spelunkie"
+  ],
+  "text": "A cave explorer's tool that helps find caves. Use it in the world to locate nearby cave biomes."
+ },
+ {
+  "items": [
+   "alexscaves:sprinkles"
+  ],
+  "text": "Colorful candy sprinkles used as an ingredient in sweet foods and desserts."
+ },
+ {
+  "items": [
+   "alexscaves:stinky_fish"
+  ],
+  "text": "A smelly fish. Throw or use it as bait and in recipes; it has a distinctive odor."
+ },
+ {
+  "items": [
+   "alexscaves:stripped_candy_cane_block",
+   "alexscaves:stripped_candy_cane_pole"
+  ],
+  "text": "Stripped candy cane blocks and poles from the Candy Cavity, used for building."
+ },
+ {
+  "items": [
+   "alexscaves:stripped_thornwood_log",
+   "alexscaves:stripped_thornwood_wood",
+   "alexscaves:thornwood_log",
+   "alexscaves:thornwood_wood"
+  ],
+  "text": "Logs and wood of the Thornwood tree from the Forlorn Hollows. Stripped with an axe for a smoother look."
+ },
+ {
+  "items": [
+   "alexscaves:submarine"
+  ],
+  "text": "A small submarine for exploring the Abyssal Chasm. Right-click to board and steer it underwater."
+ },
+ {
+  "items": [
+   "alexscaves:sugar_glass"
+  ],
+  "text": "A transparent candy glass block from the Candy Cavity, used as decoration."
+ },
+ {
+  "items": [
+   "alexscaves:sugar_staff",
+   "alexscaves:sugar_staff_inventory"
+  ],
+  "text": "A staff that conjures candy projectiles. Right-click to cast."
+ },
+ {
+  "items": [
+   "alexscaves:sulfur",
+   "alexscaves:sulfur_bud_large",
+   "alexscaves:sulfur_bud_medium",
+   "alexscaves:sulfur_bud_small",
+   "alexscaves:sulfur_cluster",
+   "alexscaves:sulfur_dust"
+  ],
+  "text": "Sulfur crystals that grow in the Toxic Caves. Break buds and clusters to obtain sulfur dust, used for crafting."
+ },
+ {
+  "items": [
+   "alexscaves:sundae",
+   "alexscaves:sweetberry_ice_cream",
+   "alexscaves:sweetberry_ice_cream_scoop",
+   "alexscaves:vanilla_ice_cream",
+   "alexscaves:vanilla_ice_cream_scoop"
+  ],
+  "text": "Frozen desserts from the Candy Cavity. Scoops are made into ice cream or a sundae, which you can eat."
+ },
+ {
+  "items": [
+   "alexscaves:sundrop"
+  ],
+  "text": "A bright sun-like fruit used for crafting and as a food."
+ },
+ {
+  "items": [
+   "alexscaves:sweet_puff",
+   "alexscaves:sweet_tooth"
+  ],
+  "text": "Sweet candy items from the Candy Cavity that can be eaten."
+ },
+ {
+  "items": [
+   "alexscaves:sweetish_fish_blue",
+   "alexscaves:sweetish_fish_blue_bucket",
+   "alexscaves:sweetish_fish_green",
+   "alexscaves:sweetish_fish_green_bucket",
+   "alexscaves:sweetish_fish_pink",
+   "alexscaves:sweetish_fish_pink_bucket",
+   "alexscaves:sweetish_fish_red",
+   "alexscaves:sweetish_fish_red_bucket",
+   "alexscaves:sweetish_fish_yellow",
+   "alexscaves:sweetish_fish_yellow_bucket"
+  ],
+  "text": "Gummy candy fish from the Candy Cavity in several colors. Eat them or catch them alive in a bucket."
+ },
+ {
+  "items": [
+   "alexscaves:tectonic_shard"
+  ],
+  "text": "A shard of tectonic rock used to craft items that cause earthquakes."
+ },
+ {
+  "items": [
+   "alexscaves:telecore"
+  ],
+  "text": "A teleporting core dropped by Teletors, used to craft teleportation devices."
+ },
+ {
+  "items": [
+   "alexscaves:tesla_bulb"
+  ],
+  "text": "A bulb that shoots lightning at nearby targets when powered by redstone."
+ },
+ {
+  "items": [
+   "alexscaves:thornwood_boat",
+   "alexscaves:thornwood_chest_boat"
+  ],
+  "text": "Boats made from Thornwood. The chest version has extra storage."
+ },
+ {
+  "items": [
+   "alexscaves:thornwood_button",
+   "alexscaves:thornwood_door",
+   "alexscaves:thornwood_fence",
+   "alexscaves:thornwood_fence_gate",
+   "alexscaves:thornwood_hanging_sign",
+   "alexscaves:thornwood_planks",
+   "alexscaves:thornwood_pressure_plate",
+   "alexscaves:thornwood_sign",
+   "alexscaves:thornwood_slab",
+   "alexscaves:thornwood_stairs",
+   "alexscaves:thornwood_trapdoor"
+  ],
+  "text": "Building blocks crafted from Thornwood planks, the dark wood of the Forlorn Hollows."
+ },
+ {
+  "items": [
+   "alexscaves:thornwood_leaves",
+   "alexscaves:thornwood_sapling"
+  ],
+  "text": "Leaves and sapling of the Thornwood tree. Plant the sapling on dirt to grow one."
+ },
+ {
+  "items": [
+   "alexscaves:tooting_magic_conch"
+  ],
+  "text": "A magic conch. Use it to blow a horn and call or command creatures."
+ },
+ {
+  "items": [
+   "alexscaves:totem_of_possession",
+   "alexscaves:totem_of_possession_active",
+   "alexscaves:totem_of_possession_bound"
+  ],
+  "text": "A totem that lets you possess another creature. Use it on a mob to control it for a time."
+ },
+ {
+  "items": [
+   "alexscaves:toxic_paste"
+  ],
+  "text": "A gooey toxic paste dropped by Toxic Caves mobs and used in crafting."
+ },
+ {
+  "items": [
+   "alexscaves:tree_star"
+  ],
+  "text": "A star ornament used to decorate trees in the Candy Cavity."
+ },
+ {
+  "items": [
+   "alexscaves:trilocaris_bucket",
+   "alexscaves:trilocaris_tail"
+  ],
+  "text": "The Trilocaris is a small crustacean of the Abyssal Chasm. Catch it in a bucket; its tail is edible."
+ },
+ {
+  "items": [
+   "alexscaves:tripodfish",
+   "alexscaves:tripodfish_bucket"
+  ],
+  "text": "A fish of the Abyssal Chasm. Catch it in a bucket or eat it."
+ },
+ {
+  "items": [
+   "alexscaves:tube_worm"
+  ],
+  "text": "A tube worm plant that grows in the Abyssal Chasm near vents."
+ },
+ {
+  "items": [
+   "alexscaves:underweed"
+  ],
+  "text": "A seaweed-like plant that grows in the Abyssal Chasm."
+ },
+ {
+  "items": [
+   "alexscaves:unrefined_waste"
+  ],
+  "text": "Toxic waste that can be refined into more useful materials."
+ },
+ {
+  "items": [
+   "alexscaves:vesper_wing"
+  ],
+  "text": "A wing dropped by Vespers. Used for crafting."
+ },
+ {
+  "items": [
+   "alexscaves:volcanic_core"
+  ],
+  "text": "A fiery core from the Primordial Caves, used to make volcanic gear."
+ },
+ {
+  "items": [
+   "alexscaves:wafer_cookie_block",
+   "alexscaves:wafer_cookie_slab",
+   "alexscaves:wafer_cookie_stairs",
+   "alexscaves:wafer_cookie_wall"
+  ],
+  "text": "Wafer cookie building blocks from the Candy Cavity, available as blocks, slabs, stairs and walls."
+ }
+]

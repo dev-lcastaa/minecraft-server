@@ -1,0 +1,5 @@
+[
+{"items": ["contract_board"], "text": "A board where farmers post farming contracts. Right-click it to take a contract."},
+{"items": ["contract_box"], "text": "A box where completed contract goods are delivered for rewards."},
+{"items": ["contract_ticket"], "text": "A farming contract listing crops to deliver. Hand it in at a Contract Box."}
+]

@@ -1,0 +1,8 @@
+[
+{"items": ["acacia_horticulturist_table", "bamboo_horticulturist_table", "birch_horticulturist_table", "cherry_horticulturist_table", "crimson_horticulturist_table", "dark_oak_horticulturist_table", "jungle_horticulturist_table", "mangrove_horticulturist_table", "oak_horticulturist_table", "spruce_horticulturist_table", "warped_horticulturist_table"], "text": "A flower tub in each wood type. It is the job site block for the Horticulturist villager; place one near an unemployed villager to give them the job."},
+{"items": ["alchemist_table"], "text": "The job site block for the Alchemist villager. Place it near an unemployed villager to give them that profession."},
+{"items": ["occultist_table"], "text": "The Enchanted Basin, job site block for the Occultist villager. Place it near an unemployed villager to give them that profession."},
+{"items": ["oceanographer_table"], "text": "The Aquarium, job site block for the Oceanographer villager. Place it near an unemployed villager to give them that profession."},
+{"items": ["ore_grinder"], "text": "A grinder block that works as the job site for a mining-themed villager profession. Place it near an unemployed villager."},
+{"items": ["calm_food", "diet_food", "fish_food"], "text": "Special foods from Villagers Plus used for villager and animal interactions. Calming Food, Diet Food and Fish Food each serve a different purpose when fed."}
+]

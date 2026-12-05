@@ -1,0 +1,657 @@
+[
+ {
+  "items": [
+   "scp_073_spawn_egg",
+   "scp_076_spawn_egg",
+   "scp_080_spawn_egg",
+   "scp_0871_spawn_egg",
+   "scp_093mob_spawn_egg",
+   "scp_0961_spawn_egg",
+   "scp_098_spawn_egg",
+   "scp_1000_spawn_egg",
+   "scp_1001_spawn_egg",
+   "scp_1002_spawn_egg",
+   "scp_100_spawn_egg",
+   "scp_1048_spawn_egg",
+   "scp_1048a_spawn_egg",
+   "scp_1048b_spawn_egg",
+   "scp_1048c_spawn_egg",
+   "scp_106_spawn_egg",
+   "scp_111_spawn_egg",
+   "scp_131_spawn_egg",
+   "scp_1440_spawn_egg",
+   "scp_14991_spawn_egg",
+   "scp_1507_spawn_egg",
+   "scp_1728_spawn_egg",
+   "scp_173_spawn_egg",
+   "scp_178_spawn_egg",
+   "scp_179_spawn_egg",
+   "scp_217_infected_class_d_spawn_egg",
+   "scp_250_spawn_egg",
+   "scp_273_spawn_egg",
+   "scp_280_spawn_egg",
+   "scp_346_spawn_egg",
+   "scp_35414_spawn_egg",
+   "scp_35415_spawn_egg",
+   "scp_35416_spawn_egg",
+   "scp_35418_spawn_egg",
+   "scp_3541_spawn_egg",
+   "scp_3542_spawn_egg",
+   "scp_3543_spawn_egg",
+   "scp_3544_spawn_egg",
+   "scp_372_spawn_egg",
+   "scp_457_spawn_egg",
+   "scp_472_spawn_egg",
+   "scp_524_spawn_egg",
+   "scp_529_spawn_egg",
+   "scp_538_spawn_egg"
+  ],
+  "text": "Spawn eggs for SCP Ultimate entities (SCP-073, 076, 096, 106, 173 and many more). Use on a block to spawn the matching SCP creature. Creative-mode item."
+ },
+ {
+  "items": [
+   "scp_073poster",
+   "scp_076poster",
+   "scp_079poster",
+   "scp_080poster",
+   "scp_087_poster",
+   "scp_093poster",
+   "scp_096_poster",
+   "scp_098poster",
+   "scp_1000poster",
+   "scp_100poster",
+   "scp_1025poster",
+   "scp_1032poster",
+   "scp_1048poster",
+   "scp_106_poster",
+   "scp_109poster",
+   "scp_111poster",
+   "scp_122poster",
+   "scp_124poster",
+   "scp_127poster",
+   "scp_131poster",
+   "scp_143_poster",
+   "scp_1440poster",
+   "scp_148poster",
+   "scp_1499poster",
+   "scp_1507poster",
+   "scp_151poster",
+   "scp_1728poster",
+   "scp_173_poster",
+   "scp_178poster",
+   "scp_179poster",
+   "scp_195poster",
+   "scp_207poster",
+   "scp_217poster",
+   "scp_2317poster",
+   "scp_250poster",
+   "scp_2521poster",
+   "scp_261poster",
+   "scp_268poster",
+   "scp_273poster",
+   "scp_280poster",
+   "scp_287poster",
+   "scp_294poster",
+   "scp_310poster",
+   "scp_330poster",
+   "scp_346poster",
+   "scp_354poster",
+   "scp_3668poster",
+   "scp_372poster",
+   "scp_409poster",
+   "scp_420jposter",
+   "scp_426poster",
+   "scp_427poster",
+   "scp_457poster",
+   "scp_458poster",
+   "scp_472poster",
+   "scp_500poster",
+   "scp_50aejposter",
+   "scp_512poster",
+   "scp_513poster",
+   "scp_524poster",
+   "scp_529poster",
+   "scp_538poster"
+  ],
+  "text": "Decorative poster that shows an SCP's file picture. Place it on a wall like a painting to decorate a containment area or base."
+ },
+ {
+  "items": [
+   "scp_073fragment",
+   "scp_076fragment",
+   "scp_079fragment",
+   "scp_080fragment",
+   "scp_087fragment",
+   "scp_093fragment",
+   "scp_096fragment",
+   "scp_098fragment",
+   "scp_1000fragment",
+   "scp_100fragment",
+   "scp_1025fragment",
+   "scp_1032fragment",
+   "scp_1048fragment",
+   "scp_106fragment",
+   "scp_109fragment",
+   "scp_111fragment",
+   "scp_122fragment",
+   "scp_124fragment",
+   "scp_127fragment",
+   "scp_131fragment",
+   "scp_1437fragment",
+   "scp_143fragment",
+   "scp_1440fragment",
+   "scp_148fragment",
+   "scp_1499fragment",
+   "scp_1507fragment",
+   "scp_151fragment",
+   "scp_1728fragment",
+   "scp_173fragment",
+   "scp_178frgament",
+   "scp_179fragment",
+   "scp_195fragment",
+   "scp_207frgament",
+   "scp_217fragment",
+   "scp_2317fragment",
+   "scp_250fragment",
+   "scp_2521fragment",
+   "scp_261fragment",
+   "scp_268fragment",
+   "scp_273fragment",
+   "scp_280fragment",
+   "scp_287fragment",
+   "scp_294fragment",
+   "scp_310fragment",
+   "scp_330fragment",
+   "scp_346fragment",
+   "scp_354fragment",
+   "scp_3668fragment",
+   "scp_372fragment",
+   "scp_409fragment",
+   "scp_420jfragment",
+   "scp_426fragment",
+   "scp_427fragment",
+   "scp_457fragment",
+   "scp_458frgament",
+   "scp_472fragment",
+   "scp_500fragment",
+   "scp_50_ae_jfragment",
+   "scp_512fragment",
+   "scp_513fragment",
+   "scp_524fragment",
+   "scp_529fragment",
+   "scp_538fragment"
+  ],
+  "text": "A crafting component named after an SCP. Craft it by surrounding an SCP-148 Telekill ingot with items tied to that SCP; it is the key piece used to obtain that SCP's item or protocol."
+ },
+ {
+  "items": [
+   "scp_073spawn",
+   "scp_076spawn",
+   "scp_079spawn",
+   "scp_080spawn",
+   "scp_087spawn",
+   "scp_093spawn",
+   "scp_096spawn",
+   "scp_098spawn",
+   "scp_1000spawn",
+   "scp_100spawn",
+   "scp_1025spawn",
+   "scp_1032frspawn",
+   "scp_1048spawn",
+   "scp_106spawn",
+   "scp_109spawn",
+   "scp_111spawn",
+   "scp_122spawn",
+   "scp_124spawn",
+   "scp_127spawn",
+   "scp_131spawn",
+   "scp_1437spawn",
+   "scp_143spawner",
+   "scp_1440spawn",
+   "scp_148spawn",
+   "scp_1499spawn",
+   "scp_1507spawn",
+   "scp_151spawn",
+   "scp_1728spawn",
+   "scp_173spawner",
+   "scp_178spawn",
+   "scp_179spawn",
+   "scp_195spawn",
+   "scp_207spawn",
+   "scp_217spawn",
+   "scp_2317spawn",
+   "scp_250spawn",
+   "scp_2521spawn",
+   "scp_261spawn",
+   "scp_268spawn",
+   "scp_273spawn",
+   "scp_280spawn",
+   "scp_287spawn",
+   "scp_294spawn",
+   "scp_310spawn",
+   "scp_330spawn",
+   "scp_346spawn",
+   "scp_354spawn",
+   "scp_3668spawn",
+   "scp_372spawn",
+   "scp_409spawn",
+   "scp_420jspawn",
+   "scp_426spawn",
+   "scp_427spawn",
+   "scp_457spawn",
+   "scp_458spawn",
+   "scp_472spawn",
+   "scp_500spawn",
+   "scp_50_ae_jspawn",
+   "scp_512spawn",
+   "scp_513spawn",
+   "scp_524spawn",
+   "scp_529spawn"
+  ],
+  "text": "Containment Protocol for an SCP. Use it on the ground to generate that SCP's containment structure, which holds the SCP object or creature. Each protocol has a structure size listed in its tooltip."
+ },
+ {
+  "items": [
+   "scp_330candy_1",
+   "scp_330candy_2",
+   "scp_330candy_3",
+   "scp_330candy_4",
+   "scp_330candy_5",
+   "scp_330candy_6"
+  ],
+  "text": "Colored candies from SCP-330, Take Only Two. Eat one to get a short-lived effect; taking too many is harmful."
+ },
+ {
+  "items": [
+   "scp_148_gear_armor_boots",
+   "scp_148_gear_armor_chestplate",
+   "scp_148_gear_armor_helmet",
+   "scp_148_gear_armor_leggings"
+  ],
+  "text": "Telekill armor set crafted from SCP-148 Telekill ingots: helmet, chestplate, leggings and boots."
+ },
+ {
+  "items": [
+   "scp_076_coffin"
+  ],
+  "text": "Coffin of SCP-076 (Able), a Keter-class entity. Place it as a block in an SCP-076 containment site."
+ },
+ {
+  "items": [
+   "scp_076_sword"
+  ],
+  "text": "SCP-076's sword, a powerful melee weapon obtained from the SCP-076 containment structure."
+ },
+ {
+  "items": [
+   "scp_079"
+  ],
+  "text": "SCP-079, the Old AI. Place it as a block; it is an old computer intelligence found in its containment structure."
+ },
+ {
+  "items": [
+   "scp_0791"
+  ],
+  "text": "Variant block of SCP-079, the Old AI, used in its containment structure."
+ },
+ {
+  "items": [
+   "scp_0792"
+  ],
+  "text": "Variant block of SCP-079, the Old AI, used in its containment structure."
+ },
+ {
+  "items": [
+   "scp_087_floor"
+  ],
+  "text": "Floor block from SCP-087, the Stairwell. Used to build the endless dark staircase structure."
+ },
+ {
+  "items": [
+   "scp_087_stairs"
+  ],
+  "text": "Stairs block from SCP-087, the Stairwell, used to build its deep, dark stairway."
+ },
+ {
+  "items": [
+   "scp_093"
+  ],
+  "text": "SCP-093, the Red Sea Object (Euclid). A disc-shaped object that leads to another dimension, entered from its containment structure."
+ },
+ {
+  "items": [
+   "scp_1023_arc"
+  ],
+  "text": "SCP-1023-ARC, a broken Telekill sword. It can be repaired using Telekill Alloy (SCP-148)."
+ },
+ {
+  "items": [
+   "scp_1025"
+  ],
+  "text": "SCP-1025, the Encyclopedia of Common Diseases. Right-click to read it; reading it can afflict you with the diseases it describes."
+ },
+ {
+  "items": [
+   "scp_1032"
+  ],
+  "text": "SCP-1032-RU, the Revengeful Apple. A food item with strange effects, obtained from its containment structure."
+ },
+ {
+  "items": [
+   "scp_106_corrosion"
+  ],
+  "text": "Corrosion block left behind by SCP-106, the Old Man. Part of its decaying containment area."
+ },
+ {
+  "items": [
+   "scp_109"
+  ],
+  "text": "SCP-109, the Infinite Canteen. A canteen that supplies endless water; right-click to drink."
+ },
+ {
+  "items": [
+   "scp_111egg"
+  ],
+  "text": "SCP-111 Egg, laid by the Dragon Snail (SCP-111). Obtained from its containment structure."
+ },
+ {
+  "items": [
+   "scp_122"
+  ],
+  "text": "SCP-122, No More Monsters. A block that, when active, keeps hostile monsters away from its area."
+ },
+ {
+  "items": [
+   "scp_122off"
+  ],
+  "text": "SCP-122 in its switched-off state. Place or interact with it to toggle the No More Monsters effect."
+ },
+ {
+  "items": [
+   "scp_124"
+  ],
+  "text": "SCP-124, Fertile Soil. A special soil block that speeds up plant growth."
+ },
+ {
+  "items": [
+   "scp_127"
+  ],
+  "text": "SCP-127, the Living Gun. A ranged weapon that fires and reloads on its own; obtained from its containment structure."
+ },
+ {
+  "items": [
+   "scp_1437_void"
+  ],
+  "text": "Void block of SCP-1437, A Hole To Another Place. Part of its very deep containment structure."
+ },
+ {
+  "items": [
+   "scp_143_leaves"
+  ],
+  "text": "Leaves of the SCP-143 Bladewood tree, a tree with blade-like foliage found in its containment structure."
+ },
+ {
+  "items": [
+   "scp_143_log"
+  ],
+  "text": "Log of the SCP-143 Bladewood tree. Can be crafted into Bladewood planks."
+ },
+ {
+  "items": [
+   "scp_143_planks"
+  ],
+  "text": "Bladewood planks made from SCP-143 logs, used as a building block and crafting material."
+ },
+ {
+  "items": [
+   "scp_143_sapling"
+  ],
+  "text": "Sapling that grows an SCP-143 Bladewood tree when planted."
+ },
+ {
+  "items": [
+   "scp_143_slab"
+  ],
+  "text": "Bladewood slab, a half-height building block crafted from Bladewood planks."
+ },
+ {
+  "items": [
+   "scp_143_stairs"
+  ],
+  "text": "Bladewood stairs, crafted from Bladewood planks."
+ },
+ {
+  "items": [
+   "scp_143_tools_axe"
+  ],
+  "text": "Bladewood Axe. Bladewood tool for chopping wood."
+ },
+ {
+  "items": [
+   "scp_143_tools_hoe"
+  ],
+  "text": "Bladewood Hoe. Bladewood tool for tilling soil."
+ },
+ {
+  "items": [
+   "scp_143_tools_pickaxe"
+  ],
+  "text": "Bladewood Pickaxe. Bladewood tool for mining."
+ },
+ {
+  "items": [
+   "scp_143_tools_shovel"
+  ],
+  "text": "Bladewood Shovel. Bladewood tool for digging."
+ },
+ {
+  "items": [
+   "scp_143_tools_sword"
+  ],
+  "text": "Bladewood Sword. A melee weapon crafted from Bladewood."
+ },
+ {
+  "items": [
+   "scp_148_ingot"
+  ],
+  "text": "SCP-148, Telekill Alloy ingot. An anomalous material smelted from Raw Telekill; it is the key to obtaining other SCPs and crafts Telekill armor."
+ },
+ {
+  "items": [
+   "scp_148_raw"
+  ],
+  "text": "Raw Telekill, the unrefined Telekill Alloy. Smelt it in a furnace to get a Telekill ingot (SCP-148)."
+ },
+ {
+  "items": [
+   "scp_1499_helmet"
+  ],
+  "text": "SCP-1499, the Gas Mask. Wear it on your head; it grants access to the SCP-1499-1 dimension."
+ },
+ {
+  "items": [
+   "scp_151"
+  ],
+  "text": "SCP-151, the Painting (Euclid). A cursed painting block found in its containment structure."
+ },
+ {
+  "items": [
+   "scp_1728_knife"
+  ],
+  "text": "SCP-1728 Knife, the knife of the Buttery Decapitated Highwayman. A melee weapon."
+ },
+ {
+  "items": [
+   "scp_178glasses_helmet"
+  ],
+  "text": "SCP-178, the 3D Glasses. Wear them on your head to see SCP-178-1 entities that are otherwise invisible."
+ },
+ {
+  "items": [
+   "scp_195"
+  ],
+  "text": "SCP-195, Medicinal Whiskey. A drinkable item with unusual effects; right-click to drink."
+ },
+ {
+  "items": [
+   "scp_207"
+  ],
+  "text": "SCP-207, a Bottle of Coca-Cola. Right-click to drink; it gives temporary effects with harmful side effects."
+ },
+ {
+  "items": [
+   "scp_217"
+  ],
+  "text": "SCP-217 Sample, a piece of the Clockwork Virus (Keter). Handle with care; it can infect."
+ },
+ {
+  "items": [
+   "scp_2317_door_1"
+  ],
+  "text": "SCP-2317 Door, a door block that leads to the Devourer of Worlds' containment area."
+ },
+ {
+  "items": [
+   "scp_2521_description"
+  ],
+  "text": "SCP-2521 Description, an item or block describing the anomaly of SCP-2521."
+ },
+ {
+  "items": [
+   "scp_261"
+  ],
+  "text": "SCP-261, the Pan-Dimensional Vending Machine. Place it and interact to buy items."
+ },
+ {
+  "items": [
+   "scp_268_helmet"
+  ],
+  "text": "SCP-268, the Cap of Neglect. Wear it on your head to become unnoticed by nearby creatures."
+ },
+ {
+  "items": [
+   "scp_273_pillar"
+  ],
+  "text": "Pillar block used in SCP-273's (Human Phoenix) containment structure."
+ },
+ {
+  "items": [
+   "scp_287"
+  ],
+  "text": "SCP-287, Clark's Third Favorite Sword. A melee weapon obtained from its containment structure."
+ },
+ {
+  "items": [
+   "scp_294"
+  ],
+  "text": "SCP-294, the Coffee Machine. Place it and interact to select and receive a drink."
+ },
+ {
+  "items": [
+   "scp_310"
+  ],
+  "text": "SCP-310, the Eternal Flame. A flame block that never goes out."
+ },
+ {
+  "items": [
+   "scp_310_fire"
+  ],
+  "text": "Fire created by SCP-310, the Eternal Flame. It burns permanently."
+ },
+ {
+  "items": [
+   "scp_330"
+  ],
+  "text": "SCP-330, Take Only Two. A bowl of candy; right-click to take a piece, but taking more than two is dangerous."
+ },
+ {
+  "items": [
+   "scp_354_bucket"
+  ],
+  "text": "SCP-354 Bucket, used to scoop up liquid from SCP-354, the Red Pool."
+ },
+ {
+  "items": [
+   "scp_3668"
+  ],
+  "text": "SCP-3668, Provenance (Safe). An anomalous object obtained from its containment structure."
+ },
+ {
+  "items": [
+   "scp_3668_0"
+  ],
+  "text": "SCP-3668-0, a component of the SCP-3668 anomaly."
+ },
+ {
+  "items": [
+   "scp_409"
+  ],
+  "text": "SCP-409, the Contagious Crystal (Keter). A crystal that spreads and turns things into more crystal."
+ },
+ {
+  "items": [
+   "scp_409crystal"
+  ],
+  "text": "SCP-409 Crystal, a crystal block spawned by SCP-409 that spreads its contagious crystallization."
+ },
+ {
+  "items": [
+   "scp_420_j"
+  ],
+  "text": "SCP-420-J, an item consumed for temporary effects. Obtained from its containment structure."
+ },
+ {
+  "items": [
+   "scp_426"
+  ],
+  "text": "SCP-426, I am a Toaster. An item that talks about itself in first person; obtained from its containment structure."
+ },
+ {
+  "items": [
+   "scp_427"
+  ],
+  "text": "SCP-427, the Lovecraftian Locket. Use it to gain healing at the cost of a slow transformation; obtained from its containment structure."
+ },
+ {
+  "items": [
+   "scp_458"
+  ],
+  "text": "Pizza Slice from SCP-458, the Never-Ending Pizza Box. Eat it to restore hunger."
+ },
+ {
+  "items": [
+   "scp_458_box"
+  ],
+  "text": "SCP-458, the Never-Ending Pizza Box. Open it to get Pizza Slices again and again."
+ },
+ {
+  "items": [
+   "scp_500"
+  ],
+  "text": "SCP-500, Panacea. Right-click to eat a pill that cures diseases and negative effects."
+ },
+ {
+  "items": [
+   "scp_50_aej"
+  ],
+  "text": "SCP-50-AE-J, the Patriotic Deagle. A powerful ranged weapon obtained from its containment structure."
+ },
+ {
+  "items": [
+   "scp_512"
+  ],
+  "text": "SCP-512, the Gravity Nullifying Umbrella. Hold it to slow your fall."
+ },
+ {
+  "items": [
+   "scp_5121"
+  ],
+  "text": "SCP-512 variant, the Gravity Nullifying Umbrella. Hold it to slow your fall."
+ },
+ {
+  "items": [
+   "scp_513"
+  ],
+  "text": "SCP-513, the Cow Bell. Ring it to attract SCP-513-1; ringing it is dangerous."
+ }
+]

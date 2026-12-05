@@ -1,0 +1,377 @@
+[
+ {
+  "items": [
+   "cozy_home:acacia_bench",
+   "cozy_home:bamboo_bench",
+   "cozy_home:birch_bench",
+   "cozy_home:cherry_bench",
+   "cozy_home:crimson_bench",
+   "cozy_home:dark_oak_bench",
+   "cozy_home:jungle_bench",
+   "cozy_home:mangrove_bench",
+   "cozy_home:oak_bench",
+   "cozy_home:quartz_bench",
+   "cozy_home:spruce_bench",
+   "cozy_home:warped_bench"
+  ],
+  "text": "Decorative bench seat for outdoor or indoor use in many wood types; right-click to sit on it."
+ },
+ {
+  "items": [
+   "cozy_home:acacia_chair",
+   "cozy_home:bamboo_chair",
+   "cozy_home:birch_chair",
+   "cozy_home:cherry_chair",
+   "cozy_home:crimson_chair",
+   "cozy_home:dark_oak_chair",
+   "cozy_home:jungle_chair",
+   "cozy_home:mangrove_chair",
+   "cozy_home:oak_chair",
+   "cozy_home:quartz_chair",
+   "cozy_home:spruce_chair",
+   "cozy_home:warped_chair"
+  ],
+  "text": "Decorative chair in many wood and material types; right-click to sit on it."
+ },
+ {
+  "items": [
+   "cozy_home:acacia_counter",
+   "cozy_home:bamboo_counter",
+   "cozy_home:birch_counter",
+   "cozy_home:cherry_counter",
+   "cozy_home:crimson_counter",
+   "cozy_home:dark_oak_counter",
+   "cozy_home:jungle_counter",
+   "cozy_home:mangrove_counter",
+   "cozy_home:oak_counter",
+   "cozy_home:quartz_counter",
+   "cozy_home:spruce_counter",
+   "cozy_home:warped_counter"
+  ],
+  "text": "Kitchen counter block in many wood types that connects with neighbouring counters."
+ },
+ {
+  "items": [
+   "cozy_home:acacia_desk",
+   "cozy_home:birch_desk",
+   "cozy_home:cherry_desk",
+   "cozy_home:crimson_desk",
+   "cozy_home:dark_oak_desk",
+   "cozy_home:jungle_desk",
+   "cozy_home:mangrove_desk",
+   "cozy_home:oak_desk",
+   "cozy_home:quartz_desk",
+   "cozy_home:spruce_desk",
+   "cozy_home:warped_desk"
+  ],
+  "text": "Decorative desk in many wood types that connects with neighbouring desks for an office or study."
+ },
+ {
+  "items": [
+   "cozy_home:acacia_drawer",
+   "cozy_home:birch_drawer",
+   "cozy_home:cherry_drawer",
+   "cozy_home:crimson_drawer",
+   "cozy_home:dark_oak_drawer",
+   "cozy_home:jungle_drawer",
+   "cozy_home:mangrove_drawer",
+   "cozy_home:oak_drawer",
+   "cozy_home:quartz_drawer",
+   "cozy_home:spruce_drawer",
+   "cozy_home:warped_drawer"
+  ],
+  "text": "Decorative drawer cabinet in many wood types, used as a furniture piece."
+ },
+ {
+  "items": [
+   "cozy_home:acacia_grandfather_clock",
+   "cozy_home:bamboo_grandfather_clock",
+   "cozy_home:birch_grandfather_clock",
+   "cozy_home:cherry_grandfather_clock",
+   "cozy_home:crimson_grandfather_clock",
+   "cozy_home:dark_oak_grandfather_clock",
+   "cozy_home:jungle_grandfather_clock",
+   "cozy_home:mangrove_grandfather_clock",
+   "cozy_home:oak_grandfather_clock",
+   "cozy_home:quartz_grandfather_clock",
+   "cozy_home:spruce_grandfather_clock",
+   "cozy_home:warped_grandfather_clock"
+  ],
+  "text": "Tall decorative grandfather clock in many wood types that shows the time of day."
+ },
+ {
+  "items": [
+   "cozy_home:acacia_mirror",
+   "cozy_home:bamboo_mirror",
+   "cozy_home:birch_mirror",
+   "cozy_home:cherry_mirror",
+   "cozy_home:crimson_mirror",
+   "cozy_home:dark_oak_mirror",
+   "cozy_home:jungle_mirror",
+   "cozy_home:mangrove_mirror",
+   "cozy_home:oak_mirror",
+   "cozy_home:quartz_mirror",
+   "cozy_home:spruce_mirror",
+   "cozy_home:warped_mirror"
+  ],
+  "text": "Decorative wall mirror in many wood types."
+ },
+ {
+  "items": [
+   "cozy_home:acacia_mirror_stand",
+   "cozy_home:bamboo_mirror_stand",
+   "cozy_home:birch_mirror_stand",
+   "cozy_home:cherry_mirror_stand",
+   "cozy_home:crimson_mirror_stand",
+   "cozy_home:dark_oak_mirror_stand",
+   "cozy_home:jungle_mirror_stand",
+   "cozy_home:mangrove_mirror_stand",
+   "cozy_home:oak_mirror_stand",
+   "cozy_home:quartz_mirror_stand",
+   "cozy_home:spruce_mirror_stand",
+   "cozy_home:warped_mirror_stand"
+  ],
+  "text": "Decorative standing mirror in many wood types."
+ },
+ {
+  "items": [
+   "cozy_home:acacia_plank",
+   "cozy_home:bamboo_plank",
+   "cozy_home:birch_plank",
+   "cozy_home:cherry_plank",
+   "cozy_home:crimson_plank",
+   "cozy_home:dark_oak_plank",
+   "cozy_home:jungle_plank",
+   "cozy_home:mangrove_plank",
+   "cozy_home:oak_plank",
+   "cozy_home:spruce_plank",
+   "cozy_home:warped_plank"
+  ],
+  "text": "Decorative plank block variants in many wood types, for building and furniture crafting."
+ },
+ {
+  "items": [
+   "cozy_home:acacia_sink_counter",
+   "cozy_home:bamboo_sink_counter",
+   "cozy_home:birch_sink_counter",
+   "cozy_home:cherry_sink_counter",
+   "cozy_home:crimson_sink_counter",
+   "cozy_home:dark_oak_sink_counter",
+   "cozy_home:jungle_sink_counter",
+   "cozy_home:mangrove_sink_counter",
+   "cozy_home:oak_sink_counter",
+   "cozy_home:quartz_sink_counter",
+   "cozy_home:spruce_sink_counter",
+   "cozy_home:warped_sink_counter"
+  ],
+  "text": "Kitchen counter with a built-in sink in many wood types."
+ },
+ {
+  "items": [
+   "cozy_home:acacia_storage_counter",
+   "cozy_home:bamboo_storage_counter",
+   "cozy_home:birch_storage_counter",
+   "cozy_home:cherry_storage_counter",
+   "cozy_home:crimson_storage_counter",
+   "cozy_home:dark_oak_storage_counter",
+   "cozy_home:jungle_storage_counter",
+   "cozy_home:mangrove_storage_counter",
+   "cozy_home:oak_storage_counter",
+   "cozy_home:quartz_storage_counter",
+   "cozy_home:spruce_storage_counter",
+   "cozy_home:warped_storage_counter"
+  ],
+  "text": "Kitchen counter with storage in many wood types; right-click to open and store items."
+ },
+ {
+  "items": [
+   "cozy_home:acacia_table",
+   "cozy_home:bamboo_table",
+   "cozy_home:birch_table",
+   "cozy_home:cherry_table",
+   "cozy_home:crimson_table",
+   "cozy_home:dark_oak_table",
+   "cozy_home:jungle_table",
+   "cozy_home:mangrove_table",
+   "cozy_home:oak_table",
+   "cozy_home:spruce_table",
+   "cozy_home:warped_table"
+  ],
+  "text": "Decorative table in many wood types that connects with neighbouring tables."
+ },
+ {
+  "items": [
+   "cozy_home:acacia_wall_clock",
+   "cozy_home:bamboo_wall_clock",
+   "cozy_home:birch_wall_clock",
+   "cozy_home:cherry_wall_clock",
+   "cozy_home:crimson_wall_clock",
+   "cozy_home:dark_oak_wall_clock",
+   "cozy_home:jungle_wall_clock",
+   "cozy_home:mangrove_wall_clock",
+   "cozy_home:oak_wall_clock",
+   "cozy_home:quartz_wall_clock",
+   "cozy_home:spruce_wall_clock",
+   "cozy_home:warped_wall_clock"
+  ],
+  "text": "Decorative wall clock in many wood types that shows the time of day."
+ },
+ {
+  "items": [
+   "cozy_home:black_lamp",
+   "cozy_home:blue_lamp",
+   "cozy_home:brown_lamp",
+   "cozy_home:cyan_lamp",
+   "cozy_home:gray_lamp",
+   "cozy_home:green_lamp",
+   "cozy_home:light_blue_lamp",
+   "cozy_home:light_gray_lamp",
+   "cozy_home:lime_lamp",
+   "cozy_home:magenta_lamp",
+   "cozy_home:orange_lamp",
+   "cozy_home:pink_lamp",
+   "cozy_home:purple_lamp",
+   "cozy_home:red_lamp",
+   "cozy_home:white_lamp",
+   "cozy_home:yellow_lamp"
+  ],
+  "text": "Decorative lamp in every dye colour. Place it on a surface for cozy room decoration."
+ },
+ {
+  "items": [
+   "cozy_home:black_tent",
+   "cozy_home:blue_tent",
+   "cozy_home:brown_tent",
+   "cozy_home:cyan_tent",
+   "cozy_home:gray_tent",
+   "cozy_home:green_tent",
+   "cozy_home:light_blue_tent",
+   "cozy_home:light_gray_tent",
+   "cozy_home:lime_tent",
+   "cozy_home:magenta_tent",
+   "cozy_home:orange_tent",
+   "cozy_home:pink_tent",
+   "cozy_home:purple_tent",
+   "cozy_home:red_tent",
+   "cozy_home:white_tent",
+   "cozy_home:yellow_tent"
+  ],
+  "text": "Decorative tent in every dye colour for camping scenes and outdoor decoration."
+ },
+ {
+  "items": [
+   "cozy_home:chimney_brick",
+   "cozy_home:chimney_cobblestone",
+   "cozy_home:chimney_netherbrick",
+   "cozy_home:chimney_stonebrick"
+  ],
+  "text": "Decorative chimney block in several materials, placed on a roof above a fireplace for a finished look."
+ },
+ {
+  "items": [
+   "cozy_home:couch_oak_white",
+   "cozy_home:couch_oak_white_left",
+   "cozy_home:couch_oak_white_middle",
+   "cozy_home:couch_oak_white_right"
+  ],
+  "text": "Oak couch with white cushions. Left, middle and right pieces connect into longer couches; right-click to sit."
+ },
+ {
+  "items": [
+   "cozy_home:fireplace_spruce",
+   "cozy_home:fireplace_spruce_bottom_left",
+   "cozy_home:fireplace_spruce_bottom_middle",
+   "cozy_home:fireplace_spruce_bottom_right",
+   "cozy_home:fireplace_spruce_horizontal_left",
+   "cozy_home:fireplace_spruce_horizontal_middle",
+   "cozy_home:fireplace_spruce_horizontal_right",
+   "cozy_home:fireplace_spruce_middle_left",
+   "cozy_home:fireplace_spruce_middle_right",
+   "cozy_home:fireplace_spruce_top_left",
+   "cozy_home:fireplace_spruce_top_middle",
+   "cozy_home:fireplace_spruce_top_right",
+   "cozy_home:fireplace_spruce_vertical_bottom",
+   "cozy_home:fireplace_spruce_vertical_middle",
+   "cozy_home:fireplace_spruce_vertical_top"
+  ],
+  "text": "Spruce fireplace made of modular corner, edge and middle pieces that fit together into a large fireplace. Right-click to sit by it."
+ },
+ {
+  "items": [
+   "cozy_home:oak_fireplace"
+  ],
+  "text": "Oak fireplace block that gives a cozy hearth for living rooms."
+ },
+ {
+  "items": [
+   "cozy_home:large_acacia_stump",
+   "cozy_home:large_birch_stump",
+   "cozy_home:large_cherry_stump",
+   "cozy_home:large_crimson_fungus",
+   "cozy_home:large_dark_oak_stump",
+   "cozy_home:large_jungle_stump",
+   "cozy_home:large_mangrove_stump",
+   "cozy_home:large_oak_stump",
+   "cozy_home:large_spruce_stump",
+   "cozy_home:large_warped_fungus"
+  ],
+  "text": "Large decorative stump or fungus table in different wood and fungus types, used as a rustic table."
+ },
+ {
+  "items": [
+   "cozy_home:plank_azalea_0",
+   "cozy_home:plank_azalea_1",
+   "cozy_home:plank_azalea_2",
+   "cozy_home:plank_azalea_3",
+   "cozy_home:plank_coconut_0",
+   "cozy_home:plank_coconut_1",
+   "cozy_home:plank_coconut_2",
+   "cozy_home:plank_coconut_3",
+   "cozy_home:plank_walnut_0",
+   "cozy_home:plank_walnut_1",
+   "cozy_home:plank_walnut_2",
+   "cozy_home:plank_walnut_3"
+  ],
+  "text": "Decorative plank blocks in azalea, coconut and walnut wood, for building and furniture crafting."
+ },
+ {
+  "items": [
+   "cozy_home:sofa_black",
+   "cozy_home:sofa_blue",
+   "cozy_home:sofa_brown",
+   "cozy_home:sofa_cyan",
+   "cozy_home:sofa_gray",
+   "cozy_home:sofa_green",
+   "cozy_home:sofa_light_blue",
+   "cozy_home:sofa_light_gray",
+   "cozy_home:sofa_lime",
+   "cozy_home:sofa_magenta",
+   "cozy_home:sofa_orange",
+   "cozy_home:sofa_pink",
+   "cozy_home:sofa_purple",
+   "cozy_home:sofa_quartz",
+   "cozy_home:sofa_red",
+   "cozy_home:sofa_white",
+   "cozy_home:sofa_yellow"
+  ],
+  "text": "Comfortable sofa in many colours; right-click to sit on it. Sofas connect with neighbours."
+ },
+ {
+  "items": [
+   "cozy_home:stump_chair"
+  ],
+  "text": "Rustic stump used as a seat; right-click to sit on it."
+ },
+ {
+  "items": [
+   "cozy_home:telescope"
+  ],
+  "text": "Decorative telescope furniture block that can be placed in a room or on a balcony."
+ },
+ {
+  "items": [
+   "cozy_home:andesite_brick"
+  ],
+  "text": "Andesite brick material from Cozy Home, used for decorative building."
+ }
+]

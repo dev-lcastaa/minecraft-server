@@ -1,0 +1,104 @@
+[
+ {
+  "items": [
+   "armoroftheages:armoroftheages"
+  ],
+  "text": "Creative tab icon for the Armor of the Ages mod, which adds historical armor sets from many cultures."
+ },
+ {
+  "items": [
+   "armoroftheages:anubis_armor_head",
+   "armoroftheages:anubis_armor_chest",
+   "armoroftheages:anubis_armor_legs",
+   "armoroftheages:anubis_armor_feet"
+  ],
+  "text": "Egyptian-themed Anubis armor set. Crafted and worn like other armor; the full set offers solid protection with a jackal-god look."
+ },
+ {
+  "items": [
+   "armoroftheages:pharaoh_armor_head",
+   "armoroftheages:pharaoh_armor_chest",
+   "armoroftheages:pharaoh_armor_legs",
+   "armoroftheages:pharaoh_armor_feet"
+  ],
+  "text": "Egyptian Pharaoh armor set with a golden royal look. Crafted and worn like other armor pieces."
+ },
+ {
+  "items": [
+   "armoroftheages:centurion_armor_head",
+   "armoroftheages:centurion_armor_chest",
+   "armoroftheages:centurion_armor_legs",
+   "armoroftheages:centurion_armor_feet"
+  ],
+  "text": "Roman Centurion armor set with a crested helmet. Crafted and worn like other armor pieces."
+ },
+ {
+  "items": [
+   "armoroftheages:exalted_aurum_armor_head",
+   "armoroftheages:exalted_aurum_armor_chest",
+   "armoroftheages:exalted_aurum_armor_legs",
+   "armoroftheages:exalted_aurum_armor_feet"
+  ],
+  "text": "Ornate golden Exalted Aurum armor set, inspired by Roman parade armor. Crafted and worn like other armor pieces."
+ },
+ {
+  "items": [
+   "armoroftheages:holy_armor_head",
+   "armoroftheages:holy_armor_chest",
+   "armoroftheages:holy_armor_legs",
+   "armoroftheages:holy_armor_feet"
+  ],
+  "text": "Crusader-style Holy armor set with a knightly look. Crafted and worn like other armor pieces."
+ },
+ {
+  "items": [
+   "armoroftheages:iron_plate_armor_head",
+   "armoroftheages:iron_plate_armor_chest",
+   "armoroftheages:iron_plate_armor_legs",
+   "armoroftheages:iron_plate_armor_feet"
+  ],
+  "text": "Heavy medieval Iron Plate armor set. Crafted and worn like other armor pieces."
+ },
+ {
+  "items": [
+   "armoroftheages:japanese_light_armor_head",
+   "armoroftheages:japanese_light_armor_chest",
+   "armoroftheages:japanese_light_armor_legs",
+   "armoroftheages:japanese_light_armor_feet"
+  ],
+  "text": "Light Japanese armor set in the style of an ashigaru foot soldier. Crafted and worn like other armor pieces."
+ },
+ {
+  "items": [
+   "armoroftheages:o_yoroi_armor_head",
+   "armoroftheages:o_yoroi_armor_chest",
+   "armoroftheages:o_yoroi_armor_legs",
+   "armoroftheages:o_yoroi_armor_feet"
+  ],
+  "text": "O-yoroi armor set, the heavy samurai armor of feudal Japan. Crafted and worn like other armor pieces."
+ },
+ {
+  "items": [
+   "armoroftheages:raijin_armor_head",
+   "armoroftheages:raijin_armor_chest",
+   "armoroftheages:raijin_armor_legs",
+   "armoroftheages:raijin_armor_feet"
+  ],
+  "text": "Raijin armor set themed on the Japanese thunder god. Crafted and worn like other armor pieces."
+ },
+ {
+  "items": [
+   "armoroftheages:quetzalcoatl_armor_head",
+   "armoroftheages:quetzalcoatl_armor_chest",
+   "armoroftheages:quetzalcoatl_armor_legs",
+   "armoroftheages:quetzalcoatl_armor_feet"
+  ],
+  "text": "Aztec-inspired Quetzalcoatl armor set, themed on the feathered serpent god. Crafted and worn like other armor pieces."
+ },
+ {
+  "items": [
+   "armoroftheages:bamboo_hat"
+  ],
+  "text": "A woven bamboo hat worn on the head as a decorative helmet."
+ }
+]

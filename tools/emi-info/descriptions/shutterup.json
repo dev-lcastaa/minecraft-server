@@ -1,0 +1,6 @@
+[
+{"items": ["acacia_shutter", "bamboo_shutter", "birch_shutter", "cherry_shutter", "crimson_shutter", "dark_oak_shutter", "jungle_shutter", "mangrove_shutter", "oak_shutter", "spruce_shutter", "warped_shutter"], "text": "Decorative window shutters in each vanilla wood type. Place them beside windows and right-click to open or close them; they can also be powered by redstone."},
+{"items": ["iron_shutter"], "text": "An iron window shutter. Place it beside a window; it opens and closes with redstone power or a right-click."},
+{"items": ["copper_shutter", "exposed_copper_shutter", "weathered_copper_shutter", "oxidized_copper_shutter"], "text": "Copper window shutters that oxidize over time like other copper blocks. Open and close them by right-click or redstone."},
+{"items": ["waxed_copper_shutter", "waxed_exposed_copper_shutter", "waxed_weathered_copper_shutter", "waxed_oxidized_copper_shutter"], "text": "Waxed copper shutters that keep their current oxidation stage. Made by combining a copper shutter with honeycomb."}
+]

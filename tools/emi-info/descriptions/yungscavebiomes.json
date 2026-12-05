@@ -1,0 +1,17 @@
+[
+{"items":["ancient_armor_trim_smithing_template"],"text":"Smithing template for the Ancient armor trim. Found in cave-biome structures; use it in a smithing table to add the trim to armor."},
+{"items":["ancient_sand","suspicious_ancient_sand"],"text":"Ancient sand from ancient desert caves. Suspicious ancient sand can be brushed to uncover buried loot."},
+{"items":["ancient_sandstone","brittle_ancient_sandstone","layered_ancient_sandstone","chiseled_ancient_sandstone","cut_ancient_sandstone","smooth_ancient_sandstone"],"text":"Ancient sandstone building blocks from ancient desert caves, in raw, chiseled, cut and smooth forms. Brittle and layered types are natural cave blocks."},
+{"items":["ancient_sandstone_slab","cut_ancient_sandstone_slab","smooth_ancient_sandstone_slab"],"text":"Decorative slabs in ancient sandstone styles."},
+{"items":["ancient_sandstone_stairs","smooth_ancient_sandstone_stairs"],"text":"Decorative stairs in ancient sandstone styles."},
+{"items":["ancient_sandstone_wall"],"text":"Decorative wall made of ancient sandstone."},
+{"items":["brittle_red_sandstone","brittle_sandstone","layered_red_sandstone","layered_sandstone"],"text":"Natural sandstone variants found in desert caves. Brittle types crumble easily; layered types are striped sandstone."},
+{"items":["clock_pottery_sherd","hourglass_pottery_sherd"],"text":"Pottery sherds found by brushing suspicious ancient sand in desert caves. Use on a decorated pot to show the pattern."},
+{"items":["ice_cube_spawn_egg"],"text":"Spawns an Ice Cube, a mob found in frozen caves."},
+{"items":["sand_snapper_spawn_egg"],"text":"Spawns a Sand Snapper, a mob of the desert caves."},
+{"items":["frost_lily"],"text":"A frost lily, a plant found in icy caves."},
+{"items":["ice_sheet","rare_ice"],"text":"Ice variants from frozen caves: ice sheets are thin layers and rare ice is a special ice block."},
+{"items":["icicle"],"text":"An icicle that grows from cave ceilings in frozen caves, similar to dripstone."},
+{"items":["marble","travertine"],"text":"Natural stone types found in cave biomes, usable for building."},
+{"items":["prickly_peach","prickly_peach_cactus","prickly_vines"],"text":"Desert cave plants: prickly peach is an edible fruit that grows on prickly peach cactus, and prickly vines hang in caves."}
+]

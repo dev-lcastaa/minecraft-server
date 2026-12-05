@@ -1,0 +1,156 @@
+[
+ {
+  "items": [
+   "miners_delight:arthropod",
+   "miners_delight:spider_leg",
+   "miners_delight:cooked_arthropod",
+   "miners_delight:baked_spider_leg"
+  ],
+  "text": "Cave critter meats from Miner's Delight: raw arthropod and spider leg are dropped by cave creatures, and cooking them gives a safer, better food."
+ },
+ {
+  "items": [
+   "miners_delight:squid",
+   "miners_delight:glow_squid",
+   "miners_delight:baked_squid",
+   "miners_delight:tentacles",
+   "miners_delight:baked_tentacles",
+   "miners_delight:tentacles_on_a_stick"
+  ],
+  "text": "Squid ingredients and dishes: squid and glow squid meat, tentacles, and the baked or skewered cooked forms. Eaten as food or used in recipes."
+ },
+ {
+  "items": [
+   "miners_delight:bat_wing",
+   "miners_delight:smoked_bat_wing",
+   "miners_delight:bat_cookie",
+   "miners_delight:bat_rolls"
+  ],
+  "text": "Bat wing is dropped by bats; it can be smoked or used in recipes such as bat cookies and bat rolls."
+ },
+ {
+  "items": [
+   "miners_delight:bat_soup",
+   "miners_delight:bat_soup_cup",
+   "miners_delight:cave_soup",
+   "miners_delight:cave_soup_cup",
+   "miners_delight:insect_stew",
+   "miners_delight:insect_stew_cup",
+   "miners_delight:rock_soup_cup",
+   "miners_delight:spicy_hoglin_stew_cup",
+   "miners_delight:strider_stew_cup",
+   "miners_delight:spicy_noodle_soup_cup"
+  ],
+  "text": "Hearty stews and soups of Miner's Delight. Cup versions are portable and drunk from a copper cup. Eating gives a good meal, often with a bonus effect."
+ },
+ {
+  "items": [
+   "miners_delight:baked_cod_stew_cup",
+   "miners_delight:beef_stew_cup",
+   "miners_delight:beetroot_soup_cup",
+   "miners_delight:bone_broth_cup",
+   "miners_delight:chicken_soup_cup",
+   "miners_delight:egg_soup_cup",
+   "miners_delight:fish_stew_cup",
+   "miners_delight:mushroom_stew_cup",
+   "miners_delight:noodle_soup_cup",
+   "miners_delight:onion_soup_cup",
+   "miners_delight:pumpkin_soup_cup",
+   "miners_delight:rabbit_stew_cup",
+   "miners_delight:vegetable_soup_cup"
+  ],
+  "text": "Cup versions of classic soups and stews, served in a copper cup so they can be carried and consumed easily. Returns the empty cup when finished."
+ },
+ {
+  "items": [
+   "miners_delight:milk_cup",
+   "miners_delight:water_cup",
+   "miners_delight:powder_snow_cup"
+  ],
+  "text": "Liquids served in a copper cup. Drink them for their usual effect, or use them as an ingredient. Returns the empty cup when finished."
+ },
+ {
+  "items": [
+   "miners_delight:copper_cup"
+  ],
+  "text": "A copper cup used as a container for soups, stews and drinks in Miner's Delight recipes."
+ },
+ {
+  "items": [
+   "miners_delight:copper_pot"
+  ],
+  "text": "A cooking pot made of copper, used to prepare soups, stews and other dishes."
+ },
+ {
+  "items": [
+   "miners_delight:baked_cave_carrot",
+   "miners_delight:cave_carrot",
+   "miners_delight:cave_carrot_crate",
+   "miners_delight:copper_carrot",
+   "miners_delight:wild_cave_carrots"
+  ],
+  "text": "Cave carrots grow wild in caves and can be eaten or cooked. Crates store a stack of them. The copper carrot is a special variant used in recipes."
+ },
+ {
+  "items": [
+   "miners_delight:bowl_of_stuffed_squid",
+   "miners_delight:stuffed_squid",
+   "miners_delight:glow_ink_pasta",
+   "miners_delight:takoyaki",
+   "miners_delight:squid_sandwich"
+  ],
+  "text": "Prepared seafood meals made with squid and ink, eaten as filling food."
+ },
+ {
+  "items": [
+   "miners_delight:cave_hamburger",
+   "miners_delight:insect_sandwich",
+   "miners_delight:insect_wrap",
+   "miners_delight:vegan_hamburger",
+   "miners_delight:vegan_wrap"
+  ],
+  "text": "Handheld meals made from cave ingredients: burgers, sandwiches and wraps, eaten as quick, filling food."
+ },
+ {
+  "items": [
+   "miners_delight:crunchy_bar",
+   "miners_delight:nutritional_bar",
+   "miners_delight:golden_nutritional_bar"
+  ],
+  "text": "Compact snack bars made for miners. The golden version is richer and gives a stronger effect."
+ },
+ {
+  "items": [
+   "miners_delight:fake_meatloaf",
+   "miners_delight:plate_of_fake_meatloaf",
+   "miners_delight:glazed_arachnid_limbs",
+   "miners_delight:plate_of_glazed_arachnid_limbs",
+   "miners_delight:pasta_with_veggieballs",
+   "miners_delight:vegan_steak_and_potatoes",
+   "miners_delight:seasoned_arthropods"
+  ],
+  "text": "Full prepared dishes, eaten as filling meals. Plate versions are served on a plate that is returned or used while eating."
+ },
+ {
+  "items": [
+   "miners_delight:vegan_patty",
+   "miners_delight:gossypium",
+   "miners_delight:moss",
+   "miners_delight:silverfish_eggs",
+   "miners_delight:weird_caviar"
+  ],
+  "text": "Odd cave-foraged ingredients and food components used in Miner's Delight recipes."
+ },
+ {
+  "items": [
+   "miners_delight:improvised_barbecue_stick"
+  ],
+  "text": "A makeshift skewer used to hold food over a heat source, used in barbecue recipes."
+ },
+ {
+  "items": [
+   "miners_delight:sticky_basket"
+  ],
+  "text": "A sticky basket for storing items, crafted with slime ingredients."
+ }
+]

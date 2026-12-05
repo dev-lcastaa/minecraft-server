@@ -1,0 +1,220 @@
+[
+ {
+  "items": [
+   "mutantmore:adaptive_crossbow",
+   "mutantmore:adaptive_crossbow_base",
+   "mutantmore:adaptive_crossbow_base_loaded_icicle",
+   "mutantmore:adaptive_crossbow_base_pulling_icicle_0",
+   "mutantmore:adaptive_crossbow_base_pulling_icicle_1",
+   "mutantmore:adaptive_crossbow_base_pulling_icicle_2",
+   "mutantmore:adaptive_crossbow_inventory",
+   "mutantmore:adaptive_crossbow_loaded_icicle",
+   "mutantmore:adaptive_crossbow_loaded_icicle_inventory",
+   "mutantmore:adaptive_crossbow_pulling_icicle_0",
+   "mutantmore:adaptive_crossbow_pulling_icicle_1",
+   "mutantmore:adaptive_crossbow_pulling_icicle_2"
+  ],
+  "text": "Adaptive crossbow, a crossbow that can fire icicle ammo from a charge. Draw it like a normal crossbow; shown in different loaded and pulling states."
+ },
+ {
+  "items": [
+   "mutantmore:black_mutant_shulker_shield",
+   "mutantmore:blue_mutant_shulker_shield",
+   "mutantmore:brown_mutant_shulker_shield",
+   "mutantmore:cyan_mutant_shulker_shield",
+   "mutantmore:gray_mutant_shulker_shield",
+   "mutantmore:green_mutant_shulker_shield",
+   "mutantmore:light_blue_mutant_shulker_shield",
+   "mutantmore:light_gray_mutant_shulker_shield",
+   "mutantmore:lime_mutant_shulker_shield",
+   "mutantmore:magenta_mutant_shulker_shield",
+   "mutantmore:mutant_shulker_shield",
+   "mutantmore:mutant_shulker_shield_blocking",
+   "mutantmore:orange_mutant_shulker_shield",
+   "mutantmore:pink_mutant_shulker_shield",
+   "mutantmore:purple_mutant_shulker_shield",
+   "mutantmore:red_mutant_shulker_shield",
+   "mutantmore:white_mutant_shulker_shield",
+   "mutantmore:yellow_mutant_shulker_shield"
+  ],
+  "text": "Shield made from a mutant shulker shell, dyeable in the 16 vanilla colours. Hold use to block incoming attacks and projectiles."
+ },
+ {
+  "items": [
+   "mutantmore:compound_z",
+   "mutantmore:compound_z_stage_0",
+   "mutantmore:compound_z_stage_1",
+   "mutantmore:compound_z_stage_2",
+   "mutantmore:compound_z_stage_3",
+   "mutantmore:compound_z_stage_4",
+   "mutantmore:compound_z_stage_5",
+   "mutantmore:compound_z_stage_6",
+   "mutantmore:compound_z_stage_7",
+   "mutantmore:compound_z_stage_8",
+   "mutantmore:incomplete_compound_z"
+  ],
+  "text": "Compound Z, the key ingredient of mutant creatures. Obtained by crafting stages that require a mutated chemical; used to build mutant spawn eggs."
+ },
+ {
+  "items": [
+   "mutantmore:desert_horn",
+   "mutantmore:desert_horn_tooting"
+  ],
+  "text": "Horn crafted from a mutant husk's vocal cords. Use it to blow a blast that stuns or damages nearby mobs."
+ },
+ {
+  "items": [
+   "mutantmore:disc_fragment_adrenaline_rush",
+   "mutantmore:disc_fragment_aegis",
+   "mutantmore:disc_fragment_forces_unknown"
+  ],
+  "text": "Fragment of a music disc. Combine fragments in crafting to build the full disc."
+ },
+ {
+  "items": [
+   "mutantmore:formula_y",
+   "mutantmore:formula_y_stage_0",
+   "mutantmore:formula_y_stage_1",
+   "mutantmore:formula_y_stage_2",
+   "mutantmore:formula_y_stage_3",
+   "mutantmore:formula_y_stage_4",
+   "mutantmore:formula_y_stage_5",
+   "mutantmore:incomplete_formula_y"
+  ],
+  "text": "Formula Y, a mutation chemical used in crafting mutant items. Obtained through intermediate stages while brewing."
+ },
+ {
+  "items": [
+   "mutantmore:freezing_fan",
+   "mutantmore:heatstorm_generator",
+   "mutantmore:snowstorm_generator"
+  ],
+  "text": "Fan or generator made from mutant parts. It produces an area of freezing or heat effect around it when powered."
+ },
+ {
+  "items": [
+   "mutantmore:hog_helm",
+   "mutantmore:hogfist_gauntlet",
+   "mutantmore:hoglance",
+   "mutantmore:hoglance_charging",
+   "mutantmore:hoglance_gui",
+   "mutantmore:hoglance_handheld"
+  ],
+  "text": "Hoglin-themed gear crafted from a mutant hoglin's tusk. Strong melee equipment for fighters."
+ },
+ {
+  "items": [
+   "mutantmore:husk_hammer",
+   "mutantmore:husk_hammer_gui",
+   "mutantmore:husk_hammer_handheld"
+  ],
+  "text": "Heavy hammer made from mutant husk parts. Swinging it deals strong knockback damage."
+ },
+ {
+  "items": [
+   "mutantmore:icicle_ammo_charge"
+  ],
+  "text": "Ammunition for the adaptive crossbow, made from ice and the mutant frozen zombie's spikes."
+ },
+ {
+  "items": [
+   "mutantmore:leafblower"
+  ],
+  "text": "Leaf blower made from a mutant jungle zombie arm. Use it to blast a stream of air that pushes mobs and removes leaves."
+ },
+ {
+  "items": [
+   "mutantmore:music_disc_adrenaline_rush",
+   "mutantmore:music_disc_aegis",
+   "mutantmore:music_disc_forces_unknown"
+  ],
+  "text": "Mutant music disc. Play it in a jukebox; crafted from disc fragments."
+ },
+ {
+  "items": [
+   "mutantmore:mutant_blaze_core",
+   "mutantmore:mutant_blaze_shields",
+   "mutantmore:mutant_frozen_zombie_spikes",
+   "mutantmore:mutant_hoglin_tusk",
+   "mutantmore:mutant_husk_vocal_cords",
+   "mutantmore:mutant_jungle_zombie_arm",
+   "mutantmore:mutant_jungle_zombie_vine",
+   "mutantmore:mutant_jungle_zombie_vine_seed",
+   "mutantmore:mutant_shulker_shell",
+   "mutantmore:mutant_shulker_trap",
+   "mutantmore:mutant_shulker_turret"
+  ],
+  "text": "Component dropped by a mutant mob. Used in crafting equipment and devices made from these mutants."
+ },
+ {
+  "items": [
+   "mutantmore:mutant_blaze_spawn_egg",
+   "mutantmore:mutant_frozen_zombie_spawn_egg",
+   "mutantmore:mutant_hoglin_spawn_egg",
+   "mutantmore:mutant_husk_spawn_egg",
+   "mutantmore:mutant_jungle_zombie_spawn_egg",
+   "mutantmore:mutant_phantom_spawn_egg",
+   "mutantmore:mutant_shulker_spawn_egg",
+   "mutantmore:mutant_wither_skeleton_spawn_egg",
+   "mutantmore:rodling_spawn_egg",
+   "mutantmore:template_mutant_spawn_egg"
+  ],
+  "text": "Spawn egg that creates the named mutant creature when used on a block."
+ },
+ {
+  "items": [
+   "mutantmore:mutant_wither_skeleton_arms",
+   "mutantmore:mutant_wither_skeleton_boots",
+   "mutantmore:mutant_wither_skeleton_chestplate",
+   "mutantmore:mutant_wither_skeleton_leggings",
+   "mutantmore:mutant_wither_skeleton_limb",
+   "mutantmore:mutant_wither_skeleton_pelvis",
+   "mutantmore:mutant_wither_skeleton_rib",
+   "mutantmore:mutant_wither_skeleton_rib_cage",
+   "mutantmore:mutant_wither_skeleton_shoulder_pad",
+   "mutantmore:mutant_wither_skeleton_skull"
+  ],
+  "text": "Part dropped by the mutant wither skeleton. Used to craft the mutant wither skeleton armor and weapons."
+ },
+ {
+  "items": [
+   "mutantmore:quicksand",
+   "mutantmore:red_quicksand"
+  ],
+  "text": "Quicksand block that slowly swallows entities standing in it. Found in desert areas and under sand."
+ },
+ {
+  "items": [
+   "mutantmore:rodling_checker",
+   "mutantmore:rodling_helmet",
+   "mutantmore:rodling_shields"
+  ],
+  "text": "Gear and parts of the rodling, a small friendly mutant. Used to craft equipment."
+ },
+ {
+  "items": [
+   "mutantmore:sand_cannon"
+  ],
+  "text": "Cannon crafted from mutant parts. Launches sand projectiles at enemies."
+ },
+ {
+  "items": [
+   "mutantmore:sentry_vine"
+  ],
+  "text": "Vine block that stings mobs touching it. Crafted from mutant jungle zombie vine seeds."
+ },
+ {
+  "items": [
+   "mutantmore:wither_bomb"
+  ],
+  "text": "Bomb that releases a wither burst. Throw it to damage nearby mobs."
+ },
+ {
+  "items": [
+   "mutantmore:withered_scimitar",
+   "mutantmore:withered_scimitar_gui",
+   "mutantmore:withered_scimitar_handheld"
+  ],
+  "text": "Scimitar crafted from mutant wither skeleton parts. A powerful sword that inflicts the wither effect on hit."
+ }
+]

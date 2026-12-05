@@ -1,0 +1,17 @@
+[
+{"items": ["advanced_crafting_upgrade", "crafting_upgrade"], "text": "Slot into the crafting-upgrade slot of the gear tab to extend the inventory crafting tab to a larger grid (Simple, or Advanced for the biggest)."},
+{"items": ["furnace_crafting_upgrade"], "text": "A legacy upgrade no longer crafted. In the crafting-upgrade slot it turns into an Advanced Crafting Upgrade and a Furnace Upgrade."},
+{"items": ["furnace_upgrade"], "text": "Slot into the gear tab to add a furnace tab so you can smelt items straight from your inventory."},
+{"items": ["jukebox_upgrade"], "text": "Slot into the gear tab to add a jukebox, letting you play music discs from your inventory."},
+{"items": ["armor_pack", "tool_belt_1", "tool_belt_2", "tool_belt_3"], "text": "Gear tab accessories that give extra storage slots for armor or tools. Higher tool belt levels hold more."},
+{"items": ["backpack_1", "backpack_2", "backpack_3", "backpack_4", "backpack_5"], "text": "A wearable backpack that adds 5x9 storage pages above your inventory; each level unlocks more pages. Right-click to open, sneak + right-click to place or equip."},
+{"items": ["quiver_1", "quiver_2", "quiver_3"], "text": "A quiver that stores arrows for quick use. Higher levels hold more."},
+{"items": ["stack_upgrade_1", "stack_upgrade_2", "stack_upgrade_3", "stack_upgrade_4", "stack_upgrade_5", "stack_upgrade_6", "stack_upgrade_7"], "text": "Increases the stack size of items in your whole inventory and backpack. Slot into an upgrade slot in the gear tab; higher tiers allow bigger stacks."},
+{"items": ["trash_upgrade"], "text": "Slot into the gear tab to add a trash slot for deleting unwanted items."},
+{"items": ["travelers_knot"], "text": "A knot accessory that attaches gear to your backpack setup, used in the gear tab."},
+{"items": ["upgrade_feeding", "upgrade_feeding_2", "upgrade_feeding_3", "upgrade_feeding_4", "upgrade_feeding_5"], "text": "Backpack upgrade that automatically eats food from the backpack when your hunger gets low. Higher tiers eat at a higher hunger level."},
+{"items": ["upgrade_magnet", "upgrade_magnet_2", "upgrade_magnet_3", "upgrade_magnet_4", "upgrade_magnet_5"], "text": "Backpack upgrade that pulls dropped items toward you. Higher tiers have a larger range."},
+{"items": ["upgrade_pickup", "upgrade_pickup_2", "upgrade_pickup_3"], "text": "Backpack upgrade that sends picked-up items straight into the backpack: first locked items, then stored items, then everything."},
+{"items": ["upgrade_refill", "upgrade_refill_2", "upgrade_refill_3"], "text": "Backpack upgrade that refills your hotbar from the backpack when a stack runs out. Higher tiers draw from more of the backpack and top up partial stacks."},
+{"items": ["upgrade_void", "upgrade_void_2", "upgrade_void_3"], "text": "Backpack upgrade that destroys overflow items instead of leaving them. Higher tiers void more kinds of items, so use carefully."}
+]

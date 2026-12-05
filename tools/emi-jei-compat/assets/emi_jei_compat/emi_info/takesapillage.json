@@ -1,0 +1,23 @@
+[
+ {
+  "items": [
+   "takesapillage:archer_spawn_egg",
+   "takesapillage:legioner_spawn_egg",
+   "takesapillage:skirmisher_spawn_egg"
+  ],
+  "text": "Spawn eggs for the Archer, Legioner and Skirmisher, new illager-faction mobs added by Takes a Pillage."
+ },
+ {
+  "items": [
+   "takesapillage:bastille_blues_music_disc"
+  ],
+  "text": "A music disc featuring the track Bastille Blues. Play it in a jukebox."
+ },
+ {
+  "items": [
+   "takesapillage:ravager_horn",
+   "takesapillage:tooting_ravager_horn"
+  ],
+  "text": "Horns taken from ravagers. Use them to blow a horn sound; the tooting variant plays a different call."
+ }
+]

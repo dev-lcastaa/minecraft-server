@@ -1,0 +1,14 @@
+[
+ {
+  "items": [
+   "moretotems:explosive_totem_of_undying",
+   "moretotems:ghastly_totem_of_undying",
+   "moretotems:rotting_totem_of_undying",
+   "moretotems:skeletal_totem_of_undying",
+   "moretotems:stinging_totem_of_undying",
+   "moretotems:teleporting_totem_of_undying",
+   "moretotems:tentacled_totem_of_undying"
+  ],
+  "text": "Themed totems of undying. Hold one in either hand and it saves you from death like the vanilla totem, adding its own themed effect when triggered."
+ }
+]

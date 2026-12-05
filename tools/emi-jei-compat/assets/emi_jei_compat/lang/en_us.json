@@ -13,6 +13,10 @@
   "emi_jei_compat.cookbook.tab.tier_4": "Tier 4 Foods",
   "emi_jei_compat.cookbook.tab.drinks": "Drinks",
   "emi_jei_compat.cookbook.tab.monster_foods": "Monster Foods",
+  "emi_jei_compat.cookbook.tab.dog_food": "Dog Food",
   "emi_jei_compat.cookbook.tab.unsorted": "Unsorted",
+  "emi_jei_compat.cookbook.dog.header": "Feeding a dog:",
+  "emi_jei_compat.cookbook.dog.hunger": " +%s dog hunger",
+  "emi_jei_compat.cookbook.dog.effect": " Can give: %s",
   "emi_jei_compat.cookbook.tab.search": "Search Results"
 }

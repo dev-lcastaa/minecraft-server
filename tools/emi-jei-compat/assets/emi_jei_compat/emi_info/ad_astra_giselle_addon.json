@@ -1,0 +1,58 @@
+[
+ {
+  "items": [
+   "ad_astra_giselle_addon:automation_nasa_workbench"
+  ],
+  "text": "An automatable version of the Ad Astra NASA Workbench. Pipes and hoppers can feed it so rockets and parts are crafted automatically."
+ },
+ {
+  "items": [
+   "ad_astra_giselle_addon:fuel_loader"
+  ],
+  "text": "Loads fuel into a rocket or vehicle placed next to it. Supply fuel through fluid pipes or buckets."
+ },
+ {
+  "items": [
+   "ad_astra_giselle_addon:gravity_normalizer"
+  ],
+  "text": "A deprecated block that normalized gravity in an area. It has been replaced by other gravity features."
+ },
+ {
+  "items": [
+   "ad_astra_giselle_addon:lander_icon"
+  ],
+  "text": "A display icon for the Lander. It is not a normal usable item."
+ },
+ {
+  "items": [
+   "ad_astra_giselle_addon:oxygen_can",
+   "ad_astra_giselle_addon:netherite_oxygen_can",
+   "ad_astra_giselle_addon:creative_oxygen_can"
+  ],
+  "text": "Portable oxygen storage that supplies a wearer's space suit. The Netherite can holds more oxygen and the Creative can never runs out."
+ },
+ {
+  "items": [
+   "ad_astra_giselle_addon:module_acid_rain_proof_unit",
+   "ad_astra_giselle_addon:module_gravity_normalizing_unit",
+   "ad_astra_giselle_addon:module_space_breathing_unit",
+   "ad_astra_giselle_addon:module_space_fire_proof_unit"
+  ],
+  "text": "Module units for Mekanism-style armor that provide Ad Astra protections: acid rain proofing, gravity normalizing, space breathing and space fire proofing."
+ },
+ {
+  "items": [
+   "ad_astra_giselle_addon:pneumatic_acid_rain_proof_upgrade",
+   "ad_astra_giselle_addon:pneumatic_gravity_normalizing_upgrade",
+   "ad_astra_giselle_addon:pneumatic_space_breathing_upgrade",
+   "ad_astra_giselle_addon:pneumatic_space_fire_proof_upgrade"
+  ],
+  "text": "Pneumatic armor upgrades that grant Ad Astra protections: acid rain proofing, gravity normalizing, space breathing and space fire proofing."
+ },
+ {
+  "items": [
+   "ad_astra_giselle_addon:rocket_sensor"
+  ],
+  "text": "A sensor block that outputs a redstone signal depending on the state of a nearby rocket."
+ }
+]

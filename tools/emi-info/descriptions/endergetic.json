@@ -1,0 +1,247 @@
+[
+ {
+  "items": [
+   "acidian_lantern",
+   "ender_campfire",
+   "ender_lantern",
+   "ender_torch"
+  ],
+  "text": "Light source made with ender or acidian flame. Ender light blocks do not burn out in the End and give a distinct glow."
+ },
+ {
+  "items": [
+   "activated_mystical_obsidian_activation_rune",
+   "mystical_obsidian_activation_rune",
+   "mystical_obsidian_rune"
+  ],
+  "text": "Rune block with a mystical obsidian base. Activation runes react to redstone signals or magic, and can be turned on."
+ },
+ {
+  "items": [
+   "black_bolloom_balloon",
+   "blue_bolloom_balloon",
+   "bolloom_balloon",
+   "brown_bolloom_balloon",
+   "cyan_bolloom_balloon",
+   "gray_bolloom_balloon",
+   "green_bolloom_balloon",
+   "light_blue_bolloom_balloon",
+   "light_gray_bolloom_balloon",
+   "lime_bolloom_balloon",
+   "magenta_bolloom_balloon",
+   "orange_bolloom_balloon",
+   "pink_bolloom_balloon",
+   "purple_bolloom_balloon",
+   "red_bolloom_balloon",
+   "white_bolloom_balloon",
+   "yellow_bolloom_balloon"
+  ],
+  "text": "Colourful bolloom balloon. Right-click it onto a block or fence to tie it there and it floats up; its colour depends on the dye used."
+ },
+ {
+  "items": [
+   "bolloom_bud"
+  ],
+  "text": "Bud of the bolloom plant, found on the underside of end islands. Grows into bolloom fruit, and bolloom fruit can be eaten."
+ },
+ {
+  "items": [
+   "bolloom_crate"
+  ],
+  "text": "Storage block holding nine bolloom fruit. Crafted from bolloom fruit and can be crafted back."
+ },
+ {
+  "items": [
+   "bolloom_fruit"
+  ],
+  "text": "Fruit of the bolloom plant in the End. Edible, and used to craft bolloom balloons and crates."
+ },
+ {
+  "items": [
+   "boof_block"
+  ],
+  "text": "Bouncy block that launches entities upward and inflates when struck. Crafted from booflo hide."
+ },
+ {
+  "items": [
+   "booflo_hide"
+  ],
+  "text": "Hide dropped by booflo, used to craft boof blocks and booflo vests."
+ },
+ {
+  "items": [
+   "booflo_spawn_egg",
+   "eetle_spawn_egg",
+   "puff_bug_spawn_egg",
+   "purpoid_spawn_egg"
+  ],
+  "text": "Spawn egg that creates the named Endergetic Expansion creature when used on a block."
+ },
+ {
+  "items": [
+   "booflo_vest"
+  ],
+  "text": "Chest armor made from booflo hide. Lets you use the booflo's inflation trick for extra jumping height and cushioning."
+ },
+ {
+  "items": [
+   "chiseled_end_stone_bricks",
+   "chiseled_eumus_bricks",
+   "cracked_end_stone_bricks",
+   "cracked_eumus_bricks",
+   "cracked_purpur_block",
+   "eumus_brick",
+   "eumus_brick_slab",
+   "eumus_brick_stairs",
+   "eumus_brick_wall",
+   "eumus_bricks"
+  ],
+  "text": "Decorative building block of the End biomes, in chiseled, cracked, brick, slab, stair and wall forms. Crafted from eumus or End stone materials."
+ },
+ {
+  "items": [
+   "chiseled_poise_bookshelf",
+   "poise_bookshelf"
+  ],
+  "text": "Poise wood bookshelf that counts toward enchantment power like a normal bookshelf. Crafted from poise planks and books."
+ },
+ {
+  "items": [
+   "cooked_eetle_egg"
+  ],
+  "text": "Eetle egg cooked in a furnace, smoker or campfire. Can be eaten as food."
+ },
+ {
+  "items": [
+   "crystal_holder"
+  ],
+  "text": "Holder that supports an end crystal. Craft it from obsidian and place an end crystal on top."
+ },
+ {
+  "items": [
+   "eetle_egg"
+  ],
+  "text": "Egg laid by eetles. Can be cooked into an edible item, and hatches into baby eetles if left in the End."
+ },
+ {
+  "items": [
+   "end_corrock",
+   "end_corrock_block",
+   "end_corrock_crown",
+   "infested_corrock",
+   "nether_corrock",
+   "nether_corrock_block",
+   "nether_corrock_crown",
+   "overworld_corrock",
+   "overworld_corrock_block",
+   "overworld_corrock_crown",
+   "petrified_end_corrock",
+   "petrified_end_corrock_block",
+   "petrified_end_corrock_crown",
+   "petrified_infested_corrock",
+   "petrified_nether_corrock",
+   "petrified_nether_corrock_block",
+   "petrified_nether_corrock_crown",
+   "petrified_overworld_corrock",
+   "petrified_overworld_corrock_block",
+   "petrified_overworld_corrock_crown",
+   "petrified_speckled_end_corrock",
+   "petrified_speckled_nether_corrock",
+   "petrified_speckled_overworld_corrock",
+   "speckled_end_corrock",
+   "speckled_nether_corrock",
+   "speckled_overworld_corrock"
+  ],
+  "text": "Corrock plants grow on End islands and in other dimensions, and must be kept in the End to stay alive. Plants, blocks and crowns exist per dimension, with petrified and speckled versions."
+ },
+ {
+  "items": [
+   "eumus"
+  ],
+  "text": "Eumus is the soil of the Endergetic End Wilds biomes, found on End islands. Poismoss grows on it."
+ },
+ {
+  "items": [
+   "eumus_poismoss",
+   "eumus_poismoss_path",
+   "poismoss",
+   "poismoss_path"
+  ],
+  "text": "Poismoss and its path variants cover eumus in the End Wilds biome. Found naturally on End islands."
+ },
+ {
+  "items": [
+   "glowing_poise_stem",
+   "glowing_poise_wood",
+   "poise_stem",
+   "poise_wood",
+   "stripped_poise_stem",
+   "stripped_poise_wood"
+  ],
+  "text": "Log of the poise tree from the End. Stems and wood can be stripped and crafted into planks."
+ },
+ {
+  "items": [
+   "large_poise_boat",
+   "poise_boat",
+   "poise_chest_boat",
+   "poise_furnace_boat"
+  ],
+  "text": "Boat made from poise wood. Chest and furnace variants carry storage or smelting, and the large boat carries more passengers."
+ },
+ {
+  "items": [
+   "music_disc_kilobyte"
+  ],
+  "text": "Music disc that plays the track Kilobyte. Use it in a jukebox; found as loot in the End."
+ },
+ {
+  "items": [
+   "mystical_obsidian",
+   "mystical_obsidian_wall"
+  ],
+  "text": "Mystical obsidian, a decorative variant of obsidian with magical runes. Used in building and with runes."
+ },
+ {
+  "items": [
+   "poise_beehive",
+   "poise_boards",
+   "poise_bush",
+   "poise_button",
+   "poise_chest",
+   "poise_cluster",
+   "poise_door",
+   "poise_fence",
+   "poise_fence_gate",
+   "poise_hanging_sign",
+   "poise_ladder",
+   "poise_planks",
+   "poise_pressure_plate",
+   "poise_sign",
+   "poise_slab",
+   "poise_stairs",
+   "poise_trapdoor",
+   "tall_poise_bush",
+   "trapped_poise_chest"
+  ],
+  "text": "Building block or furniture made from the poise tree of the End. They behave like their vanilla wooden counterparts. Poise bushes and clusters are natural decoration."
+ },
+ {
+  "items": [
+   "portaplasm"
+  ],
+  "text": "Portaplasm, a strange material from the End used in Endergetic Expansion crafting. Found in the End."
+ },
+ {
+  "items": [
+   "puffbug_bottle"
+  ],
+  "text": "Bottle with a puff bug inside. Throw or use it to release the bug, which can be placed in a hive."
+ },
+ {
+  "items": [
+   "puffbug_hive"
+  ],
+  "text": "Hive that houses puff bugs. Right-click it with a bottle to collect them and use it for puff bug production."
+ }
+]

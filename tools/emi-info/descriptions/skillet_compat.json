@@ -1,0 +1,5 @@
+[
+{"items": ["bbq_ribs_feast"], "text": "A placeable feast of BBQ ribs. Right-click it to serve yourself portions."},
+{"items": ["bbq_ribs_serving"], "text": "A single serving of BBQ ribs taken from the feast. Eat it as a hearty meal."},
+{"items": ["ultimate_cookbook"], "text": "A cookbook that shows the recipes for all your cooking appliances. Use it to browse recipes."}
+]

@@ -1,0 +1,315 @@
+[
+ {
+  "items": [
+   "dungeonsdelight:flint_cleaver",
+   "dungeonsdelight:iron_cleaver",
+   "dungeonsdelight:golden_cleaver",
+   "dungeonsdelight:diamond_cleaver",
+   "dungeonsdelight:netherite_cleaver",
+   "dungeonsdelight:fiery_cleaver",
+   "dungeonsdelight:ironwood_cleaver",
+   "dungeonsdelight:knightmetal_cleaver",
+   "dungeonsdelight:steeleaf_cleaver",
+   "dungeonsdelight:stained_cleaver"
+  ],
+  "text": "Dungeons Delight cleavers in several material tiers, including Twilight Forest and Stained Scrap variants. They are kitchen weapons that hit hard, and can be crafted from the matching material."
+ },
+ {
+  "items": [
+   "dungeonsdelight:fiery_knife",
+   "dungeonsdelight:ironwood_knife",
+   "dungeonsdelight:knightmetal_knife",
+   "dungeonsdelight:steeleaf_knife",
+   "dungeonsdelight:stained_knife"
+  ],
+  "text": "Dungeons Delight knives in modded material tiers (Fiery, Ironwood, Knightmetal, Steeleaf, Stained). Used like Farmer's Delight knives for cutting food and harvesting, with the properties of their material."
+ },
+ {
+  "items": [
+   "dungeonsdelight:dungeon_stove"
+  ],
+  "text": "A stove for cooking Dungeons Delight dishes. Place it on a heat source and use it to cook monster-based recipes."
+ },
+ {
+  "items": [
+   "dungeonsdelight:monster_pot"
+  ],
+  "text": "A cooking pot used to prepare Dungeons Delight monster meals. Place it over a heat source, add ingredients and a container, and collect the finished dish."
+ },
+ {
+  "items": [
+   "dungeonsdelight:living_campfire",
+   "dungeonsdelight:living_candle",
+   "dungeonsdelight:living_lantern",
+   "dungeonsdelight:living_torch"
+  ],
+  "text": "Light sources made from living, glowing material from the dungeons. Place them to light an area; the campfire can also be used for cooking."
+ },
+ {
+  "items": [
+   "dungeonsdelight:logo_item"
+  ],
+  "text": "A technical item that shows the Dungeons Delight logo. It is not meant to be obtained or used in normal play."
+ },
+ {
+  "items": [
+   "dungeonsdelight:amethyst_rock_candy"
+  ],
+  "text": "A crystalline sweet made with amethyst. Eaten as a snack that gives a magical boost."
+ },
+ {
+  "items": [
+   "dungeonsdelight:ancient_egg",
+   "dungeonsdelight:cleaved_ancient_egg",
+   "dungeonsdelight:heap_of_ancient_eggs",
+   "dungeonsdelight:embedded_eggs",
+   "dungeonsdelight:devilish_eggs"
+  ],
+  "text": "Egg-based ingredients and dishes from Dungeons Delight, made from ancient eggs such as those of the Sniffer. Cleave an ancient egg to prepare it, then cook or combine it into dishes."
+ },
+ {
+  "items": [
+   "dungeonsdelight:soft_serve_sniffer_egg"
+  ],
+  "text": "A frozen dessert made from a Sniffer egg. Eat it as a cold treat."
+ },
+ {
+  "items": [
+   "dungeonsdelight:sniffer_shank",
+   "dungeonsdelight:cooked_sniffer_shank",
+   "dungeonsdelight:snifferwurst",
+   "dungeonsdelight:cooked_snifferwurst",
+   "dungeonsdelight:snuffledog"
+  ],
+  "text": "Sniffer meat products: raw shank and wurst can be cooked into their cooked forms, and the Snuffledog is a prepared dish made from them. All are eaten as food."
+ },
+ {
+  "items": [
+   "dungeonsdelight:arcane_chili",
+   "dungeonsdelight:ghoulash",
+   "dungeonsdelight:hydra_fricassee",
+   "dungeonsdelight:rancid_reduction",
+   "dungeonsdelight:salt_soaked_stew",
+   "dungeonsdelight:sinigang",
+   "dungeonsdelight:rubaboo",
+   "dungeonsdelight:scaly_fiddlehead_risotto",
+   "dungeonsdelight:trollber_chutney",
+   "dungeonsdelight:wilderness_luncheon",
+   "dungeonsdelight:bubblegunk",
+   "dungeonsdelight:chloropasta",
+   "dungeonsdelight:slime_noodles",
+   "dungeonsdelight:silverfish_fried_rice",
+   "dungeonsdelight:spider_salmagundi",
+   "dungeonsdelight:gelled_salad",
+   "dungeonsdelight:terrine_loaf",
+   "dungeonsdelight:poi",
+   "dungeonsdelight:wormouth"
+  ],
+  "text": "Prepared Dungeons Delight meals made from monster drops and dungeon ingredients. Cook them in the Monster Pot or Dungeon Stove and eat them for filling food with special effects."
+ },
+ {
+  "items": [
+   "dungeonsdelight:au_rotten_potatoes",
+   "dungeonsdelight:poisonous_poutine",
+   "dungeonsdelight:rotten_tripe",
+   "dungeonsdelight:brined_flesh",
+   "dungeonsdelight:gritty_flesh",
+   "dungeonsdelight:shiokara",
+   "dungeonsdelight:tokayaki",
+   "dungeonsdelight:soaked_skewer",
+   "dungeonsdelight:sweetbread"
+  ],
+  "text": "Dishes made from rotten, salted or otherwise unusual ingredients such as rotten flesh and poisonous potatoes. Cook them in the Monster Pot or Stove; they are eaten as food."
+ },
+ {
+  "items": [
+   "dungeonsdelight:aurora_ice_cream",
+   "dungeonsdelight:candied_silverfish_sucker",
+   "dungeonsdelight:candied_vex_sucker",
+   "dungeonsdelight:slicorice",
+   "dungeonsdelight:spider_tanghulu",
+   "dungeonsdelight:cob_n_candy",
+   "dungeonsdelight:torchberry_raisins",
+   "dungeonsdelight:taro_milk_tea",
+   "dungeonsdelight:spider_bubble_tea",
+   "dungeonsdelight:spider_donut",
+   "dungeonsdelight:monster_muffin"
+  ],
+  "text": "Sweet snacks and treats from Dungeons Delight, including candies, tea and baked goods flavoured with dungeon ingredients. Eat or drink them for a quick bite."
+ },
+ {
+  "items": [
+   "dungeonsdelight:blazing_blood_sausage",
+   "dungeonsdelight:bloated_baked_potato",
+   "dungeonsdelight:bloody_mary",
+   "dungeonsdelight:chicken_jockey_sandwich",
+   "dungeonsdelight:creeperilla",
+   "dungeonsdelight:creeperilla_squib",
+   "dungeonsdelight:ghast_roll",
+   "dungeonsdelight:ghastly_spirits",
+   "dungeonsdelight:gyudon",
+   "dungeonsdelight:liveroot_beer",
+   "dungeonsdelight:malicious_sandwich",
+   "dungeonsdelight:maze_roll",
+   "dungeonsdelight:meef_wellington",
+   "dungeonsdelight:monster_burger",
+   "dungeonsdelight:tower_boreito",
+   "dungeonsdelight:silverfish_and_chips",
+   "dungeonsdelight:wardenzola",
+   "dungeonsdelight:wardenzola_crumbles"
+  ],
+  "text": "Showpiece dishes and drinks from Dungeons Delight, themed on mobs and dungeons. Prepare them in the Monster Pot or Stove and consume them for strong food or drink effects."
+ },
+ {
+  "items": [
+   "dungeonsdelight:bug_chops",
+   "dungeonsdelight:fried_bug_chops",
+   "dungeonsdelight:smoked_spider_meat",
+   "dungeonsdelight:spider_meat",
+   "dungeonsdelight:silverfish_abdomen",
+   "dungeonsdelight:spider_extract",
+   "dungeonsdelight:spider_pie",
+   "dungeonsdelight:spider_pie_slice"
+  ],
+  "text": "Spider and bug ingredients and dishes. Spider meat and abdomens are cooking ingredients, and chops can be fried or smoked. The Spider Pie is placed as a pie and cut into slices."
+ },
+ {
+  "items": [
+   "dungeonsdelight:ghast_tentacle",
+   "dungeonsdelight:ghast_calamari",
+   "dungeonsdelight:fried_ghast_calamari"
+  ],
+  "text": "Ghast tentacle is a Nether-themed ingredient that can be prepared into calamari and fried calamari. Eat the finished dishes as food."
+ },
+ {
+  "items": [
+   "dungeonsdelight:glow_berry_gelatin",
+   "dungeonsdelight:glow_berry_gelatin_block",
+   "dungeonsdelight:guardian_angel",
+   "dungeonsdelight:guardian_angel_block",
+   "dungeonsdelight:ossobuco",
+   "dungeonsdelight:ossobuco_block",
+   "dungeonsdelight:silverfish_and_chips_block",
+   "dungeonsdelight:sculk_mayo",
+   "dungeonsdelight:sculk_mayo_block"
+  ],
+  "text": "Feast dishes from Dungeons Delight. The block form is placed down and served by right-clicking with a bowl or plate, giving individual portions to eat."
+ },
+ {
+  "items": [
+   "dungeonsdelight:monster_cake",
+   "dungeonsdelight:monster_cake_slice",
+   "dungeonsdelight:sculk_tart",
+   "dungeonsdelight:sculk_tart_slice"
+  ],
+  "text": "Cakes and tarts that are placed as blocks and cut into slices with a knife. Eat each slice to enjoy it."
+ },
+ {
+  "items": [
+   "dungeonsdelight:sculk_apple",
+   "dungeonsdelight:sculk_catblueberry",
+   "dungeonsdelight:sculk_dogapple",
+   "dungeonsdelight:sculk_polyp"
+  ],
+  "text": "Sculk-infused fruits and polyps used as foods and ingredients. They are eaten or used in sculk-themed recipes."
+ },
+ {
+  "items": [
+   "dungeonsdelight:rotbulb",
+   "dungeonsdelight:rotbulb_crate",
+   "dungeonsdelight:rotbulb_crop",
+   "dungeonsdelight:rotbulb_plant"
+  ],
+  "text": "The Rotbulb is a rotten root vegetable. Wild Rotbulbs grow in dungeon-like places; plant the item to farm Rotbulblings, and store harvests in a crate."
+ },
+ {
+  "items": [
+   "dungeonsdelight:poisonous_potato_crate",
+   "dungeonsdelight:rotten_tomato_crate"
+  ],
+  "text": "Storage crates that compactly hold poisonous potatoes or rotten tomatoes. Craft them from the items and break them to get the contents back."
+ },
+ {
+  "items": [
+   "dungeonsdelight:wormroot_stalk",
+   "dungeonsdelight:wormroot_tendrils",
+   "dungeonsdelight:wormroots_block"
+  ],
+  "text": "Wormroot is a plant that grows in the Wormwood biome. Its stalk and tendrils are gathered for use in cooking, and they can be stored in a compact block."
+ },
+ {
+  "items": [
+   "dungeonsdelight:gunk",
+   "dungeonsdelight:gunk_arrow"
+  ],
+  "text": "Gunk is a sticky substance used in Dungeons Delight recipes. It can be crafted into Gunk Arrows, which apply a harmful effect on hit."
+ },
+ {
+  "items": [
+   "dungeonsdelight:slime_bar"
+  ],
+  "text": "A bar of slime used as a cooking ingredient in Dungeons Delight recipes."
+ },
+ {
+  "items": [
+   "dungeonsdelight:rotten_spawner"
+  ],
+  "text": "A spawner for rotten monsters found in dungeons. It cannot normally be obtained in survival."
+ },
+ {
+  "items": [
+   "dungeonsdelight:monster_yam_spawn_egg",
+   "dungeonsdelight:rotten_zombie_spawn_egg"
+  ],
+  "text": "Spawn eggs for Dungeons Delight mobs. Use on the ground to spawn the creature."
+ },
+ {
+  "items": [
+   "dungeonsdelight:cut_stained_scrap",
+   "dungeonsdelight:stained_scrap",
+   "dungeonsdelight:stained_scrap_block",
+   "dungeonsdelight:stained_scrap_fragment",
+   "dungeonsdelight:stained_scrap_bars",
+   "dungeonsdelight:stained_scrap_grate",
+   "dungeonsdelight:stained_lantern"
+  ],
+  "text": "Stained Scrap is a salvaged metal material used for building blocks, bars, grates and lanterns. Fragments are combined into scrap, which is crafted into the decorative blocks."
+ },
+ {
+  "items": [
+   "dungeonsdelight:cut_stained_scrap_slab",
+   "dungeonsdelight:cut_stained_scrap_stairs"
+  ],
+  "text": "Slab and stairs variants of Cut Stained Scrap, for building with the stained scrap look."
+ },
+ {
+  "items": [
+   "dungeonsdelight:wormwood_planks",
+   "dungeonsdelight:wormwood_mosaic",
+   "dungeonsdelight:wormwood_slab",
+   "dungeonsdelight:wormwood_stairs",
+   "dungeonsdelight:wormwood_mosaic_slab",
+   "dungeonsdelight:wormwood_mosaic_stairs",
+   "dungeonsdelight:wormwood_fence",
+   "dungeonsdelight:wormwood_fence_gate",
+   "dungeonsdelight:wormwood_door",
+   "dungeonsdelight:wormwood_trapdoor",
+   "dungeonsdelight:wormwood_button",
+   "dungeonsdelight:wormwood_pressure_plate"
+  ],
+  "text": "Wormwood building blocks: planks, mosaic and their slabs, stairs, fences, doors, trapdoors, buttons and pressure plates. Crafted from Wormwood logs in the usual way."
+ },
+ {
+  "items": [
+   "dungeonsdelight:wormwood_boat",
+   "dungeonsdelight:wormwood_chest_boat"
+  ],
+  "text": "Boats made of Wormwood. The chest version has storage space. Right-click on water to place and ride."
+ },
+ {
+  "items": [
+   "dungeonsdelight:wormwood_cabinet"
+  ],
+  "text": "A Wormwood storage cabinet from Farmer's Delight style recipes. Open it to store items."
+ }
+]

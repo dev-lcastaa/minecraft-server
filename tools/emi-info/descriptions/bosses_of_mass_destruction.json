@@ -1,0 +1,18 @@
+[
+{"items":["ancient_anima"],"text":"Dropped by the Lich. A crafting material for Bosses of Mass Destruction items."},
+{"items":["soul_star"],"text":"A crafting material from the Lich's tower and fight. Its tooltip hints it leads somewhere; used for crafting."},
+{"items":["blazing_eye"],"text":"Found in the Gauntlet's chest. Crafting material, used with an obsidian heart and obsidian to make the Monolith Block."},
+{"items":["obsidian_heart"],"text":"Found in the Obsidilith's chest in the End. Crafting material for the Monolith Block and Earthdive Spear."},
+{"items":["void_thorn"],"text":"Dropped by the Void Blossom. Crafting material, combined with an obsidian heart and a stick to make the Earthdive Spear."},
+{"items":["crystal_fruit"],"text":"Dropped by the Void Blossom. Eat it to gain brief regeneration and resistance."},
+{"items":["charged_ender_pearl"],"text":"A reusable ender pearl that also grants brief resistance after teleporting."},
+{"items":["brimstone_nectar"],"text":"Use it to reset nearby boss structures so their bosses can be fought again."},
+{"items":["earthdive_spear","earthdive_spear_throwing","spear","throwing"],"text":"Earthdive Spear, crafted from a void thorn, obsidian heart and stick. Grants a short-range teleport through solid blocks. Throwing and spear entries are model variants."},
+{"items":["mob_ward"],"text":"When placed, mobs will not spawn within 64 blocks in any direction."},
+{"items":["monolith_block"],"text":"When placed, increases explosion power by 30% within 64 blocks. The effect does not stack. Crafted from obsidian, a blazing eye and an obsidian heart."},
+{"items":["levitation_block"],"text":"When placed, grants creative-style flight within a 7x7 column above it."},
+{"items":["void_lily"],"text":"A decorative lily crafted from lily of the valley and an amethyst shard. It hints at where the pollen leads."},
+{"items":["void_blossom","void_blossom_block","vine_wall"],"text":"Plants and blocks of the Void Blossom boss's lair, found in the Void Blossom cavern."},
+{"items":["chiseled_stone_altar","sealed_blackstone","gauntlet_blackstone"],"text":"Building blocks of the Gauntlet fortress in the Nether, where the Gauntlet boss is fought."},
+{"items":["obsidilith_end_frame","obsidilith_rune"],"text":"Blocks from the Obsidilith's arena in the End, used by the boss structure."}
+]

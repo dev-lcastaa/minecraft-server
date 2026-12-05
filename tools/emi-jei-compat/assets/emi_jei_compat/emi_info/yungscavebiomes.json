@@ -1,0 +1,109 @@
+[
+ {
+  "items": [
+   "yungscavebiomes:ancient_armor_trim_smithing_template"
+  ],
+  "text": "Smithing template for the Ancient armor trim. Found in cave-biome structures; use it in a smithing table to add the trim to armor."
+ },
+ {
+  "items": [
+   "yungscavebiomes:ancient_sand",
+   "yungscavebiomes:suspicious_ancient_sand"
+  ],
+  "text": "Ancient sand from ancient desert caves. Suspicious ancient sand can be brushed to uncover buried loot."
+ },
+ {
+  "items": [
+   "yungscavebiomes:ancient_sandstone",
+   "yungscavebiomes:brittle_ancient_sandstone",
+   "yungscavebiomes:layered_ancient_sandstone",
+   "yungscavebiomes:chiseled_ancient_sandstone",
+   "yungscavebiomes:cut_ancient_sandstone",
+   "yungscavebiomes:smooth_ancient_sandstone"
+  ],
+  "text": "Ancient sandstone building blocks from ancient desert caves, in raw, chiseled, cut and smooth forms. Brittle and layered types are natural cave blocks."
+ },
+ {
+  "items": [
+   "yungscavebiomes:ancient_sandstone_slab",
+   "yungscavebiomes:cut_ancient_sandstone_slab",
+   "yungscavebiomes:smooth_ancient_sandstone_slab"
+  ],
+  "text": "Decorative slabs in ancient sandstone styles."
+ },
+ {
+  "items": [
+   "yungscavebiomes:ancient_sandstone_stairs",
+   "yungscavebiomes:smooth_ancient_sandstone_stairs"
+  ],
+  "text": "Decorative stairs in ancient sandstone styles."
+ },
+ {
+  "items": [
+   "yungscavebiomes:ancient_sandstone_wall"
+  ],
+  "text": "Decorative wall made of ancient sandstone."
+ },
+ {
+  "items": [
+   "yungscavebiomes:brittle_red_sandstone",
+   "yungscavebiomes:brittle_sandstone",
+   "yungscavebiomes:layered_red_sandstone",
+   "yungscavebiomes:layered_sandstone"
+  ],
+  "text": "Natural sandstone variants found in desert caves. Brittle types crumble easily; layered types are striped sandstone."
+ },
+ {
+  "items": [
+   "yungscavebiomes:clock_pottery_sherd",
+   "yungscavebiomes:hourglass_pottery_sherd"
+  ],
+  "text": "Pottery sherds found by brushing suspicious ancient sand in desert caves. Use on a decorated pot to show the pattern."
+ },
+ {
+  "items": [
+   "yungscavebiomes:ice_cube_spawn_egg"
+  ],
+  "text": "Spawns an Ice Cube, a mob found in frozen caves."
+ },
+ {
+  "items": [
+   "yungscavebiomes:sand_snapper_spawn_egg"
+  ],
+  "text": "Spawns a Sand Snapper, a mob of the desert caves."
+ },
+ {
+  "items": [
+   "yungscavebiomes:frost_lily"
+  ],
+  "text": "A frost lily, a plant found in icy caves."
+ },
+ {
+  "items": [
+   "yungscavebiomes:ice_sheet",
+   "yungscavebiomes:rare_ice"
+  ],
+  "text": "Ice variants from frozen caves: ice sheets are thin layers and rare ice is a special ice block."
+ },
+ {
+  "items": [
+   "yungscavebiomes:icicle"
+  ],
+  "text": "An icicle that grows from cave ceilings in frozen caves, similar to dripstone."
+ },
+ {
+  "items": [
+   "yungscavebiomes:marble",
+   "yungscavebiomes:travertine"
+  ],
+  "text": "Natural stone types found in cave biomes, usable for building."
+ },
+ {
+  "items": [
+   "yungscavebiomes:prickly_peach",
+   "yungscavebiomes:prickly_peach_cactus",
+   "yungscavebiomes:prickly_vines"
+  ],
+  "text": "Desert cave plants: prickly peach is an edible fruit that grows on prickly peach cactus, and prickly vines hang in caves."
+ }
+]

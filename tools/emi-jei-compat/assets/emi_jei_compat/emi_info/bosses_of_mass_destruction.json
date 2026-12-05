@@ -1,0 +1,106 @@
+[
+ {
+  "items": [
+   "bosses_of_mass_destruction:ancient_anima"
+  ],
+  "text": "Dropped by the Lich. A crafting material for Bosses of Mass Destruction items."
+ },
+ {
+  "items": [
+   "bosses_of_mass_destruction:soul_star"
+  ],
+  "text": "A crafting material from the Lich's tower and fight. Its tooltip hints it leads somewhere; used for crafting."
+ },
+ {
+  "items": [
+   "bosses_of_mass_destruction:blazing_eye"
+  ],
+  "text": "Found in the Gauntlet's chest. Crafting material, used with an obsidian heart and obsidian to make the Monolith Block."
+ },
+ {
+  "items": [
+   "bosses_of_mass_destruction:obsidian_heart"
+  ],
+  "text": "Found in the Obsidilith's chest in the End. Crafting material for the Monolith Block and Earthdive Spear."
+ },
+ {
+  "items": [
+   "bosses_of_mass_destruction:void_thorn"
+  ],
+  "text": "Dropped by the Void Blossom. Crafting material, combined with an obsidian heart and a stick to make the Earthdive Spear."
+ },
+ {
+  "items": [
+   "bosses_of_mass_destruction:crystal_fruit"
+  ],
+  "text": "Dropped by the Void Blossom. Eat it to gain brief regeneration and resistance."
+ },
+ {
+  "items": [
+   "bosses_of_mass_destruction:charged_ender_pearl"
+  ],
+  "text": "A reusable ender pearl that also grants brief resistance after teleporting."
+ },
+ {
+  "items": [
+   "bosses_of_mass_destruction:brimstone_nectar"
+  ],
+  "text": "Use it to reset nearby boss structures so their bosses can be fought again."
+ },
+ {
+  "items": [
+   "bosses_of_mass_destruction:earthdive_spear",
+   "bosses_of_mass_destruction:earthdive_spear_throwing",
+   "bosses_of_mass_destruction:spear",
+   "bosses_of_mass_destruction:throwing"
+  ],
+  "text": "Earthdive Spear, crafted from a void thorn, obsidian heart and stick. Grants a short-range teleport through solid blocks. Throwing and spear entries are model variants."
+ },
+ {
+  "items": [
+   "bosses_of_mass_destruction:mob_ward"
+  ],
+  "text": "When placed, mobs will not spawn within 64 blocks in any direction."
+ },
+ {
+  "items": [
+   "bosses_of_mass_destruction:monolith_block"
+  ],
+  "text": "When placed, increases explosion power by 30% within 64 blocks. The effect does not stack. Crafted from obsidian, a blazing eye and an obsidian heart."
+ },
+ {
+  "items": [
+   "bosses_of_mass_destruction:levitation_block"
+  ],
+  "text": "When placed, grants creative-style flight within a 7x7 column above it."
+ },
+ {
+  "items": [
+   "bosses_of_mass_destruction:void_lily"
+  ],
+  "text": "A decorative lily crafted from lily of the valley and an amethyst shard. It hints at where the pollen leads."
+ },
+ {
+  "items": [
+   "bosses_of_mass_destruction:void_blossom",
+   "bosses_of_mass_destruction:void_blossom_block",
+   "bosses_of_mass_destruction:vine_wall"
+  ],
+  "text": "Plants and blocks of the Void Blossom boss's lair, found in the Void Blossom cavern."
+ },
+ {
+  "items": [
+   "bosses_of_mass_destruction:chiseled_stone_altar",
+   "bosses_of_mass_destruction:sealed_blackstone",
+   "bosses_of_mass_destruction:gauntlet_blackstone"
+  ],
+  "text": "Building blocks of the Gauntlet fortress in the Nether, where the Gauntlet boss is fought."
+ },
+ {
+  "items": [
+   "bosses_of_mass_destruction:obsidilith_end_frame",
+   "bosses_of_mass_destruction:obsidilith_rune"
+  ],
+  "text": "Blocks from the Obsidilith's arena in the End, used by the boss structure."
+ }
+]

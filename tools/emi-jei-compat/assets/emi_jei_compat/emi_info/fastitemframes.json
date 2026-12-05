@@ -1,0 +1,9 @@
+[
+ {
+  "items": [
+   "fastitemframes:item_frame",
+   "fastitemframes:glow_item_frame"
+  ],
+  "text": "Faster item frames that render more efficiently. The glow variant keeps its item visible in the dark. Place on a block and right-click with an item."
+ }
+]

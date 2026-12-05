@@ -1,0 +1,45 @@
+[
+ {
+  "items": [
+   "stellarity:ancient_plating",
+   "stellarity:hallowed_ingot",
+   "stellarity:pixie_dust",
+   "stellarity:prismatic_pearl"
+  ],
+  "text": "Crafting materials from Stellarity, used to make its weapons, armor and accessories. Obtained from its structures, bosses and mobs."
+ },
+ {
+  "items": [
+   "stellarity:ancient_wooden_sword",
+   "stellarity:dragonblade",
+   "stellarity:sariel",
+   "stellarity:spirit_dagger",
+   "stellarity:stella",
+   "stellarity:tamaris",
+   "stellarity:zephyr"
+  ],
+  "text": "Stellarity weapons with special abilities. Obtain them from the mod's structures and bosses or craft them from its materials."
+ },
+ {
+  "items": [
+   "stellarity:cursed_tome",
+   "stellarity:kaleidoscope"
+  ],
+  "text": "Stellarity magical items that are used by right-clicking. Found in or crafted from materials of the mod."
+ },
+ {
+  "items": [
+   "stellarity:duskberry",
+   "stellarity:golden_chorus_fruit"
+  ],
+  "text": "Edible fruits added by Stellarity. Duskberries are eaten for food and the golden chorus fruit is a rarer, more potent variant of chorus fruit."
+ },
+ {
+  "items": [
+   "stellarity:ender_insignia",
+   "stellarity:soaring_insignia",
+   "stellarity:starstruck_carcanet"
+  ],
+  "text": "Stellarity accessories that grant passive abilities while worn or carried."
+ }
+]

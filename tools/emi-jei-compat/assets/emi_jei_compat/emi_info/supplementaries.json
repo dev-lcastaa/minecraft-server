@@ -1,0 +1,756 @@
+[
+ {
+  "items": [
+   "supplementaries:altimeter"
+  ],
+  "text": "A compass-like tool that shows your current height above sea level while held in your hand."
+ },
+ {
+  "items": [
+   "supplementaries:altimeter_overlay",
+   "supplementaries:altimeter_template",
+   "supplementaries:handheld",
+   "supplementaries:placeable_item"
+  ],
+  "text": "Internal model entry used for rendering; not obtainable as a normal item."
+ },
+ {
+  "items": [
+   "supplementaries:antique_ink"
+  ],
+  "text": "Used on a written book to turn it into an Antique Book with an aged look. Crafted from an ink sac with other ingredients."
+ },
+ {
+  "items": [
+   "supplementaries:ash"
+  ],
+  "text": "Left behind when burning logs and other flammable blocks, such as in a Fire Pit or after fires. Used to craft Ash Bricks."
+ },
+ {
+  "items": [
+   "supplementaries:ash_brick",
+   "supplementaries:ash_bricks",
+   "supplementaries:ash_bricks_slab",
+   "supplementaries:ash_bricks_stairs",
+   "supplementaries:ash_bricks_wall"
+  ],
+  "text": "Ash Brick items and the decorative block set built from them: bricks, slabs, stairs and walls, made from ash and crafted at a crafting table."
+ },
+ {
+  "items": [
+   "supplementaries:awning",
+   "supplementaries:awning_black",
+   "supplementaries:awning_blue",
+   "supplementaries:awning_brown",
+   "supplementaries:awning_cyan",
+   "supplementaries:awning_dark_gray",
+   "supplementaries:awning_gray",
+   "supplementaries:awning_green",
+   "supplementaries:awning_light_blue",
+   "supplementaries:awning_light_gray",
+   "supplementaries:awning_lime",
+   "supplementaries:awning_magenta",
+   "supplementaries:awning_orange",
+   "supplementaries:awning_pink",
+   "supplementaries:awning_purple",
+   "supplementaries:awning_red",
+   "supplementaries:awning_white",
+   "supplementaries:awning_yellow"
+  ],
+  "text": "Decorative slanted awnings in every dye colour. Entities bounce on them when they land, so they can break falls. Dye to change colour."
+ },
+ {
+  "items": [
+   "supplementaries:bamboo_spikes"
+  ],
+  "text": "A trap block made of sharp bamboo that damages entities walking over it. Wears out with use and can be coated with a tipped arrow-style effect."
+ },
+ {
+  "items": [
+   "supplementaries:bamboo_spikes_tipped"
+  ],
+  "text": "Bamboo spikes coated with a potion effect, which they apply to entities that touch them. Each use drains the charges until it becomes plain spikes."
+ },
+ {
+  "items": [
+   "supplementaries:bellows"
+  ],
+  "text": "Powered by redstone, it pumps air to boost nearby fire, furnaces and Fire Pits, and blows entities and particles away. Pushes smoke and flames in front of it."
+ },
+ {
+  "items": [
+   "supplementaries:blackboard"
+  ],
+  "text": "A writable board. Use chalk (any white dye variant) on it to draw pixel pictures, and clear it with a wet sponge or by right-clicking with a cloth."
+ },
+ {
+  "items": [
+   "supplementaries:blackstone_lamp",
+   "supplementaries:deepslate_lamp",
+   "supplementaries:end_stone_lamp",
+   "supplementaries:stone_lamp"
+  ],
+  "text": "Decorative lamps made from different stone types. Emit light and can be switched on and off by redstone."
+ },
+ {
+  "items": [
+   "supplementaries:blackstone_tile",
+   "supplementaries:blackstone_tile_slab",
+   "supplementaries:blackstone_tile_stairs",
+   "supplementaries:blackstone_tile_wall",
+   "supplementaries:stone_tile",
+   "supplementaries:stone_tile_slab",
+   "supplementaries:stone_tile_stairs",
+   "supplementaries:stone_tile_wall"
+  ],
+  "text": "Decorative tile blocks in stone and blackstone, with matching slabs, stairs and walls. Crafted at a crafting table."
+ },
+ {
+  "items": [
+   "supplementaries:bomb",
+   "supplementaries:bomb_projectile"
+  ],
+  "text": "Throwable explosive. Right-click to throw it; it explodes after a short delay or on impact, damaging blocks and entities. Crafted from gunpowder."
+ },
+ {
+  "items": [
+   "supplementaries:bomb_blue",
+   "supplementaries:bomb_blue_projectile"
+  ],
+  "text": "A stronger Blue Bomb that explodes with more force than the regular one. Throw it with right-click; it detonates shortly after landing."
+ },
+ {
+  "items": [
+   "supplementaries:bomb_spiky",
+   "supplementaries:bomb_spiky_projectile"
+  ],
+  "text": "A Spiky Bomb that explodes with a damaging blast but does not break blocks. Throw it with right-click."
+ },
+ {
+  "items": [
+   "supplementaries:bubble_block"
+  ],
+  "text": "A bouncy, translucent block made from the bubble blower's soap bubbles. Entities can bounce off or glide across it; it eventually pops."
+ },
+ {
+  "items": [
+   "supplementaries:bubble_blower",
+   "supplementaries:bubble_blower_using"
+  ],
+  "text": "Right-click while holding soap in your inventory to blow bubbles that float and carry entities. Recharges by using soap."
+ },
+ {
+  "items": [
+   "supplementaries:bunting",
+   "supplementaries:bunting_black",
+   "supplementaries:bunting_blue",
+   "supplementaries:bunting_brown",
+   "supplementaries:bunting_cyan",
+   "supplementaries:bunting_gray",
+   "supplementaries:bunting_green",
+   "supplementaries:bunting_light_blue",
+   "supplementaries:bunting_light_gray",
+   "supplementaries:bunting_lime",
+   "supplementaries:bunting_magenta",
+   "supplementaries:bunting_orange",
+   "supplementaries:bunting_pink",
+   "supplementaries:bunting_purple",
+   "supplementaries:bunting_red",
+   "supplementaries:bunting_yellow"
+  ],
+  "text": "Decorative festive flags that hang along rope or between blocks. Available in every dye colour; they connect to each other."
+ },
+ {
+  "items": [
+   "supplementaries:cage",
+   "supplementaries:cage_full"
+  ],
+  "text": "Use on small mobs or animals to catch and carry them. The Cage can be placed with the mob inside; the full variant holds a captured creature."
+ },
+ {
+  "items": [
+   "supplementaries:candle_holder",
+   "supplementaries:candle_holder_black",
+   "supplementaries:candle_holder_blue",
+   "supplementaries:candle_holder_brown",
+   "supplementaries:candle_holder_cupric",
+   "supplementaries:candle_holder_cyan",
+   "supplementaries:candle_holder_ender",
+   "supplementaries:candle_holder_gray",
+   "supplementaries:candle_holder_green",
+   "supplementaries:candle_holder_light_blue",
+   "supplementaries:candle_holder_light_gray",
+   "supplementaries:candle_holder_lime",
+   "supplementaries:candle_holder_magenta",
+   "supplementaries:candle_holder_orange",
+   "supplementaries:candle_holder_pink",
+   "supplementaries:candle_holder_purple",
+   "supplementaries:candle_holder_red",
+   "supplementaries:candle_holder_soul",
+   "supplementaries:candle_holder_spectacle",
+   "supplementaries:candle_holder_white",
+   "supplementaries:candle_holder_yellow"
+  ],
+  "text": "Wall or floor holders for candles. Right-click with a candle to place it and light it with flint and steel. Variants appear in every dye colour and special flame types."
+ },
+ {
+  "items": [
+   "supplementaries:candy",
+   "supplementaries:candy_christmas",
+   "supplementaries:candy_halloween"
+  ],
+  "text": "Sweet snacks. Candy comes in regular, Christmas and Halloween forms and can be found as loot or crafted from sugar."
+ },
+ {
+  "items": [
+   "supplementaries:cannon"
+  ],
+  "text": "A placeable cannon. Load it with gunpowder and a cannonball, aim it and light it with flint and steel or redstone to fire."
+ },
+ {
+  "items": [
+   "supplementaries:cannonball"
+  ],
+  "text": "Ammunition loaded into a Cannon. Crafted from iron and gunpowder; used as a projectile."
+ },
+ {
+  "items": [
+   "supplementaries:cartographers_quill"
+  ],
+  "text": "Used with a Slice Map or map to add markers and write to it. Crafted from a quill and map."
+ },
+ {
+  "items": [
+   "supplementaries:checker_block",
+   "supplementaries:checker_slab",
+   "supplementaries:checker_vertical_slab"
+  ],
+  "text": "Black-and-white checker decorative blocks, with slab and vertical slab forms. Crafted at a crafting table."
+ },
+ {
+  "items": [
+   "supplementaries:clock_block"
+  ],
+  "text": "A block that shows the in-game time on its face and emits a redstone signal at a configured time."
+ },
+ {
+  "items": [
+   "supplementaries:cog_block"
+  ],
+  "text": "A decorative gear block that can be turned by a Crank or redstone; it transmits rotation to connected cogs and pulleys."
+ },
+ {
+  "items": [
+   "supplementaries:confetti_popper",
+   "supplementaries:confetti_popper_head"
+  ],
+  "text": "Right-click to pop it and shower confetti with a bang. The Confetti Popper Head is an internal model piece used for rendering."
+ },
+ {
+  "items": [
+   "supplementaries:cracked_bell"
+  ],
+  "text": "A cracked bell found as loot. It makes a broken sound and does not ring normally."
+ },
+ {
+  "items": [
+   "supplementaries:crank"
+  ],
+  "text": "A hand crank. Right-click to turn it, emitting a redstone signal and driving connected mechanisms like cogs."
+ },
+ {
+  "items": [
+   "supplementaries:crystal_display"
+  ],
+  "text": "Redstone display block that shows a digit or symbol matching an input signal."
+ },
+ {
+  "items": [
+   "supplementaries:daub",
+   "supplementaries:daub_brace",
+   "supplementaries:daub_cross_brace",
+   "supplementaries:daub_frame"
+  ],
+  "text": "Wattle and daub building blocks: plain daub and its brace, cross-brace and frame forms. Used to build half-timbered house walls."
+ },
+ {
+  "items": [
+   "supplementaries:diode_block"
+  ],
+  "text": "Internal model entry for the redstone diode block; not normally obtained as an item."
+ },
+ {
+  "items": [
+   "supplementaries:laser_block"
+  ],
+  "text": "Internal model entry for a laser block; not normally obtained as an item."
+ },
+ {
+  "items": [
+   "supplementaries:lock_block"
+  ],
+  "text": "A block that can be locked with a Key. Craft a Key from it and use the matching key to open or lock containers and doors."
+ },
+ {
+  "items": [
+   "supplementaries:relayer"
+  ],
+  "text": "Redstone block that copies and relays a signal across its connected line, extending signal range."
+ },
+ {
+  "items": [
+   "supplementaries:speaker_block"
+  ],
+  "text": "Right-click to set a message, then power it with redstone to play it in chat or as a title or on the action bar to nearby players. Can also play a sound."
+ },
+ {
+  "items": [
+   "supplementaries:redstone_illuminator"
+  ],
+  "text": "A lamp-like block that emits light at the strength of the redstone signal it receives."
+ },
+ {
+  "items": [
+   "supplementaries:turn_table"
+  ],
+  "text": "A block that rotates the blocks placed on top of it when powered by redstone, and spins entities standing on it."
+ },
+ {
+  "items": [
+   "supplementaries:pulley_block"
+  ],
+  "text": "A block that lets you wind rope up or down with a Crank. Connect it to a rope to lift and lower blocks."
+ },
+ {
+  "items": [
+   "supplementaries:spring_launcher",
+   "supplementaries:spring_launcher_arm_tile",
+   "supplementaries:spring_launcher_head"
+  ],
+  "text": "A piston-like block that launches entities that step on it when activated. Arm and head are its moving parts."
+ },
+ {
+  "items": [
+   "supplementaries:slidy_block"
+  ],
+  "text": "A block that slides along a line, pushed by pistons, and carries other blocks along."
+ },
+ {
+  "items": [
+   "supplementaries:wind_vane"
+  ],
+  "text": "A decorative vane that rotates to point in the wind direction and outputs a redstone signal depending on it."
+ },
+ {
+  "items": [
+   "supplementaries:dispenser_minecart"
+  ],
+  "text": "A minecart with a dispenser. A powered rail or redstone pulse makes it fire its contents."
+ },
+ {
+  "items": [
+   "supplementaries:doormat"
+  ],
+  "text": "Decorative mat placed in front of doors. Items can be hidden under it, and it can be dyed."
+ },
+ {
+  "items": [
+   "supplementaries:dragon_banner_pattern"
+  ],
+  "text": "A banner pattern that adds a dragon design to a banner. Crafted at a loom."
+ },
+ {
+  "items": [
+   "supplementaries:enderman_head"
+  ],
+  "text": "Decorative head that can be worn or placed. Obtained when an Enderman is killed by a charged creeper."
+ },
+ {
+  "items": [
+   "supplementaries:faucet"
+  ],
+  "text": "A placeable tap that connects to containers or Jars and draws out liquids. Pairs with sinks and cauldrons."
+ },
+ {
+  "items": [
+   "supplementaries:feather_block"
+  ],
+  "text": "A soft block made of feathers. Landing on it reduces fall damage."
+ },
+ {
+  "items": [
+   "supplementaries:fine_wood",
+   "supplementaries:fine_wood_slab",
+   "supplementaries:fine_wood_stairs"
+  ],
+  "text": "Decorative wood planks with a refined finish, plus matching slab and stairs."
+ },
+ {
+  "items": [
+   "supplementaries:fire_pit"
+  ],
+  "text": "A fire pit that burns fuel for light and heat. Can be used to cook items and be boosted by Bellows."
+ },
+ {
+  "items": [
+   "supplementaries:flag_black",
+   "supplementaries:flag_blue",
+   "supplementaries:flag_brown",
+   "supplementaries:flag_cyan",
+   "supplementaries:flag_gray",
+   "supplementaries:flag_green",
+   "supplementaries:flag_light_blue",
+   "supplementaries:flag_light_gray",
+   "supplementaries:flag_lime",
+   "supplementaries:flag_magenta",
+   "supplementaries:flag_orange",
+   "supplementaries:flag_pink",
+   "supplementaries:flag_purple",
+   "supplementaries:flag_red",
+   "supplementaries:flag_white",
+   "supplementaries:flag_yellow"
+  ],
+  "text": "Decorative flags that wave in the wind. They can be dyed and carry banner patterns."
+ },
+ {
+  "items": [
+   "supplementaries:flax",
+   "supplementaries:flax_seeds",
+   "supplementaries:wild_flax",
+   "supplementaries:flax_block"
+  ],
+  "text": "Flax: found as wild flax in the world, harvested for seeds and fibre. Used for crafting string, ropes and flax bales."
+ },
+ {
+  "items": [
+   "supplementaries:flint_block",
+   "supplementaries:flint_shard"
+  ],
+  "text": "A decorative block of flint and its shards. Flint shards are obtained from breaking the block and used in crafting."
+ },
+ {
+  "items": [
+   "supplementaries:flower_box"
+  ],
+  "text": "A box that holds small flowers and plants for decoration. Place it on a windowsill."
+ },
+ {
+  "items": [
+   "supplementaries:flute",
+   "supplementaries:flute_gui",
+   "supplementaries:flute_in_hand"
+  ],
+  "text": "A flute that plays notes. Use on a Note Block or hold to attract tamed animals. GUI and in-hand are internal models."
+ },
+ {
+  "items": [
+   "supplementaries:fodder"
+  ],
+  "text": "Feed for farm animals. Crafted from wheat and other plants; can be used to breed or feed livestock."
+ },
+ {
+  "items": [
+   "supplementaries:globe",
+   "supplementaries:globe_sepia"
+  ],
+  "text": "A spinning globe showing the world. Right-click to spin it. Sepia is an aged variant."
+ },
+ {
+  "items": [
+   "supplementaries:goblet"
+  ],
+  "text": "A drinking goblet. Can hold liquids and potions."
+ },
+ {
+  "items": [
+   "supplementaries:gold_door",
+   "supplementaries:gold_gate",
+   "supplementaries:gold_trapdoor",
+   "supplementaries:iron_gate",
+   "supplementaries:netherite_door",
+   "supplementaries:netherite_trapdoor"
+  ],
+  "text": "Metal doors, trapdoors and gates. Metal variants can only be opened by redstone, not by hand."
+ },
+ {
+  "items": [
+   "supplementaries:gravel_bricks",
+   "supplementaries:raked_gravel",
+   "supplementaries:suspicious_gravel_bricks"
+  ],
+  "text": "Decorative gravel brick blocks. Raked gravel looks combed and can be formed by using a hoe on gravel. Suspicious gravel bricks can be brushed for loot."
+ },
+ {
+  "items": [
+   "supplementaries:slice_map"
+  ],
+  "text": "A special map that shows a vertical slice of the world at the height where it was made, useful for caves and mines."
+ },
+ {
+  "items": [
+   "supplementaries:hanging_sign_oak",
+   "supplementaries:sign_post_oak",
+   "supplementaries:sign_post_spruce"
+  ],
+  "text": "Decorative signs. Sign posts attach to fence posts and point in a direction."
+ },
+ {
+  "items": [
+   "supplementaries:hat_stand"
+  ],
+  "text": "A stand that displays armor, heads and hats."
+ },
+ {
+  "items": [
+   "supplementaries:hourglass",
+   "supplementaries:hourglass_3d"
+  ],
+  "text": "An hourglass that shows time passing and gives a redstone signal for time elapsed."
+ },
+ {
+  "items": [
+   "supplementaries:item_shelf"
+  ],
+  "text": "A shelf for placing items. Right-click to put or take an item."
+ },
+ {
+  "items": [
+   "supplementaries:jar",
+   "supplementaries:jar_boat",
+   "supplementaries:tater_in_a_jar"
+  ],
+  "text": "A glass jar that stores small mobs, items or liquids. Variants contain a boat or a potato."
+ },
+ {
+  "items": [
+   "supplementaries:key"
+  ],
+  "text": "A key that locks and unlocks blocks like Lock Blocks and Safes. Craft with a Lock Block."
+ },
+ {
+  "items": [
+   "supplementaries:lapis_bricks",
+   "supplementaries:lapis_bricks_slab",
+   "supplementaries:lapis_bricks_stairs",
+   "supplementaries:lapis_bricks_wall"
+  ],
+  "text": "Decorative blue lapis bricks with matching slab, stairs and wall."
+ },
+ {
+  "items": [
+   "supplementaries:lumisene_bottle",
+   "supplementaries:lumisene_bucket"
+  ],
+  "text": "Lumisene is a glowing liquid used for lighting and decoration."
+ },
+ {
+  "items": [
+   "supplementaries:lunch_basket",
+   "supplementaries:lunch_basket_gui",
+   "supplementaries:lunch_basket_gui_open"
+  ],
+  "text": "A basket for carrying food that you can eat from quickly. GUI forms are internal."
+ },
+ {
+  "items": [
+   "supplementaries:magma_cream_block"
+  ],
+  "text": "A block made of magma cream that is sticky and bouncy."
+ },
+ {
+  "items": [
+   "supplementaries:music_disc_heave_ho"
+  ],
+  "text": "A music disc playing Heave Ho. Play it in a jukebox."
+ },
+ {
+  "items": [
+   "supplementaries:notice_board"
+  ],
+  "text": "A board that holds a single book or map to be displayed."
+ },
+ {
+  "items": [
+   "supplementaries:pancake",
+   "supplementaries:pancake_disc"
+  ],
+  "text": "A food item that can be eaten and stacked in decoration."
+ },
+ {
+  "items": [
+   "supplementaries:pedestal"
+  ],
+  "text": "A pedestal for displaying a single item."
+ },
+ {
+  "items": [
+   "supplementaries:planter",
+   "supplementaries:planter_rich",
+   "supplementaries:planter_rich_soul"
+  ],
+  "text": "Planter pots that hold plants. Rich variants have enriched soil that boosts growth."
+ },
+ {
+  "items": [
+   "supplementaries:present",
+   "supplementaries:present_black",
+   "supplementaries:present_blue",
+   "supplementaries:present_brown",
+   "supplementaries:present_cyan",
+   "supplementaries:present_gray",
+   "supplementaries:present_green",
+   "supplementaries:present_light_blue",
+   "supplementaries:present_light_gray",
+   "supplementaries:present_lime",
+   "supplementaries:present_magenta",
+   "supplementaries:present_orange",
+   "supplementaries:present_pink",
+   "supplementaries:present_purple",
+   "supplementaries:present_red",
+   "supplementaries:present_white",
+   "supplementaries:present_yellow"
+  ],
+  "text": "Gift boxes that hold items. They can be wrapped in any dye colour."
+ },
+ {
+  "items": [
+   "supplementaries:trapped_present",
+   "supplementaries:trapped_present_black",
+   "supplementaries:trapped_present_blue",
+   "supplementaries:trapped_present_brown",
+   "supplementaries:trapped_present_cyan",
+   "supplementaries:trapped_present_gray",
+   "supplementaries:trapped_present_green",
+   "supplementaries:trapped_present_light_blue",
+   "supplementaries:trapped_present_light_gray",
+   "supplementaries:trapped_present_lime",
+   "supplementaries:trapped_present_magenta",
+   "supplementaries:trapped_present_orange",
+   "supplementaries:trapped_present_pink",
+   "supplementaries:trapped_present_purple",
+   "supplementaries:trapped_present_red",
+   "supplementaries:trapped_present_white",
+   "supplementaries:trapped_present_yellow"
+  ],
+  "text": "Booby-trapped gift boxes that explode when opened. Available in every dye colour."
+ },
+ {
+  "items": [
+   "supplementaries:quiver",
+   "supplementaries:quiver_dyed",
+   "supplementaries:quiver_gui",
+   "supplementaries:quiver_gui_dyed",
+   "supplementaries:quiver_in_hand",
+   "supplementaries:quiver_in_hand_dyed"
+  ],
+  "text": "A quiver that carries arrows. Wear it on your back or in hand; it can be dyed."
+ },
+ {
+  "items": [
+   "supplementaries:red_merchant_spawn_egg"
+  ],
+  "text": "Spawns a Red Merchant, a wandering trader."
+ },
+ {
+  "items": [
+   "supplementaries:rope",
+   "supplementaries:rope_arrow"
+  ],
+  "text": "Ropes can be placed and climbed. Rope arrows fire a rope that unrolls where they land."
+ },
+ {
+  "items": [
+   "supplementaries:sack",
+   "supplementaries:safe"
+  ],
+  "text": "Sacks and Safes store items. Safes are locked and can only be opened by their owner."
+ },
+ {
+  "items": [
+   "supplementaries:sconce",
+   "supplementaries:sconce3d",
+   "supplementaries:sconce_ender",
+   "supplementaries:sconce_glow",
+   "supplementaries:sconce_green",
+   "supplementaries:sconce_lever",
+   "supplementaries:sconce_nether_brass",
+   "supplementaries:sconce_soul"
+  ],
+  "text": "Wall torches with decorative sconces in several flame types. The lever sconce can be toggled."
+ },
+ {
+  "items": [
+   "supplementaries:slingshot",
+   "supplementaries:slingshot_pulling_0",
+   "supplementaries:slingshot_pulling_1",
+   "supplementaries:slingshot_pulling_2"
+  ],
+  "text": "A slingshot that launches blocks and items. Hold right-click to draw and release to fire."
+ },
+ {
+  "items": [
+   "supplementaries:soap",
+   "supplementaries:soap_block"
+  ],
+  "text": "Soap cleans items like dyed banners and shulker boxes, and powers the bubble blower."
+ },
+ {
+  "items": [
+   "supplementaries:speedometer",
+   "supplementaries:speedometer_1",
+   "supplementaries:speedometer_2",
+   "supplementaries:speedometer_3",
+   "supplementaries:speedometer_4",
+   "supplementaries:speedometer_5",
+   "supplementaries:speedometer_6",
+   "supplementaries:speedometer_7",
+   "supplementaries:speedometer_8",
+   "supplementaries:speedometer_9"
+  ],
+  "text": "A speedometer that shows how fast you are moving."
+ },
+ {
+  "items": [
+   "supplementaries:statue"
+  ],
+  "text": "A decorative statue that displays an item."
+ },
+ {
+  "items": [
+   "supplementaries:sugar_cube"
+  ],
+  "text": "A sugar cube that can be fed to horses and used for sweet recipes."
+ },
+ {
+  "items": [
+   "supplementaries:timber_brace",
+   "supplementaries:timber_cross_brace",
+   "supplementaries:timber_frame"
+  ],
+  "text": "Half-timbered house decorative frames."
+ },
+ {
+  "items": [
+   "supplementaries:tiny_potato"
+  ],
+  "text": "A small potato decoration that can be placed."
+ },
+ {
+  "items": [
+   "supplementaries:urn"
+  ],
+  "text": "A decorative urn that holds items and can be broken."
+ },
+ {
+  "items": [
+   "supplementaries:wicker_fence"
+  ],
+  "text": "A woven fence made of flax."
+ },
+ {
+  "items": [
+   "supplementaries:wrench"
+  ],
+  "text": "A wrench used to rotate blocks and adjust Supplementaries machines."
+ }
+]

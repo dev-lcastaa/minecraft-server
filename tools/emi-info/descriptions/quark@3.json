@@ -1,0 +1,682 @@
+[
+ {
+  "items": [
+   "paper_wall_big",
+   "paper_wall_sakura"
+  ],
+  "text": "Decorative paper walls in larger and decorated styles, used as Japanese-style partitions and window panels. Crafted from regular paper walls."
+ },
+ {
+  "items": [
+   "pathfinders_quill",
+   "pathfinders_quill_with_biome"
+  ],
+  "text": "Used to find the biome inscribed in it, producing a Pathfinder Map when the search finishes. Trade for a blank quill with Cartographers or Wandering Traders."
+ },
+ {
+  "items": [
+   "pickarang"
+  ],
+  "text": "A pickaxe boomerang. Throw it and it mines whatever it hits, then returns with the drops. It can be enchanted for better performance."
+ },
+ {
+  "items": [
+   "pink_frame_empty",
+   "pink_frame_map",
+   "purple_frame_empty",
+   "purple_frame_map",
+   "red_frame_empty",
+   "red_frame_map",
+   "white_frame_empty",
+   "white_frame_map",
+   "yellow_frame_empty",
+   "yellow_frame_map"
+  ],
+  "text": "Dyed item frames that come in many colours, in empty and map-holding versions. They work like normal item frames and are made by dyeing frames."
+ },
+ {
+  "items": [
+   "pink_framed_glass",
+   "pink_framed_glass_pane",
+   "purple_framed_glass",
+   "purple_framed_glass_pane",
+   "red_framed_glass",
+   "red_framed_glass_pane",
+   "white_framed_glass",
+   "white_framed_glass_pane",
+   "yellow_framed_glass",
+   "yellow_framed_glass_pane"
+  ],
+  "text": "Coloured framed glass blocks and panes, glass with a dark border. Made by dyeing Framed Glass with the matching dye."
+ },
+ {
+  "items": [
+   "pink_shard",
+   "purple_shard",
+   "red_shard",
+   "white_shard",
+   "yellow_shard"
+  ],
+  "text": "Coloured glass shards. They come from breaking stained glass and are crafted back into stained glass of the same colour."
+ },
+ {
+  "items": [
+   "pink_stool",
+   "purple_stool",
+   "red_stool",
+   "white_stool",
+   "yellow_stool"
+  ],
+  "text": "Small seats that can be sat on and stay put when moved by a piston. Placing a block on top turns the stool into a table."
+ },
+ {
+  "items": [
+   "pink_shingles",
+   "pink_shingles_slab",
+   "pink_shingles_stairs",
+   "pink_shingles_vertical_slab",
+   "purple_shingles",
+   "purple_shingles_slab",
+   "purple_shingles_stairs",
+   "purple_shingles_vertical_slab",
+   "red_shingles",
+   "red_shingles_slab",
+   "red_shingles_stairs",
+   "red_shingles_vertical_slab",
+   "white_shingles",
+   "white_shingles_slab",
+   "white_shingles_stairs",
+   "white_shingles_vertical_slab",
+   "yellow_shingles",
+   "yellow_shingles_slab",
+   "yellow_shingles_stairs",
+   "yellow_shingles_vertical_slab"
+  ],
+  "text": "Terracotta shingle roofing blocks in many colours, with matching slabs, stairs and vertical slabs. Crafted from terracotta of the same colour."
+ },
+ {
+  "items": [
+   "shingles",
+   "shingles_slab",
+   "shingles_stairs",
+   "shingles_vertical_slab"
+  ],
+  "text": "Plain terracotta shingle roofing blocks with matching slab, stairs and vertical slab. Crafted from terracotta."
+ },
+ {
+  "items": [
+   "pipe"
+  ],
+  "text": "Copper pipe that moves items put in with a hopper or dropper. Items prefer to fall down, then forward, then sideways. Crafted from copper ingots and glass."
+ },
+ {
+  "items": [
+   "permafrost",
+   "permafrost_slab",
+   "permafrost_stairs",
+   "permafrost_vertical_slab",
+   "permafrost_wall"
+  ],
+  "text": "Permafrost blocks with matching slab, stairs, vertical slab and wall variants. "
+ },
+ {
+  "items": [
+   "permafrost_bricks",
+   "permafrost_bricks_slab",
+   "permafrost_bricks_stairs",
+   "permafrost_bricks_vertical_slab",
+   "permafrost_bricks_wall"
+  ],
+  "text": "Permafrost brick blocks with matching slab, stairs, vertical slab and wall variants. "
+ },
+ {
+  "items": [
+   "polished_calcite",
+   "polished_calcite_slab",
+   "polished_calcite_stairs",
+   "polished_calcite_vertical_slab"
+  ],
+  "text": "Polished calcite blocks with matching slab, stairs, vertical slab and wall variants. "
+ },
+ {
+  "items": [
+   "polished_dripstone",
+   "polished_dripstone_slab",
+   "polished_dripstone_stairs",
+   "polished_dripstone_vertical_slab"
+  ],
+  "text": "Polished dripstone blocks with matching slab, stairs, vertical slab and wall variants. "
+ },
+ {
+  "items": [
+   "polished_jasper",
+   "polished_jasper_slab",
+   "polished_jasper_stairs",
+   "polished_jasper_vertical_slab"
+  ],
+  "text": "Polished jasper blocks with matching slab, stairs, vertical slab and wall variants. "
+ },
+ {
+  "items": [
+   "polished_limestone",
+   "polished_limestone_slab",
+   "polished_limestone_stairs",
+   "polished_limestone_vertical_slab"
+  ],
+  "text": "Polished limestone blocks with matching slab, stairs, vertical slab and wall variants. "
+ },
+ {
+  "items": [
+   "polished_myalite",
+   "polished_myalite_slab",
+   "polished_myalite_stairs",
+   "polished_myalite_vertical_slab"
+  ],
+  "text": "Polished myalite blocks with matching slab, stairs, vertical slab and wall variants. "
+ },
+ {
+  "items": [
+   "polished_shale",
+   "polished_shale_slab",
+   "polished_shale_stairs",
+   "polished_shale_vertical_slab"
+  ],
+  "text": "Polished shale blocks with matching slab, stairs, vertical slab and wall variants. "
+ },
+ {
+  "items": [
+   "polished_tuff",
+   "polished_tuff_slab",
+   "polished_tuff_stairs",
+   "polished_tuff_vertical_slab"
+  ],
+  "text": "Polished tuff blocks with matching slab, stairs, vertical slab and wall variants. "
+ },
+ {
+  "items": [
+   "shale_bricks",
+   "shale_bricks_slab",
+   "shale_bricks_stairs",
+   "shale_bricks_vertical_slab",
+   "shale_bricks_wall"
+  ],
+  "text": "Shale brick blocks with matching slab, stairs, vertical slab and wall variants. "
+ },
+ {
+  "items": [
+   "shale",
+   "shale_slab",
+   "shale_stairs",
+   "shale_vertical_slab",
+   "shale_wall"
+  ],
+  "text": "Shale blocks with matching slab, stairs, vertical slab and wall variants. "
+ },
+ {
+  "items": [
+   "tuff_bricks",
+   "tuff_bricks_slab",
+   "tuff_bricks_stairs",
+   "tuff_bricks_vertical_slab",
+   "tuff_bricks_wall"
+  ],
+  "text": "Tuff brick blocks with matching slab, stairs, vertical slab and wall variants. "
+ },
+ {
+  "items": [
+   "tuff_slab",
+   "tuff_stairs",
+   "tuff_vertical_slab",
+   "tuff_wall"
+  ],
+  "text": "Tuff blocks with matching slab, stairs, vertical slab and wall variants. "
+ },
+ {
+  "items": [
+   "raw_copper_bricks",
+   "raw_copper_bricks_slab",
+   "raw_copper_bricks_stairs",
+   "raw_copper_bricks_vertical_slab",
+   "raw_copper_bricks_wall"
+  ],
+  "text": "Raw copper brick blocks with matching slab, stairs, vertical slab and wall variants. "
+ },
+ {
+  "items": [
+   "raw_gold_bricks",
+   "raw_gold_bricks_slab",
+   "raw_gold_bricks_stairs",
+   "raw_gold_bricks_vertical_slab",
+   "raw_gold_bricks_wall"
+  ],
+  "text": "Raw gold brick blocks with matching slab, stairs, vertical slab and wall variants. "
+ },
+ {
+  "items": [
+   "raw_iron_bricks",
+   "raw_iron_bricks_slab",
+   "raw_iron_bricks_stairs",
+   "raw_iron_bricks_vertical_slab",
+   "raw_iron_bricks_wall"
+  ],
+  "text": "Raw iron brick blocks with matching slab, stairs, vertical slab and wall variants. "
+ },
+ {
+  "items": [
+   "sandstone_bricks",
+   "sandstone_bricks_slab",
+   "sandstone_bricks_stairs",
+   "sandstone_bricks_vertical_slab",
+   "sandstone_bricks_wall"
+  ],
+  "text": "Sandstone brick blocks with matching slab, stairs, vertical slab and wall variants. "
+ },
+ {
+  "items": [
+   "red_sandstone_bricks",
+   "red_sandstone_bricks_slab",
+   "red_sandstone_bricks_stairs",
+   "red_sandstone_bricks_vertical_slab",
+   "red_sandstone_bricks_wall"
+  ],
+  "text": "Red sandstone brick blocks with matching slab, stairs, vertical slab and wall variants. "
+ },
+ {
+  "items": [
+   "soul_sandstone_bricks",
+   "soul_sandstone_bricks_slab",
+   "soul_sandstone_bricks_stairs",
+   "soul_sandstone_bricks_vertical_slab",
+   "soul_sandstone_bricks_wall"
+  ],
+  "text": "Soul sandstone brick blocks with matching slab, stairs, vertical slab and wall variants. "
+ },
+ {
+  "items": [
+   "soul_sandstone",
+   "soul_sandstone_slab",
+   "soul_sandstone_stairs",
+   "soul_sandstone_vertical_slab",
+   "soul_sandstone_wall"
+  ],
+  "text": "Soul sandstone blocks with matching slab, stairs, vertical slab and wall variants. "
+ },
+ {
+  "items": [
+   "smooth_soul_sandstone",
+   "smooth_soul_sandstone_slab",
+   "smooth_soul_sandstone_stairs",
+   "smooth_soul_sandstone_vertical_slab"
+  ],
+  "text": "Smooth soul sandstone blocks with matching slab, stairs, vertical slab and wall variants. "
+ },
+ {
+  "items": [
+   "rusty_iron_plate",
+   "rusty_iron_plate_slab",
+   "rusty_iron_plate_stairs",
+   "rusty_iron_plate_vertical_slab"
+  ],
+  "text": "Rusty iron plate blocks with matching slab, stairs, vertical slab and wall variants. "
+ },
+ {
+  "items": [
+   "thatch",
+   "thatch_slab",
+   "thatch_stairs",
+   "thatch_vertical_slab"
+  ],
+  "text": "Thatch blocks with matching slab, stairs, vertical slab and wall variants. Crafted from wheat."
+ },
+ {
+  "items": [
+   "shale_pillar",
+   "tuff_pillar"
+  ],
+  "text": "Decorative pillar blocks made from shale or tuff, with a ribbed texture. Can be placed in any direction."
+ },
+ {
+  "items": [
+   "potato_crate"
+  ],
+  "text": "A storage block holding nine potatoes. Crafted from potatoes and can be turned back into them."
+ },
+ {
+  "items": [
+   "prismarine_chest",
+   "prismarine_trapped_chest",
+   "purpur_chest",
+   "purpur_trapped_chest",
+   "spruce_chest",
+   "spruce_trapped_chest",
+   "warped_chest",
+   "warped_trapped_chest"
+  ],
+  "text": "Wooden-style chests in extra materials (prismarine, purpur, spruce, warped), with trapped variants that emit a redstone signal when opened."
+ },
+ {
+  "items": [
+   "ravager_hide"
+  ],
+  "text": "Drops from Ravagers in raids."
+ },
+ {
+  "items": [
+   "red_blossom_hedge",
+   "red_blossom_leaf_carpet",
+   "red_blossom_leaves",
+   "red_blossom_sapling",
+   "yellow_blossom_hedge",
+   "yellow_blossom_leaf_carpet",
+   "yellow_blossom_leaves",
+   "yellow_blossom_sapling"
+  ],
+  "text": "Blossom trees with red (Fiery Trumpet) or yellow (Sunny Trumpet) foliage, with leaves, saplings, leaf carpets and hedges for decoration."
+ },
+ {
+  "items": [
+   "red_corundum",
+   "red_corundum_cluster",
+   "red_corundum_pane",
+   "violet_corundum",
+   "violet_corundum_cluster",
+   "violet_corundum_pane",
+   "white_corundum",
+   "white_corundum_cluster",
+   "white_corundum_pane",
+   "yellow_corundum",
+   "yellow_corundum_cluster",
+   "yellow_corundum_pane"
+  ],
+  "text": "Corundum crystals found underground in large clusters. They slowly grow upward if placed deep underground and come as blocks, clusters and sheets that can redirect beacon beams."
+ },
+ {
+  "items": [
+   "waxed_black_corundum",
+   "waxed_blue_corundum",
+   "waxed_green_corundum",
+   "waxed_indigo_corundum",
+   "waxed_orange_corundum",
+   "waxed_red_corundum",
+   "waxed_violet_corundum",
+   "waxed_white_corundum",
+   "waxed_yellow_corundum"
+  ],
+  "text": "Waxed corundum crystals. Waxing stops growth and particle emission. Crafted with honeycomb."
+ },
+ {
+  "items": [
+   "red_crystal_lamp",
+   "violet_crystal_lamp",
+   "white_crystal_lamp",
+   "yellow_crystal_lamp"
+  ],
+  "text": "Crystal lamps in many colours. Craft from dye, redstone, glowstone dust and an amethyst block. When on, they change the colour of a beacon beam."
+ },
+ {
+  "items": [
+   "redstone_randomizer"
+  ],
+  "text": "A redstone component that randomly repeats an incoming signal to either its left or its right."
+ },
+ {
+  "items": [
+   "root"
+  ],
+  "text": "A decorative root plant block. Breaking it gives the root item."
+ },
+ {
+  "items": [
+   "root_item"
+  ],
+  "text": "The item form of a root, obtained by breaking roots."
+ },
+ {
+  "items": [
+   "rope"
+  ],
+  "text": "Placed on a ceiling and climbable. Right-click onto another rope to extend it down, or pull it up while sneaking. Crafted from string."
+ },
+ {
+  "items": [
+   "seed_pouch",
+   "seed_pouch_items"
+  ],
+  "text": "Holds a stack of any one seed or sapling. Right-click to put them in or take them out; it picks up matching seeds while held and plants 3x3 areas on a block."
+ },
+ {
+  "items": [
+   "shiba_spawn_egg"
+  ],
+  "text": "Spawns a Shiba, a tameable dog found in Quark biomes. Right-click a block to spawn it."
+ },
+ {
+  "items": [
+   "stoneling_spawn_egg"
+  ],
+  "text": "Spawns a Stoneling, a small stone creature that lives underground. Right-click a block to spawn it."
+ },
+ {
+  "items": [
+   "toretoise_spawn_egg"
+  ],
+  "text": "Spawns an Oretoise, a slow ore-covered tortoise found underground. Right-click a block to spawn it."
+ },
+ {
+  "items": [
+   "wraith_spawn_egg"
+  ],
+  "text": "Spawns a Wraith, a ghostly mob found in Soul Sand Valleys. Right-click a block to spawn it."
+ },
+ {
+  "items": [
+   "shiny_slime_in_a_bucket",
+   "shiny_slime_in_a_bucket_excited",
+   "slime_in_a_bucket",
+   "slime_in_a_bucket_excited"
+  ],
+  "text": "Slime caught with a bucket on a tiny slime. It starts jumping in the bucket when you stand in a slime chunk."
+ },
+ {
+  "items": [
+   "smithing_template_rune"
+  ],
+  "text": "Combine in a smithing table with an enchanted item to change the colour of its glint. Purely visual."
+ },
+ {
+  "items": [
+   "soul_bead"
+  ],
+  "text": "Dropped by Wraiths in Soul Sand Valleys. When used, it flies toward the nearest Nether Fortress."
+ },
+ {
+  "items": [
+   "stick_block"
+  ],
+  "text": "A block of nine sticks, crafted from sticks and usable as compact storage or fuel."
+ },
+ {
+  "items": [
+   "sugar_cane_block"
+  ],
+  "text": "A bundle of nine sugar cane, crafted from sugar cane, usable as compact storage."
+ },
+ {
+  "items": [
+   "stone_brick_lamp",
+   "stone_lamp"
+  ],
+  "text": "Lamps made of stone or stone bricks that give off light, for lighting stone builds."
+ },
+ {
+  "items": [
+   "sturdy_stone"
+  ],
+  "text": "Hard decorative stone crafted from nine cobblestone."
+ },
+ {
+  "items": [
+   "tiny_potato"
+  ],
+  "text": "A decorative potato block that believes in you. Crafted with a potato."
+ },
+ {
+  "items": [
+   "torch_arrow"
+  ],
+  "text": "An arrow that tries to place a torch where it lands. Crafted from a torch and an arrow."
+ },
+ {
+  "items": [
+   "tropical_fish_bucket_betty",
+   "tropical_fish_bucket_blockfish",
+   "tropical_fish_bucket_brinely",
+   "tropical_fish_bucket_clayfish",
+   "tropical_fish_bucket_dasher",
+   "tropical_fish_bucket_flopper",
+   "tropical_fish_bucket_glitter",
+   "tropical_fish_bucket_kob",
+   "tropical_fish_bucket_snooper",
+   "tropical_fish_bucket_spotty",
+   "tropical_fish_bucket_stripey",
+   "tropical_fish_bucket_sunstreak"
+  ],
+  "text": "Bucket of a specific named tropical fish variety. Place it in water to release the fish."
+ },
+ {
+  "items": [
+   "trowel"
+  ],
+  "text": "Randomly places a block from your hotbar when used on a block. Repeating the same block across slots raises its odds. Crafted from iron ingots and a stick."
+ },
+ {
+  "items": [
+   "vertical_acacia_planks",
+   "vertical_ancient_planks",
+   "vertical_azalea_planks",
+   "vertical_bamboo_planks",
+   "vertical_birch_planks",
+   "vertical_blossom_planks",
+   "vertical_cherry_planks",
+   "vertical_crimson_planks",
+   "vertical_dark_oak_planks",
+   "vertical_jungle_planks",
+   "vertical_mangrove_planks",
+   "vertical_oak_planks",
+   "vertical_spruce_planks",
+   "vertical_warped_planks"
+  ],
+  "text": "Planks with a vertical grain in various wood types. Crafted from regular planks."
+ },
+ {
+  "items": [
+   "spruce_bookshelf",
+   "warped_bookshelf"
+  ],
+  "text": "Bookshelves made from spruce or warped planks. They provide enchanting power like regular bookshelves."
+ },
+ {
+  "items": [
+   "spruce_ladder",
+   "warped_ladder"
+  ],
+  "text": "Ladders in spruce or warped wood. Right-click onto another ladder to extend it downward."
+ },
+ {
+  "items": [
+   "spruce_post",
+   "stripped_acacia_post",
+   "stripped_ancient_post",
+   "stripped_azalea_post",
+   "stripped_bamboo_post",
+   "stripped_birch_post",
+   "stripped_blossom_post",
+   "stripped_cherry_post",
+   "stripped_crimson_post",
+   "stripped_dark_oak_post",
+   "stripped_jungle_post",
+   "stripped_mangrove_post",
+   "stripped_oak_post",
+   "stripped_spruce_post",
+   "stripped_warped_post",
+   "warped_post"
+  ],
+  "text": "Wooden posts that can be placed on any axis. Chains and lanterns connect to them. Stripped versions are made with an axe."
+ },
+ {
+  "items": [
+   "stripped_ancient_log",
+   "stripped_ancient_wood",
+   "stripped_azalea_log",
+   "stripped_azalea_wood",
+   "stripped_blossom_log",
+   "stripped_blossom_wood"
+  ],
+  "text": "Stripped logs and wood of the Ashen, Azalea and Trumpet trees, made by using an axe on the unstripped version."
+ },
+ {
+  "items": [
+   "spruce_hedge",
+   "spruce_leaf_carpet"
+  ],
+  "text": "Spruce leaf hedges and carpets for decoration. Crafted from spruce leaves."
+ },
+ {
+  "items": [
+   "spruce_slab",
+   "spruce_vertical_slab",
+   "warped_vertical_slab"
+  ],
+  "text": "Wooden slabs in spruce and warped wood, with vertical variants that stack sideways."
+ },
+ {
+  "items": [
+   "polished_andesite_vertical_slab",
+   "polished_blackstone_brick_vertical_slab",
+   "polished_blackstone_vertical_slab",
+   "polished_deepslate_vertical_slab",
+   "polished_diorite_vertical_slab",
+   "polished_granite_vertical_slab",
+   "prismarine_brick_vertical_slab",
+   "prismarine_vertical_slab",
+   "purpur_vertical_slab",
+   "quartz_vertical_slab",
+   "red_nether_brick_vertical_slab",
+   "red_sandstone_vertical_slab",
+   "sandstone_vertical_slab",
+   "smooth_quartz_vertical_slab",
+   "smooth_red_sandstone_vertical_slab",
+   "smooth_sandstone_vertical_slab",
+   "smooth_stone_vertical_slab",
+   "stone_brick_vertical_slab",
+   "stone_vertical_slab",
+   "waxed_cut_copper_vertical_slab",
+   "waxed_exposed_cut_copper_vertical_slab",
+   "waxed_oxidized_cut_copper_vertical_slab",
+   "waxed_weathered_cut_copper_vertical_slab",
+   "weathered_cut_copper_vertical_slab"
+  ],
+  "text": "Vertical slabs for many vanilla blocks. They stand upright and can be placed on any side of a block. Crafted from slabs."
+ },
+ {
+  "items": [
+   "polished_andesite_slab",
+   "polished_diorite_slab",
+   "polished_granite_slab",
+   "prismarine_brick_slab",
+   "prismarine_slab",
+   "purpur_slab",
+   "quartz_slab",
+   "red_nether_brick_slab",
+   "red_sandstone_slab",
+   "sandstone_slab",
+   "smooth_quartz_slab",
+   "smooth_red_sandstone_slab",
+   "smooth_sandstone_slab",
+   "smooth_stone_slab",
+   "stone_brick_slab",
+   "stone_slab"
+  ],
+  "text": "Slabs of vanilla blocks added by Quark. Crafted from the matching block."
+ }
+]

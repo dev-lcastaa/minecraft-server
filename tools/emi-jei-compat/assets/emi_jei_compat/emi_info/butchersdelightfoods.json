@@ -1,0 +1,42 @@
+[
+ {
+  "items": [
+   "butchersdelightfoods:beefribs",
+   "butchersdelightfoods:beeftenderloin",
+   "butchersdelightfoods:goat_loin",
+   "butchersdelightfoods:goat_shank",
+   "butchersdelightfoods:goatrack",
+   "butchersdelightfoods:ham",
+   "butchersdelightfoods:legcow",
+   "butchersdelightfoods:llama_leg",
+   "butchersdelightfoods:llama_loin",
+   "butchersdelightfoods:llamma_ribs",
+   "butchersdelightfoods:porkloin",
+   "butchersdelightfoods:porkribs",
+   "butchersdelightfoods:sheeploin",
+   "butchersdelightfoods:sheeprack",
+   "butchersdelightfoods:sheepshank"
+  ],
+  "text": "Raw cuts of meat from butchering animals. Cook them in a furnace, smoker, campfire or skillet to make the cooked version."
+ },
+ {
+  "items": [
+   "butchersdelightfoods:coockedbeeftenderloin",
+   "butchersdelightfoods:cooked_goat_loin",
+   "butchersdelightfoods:cooked_goat_rack",
+   "butchersdelightfoods:cooked_goat_shank",
+   "butchersdelightfoods:cooked_ham",
+   "butchersdelightfoods:cooked_leg_cow",
+   "butchersdelightfoods:cooked_llama_leg",
+   "butchersdelightfoods:cooked_llama_loin",
+   "butchersdelightfoods:cooked_llama_ribs",
+   "butchersdelightfoods:cooked_sheeploin",
+   "butchersdelightfoods:cookedbeefribs",
+   "butchersdelightfoods:cookedporkloin",
+   "butchersdelightfoods:cookedporkribs",
+   "butchersdelightfoods:cookedsheeprack",
+   "butchersdelightfoods:cookedsheepshank"
+  ],
+  "text": "Cooked cuts of meat. Eat them to restore hunger, or use them in recipes."
+ }
+]

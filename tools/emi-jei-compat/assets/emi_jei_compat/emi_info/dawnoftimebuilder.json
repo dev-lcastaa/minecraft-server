@@ -1,0 +1,1667 @@
+[
+ {
+  "items": [
+   "dawnoftimebuilder:acacia_beam",
+   "dawnoftimebuilder:bamboo_beam",
+   "dawnoftimebuilder:birch_beam",
+   "dawnoftimebuilder:cherry_beam",
+   "dawnoftimebuilder:crimson_beam",
+   "dawnoftimebuilder:dark_oak_beam",
+   "dawnoftimebuilder:jungle_beam",
+   "dawnoftimebuilder:mangrove_beam",
+   "dawnoftimebuilder:oak_beam",
+   "dawnoftimebuilder:charred_spruce_beam"
+  ],
+  "text": "Decorative wooden beams from Dawn of Time Builder, in many wood types. Shift + right-click a beam to add or remove its base."
+ },
+ {
+  "items": [
+   "dawnoftimebuilder:acacia_support_beam",
+   "dawnoftimebuilder:bamboo_support_beam",
+   "dawnoftimebuilder:birch_support_beam",
+   "dawnoftimebuilder:cherry_support_beam",
+   "dawnoftimebuilder:crimson_support_beam",
+   "dawnoftimebuilder:dark_oak_support_beam",
+   "dawnoftimebuilder:jungle_support_beam",
+   "dawnoftimebuilder:mangrove_support_beam",
+   "dawnoftimebuilder:oak_support_beam",
+   "dawnoftimebuilder:charred_spruce_support_beam"
+  ],
+  "text": "Wooden support beams with a decorative bracket, in many wood types. Used under roofs, balconies and overhangs for a timber-framed look."
+ },
+ {
+  "items": [
+   "dawnoftimebuilder:acacia_support_slab",
+   "dawnoftimebuilder:bamboo_support_slab",
+   "dawnoftimebuilder:birch_support_slab",
+   "dawnoftimebuilder:cherry_support_slab",
+   "dawnoftimebuilder:crimson_support_slab",
+   "dawnoftimebuilder:dark_oak_support_slab",
+   "dawnoftimebuilder:jungle_support_slab",
+   "dawnoftimebuilder:mangrove_support_slab",
+   "dawnoftimebuilder:oak_support_slab",
+   "dawnoftimebuilder:charred_spruce_support_slab"
+  ],
+  "text": "Slabs with built-in wooden support beams, in many wood types. Ideal for decorating the underside of roofs and eaves."
+ },
+ {
+  "items": [
+   "dawnoftimebuilder:acacia_lattice",
+   "dawnoftimebuilder:bamboo_lattice",
+   "dawnoftimebuilder:birch_lattice",
+   "dawnoftimebuilder:cherry_lattice",
+   "dawnoftimebuilder:crimson_lattice",
+   "dawnoftimebuilder:dark_oak_lattice",
+   "dawnoftimebuilder:jungle_lattice",
+   "dawnoftimebuilder:mangrove_lattice",
+   "dawnoftimebuilder:oak_lattice",
+   "dawnoftimebuilder:charred_spruce_lattice"
+  ],
+  "text": "Thin wooden lattice panels in many wood types, used for screens, fences and garden trellises. Plants can be grown against them."
+ },
+ {
+  "items": [
+   "dawnoftimebuilder:blue_painted_lattice"
+  ],
+  "text": "A decorative lattice panel painted blue. Used for screens, trellises and detailing on painted wooden buildings."
+ },
+ {
+  "items": [
+   "dawnoftimebuilder:acacia_leaves_edge",
+   "dawnoftimebuilder:birch_leaves_edge",
+   "dawnoftimebuilder:cherry_leaves_edge",
+   "dawnoftimebuilder:dark_oak_leaves_edge",
+   "dawnoftimebuilder:jungle_leaves_edge",
+   "dawnoftimebuilder:mangrove_leaves_edge",
+   "dawnoftimebuilder:oak_leaves_edge"
+  ],
+  "text": "Thin edge-shaped leaf blocks in several tree types. Useful for sculpting hedges, thatch and foliage without full blocks."
+ },
+ {
+  "items": [
+   "dawnoftimebuilder:acacia_leaves_plate",
+   "dawnoftimebuilder:birch_leaves_plate",
+   "dawnoftimebuilder:cherry_leaves_plate",
+   "dawnoftimebuilder:dark_oak_leaves_plate",
+   "dawnoftimebuilder:jungle_leaves_plate",
+   "dawnoftimebuilder:mangrove_leaves_plate",
+   "dawnoftimebuilder:oak_leaves_plate"
+  ],
+  "text": "Thin plate-shaped leaf blocks in several tree types. Useful for flat foliage, hedges and roof thatch details."
+ },
+ {
+  "items": [
+   "dawnoftimebuilder:acacia_pergola",
+   "dawnoftimebuilder:bamboo_pergola",
+   "dawnoftimebuilder:birch_pergola",
+   "dawnoftimebuilder:cherry_pergola",
+   "dawnoftimebuilder:crimson_pergola",
+   "dawnoftimebuilder:dark_oak_pergola",
+   "dawnoftimebuilder:jungle_pergola",
+   "dawnoftimebuilder:mangrove_pergola",
+   "dawnoftimebuilder:oak_pergola",
+   "dawnoftimebuilder:charred_spruce_pergola"
+  ],
+  "text": "Open wooden pergola frames in many wood types, placed overhead as garden or porch roofing. They connect to neighbouring pergolas."
+ },
+ {
+  "items": [
+   "dawnoftimebuilder:acacia_planks_edge",
+   "dawnoftimebuilder:bamboo_planks_edge",
+   "dawnoftimebuilder:birch_planks_edge",
+   "dawnoftimebuilder:cherry_planks_edge",
+   "dawnoftimebuilder:crimson_planks_edge",
+   "dawnoftimebuilder:dark_oak_planks_edge",
+   "dawnoftimebuilder:jungle_planks_edge",
+   "dawnoftimebuilder:mangrove_planks_edge",
+   "dawnoftimebuilder:oak_planks_edge",
+   "dawnoftimebuilder:charred_spruce_planks_edge",
+   "dawnoftimebuilder:painted_acacia_planks_edge"
+  ],
+  "text": "Thin edge-shaped plank blocks in many wood types, for trims, thin walls and fine building details."
+ },
+ {
+  "items": [
+   "dawnoftimebuilder:acacia_planks_plate",
+   "dawnoftimebuilder:bamboo_planks_plate",
+   "dawnoftimebuilder:birch_planks_plate",
+   "dawnoftimebuilder:cherry_planks_plate",
+   "dawnoftimebuilder:crimson_planks_plate",
+   "dawnoftimebuilder:dark_oak_planks_plate",
+   "dawnoftimebuilder:jungle_planks_plate",
+   "dawnoftimebuilder:mangrove_planks_plate",
+   "dawnoftimebuilder:oak_planks_plate",
+   "dawnoftimebuilder:charred_spruce_planks_plate",
+   "dawnoftimebuilder:painted_acacia_planks_plate"
+  ],
+  "text": "Thin plate-shaped plank blocks in many wood types, for flat panels, floors and fine building details."
+ },
+ {
+  "items": [
+   "dawnoftimebuilder:acacia_wall",
+   "dawnoftimebuilder:bamboo_wall",
+   "dawnoftimebuilder:birch_wall",
+   "dawnoftimebuilder:cherry_wall",
+   "dawnoftimebuilder:crimson_wall",
+   "dawnoftimebuilder:dark_oak_wall",
+   "dawnoftimebuilder:jungle_wall",
+   "dawnoftimebuilder:mangrove_wall",
+   "dawnoftimebuilder:oak_wall",
+   "dawnoftimebuilder:charred_spruce_wall"
+  ],
+  "text": "Wooden walls in many wood types. They connect to adjacent blocks like stone walls and are crafted from planks."
+ },
+ {
+  "items": [
+   "dawnoftimebuilder:big_flower_pot",
+   "dawnoftimebuilder:marble_big_flower_pot"
+  ],
+  "text": "Large flower pots that hold bigger plants than a vanilla pot. Right-click with a plant to fill them."
+ },
+ {
+  "items": [
+   "dawnoftimebuilder:ikebana_flower_pot"
+  ],
+  "text": "A small Japanese ikebana pot for flower arrangements. Right-click with a flower to place it."
+ },
+ {
+  "items": [
+   "dawnoftimebuilder:birch_couch"
+  ],
+  "text": "A birch wood couch. Right-click to sit on it; neighbouring couches connect into a longer sofa."
+ },
+ {
+  "items": [
+   "dawnoftimebuilder:birch_footstool"
+  ],
+  "text": "A small birch footstool. Right-click to sit on it as a low seat."
+ },
+ {
+  "items": [
+   "dawnoftimebuilder:birch_fancy_fence"
+  ],
+  "text": "An ornate birch fence. It connects to neighbouring fences and blocks, and can be stacked on itself for taller designs."
+ },
+ {
+  "items": [
+   "dawnoftimebuilder:birch_window"
+  ],
+  "text": "A birch-framed window pane. It connects with neighbouring windows and blends into walls."
+ },
+ {
+  "items": [
+   "dawnoftimebuilder:black_wrought_iron_baluster"
+  ],
+  "text": "A black wrought iron baluster, used for balconies, railings and terraces."
+ },
+ {
+  "items": [
+   "dawnoftimebuilder:black_wrought_iron_fence"
+  ],
+  "text": "A decorative black wrought iron fence that connects to neighbouring blocks."
+ },
+ {
+  "items": [
+   "dawnoftimebuilder:blue_painted_stone",
+   "dawnoftimebuilder:blue_plastered_stone"
+  ],
+  "text": "Full blocks of blue painted or plastered stone, used as colourful building walls."
+ },
+ {
+  "items": [
+   "dawnoftimebuilder:blue_painted_stone_edge",
+   "dawnoftimebuilder:blue_plastered_stone_edge",
+   "dawnoftimebuilder:green_painted_stone_edge",
+   "dawnoftimebuilder:green_plastered_stone_edge",
+   "dawnoftimebuilder:plastered_stone_edge"
+  ],
+  "text": "Thin edge-shaped painted or plastered stone blocks in blue, green and plain colours, for trims and fine detail."
+ },
+ {
+  "items": [
+   "dawnoftimebuilder:blue_painted_stone_plate",
+   "dawnoftimebuilder:blue_plastered_stone_plate",
+   "dawnoftimebuilder:green_painted_stone_plate",
+   "dawnoftimebuilder:green_plastered_stone_plate",
+   "dawnoftimebuilder:plastered_stone_plate"
+  ],
+  "text": "Thin plate-shaped painted or plastered stone blocks in blue, green and plain colours, for flat panels and fine detail."
+ },
+ {
+  "items": [
+   "dawnoftimebuilder:blue_painted_stone_slab",
+   "dawnoftimebuilder:blue_plastered_stone_slab",
+   "dawnoftimebuilder:green_painted_stone_slab",
+   "dawnoftimebuilder:green_plastered_stone_slab",
+   "dawnoftimebuilder:plastered_stone_slab"
+  ],
+  "text": "Slabs of painted or plastered stone in blue, green and plain colours."
+ },
+ {
+  "items": [
+   "dawnoftimebuilder:blue_painted_stone_stairs",
+   "dawnoftimebuilder:blue_plastered_stone_stairs",
+   "dawnoftimebuilder:green_painted_stone_stairs",
+   "dawnoftimebuilder:green_plastered_stone_stairs",
+   "dawnoftimebuilder:plastered_stone_stairs"
+  ],
+  "text": "Stairs of painted or plastered stone in blue, green and plain colours."
+ },
+ {
+  "items": [
+   "dawnoftimebuilder:blue_plastered_stone_column",
+   "dawnoftimebuilder:green_plastered_stone_column",
+   "dawnoftimebuilder:plastered_stone_column"
+  ],
+  "text": "Plastered stone columns in blue, green and plain colours. Right-click to increase its size or shift + right-click to reduce it."
+ },
+ {
+  "items": [
+   "dawnoftimebuilder:blue_plastered_stone_window",
+   "dawnoftimebuilder:green_plastered_stone_window",
+   "dawnoftimebuilder:plastered_stone_window"
+  ],
+  "text": "Windows set in plastered stone, in blue, green and plain colours. They connect with neighbouring windows."
+ },
+ {
+  "items": [
+   "dawnoftimebuilder:blue_round_template",
+   "dawnoftimebuilder:blue_wave_template"
+  ],
+  "text": "Blue ceramic-style pattern templates in round and wave designs, used as decorative wall blocks."
+ },
+ {
+  "items": [
+   "dawnoftimebuilder:calcite_powder"
+  ],
+  "text": "A fine white powder made from calcite. Used as an ingredient to craft plaster and limestone-style building blocks."
+ },
+ {
+  "items": [
+   "dawnoftimebuilder:candlestick"
+  ],
+  "text": "A decorative candlestick that holds a candle. Place it on tables and surfaces to light a room."
+ },
+ {
+  "items": [
+   "dawnoftimebuilder:cast_iron_teacup_decorated",
+   "dawnoftimebuilder:cast_iron_teacup_gray",
+   "dawnoftimebuilder:cast_iron_teacup_green"
+  ],
+  "text": "Cast iron teacups in decorated, gray and green styles, used as table decoration."
+ },
+ {
+  "items": [
+   "dawnoftimebuilder:cast_iron_teapot_decorated",
+   "dawnoftimebuilder:cast_iron_teapot_gray",
+   "dawnoftimebuilder:cast_iron_teapot_green"
+  ],
+  "text": "Cast iron teapots in decorated, gray and green styles. Can be placed above an irori fireplace, where they produce smoke when the fire is lit."
+ },
+ {
+  "items": [
+   "dawnoftimebuilder:charred_spruce_boards",
+   "dawnoftimebuilder:charred_spruce_planks"
+  ],
+  "text": "Blackened charred spruce building blocks in boards and planks styles, in the Japanese burnt-wood tradition."
+ },
+ {
+  "items": [
+   "dawnoftimebuilder:charred_spruce_boards_edge",
+   "dawnoftimebuilder:charred_spruce_boards_plate",
+   "dawnoftimebuilder:charred_spruce_boards_slab",
+   "dawnoftimebuilder:charred_spruce_boards_stairs"
+  ],
+  "text": "Edge, plate, slab and stair shapes of charred spruce boards for fine detailing."
+ },
+ {
+  "items": [
+   "dawnoftimebuilder:charred_spruce_planks_slab",
+   "dawnoftimebuilder:charred_spruce_planks_stairs"
+  ],
+  "text": "Slab and stair shapes of charred spruce planks."
+ },
+ {
+  "items": [
+   "dawnoftimebuilder:charred_spruce_door",
+   "dawnoftimebuilder:charred_spruce_trapdoor"
+  ],
+  "text": "A charred spruce door and trapdoor, with a dark burnt-wood finish."
+ },
+ {
+  "items": [
+   "dawnoftimebuilder:charred_spruce_fancy_railing"
+  ],
+  "text": "An ornate charred spruce railing that can be used as a fence. Stack it by clicking the top face; its design changes when placed under a block, handy for framing windows."
+ },
+ {
+  "items": [
+   "dawnoftimebuilder:charred_spruce_railing"
+  ],
+  "text": "A charred spruce railing. Right-click to add a column; use shift to remove it."
+ },
+ {
+  "items": [
+   "dawnoftimebuilder:charred_spruce_fence",
+   "dawnoftimebuilder:charred_spruce_fence_gate"
+  ],
+  "text": "A charred spruce fence and matching fence gate in a dark burnt-wood finish."
+ },
+ {
+  "items": [
+   "dawnoftimebuilder:charred_spruce_foundation",
+   "dawnoftimebuilder:charred_spruce_foundation_slab"
+  ],
+  "text": "Charred spruce foundation blocks and slabs, used as the base of traditional timber buildings."
+ },
+ {
+  "items": [
+   "dawnoftimebuilder:charred_spruce_glass_pane"
+  ],
+  "text": "A glass pane framed in charred spruce, for windows in dark timber buildings."
+ },
+ {
+  "items": [
+   "dawnoftimebuilder:charred_spruce_log_stripped"
+  ],
+  "text": "A stripped charred spruce log, made by stripping a charred spruce log with an axe."
+ },
+ {
+  "items": [
+   "dawnoftimebuilder:charred_spruce_roof_support"
+  ],
+  "text": "A charred spruce roof support. Merges with a slab when placed below one, ideal for decorating a roof."
+ },
+ {
+  "items": [
+   "dawnoftimebuilder:charred_spruce_shutters",
+   "dawnoftimebuilder:charred_spruce_tall_shutters",
+   "dawnoftimebuilder:green_painted_oak_shutters"
+  ],
+  "text": "Window shutters in charred spruce and green painted oak, including tall versions. Open and close by right-clicking."
+ },
+ {
+  "items": [
+   "dawnoftimebuilder:charred_spruce_timber_frame",
+   "dawnoftimebuilder:charred_spruce_timber_frame_pillar"
+  ],
+  "text": "Charred spruce timber frame wall blocks and pillars for half-timbered building styles."
+ },
+ {
+  "items": [
+   "dawnoftimebuilder:charred_spruce_window"
+  ],
+  "text": "A charred spruce window that connects with neighbouring windows."
+ },
+ {
+  "items": [
+   "dawnoftimebuilder:chinese_banner_pattern",
+   "dawnoftimebuilder:french_banner_pattern",
+   "dawnoftimebuilder:german_banner_pattern",
+   "dawnoftimebuilder:japanese_banner_pattern",
+   "dawnoftimebuilder:persian_banner_pattern"
+  ],
+  "text": "Banner patterns that add national emblems to banners (Chinese, French, German, Japanese, Persian). Use them in a loom with a banner."
+ },
+ {
+  "items": [
+   "dawnoftimebuilder:chinese_emblem",
+   "dawnoftimebuilder:french_emblem",
+   "dawnoftimebuilder:german_emblem",
+   "dawnoftimebuilder:japanese_emblem",
+   "dawnoftimebuilder:persian_emblem"
+  ],
+  "text": "Decorative emblem blocks bearing national symbols (Chinese, French baguette, German, Japanese, Persian) for walls and decoration."
+ },
+ {
+  "items": [
+   "dawnoftimebuilder:chiseled_plastered_stone",
+   "dawnoftimebuilder:green_chiseled_plastered_stone",
+   "dawnoftimebuilder:ornamented_chiseled_plastered_stone",
+   "dawnoftimebuilder:green_ornamented_chiseled_plastered_stone"
+  ],
+  "text": "Chiseled plastered stone blocks in plain and green colours, with or without ornaments, for decorative bands."
+ },
+ {
+  "items": [
+   "dawnoftimebuilder:chiseled_plastered_stone_frieze",
+   "dawnoftimebuilder:green_ornamented_plastered_stone_frieze",
+   "dawnoftimebuilder:green_plastered_stone_frieze",
+   "dawnoftimebuilder:green_sculpted_plastered_stone_frieze",
+   "dawnoftimebuilder:green_small_plastered_stone_frieze"
+  ],
+  "text": "Decorative plastered stone friezes in plain and green colours, placed along the top of walls for ornamental trim."
+ },
+ {
+  "items": [
+   "dawnoftimebuilder:clay_tile",
+   "dawnoftimebuilder:clay_tile_black",
+   "dawnoftimebuilder:clay_tile_blue",
+   "dawnoftimebuilder:clay_tile_cyan",
+   "dawnoftimebuilder:clay_tile_orange",
+   "dawnoftimebuilder:clay_tile_white"
+  ],
+  "text": "Decorative clay tile blocks in several colours, used for floors and wall decoration."
+ },
+ {
+  "items": [
+   "dawnoftimebuilder:cobbled_limestone",
+   "dawnoftimebuilder:limestone_bricks"
+  ],
+  "text": "Limestone building blocks: cobbled limestone and limestone bricks."
+ },
+ {
+  "items": [
+   "dawnoftimebuilder:cobbled_limestone_edge",
+   "dawnoftimebuilder:cobblestone_edge",
+   "dawnoftimebuilder:limestone_bricks_edge",
+   "dawnoftimebuilder:cut_sandstone_edge"
+  ],
+  "text": "Thin edge-shaped stone blocks in cobbled limestone, cobblestone, limestone brick and cut sandstone."
+ },
+ {
+  "items": [
+   "dawnoftimebuilder:cobbled_limestone_plate",
+   "dawnoftimebuilder:cobblestone_plate",
+   "dawnoftimebuilder:limestone_bricks_plate",
+   "dawnoftimebuilder:cut_sandstone_plate"
+  ],
+  "text": "Thin plate-shaped stone blocks in cobbled limestone, cobblestone, limestone brick and cut sandstone."
+ },
+ {
+  "items": [
+   "dawnoftimebuilder:cobbled_limestone_slab",
+   "dawnoftimebuilder:limestone_bricks_slab"
+  ],
+  "text": "Slabs of cobbled limestone and limestone bricks."
+ },
+ {
+  "items": [
+   "dawnoftimebuilder:cobbled_limestone_stairs",
+   "dawnoftimebuilder:limestone_bricks_stairs",
+   "dawnoftimebuilder:cut_sandstone_stairs"
+  ],
+  "text": "Stairs of cobbled limestone, limestone bricks and cut sandstone."
+ },
+ {
+  "items": [
+   "dawnoftimebuilder:copper_roof_tiles"
+  ],
+  "text": "Copper roof tile blocks, giving roofs a metallic look that weathers like copper."
+ },
+ {
+  "items": [
+   "dawnoftimebuilder:copper_roof_tiles_edge",
+   "dawnoftimebuilder:flat_roof_tiles_edge",
+   "dawnoftimebuilder:gray_roof_tiles_edge",
+   "dawnoftimebuilder:green_roof_tiles_edge",
+   "dawnoftimebuilder:ochre_roof_tiles_edge"
+  ],
+  "text": "Thin edge-shaped roof tile blocks in copper, flat, gray, green and ochre."
+ },
+ {
+  "items": [
+   "dawnoftimebuilder:copper_roof_tiles_plate",
+   "dawnoftimebuilder:flat_roof_tiles_plate",
+   "dawnoftimebuilder:gray_roof_tiles_plate",
+   "dawnoftimebuilder:green_roof_tiles_plate",
+   "dawnoftimebuilder:ochre_roof_tiles_plate"
+  ],
+  "text": "Thin plate-shaped roof tile blocks in copper, flat, gray, green and ochre."
+ },
+ {
+  "items": [
+   "dawnoftimebuilder:copper_roof_tiles_slab",
+   "dawnoftimebuilder:flat_roof_tiles_slab",
+   "dawnoftimebuilder:gray_roof_tiles_slab",
+   "dawnoftimebuilder:green_roof_tiles_slab",
+   "dawnoftimebuilder:ochre_roof_tiles_slab"
+  ],
+  "text": "Roof tile slabs in copper, flat, gray, green and ochre."
+ },
+ {
+  "items": [
+   "dawnoftimebuilder:copper_roof_tiles_stairs",
+   "dawnoftimebuilder:flat_roof_tiles_stairs",
+   "dawnoftimebuilder:gray_roof_tiles_stairs",
+   "dawnoftimebuilder:green_roof_tiles_stairs",
+   "dawnoftimebuilder:ochre_roof_tiles_stairs"
+  ],
+  "text": "Roof tile stairs in copper, flat, gray, green and ochre, ideal for sloped roofs."
+ },
+ {
+  "items": [
+   "dawnoftimebuilder:covered_sandstone_wall"
+  ],
+  "text": "A sandstone wall with a covered, plastered finish. Connects to neighbouring blocks like other walls."
+ },
+ {
+  "items": [
+   "dawnoftimebuilder:curved_raked_gravel"
+  ],
+  "text": "Zen garden gravel raked into curved lines. Place several to form flowing patterns."
+ },
+ {
+  "items": [
+   "dawnoftimebuilder:dawn_of_time"
+  ],
+  "text": "The Dawn of Time Builder mod's tab icon block, used as an ornamental decoration."
+ },
+ {
+  "items": [
+   "dawnoftimebuilder:pre_columbian"
+  ],
+  "text": "A Pre-Columbian themed decorative block, part of the mod's Pre-Columbian building set."
+ },
+ {
+  "items": [
+   "dawnoftimebuilder:feathered_serpent_sculpture"
+  ],
+  "text": "A decorative sculpture of a feathered serpent in Pre-Columbian style."
+ },
+ {
+  "items": [
+   "dawnoftimebuilder:fireplace",
+   "dawnoftimebuilder:limestone_fireplace"
+  ],
+  "text": "Open fireplaces. Ignite with a lighter, fireball or flaming arrow; extinguish with a lighter, snowball or water potion."
+ },
+ {
+  "items": [
+   "dawnoftimebuilder:irori_fireplace"
+  ],
+  "text": "A traditional Japanese sunken hearth. A teapot can be placed above it and will produce smoke when the fire is lit."
+ },
+ {
+  "items": [
+   "dawnoftimebuilder:flat_roof_tiles",
+   "dawnoftimebuilder:gray_roof_tiles",
+   "dawnoftimebuilder:green_roof_tiles",
+   "dawnoftimebuilder:ochre_roof_tiles"
+  ],
+  "text": "Full roof tile blocks in flat, gray, green and ochre colours."
+ },
+ {
+  "items": [
+   "dawnoftimebuilder:flat_roof_tiles_chimney",
+   "dawnoftimebuilder:limestone_chimney"
+  ],
+  "text": "Chimney blocks in flat roof tile and limestone styles. Place on top of a fireplace or roof to vent smoke."
+ },
+ {
+  "items": [
+   "dawnoftimebuilder:flat_roof_tiles_wall",
+   "dawnoftimebuilder:gray_roof_tiles_wall",
+   "dawnoftimebuilder:ochre_roof_tiles_wall"
+  ],
+  "text": "Walls made of roof tile material in flat, gray and ochre colours."
+ },
+ {
+  "items": [
+   "dawnoftimebuilder:gold_plated_smooth_block"
+  ],
+  "text": "A smooth block with a gold plated finish, for luxurious builds."
+ },
+ {
+  "items": [
+   "dawnoftimebuilder:gold_plated_smooth_edge"
+  ],
+  "text": "A thin edge-shaped gold plated smooth block."
+ },
+ {
+  "items": [
+   "dawnoftimebuilder:gold_plated_smooth_plate"
+  ],
+  "text": "A thin plate-shaped gold plated smooth block."
+ },
+ {
+  "items": [
+   "dawnoftimebuilder:gold_plated_smooth_slab"
+  ],
+  "text": "A gold plated smooth slab."
+ },
+ {
+  "items": [
+   "dawnoftimebuilder:gold_plated_smooth_stairs"
+  ],
+  "text": "Gold plated smooth stairs."
+ },
+ {
+  "items": [
+   "dawnoftimebuilder:gold_plated_smooth_wall"
+  ],
+  "text": "A gold plated smooth wall."
+ },
+ {
+  "items": [
+   "dawnoftimebuilder:gravel_slab"
+  ],
+  "text": "A slab made of gravel, for paths and garden floors."
+ },
+ {
+  "items": [
+   "dawnoftimebuilder:gray_clay_roof_tile",
+   "dawnoftimebuilder:green_clay_roof_tile"
+  ],
+  "text": "Gray and green clay roof tile blocks for traditional roofs."
+ },
+ {
+  "items": [
+   "dawnoftimebuilder:green_painted_decorated_window",
+   "dawnoftimebuilder:green_painted_diamond_window",
+   "dawnoftimebuilder:green_painted_straight_window",
+   "dawnoftimebuilder:green_painted_window"
+  ],
+  "text": "Green painted wooden windows in decorated, diamond, straight and plain styles. They connect with neighbouring windows."
+ },
+ {
+  "items": [
+   "dawnoftimebuilder:green_painted_oak_door"
+  ],
+  "text": "A green painted oak door."
+ },
+ {
+  "items": [
+   "dawnoftimebuilder:green_painted_stone",
+   "dawnoftimebuilder:green_plastered_stone"
+  ],
+  "text": "Full blocks of green painted or plastered stone, used as colourful building walls."
+ },
+ {
+  "items": [
+   "dawnoftimebuilder:iron_column"
+  ],
+  "text": "An iron column. Right-click to increase its size or shift + right-click to reduce it."
+ },
+ {
+  "items": [
+   "dawnoftimebuilder:iron_fancy_lantern"
+  ],
+  "text": "An ornate iron lantern. It can be placed below or on the side of a block, and its model changes with placement."
+ },
+ {
+  "items": [
+   "dawnoftimebuilder:iron_portcullis"
+  ],
+  "text": "An iron portcullis grate used for castle gates and defensive entrances."
+ },
+ {
+  "items": [
+   "dawnoftimebuilder:lattice_glass",
+   "dawnoftimebuilder:lattice_glass_pane"
+  ],
+  "text": "Glass block and pane with a lattice pattern, for decorative windows."
+ },
+ {
+  "items": [
+   "dawnoftimebuilder:lattice_stone_bricks_window",
+   "dawnoftimebuilder:lattice_waxed_oak_window"
+  ],
+  "text": "Lattice windows framed in stone bricks or waxed oak. They connect with neighbouring windows."
+ },
+ {
+  "items": [
+   "dawnoftimebuilder:light_gray_futon"
+  ],
+  "text": "A light gray Japanese futon bedding. Place it on the floor as decoration and rest on it."
+ },
+ {
+  "items": [
+   "dawnoftimebuilder:lime"
+  ],
+  "text": "A lime plaster block used to build white-washed walls."
+ },
+ {
+  "items": [
+   "dawnoftimebuilder:lime_wattle_and_daub"
+  ],
+  "text": "Lime wattle and daub, a traditional wall material of timber and plaster."
+ },
+ {
+  "items": [
+   "dawnoftimebuilder:lime_wattle_and_daub_edge"
+  ],
+  "text": "A thin edge-shaped lime wattle and daub block."
+ },
+ {
+  "items": [
+   "dawnoftimebuilder:lime_wattle_and_daub_plate"
+  ],
+  "text": "A thin plate-shaped lime wattle and daub block."
+ },
+ {
+  "items": [
+   "dawnoftimebuilder:lime_wattle_and_daub_slab"
+  ],
+  "text": "A lime wattle and daub slab."
+ },
+ {
+  "items": [
+   "dawnoftimebuilder:lime_wattle_and_daub_stairs"
+  ],
+  "text": "Lime wattle and daub stairs."
+ },
+ {
+  "items": [
+   "dawnoftimebuilder:limestone_baluster"
+  ],
+  "text": "A limestone baluster for balconies and terraces."
+ },
+ {
+  "items": [
+   "dawnoftimebuilder:limestone_bricks_wall"
+  ],
+  "text": "A limestone brick wall that connects to neighbouring blocks."
+ },
+ {
+  "items": [
+   "dawnoftimebuilder:limestone_gargoyle"
+  ],
+  "text": "A limestone gargoyle statue for decorating cathedrals and castles."
+ },
+ {
+  "items": [
+   "dawnoftimebuilder:limestone_sided_column",
+   "dawnoftimebuilder:marble_sided_column"
+  ],
+  "text": "Limestone and marble columns with decorated sides. Right-click to increase its size or shift + right-click to reduce it."
+ },
+ {
+  "items": [
+   "dawnoftimebuilder:marble"
+  ],
+  "text": "A smooth white marble block for elegant classical builds."
+ },
+ {
+  "items": [
+   "dawnoftimebuilder:marble_coffer"
+  ],
+  "text": "A marble coffer, a decorative recessed ceiling panel."
+ },
+ {
+  "items": [
+   "dawnoftimebuilder:marble_coffer_slab"
+  ],
+  "text": "A marble coffer slab, a decorative recessed ceiling panel in slab form."
+ },
+ {
+  "items": [
+   "dawnoftimebuilder:marble_column",
+   "dawnoftimebuilder:marble_pillar"
+  ],
+  "text": "Classical marble column and pillar. Right-click a column to increase its size or shift + right-click to reduce it."
+ },
+ {
+  "items": [
+   "dawnoftimebuilder:marble_edge"
+  ],
+  "text": "A thin edge-shaped marble block."
+ },
+ {
+  "items": [
+   "dawnoftimebuilder:marble_plate"
+  ],
+  "text": "A thin plate-shaped marble block."
+ },
+ {
+  "items": [
+   "dawnoftimebuilder:marble_slab"
+  ],
+  "text": "A marble slab."
+ },
+ {
+  "items": [
+   "dawnoftimebuilder:marble_stairs"
+  ],
+  "text": "Marble stairs."
+ },
+ {
+  "items": [
+   "dawnoftimebuilder:marble_wall"
+  ],
+  "text": "A marble wall that connects to neighbouring blocks."
+ },
+ {
+  "items": [
+   "dawnoftimebuilder:marble_fancy_fence"
+  ],
+  "text": "An ornate marble fence. Stack it by clicking the top face; its design changes when placed under a block."
+ },
+ {
+  "items": [
+   "dawnoftimebuilder:marble_statue_mars"
+  ],
+  "text": "A marble statue of the Roman god Mars, for decorating forums and gardens."
+ },
+ {
+  "items": [
+   "dawnoftimebuilder:moraq_mosaic_border",
+   "dawnoftimebuilder:moraq_mosaic_column",
+   "dawnoftimebuilder:moraq_mosaic_delicate",
+   "dawnoftimebuilder:moraq_mosaic_geometric",
+   "dawnoftimebuilder:moraq_mosaic_pattern",
+   "dawnoftimebuilder:moraq_mosaic_recess",
+   "dawnoftimebuilder:moraq_mosaic_relief",
+   "dawnoftimebuilder:moraq_mosaic_traditional"
+  ],
+  "text": "Moraq mosaic decorative blocks in Moroccan-inspired designs: borders, columns, recesses and patterns for walls and floors."
+ },
+ {
+  "items": [
+   "dawnoftimebuilder:mosaic_floor",
+   "dawnoftimebuilder:mosaic_floor_delicate",
+   "dawnoftimebuilder:mosaic_floor_rosette"
+  ],
+  "text": "Decorative mosaic floor blocks with tiled patterns, including delicate and rosette designs."
+ },
+ {
+  "items": [
+   "dawnoftimebuilder:orange_terracotta_edge"
+  ],
+  "text": "A thin edge-shaped orange terracotta block."
+ },
+ {
+  "items": [
+   "dawnoftimebuilder:orange_terracotta_plate"
+  ],
+  "text": "A thin plate-shaped orange terracotta block."
+ },
+ {
+  "items": [
+   "dawnoftimebuilder:orange_terracotta_slab",
+   "dawnoftimebuilder:orange_terracotta_stairs",
+   "dawnoftimebuilder:orange_terracotta_wall"
+  ],
+  "text": "Orange terracotta slab, stairs and wall for roofs and walls."
+ },
+ {
+  "items": [
+   "dawnoftimebuilder:painted_acacia_fence"
+  ],
+  "text": "A painted acacia fence that connects to neighbouring blocks."
+ },
+ {
+  "items": [
+   "dawnoftimebuilder:painted_acacia_planks",
+   "dawnoftimebuilder:painted_acacia_planks_slab",
+   "dawnoftimebuilder:painted_acacia_planks_stairs"
+  ],
+  "text": "Painted acacia planks with matching slab and stairs."
+ },
+ {
+  "items": [
+   "dawnoftimebuilder:paper_decorated_window",
+   "dawnoftimebuilder:paper_wall_window"
+  ],
+  "text": "Japanese paper windows, plain and decorated. They connect with neighbouring windows."
+ },
+ {
+  "items": [
+   "dawnoftimebuilder:paper_door"
+  ],
+  "text": "A traditional Japanese sliding paper door. Right-click to slide it open."
+ },
+ {
+  "items": [
+   "dawnoftimebuilder:paper_folding_screen"
+  ],
+  "text": "A folding paper screen, used to divide rooms in Japanese style."
+ },
+ {
+  "items": [
+   "dawnoftimebuilder:paper_lamp"
+  ],
+  "text": "A paper floor lamp that gives off light."
+ },
+ {
+  "items": [
+   "dawnoftimebuilder:paper_wall",
+   "dawnoftimebuilder:paper_wall_flat",
+   "dawnoftimebuilder:paper_wall_flowery",
+   "dawnoftimebuilder:paper_wall_grid",
+   "dawnoftimebuilder:paper_wall_squared"
+  ],
+  "text": "Japanese paper wall panels in plain, flat, flowery, grid and squared designs, for shoji-style interiors."
+ },
+ {
+  "items": [
+   "dawnoftimebuilder:persian_carpet_delicate_red",
+   "dawnoftimebuilder:persian_carpet_red"
+  ],
+  "text": "Red Persian carpets, a plain and a delicate pattern, used as floor decoration."
+ },
+ {
+  "items": [
+   "dawnoftimebuilder:plastered_stone"
+  ],
+  "text": "A plain plastered stone block, used for white-washed walls."
+ },
+ {
+  "items": [
+   "dawnoftimebuilder:plastered_stone_cresset"
+  ],
+  "text": "A plastered stone cresset, a fire basket that gives light."
+ },
+ {
+  "items": [
+   "dawnoftimebuilder:sake_bottle"
+  ],
+  "text": "A ceramic bottle of Japanese sake, used as decoration. Place it on a surface."
+ },
+ {
+  "items": [
+   "dawnoftimebuilder:sake_cup"
+  ],
+  "text": "A small cup for sake, used as table decoration."
+ },
+ {
+  "items": [
+   "dawnoftimebuilder:sand_slab"
+  ],
+  "text": "A slab of sand that can be placed like other slabs."
+ },
+ {
+  "items": [
+   "dawnoftimebuilder:tatami_mat"
+  ],
+  "text": "A long tatami floor mat for Japanese-style interiors. Place it on the floor."
+ },
+ {
+  "items": [
+   "dawnoftimebuilder:small_tatami_mat"
+  ],
+  "text": "A small tatami floor mat for Japanese-style interiors. Place it on the floor."
+ },
+ {
+  "items": [
+   "dawnoftimebuilder:straight_raked_gravel"
+  ],
+  "text": "Zen garden gravel with straight raked lines. Place on the ground for decoration."
+ },
+ {
+  "items": [
+   "dawnoftimebuilder:white_cushion"
+  ],
+  "text": "A white cushion. Right-click to sit on it, great beside low tables."
+ },
+ {
+  "items": [
+   "dawnoftimebuilder:white_little_flag"
+  ],
+  "text": "A white noren flag, a short cloth banner hung in doorways or shop fronts."
+ },
+ {
+  "items": [
+   "dawnoftimebuilder:white_spiral_template"
+  ],
+  "text": "A template used to paint a white spiral pattern onto painted blocks."
+ },
+ {
+  "items": [
+   "dawnoftimebuilder:spruce_legless_chair"
+  ],
+  "text": "A legless Japanese-style chair. Right-click to sit on it."
+ },
+ {
+  "items": [
+   "dawnoftimebuilder:spruce_low_table"
+  ],
+  "text": "A low table to place beside cushions and tatami mats."
+ },
+ {
+  "items": [
+   "dawnoftimebuilder:waxed_oak_chair"
+  ],
+  "text": "A waxed oak chair. Right-click to sit on it."
+ },
+ {
+  "items": [
+   "dawnoftimebuilder:waxed_oak_table"
+  ],
+  "text": "A waxed oak table for dining and decorating."
+ },
+ {
+  "items": [
+   "dawnoftimebuilder:waxed_oak_chandelier"
+  ],
+  "text": "A hanging chandelier in waxed oak that gives off light."
+ },
+ {
+  "items": [
+   "dawnoftimebuilder:stone_lantern"
+  ],
+  "text": "A Japanese stone lantern that gives off light. Place it in gardens."
+ },
+ {
+  "items": [
+   "dawnoftimebuilder:stone_oven"
+  ],
+  "text": "A Chinese stone oven that can smelt and cook items like a furnace."
+ },
+ {
+  "items": [
+   "dawnoftimebuilder:stone_bricks_fireplace"
+  ],
+  "text": "A stone brick fireplace that gives off light and heat when lit."
+ },
+ {
+  "items": [
+   "dawnoftimebuilder:stone_bricks_chimney"
+  ],
+  "text": "A stone brick chimney that carries smoke up from a fireplace."
+ },
+ {
+  "items": [
+   "dawnoftimebuilder:slate_bricks_chimney"
+  ],
+  "text": "A slate brick chimney that carries smoke up from a fireplace."
+ },
+ {
+  "items": [
+   "dawnoftimebuilder:stone_bricks_arrowslit"
+  ],
+  "text": "A stone brick wall block with a narrow arrowslit opening for castle defences."
+ },
+ {
+  "items": [
+   "dawnoftimebuilder:stone_bricks_machicolation"
+  ],
+  "text": "A castle-style stone brick overhang block used under battlements."
+ },
+ {
+  "items": [
+   "dawnoftimebuilder:sandstone_crenelation"
+  ],
+  "text": "Sandstone battlement block for the top of walls."
+ },
+ {
+  "items": [
+   "dawnoftimebuilder:red_painted_crenelation"
+  ],
+  "text": "Red painted battlement block for the top of walls."
+ },
+ {
+  "items": [
+   "dawnoftimebuilder:sandstone_faucet"
+  ],
+  "text": "A sandstone faucet that pours water down when placed beneath a water source."
+ },
+ {
+  "items": [
+   "dawnoftimebuilder:stone_bricks_faucet"
+  ],
+  "text": "A stone brick faucet that pours water down when placed beneath a water source."
+ },
+ {
+  "items": [
+   "dawnoftimebuilder:sandstone_water_jet"
+  ],
+  "text": "A decorative sandstone water jet that sprays water upward from a water source."
+ },
+ {
+  "items": [
+   "dawnoftimebuilder:stone_bricks_water_jet"
+  ],
+  "text": "A decorative stone brick water jet that sprays water upward from a water source."
+ },
+ {
+  "items": [
+   "dawnoftimebuilder:water_source_trickle"
+  ],
+  "text": "A decorative trickling water source used in fountains and pools."
+ },
+ {
+  "items": [
+   "dawnoftimebuilder:sandstone_pool"
+  ],
+  "text": "A sandstone pool basin that holds water for fountains."
+ },
+ {
+  "items": [
+   "dawnoftimebuilder:sandstone_small_pool"
+  ],
+  "text": "A small sandstone pool basin that holds water for fountains."
+ },
+ {
+  "items": [
+   "dawnoftimebuilder:stone_bricks_pool"
+  ],
+  "text": "A stone brick pool basin that holds water for fountains."
+ },
+ {
+  "items": [
+   "dawnoftimebuilder:stone_bricks_small_pool"
+  ],
+  "text": "A small stone brick pool basin that holds water for fountains."
+ },
+ {
+  "items": [
+   "dawnoftimebuilder:unfired_clay_roof_tile"
+  ],
+  "text": "An unfired roof tile. Smelt it in a furnace to harden it into a roof tile."
+ },
+ {
+  "items": [
+   "dawnoftimebuilder:unfired_clay_round_tile"
+  ],
+  "text": "An unfired round tile. Smelt it in a furnace to harden it into a round tile."
+ },
+ {
+  "items": [
+   "dawnoftimebuilder:unfired_clay_tile"
+  ],
+  "text": "An unfired clay tile. Smelt it in a furnace to harden it into a clay tile."
+ },
+ {
+  "items": [
+   "dawnoftimebuilder:yellow_pigmented_lime"
+  ],
+  "text": "Lime pigmented yellow, used to make yellow plastered stone."
+ },
+ {
+  "items": [
+   "dawnoftimebuilder:reinforced_waxed_oak"
+  ],
+  "text": "A reinforced waxed oak block, a sturdy decorative wood block."
+ },
+ {
+  "items": [
+   "dawnoftimebuilder:sculpted_waxed_oak"
+  ],
+  "text": "A sculpted waxed oak block with carved decoration."
+ },
+ {
+  "items": [
+   "dawnoftimebuilder:reinforced_red_painted_relief"
+  ],
+  "text": "A reinforced red painted relief block with carved decoration."
+ },
+ {
+  "items": [
+   "dawnoftimebuilder:sandstone_sculpted_relief"
+  ],
+  "text": "A sandstone block with a sculpted relief carving."
+ },
+ {
+  "items": [
+   "dawnoftimebuilder:roman_fresco_black"
+  ],
+  "text": "A black Roman fresco wall block for decoration."
+ },
+ {
+  "items": [
+   "dawnoftimebuilder:roman_fresco_red"
+  ],
+  "text": "A red Roman fresco wall block for decoration."
+ },
+ {
+  "items": [
+   "dawnoftimebuilder:serpent_sculpted_column"
+  ],
+  "text": "A sandstone column sculpted with a serpent, in Pre-Columbian style."
+ },
+ {
+  "items": [
+   "dawnoftimebuilder:sandstone_column"
+  ],
+  "text": "A sandstone column for pillars and porticoes."
+ },
+ {
+  "items": [
+   "dawnoftimebuilder:sandstone_sided_column"
+  ],
+  "text": "A sandstone column with a flat side for walls and porticoes."
+ },
+ {
+  "items": [
+   "dawnoftimebuilder:red_plastered_stone_column"
+  ],
+  "text": "A red plastered stone column for pillars and porticoes."
+ },
+ {
+  "items": [
+   "dawnoftimebuilder:yellow_plastered_stone_column"
+  ],
+  "text": "A yellow plastered stone column for pillars and porticoes."
+ },
+ {
+  "items": [
+   "dawnoftimebuilder:roofing_slates"
+  ],
+  "text": "Slate roofing tile block for roofs, with stair, slab, edge, plate and wall shapes."
+ },
+ {
+  "items": [
+   "dawnoftimebuilder:wrought_iron_fence"
+  ],
+  "text": "A wrought iron fence that connects to neighbouring fences and walls."
+ },
+ {
+  "items": [
+   "dawnoftimebuilder:spruce_foundation"
+  ],
+  "text": "A spruce foundation block used as a base for timber-framed buildings."
+ },
+ {
+  "items": [
+   "dawnoftimebuilder:spruce_leaves_edge"
+  ],
+  "text": "Thin edge piece made of spruce leaves, for hedges and thatch-like trim."
+ },
+ {
+  "items": [
+   "dawnoftimebuilder:spruce_leaves_plate"
+  ],
+  "text": "Thin plate piece made of spruce leaves, for hedges and thatch-like trim."
+ },
+ {
+  "items": [
+   "dawnoftimebuilder:red_painted_blue_round",
+   "dawnoftimebuilder:red_painted_blue_wave",
+   "dawnoftimebuilder:red_painted_white_spiral"
+  ],
+  "text": "Red painted wall blocks with a decorative blue or white pattern, used for East Asian style walls."
+ },
+ {
+  "items": [
+   "dawnoftimebuilder:white_painted_oak_window"
+  ],
+  "text": "A white painted oak window frame block, placed in walls for East Asian and timber-framed buildings."
+ },
+ {
+  "items": [
+   "dawnoftimebuilder:precolumbian_banner_pattern",
+   "dawnoftimebuilder:roman_banner_pattern"
+  ],
+  "text": "Banner patterns that stamp a culture's emblem onto a banner. Combine with a banner in a loom to apply the design."
+ },
+ {
+  "items": [
+   "dawnoftimebuilder:precolumbian_emblem",
+   "dawnoftimebuilder:roman_emblem"
+  ],
+  "text": "Decorative emblem block bearing a cultural symbol, used as wall decoration. Craft it and place it on walls."
+ },
+ {
+  "items": [
+   "dawnoftimebuilder:puuc_cobbled_limestone_stairs",
+   "dawnoftimebuilder:puuc_limestone_stairs",
+   "dawnoftimebuilder:rammed_dirt_stairs",
+   "dawnoftimebuilder:red_painted_oak_planks_stairs",
+   "dawnoftimebuilder:red_painted_puuc_limestone_stairs",
+   "dawnoftimebuilder:red_painted_stone_stairs",
+   "dawnoftimebuilder:red_plastered_stone_stairs",
+   "dawnoftimebuilder:red_terracotta_stairs",
+   "dawnoftimebuilder:roofing_slates_stairs",
+   "dawnoftimebuilder:sandstone_bricks_stairs",
+   "dawnoftimebuilder:sandstone_bricks_turquoise_pattern_stairs",
+   "dawnoftimebuilder:sculpted_waxed_oak_stairs",
+   "dawnoftimebuilder:slate_bricks_stairs",
+   "dawnoftimebuilder:smooth_black_terracotta_stairs",
+   "dawnoftimebuilder:smooth_white_terracotta_stairs",
+   "dawnoftimebuilder:spruce_boards_stairs",
+   "dawnoftimebuilder:stone_bricks_masonry_stairs",
+   "dawnoftimebuilder:terracotta_stairs",
+   "dawnoftimebuilder:thatch_bamboo_stairs",
+   "dawnoftimebuilder:thatch_wheat_stairs",
+   "dawnoftimebuilder:wattle_and_daub_stairs",
+   "dawnoftimebuilder:waxed_acacia_stairs",
+   "dawnoftimebuilder:waxed_oak_planks_stairs",
+   "dawnoftimebuilder:weathered_oak_planks_stairs",
+   "dawnoftimebuilder:white_painted_puuc_limestone_stairs",
+   "dawnoftimebuilder:white_painted_stone_stairs",
+   "dawnoftimebuilder:white_wattle_and_daub_stairs",
+   "dawnoftimebuilder:yellow_painted_stone_stairs",
+   "dawnoftimebuilder:yellow_plastered_stone_stairs",
+   "dawnoftimebuilder:yellow_wattle_and_daub_stairs"
+  ],
+  "text": "Stair variants of Dawn of Time building blocks in matching stone, plaster, wood, thatch and terracotta styles. Craft them from their parent block for roofs, steps and trim."
+ },
+ {
+  "items": [
+   "dawnoftimebuilder:puuc_cobbled_limestone_slab",
+   "dawnoftimebuilder:puuc_limestone_slab",
+   "dawnoftimebuilder:rammed_dirt_slab",
+   "dawnoftimebuilder:red_painted_oak_planks_slab",
+   "dawnoftimebuilder:red_painted_puuc_limestone_slab",
+   "dawnoftimebuilder:red_painted_stone_slab",
+   "dawnoftimebuilder:red_painted_support_slab",
+   "dawnoftimebuilder:red_plastered_stone_slab",
+   "dawnoftimebuilder:red_terracotta_slab",
+   "dawnoftimebuilder:roofing_slates_slab",
+   "dawnoftimebuilder:sandstone_bricks_slab",
+   "dawnoftimebuilder:sandstone_bricks_turquoise_pattern_slab",
+   "dawnoftimebuilder:sculpted_waxed_oak_slab",
+   "dawnoftimebuilder:slate_bricks_slab",
+   "dawnoftimebuilder:smooth_black_terracotta_slab",
+   "dawnoftimebuilder:smooth_white_terracotta_slab",
+   "dawnoftimebuilder:spruce_boards_slab",
+   "dawnoftimebuilder:spruce_support_slab",
+   "dawnoftimebuilder:stepping_stones_slab",
+   "dawnoftimebuilder:stone_bricks_masonry_slab",
+   "dawnoftimebuilder:terracotta_slab",
+   "dawnoftimebuilder:thatch_bamboo_slab",
+   "dawnoftimebuilder:thatch_wheat_slab",
+   "dawnoftimebuilder:warped_support_slab",
+   "dawnoftimebuilder:wattle_and_daub_slab",
+   "dawnoftimebuilder:waxed_acacia_slab",
+   "dawnoftimebuilder:waxed_oak_planks_slab",
+   "dawnoftimebuilder:waxed_oak_support_slab",
+   "dawnoftimebuilder:weathered_oak_planks_slab",
+   "dawnoftimebuilder:white_painted_puuc_limestone_slab",
+   "dawnoftimebuilder:white_painted_stone_slab",
+   "dawnoftimebuilder:white_wattle_and_daub_slab",
+   "dawnoftimebuilder:yellow_painted_stone_slab",
+   "dawnoftimebuilder:yellow_plastered_stone_slab",
+   "dawnoftimebuilder:yellow_wattle_and_daub_slab"
+  ],
+  "text": "Slab variants of Dawn of Time building blocks in matching stone, plaster, wood, thatch and terracotta styles. Craft them from the parent block for floors and trim."
+ },
+ {
+  "items": [
+   "dawnoftimebuilder:puuc_cobbled_limestone_edge",
+   "dawnoftimebuilder:puuc_limestone_edge",
+   "dawnoftimebuilder:rammed_dirt_edge",
+   "dawnoftimebuilder:red_painted_oak_planks_edge",
+   "dawnoftimebuilder:red_painted_puuc_limestone_edge",
+   "dawnoftimebuilder:red_painted_stone_edge",
+   "dawnoftimebuilder:red_painted_stone_frieze_edge",
+   "dawnoftimebuilder:red_plastered_stone_edge",
+   "dawnoftimebuilder:red_terracotta_edge",
+   "dawnoftimebuilder:roofing_slates_edge",
+   "dawnoftimebuilder:sandstone_bricks_edge",
+   "dawnoftimebuilder:sandstone_bricks_turquoise_pattern_edge",
+   "dawnoftimebuilder:sandstone_edge",
+   "dawnoftimebuilder:sculpted_waxed_oak_edge",
+   "dawnoftimebuilder:slate_bricks_edge",
+   "dawnoftimebuilder:smooth_black_terracotta_edge",
+   "dawnoftimebuilder:smooth_sandstone_edge",
+   "dawnoftimebuilder:smooth_white_terracotta_edge",
+   "dawnoftimebuilder:spruce_boards_edge",
+   "dawnoftimebuilder:spruce_planks_edge",
+   "dawnoftimebuilder:stone_bricks_edge",
+   "dawnoftimebuilder:stone_bricks_masonry_edge",
+   "dawnoftimebuilder:stone_edge",
+   "dawnoftimebuilder:terracotta_edge",
+   "dawnoftimebuilder:thatch_bamboo_edge",
+   "dawnoftimebuilder:thatch_wheat_edge",
+   "dawnoftimebuilder:warped_planks_edge",
+   "dawnoftimebuilder:wattle_and_daub_edge",
+   "dawnoftimebuilder:waxed_acacia_edge",
+   "dawnoftimebuilder:waxed_oak_planks_edge",
+   "dawnoftimebuilder:weathered_oak_planks_edge",
+   "dawnoftimebuilder:white_painted_puuc_limestone_edge",
+   "dawnoftimebuilder:white_painted_stone_edge",
+   "dawnoftimebuilder:white_wattle_and_daub_edge",
+   "dawnoftimebuilder:yellow_painted_stone_edge",
+   "dawnoftimebuilder:yellow_plastered_stone_edge",
+   "dawnoftimebuilder:yellow_wattle_and_daub_edge"
+  ],
+  "text": "Thin edge pieces: a slim half-width strip of the parent block, handy for trim, ledges and roof edges. Craft with the parent block or a stonecutter."
+ },
+ {
+  "items": [
+   "dawnoftimebuilder:puuc_cobbled_limestone_plate",
+   "dawnoftimebuilder:puuc_limestone_plate",
+   "dawnoftimebuilder:rammed_dirt_plate",
+   "dawnoftimebuilder:red_painted_oak_planks_plate",
+   "dawnoftimebuilder:red_painted_puuc_limestone_plate",
+   "dawnoftimebuilder:red_painted_stone_plate",
+   "dawnoftimebuilder:red_plastered_stone_plate",
+   "dawnoftimebuilder:red_terracotta_plate",
+   "dawnoftimebuilder:roofing_slates_plate",
+   "dawnoftimebuilder:sandstone_bricks_plate",
+   "dawnoftimebuilder:sandstone_bricks_turquoise_pattern_plate",
+   "dawnoftimebuilder:sandstone_plate",
+   "dawnoftimebuilder:sculpted_waxed_oak_plate",
+   "dawnoftimebuilder:slate_bricks_plate",
+   "dawnoftimebuilder:smooth_black_terracotta_plate",
+   "dawnoftimebuilder:smooth_sandstone_plate",
+   "dawnoftimebuilder:smooth_white_terracotta_plate",
+   "dawnoftimebuilder:spruce_boards_plate",
+   "dawnoftimebuilder:spruce_planks_plate",
+   "dawnoftimebuilder:stone_bricks_masonry_plate",
+   "dawnoftimebuilder:stone_bricks_plate",
+   "dawnoftimebuilder:stone_plate",
+   "dawnoftimebuilder:terracotta_plate",
+   "dawnoftimebuilder:thatch_bamboo_plate",
+   "dawnoftimebuilder:thatch_wheat_plate",
+   "dawnoftimebuilder:warped_planks_plate",
+   "dawnoftimebuilder:wattle_and_daub_plate",
+   "dawnoftimebuilder:waxed_acacia_plate",
+   "dawnoftimebuilder:waxed_oak_planks_plate",
+   "dawnoftimebuilder:weathered_oak_planks_plate",
+   "dawnoftimebuilder:white_painted_puuc_limestone_plate",
+   "dawnoftimebuilder:white_painted_stone_plate",
+   "dawnoftimebuilder:white_wattle_and_daub_plate",
+   "dawnoftimebuilder:yellow_painted_stone_plate",
+   "dawnoftimebuilder:yellow_plastered_stone_plate",
+   "dawnoftimebuilder:yellow_wattle_and_daub_plate"
+  ],
+  "text": "Plate pieces: a very thin flat layer of the parent block, useful for floors, thin roofs and detailing. Craft with the parent block."
+ },
+ {
+  "items": [
+   "dawnoftimebuilder:red_terracotta_wall",
+   "dawnoftimebuilder:roofing_slates_wall",
+   "dawnoftimebuilder:sandstone_bricks_turquoise_pattern_wall",
+   "dawnoftimebuilder:sandstone_bricks_wall",
+   "dawnoftimebuilder:slate_bricks_wall",
+   "dawnoftimebuilder:smooth_black_terracotta_wall",
+   "dawnoftimebuilder:smooth_white_terracotta_wall",
+   "dawnoftimebuilder:spruce_wall",
+   "dawnoftimebuilder:stone_bricks_masonry_wall",
+   "dawnoftimebuilder:terracotta_wall",
+   "dawnoftimebuilder:warped_wall",
+   "dawnoftimebuilder:waxed_oak_wall"
+  ],
+  "text": "Wall variants of Dawn of Time building blocks that connect to neighbouring walls and fences, matching the parent material."
+ },
+ {
+  "items": [
+   "dawnoftimebuilder:red_oak_timber_frame",
+   "dawnoftimebuilder:red_oak_timber_frame_corner",
+   "dawnoftimebuilder:red_oak_timber_frame_crossed",
+   "dawnoftimebuilder:red_oak_timber_frame_pillar",
+   "dawnoftimebuilder:red_oak_timber_frame_squared",
+   "dawnoftimebuilder:red_painted_timber_frame",
+   "dawnoftimebuilder:red_painted_timber_frame_pillar",
+   "dawnoftimebuilder:spruce_timber_frame",
+   "dawnoftimebuilder:spruce_timber_frame_pillar",
+   "dawnoftimebuilder:waxed_oak_timber_frame",
+   "dawnoftimebuilder:waxed_oak_timber_frame_corner",
+   "dawnoftimebuilder:waxed_oak_timber_frame_crossed",
+   "dawnoftimebuilder:waxed_oak_timber_frame_pillar",
+   "dawnoftimebuilder:waxed_oak_timber_frame_squared",
+   "dawnoftimebuilder:weathered_oak_timber_frame",
+   "dawnoftimebuilder:weathered_oak_timber_frame_corner",
+   "dawnoftimebuilder:weathered_oak_timber_frame_crossed",
+   "dawnoftimebuilder:weathered_oak_timber_frame_fancy",
+   "dawnoftimebuilder:weathered_oak_timber_frame_pillar",
+   "dawnoftimebuilder:weathered_oak_timber_frame_squared",
+   "dawnoftimebuilder:yellow_oak_timber_frame",
+   "dawnoftimebuilder:yellow_oak_timber_frame_corner",
+   "dawnoftimebuilder:yellow_oak_timber_frame_crossed",
+   "dawnoftimebuilder:yellow_oak_timber_frame_pillar",
+   "dawnoftimebuilder:yellow_oak_timber_frame_squared"
+  ],
+  "text": "Timber frame blocks in several wood and paint colours (corner, crossed, squared, pillar and fancy patterns) for half-timbered walls. Craft them from planks and the matching base block."
+ },
+ {
+  "items": [
+   "dawnoftimebuilder:red_painted_door",
+   "dawnoftimebuilder:red_painted_windowed_door",
+   "dawnoftimebuilder:spruce_paper_door",
+   "dawnoftimebuilder:waxed_acacia_door",
+   "dawnoftimebuilder:waxed_oak_door"
+  ],
+  "text": "Decorative doors in waxed or painted wood and spruce paper styles. Right-click to open and close like a regular door."
+ },
+ {
+  "items": [
+   "dawnoftimebuilder:waxed_oak_trapdoor",
+   "dawnoftimebuilder:weathered_oak_trapdoor"
+  ],
+  "text": "Decorative trapdoors in waxed and weathered oak. Right-click to open and close like a regular trapdoor."
+ },
+ {
+  "items": [
+   "dawnoftimebuilder:red_painted_oak_shutters",
+   "dawnoftimebuilder:red_painted_shutters",
+   "dawnoftimebuilder:red_painted_small_shutters",
+   "dawnoftimebuilder:waxed_acacia_shutters",
+   "dawnoftimebuilder:waxed_acacia_small_shutters",
+   "dawnoftimebuilder:waxed_oak_shutters",
+   "dawnoftimebuilder:waxed_oak_small_shutters"
+  ],
+  "text": "Window shutters in waxed and painted wood, in full-size and small versions. Right-click to open and close them."
+ },
+ {
+  "items": [
+   "dawnoftimebuilder:waxed_oak_fence_gate"
+  ],
+  "text": "Waxed oak fence gate matching the waxed oak fence. Right-click to open and close."
+ },
+ {
+  "items": [
+   "dawnoftimebuilder:red_painted_fence",
+   "dawnoftimebuilder:reinforced_black_wrought_iron_fence",
+   "dawnoftimebuilder:reinforced_golden_wrought_iron_fence",
+   "dawnoftimebuilder:waxed_oak_fence"
+  ],
+  "text": "Decorative fences, including waxed oak, red painted and wrought iron styles, that connect to neighbouring fences and walls."
+ },
+ {
+  "items": [
+   "dawnoftimebuilder:red_painted_fancy_railing",
+   "dawnoftimebuilder:red_painted_railing",
+   "dawnoftimebuilder:waxed_acacia_fancy_railing",
+   "dawnoftimebuilder:waxed_oak_baluster"
+  ],
+  "text": "Railings and balusters in waxed and painted wood, for balconies, stairs and terraces. They connect to neighbouring pieces."
+ },
+ {
+  "items": [
+   "dawnoftimebuilder:red_painted_pergola",
+   "dawnoftimebuilder:spruce_pergola",
+   "dawnoftimebuilder:warped_pergola",
+   "dawnoftimebuilder:waxed_oak_pergola"
+  ],
+  "text": "Pergolas in several wood types: open lattice roof beams for patios and garden shade. Craft from planks and sticks."
+ },
+ {
+  "items": [
+   "dawnoftimebuilder:puuc_limestone_tight_lattice",
+   "dawnoftimebuilder:red_painted_lattice",
+   "dawnoftimebuilder:spruce_lattice",
+   "dawnoftimebuilder:warped_lattice",
+   "dawnoftimebuilder:waxed_oak_lattice",
+   "dawnoftimebuilder:white_painted_lattice"
+  ],
+  "text": "Lattice panels in wood, painted wood or stone, used as open screens, windows and garden trellises."
+ },
+ {
+  "items": [
+   "dawnoftimebuilder:red_painted_beam",
+   "dawnoftimebuilder:red_painted_roof_support",
+   "dawnoftimebuilder:red_painted_support_beam",
+   "dawnoftimebuilder:spruce_beam",
+   "dawnoftimebuilder:spruce_roof_support",
+   "dawnoftimebuilder:spruce_support_beam",
+   "dawnoftimebuilder:warped_beam",
+   "dawnoftimebuilder:warped_support_beam",
+   "dawnoftimebuilder:waxed_acacia_roof_support",
+   "dawnoftimebuilder:waxed_oak_beam",
+   "dawnoftimebuilder:waxed_oak_support_beam"
+  ],
+  "text": "Beams and roof supports in various wood types and paints. Place them under eaves, ceilings and roofs as structural decoration."
+ },
+ {
+  "items": [
+   "dawnoftimebuilder:red_painted_log",
+   "dawnoftimebuilder:red_painted_oak_log_stripped",
+   "dawnoftimebuilder:waxed_acacia_log_stripped",
+   "dawnoftimebuilder:waxed_oak_log_stripped",
+   "dawnoftimebuilder:weathered_oak_log_stripped"
+  ],
+  "text": "Logs in waxed, weathered and painted oak and acacia, in plain and stripped form. Used as sturdy decorative building logs."
+ },
+ {
+  "items": [
+   "dawnoftimebuilder:red_painted_oak_planks",
+   "dawnoftimebuilder:spruce_boards",
+   "dawnoftimebuilder:waxed_acacia_planks",
+   "dawnoftimebuilder:waxed_oak_planks",
+   "dawnoftimebuilder:weathered_oak_planks"
+  ],
+  "text": "Planks and boards in waxed, weathered, painted and spruce wood, for building and decoration."
+ },
+ {
+  "items": [
+   "dawnoftimebuilder:red_paper_lantern",
+   "dawnoftimebuilder:red_round_paper_lantern"
+  ],
+  "text": "Red paper lanterns that give off light when placed. Hang or place them as East Asian decoration."
+ },
+ {
+  "items": [
+   "dawnoftimebuilder:puuc_limestone",
+   "dawnoftimebuilder:puuc_limestone_crossed",
+   "dawnoftimebuilder:puuc_limestone_decorated",
+   "dawnoftimebuilder:puuc_limestone_wave",
+   "dawnoftimebuilder:red_chiseled_plastered_stone",
+   "dawnoftimebuilder:red_ornamented_chiseled_plastered_stone",
+   "dawnoftimebuilder:red_ornamented_plastered_stone",
+   "dawnoftimebuilder:red_ornamented_plastered_stone_frieze",
+   "dawnoftimebuilder:red_painted_puuc_limestone",
+   "dawnoftimebuilder:red_painted_stone",
+   "dawnoftimebuilder:red_plastered_stone",
+   "dawnoftimebuilder:red_plastered_stone_frieze",
+   "dawnoftimebuilder:red_plastered_stone_window",
+   "dawnoftimebuilder:red_sculpted_plastered_stone_frieze",
+   "dawnoftimebuilder:red_small_plastered_stone_frieze",
+   "dawnoftimebuilder:white_painted_puuc_limestone",
+   "dawnoftimebuilder:white_painted_stone",
+   "dawnoftimebuilder:yellow_painted_stone",
+   "dawnoftimebuilder:yellow_plastered_stone",
+   "dawnoftimebuilder:yellow_plastered_stone_window"
+  ],
+  "text": "Plastered, painted and carved stone building blocks in red, yellow and white, including friezes, columns and windows. Craft them with plaster or dye and stone."
+ },
+ {
+  "items": [
+   "dawnoftimebuilder:smooth_black_terracotta",
+   "dawnoftimebuilder:smooth_white_terracotta"
+  ],
+  "text": "Smooth and plain terracotta building blocks and their stair, slab, edge, plate and wall shapes."
+ },
+ {
+  "items": [
+   "dawnoftimebuilder:thatch_bamboo",
+   "dawnoftimebuilder:thatch_wheat"
+  ],
+  "text": "Thatch roofing blocks made from wheat or bamboo, in full, stair, slab, edge and plate shapes."
+ },
+ {
+  "items": [
+   "dawnoftimebuilder:wattle_and_daub",
+   "dawnoftimebuilder:white_wattle_and_daub",
+   "dawnoftimebuilder:yellow_wattle_and_daub"
+  ],
+  "text": "Wattle and daub: a medieval wall material of woven wood and plaster, in white, yellow and plain variants with matching stair, slab, edge and plate shapes."
+ },
+ {
+  "items": [
+   "dawnoftimebuilder:puuc_cobbled_limestone",
+   "dawnoftimebuilder:rammed_dirt",
+   "dawnoftimebuilder:sandstone_bricks",
+   "dawnoftimebuilder:sandstone_bricks_turquoise_pattern",
+   "dawnoftimebuilder:slate_bricks",
+   "dawnoftimebuilder:stepping_stones",
+   "dawnoftimebuilder:stone_bricks_masonry",
+   "dawnoftimebuilder:waxed_oak_framed_rammed_dirt",
+   "dawnoftimebuilder:waxed_oak_framed_rammed_dirt_pillar"
+  ],
+  "text": "Stone, sandstone and slate building blocks and shapes in a variety of styles. Craft from the base material, ideally with a stonecutter."
+ }
+]

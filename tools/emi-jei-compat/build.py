@@ -71,6 +71,7 @@ def build():
                 "clientfixes/emi/CookbookScreen.class",
                 "clientfixes/emi/EffectInfoScrollPlugin.class",
                 "clientfixes/emi/ScrollingEffectInfo.class",
+                "clientfixes/emi/ItemInfoPlugin.class",
             }
             missing = required - set(jar.namelist())
             if missing:

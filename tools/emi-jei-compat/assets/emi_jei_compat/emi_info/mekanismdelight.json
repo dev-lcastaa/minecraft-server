@@ -1,0 +1,97 @@
+[
+ {
+  "items": [
+   "mekanismdelight:alloy_jelly_medley",
+   "mekanismdelight:atomic_jelly",
+   "mekanismdelight:creative_jelly",
+   "mekanismdelight:exoversal_jelly",
+   "mekanismdelight:hypercharged_jelly",
+   "mekanismdelight:infused_jelly",
+   "mekanismdelight:radiance_jelly",
+   "mekanismdelight:reinforced_jelly",
+   "mekanismdelight:shining_jelly",
+   "mekanismdelight:singular_jelly",
+   "mekanismdelight:spectrum_jelly",
+   "mekanismdelight:subatomic_jelly",
+   "mekanismdelight:thermonuclear_jelly"
+  ],
+  "text": "Jellies themed on Mekanism materials and alloy tiers. Eaten as a sweet snack."
+ },
+ {
+  "items": [
+   "mekanismdelight:atomic_shake",
+   "mekanismdelight:creative_shake",
+   "mekanismdelight:exoversal_shake",
+   "mekanismdelight:hypercharged_shake",
+   "mekanismdelight:infused_shake",
+   "mekanismdelight:radiance_shake",
+   "mekanismdelight:reinforced_shake",
+   "mekanismdelight:shining_shake",
+   "mekanismdelight:singular_shake",
+   "mekanismdelight:spectrum_shake",
+   "mekanismdelight:subatomic_shake",
+   "mekanismdelight:thermonuclear_shake"
+  ],
+  "text": "Milkshakes themed on Mekanism materials and tiers. Drink them as a sweet treat."
+ },
+ {
+  "items": [
+   "mekanismdelight:antimatter_stew",
+   "mekanismdelight:robit_stew"
+  ],
+  "text": "Whimsical stews themed on Mekanism items, eaten from a bowl."
+ },
+ {
+  "items": [
+   "mekanismdelight:better_gold_knife",
+   "mekanismdelight:bronze_knife",
+   "mekanismdelight:lapis_lazuli_knife",
+   "mekanismdelight:osmium_knife",
+   "mekanismdelight:plaslitherite_knife",
+   "mekanismdelight:refined_glowstone_knife",
+   "mekanismdelight:refined_obsidian_knife",
+   "mekanismdelight:refined_redstone_knife",
+   "mekanismdelight:steel_knife"
+  ],
+  "text": "Farmer's Delight style knives made from Mekanism materials. Used to cut food, slice cakes and harvest ingredients."
+ },
+ {
+  "items": [
+   "mekanismdelight:dt_drink",
+   "mekanismdelight:fissile_fuel_drink"
+  ],
+  "text": "Novelty drinks themed on Mekanism fuels."
+ },
+ {
+  "items": [
+   "mekanismdelight:formerly_robit"
+  ],
+  "text": "A joke dish themed on a Robit, eaten as food."
+ },
+ {
+  "items": [
+   "mekanismdelight:plutonium_hamburger",
+   "mekanismdelight:polonium_hamburger",
+   "mekanismdelight:sawdust_hamburger"
+  ],
+  "text": "Themed hamburgers made from Mekanism materials, eaten as a hearty meal."
+ },
+ {
+  "items": [
+   "mekanismdelight:polonium_ice_cream"
+  ],
+  "text": "A frozen dessert themed on polonium."
+ },
+ {
+  "items": [
+   "mekanismdelight:salted_rice_ball"
+  ],
+  "text": "A rice ball seasoned with salt, eaten as a snack."
+ },
+ {
+  "items": [
+   "mekanismdelight:sps_pie"
+  ],
+  "text": "A pie themed on the Supercritical Phase Shifter, eaten as a dessert."
+ }
+]

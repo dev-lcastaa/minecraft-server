@@ -1,0 +1,20 @@
+[
+ {
+  "items": [
+   "genderbub:gender_stick"
+  ],
+  "text": "A stick that is used on an animal to set its gender."
+ },
+ {
+  "items": [
+   "genderbub:sterile_stick"
+  ],
+  "text": "A stick that is used on an animal to make it sterile so it cannot breed."
+ },
+ {
+  "items": [
+   "genderbub:magnifying_glass"
+  ],
+  "text": "Right-click an animal to inspect its gender and breeding info."
+ }
+]

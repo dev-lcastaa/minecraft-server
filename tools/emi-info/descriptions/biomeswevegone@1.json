@@ -1,0 +1,539 @@
+[
+ {
+  "items": [
+   "aspen_boat",
+   "baobab_boat",
+   "blue_enchanted_boat",
+   "cika_boat",
+   "cypress_boat",
+   "ebony_boat",
+   "fir_boat",
+   "florus_boat",
+   "green_enchanted_boat"
+  ],
+  "text": "Boats made from Biomes We've Gone woods. Place on water and right-click to ride; craft from five matching planks."
+ },
+ {
+  "items": [
+   "aspen_chest_boat",
+   "baobab_chest_boat",
+   "blue_enchanted_chest_boat",
+   "cika_chest_boat",
+   "cypress_chest_boat",
+   "ebony_chest_boat",
+   "fir_chest_boat",
+   "florus_chest_boat"
+  ],
+  "text": "Boats with a built-in chest for carrying extra items on the water. Made from a boat plus a chest."
+ },
+ {
+  "items": [
+   "aspen_bookshelf",
+   "baobab_bookshelf",
+   "blue_enchanted_bookshelf",
+   "cika_bookshelf",
+   "cypress_bookshelf",
+   "ebony_bookshelf",
+   "fir_bookshelf",
+   "florus_bookshelf"
+  ],
+  "text": "Bookshelves in Biomes We've Gone wood types. Craft from planks and books; they boost enchanting tables like vanilla bookshelves."
+ },
+ {
+  "items": [
+   "aspen_button",
+   "baobab_button",
+   "blue_enchanted_button",
+   "cika_button",
+   "cypress_button",
+   "ebony_button",
+   "fir_button",
+   "florus_button"
+  ],
+  "text": "Wooden buttons in Biomes We've Gone wood types. Press to emit a short redstone pulse."
+ },
+ {
+  "items": [
+   "aspen_pressure_plate",
+   "baobab_pressure_plate",
+   "blue_enchanted_pressure_plate",
+   "cika_pressure_plate",
+   "cypress_pressure_plate",
+   "ebony_pressure_plate",
+   "fir_pressure_plate",
+   "florus_pressure_plate"
+  ],
+  "text": "Wooden pressure plates in Biomes We've Gone wood types. Emit a redstone signal while something stands on them."
+ },
+ {
+  "items": [
+   "aspen_crafting_table",
+   "baobab_crafting_table",
+   "blue_enchanted_crafting_table",
+   "cika_crafting_table",
+   "cypress_crafting_table",
+   "ebony_crafting_table",
+   "fir_crafting_table",
+   "florus_crafting_table"
+  ],
+  "text": "Crafting tables in Biomes We've Gone wood types. Work exactly like the vanilla crafting table."
+ },
+ {
+  "items": [
+   "aspen_door",
+   "baobab_door",
+   "blue_enchanted_door",
+   "cika_door",
+   "cypress_door",
+   "ebony_door",
+   "fir_door",
+   "florus_door"
+  ],
+  "text": "Doors in Biomes We've Gone wood types. Right-click to open and close, or control with redstone."
+ },
+ {
+  "items": [
+   "aspen_trapdoor",
+   "baobab_trapdoor",
+   "blue_enchanted_trapdoor",
+   "cika_trapdoor",
+   "cypress_trapdoor",
+   "ebony_trapdoor",
+   "fir_trapdoor",
+   "florus_trapdoor"
+  ],
+  "text": "Trapdoors in Biomes We've Gone wood types. Right-click or use redstone to open and close; climbable when placed against a ladder."
+ },
+ {
+  "items": [
+   "aspen_fence",
+   "baobab_fence",
+   "blue_enchanted_fence",
+   "cika_fence",
+   "cypress_fence",
+   "ebony_fence",
+   "fir_fence",
+   "florus_fence"
+  ],
+  "text": "Fences in Biomes We've Gone wood types. Block mobs and players from jumping over and connect to neighbouring fences and blocks."
+ },
+ {
+  "items": [
+   "aspen_fence_gate",
+   "baobab_fence_gate",
+   "blue_enchanted_fence_gate",
+   "cika_fence_gate",
+   "cypress_fence_gate",
+   "ebony_fence_gate",
+   "fir_fence_gate",
+   "florus_fence_gate"
+  ],
+  "text": "Fence gates in Biomes We've Gone wood types. Right-click or use redstone to open and close."
+ },
+ {
+  "items": [
+   "aspen_sign",
+   "baobab_sign",
+   "blue_enchanted_sign",
+   "cika_sign",
+   "cypress_sign",
+   "ebony_sign",
+   "fir_sign",
+   "florus_sign"
+  ],
+  "text": "Signs in Biomes We've Gone wood types. Place and right-click to write text; dye or wax them to customise."
+ },
+ {
+  "items": [
+   "aspen_hanging_sign",
+   "baobab_hanging_sign",
+   "blue_enchanted_hanging_sign",
+   "cika_hanging_sign",
+   "cypress_hanging_sign",
+   "ebony_hanging_sign",
+   "fir_hanging_sign",
+   "florus_hanging_sign"
+  ],
+  "text": "Hanging signs in Biomes We've Gone wood types. Attach below a block or chain and write text on both sides."
+ },
+ {
+  "items": [
+   "aspen_slab",
+   "baobab_slab",
+   "blue_enchanted_slab",
+   "cika_slab",
+   "cypress_slab",
+   "ebony_slab",
+   "fir_slab",
+   "florus_slab"
+  ],
+  "text": "Wooden slabs in Biomes We've Gone wood types. Half-height building blocks crafted from planks."
+ },
+ {
+  "items": [
+   "aspen_stairs",
+   "baobab_stairs",
+   "blue_enchanted_stairs",
+   "cika_stairs",
+   "cypress_stairs",
+   "ebony_stairs",
+   "fir_stairs",
+   "florus_stairs"
+  ],
+  "text": "Wooden stairs in Biomes We've Gone wood types, crafted from planks."
+ },
+ {
+  "items": [
+   "aspen_planks",
+   "baobab_planks",
+   "blue_enchanted_planks",
+   "cika_planks",
+   "cypress_planks",
+   "ebony_planks",
+   "fir_planks",
+   "florus_planks"
+  ],
+  "text": "Planks in Biomes We've Gone wood types. Crafted from the matching log or wood and used for building and crafting."
+ },
+ {
+  "items": [
+   "aspen_log",
+   "baobab_log",
+   "blue_enchanted_log",
+   "cika_log",
+   "cypress_log",
+   "ebony_log",
+   "fir_log",
+   "florus_stem"
+  ],
+  "text": "Logs from Biomes We've Gone trees (Florus uses stems). Found on the matching trees in the world; craft into planks, or strip with an axe."
+ },
+ {
+  "items": [
+   "aspen_wood",
+   "baobab_wood",
+   "blue_enchanted_wood",
+   "cika_wood",
+   "cypress_wood",
+   "ebony_wood",
+   "fir_wood",
+   "florus_wood"
+  ],
+  "text": "Bark-covered wood blocks that show bark on all sides. Crafted from four matching logs and usable like logs."
+ },
+ {
+  "items": [
+   "aspen_leaves",
+   "baobab_leaves",
+   "blue_enchanted_leaves",
+   "cika_leaves",
+   "cypress_leaves",
+   "ebony_leaves",
+   "fir_leaves",
+   "araucaria_leaves",
+   "blue_spruce_leaves",
+   "brown_birch_leaves",
+   "brown_oak_leaves",
+   "brown_zelkova_leaves"
+  ],
+  "text": "Leaves from Biomes We've Gone trees. Decay when unsupported by a log and may drop saplings and sticks; collect intact with shears or Silk Touch."
+ },
+ {
+  "items": [
+   "aspen_sapling",
+   "baobab_sapling",
+   "blue_enchanted_sapling",
+   "cika_sapling",
+   "cypress_sapling",
+   "ebony_sapling",
+   "fir_sapling",
+   "araucaria_sapling",
+   "blue_spruce_sapling",
+   "brown_birch_sapling",
+   "brown_oak_sapling",
+   "brown_zelkova_sapling"
+  ],
+  "text": "Saplings that grow into the matching Biomes We've Gone tree. Plant on dirt or grass and give room and light to grow."
+ },
+ {
+  "items": [
+   "flowering_baobab_leaves",
+   "flowering_indigo_jacaranda_leaves",
+   "flowering_ironwood_leaves",
+   "flowering_jacaranda_leaves",
+   "flowering_orchard_leaves",
+   "flowering_palo_verde_leaves",
+   "flowering_skyris_leaves",
+   "flowering_yucca_leaves",
+   "blooming_witch_hazel_leaves",
+   "firecracker_leaves",
+   "green_apple_skyris_leaves"
+  ],
+  "text": "Flowering and fruiting leaf variants of Biomes We've Gone trees. Decorative foliage that still decays without a nearby log."
+ },
+ {
+  "items": [
+   "black_sandstone",
+   "black_sandstone_slab",
+   "black_sandstone_stairs",
+   "black_sandstone_wall"
+  ],
+  "text": "Black sandstone building blocks, found in some BWG desert biomes. Craft into slabs, stairs and walls."
+ },
+ {
+  "items": [
+   "black_sand",
+   "blue_sand",
+   "cracked_sand",
+   "cracked_red_sand"
+  ],
+  "text": "Sand variants and cracked desert ground from Biomes We've Gone desert biomes. Gravity-affected sands can be smelted into glass; cracked sand is a decorative ground block."
+ },
+ {
+  "items": [
+   "chiseled_black_sandstone",
+   "chiseled_blue_sandstone",
+   "chiseled_pink_sandstone",
+   "chiseled_purple_sandstone",
+   "chiseled_white_sandstone",
+   "chiseled_windswept_sandstone"
+  ],
+  "text": "Chiseled decorative sandstone in coloured BWG desert types. Crafted from slabs of the matching sandstone."
+ },
+ {
+  "items": [
+   "cut_black_sandstone",
+   "cut_black_sandstone_slab",
+   "cut_blue_sandstone",
+   "cut_blue_sandstone_slab",
+   "cut_pink_sandstone",
+   "cut_pink_sandstone_slab",
+   "cut_purple_sandstone",
+   "cut_purple_sandstone_slab",
+   "cut_white_sandstone",
+   "cut_white_sandstone_slab",
+   "cut_windswept_sandstone",
+   "cut_windswept_sandstone_slab"
+  ],
+  "text": "Smooth cut sandstone blocks and slabs in coloured BWG desert types. Crafted from the matching sandstone."
+ },
+ {
+  "items": [
+   "blue_sandstone"
+  ],
+  "text": "Coloured sandstone blocks found in Biomes We've Gone desert biomes. Used for building and crafted into cut and chiseled variants."
+ },
+ {
+  "items": [
+   "blue_sandstone_slab",
+   "blue_sandstone_stairs",
+   "blue_sandstone_wall"
+  ],
+  "text": "Stairs, slabs and walls of coloured Biomes We've Gone sandstone. Crafted from the matching sandstone."
+ },
+ {
+  "items": [
+   "chiseled_dacite_brick_slab",
+   "chiseled_dacite_brick_stairs",
+   "chiseled_dacite_brick_wall",
+   "chiseled_dacite_bricks",
+   "chiseled_red_rock_brick_slab",
+   "chiseled_red_rock_brick_stairs",
+   "chiseled_red_rock_brick_wall",
+   "chiseled_red_rock_bricks",
+   "chiseled_white_dacite_brick_slab",
+   "chiseled_white_dacite_brick_stairs",
+   "chiseled_white_dacite_brick_wall",
+   "chiseled_white_dacite_bricks"
+  ],
+  "text": "Chiseled Dacite and Red Rock bricks with their slab, stair and wall forms. Decorative building blocks crafted from the matching brick slabs."
+ },
+ {
+  "items": [
+   "cracked_dacite_brick_slab",
+   "cracked_dacite_brick_stairs",
+   "cracked_dacite_brick_wall",
+   "cracked_dacite_bricks",
+   "cracked_red_rock_brick_slab",
+   "cracked_red_rock_brick_stairs",
+   "cracked_red_rock_brick_wall",
+   "cracked_red_rock_bricks",
+   "cracked_white_dacite_brick_slab",
+   "cracked_white_dacite_brick_stairs",
+   "cracked_white_dacite_brick_wall",
+   "cracked_white_dacite_bricks"
+  ],
+  "text": "Cracked Dacite and Red Rock bricks and their stairs, slabs and walls. Aged decorative building blocks made by smelting the matching bricks."
+ },
+ {
+  "items": [
+   "dacite_cobblestone",
+   "dacite_cobblestone_slab",
+   "dacite_cobblestone_stairs",
+   "dacite_cobblestone_wall"
+  ],
+  "text": "Dacite cobblestone with matching slab, stairs and wall. Obtained by mining dacite and used for building."
+ },
+ {
+  "items": [
+   "dacite_tile_slab",
+   "dacite_tile_stairs",
+   "dacite_tile_wall",
+   "dacite_tiles"
+  ],
+  "text": "Dacite tiles with matching slab, stairs and wall. Decorative building blocks crafted from dacite."
+ },
+ {
+  "items": [
+   "dacite_brick_slab",
+   "dacite_brick_stairs",
+   "dacite_brick_wall",
+   "dacite_bricks"
+  ],
+  "text": "Dacite bricks with matching slab, stairs and wall. Decorative building blocks crafted from dacite."
+ },
+ {
+  "items": [
+   "cattail_thatch",
+   "cattail_thatch_carpet",
+   "cattail_thatch_slab",
+   "cattail_thatch_stairs"
+  ],
+  "text": "Cattail thatch blocks with carpet, slab and stairs. A rustic building material crafted from cattails."
+ },
+ {
+  "items": [
+   "dacite",
+   "dacite_slab",
+   "dacite_stairs",
+   "dacite_wall",
+   "dacite_pillar"
+  ],
+  "text": "Dacite is a stone type found in BWG biomes, with slab, stairs, wall and pillar forms for building."
+ },
+ {
+  "items": [
+   "black_ice",
+   "borealis_ice"
+  ],
+  "text": "Decorative ice-like blocks from cold Biomes We've Gone biomes. Collect with Silk Touch."
+ },
+ {
+  "items": [
+   "allium_petal_block"
+  ],
+  "text": "A decorative block of allium petals, crafted from allium petals."
+ },
+ {
+  "items": [
+   "allium_flower_bush",
+   "firecracker_flower_bush",
+   "flowering_indigo_jacaranda_bush",
+   "flowering_jacaranda_bush",
+   "blue_rose_bush"
+  ],
+  "text": "Flowering bushes found in BWG biomes. Decorative plants that can be harvested for dye or petals."
+ },
+ {
+  "items": [
+   "allium_oddion_soup",
+   "aloe_vera_juice",
+   "blueberry_pie",
+   "green_apple_pie",
+   "cooked_oddion_bulb",
+   "cooked_white_puffball_cap",
+   "cooked_yucca_fruit"
+  ],
+  "text": "Food from Biomes We've Gone ingredients, made by crafting or smelting. Right-click to eat."
+ },
+ {
+  "items": [
+   "blueberries",
+   "baobab_fruit",
+   "green_apple"
+  ],
+  "text": "Edible fruit gathered from BWG plants and trees. Right-click to eat; also used in recipes."
+ },
+ {
+  "items": [
+   "aloe_vera",
+   "blooming_aloe_vera"
+  ],
+  "text": "Aloe Vera is a desert plant that can be gathered and used for juice. The blooming form has a flower."
+ },
+ {
+  "items": [
+   "blooming_oddion"
+  ],
+  "text": "A blooming oddion plant. Harvest it for oddion bulbs used in cooking."
+ },
+ {
+  "items": [
+   "barrel_cactus",
+   "carved_barrel_cactus",
+   "flowering_barrel_cactus",
+   "golden_spined_cactus"
+  ],
+  "text": "Cactus types from BWG deserts. Cacti damage creatures that touch them; carved barrel cactus is a decorative variant."
+ },
+ {
+  "items": [
+   "brown_mushroom_stem"
+  ],
+  "text": "A decorative mushroom stem block, used with large mushroom building."
+ },
+ {
+  "items": [
+   "bwg_logo"
+  ],
+  "text": "A Biomes We've Gone logo item for decoration."
+ },
+ {
+  "items": [
+   "clover_patch",
+   "flower_patch"
+  ],
+  "text": "Ground cover patches found in BWG biomes. Place on top of grass for decoration."
+ },
+ {
+  "items": [
+   "flowering_tiny_lily_pads"
+  ],
+  "text": "Tiny lily pads with flowers, placed on water for decoration."
+ },
+ {
+  "items": [
+   "foragers_table"
+  ],
+  "text": "A crafting block from Biomes We've Gone. Use it to craft foraging-related items."
+ },
+ {
+  "items": [
+   "beach_grass"
+  ],
+  "text": "Tall grass found on beaches in BWG biomes. A decorative plant that can be sheared."
+ },
+ {
+  "items": [
+   "alpine_bellflower",
+   "amaranth",
+   "angelica",
+   "begonia",
+   "bistort",
+   "black_rose",
+   "blue_sage",
+   "california_poppy",
+   "cattail_sprout",
+   "crocus",
+   "cyan_amaranth",
+   "cyan_pitcher_plant",
+   "cyan_rose",
+   "cyan_tulip",
+   "daffodil",
+   "delphinium",
+   "fairy_slipper",
+   "foxglove"
+  ],
+  "text": "Flowers and plants from Biomes We've Gone biomes. Pick them in the wild; most can be crafted into dye or used for decoration."
+ }
+]

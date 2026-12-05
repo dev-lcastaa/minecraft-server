@@ -1,0 +1,346 @@
+[
+ {
+  "items": [
+   "doggytalents:training_treat",
+   "doggytalents:super_treat",
+   "doggytalents:master_treat",
+   "doggytalents:kami_treat"
+  ],
+  "text": "Treats for your dog. Right-click a tamed dog to give them, with higher tiers granting more level points for talents. Craft them from bones and other ingredients."
+ },
+ {
+  "items": [
+   "doggytalents:scent_treat",
+   "doggytalents:drool_scent_treat"
+  ],
+  "text": "Treats that give the dog the scent of an item so it can track it. Drool Scent Treat is the slobbery version produced by a dog."
+ },
+ {
+  "items": [
+   "doggytalents:amnesia_bone"
+  ],
+  "text": "Use on a tamed dog to reset its talents and level points so you can redistribute them."
+ },
+ {
+  "items": [
+   "doggytalents:breeding_bone"
+  ],
+  "text": "Right-click two tamed dogs with this bone to make them breed."
+ },
+ {
+  "items": [
+   "doggytalents:gender_bone"
+  ],
+  "text": "Use on a tamed dog to change its gender."
+ },
+ {
+  "items": [
+   "doggytalents:magnifying_bone"
+  ],
+  "text": "Use on a dog to inspect its details such as owner, level and stats."
+ },
+ {
+  "items": [
+   "doggytalents:conducting_bone"
+  ],
+  "text": "A bone used to conduct dogs with the Pianist talent, controlling how they play music."
+ },
+ {
+  "items": [
+   "doggytalents:throw_bone",
+   "doggytalents:throw_bone_wet",
+   "doggytalents:throw_stick",
+   "doggytalents:throw_stick_wet",
+   "doggytalents:frisbee",
+   "doggytalents:frisbee_wet"
+  ],
+  "text": "Toys for fetch. Right-click to throw, and a tamed dog will retrieve it. The Drool versions are the wet ones returned by dogs."
+ },
+ {
+  "items": [
+   "doggytalents:giant_stick"
+  ],
+  "text": "A large stick for playing fetch with a dog."
+ },
+ {
+  "items": [
+   "doggytalents:canine_tracker",
+   "doggytalents:creative_canine_tracker"
+  ],
+  "text": "Shows the locations of your tamed dogs. The Creative version works on all dogs and is for creative mode."
+ },
+ {
+  "items": [
+   "doggytalents:empty_locator_orb"
+  ],
+  "text": "An empty orb used to craft the coloured locator orbs, which are dog location markers."
+ },
+ {
+  "items": [
+   "doggytalents:locator_orb_chi",
+   "doggytalents:locator_orb_chu",
+   "doggytalents:locator_orb_dyable",
+   "doggytalents:locator_orb_gi",
+   "doggytalents:locator_orb_jin",
+   "doggytalents:locator_orb_ka",
+   "doggytalents:locator_orb_ko",
+   "doggytalents:locator_orb_moku",
+   "doggytalents:locator_orb_rei",
+   "doggytalents:locator_orb_shin",
+   "doggytalents:locator_orb_sui",
+   "doggytalents:locator_orb_tei"
+  ],
+  "text": "Locator orbs that show a coloured marker for dogs on your tracker. Attach to a dog to give it a colour for locating."
+ },
+ {
+  "items": [
+   "doggytalents:creative_collar",
+   "doggytalents:multicoloured_collar",
+   "doggytalents:radio_collar",
+   "doggytalents:spotted_collar",
+   "doggytalents:wool_collar",
+   "doggytalents:wool_collar_thicc"
+  ],
+  "text": "Collars you can place on a tamed dog for looks, using right-click. Some have special functions, such as the Radio Collar and Creative Collar."
+ },
+ {
+  "items": [
+   "doggytalents:whistle"
+  ],
+  "text": "Use to command your dogs. Right-click to switch modes, and it can call, heel or let dogs roam."
+ },
+ {
+  "items": [
+   "doggytalents:treat_bag"
+  ],
+  "text": "A bag that holds treats and food for your dogs. Open it to store items, and dogs can eat from it when nearby."
+ },
+ {
+  "items": [
+   "doggytalents:food_bowl"
+  ],
+  "text": "A bowl you place and fill with food. Tamed dogs nearby will eat from it when hungry."
+ },
+ {
+  "items": [
+   "doggytalents:dog_bed"
+  ],
+  "text": "A bed for your dog. Place it and assign it so your dog can sleep there."
+ },
+ {
+  "items": [
+   "doggytalents:dog_bath"
+  ],
+  "text": "A bath for dogs. Dogs placed in it are cleaned, and you can use it to wash dogs."
+ },
+ {
+  "items": [
+   "doggytalents:rice_mill"
+  ],
+  "text": "A machine that grinds Paddy Rice grains into rice and other products."
+ },
+ {
+  "items": [
+   "doggytalents:starter_bundle"
+  ],
+  "text": "A bundle containing the basic dog starter items. Right-click to open it."
+ },
+ {
+  "items": [
+   "doggytalents:doggy_charm"
+  ],
+  "text": "A charm that grants a dog protection or helps a dog return after death."
+ },
+ {
+  "items": [
+   "doggytalents:soul_reflector"
+  ],
+  "text": "Reflects a dog's soul. A dog protected by it can be revived under some conditions."
+ },
+ {
+  "items": [
+   "doggytalents:divine_retribution"
+  ],
+  "text": "A tool that strikes down on your dog's behalf. Use with care."
+ },
+ {
+  "items": [
+   "doggytalents:shrinking_mallet"
+  ],
+  "text": "A mallet used to change the size of a tamed dog. Use on a dog to shrink it."
+ },
+ {
+  "items": [
+   "doggytalents:energizer_stick"
+  ],
+  "text": "A stick that restores or boosts a dog's energy."
+ },
+ {
+  "items": [
+   "doggytalents:dog_anim_debug_stick"
+  ],
+  "text": "A debugging tool for dog animations, used by developers. Not intended for normal play."
+ },
+ {
+  "items": [
+   "doggytalents:dog_plushie_toy_item",
+   "doggytalents:samoyed_plushie_toy_item"
+  ],
+  "text": "Plushie toys for decoration. Place them like blocks on the ground."
+ },
+ {
+  "items": [
+   "doggytalents:disc_chopin_op64_no1"
+  ],
+  "text": "A music disc with Chopin's Waltz in C-sharp minor. Play it in a jukebox."
+ },
+ {
+  "items": [
+   "doggytalents:midi_keyboard"
+  ],
+  "text": "A MIDI keyboard that lets dogs with the Pianist talent play along. Place it near a piano."
+ },
+ {
+  "items": [
+   "doggytalents:grand_piano_black_item",
+   "doggytalents:grand_piano_white_item",
+   "doggytalents:upright_piano_black_item",
+   "doggytalents:upright_piano_brown_item",
+   "doggytalents:upright_piano_white_item"
+  ],
+  "text": "Experimental pianos in different styles and colours. Place them to play music, and dogs with the Pianist talent can play them."
+ },
+ {
+  "items": [
+   "doggytalents:angel_halo",
+   "doggytalents:bunny_ears",
+   "doggytalents:deer_antlers",
+   "doggytalents:demon_horns",
+   "doggytalents:birthday_hat",
+   "doggytalents:baker_hat",
+   "doggytalents:chef_hat",
+   "doggytalents:christmas_hat",
+   "doggytalents:fedora",
+   "doggytalents:flatcap",
+   "doggytalents:propeller_hat",
+   "doggytalents:witch_hat",
+   "doggytalents:firefighter_hat_blue",
+   "doggytalents:firefighter_hat_red",
+   "doggytalents:death_hood",
+   "doggytalents:kitsune_mask",
+   "doggytalents:tengu_mask",
+   "doggytalents:bach_wig",
+   "doggytalents:wig",
+   "doggytalents:head_band_blank",
+   "doggytalents:head_band_highhh",
+   "doggytalents:head_band_mystery"
+  ],
+  "text": "Cosmetic headwear for your tamed dog, including hats, masks, ears, horns, wigs and headbands. Right-click on a dog to dress it."
+ },
+ {
+  "items": [
+   "doggytalents:angel_wings",
+   "doggytalents:bat_wings",
+   "doggytalents:crow_wings",
+   "doggytalents:feathered_mantle",
+   "doggytalents:flying_cape",
+   "doggytalents:cape_coloured",
+   "doggytalents:tantan_cape",
+   "doggytalents:striped_scarf",
+   "doggytalents:bowtie",
+   "doggytalents:bandaid",
+   "doggytalents:snorkel"
+  ],
+  "text": "Cosmetic accessories for your tamed dog, such as wings, capes, scarves and a bowtie. Right-click on a dog to put them on."
+ },
+ {
+  "items": [
+   "doggytalents:sunglasses",
+   "doggytalents:smarty_glasses",
+   "doggytalents:doggy_contacts"
+  ],
+  "text": "Eyewear for your tamed dog. Right-click on a dog to put them on."
+ },
+ {
+  "items": [
+   "doggytalents:beastars_uniform_female",
+   "doggytalents:beastars_uniform_male",
+   "doggytalents:ceremonial_garb",
+   "doggytalents:conan_suit",
+   "doggytalents:firefighter_suit_black",
+   "doggytalents:firefighter_suit_blue",
+   "doggytalents:firefighter_suit_kaki",
+   "doggytalents:firefighter_suit_red",
+   "doggytalents:guard_suit",
+   "doggytalents:lab_coat",
+   "doggytalents:leather_jacket",
+   "doggytalents:pianist_suit",
+   "doggytalents:superdog_suit",
+   "doggytalents:dog_christmas_star",
+   "doggytalents:dog_christmas_tree",
+   "doggytalents:dog_gift_costume"
+  ],
+  "text": "Costumes and outfits for your tamed dog. Right-click on a dog to dress it."
+ },
+ {
+  "items": [
+   "doggytalents:rice_wheat",
+   "doggytalents:rice_grains",
+   "doggytalents:uncooked_rice",
+   "doggytalents:uncooked_rice_bowl",
+   "doggytalents:rice_bowl"
+  ],
+  "text": "Rice crop items. Paddy Rice is grown on farmland, ground into grains, then cooked into rice and put in a bowl."
+ },
+ {
+  "items": [
+   "doggytalents:soy_pods",
+   "doggytalents:soy_pods_dried",
+   "doggytalents:soy_beans",
+   "doggytalents:soy_beans_dried",
+   "doggytalents:soy_milk",
+   "doggytalents:tofu",
+   "doggytalents:aburaage",
+   "doggytalents:miso_paste",
+   "doggytalents:koji",
+   "doggytalents:natto"
+  ],
+  "text": "Soybean ingredients from the Japanese food line. Soy pods are harvested, dried and processed into beans, milk, tofu and fermented products."
+ },
+ {
+  "items": [
+   "doggytalents:edamame",
+   "doggytalents:edamame_unpodded"
+  ],
+  "text": "Edamame are soybeans in their pods. Eat them as a snack or remove the pods to get unpodded edamame."
+ },
+ {
+  "items": [
+   "doggytalents:miso_soup",
+   "doggytalents:natto_rice",
+   "doggytalents:onigiri",
+   "doggytalents:onsen_tamago",
+   "doggytalents:oyakodon",
+   "doggytalents:gyudon",
+   "doggytalents:salmon_sushi",
+   "doggytalents:egg_sandwich",
+   "doggytalents:hot_dog",
+   "doggytalents:sausage",
+   "doggytalents:easter_egg_candy",
+   "doggytalents:golden_a_five_wagyu"
+  ],
+  "text": "Prepared dishes that feed your dog and you. Cook them from ingredients such as rice, tofu and meat. They can also be fed to dogs."
+ },
+ {
+  "items": [
+   "doggytalents:sake"
+  ],
+  "text": "A bottle of rice-based alcohol. Drinkable."
+ },
+ {
+  "items": [
+   "doggytalents:goose"
+  ],
+  "text": "A goose item; a novelty dog toy, which can be honked or used as a toy."
+ }
+]

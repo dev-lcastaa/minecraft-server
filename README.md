@@ -1095,6 +1095,17 @@ JEI bridge, which predates the installed JEI 15.74:
 - Recipe pages with JEI recipe transfer, such as Brewing while the kettle is
   open, no longer show "Error Rendering"; `JemiRecipeSlot` gains JEI's
   `getAllIngredientsList()`.
+- Every modded item (11,116 of them, vanilla excluded) has an EMI info page
+  that says what it is, what it does and how to get it. Look-alike variants
+  (colours, wood types, stairs and slabs, tiers) share one page, 2,941 in all.
+  The text lives in [`tools/emi-info/descriptions`](./tools/emi-info/), one JSON
+  list of `{"items", "text"}` per mod. `python3 tools/emi-info/build.py` copies it
+  into the add-on's `emi_info` assets, and `ItemInfoPlugin` registers the pages.
+  After adding a mod, describe its new items and rebuild both. The test fails
+  while any modded item lacks a page.
+- The Ultimate Cookbook has a Dog Food tab listing every food in
+  `serverfixes:dog_food`. Its tooltip shows the dog hunger the food restores and
+  the good effects a dog can get from it.
 
 JEI cannot simply be downgraded: the method arrived in 15.35, and Polymorph
 requires JEI 15.57 or newer. EMI still lacks JEI's newer `IPlaceable.setPosition`

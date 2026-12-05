@@ -1,0 +1,294 @@
+[
+ {
+  "items": [
+   "valhelsia_structures:acacia_post",
+   "valhelsia_structures:birch_post",
+   "valhelsia_structures:crimson_post",
+   "valhelsia_structures:dark_oak_post",
+   "valhelsia_structures:jungle_post",
+   "valhelsia_structures:mangrove_post",
+   "valhelsia_structures:oak_post",
+   "valhelsia_structures:spruce_post",
+   "valhelsia_structures:warped_post",
+   "valhelsia_structures:lapidified_jungle_post"
+  ],
+  "text": "Thin decorative wooden posts that connect to each other and to fences, walls and beams. Made from logs in each wood type; useful for supports, scaffolding and rustic builds."
+ },
+ {
+  "items": [
+   "valhelsia_structures:stripped_acacia_post",
+   "valhelsia_structures:stripped_birch_post",
+   "valhelsia_structures:stripped_crimson_post",
+   "valhelsia_structures:stripped_dark_oak_post",
+   "valhelsia_structures:stripped_jungle_post",
+   "valhelsia_structures:stripped_mangrove_post",
+   "valhelsia_structures:stripped_oak_post",
+   "valhelsia_structures:stripped_spruce_post",
+   "valhelsia_structures:stripped_warped_post"
+  ],
+  "text": "Stripped versions of the wooden posts, with a smooth, bark-free look. Used for supports and framing in decorative builds."
+ },
+ {
+  "items": [
+   "valhelsia_structures:cut_acacia_post",
+   "valhelsia_structures:cut_birch_post",
+   "valhelsia_structures:cut_crimson_post",
+   "valhelsia_structures:cut_dark_oak_post",
+   "valhelsia_structures:cut_jungle_post",
+   "valhelsia_structures:cut_lapidified_jungle_post",
+   "valhelsia_structures:cut_mangrove_post",
+   "valhelsia_structures:cut_oak_post",
+   "valhelsia_structures:cut_spruce_post",
+   "valhelsia_structures:cut_warped_post"
+  ],
+  "text": "Cut posts are squared-off variants of the wooden posts with sawn ends. Crafted from posts and used as decorative beams and supports."
+ },
+ {
+  "items": [
+   "valhelsia_structures:cut_stripped_acacia_post",
+   "valhelsia_structures:cut_stripped_birch_post",
+   "valhelsia_structures:cut_stripped_crimson_post",
+   "valhelsia_structures:cut_stripped_dark_oak_post",
+   "valhelsia_structures:cut_stripped_jungle_post",
+   "valhelsia_structures:cut_stripped_mangrove_post",
+   "valhelsia_structures:cut_stripped_oak_post",
+   "valhelsia_structures:cut_stripped_spruce_post",
+   "valhelsia_structures:cut_stripped_warped_post"
+  ],
+  "text": "Cut, stripped posts combine the smooth stripped finish with squared-off sawn ends. Used as decorative beams and supports."
+ },
+ {
+  "items": [
+   "valhelsia_structures:bundled_acacia_posts",
+   "valhelsia_structures:bundled_birch_posts",
+   "valhelsia_structures:bundled_crimson_posts",
+   "valhelsia_structures:bundled_dark_oak_posts",
+   "valhelsia_structures:bundled_jungle_posts",
+   "valhelsia_structures:bundled_lapidified_jungle_posts",
+   "valhelsia_structures:bundled_mangrove_posts",
+   "valhelsia_structures:bundled_oak_posts",
+   "valhelsia_structures:bundled_spruce_posts",
+   "valhelsia_structures:bundled_warped_posts"
+  ],
+  "text": "Decorative bundles of several posts tied together, available in each wood type. Craft from posts to build rustic pillars and palisades."
+ },
+ {
+  "items": [
+   "valhelsia_structures:bundled_stripped_acacia_posts",
+   "valhelsia_structures:bundled_stripped_birch_posts",
+   "valhelsia_structures:bundled_stripped_crimson_posts",
+   "valhelsia_structures:bundled_stripped_dark_oak_posts",
+   "valhelsia_structures:bundled_stripped_jungle_posts",
+   "valhelsia_structures:bundled_stripped_mangrove_posts",
+   "valhelsia_structures:bundled_stripped_oak_posts",
+   "valhelsia_structures:bundled_stripped_spruce_posts",
+   "valhelsia_structures:bundled_stripped_warped_posts"
+  ],
+  "text": "Decorative bundles of stripped posts tied together, available in each wood type. Craft from stripped posts for smooth rustic pillars."
+ },
+ {
+  "items": [
+   "valhelsia_structures:lapidified_jungle_log",
+   "valhelsia_structures:lapidified_jungle_wood",
+   "valhelsia_structures:lapidified_jungle_planks",
+   "valhelsia_structures:lapidified_jungle_stairs",
+   "valhelsia_structures:lapidified_jungle_slab",
+   "valhelsia_structures:lapidified_jungle_fence",
+   "valhelsia_structures:lapidified_jungle_fence_gate",
+   "valhelsia_structures:lapidified_jungle_button",
+   "valhelsia_structures:lapidified_jungle_pressure_plate"
+  ],
+  "text": "Petrified jungle wood with a stone-like look, used in ancient ruins. Behaves like a normal wood set (log, planks, stairs, slabs, fences, buttons, plates) for decorative building."
+ },
+ {
+  "items": [
+   "valhelsia_structures:glazed_jar",
+   "valhelsia_structures:black_glazed_jar",
+   "valhelsia_structures:blue_glazed_jar",
+   "valhelsia_structures:brown_glazed_jar",
+   "valhelsia_structures:cyan_glazed_jar",
+   "valhelsia_structures:gray_glazed_jar",
+   "valhelsia_structures:green_glazed_jar",
+   "valhelsia_structures:light_blue_glazed_jar",
+   "valhelsia_structures:light_gray_glazed_jar",
+   "valhelsia_structures:lime_glazed_jar",
+   "valhelsia_structures:magenta_glazed_jar",
+   "valhelsia_structures:orange_glazed_jar",
+   "valhelsia_structures:pink_glazed_jar",
+   "valhelsia_structures:purple_glazed_jar",
+   "valhelsia_structures:red_glazed_jar",
+   "valhelsia_structures:white_glazed_jar",
+   "valhelsia_structures:yellow_glazed_jar"
+  ],
+  "text": "Small decorative clay jars in many colours. Dye the base jar to change its colour. Found in structures and used as shelf decoration."
+ },
+ {
+  "items": [
+   "valhelsia_structures:big_glazed_jar",
+   "valhelsia_structures:big_black_glazed_jar",
+   "valhelsia_structures:big_blue_glazed_jar",
+   "valhelsia_structures:big_brown_glazed_jar",
+   "valhelsia_structures:big_cyan_glazed_jar",
+   "valhelsia_structures:big_gray_glazed_jar",
+   "valhelsia_structures:big_green_glazed_jar",
+   "valhelsia_structures:big_light_blue_glazed_jar",
+   "valhelsia_structures:big_light_gray_glazed_jar",
+   "valhelsia_structures:big_lime_glazed_jar",
+   "valhelsia_structures:big_magenta_glazed_jar",
+   "valhelsia_structures:big_orange_glazed_jar",
+   "valhelsia_structures:big_pink_glazed_jar",
+   "valhelsia_structures:big_purple_glazed_jar",
+   "valhelsia_structures:big_red_glazed_jar",
+   "valhelsia_structures:big_white_glazed_jar",
+   "valhelsia_structures:big_yellow_glazed_jar"
+  ],
+  "text": "Large decorative clay jars in many colours. Dye the base jar to change its colour. Found in structures and used as decoration."
+ },
+ {
+  "items": [
+   "valhelsia_structures:cracked_glazed_jar",
+   "valhelsia_structures:cracked_big_glazed_jar"
+  ],
+  "text": "Cracked, damaged versions of the small and big glazed jars. Purely decorative and typically found in ruins and dungeons."
+ },
+ {
+  "items": [
+   "valhelsia_structures:metal_framed_glass",
+   "valhelsia_structures:black_metal_framed_glass",
+   "valhelsia_structures:blue_metal_framed_glass",
+   "valhelsia_structures:brown_metal_framed_glass",
+   "valhelsia_structures:cyan_metal_framed_glass",
+   "valhelsia_structures:gray_metal_framed_glass",
+   "valhelsia_structures:green_metal_framed_glass",
+   "valhelsia_structures:light_blue_metal_framed_glass",
+   "valhelsia_structures:light_gray_metal_framed_glass",
+   "valhelsia_structures:lime_metal_framed_glass",
+   "valhelsia_structures:magenta_metal_framed_glass",
+   "valhelsia_structures:orange_metal_framed_glass",
+   "valhelsia_structures:pink_metal_framed_glass",
+   "valhelsia_structures:purple_metal_framed_glass",
+   "valhelsia_structures:red_metal_framed_glass",
+   "valhelsia_structures:white_metal_framed_glass",
+   "valhelsia_structures:yellow_metal_framed_glass"
+  ],
+  "text": "Full glass blocks with a metal frame, in clear and all dye colours. Craft glass with iron and dye for decorative windows."
+ },
+ {
+  "items": [
+   "valhelsia_structures:metal_framed_glass_pane",
+   "valhelsia_structures:black_metal_framed_glass_pane",
+   "valhelsia_structures:blue_metal_framed_glass_pane",
+   "valhelsia_structures:brown_metal_framed_glass_pane",
+   "valhelsia_structures:cyan_metal_framed_glass_pane",
+   "valhelsia_structures:gray_metal_framed_glass_pane",
+   "valhelsia_structures:green_metal_framed_glass_pane",
+   "valhelsia_structures:light_blue_metal_framed_glass_pane",
+   "valhelsia_structures:light_gray_metal_framed_glass_pane",
+   "valhelsia_structures:lime_metal_framed_glass_pane",
+   "valhelsia_structures:magenta_metal_framed_glass_pane",
+   "valhelsia_structures:orange_metal_framed_glass_pane",
+   "valhelsia_structures:pink_metal_framed_glass_pane",
+   "valhelsia_structures:purple_metal_framed_glass_pane",
+   "valhelsia_structures:red_metal_framed_glass_pane",
+   "valhelsia_structures:white_metal_framed_glass_pane",
+   "valhelsia_structures:yellow_metal_framed_glass_pane"
+  ],
+  "text": "Thin glass panes with a metal frame, in clear and all dye colours. Used for decorative windows that connect to neighbouring blocks."
+ },
+ {
+  "items": [
+   "valhelsia_structures:black_sleeping_bag",
+   "valhelsia_structures:blue_sleeping_bag",
+   "valhelsia_structures:brown_sleeping_bag",
+   "valhelsia_structures:cyan_sleeping_bag",
+   "valhelsia_structures:gray_sleeping_bag",
+   "valhelsia_structures:green_sleeping_bag",
+   "valhelsia_structures:light_blue_sleeping_bag",
+   "valhelsia_structures:light_gray_sleeping_bag",
+   "valhelsia_structures:lime_sleeping_bag",
+   "valhelsia_structures:magenta_sleeping_bag",
+   "valhelsia_structures:orange_sleeping_bag",
+   "valhelsia_structures:pink_sleeping_bag",
+   "valhelsia_structures:purple_sleeping_bag",
+   "valhelsia_structures:red_sleeping_bag",
+   "valhelsia_structures:white_sleeping_bag",
+   "valhelsia_structures:yellow_sleeping_bag"
+  ],
+  "text": "A compact one-block sleeping bag in many colours. Right-click at night to sleep and skip the night; sleeping in it sets your spawn point like a bed. Found in explorer tents."
+ },
+ {
+  "items": [
+   "valhelsia_structures:explorers_tent"
+  ],
+  "text": "A tent item that sets up a small camp. Right-click to place it down as a shelter for travelling and camping."
+ },
+ {
+  "items": [
+   "valhelsia_structures:bone_pile",
+   "valhelsia_structures:bone_pile_block"
+  ],
+  "text": "Decorative piles of bones found in dungeons and ruins. Place them to add a macabre atmosphere to builds."
+ },
+ {
+  "items": [
+   "valhelsia_structures:brazier"
+  ],
+  "text": "A decorative fire holder that gives off light. Light it with flint and steel or fire; it can also be used as a lit light source."
+ },
+ {
+  "items": [
+   "valhelsia_structures:soul_brazier"
+  ],
+  "text": "A brazier that burns with soul fire, giving off a blue glow. Light it with flint and steel; it is a decorative light source."
+ },
+ {
+  "items": [
+   "valhelsia_structures:doused_torch",
+   "valhelsia_structures:doused_soul_torch"
+  ],
+  "text": "Burnt-out torches that give no light. Relight them with flint and steel or fire to turn them back into working torches. Found in old ruins."
+ },
+ {
+  "items": [
+   "valhelsia_structures:unlit_lantern",
+   "valhelsia_structures:unlit_soul_lantern"
+  ],
+  "text": "Lanterns with no flame, so they give off no light. Relight with flint and steel to turn them into normal lanterns. Found in old ruins."
+ },
+ {
+  "items": [
+   "valhelsia_structures:dungeon_door"
+  ],
+  "text": "A heavy, dungeon-style door found in ancient structures. It is a decorative door that can be placed in your own builds."
+ },
+ {
+  "items": [
+   "valhelsia_structures:giant_fern"
+  ],
+  "text": "A tall decorative fern plant that grows two blocks high. Place it on dirt or grass to add lush foliage."
+ },
+ {
+  "items": [
+   "valhelsia_structures:hanging_vines"
+  ],
+  "text": "Vines that hang down from blocks, found in jungle ruins. Place under a block for decoration."
+ },
+ {
+  "items": [
+   "valhelsia_structures:hibiscus"
+  ],
+  "text": "A decorative flower found in warm biomes. Can be crafted into dye or planted for decoration."
+ },
+ {
+  "items": [
+   "valhelsia_structures:paper_wall"
+  ],
+  "text": "A thin, Japanese-style paper wall panel. Used as a decorative partition or screen in builds."
+ },
+ {
+  "items": [
+   "valhelsia_structures:special_spawner"
+  ],
+  "text": "A special spawner block used by structures to spawn mobs in dungeons. It is not obtainable in survival and is mainly for map makers."
+ }
+]

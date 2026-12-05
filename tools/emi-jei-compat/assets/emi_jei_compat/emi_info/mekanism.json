@@ -1,0 +1,1124 @@
+[
+ {
+  "items": [
+   "mekanism:advanced_bin",
+   "mekanism:basic_bin",
+   "mekanism:elite_bin",
+   "mekanism:ultimate_bin"
+  ],
+  "text": "Tiered bins that store a large amount of a single item type. Insert items by hand or with pipes and transporters; higher tiers hold more. Upgrade with Tier Installers."
+ },
+ {
+  "items": [
+   "mekanism:advanced_chemical_tank",
+   "mekanism:basic_chemical_tank",
+   "mekanism:elite_chemical_tank",
+   "mekanism:ultimate_chemical_tank"
+  ],
+  "text": "Tiered chemical tanks that store gases, infusion types, pigments or slurries. Higher tiers hold more; upgrade with Tier Installers."
+ },
+ {
+  "items": [
+   "mekanism:advanced_fluid_tank",
+   "mekanism:basic_fluid_tank",
+   "mekanism:elite_fluid_tank",
+   "mekanism:ultimate_fluid_tank"
+  ],
+  "text": "Tiered fluid tanks that store a single fluid. Higher tiers hold more; they can be filled and emptied with buckets, pipes or pumps."
+ },
+ {
+  "items": [
+   "mekanism:advanced_energy_cube",
+   "mekanism:basic_energy_cube",
+   "mekanism:elite_energy_cube",
+   "mekanism:ultimate_energy_cube"
+  ],
+  "text": "Tiered energy cubes that store Forge Energy and can be set to charge or drain adjacent machines and items. Higher tiers hold more and transfer faster."
+ },
+ {
+  "items": [
+   "mekanism:creative_bin",
+   "mekanism:creative_chemical_tank",
+   "mekanism:creative_energy_cube",
+   "mekanism:creative_fluid_tank"
+  ],
+  "text": "Creative-only storage blocks (bin, chemical tank, fluid tank, energy cube) with unlimited capacity or supply. Not obtainable in survival."
+ },
+ {
+  "items": [
+   "mekanism:advanced_combining_factory",
+   "mekanism:advanced_compressing_factory",
+   "mekanism:advanced_crushing_factory",
+   "mekanism:advanced_enriching_factory",
+   "mekanism:advanced_infusing_factory",
+   "mekanism:advanced_injecting_factory",
+   "mekanism:advanced_purifying_factory",
+   "mekanism:advanced_sawing_factory",
+   "mekanism:advanced_smelting_factory",
+   "mekanism:basic_combining_factory",
+   "mekanism:basic_compressing_factory",
+   "mekanism:basic_crushing_factory",
+   "mekanism:basic_enriching_factory",
+   "mekanism:basic_infusing_factory",
+   "mekanism:basic_injecting_factory",
+   "mekanism:basic_purifying_factory",
+   "mekanism:basic_sawing_factory",
+   "mekanism:basic_smelting_factory",
+   "mekanism:elite_combining_factory",
+   "mekanism:elite_compressing_factory",
+   "mekanism:elite_crushing_factory",
+   "mekanism:elite_enriching_factory",
+   "mekanism:elite_infusing_factory",
+   "mekanism:elite_injecting_factory",
+   "mekanism:elite_purifying_factory",
+   "mekanism:elite_sawing_factory",
+   "mekanism:elite_smelting_factory",
+   "mekanism:ultimate_combining_factory",
+   "mekanism:ultimate_compressing_factory",
+   "mekanism:ultimate_crushing_factory",
+   "mekanism:ultimate_enriching_factory",
+   "mekanism:ultimate_infusing_factory",
+   "mekanism:ultimate_injecting_factory",
+   "mekanism:ultimate_purifying_factory",
+   "mekanism:ultimate_sawing_factory",
+   "mekanism:ultimate_smelting_factory"
+  ],
+  "text": "Tiered factory that runs many copies of a basic machine's recipe in parallel. Craft it from the matching machine plus circuits and tier materials; higher tiers process more items at once."
+ },
+ {
+  "items": [
+   "mekanism:advanced_control_circuit",
+   "mekanism:basic_control_circuit",
+   "mekanism:elite_control_circuit",
+   "mekanism:ultimate_control_circuit"
+  ],
+  "text": "Control circuits are crafted components used for Mekanism machines, tier installers and factories. Higher tiers are made from the previous tier's circuit plus an alloy."
+ },
+ {
+  "items": [
+   "mekanism:advanced_tier_installer",
+   "mekanism:basic_tier_installer",
+   "mekanism:elite_tier_installer",
+   "mekanism:ultimate_tier_installer"
+  ],
+  "text": "Tier Installers upgrade a Mekanism machine, cable, pipe, tube, tank or similar block to the next tier. Right-click the block while holding the installer."
+ },
+ {
+  "items": [
+   "mekanism:advanced_induction_cell",
+   "mekanism:basic_induction_cell",
+   "mekanism:elite_induction_cell",
+   "mekanism:ultimate_induction_cell"
+  ],
+  "text": "Cells of the Induction Matrix. They store energy; higher tiers store more. Place them inside a matrix structure."
+ },
+ {
+  "items": [
+   "mekanism:advanced_induction_provider",
+   "mekanism:basic_induction_provider",
+   "mekanism:elite_induction_provider",
+   "mekanism:ultimate_induction_provider"
+  ],
+  "text": "Providers of the Induction Matrix. They set how fast energy can be input and output; higher tiers move more. Place them inside a matrix structure."
+ },
+ {
+  "items": [
+   "mekanism:advanced_logistical_transporter",
+   "mekanism:basic_logistical_transporter",
+   "mekanism:elite_logistical_transporter",
+   "mekanism:ultimate_logistical_transporter"
+  ],
+  "text": "Item transport pipe. Items are inserted and routed to inventories; higher tiers move items faster and in larger batches. Configure connections with a Configurator."
+ },
+ {
+  "items": [
+   "mekanism:advanced_mechanical_pipe",
+   "mekanism:basic_mechanical_pipe",
+   "mekanism:elite_mechanical_pipe",
+   "mekanism:ultimate_mechanical_pipe"
+  ],
+  "text": "Fluid pipe that carries fluids between tanks and machines. Higher tiers transfer more fluid per tick."
+ },
+ {
+  "items": [
+   "mekanism:advanced_pressurized_tube",
+   "mekanism:basic_pressurized_tube",
+   "mekanism:elite_pressurized_tube",
+   "mekanism:ultimate_pressurized_tube"
+  ],
+  "text": "Tube that carries gases, infusion types, pigments and slurries. Higher tiers transfer more per tick."
+ },
+ {
+  "items": [
+   "mekanism:advanced_universal_cable",
+   "mekanism:basic_universal_cable",
+   "mekanism:elite_universal_cable",
+   "mekanism:ultimate_universal_cable"
+  ],
+  "text": "Cable that carries energy between machines and generators. Higher tiers transfer more energy per tick."
+ },
+ {
+  "items": [
+   "mekanism:advanced_thermodynamic_conductor",
+   "mekanism:basic_thermodynamic_conductor",
+   "mekanism:elite_thermodynamic_conductor",
+   "mekanism:ultimate_thermodynamic_conductor"
+  ],
+  "text": "Conductor that carries heat between heat-producing and heat-using blocks. Higher tiers conduct heat faster."
+ },
+ {
+  "items": [
+   "mekanism:advanced_bounding_block",
+   "mekanism:bounding_block"
+  ],
+  "text": "Invisible helper block that is part of a larger multi-block machine. It cannot be obtained or crafted normally."
+ },
+ {
+  "items": [
+   "mekanism:alloy_atomic",
+   "mekanism:alloy_infused",
+   "mekanism:alloy_reinforced"
+  ],
+  "text": "Intermediate alloys made by infusing items in a Metallurgic Infuser. Infused is the first tier, Reinforced the second, Atomic the third; used to craft circuits and advanced items."
+ },
+ {
+  "items": [
+   "mekanism:block_bronze",
+   "mekanism:block_lead",
+   "mekanism:block_osmium",
+   "mekanism:block_steel",
+   "mekanism:block_tin",
+   "mekanism:block_uranium"
+  ],
+  "text": "Metal blocks made from nine ingots, used for compact storage or decoration."
+ },
+ {
+  "items": [
+   "mekanism:block_raw_lead",
+   "mekanism:block_raw_osmium",
+   "mekanism:block_raw_tin",
+   "mekanism:block_raw_uranium"
+  ],
+  "text": "Storage blocks of raw ore, made from nine raw ore items for compact storage."
+ },
+ {
+  "items": [
+   "mekanism:block_charcoal"
+  ],
+  "text": "Storage block made from nine charcoal, used as long-burning fuel."
+ },
+ {
+  "items": [
+   "mekanism:block_fluorite"
+  ],
+  "text": "Compact block of fluorite gems for storage or decoration."
+ },
+ {
+  "items": [
+   "mekanism:block_refined_glowstone"
+  ],
+  "text": "Storage block made from refined glowstone ingots. It glows and is used for storage or decoration."
+ },
+ {
+  "items": [
+   "mekanism:block_refined_obsidian"
+  ],
+  "text": "Very blast-resistant block made from refined obsidian ingots. Used for storage and as a strong building material."
+ },
+ {
+  "items": [
+   "mekanism:block_salt"
+  ],
+  "text": "Block of salt made from four salt items, for storage or decoration."
+ },
+ {
+  "items": [
+   "mekanism:deepslate_fluorite_ore",
+   "mekanism:deepslate_lead_ore",
+   "mekanism:deepslate_osmium_ore",
+   "mekanism:deepslate_tin_ore",
+   "mekanism:deepslate_uranium_ore",
+   "mekanism:fluorite_ore",
+   "mekanism:lead_ore",
+   "mekanism:osmium_ore",
+   "mekanism:tin_ore",
+   "mekanism:uranium_ore"
+  ],
+  "text": "Ores found in the world, mined with an iron pickaxe or better. Drop raw ore (or gems for fluorite) that is smelted or processed in machines; stone and deepslate variants exist."
+ },
+ {
+  "items": [
+   "mekanism:raw_lead",
+   "mekanism:raw_osmium",
+   "mekanism:raw_tin",
+   "mekanism:raw_uranium"
+  ],
+  "text": "Raw ore dropped when mining the matching ore. Smelt it for an ingot, or process it in Mekanism machines for higher yields."
+ },
+ {
+  "items": [
+   "mekanism:ingot_bronze",
+   "mekanism:ingot_lead",
+   "mekanism:ingot_osmium",
+   "mekanism:ingot_refined_glowstone",
+   "mekanism:ingot_refined_obsidian",
+   "mekanism:ingot_steel",
+   "mekanism:ingot_tin",
+   "mekanism:ingot_uranium"
+  ],
+  "text": "Metal ingots obtained by smelting ore, dust or by crafting from nuggets and blocks. Used throughout Mekanism recipes."
+ },
+ {
+  "items": [
+   "mekanism:nugget_bronze",
+   "mekanism:nugget_lead",
+   "mekanism:nugget_osmium",
+   "mekanism:nugget_refined_glowstone",
+   "mekanism:nugget_refined_obsidian",
+   "mekanism:nugget_steel",
+   "mekanism:nugget_tin",
+   "mekanism:nugget_uranium"
+  ],
+  "text": "Small pieces of metal, crafted from an ingot; nine nuggets make one ingot."
+ },
+ {
+  "items": [
+   "mekanism:dirty_dust_copper",
+   "mekanism:dirty_dust_gold",
+   "mekanism:dirty_dust_iron",
+   "mekanism:dirty_dust_lead",
+   "mekanism:dirty_dust_osmium",
+   "mekanism:dirty_dust_tin",
+   "mekanism:dirty_dust_uranium"
+  ],
+  "text": "Ore processing stage: made by crushing clumps in a Crusher. Smelt it, or process it in an Enrichment Chamber to get clean dust."
+ },
+ {
+  "items": [
+   "mekanism:clump_copper",
+   "mekanism:clump_gold",
+   "mekanism:clump_iron",
+   "mekanism:clump_lead",
+   "mekanism:clump_osmium",
+   "mekanism:clump_tin",
+   "mekanism:clump_uranium"
+  ],
+  "text": "Ore processing stage: clumps are made in a Purification Chamber from ore and oxygen, then crushed into dirty dust. Part of the five-step Mekanism ore processing chain."
+ },
+ {
+  "items": [
+   "mekanism:shard_copper",
+   "mekanism:shard_gold",
+   "mekanism:shard_iron",
+   "mekanism:shard_lead",
+   "mekanism:shard_osmium",
+   "mekanism:shard_tin",
+   "mekanism:shard_uranium"
+  ],
+  "text": "Ore processing stage: shards are made in a Chemical Injection Chamber from ore and hydrochloric acid, then become clumps in a Purification Chamber."
+ },
+ {
+  "items": [
+   "mekanism:crystal_copper",
+   "mekanism:crystal_gold",
+   "mekanism:crystal_iron",
+   "mekanism:crystal_lead",
+   "mekanism:crystal_osmium",
+   "mekanism:crystal_tin",
+   "mekanism:crystal_uranium"
+  ],
+  "text": "Ore processing stage: crystals are made in a Chemical Crystallizer from a purified slurry, then become shards in a Chemical Injection Chamber."
+ },
+ {
+  "items": [
+   "mekanism:dust_bronze",
+   "mekanism:dust_charcoal",
+   "mekanism:dust_coal",
+   "mekanism:dust_copper",
+   "mekanism:dust_diamond",
+   "mekanism:dust_emerald",
+   "mekanism:dust_fluorite",
+   "mekanism:dust_gold",
+   "mekanism:dust_iron",
+   "mekanism:dust_lapis_lazuli",
+   "mekanism:dust_lead",
+   "mekanism:dust_lithium",
+   "mekanism:dust_netherite",
+   "mekanism:dust_obsidian",
+   "mekanism:dust_osmium",
+   "mekanism:dust_quartz",
+   "mekanism:dust_refined_obsidian",
+   "mekanism:dust_steel",
+   "mekanism:dust_sulfur",
+   "mekanism:dust_tin",
+   "mekanism:dust_uranium"
+  ],
+  "text": "Dusts made by crushing ingots, ore or other materials in a Crusher or Enrichment Chamber. Used for alloys, smelting and further processing."
+ },
+ {
+  "items": [
+   "mekanism:enriched_carbon",
+   "mekanism:enriched_diamond",
+   "mekanism:enriched_gold",
+   "mekanism:enriched_iron",
+   "mekanism:enriched_redstone",
+   "mekanism:enriched_refined_obsidian",
+   "mekanism:enriched_tin"
+  ],
+  "text": "Intermediate enriched materials made in an Enrichment Chamber or Infuser; used in alloys and advanced recipes."
+ },
+ {
+  "items": [
+   "mekanism:hdpe_pellet",
+   "mekanism:hdpe_rod",
+   "mekanism:hdpe_sheet",
+   "mekanism:hdpe_stick"
+  ],
+  "text": "Plastic components made from HDPE pellets, which come from a Pressurized Reaction Chamber. Used for crafting hazmat gear, jetpacks and more."
+ },
+ {
+  "items": [
+   "mekanism:hdpe_broken_elytra",
+   "mekanism:hdpe_elytra"
+  ],
+  "text": "HDPE Elytra, an elytra made of plastic. The broken version is a non-functional state that can be repaired by crafting."
+ },
+ {
+  "items": [
+   "mekanism:brine_bucket",
+   "mekanism:chlorine_bucket",
+   "mekanism:ethene_bucket",
+   "mekanism:heavy_water_bucket",
+   "mekanism:hydrofluoric_acid_bucket",
+   "mekanism:hydrogen_bucket",
+   "mekanism:hydrogen_chloride_bucket",
+   "mekanism:lithium_bucket",
+   "mekanism:nutritional_paste_bucket",
+   "mekanism:oxygen_bucket",
+   "mekanism:sodium_bucket",
+   "mekanism:steam_bucket",
+   "mekanism:sulfur_dioxide_bucket",
+   "mekanism:sulfur_trioxide_bucket",
+   "mekanism:sulfuric_acid_bucket",
+   "mekanism:superheated_sodium_bucket",
+   "mekanism:uranium_hexafluoride_bucket",
+   "mekanism:uranium_oxide_bucket"
+  ],
+  "text": "Buckets containing a Mekanism fluid or chemical liquid. Right-click to place the fluid; they are also produced by machines such as Pressurized Reaction Chambers."
+ },
+ {
+  "items": [
+   "mekanism:crusher"
+  ],
+  "text": "Machine that crushes ores, ingots and other items into dust. Also turns clumps into dirty dust. Needs energy."
+ },
+ {
+  "items": [
+   "mekanism:enrichment_chamber"
+  ],
+  "text": "Machine that enriches ore into more dust, makes enriched materials and processes dirty dust. Needs energy."
+ },
+ {
+  "items": [
+   "mekanism:combiner"
+  ],
+  "text": "Machine that combines an item with a secondary item, such as ore with cobblestone, to double ore output. Needs energy."
+ },
+ {
+  "items": [
+   "mekanism:metallurgic_infuser"
+  ],
+  "text": "Machine that infuses items with infusion types like carbon or redstone to make alloys and other materials. Needs energy."
+ },
+ {
+  "items": [
+   "mekanism:osmium_compressor"
+  ],
+  "text": "Machine that compresses items with osmium into other products, such as refined glowstone. Needs energy."
+ },
+ {
+  "items": [
+   "mekanism:purification_chamber"
+  ],
+  "text": "Machine that purifies ore into clumps using oxygen. Needs energy."
+ },
+ {
+  "items": [
+   "mekanism:chemical_injection_chamber"
+  ],
+  "text": "Machine that turns ore into shards using hydrochloric acid and oxygen. Needs energy."
+ },
+ {
+  "items": [
+   "mekanism:chemical_oxidizer"
+  ],
+  "text": "Machine that makes gas from ore or other materials, such as sulfur and uranium oxide. Needs energy."
+ },
+ {
+  "items": [
+   "mekanism:chemical_dissolution_chamber"
+  ],
+  "text": "Machine that dissolves ore into a dirty slurry using sulfuric acid. Needs energy."
+ },
+ {
+  "items": [
+   "mekanism:chemical_washer"
+  ],
+  "text": "Machine that washes dirty slurry with water into clean slurry. Needs energy."
+ },
+ {
+  "items": [
+   "mekanism:chemical_crystallizer"
+  ],
+  "text": "Machine that turns clean slurry into crystals. Needs energy."
+ },
+ {
+  "items": [
+   "mekanism:chemical_infuser"
+  ],
+  "text": "Machine that combines two gases into one, for example hydrogen and chlorine into hydrogen chloride. Needs energy."
+ },
+ {
+  "items": [
+   "mekanism:energized_smelter"
+  ],
+  "text": "Machine that smelts items using a lot of energy and is more efficient with upgrades. Also smelts inside tiered factories."
+ },
+ {
+  "items": [
+   "mekanism:pressurized_reaction_chamber"
+  ],
+  "text": "Machine that reacts fluids, gases and items to produce results like HDPE and substrate. Needs energy."
+ },
+ {
+  "items": [
+   "mekanism:electrolytic_separator"
+  ],
+  "text": "Machine that splits water into hydrogen and oxygen, and brine into sodium and chlorine. Needs energy."
+ },
+ {
+  "items": [
+   "mekanism:isotopic_centrifuge"
+  ],
+  "text": "Machine that processes gases like uranium hexafluoride into isotopes for nuclear use. Needs energy."
+ },
+ {
+  "items": [
+   "mekanism:antiprotonic_nucleosynthesizer"
+  ],
+  "text": "Machine that uses antimatter and energy to transmute items into other items. Needs energy."
+ },
+ {
+  "items": [
+   "mekanism:solar_neutron_activator"
+  ],
+  "text": "Machine that uses sunlight to convert a gas into another gas, such as nuclear waste into a processed form. Works best in open sky."
+ },
+ {
+  "items": [
+   "mekanism:pigment_mixer"
+  ],
+  "text": "Machine that combines chemicals and dyes into pigments for the Painting Machine. Needs energy."
+ },
+ {
+  "items": [
+   "mekanism:pigment_extractor"
+  ],
+  "text": "Machine that turns dyes and certain items into pigment. Needs energy."
+ },
+ {
+  "items": [
+   "mekanism:painting_machine"
+  ],
+  "text": "Machine that paints items using pigment. Needs energy."
+ },
+ {
+  "items": [
+   "mekanism:precision_sawmill"
+  ],
+  "text": "Machine that makes sawdust and planks from wood items with a chance of bonus output. Needs energy."
+ },
+ {
+  "items": [
+   "mekanism:nutritional_liquifier"
+  ],
+  "text": "Machine that turns nutrition into nutritional paste from food. Needs energy."
+ },
+ {
+  "items": [
+   "mekanism:chargepad"
+  ],
+  "text": "Pad that charges items in the inventories of players and mobs standing on it, using energy."
+ },
+ {
+  "items": [
+   "mekanism:digital_miner"
+  ],
+  "text": "Machine that slowly mines an area automatically. Configure filters and radius in its GUI and give it energy."
+ },
+ {
+  "items": [
+   "mekanism:electric_pump"
+  ],
+  "text": "Machine that pumps fluids from the world into pipes or tanks. Needs energy."
+ },
+ {
+  "items": [
+   "mekanism:fluidic_plenisher"
+  ],
+  "text": "Machine that places fluid into the world from pipes or tanks. Needs energy."
+ },
+ {
+  "items": [
+   "mekanism:resistive_heater"
+  ],
+  "text": "Machine that heats other machines using electricity. Needs energy."
+ },
+ {
+  "items": [
+   "mekanism:fuelwood_heater"
+  ],
+  "text": "Machine that heats nearby machines by burning fuel like wood or coal."
+ },
+ {
+  "items": [
+   "mekanism:thermal_evaporation_controller"
+  ],
+  "text": "Machine that evaporates brine and other fluids into salt and other products. It must be built as a multiblock with a controller and valves."
+ },
+ {
+  "items": [
+   "mekanism:thermal_evaporation_block"
+  ],
+  "text": "Block for building the Thermal Evaporation Plant multiblock."
+ },
+ {
+  "items": [
+   "mekanism:thermal_evaporation_valve"
+  ],
+  "text": "Valve for the Thermal Evaporation Plant that lets fluids and heat in or out of the multiblock."
+ },
+ {
+  "items": [
+   "mekanism:dynamic_tank"
+  ],
+  "text": "Block used to build Dynamic Tanks."
+ },
+ {
+  "items": [
+   "mekanism:dynamic_valve"
+  ],
+  "text": "Valve used on a Dynamic Tank multiblock to insert and extract fluids and chemicals."
+ },
+ {
+  "items": [
+   "mekanism:boiler_casing"
+  ],
+  "text": "Casing block for building Boilers, a multiblock that heats water into steam."
+ },
+ {
+  "items": [
+   "mekanism:boiler_valve"
+  ],
+  "text": "Valve for a boiler multiblock that lets in water and extracts steam."
+ },
+ {
+  "items": [
+   "mekanism:induction_casing"
+  ],
+  "text": "Casing block for an Induction Matrix, a multiblock that stores huge amounts of energy."
+ },
+ {
+  "items": [
+   "mekanism:induction_port"
+  ],
+  "text": "Port for an Induction Matrix that lets energy flow in and out."
+ },
+ {
+  "items": [
+   "mekanism:sps_casing"
+  ],
+  "text": "Casing block for the SPS multiblock that makes antimatter from polonium."
+ },
+ {
+  "items": [
+   "mekanism:sps_port"
+  ],
+  "text": "Port for the SPS multiblock for inserting polonium and extracting antimatter."
+ },
+ {
+  "items": [
+   "mekanism:steel_casing"
+  ],
+  "text": "Steel casing block used for several Mekanism multiblock machines."
+ },
+ {
+  "items": [
+   "mekanism:structural_glass"
+  ],
+  "text": "Glass-like structural block that can be used in multiblock structures. It is clear and sturdy."
+ },
+ {
+  "items": [
+   "mekanism:supercharged_coil"
+  ],
+  "text": "Coil used as a component of the SPS multiblock, which converts polonium into antimatter."
+ },
+ {
+  "items": [
+   "mekanism:superheating_element"
+  ],
+  "text": "Heating element block used in the Boiler multiblock to turn water into steam. It must be placed inside the boiler structure and supplied with heat."
+ },
+ {
+  "items": [
+   "mekanism:logistical_sorter"
+  ],
+  "text": "Sorts items into pipes using filters. Place it in line with transporters."
+ },
+ {
+  "items": [
+   "mekanism:restrictive_transporter"
+  ],
+  "text": "Item transporter that only moves items when a redstone signal is present and is directional."
+ },
+ {
+  "items": [
+   "mekanism:diversion_transporter"
+  ],
+  "text": "Transporter that diverts items based on redstone signals, in modes like disable or high."
+ },
+ {
+  "items": [
+   "mekanism:quantum_entangloporter"
+  ],
+  "text": "Block that shares items, fluids, chemicals and energy with other Quantum Entangloporters on the same frequency, across any distance or dimension."
+ },
+ {
+  "items": [
+   "mekanism:teleporter",
+   "mekanism:teleporter_frame"
+  ],
+  "text": "Teleporter blocks: build a frame of Teleporter Frames around the teleporter and link them with a Portable Teleporter. Players can warp to linked locations."
+ },
+ {
+  "items": [
+   "mekanism:portable_teleporter"
+  ],
+  "text": "Item that lets you teleport to other teleporter locations. Needs energy."
+ },
+ {
+  "items": [
+   "mekanism:teleportation_core"
+  ],
+  "text": "Component used to craft teleporters and teleportation modules."
+ },
+ {
+  "items": [
+   "mekanism:dimensional_stabilizer"
+  ],
+  "text": "Block that stops teleportation, such as ender pearls and chorus fruit, in its area. Needs energy."
+ },
+ {
+  "items": [
+   "mekanism:industrial_alarm"
+  ],
+  "text": "Alarm that emits a loud sound and a flashing light when activated by redstone. Configurable range."
+ },
+ {
+  "items": [
+   "mekanism:laser"
+  ],
+  "text": "Laser machine that fires a laser beam in the direction it faces, damaging things and heating blocks it hits. Needs energy."
+ },
+ {
+  "items": [
+   "mekanism:laser_amplifier"
+  ],
+  "text": "Laser block that increases laser power or can trigger redstone based on the laser energy."
+ },
+ {
+  "items": [
+   "mekanism:laser_tractor_beam"
+  ],
+  "text": "Laser block that collects the items from blocks broken by a laser and delivers them to an inventory. Needs energy."
+ },
+ {
+  "items": [
+   "mekanism:pressure_disperser"
+  ],
+  "text": "Block used inside the Boiler multiblock that spreads steam through the structure."
+ },
+ {
+  "items": [
+   "mekanism:seismic_vibrator"
+  ],
+  "text": "Block that creates a seismic vibration for use with a Seismic Reader. Needs energy."
+ },
+ {
+  "items": [
+   "mekanism:seismic_reader"
+  ],
+  "text": "Handheld device that reads seismic data. Use on a block to see the layers beneath, and use with a vibrator."
+ },
+ {
+  "items": [
+   "mekanism:network_reader"
+  ],
+  "text": "Handheld tool that shows network information. Right-click a block to see the energy, fluid or chemical network it belongs to."
+ },
+ {
+  "items": [
+   "mekanism:configurator"
+  ],
+  "text": "Wrench-like tool for configuring Mekanism machines, cables, pipes and transporters. Use it to change sides, modes, and rotate or dismantle blocks."
+ },
+ {
+  "items": [
+   "mekanism:configuration_card",
+   "mekanism:configuration_card_encoded"
+  ],
+  "text": "Item that stores a machine's configuration. Use it on a machine to copy its settings and use again on another to paste. The Encoded version holds stored data."
+ },
+ {
+  "items": [
+   "mekanism:dictionary"
+  ],
+  "text": "Dictionary used to check an item's ore dictionary tags. Right-click an item or block to view its tags."
+ },
+ {
+  "items": [
+   "mekanism:canteen"
+  ],
+  "text": "Water bottle-like canteen that holds nutritional paste. Right-click to consume it and restore hunger."
+ },
+ {
+  "items": [
+   "mekanism:crafting_formula",
+   "mekanism:crafting_formula_encoded",
+   "mekanism:crafting_formula_invalid"
+  ],
+  "text": "Tool for formulas used to automate crafting in the Formulaic Assemblicator. Crafted with items; the encoded and invalid variants show a stored or incorrect recipe."
+ },
+ {
+  "items": [
+   "mekanism:formulaic_assemblicator"
+  ],
+  "text": "Machine that automatically crafts items from a recipe formula. Needs energy."
+ },
+ {
+  "items": [
+   "mekanism:cardboard_box"
+  ],
+  "text": "Cardboard Box that can pick up a block and its contents. Right-click a block to pack it, then place it to unpack. Does not work on some special blocks."
+ },
+ {
+  "items": [
+   "mekanism:cardboard_box_storage"
+  ],
+  "text": "Cardboard box that is holding a packed block. Place it to unpack the block and its contents."
+ },
+ {
+  "items": [
+   "mekanism:personal_barrel",
+   "mekanism:personal_chest"
+  ],
+  "text": "Chest and barrel that can be locked to their owner. Only the owner or trusted players can open them. Use the Security Desk to change access."
+ },
+ {
+  "items": [
+   "mekanism:security_desk"
+  ],
+  "text": "Block that locks machines and storage, letting players set access to owners and trusted users."
+ },
+ {
+  "items": [
+   "mekanism:radioactive_waste_barrel"
+  ],
+  "text": "Radioactive waste barrel storing waste produced by nuclear processes such as a fission reactor. It decays over time."
+ },
+ {
+  "items": [
+   "mekanism:reprocessed_fissile_fragment"
+  ],
+  "text": "Fragment of Reprocessed Fissile Fuel left from nuclear reactions. Used to craft plutonium pellets."
+ },
+ {
+  "items": [
+   "mekanism:pellet_antimatter",
+   "mekanism:pellet_plutonium",
+   "mekanism:pellet_polonium"
+  ],
+  "text": "Radioactive pellets from nuclear processing. Plutonium and polonium come from reactors, and antimatter from the SPS."
+ },
+ {
+  "items": [
+   "mekanism:yellow_cake_uranium"
+  ],
+  "text": "Pellet of uranium yellowcake, crafted for use in nuclear applications."
+ },
+ {
+  "items": [
+   "mekanism:qio_drive_array",
+   "mekanism:qio_drive_base",
+   "mekanism:qio_drive_hyper_dense",
+   "mekanism:qio_drive_supermassive",
+   "mekanism:qio_drive_time_dilating"
+  ],
+  "text": "Items used to drive the QIO network: drives hold items in the QIO. The array holds drives; Base, Hyper-Dense, Supermassive and Time Dilating are higher capacity drives."
+ },
+ {
+  "items": [
+   "mekanism:qio_dashboard"
+  ],
+  "text": "QIO Dashboard, the interface for a Quantum Item Orchestration network; it shows and lets you retrieve stored items. Place it near an array."
+ },
+ {
+  "items": [
+   "mekanism:portable_qio_dashboard"
+  ],
+  "text": "Portable QIO Dashboard, a handheld version that lets you access a QIO network from anywhere in range."
+ },
+ {
+  "items": [
+   "mekanism:qio_exporter"
+  ],
+  "text": "Block that pushes items out of the QIO network into adjacent inventories."
+ },
+ {
+  "items": [
+   "mekanism:qio_importer"
+  ],
+  "text": "Block that pulls items from adjacent inventories into the QIO network."
+ },
+ {
+  "items": [
+   "mekanism:qio_redstone_adapter"
+  ],
+  "text": "Block that emits a redstone signal based on the amount of an item stored in the QIO network."
+ },
+ {
+  "items": [
+   "mekanism:robit",
+   "mekanism:robit_allay"
+  ],
+  "text": "Intelligent helper robot that can follow you, craft, smelt, and pick up items. Craft it, place it and give it energy. The Allay version is a skin variant."
+ },
+ {
+  "items": [
+   "mekanism:oredictionificator"
+  ],
+  "text": "Block that uses an Ore Dictionary to convert items into a standard form; it unifies equivalent ores."
+ },
+ {
+  "items": [
+   "mekanism:modification_station"
+  ],
+  "text": "Table for installing and removing modules on MekaSuit armor and the Meka-Tool. Needs energy."
+ },
+ {
+  "items": [
+   "mekanism:mekasuit_bodyarmor",
+   "mekanism:mekasuit_boots",
+   "mekanism:mekasuit_helmet",
+   "mekanism:mekasuit_pants"
+  ],
+  "text": "Advanced armor set with module slots. Needs energy and upgradeable through a Modification Station."
+ },
+ {
+  "items": [
+   "mekanism:meka_tool",
+   "mekanism:meka_tool_left"
+  ],
+  "text": "Meka-Tool is an advanced multi-tool that can be customized with modules for mining, weapons, and more. Needs energy."
+ },
+ {
+  "items": [
+   "mekanism:module_attack_amplification_unit",
+   "mekanism:module_base",
+   "mekanism:module_blasting_unit",
+   "mekanism:module_charge_distribution_unit",
+   "mekanism:module_color_modulation_unit",
+   "mekanism:module_dosimeter_unit",
+   "mekanism:module_electrolytic_breathing_unit",
+   "mekanism:module_elytra_unit",
+   "mekanism:module_energy_unit",
+   "mekanism:module_excavation_escalation_unit",
+   "mekanism:module_farming_unit",
+   "mekanism:module_fortune_unit",
+   "mekanism:module_frost_walker_unit",
+   "mekanism:module_geiger_unit",
+   "mekanism:module_gravitational_modulating_unit",
+   "mekanism:module_gyroscopic_stabilization_unit",
+   "mekanism:module_hydraulic_propulsion_unit",
+   "mekanism:module_hydrostatic_repulsor_unit",
+   "mekanism:module_inhalation_purification_unit",
+   "mekanism:module_jetpack_unit",
+   "mekanism:module_laser_dissipation_unit",
+   "mekanism:module_locomotive_boosting_unit",
+   "mekanism:module_magnetic_attraction_unit",
+   "mekanism:module_motorized_servo_unit",
+   "mekanism:module_nutritional_injection_unit",
+   "mekanism:module_radiation_shielding_unit",
+   "mekanism:module_shearing_unit",
+   "mekanism:module_silk_touch_unit",
+   "mekanism:module_teleportation_unit",
+   "mekanism:module_vein_mining_unit",
+   "mekanism:module_vision_enhancement_unit"
+  ],
+  "text": "Modules are installed into MekaSuit armor or the Meka-Tool with a Modification Station to add abilities such as flight, speed, vision or mining upgrades. Each module has its own effect and can be upgraded by stacking more."
+ },
+ {
+  "items": [
+   "mekanism:atomic_disassembler"
+  ],
+  "text": "Tool that disassembles blocks quickly like a pickaxe, axe, and shovel. Changes mode between slower, vein mining, and different speeds. Needs energy."
+ },
+ {
+  "items": [
+   "mekanism:electric_bow",
+   "mekanism:electric_bow_pulling_0",
+   "mekanism:electric_bow_pulling_1",
+   "mekanism:electric_bow_pulling_2"
+  ],
+  "text": "Tool that attacks with a bow that fires arrows at high speed with energy. Hold to draw."
+ },
+ {
+  "items": [
+   "mekanism:flamethrower"
+  ],
+  "text": "Weapon that sets targets on fire using a flammable gas such as hydrogen as ammo."
+ },
+ {
+  "items": [
+   "mekanism:free_runners",
+   "mekanism:free_runners_armored"
+  ],
+  "text": "Boots that reduce fall damage and let you move faster when sprinting. The armored version offers more protection. Needs energy."
+ },
+ {
+  "items": [
+   "mekanism:jetpack",
+   "mekanism:jetpack_armored"
+  ],
+  "text": "Backpack-like chest armor that lets you fly using hydrogen. The armored version gives more protection."
+ },
+ {
+  "items": [
+   "mekanism:scuba_mask",
+   "mekanism:scuba_tank"
+  ],
+  "text": "Scuba gear: the mask and tank let you breathe underwater using oxygen."
+ },
+ {
+  "items": [
+   "mekanism:hazmat_boots",
+   "mekanism:hazmat_gown",
+   "mekanism:hazmat_mask",
+   "mekanism:hazmat_pants"
+  ],
+  "text": "Hazmat suit pieces. Wear the full set to protect against radiation."
+ },
+ {
+  "items": [
+   "mekanism:geiger_counter",
+   "mekanism:geiger_counter_0",
+   "mekanism:geiger_counter_1",
+   "mekanism:geiger_counter_2",
+   "mekanism:geiger_counter_3",
+   "mekanism:geiger_counter_4",
+   "mekanism:geiger_counter_5"
+  ],
+  "text": "Handheld device that shows radiation levels in the area. Right-click or hold to see its readout."
+ },
+ {
+  "items": [
+   "mekanism:dosimeter"
+  ],
+  "text": "Handheld device that measures radiation dosage in the area. Use it to check your exposure."
+ },
+ {
+  "items": [
+   "mekanism:gauge_dropper"
+  ],
+  "text": "Tool that picks up the contents of a tank. Right-click a tank to draw its contents, and use it again to place them in another tank."
+ },
+ {
+  "items": [
+   "mekanism:energy_tablet"
+  ],
+  "text": "Tablet that stores energy and can charge items. Use in crafting energy items."
+ },
+ {
+  "items": [
+   "mekanism:upgrade_anchor",
+   "mekanism:upgrade_energy",
+   "mekanism:upgrade_filter",
+   "mekanism:upgrade_gas",
+   "mekanism:upgrade_muffling",
+   "mekanism:upgrade_speed",
+   "mekanism:upgrade_stone_generator"
+  ],
+  "text": "Items that upgrade machines when installed. Anchor, energy, filter, gas, muffling, speed and stone generator upgrades change machine abilities."
+ },
+ {
+  "items": [
+   "mekanism:fluorite_gem"
+  ],
+  "text": "Gem obtained from fluorite ore; used to make hydrofluoric acid."
+ },
+ {
+  "items": [
+   "mekanism:bio_fuel"
+  ],
+  "text": "Fuel made from plants, used in a generator. Can be burned as furnace fuel."
+ },
+ {
+  "items": [
+   "mekanism:salt"
+  ],
+  "text": "Salt obtained from the Thermal Evaporation Plant or brine. Used for sodium, chlorine and brine production."
+ },
+ {
+  "items": [
+   "mekanism:sawdust"
+  ],
+  "text": "Sawdust produced by a Precision Sawmill. Used as fuel or for making bio fuel."
+ },
+ {
+  "items": [
+   "mekanism:substrate"
+  ],
+  "text": "Intermediate item made in a Pressurized Reaction Chamber from ethene, water and hydrogen. Used to craft HDPE pellets."
+ },
+ {
+  "items": [
+   "mekanism:dye_base"
+  ],
+  "text": "Crafting ingredient made in a Pressurized Reaction Chamber, used to craft base dyes."
+ },
+ {
+  "items": [
+   "mekanism:item_proxy"
+  ],
+  "text": "Internal item that is not intended to be crafted or used by players."
+ },
+ {
+  "items": [
+   "mekanism:dirty_netherite_scrap"
+  ],
+  "text": "Intermediate in netherite scrap processing. Smelt or process it in Mekanism machines to get netherite scrap."
+ },
+ {
+  "items": [
+   "mekanism:rotary_condensentrator"
+  ],
+  "text": "Machine that condenses and decondenses gases into liquids. Switch between modes in the GUI. Needs energy."
+ },
+ {
+  "items": [
+   "mekanism:electrolytic_core"
+  ],
+  "text": "Crafting component used to make the Electrolytic Separator."
+ }
+]

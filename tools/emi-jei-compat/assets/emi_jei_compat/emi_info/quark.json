@@ -1,0 +1,2152 @@
+[
+ {
+  "items": [
+   "quark:abacus"
+  ],
+  "text": "Use it on a block to count the distance between that block and the one you are looking at, up to 48 blocks. The result is shown as the matching numbered abacus."
+ },
+ {
+  "items": [
+   "quark:abacus_0",
+   "quark:abacus_1",
+   "quark:abacus_2",
+   "quark:abacus_3",
+   "quark:abacus_4",
+   "quark:abacus_5",
+   "quark:abacus_6",
+   "quark:abacus_7",
+   "quark:abacus_8",
+   "quark:abacus_9",
+   "quark:abacus_10",
+   "quark:abacus_11",
+   "quark:abacus_12",
+   "quark:abacus_13",
+   "quark:abacus_14",
+   "quark:abacus_15",
+   "quark:abacus_16",
+   "quark:abacus_17",
+   "quark:abacus_18",
+   "quark:abacus_19",
+   "quark:abacus_20",
+   "quark:abacus_21",
+   "quark:abacus_22",
+   "quark:abacus_23",
+   "quark:abacus_24",
+   "quark:abacus_25",
+   "quark:abacus_26",
+   "quark:abacus_27",
+   "quark:abacus_28",
+   "quark:abacus_29",
+   "quark:abacus_30",
+   "quark:abacus_31",
+   "quark:abacus_32",
+   "quark:abacus_33",
+   "quark:abacus_34",
+   "quark:abacus_35",
+   "quark:abacus_36",
+   "quark:abacus_37",
+   "quark:abacus_38",
+   "quark:abacus_39",
+   "quark:abacus_40",
+   "quark:abacus_41",
+   "quark:abacus_42",
+   "quark:abacus_43",
+   "quark:abacus_44",
+   "quark:abacus_45",
+   "quark:abacus_46",
+   "quark:abacus_47",
+   "quark:abacus_48",
+   "quark:abacus_unset"
+  ],
+  "text": "Display states of the Abacus showing the measured distance in blocks (0 to 48) or no measurement. They are not obtained separately; use the normal Abacus."
+ },
+ {
+  "items": [
+   "quark:acacia_bookshelf",
+   "quark:ancient_bookshelf",
+   "quark:azalea_bookshelf",
+   "quark:bamboo_bookshelf",
+   "quark:birch_bookshelf",
+   "quark:blossom_bookshelf",
+   "quark:cherry_bookshelf",
+   "quark:crimson_bookshelf",
+   "quark:dark_oak_bookshelf"
+  ],
+  "text": "Bookshelves made from different wood types. They look different but still count as bookshelves for boosting an enchanting table."
+ },
+ {
+  "items": [
+   "quark:acacia_chest",
+   "quark:ancient_chest",
+   "quark:azalea_chest",
+   "quark:bamboo_chest",
+   "quark:birch_chest",
+   "quark:blossom_chest",
+   "quark:cherry_chest",
+   "quark:crimson_chest",
+   "quark:dark_oak_chest"
+  ],
+  "text": "Storage chests in various wood types. They work like a normal chest but match the wood they are made from."
+ },
+ {
+  "items": [
+   "quark:acacia_trapped_chest",
+   "quark:ancient_trapped_chest",
+   "quark:azalea_trapped_chest",
+   "quark:bamboo_trapped_chest",
+   "quark:birch_trapped_chest",
+   "quark:blossom_trapped_chest",
+   "quark:cherry_trapped_chest",
+   "quark:crimson_trapped_chest",
+   "quark:dark_oak_trapped_chest"
+  ],
+  "text": "Trapped chests in various wood types. They emit a redstone signal while opened, like a normal trapped chest."
+ },
+ {
+  "items": [
+   "quark:acacia_hedge",
+   "quark:ancient_hedge",
+   "quark:azalea_hedge",
+   "quark:birch_hedge",
+   "quark:blue_blossom_hedge",
+   "quark:cherry_hedge",
+   "quark:dark_oak_hedge"
+  ],
+  "text": "Leaf hedges: thin, wall-like blocks made from a log and leaves that connect to neighbouring hedges and posts. Good for fences and garden decoration."
+ },
+ {
+  "items": [
+   "quark:acacia_ladder",
+   "quark:ancient_ladder",
+   "quark:azalea_ladder",
+   "quark:bamboo_ladder",
+   "quark:birch_ladder",
+   "quark:blossom_ladder",
+   "quark:cherry_ladder",
+   "quark:crimson_ladder",
+   "quark:dark_oak_ladder"
+  ],
+  "text": "Ladders in different wood types. They climb exactly like a regular ladder."
+ },
+ {
+  "items": [
+   "quark:acacia_leaf_carpet",
+   "quark:ancient_leaf_carpet",
+   "quark:azalea_leaf_carpet",
+   "quark:blue_blossom_leaf_carpet",
+   "quark:birch_leaf_carpet",
+   "quark:cherry_leaf_carpet",
+   "quark:dark_oak_leaf_carpet"
+  ],
+  "text": "Thin carpets made from leaves, crafted from the matching leaf blocks. Useful for decorating ground, roofs and gardens."
+ },
+ {
+  "items": [
+   "quark:acacia_post",
+   "quark:ancient_post",
+   "quark:azalea_post",
+   "quark:bamboo_post",
+   "quark:birch_post",
+   "quark:blossom_post",
+   "quark:cherry_post",
+   "quark:crimson_post",
+   "quark:dark_oak_post"
+  ],
+  "text": "Thin wooden posts made from logs or stems, used as decorative beams, supports and fence-like pillars."
+ },
+ {
+  "items": [
+   "quark:acacia_slab",
+   "quark:birch_slab",
+   "quark:cherry_slab",
+   "quark:dark_oak_slab",
+   "quark:ancient_planks_slab",
+   "quark:azalea_planks_slab",
+   "quark:blossom_planks_slab"
+  ],
+  "text": "Slabs for the wood plank types that need them, such as Acacia, Birch, Cherry and Dark Oak or the Ashen, Azalea and Trumpet woods."
+ },
+ {
+  "items": [
+   "quark:acacia_vertical_slab",
+   "quark:ancient_planks_vertical_slab",
+   "quark:azalea_planks_vertical_slab",
+   "quark:bamboo_mosaic_vertical_slab",
+   "quark:bamboo_planks_vertical_slab",
+   "quark:bamboo_vertical_slab",
+   "quark:birch_vertical_slab",
+   "quark:blossom_planks_vertical_slab",
+   "quark:cherry_vertical_slab",
+   "quark:crimson_vertical_slab",
+   "quark:dark_oak_vertical_slab"
+  ],
+  "text": "Vertical slabs for wooden planks. They are half-blocks placed on their side and are crafted from the matching slabs."
+ },
+ {
+  "items": [
+   "quark:ancient_boat",
+   "quark:azalea_boat",
+   "quark:blossom_boat"
+  ],
+  "text": "Boats made from Ashen, Azalea and Trumpet planks. They work like vanilla boats."
+ },
+ {
+  "items": [
+   "quark:ancient_chest_boat",
+   "quark:azalea_chest_boat",
+   "quark:blossom_chest_boat"
+  ],
+  "text": "Boats with a chest made from Ashen, Azalea and Trumpet planks. They carry items while you sail."
+ },
+ {
+  "items": [
+   "quark:ancient_button",
+   "quark:azalea_button",
+   "quark:blossom_button"
+  ],
+  "text": "Wooden buttons for Ashen, Azalea and Trumpet wood. They give a short redstone pulse when pressed."
+ },
+ {
+  "items": [
+   "quark:ancient_door",
+   "quark:azalea_door",
+   "quark:blossom_door"
+  ],
+  "text": "Doors for Ashen, Azalea and Trumpet wood. They open by hand or with redstone."
+ },
+ {
+  "items": [
+   "quark:ancient_fence",
+   "quark:azalea_fence",
+   "quark:blossom_fence"
+  ],
+  "text": "Fences for Ashen, Azalea and Trumpet wood. They stop mobs and players from walking through."
+ },
+ {
+  "items": [
+   "quark:ancient_fence_gate",
+   "quark:azalea_fence_gate",
+   "quark:blossom_fence_gate"
+  ],
+  "text": "Fence gates for Ashen, Azalea and Trumpet wood."
+ },
+ {
+  "items": [
+   "quark:ancient_hanging_sign",
+   "quark:azalea_hanging_sign",
+   "quark:blossom_hanging_sign"
+  ],
+  "text": "Hanging signs for Ashen, Azalea and Trumpet wood. They can hold text and hang from blocks."
+ },
+ {
+  "items": [
+   "quark:ancient_sign",
+   "quark:azalea_sign",
+   "quark:blossom_sign"
+  ],
+  "text": "Signs for Ashen, Azalea and Trumpet wood. They can be written on."
+ },
+ {
+  "items": [
+   "quark:ancient_pressure_plate",
+   "quark:azalea_pressure_plate",
+   "quark:blossom_pressure_plate"
+  ],
+  "text": "Wooden pressure plates for Ashen, Azalea and Trumpet wood. They give a redstone signal when stepped on."
+ },
+ {
+  "items": [
+   "quark:ancient_trapdoor",
+   "quark:azalea_trapdoor",
+   "quark:blossom_trapdoor"
+  ],
+  "text": "Trapdoors for Ashen, Azalea and Trumpet wood."
+ },
+ {
+  "items": [
+   "quark:ancient_planks",
+   "quark:azalea_planks",
+   "quark:blossom_planks"
+  ],
+  "text": "Planks crafted from Ashen, Azalea and Trumpet logs. The base building block for these wood types."
+ },
+ {
+  "items": [
+   "quark:ancient_planks_stairs",
+   "quark:azalea_planks_stairs",
+   "quark:blossom_planks_stairs"
+  ],
+  "text": "Stairs for Ashen, Azalea and Trumpet planks."
+ },
+ {
+  "items": [
+   "quark:ancient_log",
+   "quark:azalea_log",
+   "quark:blossom_log"
+  ],
+  "text": "Logs from Ashen, Azalea and Trumpet trees. Craft them into planks. Ashen trees grow from saplings sniffed up by Sniffers."
+ },
+ {
+  "items": [
+   "quark:ancient_wood",
+   "quark:azalea_wood",
+   "quark:blossom_wood"
+  ],
+  "text": "Wood blocks with bark on all sides, crafted from Ashen, Azalea and Trumpet logs."
+ },
+ {
+  "items": [
+   "quark:ancient_leaves"
+  ],
+  "text": "Leaves of the Ashen tree. They can drop Ashen saplings and Enchanted Fruit when the tree is felled."
+ },
+ {
+  "items": [
+   "quark:ancient_sapling"
+  ],
+  "text": "Sapling for the Ashen tree. It can sometimes be sniffed up by a Sniffer."
+ },
+ {
+  "items": [
+   "quark:blue_blossom_leaves"
+  ],
+  "text": "Leaves of the Frosty Trumpet tree, a blue-leaved tree of the Blossom type found in snowy areas."
+ },
+ {
+  "items": [
+   "quark:blue_blossom_sapling"
+  ],
+  "text": "Sapling that grows a Frosty Trumpet tree with blue blossom leaves."
+ },
+ {
+  "items": [
+   "quark:ancient_fruit"
+  ],
+  "text": "Falls from Ashen Trees when they are chopped down. Eating it gives a small amount of experience."
+ },
+ {
+  "items": [
+   "quark:ancient_tome"
+  ],
+  "text": "Upgrades an item or book's enchantment by one level, up to one above the normal cap. Rarely found in dungeons and strongholds."
+ },
+ {
+  "items": [
+   "quark:andesite_bricks",
+   "quark:calcite_bricks",
+   "quark:cobblestone_bricks",
+   "quark:blackstone_bricks",
+   "quark:blue_nether_bricks",
+   "quark:diorite_bricks"
+  ],
+  "text": "Decorative brick blocks in Andesite, Calcite, Cobblestone, Blackstone, Blue Nether and Diorite. They are crafted from the matching stone."
+ },
+ {
+  "items": [
+   "quark:andesite_bricks_slab",
+   "quark:calcite_bricks_slab",
+   "quark:cobblestone_bricks_slab",
+   "quark:blackstone_bricks_slab",
+   "quark:blue_nether_bricks_slab",
+   "quark:diorite_bricks_slab"
+  ],
+  "text": "Slabs of the Quark brick blocks (Andesite, Calcite, Cobblestone, Blackstone, Blue Nether and Diorite)."
+ },
+ {
+  "items": [
+   "quark:andesite_bricks_stairs",
+   "quark:calcite_bricks_stairs",
+   "quark:cobblestone_bricks_stairs",
+   "quark:blackstone_bricks_stairs",
+   "quark:blue_nether_bricks_stairs"
+  ],
+  "text": "Stairs of the Quark brick blocks (Andesite, Calcite, Cobblestone, Blackstone and Blue Nether)."
+ },
+ {
+  "items": [
+   "quark:andesite_bricks_vertical_slab",
+   "quark:calcite_bricks_vertical_slab",
+   "quark:cobblestone_bricks_vertical_slab",
+   "quark:blackstone_bricks_vertical_slab",
+   "quark:blue_nether_bricks_vertical_slab"
+  ],
+  "text": "Vertical slabs of the Quark brick blocks (Andesite, Calcite, Cobblestone, Blackstone and Blue Nether)."
+ },
+ {
+  "items": [
+   "quark:andesite_bricks_wall",
+   "quark:calcite_bricks_wall",
+   "quark:cobblestone_bricks_wall",
+   "quark:blackstone_bricks_wall",
+   "quark:blue_nether_bricks_wall",
+   "quark:calcite_wall"
+  ],
+  "text": "Walls for Quark's Andesite, Calcite, Cobblestone, Blackstone and Blue Nether brick blocks and for plain Calcite."
+ },
+ {
+  "items": [
+   "quark:andesite_pillar",
+   "quark:calcite_pillar"
+  ],
+  "text": "Pillar blocks of Andesite and Calcite, crafted from the matching stone for decorative columns."
+ },
+ {
+  "items": [
+   "quark:andesite_slab",
+   "quark:calcite_slab",
+   "quark:cobblestone_slab",
+   "quark:brick_slab",
+   "quark:cut_red_sandstone_slab",
+   "quark:cut_sandstone_slab",
+   "quark:cut_soul_sandstone_slab",
+   "quark:dark_prismarine_slab"
+  ],
+  "text": "Slab versions of stone blocks that lack a vanilla slab, such as Andesite, Calcite, Cobblestone, Brick and Cut Sandstone types."
+ },
+ {
+  "items": [
+   "quark:calcite_stairs"
+  ],
+  "text": "Stairs crafted from Calcite."
+ },
+ {
+  "items": [
+   "quark:andesite_vertical_slab",
+   "quark:blackstone_vertical_slab",
+   "quark:brick_vertical_slab",
+   "quark:calcite_vertical_slab",
+   "quark:cobbled_deepslate_vertical_slab",
+   "quark:cobblestone_vertical_slab",
+   "quark:cut_copper_vertical_slab",
+   "quark:cut_red_sandstone_vertical_slab",
+   "quark:cut_sandstone_vertical_slab",
+   "quark:cut_soul_sandstone_vertical_slab",
+   "quark:dark_prismarine_vertical_slab",
+   "quark:deepslate_brick_vertical_slab",
+   "quark:deepslate_tile_vertical_slab"
+  ],
+  "text": "Vertical slabs for various stone blocks. They are half-blocks placed on their side and are crafted from the matching slabs."
+ },
+ {
+  "items": [
+   "quark:apple_crate",
+   "quark:beetroot_crate",
+   "quark:carrot_crate"
+  ],
+  "text": "Compact storage blocks for apples, beetroots and carrots. Craft nine items into a crate and break it down again later."
+ },
+ {
+  "items": [
+   "quark:axolotl_bucket_blue",
+   "quark:axolotl_bucket_cyan",
+   "quark:axolotl_bucket_gold",
+   "quark:axolotl_bucket_wild"
+  ],
+  "text": "Display variants of a Bucket of Axolotl for the Blue, Cyan, Gold and Wild colours. Obtain by using a water bucket on an axolotl."
+ },
+ {
+  "items": [
+   "quark:backpack"
+  ],
+  "text": "Wear it in the chest slot to gain three extra rows of inventory space. Crafted from leather, Ravager Hide, a chest and an iron ingot."
+ },
+ {
+  "items": [
+   "quark:backpack_locked"
+  ],
+  "text": "Internal state of the Backpack while its contents are in use. It is not obtained separately."
+ },
+ {
+  "items": [
+   "quark:bamboo_mat"
+  ],
+  "text": "A woven mat block made from bamboo and sticks, used as a decorative building block."
+ },
+ {
+  "items": [
+   "quark:bamboo_mat_carpet"
+  ],
+  "text": "A thin bamboo mat used as a decorative floor covering."
+ },
+ {
+  "items": [
+   "quark:berry_sack",
+   "quark:cocoa_beans_sack"
+  ],
+  "text": "Compact storage blocks for sweet berries and cocoa beans. Craft nine items into a sack and break it down again later."
+ },
+ {
+  "items": [
+   "quark:black_corundum",
+   "quark:blue_corundum"
+  ],
+  "text": "Corundum crystals. They are found underground in large clusters, grow upward when placed deep underground, and can be waxed to stop growth."
+ },
+ {
+  "items": [
+   "quark:black_corundum_cluster",
+   "quark:blue_corundum_cluster"
+  ],
+  "text": "Crystal clusters that grow with the matching Corundum. They can redirect beacon beams."
+ },
+ {
+  "items": [
+   "quark:black_corundum_pane",
+   "quark:blue_corundum_pane"
+  ],
+  "text": "Thin sheets of Corundum crystal, used to craft corundum blocks."
+ },
+ {
+  "items": [
+   "quark:black_crystal_lamp",
+   "quark:blue_crystal_lamp"
+  ],
+  "text": "Glowing lamps crafted from dye, redstone, glowstone dust and an amethyst block."
+ },
+ {
+  "items": [
+   "quark:black_frame_empty",
+   "quark:blue_frame_empty",
+   "quark:brown_frame_empty",
+   "quark:colored_frame_empty",
+   "quark:cyan_frame_empty"
+  ],
+  "text": "Coloured item frames. Place and put items inside like a normal item frame."
+ },
+ {
+  "items": [
+   "quark:black_frame_map",
+   "quark:blue_frame_map",
+   "quark:brown_frame_map",
+   "quark:colored_frame_map",
+   "quark:cyan_frame_map"
+  ],
+  "text": "Coloured item frames that hold maps. Use them like a normal item frame holding a map."
+ },
+ {
+  "items": [
+   "quark:black_framed_glass",
+   "quark:blue_framed_glass",
+   "quark:brown_framed_glass",
+   "quark:cyan_framed_glass"
+  ],
+  "text": "Dyed framed glass blocks, crafted by combining framed glass with a dye."
+ },
+ {
+  "items": [
+   "quark:black_framed_glass_pane",
+   "quark:blue_framed_glass_pane",
+   "quark:brown_framed_glass_pane",
+   "quark:cyan_framed_glass_pane"
+  ],
+  "text": "Dyed framed glass panes, thin windows with a coloured border."
+ },
+ {
+  "items": [
+   "quark:black_shard",
+   "quark:blue_shard",
+   "quark:brown_shard",
+   "quark:clear_shard",
+   "quark:cyan_shard"
+  ],
+  "text": "Shards of glass in different colours. They are decorative items related to glass and framed glass."
+ },
+ {
+  "items": [
+   "quark:black_shingles",
+   "quark:blue_shingles",
+   "quark:brown_shingles",
+   "quark:cyan_shingles"
+  ],
+  "text": "Terracotta shingles crafted from dyed terracotta. Roof-style building blocks."
+ },
+ {
+  "items": [
+   "quark:black_shingles_slab",
+   "quark:blue_shingles_slab",
+   "quark:brown_shingles_slab",
+   "quark:cyan_shingles_slab"
+  ],
+  "text": "Slabs for coloured terracotta shingles."
+ },
+ {
+  "items": [
+   "quark:black_shingles_stairs",
+   "quark:blue_shingles_stairs",
+   "quark:brown_shingles_stairs",
+   "quark:cyan_shingles_stairs"
+  ],
+  "text": "Stairs for coloured terracotta shingles."
+ },
+ {
+  "items": [
+   "quark:black_shingles_vertical_slab",
+   "quark:blue_shingles_vertical_slab",
+   "quark:brown_shingles_vertical_slab",
+   "quark:cyan_shingles_vertical_slab"
+  ],
+  "text": "Vertical slabs for coloured terracotta shingles."
+ },
+ {
+  "items": [
+   "quark:black_stool",
+   "quark:blue_stool",
+   "quark:brown_stool",
+   "quark:cyan_stool"
+  ],
+  "text": "Stools crafted from wool and wooden slabs. You can sit on them. A block placed on top turns the stool into a table."
+ },
+ {
+  "items": [
+   "quark:blackstone_furnace"
+  ],
+  "text": "A furnace made from blackstone. If the block under it produces soul fire when lit, the furnace will too."
+ },
+ {
+  "items": [
+   "quark:deepslate_furnace"
+  ],
+  "text": "A furnace made from deepslate. It smelts like a normal furnace."
+ },
+ {
+  "items": [
+   "quark:blaze_lantern"
+  ],
+  "text": "A lantern made from blaze rods and blaze powder. It burns forever, like Netherrack."
+ },
+ {
+  "items": [
+   "quark:bonded_leather"
+  ],
+  "text": "A compact block crafted from nine leather."
+ },
+ {
+  "items": [
+   "quark:bonded_rabbit_hide"
+  ],
+  "text": "A compact block crafted from nine rabbit hides."
+ },
+ {
+  "items": [
+   "quark:bonded_ravager_hide"
+  ],
+  "text": "A compact block crafted from nine Ravager Hides."
+ },
+ {
+  "items": [
+   "quark:bottled_cloud"
+  ],
+  "text": "Made by using a Glass Bottle at cloud level. Right-click it on the air to create a temporary block that other blocks can be placed on."
+ },
+ {
+  "items": [
+   "quark:cactus_block"
+  ],
+  "text": "A compact block crafted from cactus. It can be broken back down into cactus."
+ },
+ {
+  "items": [
+   "quark:carved_mud_bricks",
+   "quark:chiseled_andesite_bricks",
+   "quark:chiseled_calcite_bricks",
+   "quark:chiseled_diorite_bricks",
+   "quark:chiseled_dripstone_bricks",
+   "quark:chiseled_granite_bricks",
+   "quark:chiseled_jasper_bricks",
+   "quark:chiseled_limestone_bricks",
+   "quark:chiseled_myalite_bricks",
+   "quark:chiseled_shale_bricks",
+   "quark:chiseled_tuff_bricks"
+  ],
+  "text": "Chiseled decorative bricks of various stones, crafted from the matching brick slabs."
+ },
+ {
+  "items": [
+   "quark:chiseled_soul_sandstone",
+   "quark:cut_soul_sandstone"
+  ],
+  "text": "Soul sandstone variants. Chiseled and cut soul sandstone are decorative blocks made from soul sandstone."
+ },
+ {
+  "items": [
+   "quark:charcoal_block"
+  ],
+  "text": "A compact block crafted from charcoal. It burns forever like Netherrack."
+ },
+ {
+  "items": [
+   "quark:chorus_fruit_block"
+  ],
+  "text": "A compact block crafted from chorus fruit. It can be broken back down into fruit."
+ },
+ {
+  "items": [
+   "quark:chorus_twist"
+  ],
+  "text": "A food made from chorus fruit. Eating it may teleport you, like chorus fruit."
+ },
+ {
+  "items": [
+   "quark:chorus_weeds"
+  ],
+  "text": "A plant found in the barrens of the outer End islands. It teleports and reproduces over time and may spawn Endermites when trampled."
+ },
+ {
+  "items": [
+   "quark:chute"
+  ],
+  "text": "Drops any items fed into it from a hopper or dropper into the world directly below."
+ },
+ {
+  "items": [
+   "quark:cloud"
+  ],
+  "text": "A solid cloud block found high in the sky. Collect it with a Glass Bottle to get a Cloud in a Bottle."
+ },
+ {
+  "items": [
+   "quark:cooked_crab_leg"
+  ],
+  "text": "Food made by cooking Raw Crab Legs. Smelt in a furnace, smoker or campfire."
+ },
+ {
+  "items": [
+   "quark:crab_bucket",
+   "quark:crab_bucket_blue",
+   "quark:crab_bucket_green"
+  ],
+  "text": "A bucket holding a captured crab. Use a water bucket on a crab to catch it; right-click to release it."
+ },
+ {
+  "items": [
+   "quark:crab_leg"
+  ],
+  "text": "Dropped by crabs. It can be eaten raw or cooked for better food."
+ },
+ {
+  "items": [
+   "quark:crab_shell"
+  ],
+  "text": "Dropped by crabs. Used in brewing to make the Resilience potion."
+ },
+ {
+  "items": [
+   "quark:crab_spawn_egg"
+  ],
+  "text": "Spawns a crab. Crabs live on beaches and can be bred with wheat, chicken or any fish."
+ },
+ {
+  "items": [
+   "quark:crafter"
+  ],
+  "text": "A redstone crafting block. It crafts items automatically when powered, using the ingredients placed in it."
+ },
+ {
+  "items": [
+   "quark:crate"
+  ],
+  "text": "Storage block that holds many items regardless of stack size. Great for unstackables and varied loose items."
+ },
+ {
+  "items": [
+   "quark:cut_vine"
+  ],
+  "text": "Made by using shears on the tip of a vine, which stops it from growing further."
+ },
+ {
+  "items": [
+   "quark:diamond_heart"
+  ],
+  "text": "Obtained by breaking a Stoneling's shell underground; the Stoneling survives. Use it on raw stone to make a new Stoneling."
+ },
+ {
+  "items": [
+   "quark:dragon_scale"
+  ],
+  "text": "Drops from the Ender Dragon on every kill after the first. Used in Quark crafting recipes."
+ },
+ {
+  "items": [
+   "quark:dirty_glass"
+  ],
+  "text": "A grimy glass block used for decoration. Crafted from glass."
+ },
+ {
+  "items": [
+   "quark:dirty_glass_pane"
+  ],
+  "text": "A thin pane version of dirty glass, crafted from dirty glass blocks."
+ },
+ {
+  "items": [
+   "quark:dusky_myalite"
+  ],
+  "text": "A darker myalite variant found embedded in the Spiral Spires of the outer End. Used for decorative building."
+ },
+ {
+  "items": [
+   "quark:myalite_crystal"
+  ],
+  "text": "Found atop Spiral Spires in the outer End; can also be grown under growing corundum. Several in a line teleport Endermen or ender pearl users from one end to the other."
+ },
+ {
+  "items": [
+   "quark:duskbound_lantern"
+  ],
+  "text": "A decorative lantern crafted from duskbound blocks and an ender pearl. It gives off light."
+ },
+ {
+  "items": [
+   "quark:encased_pipe"
+  ],
+  "text": "A copper pipe encased in glass, so you can see items moving through it. Crafted from a pipe and glass. Moves items fed in by hoppers or droppers."
+ },
+ {
+  "items": [
+   "quark:ender_watcher"
+  ],
+  "text": "Emits a redstone signal based on how close to the centre of its eye a player is looking."
+ },
+ {
+  "items": [
+   "quark:feeding_trough"
+  ],
+  "text": "Animals eat any items placed in it and can breed from it. They sometimes overeat, will not breed if too many are nearby, and give no XP."
+ },
+ {
+  "items": [
+   "quark:flamerang"
+  ],
+  "text": "Works like a Pickarang (a throwable pickaxe boomerang), but items it picks up are immune to fire and lava while travelling. Made by upgrading a Pickarang with a netherite ingot at a smithing table."
+ },
+ {
+  "items": [
+   "quark:forgotten_hat"
+  ],
+  "text": "A wearable hat dropped by Forgotten, powerful skeletons found deep underground."
+ },
+ {
+  "items": [
+   "quark:glow_lichen_growth"
+  ],
+  "text": "Glowing lichen found in the rare Glimmering Weald biome deep underground."
+ },
+ {
+  "items": [
+   "quark:glow_shroom"
+  ],
+  "text": "A glowing mushroom found in the Glimmering Weald deep underground. Bone meal grows a large version."
+ },
+ {
+  "items": [
+   "quark:glow_shroom_block"
+  ],
+  "text": "The cap block of large glow shrooms, found in the Glimmering Weald and grown with bone meal."
+ },
+ {
+  "items": [
+   "quark:glow_shroom_ring"
+  ],
+  "text": "A decorative ring that grows on the sides of large glow shrooms in the Glimmering Weald."
+ },
+ {
+  "items": [
+   "quark:glow_shroom_stem"
+  ],
+  "text": "The stem block of large glow shrooms, found in the Glimmering Weald and grown with bone meal."
+ },
+ {
+  "items": [
+   "quark:glowberry_sack"
+  ],
+  "text": "A storage block crafted from nine glow berries."
+ },
+ {
+  "items": [
+   "quark:gunpowder_sack"
+  ],
+  "text": "A storage block crafted from nine gunpowder."
+ },
+ {
+  "items": [
+   "quark:nether_wart_sack"
+  ],
+  "text": "A storage block crafted from nine nether wart."
+ },
+ {
+  "items": [
+   "quark:golden_apple_crate"
+  ],
+  "text": "A storage block crafted from golden apples. Can be used as a beacon base."
+ },
+ {
+  "items": [
+   "quark:golden_carrot_crate"
+  ],
+  "text": "A storage block crafted from golden carrots."
+ },
+ {
+  "items": [
+   "quark:gravisand"
+  ],
+  "text": "Sand that only falls when given a redstone signal, taking adjacent gravisand with it; if it cannot fall it floats upward. Crafted from sand and an ender pearl."
+ },
+ {
+  "items": [
+   "quark:grate"
+  ],
+  "text": "An iron grate crafted from iron bars. Unleashed animals will not walk on it, and items fall through."
+ },
+ {
+  "items": [
+   "quark:hammer"
+  ],
+  "text": "An experimental Quark item that changes how blocks are placed. Check the mod config; it may not be enabled in normal play."
+ },
+ {
+  "items": [
+   "quark:iron_rod"
+  ],
+  "text": "A thin iron rod crafted from iron ingots and an end rod. Breaks any block in front of it when pushed by a piston."
+ },
+ {
+  "items": [
+   "quark:magnet"
+  ],
+  "text": "When powered, pushes and pulls copper and iron blocks, depending on the side. The force is the redstone signal minus distance; the strongest magnet wins."
+ },
+ {
+  "items": [
+   "quark:magnetized_block"
+  ],
+  "text": "A block in motion that is being moved by a magnet."
+ },
+ {
+  "items": [
+   "quark:matrix_enchanter"
+  ],
+  "text": "Enchanting table replacement using Matrix Enchanting. Generate enchantment pieces with lapis and XP, place them on a grid, and merge duplicates to raise their level."
+ },
+ {
+  "items": [
+   "quark:monster_box"
+  ],
+  "text": "A block that spawns hostile mobs around it. Found in dungeons."
+ },
+ {
+  "items": [
+   "quark:moss_paste"
+  ],
+  "text": "Made by smelting moss blocks in a furnace. Used to craft midori blocks."
+ },
+ {
+  "items": [
+   "quark:mud_brick_lattice"
+  ],
+  "text": "A decorative open lattice crafted from mud bricks."
+ },
+ {
+  "items": [
+   "quark:paper_lantern"
+  ],
+  "text": "A decorative paper lantern that gives off light."
+ },
+ {
+  "items": [
+   "quark:paper_lantern_sakura"
+  ],
+  "text": "A decorative paper lantern with a cherry blossom pattern that gives off light."
+ },
+ {
+  "items": [
+   "quark:paper_wall"
+  ],
+  "text": "Paper screens crafted from bamboo and paper, for Japanese-style walls."
+ },
+ {
+  "items": [
+   "quark:jungle_slab"
+  ],
+  "text": "A slab made of jungle wood."
+ },
+ {
+  "items": [
+   "quark:oak_slab"
+  ],
+  "text": "A slab made of oak wood."
+ },
+ {
+  "items": [
+   "quark:music_disc_chatter",
+   "quark:music_disc_clock",
+   "quark:music_disc_crickets",
+   "quark:music_disc_drips",
+   "quark:music_disc_fire",
+   "quark:music_disc_ocean",
+   "quark:music_disc_rain",
+   "quark:music_disc_wind"
+  ],
+  "text": "Ambience discs that loop ambient sounds (wind, rain, ocean, crickets, fire, drips, clock, chatter) forever in a jukebox. Obtained when a skeleton kills a spider."
+ },
+ {
+  "items": [
+   "quark:music_disc_endermosh"
+  ],
+  "text": "A Quark music disc that plays an energetic track in a jukebox. Found in End city loot chests."
+ },
+ {
+  "items": [
+   "quark:egg_parrot_blue",
+   "quark:egg_parrot_gray",
+   "quark:egg_parrot_green",
+   "quark:egg_parrot_red_blue",
+   "quark:egg_parrot_yellow_blue"
+  ],
+  "text": "Parrot eggs in each parrot colour. Parrots lay them occasionally; place or throw them to hatch a baby parrot of that colour."
+ },
+ {
+  "items": [
+   "quark:forgotten_pirate_spawn_egg",
+   "quark:forgotten_spawn_egg",
+   "quark:foxhound_spawn_egg"
+  ],
+  "text": "Spawn eggs for the Forgotten, Forgotten Pirate and Foxhound mobs from Quark. Use on a block to spawn the mob."
+ },
+ {
+  "items": [
+   "quark:gray_shingles",
+   "quark:gray_shingles_slab",
+   "quark:gray_shingles_stairs",
+   "quark:gray_shingles_vertical_slab",
+   "quark:green_shingles",
+   "quark:green_shingles_slab",
+   "quark:green_shingles_stairs",
+   "quark:green_shingles_vertical_slab",
+   "quark:light_blue_shingles",
+   "quark:light_blue_shingles_slab",
+   "quark:light_blue_shingles_stairs",
+   "quark:light_blue_shingles_vertical_slab",
+   "quark:light_gray_shingles",
+   "quark:light_gray_shingles_slab",
+   "quark:light_gray_shingles_stairs",
+   "quark:light_gray_shingles_vertical_slab",
+   "quark:lime_shingles",
+   "quark:lime_shingles_slab",
+   "quark:lime_shingles_stairs",
+   "quark:lime_shingles_vertical_slab",
+   "quark:magenta_shingles",
+   "quark:magenta_shingles_slab",
+   "quark:magenta_shingles_stairs",
+   "quark:magenta_shingles_vertical_slab",
+   "quark:orange_shingles",
+   "quark:orange_shingles_slab",
+   "quark:orange_shingles_stairs",
+   "quark:orange_shingles_vertical_slab"
+  ],
+  "text": "Terracotta shingles in each dye colour, with slab, stair and vertical slab versions. Craft from terracotta of the matching colour for roofs."
+ },
+ {
+  "items": [
+   "quark:framed_glass",
+   "quark:framed_glass_pane",
+   "quark:gray_framed_glass",
+   "quark:gray_framed_glass_pane",
+   "quark:green_framed_glass",
+   "quark:green_framed_glass_pane",
+   "quark:light_blue_framed_glass",
+   "quark:light_blue_framed_glass_pane",
+   "quark:light_gray_framed_glass",
+   "quark:light_gray_framed_glass_pane",
+   "quark:lime_framed_glass",
+   "quark:lime_framed_glass_pane",
+   "quark:magenta_framed_glass",
+   "quark:magenta_framed_glass_pane",
+   "quark:orange_framed_glass",
+   "quark:orange_framed_glass_pane"
+  ],
+  "text": "Framed glass and framed glass panes in clear and every dye colour: glass with a solid border that connects only to itself. Crafted from glass and sticks or dye."
+ },
+ {
+  "items": [
+   "quark:gray_frame_empty",
+   "quark:gray_frame_map",
+   "quark:green_frame_empty",
+   "quark:green_frame_map",
+   "quark:light_blue_frame_empty",
+   "quark:light_blue_frame_map",
+   "quark:light_gray_frame_empty",
+   "quark:light_gray_frame_map",
+   "quark:lime_frame_empty",
+   "quark:lime_frame_map",
+   "quark:magenta_frame_empty",
+   "quark:magenta_frame_map",
+   "quark:orange_frame_empty",
+   "quark:orange_frame_map"
+  ],
+  "text": "Internal item models for coloured item frames. Not normally obtained as items."
+ },
+ {
+  "items": [
+   "quark:dyed_glow_item_frame",
+   "quark:dyed_item_frame"
+  ],
+  "text": "Item frames, including a glow version, that can be dyed like leather armour. Use them like normal item frames."
+ },
+ {
+  "items": [
+   "quark:glass_item_frame",
+   "quark:glowing_glass_item_frame"
+  ],
+  "text": "Item frames that hide the frame when an item is inside, leaving just the item. You can right-click through them to open an inventory behind. The glowing version works the same."
+ },
+ {
+  "items": [
+   "quark:dirty_shard",
+   "quark:gray_shard",
+   "quark:green_shard",
+   "quark:light_blue_shard",
+   "quark:light_gray_shard",
+   "quark:lime_shard",
+   "quark:magenta_shard",
+   "quark:orange_shard"
+  ],
+  "text": "Glass shards in several colours, used to craft matching glass and framed glass."
+ },
+ {
+  "items": [
+   "quark:gray_stool",
+   "quark:green_stool",
+   "quark:light_blue_stool",
+   "quark:light_gray_stool",
+   "quark:lime_stool",
+   "quark:magenta_stool",
+   "quark:orange_stool"
+  ],
+  "text": "Stools in each dye colour. Right-click to sit; they stay in place when moved by a piston, and placing a block on top turns them into a table."
+ },
+ {
+  "items": [
+   "quark:green_corundum",
+   "quark:indigo_corundum",
+   "quark:orange_corundum"
+  ],
+  "text": "Corundum blocks found underground in large clusters of two colours each. They slowly grow upward deep underground; waxing stops growth. Can redirect beacon beams."
+ },
+ {
+  "items": [
+   "quark:green_corundum_cluster",
+   "quark:indigo_corundum_cluster",
+   "quark:orange_corundum_cluster"
+  ],
+  "text": "Corundum crystal clusters that grow alongside the matching corundum, either naturally or when left to grow. They can redirect beacon beams."
+ },
+ {
+  "items": [
+   "quark:green_corundum_pane",
+   "quark:indigo_corundum_pane",
+   "quark:orange_corundum_pane"
+  ],
+  "text": "Corundum sheets, thin panes crafted from corundum blocks of the same colour."
+ },
+ {
+  "items": [
+   "quark:green_crystal_lamp",
+   "quark:indigo_crystal_lamp",
+   "quark:orange_crystal_lamp"
+  ],
+  "text": "Crystal lamps in corundum colours. When turned on they tint the colour of a beacon beam."
+ },
+ {
+  "items": [
+   "quark:hollow_acacia_log",
+   "quark:hollow_ancient_log",
+   "quark:hollow_azalea_log",
+   "quark:hollow_birch_log",
+   "quark:hollow_blossom_log",
+   "quark:hollow_cherry_log",
+   "quark:hollow_crimson_stem",
+   "quark:hollow_dark_oak_log",
+   "quark:hollow_jungle_log",
+   "quark:hollow_mangrove_log",
+   "quark:hollow_oak_log",
+   "quark:hollow_spruce_log",
+   "quark:hollow_warped_stem"
+  ],
+  "text": "Hollow logs and stems crafted from logs of the matching type. Sneak into the hollow side to crawl inside, and climb while inside."
+ },
+ {
+  "items": [
+   "quark:lootr_ancient_chest_boat",
+   "quark:lootr_azalea_chest_boat",
+   "quark:lootr_blossom_chest_boat"
+  ],
+  "text": "Chest boats from Lootr, where each player gets their own loot. Found as loot rather than crafted."
+ },
+ {
+  "items": [
+   "quark:lootr_acacia_trapped_chest",
+   "quark:lootr_ancient_trapped_chest",
+   "quark:lootr_azalea_trapped_chest",
+   "quark:lootr_bamboo_trapped_chest",
+   "quark:lootr_birch_trapped_chest",
+   "quark:lootr_blossom_trapped_chest",
+   "quark:lootr_cherry_trapped_chest",
+   "quark:lootr_crimson_trapped_chest",
+   "quark:lootr_dark_oak_trapped_chest",
+   "quark:lootr_jungle_trapped_chest",
+   "quark:lootr_mangrove_trapped_chest",
+   "quark:lootr_nether_brick_trapped_chest",
+   "quark:lootr_oak_trapped_chest",
+   "quark:lootr_prismarine_trapped_chest",
+   "quark:lootr_purpur_trapped_chest",
+   "quark:lootr_spruce_trapped_chest",
+   "quark:lootr_warped_trapped_chest"
+  ],
+  "text": "Trapped loot chests from Lootr in many wood and material types. Found in structures, they hold loot separate for each player and give a redstone signal when opened."
+ },
+ {
+  "items": [
+   "quark:lootr_acacia_chest",
+   "quark:lootr_ancient_chest",
+   "quark:lootr_azalea_chest",
+   "quark:lootr_bamboo_chest",
+   "quark:lootr_birch_chest",
+   "quark:lootr_blossom_chest",
+   "quark:lootr_cherry_chest",
+   "quark:lootr_crimson_chest",
+   "quark:lootr_dark_oak_chest",
+   "quark:lootr_jungle_chest",
+   "quark:lootr_mangrove_chest",
+   "quark:lootr_nether_brick_chest",
+   "quark:lootr_oak_chest",
+   "quark:lootr_prismarine_chest",
+   "quark:lootr_purpur_chest",
+   "quark:lootr_spruce_chest",
+   "quark:lootr_warped_chest"
+  ],
+  "text": "Loot chests from Lootr in many wood and material types. Found in structures, they hold loot that is separate for each player, so no one can empty a chest before you."
+ },
+ {
+  "items": [
+   "quark:jungle_trapped_chest",
+   "quark:mangrove_trapped_chest",
+   "quark:nether_brick_trapped_chest",
+   "quark:oak_trapped_chest"
+  ],
+  "text": "Trapped chests in various wood and nether brick types. They work like normal trapped chests and emit a redstone signal when opened."
+ },
+ {
+  "items": [
+   "quark:jungle_chest",
+   "quark:mangrove_chest",
+   "quark:nether_brick_chest",
+   "quark:oak_chest"
+  ],
+  "text": "Chests in various wood and nether brick types. They work like normal chests with a matching look, crafted from planks or bricks."
+ },
+ {
+  "items": [
+   "quark:jungle_bookshelf",
+   "quark:mangrove_bookshelf"
+  ],
+  "text": "Bookshelves in extra wood types. They boost enchanting like regular bookshelves."
+ },
+ {
+  "items": [
+   "quark:iron_ladder",
+   "quark:jungle_ladder",
+   "quark:mangrove_ladder"
+  ],
+  "text": "Ladders in other materials. Climb like normal ladders; right-click onto another ladder to drop it down."
+ },
+ {
+  "items": [
+   "quark:jungle_post",
+   "quark:mangrove_post",
+   "quark:oak_post"
+  ],
+  "text": "Posts crafted from logs. They can be placed on any axis, and chains and lanterns connect to them."
+ },
+ {
+  "items": [
+   "quark:flowering_azalea_hedge",
+   "quark:jungle_hedge",
+   "quark:lavender_blossom_hedge",
+   "quark:mangrove_hedge",
+   "quark:oak_hedge",
+   "quark:orange_blossom_hedge"
+  ],
+  "text": "Leaf hedges, wall-style fences made from leaf blocks of the matching tree. Crafted from leaves and sticks, and they connect like fences."
+ },
+ {
+  "items": [
+   "quark:flowering_azalea_leaf_carpet",
+   "quark:jungle_leaf_carpet",
+   "quark:lavender_blossom_leaf_carpet",
+   "quark:mangrove_leaf_carpet",
+   "quark:oak_leaf_carpet",
+   "quark:orange_blossom_leaf_carpet"
+  ],
+  "text": "Leaf carpets, thin flat carpets made from leaves of the matching tree. Crafted from leaf blocks."
+ },
+ {
+  "items": [
+   "quark:lavender_blossom_leaves",
+   "quark:orange_blossom_leaves"
+  ],
+  "text": "Leaves of the Serene and Warm Trumpet blossom trees from Quark."
+ },
+ {
+  "items": [
+   "quark:lavender_blossom_sapling",
+   "quark:orange_blossom_sapling"
+  ],
+  "text": "Saplings of the Serene and Warm Trumpet blossom trees. Plant them to grow Quark blossom trees."
+ },
+ {
+  "items": [
+   "quark:diorite_bricks_vertical_slab",
+   "quark:diorite_vertical_slab",
+   "quark:dirt_bricks_vertical_slab",
+   "quark:dripstone_block_vertical_slab",
+   "quark:dripstone_bricks_vertical_slab",
+   "quark:duskbound_block_vertical_slab",
+   "quark:end_stone_brick_vertical_slab",
+   "quark:exposed_cut_copper_vertical_slab",
+   "quark:granite_bricks_vertical_slab",
+   "quark:granite_vertical_slab",
+   "quark:iron_plate_vertical_slab",
+   "quark:jasper_bricks_vertical_slab",
+   "quark:jasper_vertical_slab",
+   "quark:jungle_vertical_slab",
+   "quark:limestone_bricks_vertical_slab",
+   "quark:limestone_vertical_slab",
+   "quark:mangrove_vertical_slab",
+   "quark:midori_block_vertical_slab",
+   "quark:mossy_cobblestone_bricks_vertical_slab",
+   "quark:mossy_cobblestone_vertical_slab",
+   "quark:mossy_stone_brick_vertical_slab",
+   "quark:mud_brick_vertical_slab",
+   "quark:myalite_bricks_vertical_slab",
+   "quark:myalite_vertical_slab",
+   "quark:nether_brick_vertical_slab",
+   "quark:netherrack_bricks_vertical_slab",
+   "quark:oak_vertical_slab",
+   "quark:oxidized_cut_copper_vertical_slab"
+  ],
+  "text": "Vertical slabs: half-width slabs placed upright against a wall instead of flat. Made from three slabs of the same block in many stone, wood, brick and copper types."
+ },
+ {
+  "items": [
+   "quark:diorite_bricks_stairs",
+   "quark:dirt_bricks_stairs",
+   "quark:dripstone_block_stairs",
+   "quark:dripstone_bricks_stairs",
+   "quark:duskbound_block_stairs",
+   "quark:granite_bricks_stairs",
+   "quark:iron_plate_stairs",
+   "quark:jasper_bricks_stairs",
+   "quark:jasper_stairs",
+   "quark:limestone_bricks_stairs",
+   "quark:limestone_stairs",
+   "quark:midori_block_stairs",
+   "quark:mossy_cobblestone_bricks_stairs",
+   "quark:myalite_bricks_stairs",
+   "quark:myalite_stairs",
+   "quark:netherrack_bricks_stairs"
+  ],
+  "text": "Stairs in many stone, brick, jasper, limestone, myalite, midori and plate types. Craft from six blocks of the matching material."
+ },
+ {
+  "items": [
+   "quark:diorite_bricks_wall",
+   "quark:dirt_bricks_wall",
+   "quark:dripstone_block_wall",
+   "quark:dripstone_bricks_wall",
+   "quark:granite_bricks_wall",
+   "quark:jasper_bricks_wall",
+   "quark:jasper_wall",
+   "quark:limestone_bricks_wall",
+   "quark:limestone_wall",
+   "quark:mossy_cobblestone_bricks_wall",
+   "quark:myalite_bricks_wall",
+   "quark:myalite_wall",
+   "quark:netherrack_bricks_wall"
+  ],
+  "text": "Walls in many stone and brick types from Quark. They connect to adjacent blocks and block fences like normal walls."
+ },
+ {
+  "items": [
+   "quark:diorite_slab",
+   "quark:dirt_bricks_slab",
+   "quark:dripstone_block_slab",
+   "quark:dripstone_bricks_slab",
+   "quark:duskbound_block_slab",
+   "quark:end_stone_brick_slab",
+   "quark:granite_bricks_slab",
+   "quark:granite_slab",
+   "quark:iron_plate_slab",
+   "quark:jasper_bricks_slab",
+   "quark:jasper_slab",
+   "quark:limestone_bricks_slab",
+   "quark:limestone_slab",
+   "quark:midori_block_slab",
+   "quark:mossy_cobblestone_bricks_slab",
+   "quark:mossy_cobblestone_slab",
+   "quark:mossy_stone_brick_slab",
+   "quark:myalite_bricks_slab",
+   "quark:myalite_slab",
+   "quark:nether_brick_slab",
+   "quark:netherrack_bricks_slab"
+  ],
+  "text": "Slabs in many stone, brick, wood and metal types from Quark. Place for half-height steps or stack for a full block."
+ },
+ {
+  "items": [
+   "quark:diorite_pillar",
+   "quark:dripstone_pillar",
+   "quark:granite_pillar",
+   "quark:iron_pillar",
+   "quark:jasper_pillar",
+   "quark:limestone_pillar",
+   "quark:midori_pillar",
+   "quark:mud_pillar",
+   "quark:myalite_pillar"
+  ],
+  "text": "Pillars in many stone and metal types. Crafted from two slabs and rotate to face the direction placed."
+ },
+ {
+  "items": [
+   "quark:dirt_bricks",
+   "quark:dripstone_bricks",
+   "quark:granite_bricks",
+   "quark:jasper_bricks",
+   "quark:limestone_bricks",
+   "quark:mossy_cobblestone_bricks",
+   "quark:myalite_bricks",
+   "quark:netherrack_bricks"
+  ],
+  "text": "Brick and lattice blocks in several stone types from Quark, crafted from the matching stone or brick. Used for decorative building."
+ },
+ {
+  "items": [
+   "quark:duskbound_block",
+   "quark:jasper",
+   "quark:limestone",
+   "quark:midori_block",
+   "quark:myalite"
+  ],
+  "text": "Decorative stones from Quark. Jasper is found in mesas and deserts, limestone in swamps and oceans, myalite in the outer End highlands (it changes colour with an invisible field), midori is crafted from moss paste, and duskbound is a craftable dark block."
+ },
+ {
+  "items": [
+   "quark:gold_button",
+   "quark:iron_button"
+  ],
+  "text": "Metal buttons. The gold button gives a very short 2-tick pulse; the iron button a long 5-second pulse."
+ },
+ {
+  "items": [
+   "quark:obsidian_pressure_plate"
+  ],
+  "text": "A pressure plate made of obsidian that only triggers when a player steps on it."
+ },
+ {
+  "items": [
+   "quark:nether_brick_fence_gate"
+  ],
+  "text": "A fence gate made of nether bricks to match nether brick fences. Opens and closes like other fence gates."
+ },
+ {
+  "items": [
+   "quark:gold_bars"
+  ],
+  "text": "Gold bars, a gold version of iron bars crafted from gold ingots."
+ },
+ {
+  "items": [
+   "quark:iron_plate"
+  ],
+  "text": "Iron plates, smooth metal building blocks crafted from iron ingots. Slabs, stairs and vertical slabs are available."
+ },
+ {
+  "items": [
+   "quark:paper_wall_big",
+   "quark:paper_wall_sakura"
+  ],
+  "text": "Decorative paper walls in larger and decorated styles, used as Japanese-style partitions and window panels. Crafted from regular paper walls."
+ },
+ {
+  "items": [
+   "quark:pathfinders_quill",
+   "quark:pathfinders_quill_with_biome"
+  ],
+  "text": "Used to find the biome inscribed in it, producing a Pathfinder Map when the search finishes. Trade for a blank quill with Cartographers or Wandering Traders."
+ },
+ {
+  "items": [
+   "quark:pickarang"
+  ],
+  "text": "A pickaxe boomerang. Throw it and it mines whatever it hits, then returns with the drops. It can be enchanted for better performance."
+ },
+ {
+  "items": [
+   "quark:pink_frame_empty",
+   "quark:pink_frame_map",
+   "quark:purple_frame_empty",
+   "quark:purple_frame_map",
+   "quark:red_frame_empty",
+   "quark:red_frame_map",
+   "quark:white_frame_empty",
+   "quark:white_frame_map",
+   "quark:yellow_frame_empty",
+   "quark:yellow_frame_map"
+  ],
+  "text": "Dyed item frames that come in many colours, in empty and map-holding versions. They work like normal item frames and are made by dyeing frames."
+ },
+ {
+  "items": [
+   "quark:pink_framed_glass",
+   "quark:pink_framed_glass_pane",
+   "quark:purple_framed_glass",
+   "quark:purple_framed_glass_pane",
+   "quark:red_framed_glass",
+   "quark:red_framed_glass_pane",
+   "quark:white_framed_glass",
+   "quark:white_framed_glass_pane",
+   "quark:yellow_framed_glass",
+   "quark:yellow_framed_glass_pane"
+  ],
+  "text": "Coloured framed glass blocks and panes, glass with a dark border. Made by dyeing Framed Glass with the matching dye."
+ },
+ {
+  "items": [
+   "quark:pink_shard",
+   "quark:purple_shard",
+   "quark:red_shard",
+   "quark:white_shard",
+   "quark:yellow_shard"
+  ],
+  "text": "Coloured glass shards. They come from breaking stained glass and are crafted back into stained glass of the same colour."
+ },
+ {
+  "items": [
+   "quark:pink_stool",
+   "quark:purple_stool",
+   "quark:red_stool",
+   "quark:white_stool",
+   "quark:yellow_stool"
+  ],
+  "text": "Small seats that can be sat on and stay put when moved by a piston. Placing a block on top turns the stool into a table."
+ },
+ {
+  "items": [
+   "quark:pink_shingles",
+   "quark:pink_shingles_slab",
+   "quark:pink_shingles_stairs",
+   "quark:pink_shingles_vertical_slab",
+   "quark:purple_shingles",
+   "quark:purple_shingles_slab",
+   "quark:purple_shingles_stairs",
+   "quark:purple_shingles_vertical_slab",
+   "quark:red_shingles",
+   "quark:red_shingles_slab",
+   "quark:red_shingles_stairs",
+   "quark:red_shingles_vertical_slab",
+   "quark:white_shingles",
+   "quark:white_shingles_slab",
+   "quark:white_shingles_stairs",
+   "quark:white_shingles_vertical_slab",
+   "quark:yellow_shingles",
+   "quark:yellow_shingles_slab",
+   "quark:yellow_shingles_stairs",
+   "quark:yellow_shingles_vertical_slab"
+  ],
+  "text": "Terracotta shingle roofing blocks in many colours, with matching slabs, stairs and vertical slabs. Crafted from terracotta of the same colour."
+ },
+ {
+  "items": [
+   "quark:shingles",
+   "quark:shingles_slab",
+   "quark:shingles_stairs",
+   "quark:shingles_vertical_slab"
+  ],
+  "text": "Plain terracotta shingle roofing blocks with matching slab, stairs and vertical slab. Crafted from terracotta."
+ },
+ {
+  "items": [
+   "quark:pipe"
+  ],
+  "text": "Copper pipe that moves items put in with a hopper or dropper. Items prefer to fall down, then forward, then sideways. Crafted from copper ingots and glass."
+ },
+ {
+  "items": [
+   "quark:permafrost",
+   "quark:permafrost_slab",
+   "quark:permafrost_stairs",
+   "quark:permafrost_vertical_slab",
+   "quark:permafrost_wall"
+  ],
+  "text": "Permafrost blocks with matching slab, stairs, vertical slab and wall variants."
+ },
+ {
+  "items": [
+   "quark:permafrost_bricks",
+   "quark:permafrost_bricks_slab",
+   "quark:permafrost_bricks_stairs",
+   "quark:permafrost_bricks_vertical_slab",
+   "quark:permafrost_bricks_wall"
+  ],
+  "text": "Permafrost brick blocks with matching slab, stairs, vertical slab and wall variants."
+ },
+ {
+  "items": [
+   "quark:polished_calcite",
+   "quark:polished_calcite_slab",
+   "quark:polished_calcite_stairs",
+   "quark:polished_calcite_vertical_slab"
+  ],
+  "text": "Polished calcite blocks with matching slab, stairs, vertical slab and wall variants."
+ },
+ {
+  "items": [
+   "quark:polished_dripstone",
+   "quark:polished_dripstone_slab",
+   "quark:polished_dripstone_stairs",
+   "quark:polished_dripstone_vertical_slab"
+  ],
+  "text": "Polished dripstone blocks with matching slab, stairs, vertical slab and wall variants."
+ },
+ {
+  "items": [
+   "quark:polished_jasper",
+   "quark:polished_jasper_slab",
+   "quark:polished_jasper_stairs",
+   "quark:polished_jasper_vertical_slab"
+  ],
+  "text": "Polished jasper blocks with matching slab, stairs, vertical slab and wall variants."
+ },
+ {
+  "items": [
+   "quark:polished_limestone",
+   "quark:polished_limestone_slab",
+   "quark:polished_limestone_stairs",
+   "quark:polished_limestone_vertical_slab"
+  ],
+  "text": "Polished limestone blocks with matching slab, stairs, vertical slab and wall variants."
+ },
+ {
+  "items": [
+   "quark:polished_myalite",
+   "quark:polished_myalite_slab",
+   "quark:polished_myalite_stairs",
+   "quark:polished_myalite_vertical_slab"
+  ],
+  "text": "Polished myalite blocks with matching slab, stairs, vertical slab and wall variants."
+ },
+ {
+  "items": [
+   "quark:polished_shale",
+   "quark:polished_shale_slab",
+   "quark:polished_shale_stairs",
+   "quark:polished_shale_vertical_slab"
+  ],
+  "text": "Polished shale blocks with matching slab, stairs, vertical slab and wall variants."
+ },
+ {
+  "items": [
+   "quark:polished_tuff",
+   "quark:polished_tuff_slab",
+   "quark:polished_tuff_stairs",
+   "quark:polished_tuff_vertical_slab"
+  ],
+  "text": "Polished tuff blocks with matching slab, stairs, vertical slab and wall variants."
+ },
+ {
+  "items": [
+   "quark:shale_bricks",
+   "quark:shale_bricks_slab",
+   "quark:shale_bricks_stairs",
+   "quark:shale_bricks_vertical_slab",
+   "quark:shale_bricks_wall"
+  ],
+  "text": "Shale brick blocks with matching slab, stairs, vertical slab and wall variants."
+ },
+ {
+  "items": [
+   "quark:shale",
+   "quark:shale_slab",
+   "quark:shale_stairs",
+   "quark:shale_vertical_slab",
+   "quark:shale_wall"
+  ],
+  "text": "Shale blocks with matching slab, stairs, vertical slab and wall variants."
+ },
+ {
+  "items": [
+   "quark:tuff_bricks",
+   "quark:tuff_bricks_slab",
+   "quark:tuff_bricks_stairs",
+   "quark:tuff_bricks_vertical_slab",
+   "quark:tuff_bricks_wall"
+  ],
+  "text": "Tuff brick blocks with matching slab, stairs, vertical slab and wall variants."
+ },
+ {
+  "items": [
+   "quark:tuff_slab",
+   "quark:tuff_stairs",
+   "quark:tuff_vertical_slab",
+   "quark:tuff_wall"
+  ],
+  "text": "Tuff blocks with matching slab, stairs, vertical slab and wall variants."
+ },
+ {
+  "items": [
+   "quark:raw_copper_bricks",
+   "quark:raw_copper_bricks_slab",
+   "quark:raw_copper_bricks_stairs",
+   "quark:raw_copper_bricks_vertical_slab",
+   "quark:raw_copper_bricks_wall"
+  ],
+  "text": "Raw copper brick blocks with matching slab, stairs, vertical slab and wall variants."
+ },
+ {
+  "items": [
+   "quark:raw_gold_bricks",
+   "quark:raw_gold_bricks_slab",
+   "quark:raw_gold_bricks_stairs",
+   "quark:raw_gold_bricks_vertical_slab",
+   "quark:raw_gold_bricks_wall"
+  ],
+  "text": "Raw gold brick blocks with matching slab, stairs, vertical slab and wall variants."
+ },
+ {
+  "items": [
+   "quark:raw_iron_bricks",
+   "quark:raw_iron_bricks_slab",
+   "quark:raw_iron_bricks_stairs",
+   "quark:raw_iron_bricks_vertical_slab",
+   "quark:raw_iron_bricks_wall"
+  ],
+  "text": "Raw iron brick blocks with matching slab, stairs, vertical slab and wall variants."
+ },
+ {
+  "items": [
+   "quark:sandstone_bricks",
+   "quark:sandstone_bricks_slab",
+   "quark:sandstone_bricks_stairs",
+   "quark:sandstone_bricks_vertical_slab",
+   "quark:sandstone_bricks_wall"
+  ],
+  "text": "Sandstone brick blocks with matching slab, stairs, vertical slab and wall variants."
+ },
+ {
+  "items": [
+   "quark:red_sandstone_bricks",
+   "quark:red_sandstone_bricks_slab",
+   "quark:red_sandstone_bricks_stairs",
+   "quark:red_sandstone_bricks_vertical_slab",
+   "quark:red_sandstone_bricks_wall"
+  ],
+  "text": "Red sandstone brick blocks with matching slab, stairs, vertical slab and wall variants."
+ },
+ {
+  "items": [
+   "quark:soul_sandstone_bricks",
+   "quark:soul_sandstone_bricks_slab",
+   "quark:soul_sandstone_bricks_stairs",
+   "quark:soul_sandstone_bricks_vertical_slab",
+   "quark:soul_sandstone_bricks_wall"
+  ],
+  "text": "Soul sandstone brick blocks with matching slab, stairs, vertical slab and wall variants."
+ },
+ {
+  "items": [
+   "quark:soul_sandstone",
+   "quark:soul_sandstone_slab",
+   "quark:soul_sandstone_stairs",
+   "quark:soul_sandstone_vertical_slab",
+   "quark:soul_sandstone_wall"
+  ],
+  "text": "Soul sandstone blocks with matching slab, stairs, vertical slab and wall variants."
+ },
+ {
+  "items": [
+   "quark:smooth_soul_sandstone",
+   "quark:smooth_soul_sandstone_slab",
+   "quark:smooth_soul_sandstone_stairs",
+   "quark:smooth_soul_sandstone_vertical_slab"
+  ],
+  "text": "Smooth soul sandstone blocks with matching slab, stairs, vertical slab and wall variants."
+ },
+ {
+  "items": [
+   "quark:rusty_iron_plate",
+   "quark:rusty_iron_plate_slab",
+   "quark:rusty_iron_plate_stairs",
+   "quark:rusty_iron_plate_vertical_slab"
+  ],
+  "text": "Rusty iron plate blocks with matching slab, stairs, vertical slab and wall variants."
+ },
+ {
+  "items": [
+   "quark:thatch",
+   "quark:thatch_slab",
+   "quark:thatch_stairs",
+   "quark:thatch_vertical_slab"
+  ],
+  "text": "Thatch blocks with matching slab, stairs, vertical slab and wall variants. Crafted from wheat."
+ },
+ {
+  "items": [
+   "quark:shale_pillar",
+   "quark:tuff_pillar"
+  ],
+  "text": "Decorative pillar blocks made from shale or tuff, with a ribbed texture. Can be placed in any direction."
+ },
+ {
+  "items": [
+   "quark:potato_crate"
+  ],
+  "text": "A storage block holding nine potatoes. Crafted from potatoes and can be turned back into them."
+ },
+ {
+  "items": [
+   "quark:prismarine_chest",
+   "quark:prismarine_trapped_chest",
+   "quark:purpur_chest",
+   "quark:purpur_trapped_chest",
+   "quark:spruce_chest",
+   "quark:spruce_trapped_chest",
+   "quark:warped_chest",
+   "quark:warped_trapped_chest"
+  ],
+  "text": "Wooden-style chests in extra materials (prismarine, purpur, spruce, warped), with trapped variants that emit a redstone signal when opened."
+ },
+ {
+  "items": [
+   "quark:ravager_hide"
+  ],
+  "text": "Drops from Ravagers in raids."
+ },
+ {
+  "items": [
+   "quark:red_blossom_hedge",
+   "quark:red_blossom_leaf_carpet",
+   "quark:red_blossom_leaves",
+   "quark:red_blossom_sapling",
+   "quark:yellow_blossom_hedge",
+   "quark:yellow_blossom_leaf_carpet",
+   "quark:yellow_blossom_leaves",
+   "quark:yellow_blossom_sapling"
+  ],
+  "text": "Blossom trees with red (Fiery Trumpet) or yellow (Sunny Trumpet) foliage, with leaves, saplings, leaf carpets and hedges for decoration."
+ },
+ {
+  "items": [
+   "quark:red_corundum",
+   "quark:red_corundum_cluster",
+   "quark:red_corundum_pane",
+   "quark:violet_corundum",
+   "quark:violet_corundum_cluster",
+   "quark:violet_corundum_pane",
+   "quark:white_corundum",
+   "quark:white_corundum_cluster",
+   "quark:white_corundum_pane",
+   "quark:yellow_corundum",
+   "quark:yellow_corundum_cluster",
+   "quark:yellow_corundum_pane"
+  ],
+  "text": "Corundum crystals found underground in large clusters. They slowly grow upward if placed deep underground and come as blocks, clusters and sheets that can redirect beacon beams."
+ },
+ {
+  "items": [
+   "quark:waxed_black_corundum",
+   "quark:waxed_blue_corundum",
+   "quark:waxed_green_corundum",
+   "quark:waxed_indigo_corundum",
+   "quark:waxed_orange_corundum",
+   "quark:waxed_red_corundum",
+   "quark:waxed_violet_corundum",
+   "quark:waxed_white_corundum",
+   "quark:waxed_yellow_corundum"
+  ],
+  "text": "Waxed corundum crystals. Waxing stops growth and particle emission. Crafted with honeycomb."
+ },
+ {
+  "items": [
+   "quark:red_crystal_lamp",
+   "quark:violet_crystal_lamp",
+   "quark:white_crystal_lamp",
+   "quark:yellow_crystal_lamp"
+  ],
+  "text": "Crystal lamps in many colours. Craft from dye, redstone, glowstone dust and an amethyst block. When on, they change the colour of a beacon beam."
+ },
+ {
+  "items": [
+   "quark:redstone_randomizer"
+  ],
+  "text": "A redstone component that randomly repeats an incoming signal to either its left or its right."
+ },
+ {
+  "items": [
+   "quark:root"
+  ],
+  "text": "A decorative root plant block. Breaking it gives the root item."
+ },
+ {
+  "items": [
+   "quark:root_item"
+  ],
+  "text": "The item form of a root, obtained by breaking roots."
+ },
+ {
+  "items": [
+   "quark:rope"
+  ],
+  "text": "Placed on a ceiling and climbable. Right-click onto another rope to extend it down, or pull it up while sneaking. Crafted from string."
+ },
+ {
+  "items": [
+   "quark:seed_pouch",
+   "quark:seed_pouch_items"
+  ],
+  "text": "Holds a stack of any one seed or sapling. Right-click to put them in or take them out; it picks up matching seeds while held and plants 3x3 areas on a block."
+ },
+ {
+  "items": [
+   "quark:shiba_spawn_egg"
+  ],
+  "text": "Spawns a Shiba, a tameable dog found in Quark biomes. Right-click a block to spawn it."
+ },
+ {
+  "items": [
+   "quark:stoneling_spawn_egg"
+  ],
+  "text": "Spawns a Stoneling, a small stone creature that lives underground. Right-click a block to spawn it."
+ },
+ {
+  "items": [
+   "quark:toretoise_spawn_egg"
+  ],
+  "text": "Spawns an Oretoise, a slow ore-covered tortoise found underground. Right-click a block to spawn it."
+ },
+ {
+  "items": [
+   "quark:wraith_spawn_egg"
+  ],
+  "text": "Spawns a Wraith, a ghostly mob found in Soul Sand Valleys. Right-click a block to spawn it."
+ },
+ {
+  "items": [
+   "quark:shiny_slime_in_a_bucket",
+   "quark:shiny_slime_in_a_bucket_excited",
+   "quark:slime_in_a_bucket",
+   "quark:slime_in_a_bucket_excited"
+  ],
+  "text": "Slime caught with a bucket on a tiny slime. It starts jumping in the bucket when you stand in a slime chunk."
+ },
+ {
+  "items": [
+   "quark:smithing_template_rune"
+  ],
+  "text": "Combine in a smithing table with an enchanted item to change the colour of its glint. Purely visual."
+ },
+ {
+  "items": [
+   "quark:soul_bead"
+  ],
+  "text": "Dropped by Wraiths in Soul Sand Valleys. When used, it flies toward the nearest Nether Fortress."
+ },
+ {
+  "items": [
+   "quark:stick_block"
+  ],
+  "text": "A block of nine sticks, crafted from sticks and usable as compact storage or fuel."
+ },
+ {
+  "items": [
+   "quark:sugar_cane_block"
+  ],
+  "text": "A bundle of nine sugar cane, crafted from sugar cane, usable as compact storage."
+ },
+ {
+  "items": [
+   "quark:stone_brick_lamp",
+   "quark:stone_lamp"
+  ],
+  "text": "Lamps made of stone or stone bricks that give off light, for lighting stone builds."
+ },
+ {
+  "items": [
+   "quark:sturdy_stone"
+  ],
+  "text": "Hard decorative stone crafted from nine cobblestone."
+ },
+ {
+  "items": [
+   "quark:tiny_potato"
+  ],
+  "text": "A decorative potato block that believes in you. Crafted with a potato."
+ },
+ {
+  "items": [
+   "quark:torch_arrow"
+  ],
+  "text": "An arrow that tries to place a torch where it lands. Crafted from a torch and an arrow."
+ },
+ {
+  "items": [
+   "quark:tropical_fish_bucket_betty",
+   "quark:tropical_fish_bucket_blockfish",
+   "quark:tropical_fish_bucket_brinely",
+   "quark:tropical_fish_bucket_clayfish",
+   "quark:tropical_fish_bucket_dasher",
+   "quark:tropical_fish_bucket_flopper",
+   "quark:tropical_fish_bucket_glitter",
+   "quark:tropical_fish_bucket_kob",
+   "quark:tropical_fish_bucket_snooper",
+   "quark:tropical_fish_bucket_spotty",
+   "quark:tropical_fish_bucket_stripey",
+   "quark:tropical_fish_bucket_sunstreak"
+  ],
+  "text": "Bucket of a specific named tropical fish variety. Place it in water to release the fish."
+ },
+ {
+  "items": [
+   "quark:trowel"
+  ],
+  "text": "Randomly places a block from your hotbar when used on a block. Repeating the same block across slots raises its odds. Crafted from iron ingots and a stick."
+ },
+ {
+  "items": [
+   "quark:vertical_acacia_planks",
+   "quark:vertical_ancient_planks",
+   "quark:vertical_azalea_planks",
+   "quark:vertical_bamboo_planks",
+   "quark:vertical_birch_planks",
+   "quark:vertical_blossom_planks",
+   "quark:vertical_cherry_planks",
+   "quark:vertical_crimson_planks",
+   "quark:vertical_dark_oak_planks",
+   "quark:vertical_jungle_planks",
+   "quark:vertical_mangrove_planks",
+   "quark:vertical_oak_planks",
+   "quark:vertical_spruce_planks",
+   "quark:vertical_warped_planks"
+  ],
+  "text": "Planks with a vertical grain in various wood types. Crafted from regular planks."
+ },
+ {
+  "items": [
+   "quark:spruce_bookshelf",
+   "quark:warped_bookshelf"
+  ],
+  "text": "Bookshelves made from spruce or warped planks. They provide enchanting power like regular bookshelves."
+ },
+ {
+  "items": [
+   "quark:spruce_ladder",
+   "quark:warped_ladder"
+  ],
+  "text": "Ladders in spruce or warped wood. Right-click onto another ladder to extend it downward."
+ },
+ {
+  "items": [
+   "quark:spruce_post",
+   "quark:stripped_acacia_post",
+   "quark:stripped_ancient_post",
+   "quark:stripped_azalea_post",
+   "quark:stripped_bamboo_post",
+   "quark:stripped_birch_post",
+   "quark:stripped_blossom_post",
+   "quark:stripped_cherry_post",
+   "quark:stripped_crimson_post",
+   "quark:stripped_dark_oak_post",
+   "quark:stripped_jungle_post",
+   "quark:stripped_mangrove_post",
+   "quark:stripped_oak_post",
+   "quark:stripped_spruce_post",
+   "quark:stripped_warped_post",
+   "quark:warped_post"
+  ],
+  "text": "Wooden posts that can be placed on any axis. Chains and lanterns connect to them. Stripped versions are made with an axe."
+ },
+ {
+  "items": [
+   "quark:stripped_ancient_log",
+   "quark:stripped_ancient_wood",
+   "quark:stripped_azalea_log",
+   "quark:stripped_azalea_wood",
+   "quark:stripped_blossom_log",
+   "quark:stripped_blossom_wood"
+  ],
+  "text": "Stripped logs and wood of the Ashen, Azalea and Trumpet trees, made by using an axe on the unstripped version."
+ },
+ {
+  "items": [
+   "quark:spruce_hedge",
+   "quark:spruce_leaf_carpet"
+  ],
+  "text": "Spruce leaf hedges and carpets for decoration. Crafted from spruce leaves."
+ },
+ {
+  "items": [
+   "quark:spruce_slab",
+   "quark:spruce_vertical_slab",
+   "quark:warped_vertical_slab"
+  ],
+  "text": "Wooden slabs in spruce and warped wood, with vertical variants that stack sideways."
+ },
+ {
+  "items": [
+   "quark:polished_andesite_vertical_slab",
+   "quark:polished_blackstone_brick_vertical_slab",
+   "quark:polished_blackstone_vertical_slab",
+   "quark:polished_deepslate_vertical_slab",
+   "quark:polished_diorite_vertical_slab",
+   "quark:polished_granite_vertical_slab",
+   "quark:prismarine_brick_vertical_slab",
+   "quark:prismarine_vertical_slab",
+   "quark:purpur_vertical_slab",
+   "quark:quartz_vertical_slab",
+   "quark:red_nether_brick_vertical_slab",
+   "quark:red_sandstone_vertical_slab",
+   "quark:sandstone_vertical_slab",
+   "quark:smooth_quartz_vertical_slab",
+   "quark:smooth_red_sandstone_vertical_slab",
+   "quark:smooth_sandstone_vertical_slab",
+   "quark:smooth_stone_vertical_slab",
+   "quark:stone_brick_vertical_slab",
+   "quark:stone_vertical_slab",
+   "quark:waxed_cut_copper_vertical_slab",
+   "quark:waxed_exposed_cut_copper_vertical_slab",
+   "quark:waxed_oxidized_cut_copper_vertical_slab",
+   "quark:waxed_weathered_cut_copper_vertical_slab",
+   "quark:weathered_cut_copper_vertical_slab"
+  ],
+  "text": "Vertical slabs for many vanilla blocks. They stand upright and can be placed on any side of a block. Crafted from slabs."
+ },
+ {
+  "items": [
+   "quark:polished_andesite_slab",
+   "quark:polished_diorite_slab",
+   "quark:polished_granite_slab",
+   "quark:prismarine_brick_slab",
+   "quark:prismarine_slab",
+   "quark:purpur_slab",
+   "quark:quartz_slab",
+   "quark:red_nether_brick_slab",
+   "quark:red_sandstone_slab",
+   "quark:sandstone_slab",
+   "quark:smooth_quartz_slab",
+   "quark:smooth_red_sandstone_slab",
+   "quark:smooth_sandstone_slab",
+   "quark:smooth_stone_slab",
+   "quark:stone_brick_slab",
+   "quark:stone_slab"
+  ],
+  "text": "Slabs of vanilla blocks added by Quark. Crafted from the matching block."
+ }
+]

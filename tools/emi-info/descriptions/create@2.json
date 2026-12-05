@@ -1,0 +1,1013 @@
+[
+ {
+  "items": [
+   "light_blue_postbox",
+   "light_gray_postbox",
+   "lime_postbox",
+   "magenta_postbox",
+   "orange_postbox",
+   "pink_postbox",
+   "purple_postbox",
+   "red_postbox",
+   "white_postbox",
+   "yellow_postbox"
+  ],
+  "text": "Dyeable Postbox for Create's Stock/Package logistics. Give it an address with a Package Frogport or Packager setup; packages addressed to it are delivered and stored here. Right-click with dye to recolour."
+ },
+ {
+  "items": [
+   "light_blue_seat",
+   "light_gray_seat",
+   "lime_seat",
+   "magenta_seat",
+   "orange_seat",
+   "pink_seat",
+   "purple_seat",
+   "red_seat",
+   "white_seat",
+   "yellow_seat"
+  ],
+  "text": "A seat that riders can sit on, including on moving contraptions and trains. Right-click to sit; use dye to recolour. Sneak-click to dismount or move onto it."
+ },
+ {
+  "items": [
+   "light_blue_table_cloth",
+   "light_gray_table_cloth",
+   "lime_table_cloth",
+   "magenta_table_cloth",
+   "orange_table_cloth",
+   "pink_table_cloth",
+   "purple_table_cloth",
+   "red_table_cloth",
+   "white_table_cloth",
+   "yellow_table_cloth"
+  ],
+  "text": "Decorative cloth that covers the top of a Display Table or Shop display area. Comes in many dye colours; also used to style Stock Keeper shop counters."
+ },
+ {
+  "items": [
+   "light_blue_toolbox",
+   "light_gray_toolbox",
+   "lime_toolbox",
+   "magenta_toolbox",
+   "orange_toolbox",
+   "pink_toolbox",
+   "purple_toolbox",
+   "red_toolbox",
+   "white_toolbox",
+   "yellow_toolbox"
+  ],
+  "text": "Portable storage that holds eight stacks of tools. Place it down and nearby players can use it; items inside are picked up by pressing the toolbox key. Dyeable in many colours."
+ },
+ {
+  "items": [
+   "light_blue_valve_handle",
+   "light_gray_valve_handle",
+   "lime_valve_handle",
+   "magenta_valve_handle",
+   "orange_valve_handle",
+   "pink_valve_handle",
+   "purple_valve_handle",
+   "red_valve_handle",
+   "white_valve_handle",
+   "yellow_valve_handle"
+  ],
+  "text": "A hand crank for Create that turns a connected shaft at a set speed in either direction. Right-click to turn; the rotation degree can be configured with the scroll value. Dyeable."
+ },
+ {
+  "items": [
+   "white_sail"
+  ],
+  "text": "A sail block for windmills. Attach to Sail Frames on a Windmill Bearing structure; more sails give more stress capacity."
+ },
+ {
+  "items": [
+   "sail_frame"
+  ],
+  "text": "Framework block used to build windmill sails. Attach it to a Windmill Bearing structure, or cover with wool or sail blocks to catch the wind."
+ },
+ {
+  "items": [
+   "windmill_bearing"
+  ],
+  "text": "Turns an attached structure of sails into a windmill that generates rotational force. More sail blocks mean more stress capacity. Right-click to assemble."
+ },
+ {
+  "items": [
+   "item_vault"
+  ],
+  "text": "A large storage multiblock. Place several adjacent to form a bigger vault with more slots, up to 3 wide and many tall. Works with hoppers, funnels and other item logistics."
+ },
+ {
+  "items": [
+   "jungle_window",
+   "mangrove_window",
+   "oak_window",
+   "spruce_window",
+   "warped_window"
+  ],
+  "text": "Decorative glass window blocks framed in wood. Connect to neighbours for a continuous look. Craft from glass and planks or logs."
+ },
+ {
+  "items": [
+   "jungle_window_pane",
+   "mangrove_window_pane",
+   "oak_window_pane",
+   "spruce_window_pane",
+   "warped_window_pane"
+  ],
+  "text": "Thin pane version of the wooden window blocks. Connects to adjacent panes and blocks like glass panes."
+ },
+ {
+  "items": [
+   "ornate_iron_window",
+   "weathered_iron_window"
+  ],
+  "text": "Decorative iron-framed windows. Ornate Iron Window uses iron sheets and glass, Weathered Iron Window a rusted look."
+ },
+ {
+  "items": [
+   "ornate_iron_window_pane",
+   "weathered_iron_window_pane"
+  ],
+  "text": "Pane versions of the Ornate and Weathered Iron Windows."
+ },
+ {
+  "items": [
+   "tiled_glass",
+   "vertical_framed_glass"
+  ],
+  "text": "Decorative Create glass blocks with a tiled or framed look. They connect to neighbouring glass for continuous panes."
+ },
+ {
+  "items": [
+   "tiled_glass_pane",
+   "vertical_framed_glass_pane"
+  ],
+  "text": "Pane versions of Tiled Glass and Vertical Framed Glass. They connect to adjacent panes."
+ },
+ {
+  "items": [
+   "large_cogwheel"
+  ],
+  "text": "A big cogwheel that connects to small Cogwheels at a 2:1 ratio, changing speed and torque. Also meshes with other large cogwheels placed side by side."
+ },
+ {
+  "items": [
+   "shaft"
+  ],
+  "text": "Basic rotation transmitter. Place in a line to carry rotational force over distance; connects to cogwheels, machines and gearboxes."
+ },
+ {
+  "items": [
+   "vertical_gearbox"
+  ],
+  "text": "Variant of the Gearbox that transmits rotation across all sides, including vertical orientation. Used to redirect or split rotational power."
+ },
+ {
+  "items": [
+   "large_water_wheel",
+   "water_wheel"
+  ],
+  "text": "Generates rotational force from flowing water. Place next to flowing water; the large one needs more space and gives more stress capacity. Can be built from different wood planks."
+ },
+ {
+  "items": [
+   "steam_engine"
+  ],
+  "text": "Converts steam from a Fluid Tank with a Boiler setup into rotational force. Attach it to a heated Fluid Tank and a shaft; one boiler can power multiple engines."
+ },
+ {
+  "items": [
+   "steam_whistle"
+  ],
+  "text": "Makes a loud whistle when powered by steam from a boiler; place it on a Fluid Tank. Pitch can be changed with a wrench."
+ },
+ {
+  "items": [
+   "mechanical_arm"
+  ],
+  "text": "A robotic arm that moves items between inventories and machines. Right-click the input and output blocks with the arm to link them. Needs rotation."
+ },
+ {
+  "items": [
+   "mechanical_bearing"
+  ],
+  "text": "Rotates an attached structure of blocks, creating a spinning contraption. Right-click to assemble; glue blocks together with Super Glue or Chassis blocks. Needs rotation."
+ },
+ {
+  "items": [
+   "mechanical_crafter"
+  ],
+  "text": "Crafts items in an automated grid. Place several linked together, set their arrows, and feed items in; the final crafter outputs the result. Needs rotation."
+ },
+ {
+  "items": [
+   "mechanical_drill"
+  ],
+  "text": "Breaks blocks in front when powered by rotation. Can be mounted on contraptions to mine as they move."
+ },
+ {
+  "items": [
+   "mechanical_harvester"
+  ],
+  "text": "Harvests mature crops when it moves as part of a contraption. Does not replant; pair with a Deployer holding seeds."
+ },
+ {
+  "items": [
+   "mechanical_mixer"
+  ],
+  "text": "Mixes ingredients with a Basin below for shapeless and heated recipes. Needs rotation; place above a Basin, optionally with a Blaze Burner for heat."
+ },
+ {
+  "items": [
+   "mechanical_piston",
+   "sticky_mechanical_piston"
+  ],
+  "text": "Moves an attached structure of blocks back and forth when powered by rotation. Needs Piston Extension Poles; the sticky version also pulls blocks back."
+ },
+ {
+  "items": [
+   "piston_extension_pole"
+  ],
+  "text": "Extends the reach of Mechanical Pistons, Pulleys and Bearings. Place behind the piston head; more poles mean greater extension."
+ },
+ {
+  "items": [
+   "mechanical_plough"
+  ],
+  "text": "Breaks plants, tills farmland and clears the ground when moved on a contraption. Harmless to entities."
+ },
+ {
+  "items": [
+   "mechanical_press"
+  ],
+  "text": "Presses items on a Depot or Basin below it into sheets and compacted forms. Needs rotation; place above a Depot, Basin or Belt."
+ },
+ {
+  "items": [
+   "mechanical_pump"
+  ],
+  "text": "Moves fluids through pipes when powered by rotation. Place in a pipe network; the arrow shows flow direction, reversible with a wrench."
+ },
+ {
+  "items": [
+   "mechanical_roller"
+  ],
+  "text": "Contraption tool that flattens ground and lays blocks to build roads or tracks. Place on a moving contraption; combined with filter and mode settings."
+ },
+ {
+  "items": [
+   "mechanical_saw"
+  ],
+  "text": "Cuts wood and logs automatically, and processes items placed in front. Needs rotation; can also be part of a contraption."
+ },
+ {
+  "items": [
+   "metal_bracket"
+  ],
+  "text": "A decorative iron bracket for shafts, cogwheels and pipes. Right-click on supported blocks to attach for a polished look."
+ },
+ {
+  "items": [
+   "wooden_bracket"
+  ],
+  "text": "A decorative wooden bracket for shafts, cogwheels and pipes. Right-click on supported blocks to attach."
+ },
+ {
+  "items": [
+   "metal_girder"
+  ],
+  "text": "A decorative iron girder. Connects to neighbouring girders vertically, and can be used with Metal Brackets or Girder strut."
+ },
+ {
+  "items": [
+   "millstone"
+  ],
+  "text": "Grinds items into other items, such as grain into flour. Needs rotation; insert items from the top and collect output from the bottom."
+ },
+ {
+  "items": [
+   "minecart_contraption"
+  ],
+  "text": "Carries a contraption on a minecart. Attach with a Cart Assembler on rails; use Minecart Couplings to join carts."
+ },
+ {
+  "items": [
+   "minecart_coupling"
+  ],
+  "text": "Links two minecarts together. Use on carts to connect them; Sneak to remove."
+ },
+ {
+  "items": [
+   "mysterious_cuckoo_clock"
+  ],
+  "text": "A decorative clock that chimes and opens its doors when it strikes noon or dusk, with a cuckoo or surprise inside. Found rarely in structures."
+ },
+ {
+  "items": [
+   "netherite_backtank",
+   "netherite_backtank_placeable"
+  ],
+  "text": "A chestplate that stores compressed air for breathing underwater and powering Create tools. Can be placed as a block. Fire-proof like netherite and stronger than the copper version."
+ },
+ {
+  "items": [
+   "netherite_diving_boots"
+  ],
+  "text": "Netherite diving boots that let you sink and walk along the bottom of water. Also grant fire resistance and more armour."
+ },
+ {
+  "items": [
+   "netherite_diving_helmet"
+  ],
+  "text": "Netherite diving helmet that provides underwater breathing when worn with a filled Backtank. Also grants fire resistance and more armour."
+ },
+ {
+  "items": [
+   "nixie_tube"
+  ],
+  "text": "A decorative display tube that shows redstone signal strength or text from a named Clipboard. Dye it to change the glow colour; rename with an Anvil."
+ },
+ {
+  "items": [
+   "nozzle"
+  ],
+  "text": "Attaches to the front of an Encased Fan to spread its air flow in a cone, letting it affect items and entities more widely."
+ },
+ {
+  "items": [
+   "package_filter"
+  ],
+  "text": "Package filter used to select which packages a Package Frogport or Packager accepts."
+ },
+ {
+  "items": [
+   "package_frogport"
+  ],
+  "text": "Sends and receives packages over the Chain Conveyor network. Set an address and use frog tongue to deliver packages."
+ },
+ {
+  "items": [
+   "package_transforms"
+  ],
+  "text": "Internal placeholder item for package rendering; not normally obtainable or used."
+ },
+ {
+  "items": [
+   "packager"
+  ],
+  "text": "Packs items from adjacent inventories into packages and unpacks them. Set an address with a clipboard or Wrench."
+ },
+ {
+  "items": [
+   "repackager"
+  ],
+  "text": "Merges packages with the same address and repacks items into bigger packages. Place next to inventories and packagers."
+ },
+ {
+  "items": [
+   "peculiar_bell"
+  ],
+  "text": "Decorative bell. When placed on soul fire, it turns into a haunted bell that can reveal creatures."
+ },
+ {
+  "items": [
+   "placard"
+  ],
+  "text": "Wall-mounted display that holds one item. Right-click with an item to place it; powers redstone when you use matching items."
+ },
+ {
+  "items": [
+   "polished_rose_quartz",
+   "rose_quartz",
+   "rose_quartz_block",
+   "rose_quartz_lamp",
+   "rose_quartz_tiles",
+   "small_rose_quartz_tiles"
+  ],
+  "text": "Rose Quartz is made from Polished Rose Quartz and sand paper-like processing. Blocks, tiles and lamp are building materials; the lamp emits light and powers redstone when hit."
+ },
+ {
+  "items": [
+   "portable_fluid_interface"
+  ],
+  "text": "Allows fluids to be moved in or out of contraptions. Place on a moving structure and connect to another interface."
+ },
+ {
+  "items": [
+   "portable_storage_interface"
+  ],
+  "text": "Allows items to be moved in or out of contraptions. Place on a moving structure and connect to another interface."
+ },
+ {
+  "items": [
+   "potato_cannon"
+  ],
+  "text": "Fires potatoes and other items at enemies. Right-click to shoot; can fire a variety of items using Create's ammunition."
+ },
+ {
+  "items": [
+   "powdered_obsidian"
+  ],
+  "text": "Ground obsidian dust made by milling obsidian. Used as an ingredient, such as in Sturdy Sheets."
+ },
+ {
+  "items": [
+   "powered_latch",
+   "powered_toggle_latch"
+  ],
+  "text": "Redstone components that hold a signal. The latch turns on and stays on until reset; the toggle latch flips on each pulse."
+ },
+ {
+  "items": [
+   "precision_mechanism"
+  ],
+  "text": "A crafting intermediate made through Sequenced Assembly. Required for advanced Create machines."
+ },
+ {
+  "items": [
+   "propeller"
+  ],
+  "text": "A crafting component made from iron sheets and andesite alloy. Used to make Encased Fans."
+ },
+ {
+  "items": [
+   "pulp"
+  ],
+  "text": "Pulp made by processing sugar cane or wood; pressed into paper in the Create paper recipe."
+ },
+ {
+  "items": [
+   "pulse_extender",
+   "pulse_repeater",
+   "pulse_timer"
+  ],
+  "text": "Redstone components for timing. Pulse Extender lengthens a signal, Repeater shortens it, and Timer sends pulses at set intervals."
+ },
+ {
+  "items": [
+   "linear_chassis",
+   "radial_chassis",
+   "secondary_linear_chassis"
+  ],
+  "text": "Chassis blocks used to glue together structures on moving contraptions. Right-click with Super Glue or slime to extend; attached blocks move with the chassis."
+ },
+ {
+  "items": [
+   "railway_casing",
+   "refined_radiance_casing",
+   "shadow_steel_casing"
+  ],
+  "text": "Casing blocks used in Create machines. Craft by applying the material to wood or stone."
+ },
+ {
+  "items": [
+   "rare_creeper_package",
+   "rare_darcy_package",
+   "rare_evan_package",
+   "rare_jinx_package",
+   "rare_kryppers_package",
+   "rare_simi_package",
+   "rare_starlotte_package",
+   "rare_thunder_package",
+   "rare_up_package",
+   "rare_vector_package"
+  ],
+  "text": "A rare, decorative package named after a Create contributor. Found as a surprise in packages; open it with right-click."
+ },
+ {
+  "items": [
+   "raw_zinc"
+  ],
+  "text": "Raw zinc dropped by mining Zinc Ore. Smelt or blast into a Zinc Ingot."
+ },
+ {
+  "items": [
+   "raw_zinc_block"
+  ],
+  "text": "A compact storage block of nine Raw Zinc."
+ },
+ {
+  "items": [
+   "zinc_ingot",
+   "zinc_nugget",
+   "zinc_block",
+   "zinc_ore"
+  ],
+  "text": "Zinc is an ore used for Brass and other Create crafting. Zinc Ore is found underground; smelt for ingots."
+ },
+ {
+  "items": [
+   "red_sand_paper",
+   "sand_paper"
+  ],
+  "text": "A tool for polishing items such as Rose Quartz and obsidian, and for cleaning. Right-click an item to polish it; it takes durability."
+ },
+ {
+  "items": [
+   "redstone_contact"
+  ],
+  "text": "Detects adjacent contact; emits a redstone signal when facing another contact, and works on contraptions."
+ },
+ {
+  "items": [
+   "redstone_link"
+  ],
+  "text": "A wireless redstone transmitter or receiver. Right-click with items in the slots to set the frequency; works across distance."
+ },
+ {
+  "items": [
+   "redstone_requester"
+  ],
+  "text": "Requests items on demand when powered with a Stock Link network. Set the address and config with a Clipboard."
+ },
+ {
+  "items": [
+   "refined_radiance"
+  ],
+  "text": "A glowing material created by throwing Chromatic Compound into a Beacon-lit Light Bulb. Used for Refined Radiance Casing and Refined Radiance items."
+ },
+ {
+  "items": [
+   "shadow_steel"
+  ],
+  "text": "A dark, powerful alloy created by throwing Chromatic Compound into the Void. Used for Shadow Steel Casing and items."
+ },
+ {
+  "items": [
+   "rope_pulley"
+  ],
+  "text": "Lowers and raises blocks on a rope. Needs rotation. Right-click to assemble; also lowers items and structures."
+ },
+ {
+  "items": [
+   "rotation_speed_controller"
+  ],
+  "text": "Sets rotation speed. Place on a shaft; the value can be set using scroll. Used between gearboxes and machines."
+ },
+ {
+  "items": [
+   "sequenced_gearshift"
+  ],
+  "text": "A programmable gearshift that runs a list of instructions. Right-click to set rotation steps and directions."
+ },
+ {
+  "items": [
+   "schedule"
+  ],
+  "text": "Defines train routes. Hold a Train Station and edit stops; right-click a train to assign it."
+ },
+ {
+  "items": [
+   "schematic"
+  ],
+  "text": "Stores a saved building blueprint. Use with the Schematic Table and Schematicannon or place it as a ghost preview."
+ },
+ {
+  "items": [
+   "schematic_and_quill"
+  ],
+  "text": "Used to capture a structure into a Schematic. Select two corners with right-click, then confirm."
+ },
+ {
+  "items": [
+   "schematic_table"
+  ],
+  "text": "Loads and uploads schematics from files. Place an empty Schematic and select a file."
+ },
+ {
+  "items": [
+   "schematicannon"
+  ],
+  "text": "Builds a saved schematic by firing blocks at the area. Needs gunpowder and the blocks in its inventory."
+ },
+ {
+  "items": [
+   "shopping_list"
+  ],
+  "text": "A shopping list created for Stock Keepers and Requesters; shows items needed. Use it with Stock Tickers."
+ },
+ {
+  "items": [
+   "smart_chute"
+  ],
+  "text": "A chute that can filter items. Place with a filter in the slot and use redstone to stop; moves items downward."
+ },
+ {
+  "items": [
+   "smart_fluid_pipe"
+  ],
+  "text": "A fluid pipe with a filter that only lets a chosen fluid through. Place a filter on it to select fluid."
+ },
+ {
+  "items": [
+   "speedometer"
+  ],
+  "text": "Displays the rotation speed of the connected block. Reads RPM on shafts."
+ },
+ {
+  "items": [
+   "stressometer"
+  ],
+  "text": "Displays stress usage of a connected network. Shows how much capacity is used."
+ },
+ {
+  "items": [
+   "spout"
+  ],
+  "text": "Fills items and fluid containers with fluids from a tank. Place above a Depot or Basin; needs fluid input."
+ },
+ {
+  "items": [
+   "sticker"
+  ],
+  "text": "A block that glues together structures on contraptions. Place facing another block to stick it."
+ },
+ {
+  "items": [
+   "stock_link"
+  ],
+  "text": "Links an inventory to the stock network so it can be seen by Stock Tickers. Place on a container and connect with a Stock Ticker."
+ },
+ {
+  "items": [
+   "stock_ticker"
+  ],
+  "text": "Shows items in the connected network and lets you request them. Right-click to open the screen and order items."
+ },
+ {
+  "items": [
+   "stockpile_switch"
+  ],
+  "text": "Emits redstone based on how full an adjacent inventory is. Set thresholds in its panel."
+ },
+ {
+  "items": [
+   "sturdy_sheet",
+   "unprocessed_obsidian_sheet"
+  ],
+  "text": "Intermediate used in crafting. Unprocessed Obsidian Sheet is pressed into a Sturdy Sheet."
+ },
+ {
+  "items": [
+   "super_glue"
+  ],
+  "text": "Glues blocks together so they move as one on contraptions. Use on two blocks; it takes durability."
+ },
+ {
+  "items": [
+   "sweet_roll"
+  ],
+  "text": "A sweet food baked from dough. Eat it directly."
+ },
+ {
+  "items": [
+   "wheat_flour"
+  ],
+  "text": "Flour made by grinding wheat in a Millstone. Used for dough and baking."
+ },
+ {
+  "items": [
+   "whisk"
+  ],
+  "text": "A kitchen utensil ingredient used in Create's food-related crafting and the Mechanical Mixer."
+ },
+ {
+  "items": [
+   "track"
+  ],
+  "text": "Railway track for Create trains. Place on the ground to build routes; connect curves with Track."
+ },
+ {
+  "items": [
+   "track_observer"
+  ],
+  "text": "Detects trains passing on a track. Emits a redstone signal when one passes."
+ },
+ {
+  "items": [
+   "track_signal"
+  ],
+  "text": "Signal block for train tracks. Prevents trains from colliding by dividing the track into sections."
+ },
+ {
+  "items": [
+   "track_station"
+  ],
+  "text": "Station block for trains. Assign a name to define stops on schedules."
+ },
+ {
+  "items": [
+   "train_door",
+   "train_trapdoor"
+  ],
+  "text": "Doors and trapdoors designed for trains. They open smoothly and are sealed when train moves."
+ },
+ {
+  "items": [
+   "transmitter"
+  ],
+  "text": "A radio-style transmitter used with the Redstone Link network and trains."
+ },
+ {
+  "items": [
+   "linked_controller"
+  ],
+  "text": "A handheld remote control. Right-click to bind frequencies; use to trigger Redstone Links wirelessly."
+ },
+ {
+  "items": [
+   "tree_fertilizer"
+  ],
+  "text": "A fertilizer that grows saplings into trees, including 2x2 saplings, even where bone meal can't. Right-click a sapling."
+ },
+ {
+  "items": [
+   "turntable"
+  ],
+  "text": "Rotates entities and players placed on it when powered by rotation. Spins you around; speed follows the rotation speed."
+ },
+ {
+  "items": [
+   "wand_of_symmetry"
+  ],
+  "text": "Mirrors block placement across a plane. Place it down, then place blocks to duplicate them."
+ },
+ {
+  "items": [
+   "weathered_iron_block"
+  ],
+  "text": "A block of rusted iron used for building. Made from iron blocks."
+ },
+ {
+  "items": [
+   "weighted_ejector"
+  ],
+  "text": "Launches items and entities at set distance when stepped on. Set range with scroll; needs rotation."
+ },
+ {
+  "items": [
+   "wrench"
+  ],
+  "text": "Rotates and picks up Create blocks. Right-click to rotate; sneak and click to pick up and dismantle."
+ },
+ {
+  "items": [
+   "layered_andesite",
+   "layered_asurine",
+   "layered_calcite",
+   "layered_crimsite",
+   "layered_deepslate",
+   "layered_diorite",
+   "layered_dripstone",
+   "layered_granite",
+   "layered_limestone",
+   "layered_ochrum",
+   "layered_scorchia",
+   "layered_scoria",
+   "layered_tuff",
+   "layered_veridium"
+  ],
+  "text": "Decorative layered stone blocks with horizontal strata. Made by cutting the base stone with a Stonecutter."
+ },
+ {
+  "items": [
+   "polished_cut_andesite",
+   "polished_cut_asurine",
+   "polished_cut_calcite",
+   "polished_cut_crimsite",
+   "polished_cut_deepslate",
+   "polished_cut_diorite",
+   "polished_cut_dripstone",
+   "polished_cut_granite",
+   "polished_cut_limestone",
+   "polished_cut_ochrum",
+   "polished_cut_scorchia",
+   "polished_cut_scoria",
+   "polished_cut_tuff",
+   "polished_cut_veridium"
+  ],
+  "text": "Polished cut stone building blocks. Made by crafting cut stone or via Stonecutter; the family includes slabs, stairs and walls."
+ },
+ {
+  "items": [
+   "polished_cut_andesite_slab",
+   "polished_cut_asurine_slab",
+   "polished_cut_calcite_slab",
+   "polished_cut_crimsite_slab",
+   "polished_cut_deepslate_slab",
+   "polished_cut_diorite_slab",
+   "polished_cut_dripstone_slab",
+   "polished_cut_granite_slab",
+   "polished_cut_limestone_slab",
+   "polished_cut_ochrum_slab",
+   "polished_cut_scorchia_slab",
+   "polished_cut_scoria_slab",
+   "polished_cut_tuff_slab",
+   "polished_cut_veridium_slab"
+  ],
+  "text": "Slabs of polished cut stone for compact building."
+ },
+ {
+  "items": [
+   "polished_cut_andesite_stairs",
+   "polished_cut_asurine_stairs",
+   "polished_cut_calcite_stairs",
+   "polished_cut_crimsite_stairs",
+   "polished_cut_deepslate_stairs",
+   "polished_cut_diorite_stairs",
+   "polished_cut_dripstone_stairs",
+   "polished_cut_granite_stairs",
+   "polished_cut_limestone_stairs",
+   "polished_cut_ochrum_stairs",
+   "polished_cut_scorchia_stairs",
+   "polished_cut_scoria_stairs",
+   "polished_cut_tuff_stairs",
+   "polished_cut_veridium_stairs"
+  ],
+  "text": "Stairs of polished cut stone for steps and roofs."
+ },
+ {
+  "items": [
+   "polished_cut_andesite_wall",
+   "polished_cut_asurine_wall",
+   "polished_cut_calcite_wall",
+   "polished_cut_crimsite_wall",
+   "polished_cut_deepslate_wall",
+   "polished_cut_diorite_wall",
+   "polished_cut_dripstone_wall",
+   "polished_cut_granite_wall",
+   "polished_cut_limestone_wall",
+   "polished_cut_ochrum_wall",
+   "polished_cut_scorchia_wall",
+   "polished_cut_scoria_wall",
+   "polished_cut_tuff_wall",
+   "polished_cut_veridium_wall"
+  ],
+  "text": "Walls of polished cut stone."
+ },
+ {
+  "items": [
+   "small_andesite_bricks",
+   "small_asurine_bricks",
+   "small_calcite_bricks",
+   "small_crimsite_bricks",
+   "small_deepslate_bricks",
+   "small_diorite_bricks",
+   "small_dripstone_bricks",
+   "small_granite_bricks",
+   "small_limestone_bricks",
+   "small_ochrum_bricks",
+   "small_scorchia_bricks",
+   "small_scoria_bricks",
+   "small_tuff_bricks",
+   "small_veridium_bricks"
+  ],
+  "text": "Small bricks of Create stone."
+ },
+ {
+  "items": [
+   "small_andesite_brick_slab",
+   "small_asurine_brick_slab",
+   "small_calcite_brick_slab",
+   "small_crimsite_brick_slab",
+   "small_deepslate_brick_slab",
+   "small_diorite_brick_slab",
+   "small_dripstone_brick_slab",
+   "small_granite_brick_slab",
+   "small_limestone_brick_slab",
+   "small_ochrum_brick_slab",
+   "small_scorchia_brick_slab",
+   "small_scoria_brick_slab",
+   "small_tuff_brick_slab",
+   "small_veridium_brick_slab"
+  ],
+  "text": "Slabs of small brick for building."
+ },
+ {
+  "items": [
+   "small_andesite_brick_stairs",
+   "small_asurine_brick_stairs",
+   "small_calcite_brick_stairs",
+   "small_crimsite_brick_stairs",
+   "small_deepslate_brick_stairs",
+   "small_diorite_brick_stairs",
+   "small_dripstone_brick_stairs",
+   "small_granite_brick_stairs",
+   "small_limestone_brick_stairs",
+   "small_ochrum_brick_stairs",
+   "small_scorchia_brick_stairs",
+   "small_scoria_brick_stairs",
+   "small_tuff_brick_stairs",
+   "small_veridium_brick_stairs"
+  ],
+  "text": "Stairs of small brick for building."
+ },
+ {
+  "items": [
+   "small_andesite_brick_wall",
+   "small_asurine_brick_wall",
+   "small_calcite_brick_wall",
+   "small_crimsite_brick_wall",
+   "small_deepslate_brick_wall",
+   "small_diorite_brick_wall",
+   "small_dripstone_brick_wall",
+   "small_granite_brick_wall",
+   "small_limestone_brick_wall",
+   "small_ochrum_brick_wall",
+   "small_scorchia_brick_wall",
+   "small_scoria_brick_wall",
+   "small_tuff_brick_wall",
+   "small_veridium_brick_wall"
+  ],
+  "text": "Walls of small brick."
+ },
+ {
+  "items": [
+   "limestone",
+   "ochrum",
+   "scorchia",
+   "scoria",
+   "veridium"
+  ],
+  "text": "Decorative Create stone found naturally in the world. Can be crafted into a wide set of polished, brick and pillar variants."
+ },
+ {
+  "items": [
+   "limestone_pillar",
+   "ochrum_pillar",
+   "scorchia_pillar",
+   "scoria_pillar",
+   "tuff_pillar",
+   "veridium_pillar"
+  ],
+  "text": "Decorative stone pillar."
+ },
+ {
+  "items": [
+   "oxidized_copper_shingles",
+   "waxed_copper_shingles",
+   "waxed_exposed_copper_shingles",
+   "waxed_oxidized_copper_shingles",
+   "waxed_weathered_copper_shingles",
+   "weathered_copper_shingles"
+  ],
+  "text": "Copper shingles in various weathering stages. Ages naturally like copper; wax to preserve."
+ },
+ {
+  "items": [
+   "oxidized_copper_shingle_slab",
+   "waxed_copper_shingle_slab",
+   "waxed_exposed_copper_shingle_slab",
+   "waxed_oxidized_copper_shingle_slab",
+   "waxed_weathered_copper_shingle_slab",
+   "weathered_copper_shingle_slab"
+  ],
+  "text": "Slabs of copper shingles."
+ },
+ {
+  "items": [
+   "oxidized_copper_shingle_stairs",
+   "waxed_copper_shingle_stairs",
+   "waxed_exposed_copper_shingle_stairs",
+   "waxed_oxidized_copper_shingle_stairs",
+   "waxed_weathered_copper_shingle_stairs",
+   "weathered_copper_shingle_stairs"
+  ],
+  "text": "Stairs of copper shingles."
+ },
+ {
+  "items": [
+   "oxidized_copper_tiles",
+   "waxed_copper_tiles",
+   "waxed_exposed_copper_tiles",
+   "waxed_oxidized_copper_tiles",
+   "waxed_weathered_copper_tiles",
+   "weathered_copper_tiles"
+  ],
+  "text": "Copper tiles in weathering stages."
+ },
+ {
+  "items": [
+   "oxidized_copper_tile_slab",
+   "waxed_copper_tile_slab",
+   "waxed_exposed_copper_tile_slab",
+   "waxed_oxidized_copper_tile_slab",
+   "waxed_weathered_copper_tile_slab",
+   "weathered_copper_tile_slab"
+  ],
+  "text": "Slabs of copper tiles."
+ },
+ {
+  "items": [
+   "oxidized_copper_tile_stairs",
+   "waxed_copper_tile_stairs",
+   "waxed_exposed_copper_tile_stairs",
+   "waxed_oxidized_copper_tile_stairs",
+   "waxed_weathered_copper_tile_stairs",
+   "weathered_copper_tile_stairs"
+  ],
+  "text": "Stairs of copper tiles."
+ }
+]

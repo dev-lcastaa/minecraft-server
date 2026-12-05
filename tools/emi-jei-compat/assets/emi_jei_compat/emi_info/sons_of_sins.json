@@ -1,0 +1,268 @@
+[
+ {
+  "items": [
+   "sons_of_sins:betrayed_guzzler_spawn_egg",
+   "sons_of_sins:blud_spawn_egg",
+   "sons_of_sins:butcher_spawn_egg",
+   "sons_of_sins:curse_spawn_egg",
+   "sons_of_sins:devourer_spawn_egg",
+   "sons_of_sins:ditched_spawn_egg",
+   "sons_of_sins:ether_ghost_spawn_egg",
+   "sons_of_sins:grub_spawn_egg",
+   "sons_of_sins:gulber_spawn_egg",
+   "sons_of_sins:guzzler_spawn_egg",
+   "sons_of_sins:kelvin_spawn_egg",
+   "sons_of_sins:nibbler_spawn_egg",
+   "sons_of_sins:prowler_spawn_egg",
+   "sons_of_sins:walking_bed_spawn_egg",
+   "sons_of_sins:wistiver_spawn_egg"
+  ],
+  "text": "Spawn eggs for the creatures added by Sons of Sins. Use on a block to spawn the matching mob; mostly for creative mode and testing."
+ },
+ {
+  "items": [
+   "sons_of_sins:blazing_heart",
+   "sons_of_sins:ice_heart",
+   "sons_of_sins:spider_heart",
+   "sons_of_sins:heart"
+  ],
+  "text": "Organ drops from mobs in Sons of Sins (hearts of blazes, ice mobs, spiders and others). Used as crafting ingredients, and can be compacted into storage blocks of hearts."
+ },
+ {
+  "items": [
+   "sons_of_sins:block_of_blazing_hearts",
+   "sons_of_sins:block_of_hearts",
+   "sons_of_sins:block_of_ice_heart",
+   "sons_of_sins:block_of_spider_heart"
+  ],
+  "text": "Storage blocks made by compacting nine matching hearts. Decorative and can be broken back down into the hearts."
+ },
+ {
+  "items": [
+   "sons_of_sins:creeper_ribs",
+   "sons_of_sins:charged_creeper_ribs",
+   "sons_of_sins:ribs"
+  ],
+  "text": "Rib bones harvested from creepers (charged ones come from charged creepers) and other mobs. Used as crafting materials in Sons of Sins recipes."
+ },
+ {
+  "items": [
+   "sons_of_sins:block_of_creeper_ribs",
+   "sons_of_sins:block_of_ribs"
+  ],
+  "text": "Storage blocks made from nine matching ribs. Decorative and can be crafted back into ribs."
+ },
+ {
+  "items": [
+   "sons_of_sins:enderman_muscle",
+   "sons_of_sins:ravager_muscle",
+   "sons_of_sins:strider_muscle",
+   "sons_of_sins:muscle"
+  ],
+  "text": "Muscle drops from mobs such as endermen, ravagers and striders. Used as crafting ingredients and can be compacted into blocks."
+ },
+ {
+  "items": [
+   "sons_of_sins:block_of_enderman_muscles",
+   "sons_of_sins:block_of_ravager_muscle",
+   "sons_of_sins:block_of_strider_muscle",
+   "sons_of_sins:block_of_muscles"
+  ],
+  "text": "Storage blocks made from nine matching muscles. Decorative and can be crafted back into muscles."
+ },
+ {
+  "items": [
+   "sons_of_sins:golem_cuirass"
+  ],
+  "text": "A cuirass dropped from golems, used as a crafting material in Sons of Sins recipes."
+ },
+ {
+  "items": [
+   "sons_of_sins:block_of_golem_cuirass"
+  ],
+  "text": "Storage block crafted from golem cuirasses. Decorative and can be crafted back into cuirasses."
+ },
+ {
+  "items": [
+   "sons_of_sins:slime_rear"
+  ],
+  "text": "A gooey drop from slimes, used as a crafting ingredient."
+ },
+ {
+  "items": [
+   "sons_of_sins:block_of_slime_rear"
+  ],
+  "text": "Storage block crafted from slime rears. Can be crafted back into the items."
+ },
+ {
+  "items": [
+   "sons_of_sins:blood_ball",
+   "sons_of_sins:bottle_of_blood",
+   "sons_of_sins:blood_bucket",
+   "sons_of_sins:blood_pr"
+  ],
+  "text": "Blood items from the Sons of Sins flesh and blood theme: collected blood in ball, bottle and bucket form, used in crafting."
+ },
+ {
+  "items": [
+   "sons_of_sins:bloody_bone"
+  ],
+  "text": "A blood-stained bone dropped by mobs, used as a crafting material."
+ },
+ {
+  "items": [
+   "sons_of_sins:butcher_cleaver"
+  ],
+  "text": "A heavy cleaver weapon associated with the Butcher boss, dropped by it or crafted from its drops."
+ },
+ {
+  "items": [
+   "sons_of_sins:crystallized_ether",
+   "sons_of_sins:ether_ashes"
+  ],
+  "text": "Materials of the Ether theme: crystallized ether and ether ashes. Used to craft Ether tools, lanterns and engines."
+ },
+ {
+  "items": [
+   "sons_of_sins:ether_engine"
+  ],
+  "text": "A crafted device powered by ether, used as a component in Sons of Sins recipes."
+ },
+ {
+  "items": [
+   "sons_of_sins:ether_lantern"
+  ],
+  "text": "A decorative lantern that glows with ether light."
+ },
+ {
+  "items": [
+   "sons_of_sins:ether_sword"
+  ],
+  "text": "A sword infused with ether, crafted from ether materials."
+ },
+ {
+  "items": [
+   "sons_of_sins:cursed_head"
+  ],
+  "text": "A cursed head dropped by certain Sons of Sins mobs. Used as a crafting ingredient for cursed items."
+ },
+ {
+  "items": [
+   "sons_of_sins:flesh_axe",
+   "sons_of_sins:flesh_axe_0",
+   "sons_of_sins:flesh_hoe",
+   "sons_of_sins:flesh_hoe_0",
+   "sons_of_sins:flesh_pickaxe",
+   "sons_of_sins:flesh_pickaxe_0",
+   "sons_of_sins:flesh_shovel",
+   "sons_of_sins:flesh_shovel_0",
+   "sons_of_sins:flesh_sword",
+   "sons_of_sins:flesh_sword_0"
+  ],
+  "text": "Flesh tool set made from flesh materials: axe, hoe, pickaxe, shovel and sword. The numbered entries are internal model variants of the same tools."
+ },
+ {
+  "items": [
+   "sons_of_sins:flesh_block",
+   "sons_of_sins:flesh_carcass",
+   "sons_of_sins:flesh_of_demise"
+  ],
+  "text": "Fleshy materials of Sons of Sins: a block of flesh, flesh carcasses and flesh of demise. Used as crafting ingredients and for building."
+ },
+ {
+  "items": [
+   "sons_of_sins:hand_of_riot",
+   "sons_of_sins:touch_of_greed",
+   "sons_of_sins:puppet_of_strife",
+   "sons_of_sins:sickle_of_struggle",
+   "sons_of_sins:iron_and_ether"
+  ],
+  "text": "Special sin-themed weapons and relics of Sons of Sins, each with its own unique ability. Obtained from the mod's bosses or crafted from their drops."
+ },
+ {
+  "items": [
+   "sons_of_sins:nibbler_bucket",
+   "sons_of_sins:nibbler_lava_bucket"
+  ],
+  "text": "A bucket containing a captured Nibbler (the lava version holds a lava Nibbler). Right-click to release it."
+ },
+ {
+  "items": [
+   "sons_of_sins:osseous_axe",
+   "sons_of_sins:osseous_hoe",
+   "sons_of_sins:osseous_pickaxe",
+   "sons_of_sins:osseous_shovel",
+   "sons_of_sins:osseous_sword"
+  ],
+  "text": "Bone-themed tool set: axe, hoe, pickaxe, shovel and sword, crafted from osseous materials."
+ },
+ {
+  "items": [
+   "sons_of_sins:sinful_axe",
+   "sons_of_sins:sinful_hoe",
+   "sons_of_sins:sinful_pickaxe",
+   "sons_of_sins:sinful_shovel",
+   "sons_of_sins:sinful_sword"
+  ],
+  "text": "Sinful tool set: axe, hoe, pickaxe, shovel and sword, crafted from materials dropped by the mod's mobs."
+ },
+ {
+  "items": [
+   "sons_of_sins:remnant_boots",
+   "sons_of_sins:remnant_chestplate",
+   "sons_of_sins:remnant_helmet",
+   "sons_of_sins:remnant_leggings"
+  ],
+  "text": "Remnant armor set, crafted from materials of the Sons of Sins bosses."
+ },
+ {
+  "items": [
+   "sons_of_sins:shape_shifting_tool",
+   "sons_of_sins:shape_shifting_tool_0",
+   "sons_of_sins:shape_shifting_tool_1",
+   "sons_of_sins:shape_shifting_tool_2"
+  ],
+  "text": "A tool that can change between several forms (such as axe, pickaxe and shovel). The numbered entries are its model variants."
+ },
+ {
+  "items": [
+   "sons_of_sins:sins_music_disc"
+  ],
+  "text": "A music disc added by Sons of Sins. Play it in a jukebox."
+ },
+ {
+  "items": [
+   "sons_of_sins:soul_steel"
+  ],
+  "text": "Soul steel, a metal alloy used to craft Soul Steel building blocks and gear."
+ },
+ {
+  "items": [
+   "sons_of_sins:soul_steel_block",
+   "sons_of_sins:soul_steel_tiles",
+   "sons_of_sins:soul_steel_slab",
+   "sons_of_sins:soul_steel_stairs",
+   "sons_of_sins:soul_steel_chain",
+   "sons_of_sins:soul_steel_door",
+   "sons_of_sins:soul_steel_trapdoor"
+  ],
+  "text": "Soul steel building blocks: block, tiles, slab, stairs, chain, door and trapdoor, crafted from soul steel."
+ },
+ {
+  "items": [
+   "sons_of_sins:urn",
+   "sons_of_sins:urn_0",
+   "sons_of_sins:urn_block"
+  ],
+  "text": "An urn that can be placed as a block and used to hold items. The other entry is an item model variant."
+ },
+ {
+  "items": [
+   "sons_of_sins:wistivers_jaws",
+   "sons_of_sins:wistivers_jaws_0",
+   "sons_of_sins:wistivers_jaws_1",
+   "sons_of_sins:wistivers_jaws_2"
+  ],
+  "text": "A weapon made from the jaws of a Wistiver. The numbered entries are model variants of the same item."
+ }
+]

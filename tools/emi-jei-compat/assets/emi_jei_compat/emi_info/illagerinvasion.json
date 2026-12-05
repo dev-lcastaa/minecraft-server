@@ -1,0 +1,81 @@
+[
+ {
+  "items": [
+   "illagerinvasion:alchemist_spawn_egg",
+   "illagerinvasion:archivist_spawn_egg",
+   "illagerinvasion:basher_spawn_egg",
+   "illagerinvasion:firecaller_spawn_egg",
+   "illagerinvasion:illusioner_spawn_egg",
+   "illagerinvasion:inquisitor_spawn_egg",
+   "illagerinvasion:invoker_spawn_egg",
+   "illagerinvasion:marauder_spawn_egg",
+   "illagerinvasion:necromancer_spawn_egg",
+   "illagerinvasion:provoker_spawn_egg",
+   "illagerinvasion:sorcerer_spawn_egg",
+   "illagerinvasion:surrendered_spawn_egg"
+  ],
+  "text": "Spawn eggs for Illager Invasion mobs, including the new illager types. Use on the ground to spawn one."
+ },
+ {
+  "items": [
+   "illagerinvasion:hallowed_gem"
+  ],
+  "text": "A gem dropped by the Inquisitor, used to craft magical items."
+ },
+ {
+  "items": [
+   "illagerinvasion:horn_of_sight",
+   "illagerinvasion:tooting_horn_of_sight"
+  ],
+  "text": "A horn that, when used, makes nearby raiders glow so they can be seen through walls. The tooting entry is the in-use variant."
+ },
+ {
+  "items": [
+   "illagerinvasion:illusionary_dust"
+  ],
+  "text": "Dust dropped by illusioners, used for crafting and brewing."
+ },
+ {
+  "items": [
+   "illagerinvasion:unusual_dust"
+  ],
+  "text": "Dust dropped by invokers and similar illagers, used in the Imbuing Table."
+ },
+ {
+  "items": [
+   "illagerinvasion:imbuing_table"
+  ],
+  "text": "A table used to imbue items with special enchantment-like effects, using materials such as primal essence and dusts."
+ },
+ {
+  "items": [
+   "illagerinvasion:lost_candle"
+  ],
+  "text": "A candle dropped by the Illager Surrendered, used for crafting."
+ },
+ {
+  "items": [
+   "illagerinvasion:magical_fire_charge"
+  ],
+  "text": "A magical fire charge dropped by firecallers, used as a crafting and fuel item."
+ },
+ {
+  "items": [
+   "illagerinvasion:platinum_chunk",
+   "illagerinvasion:platinum_sheet"
+  ],
+  "text": "Platinum raw material and refined sheet. Platinum chunks are smelted into sheets, used to craft platinum tools."
+ },
+ {
+  "items": [
+   "illagerinvasion:platinum_infused_hatchet"
+  ],
+  "text": "A platinum-infused hatchet, a throwable hatchet thrown at enemies. Hold right-click to throw it."
+ },
+ {
+  "items": [
+   "illagerinvasion:primal_essence"
+  ],
+  "text": "A rare essence dropped by illagers, used in the Imbuing Table."
+ }
+]

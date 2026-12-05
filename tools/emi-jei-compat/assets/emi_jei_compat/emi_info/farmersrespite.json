@@ -1,0 +1,187 @@
+[
+ {
+  "items": [
+   "farmersrespite:black_cod"
+  ],
+  "text": "A hearty fish dish made with cod, eaten as a meal."
+ },
+ {
+  "items": [
+   "farmersrespite:black_tea",
+   "farmersrespite:long_black_tea",
+   "farmersrespite:strong_black_tea"
+  ],
+  "text": "Black tea brewed in a Kettle. Gives a Strength-type boost; the long version lasts longer and the strong version is more potent."
+ },
+ {
+  "items": [
+   "farmersrespite:black_tea_leaves",
+   "farmersrespite:green_tea_leaves",
+   "farmersrespite:yellow_tea_leaves"
+  ],
+  "text": "Tea leaves picked from tea bushes. Dry or ferment them and brew in a Kettle to make tea."
+ },
+ {
+  "items": [
+   "farmersrespite:black_tea_leaves_sack",
+   "farmersrespite:green_tea_leaves_sack",
+   "farmersrespite:yellow_tea_leaves_sack",
+   "farmersrespite:coffee_beans_sack"
+  ],
+  "text": "A storage block holding a stack of leaves or beans, crafted from the matching item and convertible back."
+ },
+ {
+  "items": [
+   "farmersrespite:blazing_chili"
+  ],
+  "text": "A spicy meal that grants fire resistance when eaten."
+ },
+ {
+  "items": [
+   "farmersrespite:coffee",
+   "farmersrespite:long_coffee",
+   "farmersrespite:strong_coffee"
+  ],
+  "text": "Coffee brewed in a Kettle from coffee beans. Gives a Speed boost; long lasts longer, strong is more potent."
+ },
+ {
+  "items": [
+   "farmersrespite:coffee_beans"
+  ],
+  "text": "Roasted beans from coffee berries, used to brew coffee and bake coffee cake."
+ },
+ {
+  "items": [
+   "farmersrespite:coffee_berries"
+  ],
+  "text": "Berries from coffee bushes. Plant them to grow coffee, or process into coffee beans."
+ },
+ {
+  "items": [
+   "farmersrespite:coffee_cake",
+   "farmersrespite:rose_hip_pie"
+  ],
+  "text": "A whole cake or pie placed as a block. Right-click to take slices."
+ },
+ {
+  "items": [
+   "farmersrespite:coffee_cake_slice",
+   "farmersrespite:rose_hip_pie_slice"
+  ],
+  "text": "A slice of coffee cake or rose hip pie, eaten as a snack."
+ },
+ {
+  "items": [
+   "farmersrespite:dandelion_tea",
+   "farmersrespite:long_dandelion_tea"
+  ],
+  "text": "Dandelion tea brewed in a Kettle. Provides healing; the long version lasts longer."
+ },
+ {
+  "items": [
+   "farmersrespite:gamblers_tea",
+   "farmersrespite:long_gamblers_tea",
+   "farmersrespite:strong_gamblers_tea"
+  ],
+  "text": "A risky tea brewed in a Kettle that gives a random effect when drunk."
+ },
+ {
+  "items": [
+   "farmersrespite:green_tea",
+   "farmersrespite:long_green_tea",
+   "farmersrespite:strong_green_tea"
+  ],
+  "text": "Green tea brewed in a Kettle. Gives a protective buff; long lasts longer, strong is more potent."
+ },
+ {
+  "items": [
+   "farmersrespite:green_tea_cookie"
+  ],
+  "text": "A cookie baked with green tea, eaten as a snack."
+ },
+ {
+  "items": [
+   "farmersrespite:kettle"
+  ],
+  "text": "Brewing station for teas and drinks. Place it over a heat source, add ingredients and a bottle or cup, then collect the brewed drink."
+ },
+ {
+  "items": [
+   "farmersrespite:long_apple_cider",
+   "farmersrespite:strong_apple_cider"
+  ],
+  "text": "Apple cider brewed in a Kettle. Long lasts longer and strong is more potent."
+ },
+ {
+  "items": [
+   "farmersrespite:nether_wart_sourdough"
+  ],
+  "text": "A bread made with nether wart, eaten as food."
+ },
+ {
+  "items": [
+   "farmersrespite:purulent_tea",
+   "farmersrespite:long_purulent_tea",
+   "farmersrespite:strong_purulent_tea"
+  ],
+  "text": "A tea brewed from nether wart in a Kettle. Drink it for a beneficial effect; long lasts longer, strong is stronger."
+ },
+ {
+  "items": [
+   "farmersrespite:rose_hip_tea",
+   "farmersrespite:long_rose_hip_tea",
+   "farmersrespite:strong_rose_hip_tea"
+  ],
+  "text": "Rose hip tea brewed in a Kettle. Gives a health-related boost; long lasts longer, strong is more potent."
+ },
+ {
+  "items": [
+   "farmersrespite:rose_hips"
+  ],
+  "text": "Berries gathered from rose bushes, used for rose hip tea and pie."
+ },
+ {
+  "items": [
+   "farmersrespite:strong_hot_cocoa"
+  ],
+  "text": "A strong hot cocoa brewed in a Kettle. A warming drink with a more potent effect."
+ },
+ {
+  "items": [
+   "farmersrespite:strong_melon_juice"
+  ],
+  "text": "A strong melon juice brewed in a Kettle, drunk for a potent effect."
+ },
+ {
+  "items": [
+   "farmersrespite:tea_curry"
+  ],
+  "text": "A curry flavoured with tea, eaten as a hearty meal."
+ },
+ {
+  "items": [
+   "farmersrespite:tea_seeds"
+  ],
+  "text": "Seeds from tea bushes. Plant them on farmland to grow tea."
+ },
+ {
+  "items": [
+   "farmersrespite:wild_coffee_bush"
+  ],
+  "text": "A wild coffee bush found in the world. Harvest it for coffee berries."
+ },
+ {
+  "items": [
+   "farmersrespite:wild_tea_bush"
+  ],
+  "text": "A wild tea bush found in the world. Harvest it for tea leaves and seeds."
+ },
+ {
+  "items": [
+   "farmersrespite:yellow_tea",
+   "farmersrespite:long_yellow_tea",
+   "farmersrespite:strong_yellow_tea"
+  ],
+  "text": "Yellow tea brewed in a Kettle. Gives a Haste-type boost; long lasts longer, strong is more potent."
+ }
+]

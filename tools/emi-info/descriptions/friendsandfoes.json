@@ -1,0 +1,13 @@
+[
+{"items": ["acacia_beehive", "bamboo_beehive", "birch_beehive", "cherry_beehive", "crimson_beehive", "dark_oak_beehive", "jungle_beehive", "mangrove_beehive", "spruce_beehive", "warped_beehive"], "text": "Beehives in every wood type. They work like the vanilla beehive: bees live inside and produce honey and honeycomb."},
+{"items": ["barnacle_spawn_egg", "copper_golem_spawn_egg", "crab_spawn_egg", "glare_spawn_egg", "iceologer_spawn_egg", "illusioner_spawn_egg", "mauler_spawn_egg", "moobloom_spawn_egg", "penguin_spawn_egg", "rascal_spawn_egg", "tuff_golem_spawn_egg", "wildfire_spawn_egg"], "text": "Spawn eggs for the mobs added by Friends&Foes. Use on a block to spawn the matching mob."},
+{"items": ["barnacle_tooth"], "text": "A tooth dropped by barnacles, used in crafting."},
+{"items": ["buttercup"], "text": "A small yellow flower found in meadows, also eaten by Moobloom cows."},
+{"items": ["copper_button", "exposed_copper_button", "weathered_copper_button", "oxidized_copper_button", "waxed_copper_button", "waxed_exposed_copper_button", "waxed_weathered_copper_button", "waxed_oxidized_copper_button"], "text": "Copper buttons that oxidize over time like other copper. Waxing stops the oxidation. Activates redstone when pressed."},
+{"items": ["exposed_lightning_rod", "weathered_lightning_rod", "oxidized_lightning_rod", "waxed_exposed_lightning_rod", "waxed_lightning_rod", "waxed_oxidized_lightning_rod", "waxed_weathered_lightning_rod"], "text": "Lightning rods at different stages of copper oxidation. They still attract lightning strikes; waxed versions stay at their current stage."},
+{"items": ["crab_claw", "crab_egg", "penguin_egg", "penguin_feather"], "text": "Drops and items from crabs and penguins. Eggs can be placed to hatch into the baby mob, claws and feathers are used in crafting."},
+{"items": ["music_disc_around_the_corner"], "text": "A music disc added by Friends&Foes. Play it in a jukebox."},
+{"items": ["totem_of_freezing", "totem_of_illusion"], "text": "Totems dropped by the Iceologer (freezing) and Illusioner (illusion). Hold in hand to activate their effect when you would otherwise die."},
+{"items": ["wildfire_crown", "wildfire_crown_fragment"], "text": "The wildfire crown is a headpiece crafted from fragments dropped by wildfires. Fragments are the crafting ingredient."},
+{"items": ["wildfire_crown_amethyst_trim", "wildfire_crown_copper_trim", "wildfire_crown_diamond_trim", "wildfire_crown_emerald_trim", "wildfire_crown_gold_trim", "wildfire_crown_iron_trim", "wildfire_crown_lapis_trim", "wildfire_crown_netherite_trim", "wildfire_crown_quartz_trim", "wildfire_crown_redstone_trim"], "text": "Visual trim variants of the wildfire crown, shown when the crown is trimmed with the matching material."}
+]

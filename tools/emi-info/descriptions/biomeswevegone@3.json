@@ -1,0 +1,488 @@
+[
+ {
+  "items": [
+   "redwood_boat",
+   "sakura_boat",
+   "skyris_boat",
+   "white_mangrove_boat",
+   "willow_boat",
+   "witch_hazel_boat",
+   "zelkova_boat"
+  ],
+  "text": "Wooden boats made from the planks of Biomes We've Gone trees. Place on water and right-click to ride."
+ },
+ {
+  "items": [
+   "redwood_chest_boat",
+   "sakura_chest_boat",
+   "skyris_chest_boat",
+   "white_mangrove_chest_boat",
+   "willow_chest_boat",
+   "witch_hazel_chest_boat",
+   "zelkova_chest_boat"
+  ],
+  "text": "Boats with a built-in chest, made from Biomes We've Gone wood. Place on water, ride it, and use the chest to carry items."
+ },
+ {
+  "items": [
+   "redwood_bookshelf",
+   "sakura_bookshelf",
+   "skyris_bookshelf",
+   "white_mangrove_bookshelf",
+   "willow_bookshelf",
+   "witch_hazel_bookshelf",
+   "zelkova_bookshelf"
+  ],
+  "text": "Bookshelves in the wood types of Biomes We've Gone. They count as enchanting-table power sources like regular bookshelves."
+ },
+ {
+  "items": [
+   "redwood_button",
+   "sakura_button",
+   "skyris_button",
+   "white_mangrove_button",
+   "willow_button",
+   "witch_hazel_button",
+   "zelkova_button",
+   "redwood_pressure_plate",
+   "sakura_pressure_plate",
+   "skyris_pressure_plate",
+   "white_mangrove_pressure_plate",
+   "willow_pressure_plate",
+   "witch_hazel_pressure_plate",
+   "zelkova_pressure_plate"
+  ],
+  "text": "Wooden redstone buttons and pressure plates in Biomes We've Gone wood types."
+ },
+ {
+  "items": [
+   "redwood_crafting_table",
+   "sakura_crafting_table",
+   "skyris_crafting_table",
+   "white_mangrove_crafting_table",
+   "willow_crafting_table",
+   "witch_hazel_crafting_table",
+   "zelkova_crafting_table"
+  ],
+  "text": "Crafting tables in Biomes We've Gone wood types. They work exactly like a normal crafting table."
+ },
+ {
+  "items": [
+   "redwood_door",
+   "sakura_door",
+   "skyris_door",
+   "white_mangrove_door",
+   "willow_door",
+   "witch_hazel_door",
+   "zelkova_door",
+   "redwood_trapdoor",
+   "sakura_trapdoor",
+   "skyris_trapdoor",
+   "white_mangrove_trapdoor",
+   "willow_trapdoor",
+   "witch_hazel_trapdoor",
+   "zelkova_trapdoor"
+  ],
+  "text": "Doors and trapdoors in Biomes We've Gone wood types. Open by hand or with redstone."
+ },
+ {
+  "items": [
+   "redwood_fence",
+   "sakura_fence",
+   "skyris_fence",
+   "white_mangrove_fence",
+   "willow_fence",
+   "witch_hazel_fence",
+   "zelkova_fence",
+   "redwood_fence_gate",
+   "sakura_fence_gate",
+   "skyris_fence_gate",
+   "white_mangrove_fence_gate",
+   "willow_fence_gate",
+   "witch_hazel_fence_gate",
+   "zelkova_fence_gate"
+  ],
+  "text": "Fences and fence gates in Biomes We've Gone wood types."
+ },
+ {
+  "items": [
+   "redwood_sign",
+   "sakura_sign",
+   "skyris_sign",
+   "white_mangrove_sign",
+   "willow_sign",
+   "witch_hazel_sign",
+   "zelkova_sign",
+   "redwood_hanging_sign",
+   "sakura_hanging_sign",
+   "skyris_hanging_sign",
+   "white_mangrove_hanging_sign",
+   "willow_hanging_sign",
+   "witch_hazel_hanging_sign",
+   "zelkova_hanging_sign"
+  ],
+  "text": "Signs and hanging signs in Biomes We've Gone wood types. Right-click to write text on them."
+ },
+ {
+  "items": [
+   "redwood_slab",
+   "sakura_slab",
+   "skyris_slab",
+   "white_mangrove_slab",
+   "willow_slab",
+   "witch_hazel_slab",
+   "zelkova_slab",
+   "redwood_stairs",
+   "sakura_stairs",
+   "skyris_stairs",
+   "white_mangrove_stairs",
+   "willow_stairs",
+   "witch_hazel_stairs",
+   "zelkova_stairs"
+  ],
+  "text": "Decorative slabs and stairs crafted from Biomes We've Gone planks."
+ },
+ {
+  "items": [
+   "redwood_planks",
+   "sakura_planks",
+   "skyris_planks",
+   "white_mangrove_planks",
+   "willow_planks",
+   "witch_hazel_planks",
+   "zelkova_planks"
+  ],
+  "text": "Wooden planks crafted from the logs of Biomes We've Gone trees. Used for building and crafting."
+ },
+ {
+  "items": [
+   "redwood_log",
+   "sakura_log",
+   "skyris_log",
+   "white_mangrove_log",
+   "willow_log",
+   "witch_hazel_log",
+   "zelkova_log",
+   "redwood_wood",
+   "sakura_wood",
+   "skyris_wood",
+   "white_mangrove_wood",
+   "willow_wood",
+   "witch_hazel_wood",
+   "zelkova_wood"
+  ],
+  "text": "Logs and bark-covered wood from Biomes We've Gone trees. Craft into planks; use an axe to strip them."
+ },
+ {
+  "items": [
+   "redwood_sapling",
+   "skyris_sapling",
+   "white_mangrove_sapling",
+   "willow_sapling",
+   "witch_hazel_sapling",
+   "zelkova_sapling"
+  ],
+  "text": "Saplings that grow into the matching Biomes We've Gone tree. Dropped by leaves; plant on suitable soil."
+ },
+ {
+  "items": [
+   "redwood_leaves",
+   "silver_maple_leaves",
+   "skyris_leaves",
+   "white_mangrove_leaves",
+   "willow_leaves",
+   "witch_hazel_leaves",
+   "zelkova_leaves",
+   "yellow_birch_leaves",
+   "yellow_spruce_leaves",
+   "yucca_leaves",
+   "white_sakura_leaves",
+   "yellow_sakura_leaves"
+  ],
+  "text": "Leaves of Biomes We've Gone trees. They decay when cut off from logs and may drop saplings."
+ },
+ {
+  "items": [
+   "silver_maple_sapling",
+   "yellow_birch_sapling",
+   "yellow_spruce_sapling",
+   "yucca_sapling",
+   "white_sakura_sapling",
+   "yellow_sakura_sapling"
+  ],
+  "text": "Saplings that grow into the matching Biomes We've Gone tree. Dropped by leaves; plant on suitable soil."
+ },
+ {
+  "items": [
+   "stripped_aspen_log",
+   "stripped_aspen_wood",
+   "stripped_baobab_log",
+   "stripped_baobab_wood",
+   "stripped_blue_enchanted_log",
+   "stripped_blue_enchanted_wood",
+   "stripped_cika_log",
+   "stripped_cika_wood",
+   "stripped_cypress_log",
+   "stripped_cypress_wood",
+   "stripped_ebony_log",
+   "stripped_ebony_wood",
+   "stripped_fir_log",
+   "stripped_fir_wood",
+   "stripped_florus_stem",
+   "stripped_florus_wood",
+   "stripped_green_enchanted_log",
+   "stripped_green_enchanted_wood",
+   "stripped_holly_log",
+   "stripped_holly_wood",
+   "stripped_ironwood_log",
+   "stripped_ironwood_wood",
+   "stripped_jacaranda_log",
+   "stripped_jacaranda_wood",
+   "stripped_mahogany_log",
+   "stripped_mahogany_wood",
+   "stripped_maple_log",
+   "stripped_maple_wood",
+   "stripped_palm_log",
+   "stripped_palm_wood",
+   "stripped_palo_verde_log",
+   "stripped_palo_verde_wood",
+   "stripped_pine_log",
+   "stripped_pine_wood",
+   "stripped_rainbow_eucalyptus_log",
+   "stripped_rainbow_eucalyptus_wood",
+   "stripped_redwood_log",
+   "stripped_redwood_wood",
+   "stripped_sakura_log",
+   "stripped_sakura_wood",
+   "stripped_skyris_log",
+   "stripped_skyris_wood",
+   "stripped_white_mangrove_log",
+   "stripped_white_mangrove_wood",
+   "stripped_willow_log",
+   "stripped_willow_wood",
+   "stripped_witch_hazel_log",
+   "stripped_witch_hazel_wood",
+   "stripped_zelkova_log",
+   "stripped_zelkova_wood"
+  ],
+  "text": "Stripped logs and wood of Biomes We've Gone trees, made by using an axe on the matching log or wood. Used for building and crafting planks."
+ },
+ {
+  "items": [
+   "ripe_baobab_leaves",
+   "ripe_orchard_leaves",
+   "ripe_yucca_leaves"
+  ],
+  "text": "Fruit-bearing variants of baobab, orchard and yucca leaves that grow on mature trees and can be harvested for fruit."
+ },
+ {
+  "items": [
+   "yucca_fruit"
+  ],
+  "text": "Fruit harvested from ripe yucca leaves. Can be eaten."
+ },
+ {
+  "items": [
+   "white_sakura_foliage",
+   "yellow_sakura_foliage"
+  ],
+  "text": "Decorative sakura foliage blocks that form the blossoming parts of sakura trees."
+ },
+ {
+  "items": [
+   "white_sakura_petals",
+   "yellow_sakura_petals"
+  ],
+  "text": "Petal carpets that fall from sakura trees. Place several on a block to build up a petal layer, like pink petals."
+ },
+ {
+  "items": [
+   "rocky_stone",
+   "rocky_stone_slab",
+   "rocky_stone_stairs",
+   "rocky_stone_wall"
+  ],
+  "text": "Rocky Stone is a natural stone found in the mod's biomes, with matching slab, stair and wall building blocks."
+ },
+ {
+  "items": [
+   "smooth_black_sandstone",
+   "smooth_black_sandstone_slab",
+   "smooth_black_sandstone_stairs",
+   "smooth_blue_sandstone",
+   "smooth_blue_sandstone_slab",
+   "smooth_blue_sandstone_stairs",
+   "smooth_pink_sandstone",
+   "smooth_pink_sandstone_slab",
+   "smooth_pink_sandstone_stairs",
+   "smooth_purple_sandstone",
+   "smooth_purple_sandstone_slab",
+   "smooth_purple_sandstone_stairs",
+   "smooth_white_sandstone",
+   "smooth_white_sandstone_slab",
+   "smooth_white_sandstone_stairs",
+   "smooth_windswept_sandstone",
+   "smooth_windswept_sandstone_slab",
+   "smooth_windswept_sandstone_stairs"
+  ],
+  "text": "Smooth black, blue, pink, purple, white and windswept sandstone blocks, with slabs and stairs. Made by smelting the regular sandstone."
+ },
+ {
+  "items": [
+   "white_sandstone",
+   "white_sandstone_slab",
+   "white_sandstone_stairs",
+   "white_sandstone_wall",
+   "windswept_sandstone",
+   "windswept_sandstone_pillar",
+   "windswept_sandstone_slab",
+   "windswept_sandstone_stairs",
+   "windswept_sandstone_wall"
+  ],
+  "text": "White and windswept sandstone building blocks with slab, stair, wall and pillar forms. Found in desert-type biomes."
+ },
+ {
+  "items": [
+   "white_sand",
+   "windswept_sand"
+  ],
+  "text": "Sand variants found in the mod's desert biomes. They fall like sand and are used to make the matching sandstone."
+ },
+ {
+  "items": [
+   "white_dacite",
+   "white_dacite_stairs",
+   "white_dacite_slab",
+   "white_dacite_wall",
+   "white_dacite_cobblestone",
+   "white_dacite_cobblestone_slab",
+   "white_dacite_cobblestone_stairs",
+   "white_dacite_cobblestone_wall"
+  ],
+  "text": "White Dacite, a pale natural stone, and its cobblestone form with slab, stair and wall variants. Mine it for building blocks."
+ },
+ {
+  "items": [
+   "white_dacite_bricks",
+   "white_dacite_brick_slab",
+   "white_dacite_brick_stairs",
+   "white_dacite_brick_wall",
+   "white_dacite_tiles",
+   "white_dacite_tile_slab",
+   "white_dacite_tile_stairs",
+   "white_dacite_tile_wall",
+   "white_dacite_pillar"
+  ],
+  "text": "Crafted white dacite bricks, tiles and pillars with slab, stair and wall variants for decorative building."
+ },
+ {
+  "items": [
+   "white_overgrown_dacite",
+   "white_podzol_dacite"
+  ],
+  "text": "Mossy and podzol-covered white dacite. Found naturally in some biomes."
+ },
+ {
+  "items": [
+   "sandy_dirt"
+  ],
+  "text": "A dirt variant crafted from two sand and two dirt. Can be turned into sandy dirt path or farmland."
+ },
+ {
+  "items": [
+   "sandy_dirt_path",
+   "sandy_farmland"
+  ],
+  "text": "Sandy dirt path or farmland, made by using a shovel or hoe on sandy dirt."
+ },
+ {
+  "items": [
+   "rose",
+   "winter_rose",
+   "richea",
+   "snowdrops",
+   "winter_cyclamen",
+   "winter_scilla",
+   "winter_succulent",
+   "white_allium",
+   "white_anemone",
+   "yellow_daffodil",
+   "yellow_tulip",
+   "violet_leather_flower",
+   "silver_vase_flower",
+   "white_sage"
+  ],
+  "text": "Decorative flowers and small plants that grow in the mod's biomes. Use them as dye ingredients or for decoration."
+ },
+ {
+  "items": [
+   "tall_allium",
+   "tall_pink_allium",
+   "tall_white_allium",
+   "white_allium_flower_bush"
+  ],
+  "text": "Tall flowers and flower bushes that grow in the mod's biomes. Useful as decoration and dye sources."
+ },
+ {
+  "items": [
+   "tall_beach_grass",
+   "tall_prairie_grass",
+   "shrub",
+   "tiny_lily_pads",
+   "water_silk",
+   "skyris_vine"
+  ],
+  "text": "Decorative plants found in the mod's biomes, such as tall grasses, shrubs, vines and water plants."
+ },
+ {
+  "items": [
+   "rose_petal_block",
+   "white_allium_petal_block"
+  ],
+  "text": "Decorative petal blocks that mark the flower groves of the mod's biomes."
+ },
+ {
+  "items": [
+   "wreath",
+   "rosy_wreath",
+   "winter_rosy_wreath"
+  ],
+  "text": "Decorative wreaths. The plain wreath is crafted from leaves; rosy versions add roses to it."
+ },
+ {
+  "items": [
+   "witch_hazel_blossom",
+   "witch_hazel_branch"
+  ],
+  "text": "Decorative witch hazel blossoms and branches that grow on witch hazel trees."
+ },
+ {
+  "items": [
+   "shelf_fungi"
+  ],
+  "text": "A decorative fungus that grows on tree trunks."
+ },
+ {
+  "items": [
+   "weeping_milkcap",
+   "wood_blewit",
+   "white_puffball_cap",
+   "white_puffball_spores"
+  ],
+  "text": "Mushrooms from the mod's biomes. Can be gathered and some can be eaten after cooking."
+ },
+ {
+  "items": [
+   "weeping_milkcap_mushroom_block",
+   "wood_blewit_mushroom_block",
+   "white_mushroom_stem"
+  ],
+  "text": "Giant mushroom blocks and stems that make up the huge mushrooms of the mod's biomes."
+ },
+ {
+  "items": [
+   "white_puffball_stew"
+  ],
+  "text": "A stew made from a bowl and two cooked white puffball caps. Eat it as food."
+ }
+]

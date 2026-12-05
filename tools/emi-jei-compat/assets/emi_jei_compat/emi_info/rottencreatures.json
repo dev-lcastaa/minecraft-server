@@ -1,0 +1,67 @@
+[
+ {
+  "items": [
+   "rottencreatures:burned_spawn_egg",
+   "rottencreatures:dead_beard_spawn_egg",
+   "rottencreatures:frostbitten_spawn_egg",
+   "rottencreatures:glacial_hunter_spawn_egg",
+   "rottencreatures:hunter_wolf_spawn_egg",
+   "rottencreatures:immortal_spawn_egg",
+   "rottencreatures:mummy_spawn_egg",
+   "rottencreatures:scarab_spawn_egg",
+   "rottencreatures:skeleton_lackey_spawn_egg",
+   "rottencreatures:swampy_spawn_egg",
+   "rottencreatures:undead_miner_spawn_egg",
+   "rottencreatures:zap_spawn_egg",
+   "rottencreatures:zombie_lackey_spawn_egg"
+  ],
+  "text": "Spawn eggs for Rotten Creatures mobs, such as burned, frostbitten, swampy and mummy zombies, Dead Beard, scarabs and lackeys. Use on the ground to spawn one."
+ },
+ {
+  "items": [
+   "rottencreatures:burned_head",
+   "rottencreatures:dead_beard_head",
+   "rottencreatures:frostbitten_head",
+   "rottencreatures:glacial_hunter_head",
+   "rottencreatures:immortal_head",
+   "rottencreatures:mummy_head",
+   "rottencreatures:swampy_head",
+   "rottencreatures:undead_miner_head",
+   "rottencreatures:zap_head"
+  ],
+  "text": "Decorative mob heads dropped by Rotten Creatures mobs. Place them as blocks or wear them on your head."
+ },
+ {
+  "items": [
+   "rottencreatures:frozen_rotten_flesh",
+   "rottencreatures:magma_rotten_flesh"
+  ],
+  "text": "Special rotten flesh dropped by frostbitten and burned zombies. Can be eaten like rotten flesh and used in crafting."
+ },
+ {
+  "items": [
+   "rottencreatures:corrupted_wart"
+  ],
+  "text": "A corrupted nether wart dropped by Rotten Creatures mobs, used in crafting."
+ },
+ {
+  "items": [
+   "rottencreatures:spear",
+   "rottencreatures:spear_in_hand",
+   "rottencreatures:spear_inventory"
+  ],
+  "text": "A throwable spear. Hold right-click to charge and throw it at enemies. The in-hand and inventory entries are just model variants."
+ },
+ {
+  "items": [
+   "rottencreatures:tnt_barrel"
+  ],
+  "text": "A barrel of TNT that explodes when ignited; used by Undead Miners."
+ },
+ {
+  "items": [
+   "rottencreatures:treasure_chest"
+  ],
+  "text": "A treasure chest carrying loot, found with Dead Beard and other pirate-themed encounters."
+ }
+]

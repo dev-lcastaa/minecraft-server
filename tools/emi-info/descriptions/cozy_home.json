@@ -1,0 +1,377 @@
+[
+ {
+  "items": [
+   "acacia_bench",
+   "bamboo_bench",
+   "birch_bench",
+   "cherry_bench",
+   "crimson_bench",
+   "dark_oak_bench",
+   "jungle_bench",
+   "mangrove_bench",
+   "oak_bench",
+   "quartz_bench",
+   "spruce_bench",
+   "warped_bench"
+  ],
+  "text": "Decorative bench seat for outdoor or indoor use in many wood types; right-click to sit on it."
+ },
+ {
+  "items": [
+   "acacia_chair",
+   "bamboo_chair",
+   "birch_chair",
+   "cherry_chair",
+   "crimson_chair",
+   "dark_oak_chair",
+   "jungle_chair",
+   "mangrove_chair",
+   "oak_chair",
+   "quartz_chair",
+   "spruce_chair",
+   "warped_chair"
+  ],
+  "text": "Decorative chair in many wood and material types; right-click to sit on it."
+ },
+ {
+  "items": [
+   "acacia_counter",
+   "bamboo_counter",
+   "birch_counter",
+   "cherry_counter",
+   "crimson_counter",
+   "dark_oak_counter",
+   "jungle_counter",
+   "mangrove_counter",
+   "oak_counter",
+   "quartz_counter",
+   "spruce_counter",
+   "warped_counter"
+  ],
+  "text": "Kitchen counter block in many wood types that connects with neighbouring counters."
+ },
+ {
+  "items": [
+   "acacia_desk",
+   "birch_desk",
+   "cherry_desk",
+   "crimson_desk",
+   "dark_oak_desk",
+   "jungle_desk",
+   "mangrove_desk",
+   "oak_desk",
+   "quartz_desk",
+   "spruce_desk",
+   "warped_desk"
+  ],
+  "text": "Decorative desk in many wood types that connects with neighbouring desks for an office or study."
+ },
+ {
+  "items": [
+   "acacia_drawer",
+   "birch_drawer",
+   "cherry_drawer",
+   "crimson_drawer",
+   "dark_oak_drawer",
+   "jungle_drawer",
+   "mangrove_drawer",
+   "oak_drawer",
+   "quartz_drawer",
+   "spruce_drawer",
+   "warped_drawer"
+  ],
+  "text": "Decorative drawer cabinet in many wood types, used as a furniture piece."
+ },
+ {
+  "items": [
+   "acacia_grandfather_clock",
+   "bamboo_grandfather_clock",
+   "birch_grandfather_clock",
+   "cherry_grandfather_clock",
+   "crimson_grandfather_clock",
+   "dark_oak_grandfather_clock",
+   "jungle_grandfather_clock",
+   "mangrove_grandfather_clock",
+   "oak_grandfather_clock",
+   "quartz_grandfather_clock",
+   "spruce_grandfather_clock",
+   "warped_grandfather_clock"
+  ],
+  "text": "Tall decorative grandfather clock in many wood types that shows the time of day."
+ },
+ {
+  "items": [
+   "acacia_mirror",
+   "bamboo_mirror",
+   "birch_mirror",
+   "cherry_mirror",
+   "crimson_mirror",
+   "dark_oak_mirror",
+   "jungle_mirror",
+   "mangrove_mirror",
+   "oak_mirror",
+   "quartz_mirror",
+   "spruce_mirror",
+   "warped_mirror"
+  ],
+  "text": "Decorative wall mirror in many wood types."
+ },
+ {
+  "items": [
+   "acacia_mirror_stand",
+   "bamboo_mirror_stand",
+   "birch_mirror_stand",
+   "cherry_mirror_stand",
+   "crimson_mirror_stand",
+   "dark_oak_mirror_stand",
+   "jungle_mirror_stand",
+   "mangrove_mirror_stand",
+   "oak_mirror_stand",
+   "quartz_mirror_stand",
+   "spruce_mirror_stand",
+   "warped_mirror_stand"
+  ],
+  "text": "Decorative standing mirror in many wood types."
+ },
+ {
+  "items": [
+   "acacia_plank",
+   "bamboo_plank",
+   "birch_plank",
+   "cherry_plank",
+   "crimson_plank",
+   "dark_oak_plank",
+   "jungle_plank",
+   "mangrove_plank",
+   "oak_plank",
+   "spruce_plank",
+   "warped_plank"
+  ],
+  "text": "Decorative plank block variants in many wood types, for building and furniture crafting."
+ },
+ {
+  "items": [
+   "acacia_sink_counter",
+   "bamboo_sink_counter",
+   "birch_sink_counter",
+   "cherry_sink_counter",
+   "crimson_sink_counter",
+   "dark_oak_sink_counter",
+   "jungle_sink_counter",
+   "mangrove_sink_counter",
+   "oak_sink_counter",
+   "quartz_sink_counter",
+   "spruce_sink_counter",
+   "warped_sink_counter"
+  ],
+  "text": "Kitchen counter with a built-in sink in many wood types."
+ },
+ {
+  "items": [
+   "acacia_storage_counter",
+   "bamboo_storage_counter",
+   "birch_storage_counter",
+   "cherry_storage_counter",
+   "crimson_storage_counter",
+   "dark_oak_storage_counter",
+   "jungle_storage_counter",
+   "mangrove_storage_counter",
+   "oak_storage_counter",
+   "quartz_storage_counter",
+   "spruce_storage_counter",
+   "warped_storage_counter"
+  ],
+  "text": "Kitchen counter with storage in many wood types; right-click to open and store items."
+ },
+ {
+  "items": [
+   "acacia_table",
+   "bamboo_table",
+   "birch_table",
+   "cherry_table",
+   "crimson_table",
+   "dark_oak_table",
+   "jungle_table",
+   "mangrove_table",
+   "oak_table",
+   "spruce_table",
+   "warped_table"
+  ],
+  "text": "Decorative table in many wood types that connects with neighbouring tables."
+ },
+ {
+  "items": [
+   "acacia_wall_clock",
+   "bamboo_wall_clock",
+   "birch_wall_clock",
+   "cherry_wall_clock",
+   "crimson_wall_clock",
+   "dark_oak_wall_clock",
+   "jungle_wall_clock",
+   "mangrove_wall_clock",
+   "oak_wall_clock",
+   "quartz_wall_clock",
+   "spruce_wall_clock",
+   "warped_wall_clock"
+  ],
+  "text": "Decorative wall clock in many wood types that shows the time of day."
+ },
+ {
+  "items": [
+   "black_lamp",
+   "blue_lamp",
+   "brown_lamp",
+   "cyan_lamp",
+   "gray_lamp",
+   "green_lamp",
+   "light_blue_lamp",
+   "light_gray_lamp",
+   "lime_lamp",
+   "magenta_lamp",
+   "orange_lamp",
+   "pink_lamp",
+   "purple_lamp",
+   "red_lamp",
+   "white_lamp",
+   "yellow_lamp"
+  ],
+  "text": "Decorative lamp in every dye colour. Place it on a surface for cozy room decoration."
+ },
+ {
+  "items": [
+   "black_tent",
+   "blue_tent",
+   "brown_tent",
+   "cyan_tent",
+   "gray_tent",
+   "green_tent",
+   "light_blue_tent",
+   "light_gray_tent",
+   "lime_tent",
+   "magenta_tent",
+   "orange_tent",
+   "pink_tent",
+   "purple_tent",
+   "red_tent",
+   "white_tent",
+   "yellow_tent"
+  ],
+  "text": "Decorative tent in every dye colour for camping scenes and outdoor decoration."
+ },
+ {
+  "items": [
+   "chimney_brick",
+   "chimney_cobblestone",
+   "chimney_netherbrick",
+   "chimney_stonebrick"
+  ],
+  "text": "Decorative chimney block in several materials, placed on a roof above a fireplace for a finished look."
+ },
+ {
+  "items": [
+   "couch_oak_white",
+   "couch_oak_white_left",
+   "couch_oak_white_middle",
+   "couch_oak_white_right"
+  ],
+  "text": "Oak couch with white cushions. Left, middle and right pieces connect into longer couches; right-click to sit."
+ },
+ {
+  "items": [
+   "fireplace_spruce",
+   "fireplace_spruce_bottom_left",
+   "fireplace_spruce_bottom_middle",
+   "fireplace_spruce_bottom_right",
+   "fireplace_spruce_horizontal_left",
+   "fireplace_spruce_horizontal_middle",
+   "fireplace_spruce_horizontal_right",
+   "fireplace_spruce_middle_left",
+   "fireplace_spruce_middle_right",
+   "fireplace_spruce_top_left",
+   "fireplace_spruce_top_middle",
+   "fireplace_spruce_top_right",
+   "fireplace_spruce_vertical_bottom",
+   "fireplace_spruce_vertical_middle",
+   "fireplace_spruce_vertical_top"
+  ],
+  "text": "Spruce fireplace made of modular corner, edge and middle pieces that fit together into a large fireplace. Right-click to sit by it."
+ },
+ {
+  "items": [
+   "oak_fireplace"
+  ],
+  "text": "Oak fireplace block that gives a cozy hearth for living rooms."
+ },
+ {
+  "items": [
+   "large_acacia_stump",
+   "large_birch_stump",
+   "large_cherry_stump",
+   "large_crimson_fungus",
+   "large_dark_oak_stump",
+   "large_jungle_stump",
+   "large_mangrove_stump",
+   "large_oak_stump",
+   "large_spruce_stump",
+   "large_warped_fungus"
+  ],
+  "text": "Large decorative stump or fungus table in different wood and fungus types, used as a rustic table."
+ },
+ {
+  "items": [
+   "plank_azalea_0",
+   "plank_azalea_1",
+   "plank_azalea_2",
+   "plank_azalea_3",
+   "plank_coconut_0",
+   "plank_coconut_1",
+   "plank_coconut_2",
+   "plank_coconut_3",
+   "plank_walnut_0",
+   "plank_walnut_1",
+   "plank_walnut_2",
+   "plank_walnut_3"
+  ],
+  "text": "Decorative plank blocks in azalea, coconut and walnut wood, for building and furniture crafting."
+ },
+ {
+  "items": [
+   "sofa_black",
+   "sofa_blue",
+   "sofa_brown",
+   "sofa_cyan",
+   "sofa_gray",
+   "sofa_green",
+   "sofa_light_blue",
+   "sofa_light_gray",
+   "sofa_lime",
+   "sofa_magenta",
+   "sofa_orange",
+   "sofa_pink",
+   "sofa_purple",
+   "sofa_quartz",
+   "sofa_red",
+   "sofa_white",
+   "sofa_yellow"
+  ],
+  "text": "Comfortable sofa in many colours; right-click to sit on it. Sofas connect with neighbours."
+ },
+ {
+  "items": [
+   "stump_chair"
+  ],
+  "text": "Rustic stump used as a seat; right-click to sit on it."
+ },
+ {
+  "items": [
+   "telescope"
+  ],
+  "text": "Decorative telescope furniture block that can be placed in a room or on a balcony."
+ },
+ {
+  "items": [
+   "andesite_brick"
+  ],
+  "text": "Andesite brick material from Cozy Home, used for decorative building."
+ }
+]

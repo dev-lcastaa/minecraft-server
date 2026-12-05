@@ -1,0 +1,897 @@
+[
+{
+"items": [
+"spawn_egg_alligator_snapping_turtle",
+"spawn_egg_anaconda",
+"spawn_egg_anteater",
+"spawn_egg_bald_eagle",
+"spawn_egg_banana_slug",
+"spawn_egg_bison",
+"spawn_egg_blobfish",
+"spawn_egg_blue_jay",
+"spawn_egg_bone_serpent",
+"spawn_egg_bunfungus",
+"spawn_egg_cachalot_whale",
+"spawn_egg_caiman",
+"spawn_egg_capuchin_monkey",
+"spawn_egg_catfish",
+"spawn_egg_centipede",
+"spawn_egg_cockroach",
+"spawn_egg_comb_jelly",
+"spawn_egg_cosmaw",
+"spawn_egg_cosmic_cod",
+"spawn_egg_crimson_mosquito",
+"spawn_egg_crocodile",
+"spawn_egg_crow",
+"spawn_egg_devils_hole_pupfish",
+"spawn_egg_dropbear",
+"spawn_egg_elephant",
+"spawn_egg_emu",
+"spawn_egg_endergrade",
+"spawn_egg_enderiophage",
+"spawn_egg_farseer",
+"spawn_egg_flutter",
+"spawn_egg_fly",
+"spawn_egg_flying_fish",
+"spawn_egg_frilled_shark",
+"spawn_egg_froststalker",
+"spawn_egg_gazelle",
+"spawn_egg_gelada_monkey",
+"spawn_egg_giant_squid",
+"spawn_egg_gorilla",
+"spawn_egg_grizzly_bear",
+"spawn_egg_guster",
+"spawn_egg_hammerhead_shark",
+"spawn_egg_hummingbird",
+"spawn_egg_jerboa",
+"spawn_egg_kangaroo",
+"spawn_egg_komodo_dragon",
+"spawn_egg_laviathan",
+"spawn_egg_leafcutter_ant",
+"spawn_egg_lobster",
+"spawn_egg_maned_wolf",
+"spawn_egg_mantis_shrimp",
+"spawn_egg_mimic_octopus",
+"spawn_egg_mimicube",
+"spawn_egg_moose",
+"spawn_egg_mudskipper",
+"spawn_egg_mungus",
+"spawn_egg_murmur",
+"spawn_egg_orca",
+"spawn_egg_platypus",
+"spawn_egg_potoo",
+"spawn_egg_raccoon",
+"spawn_egg_rain_frog",
+"spawn_egg_rattlesnake",
+"spawn_egg_rhinoceros",
+"spawn_egg_roadrunner",
+"spawn_egg_rocky_roller",
+"spawn_egg_seagull",
+"spawn_egg_seal",
+"spawn_egg_shoebill",
+"spawn_egg_skelewag",
+"spawn_egg_skreecher",
+"spawn_egg_skunk",
+"spawn_egg_snow_leopard",
+"spawn_egg_soul_vulture",
+"spawn_egg_spectre",
+"spawn_egg_straddler",
+"spawn_egg_stradpole",
+"spawn_egg_sugar_glider",
+"spawn_egg_sunbird",
+"spawn_egg_tarantula_hawk",
+"spawn_egg_tasmanian_devil",
+"spawn_egg_terrapin",
+"spawn_egg_tiger",
+"spawn_egg_toucan",
+"spawn_egg_triops",
+"spawn_egg_tusklin",
+"spawn_egg_underminer",
+"spawn_egg_void_worm",
+"spawn_egg_warped_mosco",
+"spawn_egg_warped_toad"
+],
+"text": "Spawn eggs for the Alex's Mobs creatures. Right-click a block with one to spawn the matching mob. Creative-mode item."
+},
+{
+"items": [
+"banner_pattern_australia_0",
+"banner_pattern_australia_1",
+"banner_pattern_bear",
+"banner_pattern_brazil",
+"banner_pattern_new_mexico"
+],
+"text": "Banner patterns from Alex's Mobs (Star Cross, Union Jack Ensign, Bear, Caption Band, Sun Symbol). Combine with a banner and dye in a loom to add the design."
+},
+{
+"items": [
+"music_disc_daze",
+"music_disc_thime"
+],
+"text": "Music discs by LudoCrypt (Daze and Thime). Play them in a jukebox."
+},
+{
+"items": [
+"dimensional_carver_shard_0",
+"dimensional_carver_shard_1",
+"dimensional_carver_shard_2",
+"dimensional_carver_shard_3",
+"dimensional_carver_shard_4",
+"dimensional_carver_shard_5",
+"dimensional_carver_shard_6",
+"dimensional_carver_shard_7",
+"dimensional_carver_shard_8",
+"dimensional_carver_shard_9",
+"dimensional_carver_shard_10"
+],
+"text": "Internal shard icons used to render the Dimensional Carver's portal effect. Not meant to be obtained as normal items."
+},
+{
+"items": [
+"falconry_glove_hand",
+"falconry_glove_inventory",
+"vine_lasso_hand",
+"vine_lasso_inventory",
+"skelewag_sword_hand",
+"skelewag_sword_inventory",
+"skelewag_sword_blocking",
+"shield_of_the_deep_3d",
+"shield_of_the_deep_3d_blocking",
+"shield_of_the_deep_blocking",
+"stink_ray_empty_hand",
+"stink_ray_empty_inventory",
+"stink_ray_hand",
+"stink_ray_hand_base",
+"stink_ray_inventory",
+"tendon_whip_active",
+"tarantula_hawk_elytra_broken",
+"pupfish_locator_in_chunk",
+"blood_gun_empty",
+"hemolymph_blaster_empty",
+"blood_sprayer_empty",
+"effect_item",
+"fancy_item",
+"tab_icon",
+"sombrero_upside_down"
+],
+"text": "Internal model or state variant used by Alex's Mobs to render a tool in hand, in the inventory, or in an alternate state. Not meant to be obtained as a normal item."
+},
+{
+"items": [
+"acacia_blossom"
+],
+"text": "Dropped by acacia leaves. Elephants are tamed and bred with it."
+},
+{
+"items": [
+"ambergris"
+],
+"text": "A rare item dropped by Cachalot Whales. Used to craft the Echolocator."
+},
+{
+"items": [
+"ancient_dart"
+],
+"text": "A dart used as ammunition for ranged attacks. Found as loot rather than crafted."
+},
+{
+"items": [
+"animal_dictionary"
+],
+"text": "A guide book on Alex's Mobs creatures, crafted from a book, green dye, and a mob drop. Right-click to read about animals you have encountered."
+},
+{
+"items": [
+"banana"
+],
+"text": "A fruit dropped by banana-loving animals such as monkeys and gorillas, and found in jungle loot. Eat it or use it to tame monkeys and gorillas."
+},
+{
+"items": [
+"banana_peel"
+],
+"text": "Left behind when a banana is eaten by an animal. Place it on the ground to make mobs slip, or use it to craft Sopa de Macaco."
+},
+{
+"items": [
+"banana_slug_slime"
+],
+"text": "Slime dropped by Banana Slugs. Nine craft into a Banana Slug Slime Block."
+},
+{
+"items": [
+"banana_slug_slime_block"
+],
+"text": "A sticky block crafted from nine banana slug slime. It can be turned back into slime."
+},
+{
+"items": [
+"bear_dust"
+],
+"text": "Dust dropped by Grizzly Bears."
+},
+{
+"items": [
+"bear_fur"
+],
+"text": "Fur dropped by Grizzly Bears. Used to craft the Falconry Glove and the Frontiersman's Cap."
+},
+{
+"items": [
+"bison_carpet",
+"bison_fur_block"
+],
+"text": "Decorative carpet and block crafted from bison fur."
+},
+{
+"items": [
+"bison_fur"
+],
+"text": "Fur obtained from Bison. Used to craft bison fur blocks and carpets."
+},
+{
+"items": [
+"blobfish",
+"cosmic_cod",
+"flying_fish",
+"raw_catfish",
+"lobster_tail"
+],
+"text": "Raw seafood from Alex's Mobs, dropped by the matching creature or caught in a bucket-less way. Can be eaten or cooked in a furnace, smoker, or campfire."
+},
+{
+"items": [
+"blobfish_bucket",
+"comb_jelly_bucket",
+"cosmic_cod_bucket",
+"devils_hole_pupfish_bucket",
+"flying_fish_bucket",
+"frilled_shark_bucket",
+"large_catfish_bucket",
+"lobster_bucket",
+"medium_catfish_bucket",
+"mimic_octopus_bucket",
+"mudskipper_bucket",
+"platypus_bucket",
+"small_catfish_bucket",
+"stradpole_bucket",
+"terrapin_bucket",
+"triops_bucket"
+],
+"text": "A bucket holding a captured creature. Use a water bucket on the mob to catch it, then right-click a block to release it."
+},
+{
+"items": [
+"blood_sac"
+],
+"text": "Dropped by Crimson Mosquitoes. Used to craft the Blood Sprayer."
+},
+{
+"items": [
+"blood_sprayer"
+],
+"text": "A ranged weapon crafted from Blood Sacs, a mosquito proboscis, and nether bricks. Load it with blood to spray at enemies."
+},
+{
+"items": [
+"boiled_emu_egg"
+],
+"text": "An emu egg cooked in a furnace, smoker, or campfire. Edible."
+},
+{
+"items": [
+"bone_serpent_tooth"
+],
+"text": "Dropped by Bone Serpents."
+},
+{
+"items": [
+"cachalot_whale_tooth"
+],
+"text": "Dropped by Cachalot Whales. Used to craft the Echolocator."
+},
+{
+"items": [
+"caiman_egg",
+"crocodile_egg",
+"emu_egg",
+"platypus_egg",
+"terrapin_egg",
+"cockroach_ootheca"
+],
+"text": "Eggs laid by Alex's Mobs creatures. Place them on the ground to hatch."
+},
+{
+"items": [
+"capsid"
+],
+"text": "Dropped by Enderiophages. Used to craft Enderiophage Rockets."
+},
+{
+"items": [
+"centipede_leg"
+],
+"text": "Dropped by Cave Centipedes. Seven craft into Cave Centipede Leggings."
+},
+{
+"items": [
+"centipede_leggings"
+],
+"text": "Leggings crafted from centipede legs. They let the wearer climb walls."
+},
+{
+"items": [
+"chorus_on_a_stick"
+],
+"text": "A fishing rod with a chorus fruit lure, crafted from the two. Used to lead and ride Endergrades."
+},
+{
+"items": [
+"cockroach_wing",
+"cockroach_wing_fragment"
+],
+"text": "Dropped by Cockroaches."
+},
+{
+"items": [
+"cooked_catfish",
+"cooked_kangaroo_meat",
+"cooked_lobster_tail",
+"cooked_moose_ribs",
+"kangaroo_burger",
+"shrimp_fried_rice",
+"kangaroo_meat",
+"moose_ribs"
+],
+"text": "Meat and seafood from Alex's Mobs animals. Raw ones are dropped by the mob and can be cooked in a furnace, smoker, or campfire."
+},
+{
+"items": [
+"crocodile_chestplate"
+],
+"text": "A chestplate crafted from crocodile scutes."
+},
+{
+"items": [
+"crocodile_scute"
+],
+"text": "Dropped by Crocodiles. Used to craft the Crocodile Chestplate."
+},
+{
+"items": [
+"crystalized_banana_slug_mucus"
+],
+"text": "Hardened mucus from Banana Slugs."
+},
+{
+"items": [
+"dimensional_carver"
+],
+"text": "A netherite-based tool crafted from Void Worm mandibles and eye. Use it to open a portal to another dimension; it breaks into shards when used."
+},
+{
+"items": [
+"shattered_dimensional_carver"
+],
+"text": "The broken remains of a Dimensional Carver after use."
+},
+{
+"items": [
+"dropbear_claw"
+],
+"text": "Dropped by Dropbears. Used to craft the Tendon Whip."
+},
+{
+"items": [
+"echolocator"
+],
+"text": "Crafted from ambergris, iron, and cachalot whale teeth. Use it to detect nearby mobs through echolocation."
+},
+{
+"items": [
+"endolocator"
+],
+"text": "An Echolocator upgraded with ender pearls. Use it to detect mobs in the End and ender creatures."
+},
+{
+"items": [
+"elastic_tendon"
+],
+"text": "Dropped by Dropbears. Used to craft the Tendon Whip."
+},
+{
+"items": [
+"emu_feather"
+],
+"text": "Dropped by Emus. Used to craft Outback Leggings."
+},
+{
+"items": [
+"emu_leggings"
+],
+"text": "Leggings crafted from emu feathers and kangaroo hide. They give a chance to avoid projectile damage."
+},
+{
+"items": [
+"end_pirate_anchor",
+"end_pirate_anchor_winch",
+"end_pirate_door",
+"end_pirate_flag",
+"end_pirate_ship_wheel",
+"end_pirate_trapdoor"
+],
+"text": "Decorative blocks from End Pirate ships. Found as part of the ships in the End."
+},
+{
+"items": [
+"ender_residue"
+],
+"text": "Residue left by Enderiophages."
+},
+{
+"items": [
+"enderiophage_rocket"
+],
+"text": "A firework-like rocket crafted from capsid, end stone, and iron nuggets."
+},
+{
+"items": [
+"falconry_glove"
+],
+"text": "A leather glove. Wear it and right-click a bird to have it perch on your arm."
+},
+{
+"items": [
+"falconry_hood"
+],
+"text": "A hood crafted from leather and a roadrunner feather. Use it on a perched bird to calm it."
+},
+{
+"items": [
+"farseer_arm"
+],
+"text": "Dropped by Farseers. Used to craft the Transmutation Table."
+},
+{
+"items": [
+"fedora",
+"sombrero",
+"novelty_hat",
+"frontier_cap"
+],
+"text": "Cosmetic hats from Alex's Mobs. The Frontiersman's Cap boosts sneaking speed. Fedoras come from Platypus rewards, Sombreros from Cockroaches with maracas, and the Novelty Hat from Skelewags."
+},
+{
+"items": [
+"fish_bones"
+],
+"text": "Dropped by Skelewags and eaten fish. Used to craft the Strange Fish Finder."
+},
+{
+"items": [
+"fish_oil"
+],
+"text": "Crafted from four blobfish and a glass bottle. Drink or apply it to become oiled and float on water."
+},
+{
+"items": [
+"flying_fish_boots"
+],
+"text": "Boots crafted from flying fish and string. They let the wearer glide when jumping out of water."
+},
+{
+"items": [
+"froststalker_helmet"
+],
+"text": "A helmet crafted from a froststalker horn and packed ice. Froststalkers follow the wearer."
+},
+{
+"items": [
+"froststalker_horn"
+],
+"text": "Dropped by Froststalkers. Used to craft the Froststalker Helmet."
+},
+{
+"items": [
+"gazelle_horn"
+],
+"text": "Dropped by Gazelles."
+},
+{
+"items": [
+"ghostly_pickaxe"
+],
+"text": "A pickaxe with a spectral look. Used to mine blocks."
+},
+{
+"items": [
+"gongylidia"
+],
+"text": "Fungus food cultivated by Leafcutter Ants."
+},
+{
+"items": [
+"guster_eye"
+],
+"text": "Dropped by Gusters. Used to craft the Gustmaker and Pocket of Sand."
+},
+{
+"items": [
+"gustmaker"
+],
+"text": "A device crafted from a guster eye and sandstone. Use it to summon a sand gust."
+},
+{
+"items": [
+"pocket_sand"
+],
+"text": "Crafted from sand, leather, and a guster eye. Throw it to blind enemies."
+},
+{
+"items": [
+"halo"
+],
+"text": "A cosmetic halo worn on the head."
+},
+{
+"items": [
+"hemolymph_blaster"
+],
+"text": "An upgraded Blood Sprayer that fires hemolymph. Load it with Hemolymph Sacs."
+},
+{
+"items": [
+"hemolymph_sac"
+],
+"text": "Dropped by Warped Mosquitoes. Used as ammunition for the Hemolymph Blaster."
+},
+{
+"items": [
+"hummingbird_feeder"
+],
+"text": "Crafted from copper, a glass bottle, and sunflowers. Place it to attract and keep hummingbirds nearby."
+},
+{
+"items": [
+"kangaroo_hide"
+],
+"text": "Dropped by Kangaroos. Used to craft Outback Leggings or turned into leather."
+},
+{
+"items": [
+"komodo_spit",
+"komodo_spit_bottle"
+],
+"text": "Spit dropped by Komodo Dragons. Craft three into a slime ball, or four with a glass bottle into a bottle of spit."
+},
+{
+"items": [
+"lava_bottle"
+],
+"text": "A bottle filled with lava, used as an ingredient and by certain mobs. Handle with care."
+},
+{
+"items": [
+"leafcutter_ant_chamber",
+"leafcutter_anthill",
+"leafcutter_ant_pupa"
+],
+"text": "Leafcutter ant colony blocks and pupae. Found in jungle ant hills."
+},
+{
+"items": [
+"lost_tentacle"
+],
+"text": "Dropped by Giant Squids. Used to craft the Grappling Squok."
+},
+{
+"items": [
+"maggot"
+],
+"text": "Dropped by Flies. Used to craft Crimson Mosquito Larvae."
+},
+{
+"items": [
+"maraca"
+],
+"text": "A musical instrument crafted from a rattlesnake rattle. Use it to play a tune."
+},
+{
+"items": [
+"mimicream"
+],
+"text": "Dropped by Mimicubes. Used to repair and craft gear."
+},
+{
+"items": [
+"moose_antler"
+],
+"text": "Dropped by Moose. Used to craft the Antler Headdress."
+},
+{
+"items": [
+"moose_headgear"
+],
+"text": "A headdress crafted from moose antlers, iron, and string."
+},
+{
+"items": [
+"mosquito_larva"
+],
+"text": "Crafted from a maggot and a proboscis. Used to tame Warped Toads."
+},
+{
+"items": [
+"mosquito_proboscis"
+],
+"text": "Dropped by Crimson Mosquitoes. Used to craft the Blood Sprayer."
+},
+{
+"items": [
+"mosquito_repellent_stew"
+],
+"text": "A stew crafted from triops eggs and stink in a bottle. Eating it keeps Crimson Mosquitoes away."
+},
+{
+"items": [
+"mungal_spores"
+],
+"text": "Spores from Mungus-related mushrooms."
+},
+{
+"items": [
+"mysterious_worm"
+],
+"text": "A strange worm item related to Void Worms."
+},
+{
+"items": [
+"phantom_sail",
+"spectre_sail"
+],
+"text": "A sail used by the Spectre mount. Obtained from phantoms and spectres."
+},
+{
+"items": [
+"pigshoes"
+],
+"text": "Boots with an ancient piglin look. Worn as equipment; found as rare loot."
+},
+{
+"items": [
+"poison_bottle"
+],
+"text": "A bottle of poisonous essence, dropped by poisonous creatures."
+},
+{
+"items": [
+"potted_flutter"
+],
+"text": "A Flutter in a flower pot."
+},
+{
+"items": [
+"pupfish_locator"
+],
+"text": "Crafted from an Echolocator, slime balls, and fish bones. Use it to locate Devil's Hole Pupfish."
+},
+{
+"items": [
+"purpur_planks",
+"purpur_planks_slab",
+"purpur_planks_stairs",
+"purpur_planks_wall"
+],
+"text": "Decorative planks, slabs, stairs, and walls made of purpur."
+},
+{
+"items": [
+"raccoon_tail"
+],
+"text": "Dropped by Raccoons. Used to craft the Frontiersman's Cap."
+},
+{
+"items": [
+"rainbow_glass"
+],
+"text": "Glass crafted from glass and rainbow jelly. Decorative."
+},
+{
+"items": [
+"rainbow_jelly"
+],
+"text": "Dropped by Comb Jellies. Used to craft Rainbow Glass."
+},
+{
+"items": [
+"rattlesnake_rattle"
+],
+"text": "Dropped by Rattlesnakes. Used to craft the Maraca."
+},
+{
+"items": [
+"red_sand_circle",
+"sand_circle"
+],
+"text": "A circle of sand placed on the ground that repels Sea Bears."
+},
+{
+"items": [
+"roadrunner_boots"
+],
+"text": "Boots that increase speed on sand."
+},
+{
+"items": [
+"roadrunner_feather"
+],
+"text": "Dropped by Roadrunners. Used to craft the Falconry Hood and Roadrunner Boots."
+},
+{
+"items": [
+"rocky_chestplate"
+],
+"text": "A chestplate crafted from rocky shells. Lets the wearer roll by sprinting."
+},
+{
+"items": [
+"rocky_shell"
+],
+"text": "Dropped by Rocky Rollers. Used to craft the Rock Shell Chestplate."
+},
+{
+"items": [
+"sculk_boomer"
+],
+"text": "A sonic weapon crafted from sculk, skreecher souls, and bone blocks."
+},
+{
+"items": [
+"serrated_shark_tooth",
+"shark_tooth"
+],
+"text": "Dropped by sharks. Used to craft the Shield of the Deep and arrows."
+},
+{
+"items": [
+"shark_tooth_arrow"
+],
+"text": "An arrow tipped with a shark tooth."
+},
+{
+"items": [
+"shed_snake_skin"
+],
+"text": "Shed by snakes. Used to craft the Vine Lasso."
+},
+{
+"items": [
+"shield_of_the_deep"
+],
+"text": "A shield crafted from shark teeth, prismarine bricks, and a heart of the sea."
+},
+{
+"items": [
+"skelewag_sword"
+],
+"text": "A sword-like weapon dropped by Skelewags."
+},
+{
+"items": [
+"skreecher_soul"
+],
+"text": "Dropped by Skreechers. Used to craft the Sculk Boomer."
+},
+{
+"items": [
+"skunk_spray"
+],
+"text": "A skunk's noxious spray, usable as a throwable stink item."
+},
+{
+"items": [
+"sopa_de_macaco"
+],
+"text": "A soup crafted from a banana peel, a brown mushroom, a bone, and a bowl."
+},
+{
+"items": [
+"soul_heart"
+],
+"text": "A heart dropped by Soul Vultures."
+},
+{
+"items": [
+"spiked_scute"
+],
+"text": "Dropped by Alligator Snapping Turtles. Used to craft the Spiked Turtle Shell."
+},
+{
+"items": [
+"spiked_turtle_shell"
+],
+"text": "A helmet crafted from spiked scutes and a turtle shell."
+},
+{
+"items": [
+"squid_grapple"
+],
+"text": "A grappling tool crafted from lost tentacles, a crossbow, and copper."
+},
+{
+"items": [
+"stink_bottle"
+],
+"text": "A bottle of stink. Used to craft the Stink Ray."
+},
+{
+"items": [
+"stink_ray"
+],
+"text": "A ranged weapon that sprays stink."
+},
+{
+"items": [
+"straddle_helmet",
+"straddle_saddle",
+"straddleboard",
+"straddlite",
+"straddlite_block"
+],
+"text": "Straddlite gear and the block form of Straddlite, from the Nether lava. The Straddleboard is a lava-surfing board."
+},
+{
+"items": [
+"tarantula_hawk_elytra",
+"tarantula_hawk_wing",
+"tarantula_hawk_wing_fragment"
+],
+"text": "Tarantula hawk wings and their elytra."
+},
+{
+"items": [
+"tendon_whip"
+],
+"text": "A whip crafted from dropbear claws and tendons."
+},
+{
+"items": [
+"transmutation_table"
+],
+"text": "A table crafted from nether stars and farseer arms."
+},
+{
+"items": [
+"triops_eggs"
+],
+"text": "Eggs dropped by Triops."
+},
+{
+"items": [
+"unsettling_kimono"
+],
+"text": "A kimono dropped by Murmurs. Makes most undead creatures neutral toward the wearer."
+},
+{
+"items": [
+"vine_lasso"
+],
+"text": "A lasso crafted from vines, a lead, and shed snake skin."
+},
+{
+"items": [
+"void_worm_beak",
+"void_worm_eye",
+"void_worm_mandible",
+"void_worm_effigy"
+],
+"text": "Void Worm drops and the effigy used to summon it."
+},
+{
+"items": [
+"warped_mixture",
+"warped_muscle"
+],
+"text": "A warped substance used with warped creatures."
+}
+]

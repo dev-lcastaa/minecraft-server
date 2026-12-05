@@ -2,10 +2,13 @@ package clientfixes.emi;
 
 import dev.emi.emi.api.EmiApi;
 import dev.emi.emi.api.recipe.EmiRecipe;
+import com.mojang.datafixers.util.Pair;
 import dev.emi.emi.api.stack.EmiStack;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.components.EditBox;
+import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.core.registries.Registries;
@@ -13,10 +16,13 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.tags.TagKey;
+import net.minecraft.world.effect.MobEffectCategory;
+import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.ClickType;
 import net.minecraft.world.inventory.Slot;
+import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -36,16 +42,21 @@ import java.util.Locale;
  * The Ultimate Cookbook: every Delight-family food and drink with a recipe, browsable by tier.
  * Entries are discovered from the registries and EMI each time the book opens, so newly added
  * delight mods appear automatically. It is a container screen so EMI's Back button returns here.
+ * The Dog Food tab lists the dog-safe foods (serverfixes:dog_food) and what each gives a dog.
  */
 public final class CookbookScreen extends AbstractContainerScreen<AbstractContainerMenu> {
     private static final ResourceLocation TEXTURE = new ResourceLocation("emi_jei_compat", "textures/gui/cookbook.png");
-    private static final String[] TABS = {"tier_1", "tier_2", "tier_3", "tier_4", "drinks", "monster_foods", "unsorted"};
+    private static final String[] TABS = {"tier_1", "tier_2", "tier_3", "tier_4", "drinks", "monster_foods", "dog_food", "unsorted"};
     private static final int TAB_HEIGHT = 22, BOOK_HEIGHT = 163, COLUMNS = 6, ROWS = 5, CELL = 18;
     private static final int PER_PAGE = COLUMNS * ROWS, PER_SPREAD = PER_PAGE * 2;
     private static final int[] PAGE_X = {12, 136};
     private static final int GRID_Y = 33, TEXT = 0xFF3F2A14;
     private static final TagKey<Item> FD_DRINKS = tag("farmersdelight", "drinks");
     private static final TagKey<Item> EXCLUDED = tag("skillet_compat", "cookbook/excluded");
+    private static final TagKey<Item> DOG_FOOD = tag("serverfixes", "dog_food");
+    private static final int DOG_TAB = 6, UNSORTED_TAB = 7;
+    // Matches serverfixes.overhaul.DogFood: one food point is five dog hunger points.
+    private static final int DOG_HUNGER_PER_FOOD = 5;
 
     private static int lastTab;
 
@@ -106,18 +117,23 @@ public final class CookbookScreen extends AbstractContainerScreen<AbstractContai
         if (stack.m_204117_(tabTag(4)) || stack.m_41780_() == UseAnim.DRINK || stack.m_204117_(FD_DRINKS)) return 4;
         if (stack.m_204117_(tabTag(5))) return 5;
         for (int i = 0; i < 4; i++) if (stack.m_204117_(tabTag(i))) return i;
-        return 6;
+        return UNSORTED_TAB;
     }
 
     private void collectEntries() {
         for (int i = 0; i < TABS.length; i++) tabs.add(new ArrayList<>());
         for (Item item : ForgeRegistries.ITEMS.getValues()) {
             ResourceLocation id = ForgeRegistries.ITEMS.getKey(item);
-            if (id == null || !delightNamespace(id.m_135827_())) continue;
+            if (id == null) continue;
             ItemStack stack = new ItemStack(item);
-            if (stack.m_204117_(EXCLUDED) || !isDish(stack) || !hasRecipe(stack)) continue;
-            tabs.get(tabOf(stack)).add(stack);
-            all.add(stack);
+            boolean dogFood = stack.m_204117_(DOG_FOOD) && item.m_41473_() != null;
+            if (dogFood) tabs.get(DOG_TAB).add(stack);
+            if (delightNamespace(id.m_135827_()) && !stack.m_204117_(EXCLUDED) && isDish(stack) && hasRecipe(stack)) {
+                tabs.get(tabOf(stack)).add(stack);
+                all.add(stack);
+            } else if (dogFood) {
+                all.add(stack);
+            }
         }
         Comparator<ItemStack> byName = Comparator.comparing(s -> s.m_41786_().getString());
         tabs.forEach(list -> list.sort(byName));
@@ -131,7 +147,7 @@ public final class CookbookScreen extends AbstractContainerScreen<AbstractContai
 
     private List<Integer> visibleTabs() {
         List<Integer> visible = new ArrayList<>();
-        for (int i = 0; i < TABS.length; i++) if (i < 6 || !tabs.get(i).isEmpty()) visible.add(i);
+        for (int i = 0; i < TABS.length; i++) if (i != UNSORTED_TAB || !tabs.get(i).isEmpty()) visible.add(i);
         return visible;
     }
 
@@ -182,7 +198,13 @@ public final class CookbookScreen extends AbstractContainerScreen<AbstractContai
         super.m_88315_(graphics, mouseX, mouseY, partialTick);
         ItemStack hovered = stackAt(mouseX, mouseY);
         if (!hovered.m_41619_()) {
-            graphics.m_280153_(f_96547_, hovered, mouseX, mouseY);
+            if (tab == DOG_TAB && !searching()) {
+                List<Component> lines = new ArrayList<>(Screen.m_280152_(Minecraft.m_91087_(), hovered));
+                lines.addAll(dogFoodLines(hovered));
+                graphics.renderTooltip(f_96547_, lines, hovered.m_150921_(), hovered, mouseX, mouseY);
+            } else {
+                graphics.m_280153_(f_96547_, hovered, mouseX, mouseY);
+            }
             return;
         }
         int hoveredTab = tabAt(mouseX, mouseY);
@@ -235,6 +257,21 @@ public final class CookbookScreen extends AbstractContainerScreen<AbstractContai
 
     @Override
     protected void m_280003_(GuiGraphics graphics, int mouseX, int mouseY) {
+    }
+
+    static List<Component> dogFoodLines(ItemStack stack) {
+        List<Component> lines = new ArrayList<>();
+        FoodProperties food = stack.m_41720_().m_41473_();
+        if (food == null) return lines;
+        lines.add(Component.m_237115_("emi_jei_compat.cookbook.dog.header").m_130940_(ChatFormatting.GOLD));
+        lines.add(Component.m_237110_("emi_jei_compat.cookbook.dog.hunger",
+            food.m_38744_() * DOG_HUNGER_PER_FOOD).m_130940_(ChatFormatting.GRAY));
+        for (Pair<MobEffectInstance, Float> effect : food.m_38749_()) {
+            if (effect.getFirst().m_19544_().m_19483_() == MobEffectCategory.HARMFUL) continue;
+            lines.add(Component.m_237110_("emi_jei_compat.cookbook.dog.effect",
+                effect.getFirst().m_19544_().m_19482_()).m_130940_(ChatFormatting.BLUE));
+        }
+        return lines;
     }
 
     private Component tabName(int index) {

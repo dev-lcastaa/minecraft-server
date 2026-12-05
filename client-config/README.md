@@ -119,6 +119,10 @@ SHA-256: `230af45e645ebe36f621d0b4362afed6ad0faf940129f4363aaba8058f245576`
   shows it in EMI's status effect info. Descriptions longer than 12 lines get a
   scroll bar in that panel (mouse wheel, or click the bar) instead of spilling
   out of it; `emi-jei-compat` provides this. Client only.
+- Item info: every modded item has an EMI info page describing it, generated
+  from `tools/emi-info/descriptions` into `emi-jei-compat`. Client only.
+- Ultimate Cookbook Dog Food tab: lists the foods dogs can eat, with the dog
+  hunger and effects each one gives.
 - Backrooms: deaths keep all inventory, Better Inventory storage and exact XP,
   with the normal death screen followed by bed/anchor respawn. If the spawn is
   unavailable, use the normal Overworld spawn fallback. The pack-overhaul

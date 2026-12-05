@@ -1,0 +1,5 @@
+[
+{"items": ["ancient_sickle"], "text": "A sickle from Ender Sins, used as a harvesting tool for gathering the mod's special drops."},
+{"items": ["enderling_muscle", "firefly_muscle", "golem_heart", "shiny_muscle", "sticky_muscle", "warped_ribs"], "text": "A crafting material dropped by the mod's creatures (Enderling Muscle, Firefly Muscle, Golem Heart, Shiny Muscle, Sticky Muscle, Warped Ribs). Used in Ender Sins recipes."},
+{"items": ["enderling_muscle_block", "firefly_muscle_block", "golem_heart_block", "shiny_muscle_block", "sticky_muscle_block", "warped_ribs_block"], "text": "A compact storage block crafted from nine of the matching material. It can be crafted back into the items."}
+]

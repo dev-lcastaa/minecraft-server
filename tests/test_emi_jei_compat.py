@@ -82,6 +82,39 @@ class ScrollTest {
             for constant in re.findall(r'"(io\.github\.prismwork\.emiffect\.[\w.]+)"', plugin):
                 self.assertIn(constant.replace(".", "/") + ".class", names)
 
+    def test_every_modded_item_has_an_emi_info_page(self):
+        import importlib.util
+        import json
+        spec = importlib.util.spec_from_file_location("emi_info", ROOT / "tools/emi-info/build.py")
+        info = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(info)
+        known = info.inventory()
+        pages = info.load_descriptions()
+        described = [item for entries in pages.values() for entry in entries for item in entry["items"]]
+        self.assertEqual(sorted(set(known) - set(described)), [], "modded items without an info page")
+        self.assertEqual(sorted(set(described) - set(known)), [], "info pages for unknown items")
+        self.assertEqual(len(described), len(set(described)), "an item is described twice")
+        self.assertFalse(any(item.startswith("minecraft:") for item in described))
+        with ZipFile(JAR) as jar:
+            for namespace, entries in pages.items():
+                self.assertEqual(json.loads(jar.read(f"assets/emi_jei_compat/emi_info/{namespace}.json")), entries)
+            self.assertIn(b"dev/emi/emi/api/EmiEntrypoint", jar.read("clientfixes/emi/ItemInfoPlugin.class"))
+
+    def test_cookbook_has_a_dog_food_tab_matching_dog_feeding(self):
+        import json
+        import re
+        screen = (SOURCE / "src/clientfixes/emi/CookbookScreen.java").read_text()
+        dog_food = (ROOT / "tools/pack-overhaul-compat/src/serverfixes/overhaul/DogFood.java").read_text()
+        tabs = re.search(r"TABS = \{(.*?)\}", screen)[1].replace('"', "").replace(" ", "").split(",")
+        self.assertEqual(tabs.index("dog_food"), int(re.search(r"DOG_TAB = (\d+)", screen)[1]))
+        self.assertEqual(tabs[-1], "unsorted")
+        self.assertIn('tag("serverfixes", "dog_food")', screen)
+        self.assertEqual(re.search(r"DOG_HUNGER_PER_FOOD = (\d+)", screen)[1],
+                         re.search(r"HUNGER_PER_FOOD = (\d+)", dog_food)[1])
+        lang = json.loads((SOURCE / "assets/emi_jei_compat/lang/en_us.json").read_text())
+        for tab in tabs:
+            self.assertIn(f"emi_jei_compat.cookbook.tab.{tab}", lang)
+
     def test_coremod_applies_to_installed_emi_and_jei(self):
         classpath = os.environ.get("EMI_JEI_TEST_CLASSPATH")
         if not classpath:

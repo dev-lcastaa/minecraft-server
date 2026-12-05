@@ -1,0 +1,20 @@
+[
+ {
+  "items": [
+   "backported_animal_variants:blue_egg",
+   "backported_animal_variants:brown_egg"
+  ],
+  "text": "Colored chicken eggs laid by cold and warm chickens. Throw them like normal eggs to hatch chicks."
+ },
+ {
+  "items": [
+   "backported_animal_variants:cold_chicken_spawn_egg",
+   "backported_animal_variants:cold_cow_spawn_egg",
+   "backported_animal_variants:cold_pig_spawn_egg",
+   "backported_animal_variants:warm_chicken_spawn_egg",
+   "backported_animal_variants:warm_cow_spawn_egg",
+   "backported_animal_variants:warm_pig_spawn_egg"
+  ],
+  "text": "Spawn eggs for the cold and warm climate variants of chickens, cows and pigs."
+ }
+]

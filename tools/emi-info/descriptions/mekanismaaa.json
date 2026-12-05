@@ -1,0 +1,7 @@
+[
+{"items": ["glacio_fluorite_ore", "glacio_lead_ore", "glacio_osmium_ore", "glacio_tin_ore", "glacio_uranium_ore"], "text": "Mekanism ores that generate on Glacio. Mine them with an iron pickaxe or better to get raw Mekanism metals or fluorite."},
+{"items": ["mars_fluorite_ore", "mars_tin_ore", "mars_uranium_ore"], "text": "Mekanism ores that generate on Mars. Mine them with an iron pickaxe or better to get raw tin, uranium or fluorite."},
+{"items": ["mercury_lead_ore", "mercury_osmium_ore", "mercury_uranium_ore"], "text": "Mekanism ores that generate on Mercury. Mine them with an iron pickaxe or better to get raw lead, osmium or uranium."},
+{"items": ["moon_osmium_ore", "moon_tin_ore"], "text": "Mekanism ores that generate on the Moon. Mine them with an iron pickaxe or better to get raw osmium or tin."},
+{"items": ["venus_fluorite_ore", "venus_lead_ore", "venus_uranium_ore"], "text": "Mekanism ores that generate on Venus. Mine them with an iron pickaxe or better to get raw lead, uranium or fluorite."}
+]

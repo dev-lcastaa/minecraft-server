@@ -1,0 +1,180 @@
+[
+ {
+  "items": [
+   "acacia_canoe",
+   "birch_canoe",
+   "cherry_canoe",
+   "crimson_canoe",
+   "dark_oak_canoe",
+   "driftwood_canoe",
+   "jungle_canoe",
+   "mangrove_canoe",
+   "oak_canoe",
+   "spruce_canoe",
+   "warped_canoe"
+  ],
+  "text": "Small paddled canoe for one or two riders. Craft from planks and a wooden shovel in a boat-like pattern, then right-click water to place it."
+ },
+ {
+  "items": [
+   "acacia_canoe_with_chest",
+   "birch_canoe_with_chest",
+   "cherry_canoe_with_chest",
+   "crimson_canoe_with_chest",
+   "dark_oak_canoe_with_chest",
+   "driftwood_canoe_with_chest",
+   "jungle_canoe_with_chest",
+   "mangrove_canoe_with_chest",
+   "oak_canoe_with_chest",
+   "spruce_canoe_with_chest",
+   "warped_canoe_with_chest"
+  ],
+  "text": "A canoe with a chest attached. Craft a canoe together with a chest; sneak and right-click it to open the storage."
+ },
+ {
+  "items": [
+   "acacia_canoe_with_double_chest",
+   "birch_canoe_with_double_chest",
+   "cherry_canoe_with_double_chest",
+   "crimson_canoe_with_double_chest",
+   "dark_oak_canoe_with_double_chest",
+   "driftwood_canoe_with_double_chest",
+   "jungle_canoe_with_double_chest",
+   "mangrove_canoe_with_double_chest",
+   "oak_canoe_with_double_chest",
+   "spruce_canoe_with_double_chest",
+   "warped_canoe_with_double_chest"
+  ],
+  "text": "A canoe carrying a large double chest. Craft a canoe with two chests, or a chest canoe with another chest; sneak and right-click to open it."
+ },
+ {
+  "items": [
+   "acacia_dinghy",
+   "birch_dinghy",
+   "cherry_dinghy",
+   "crimson_dinghy",
+   "dark_oak_dinghy",
+   "driftwood_dinghy",
+   "jungle_dinghy",
+   "mangrove_dinghy",
+   "oak_dinghy",
+   "spruce_dinghy",
+   "warped_dinghy"
+  ],
+  "text": "Small wooden dinghy boat for a rider or two. Place it on water with right-click; see EMI for its recipe."
+ },
+ {
+  "items": [
+   "acacia_dinghy_with_chest",
+   "birch_dinghy_with_chest",
+   "cherry_dinghy_with_chest",
+   "crimson_dinghy_with_chest",
+   "dark_oak_dinghy_with_chest",
+   "driftwood_dinghy_with_chest",
+   "jungle_dinghy_with_chest",
+   "mangrove_dinghy_with_chest",
+   "oak_dinghy_with_chest",
+   "spruce_dinghy_with_chest",
+   "warped_dinghy_with_chest"
+  ],
+  "text": "A dinghy with a chest attached for carrying cargo. Sneak and right-click it to open the storage."
+ },
+ {
+  "items": [
+   "acacia_raft",
+   "birch_raft",
+   "cherry_raft",
+   "crimson_raft",
+   "dark_oak_raft",
+   "driftwood_raft",
+   "jungle_raft",
+   "mangrove_raft",
+   "oak_raft",
+   "spruce_raft",
+   "warped_raft"
+  ],
+  "text": "Simple log raft that floats on water and carries riders. Craft from three logs in a row and place it on water."
+ },
+ {
+  "items": [
+   "acacia_sailboat",
+   "birch_sailboat",
+   "cherry_sailboat",
+   "crimson_sailboat",
+   "dark_oak_sailboat",
+   "driftwood_sailboat",
+   "jungle_sailboat",
+   "mangrove_sailboat",
+   "oak_sailboat",
+   "spruce_sailboat",
+   "warped_sailboat"
+  ],
+  "text": "Sailing boat that catches the wind for fast travel on open water. Craft from planks and a banner, which becomes the sail, then place it on water."
+ },
+ {
+  "items": [
+   "acacia_sailboat_with_chest",
+   "birch_sailboat_with_chest",
+   "cherry_sailboat_with_chest",
+   "crimson_sailboat_with_chest",
+   "dark_oak_sailboat_with_chest",
+   "driftwood_sailboat_with_chest",
+   "jungle_sailboat_with_chest",
+   "mangrove_sailboat_with_chest",
+   "oak_sailboat_with_chest",
+   "spruce_sailboat_with_chest",
+   "warped_sailboat_with_chest"
+  ],
+  "text": "A sailboat with a chest attached for carrying cargo. Sneak and right-click it to open the storage."
+ },
+ {
+  "items": [
+   "acacia_supply_raft",
+   "birch_supply_raft",
+   "cherry_supply_raft",
+   "crimson_supply_raft",
+   "dark_oak_supply_raft",
+   "driftwood_supply_raft",
+   "jungle_supply_raft",
+   "mangrove_supply_raft",
+   "oak_supply_raft",
+   "spruce_supply_raft",
+   "warped_supply_raft"
+  ],
+  "text": "Raft with a chest on top for hauling goods across water. Craft a raft together with a chest."
+ },
+ {
+  "items": [
+   "crimson_boat",
+   "warped_boat",
+   "driftwood_boat"
+  ],
+  "text": "Boat made from crimson, warped or driftwood planks, behaving like the vanilla boat. Craft from planks and place it on water."
+ },
+ {
+  "items": [
+   "crimson_boat_with_chest",
+   "warped_boat_with_chest",
+   "driftwood_boat_with_chest"
+  ],
+  "text": "Crimson, warped or driftwood boat with a chest attached for cargo. Made by combining a boat and a chest; sneak and right-click to open the storage."
+ },
+ {
+  "items": [
+   "icebreaker"
+  ],
+  "text": "Sturdy iron ship that can plough through ice on frozen water while carrying riders. Crafted from iron ingots and iron blocks."
+ },
+ {
+  "items": [
+   "ship"
+  ],
+  "text": "Large ship with a furnace-powered engine room for crossing water with passengers and storage. Crafted from a chest boat, copper, a blast furnace, iron and planks."
+ },
+ {
+  "items": [
+   "trawling_net"
+  ],
+  "text": "Net made from string, iron and wool that is attached to a boat to catch fish and items from the water as you sail."
+ }
+]

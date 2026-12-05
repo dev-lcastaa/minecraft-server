@@ -1,0 +1,5 @@
+[
+{"items": ["bounty", "bounty-common", "bounty-uncommon", "bounty-rare", "bounty-epic"], "text": "A bounty contract listing items or entities to deliver and a reward. Pick them up from a Bounty Board and hold the right-click to read objectives; common to epic is the rarity."},
+{"items": ["bountyboard"], "text": "A board where villagers post bounties. Right-click it to take available bounties; it refreshes over time."},
+{"items": ["decree", "decree-known", "decree-unknown"], "text": "A decree that adds new bounties to a Bounty Board. Unknown decrees reveal their contents when opened."}
+]

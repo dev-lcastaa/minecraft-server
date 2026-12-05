@@ -1,0 +1,22 @@
+[
+ {
+  "items": [
+   "citadel:citadel_book"
+  ],
+  "text": "A book item from the Citadel library that opens an in-game guide for mods that use it."
+ },
+ {
+  "items": [
+   "citadel:debug"
+  ],
+  "text": "A developer debugging item. Not intended for normal play."
+ },
+ {
+  "items": [
+   "citadel:effect_item",
+   "citadel:fancy_item",
+   "citadel:icon_item"
+  ],
+  "text": "Internal Citadel display items used to render icons and effects in menus. They have no gameplay use."
+ }
+]

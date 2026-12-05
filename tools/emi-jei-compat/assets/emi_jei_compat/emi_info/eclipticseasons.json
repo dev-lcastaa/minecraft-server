@@ -1,0 +1,155 @@
+[
+ {
+  "items": [
+   "eclipticseasons:autumn_greenhouse_core",
+   "eclipticseasons:spring_greenhouse_core",
+   "eclipticseasons:summer_greenhouse_core",
+   "eclipticseasons:winter_greenhouse_core"
+  ],
+  "text": "Seasonal greenhouse core. Used in a greenhouse structure to make plants inside behave as if it were that season."
+ },
+ {
+  "items": [
+   "eclipticseasons:autumn_greenhouse_essence",
+   "eclipticseasons:spring_greenhouse_essence",
+   "eclipticseasons:summer_greenhouse_essence",
+   "eclipticseasons:winter_greenhouse_essence"
+  ],
+  "text": "Seasonal essence, used to craft the matching greenhouse core."
+ },
+ {
+  "items": [
+   "eclipticseasons:bamboo_wind_chimes",
+   "eclipticseasons:paper_wind_chimes",
+   "eclipticseasons:wind_chimes"
+  ],
+  "text": "Decorative wind chimes that ring in the breeze and hint at the weather. Hang them under a block."
+ },
+ {
+  "items": [
+   "eclipticseasons:block_in_wooden_grate_block"
+  ],
+  "text": "A wooden grate humidifier that raises humidity for plants in a greenhouse."
+ },
+ {
+  "items": [
+   "eclipticseasons:broom"
+  ],
+  "text": "A tool used to sweep away snow and similar weather buildup."
+ },
+ {
+  "items": [
+   "eclipticseasons:calendar"
+  ],
+  "text": "Shows the current day and season when used. Place or hold it to check the date."
+ },
+ {
+  "items": [
+   "eclipticseasons:dehumidifier"
+  ],
+  "text": "A greenhouse block that lowers humidity for plants inside."
+ },
+ {
+  "items": [
+   "eclipticseasons:empty"
+  ],
+  "text": "An empty placeholder item used by greenhouse mechanics."
+ },
+ {
+  "items": [
+   "eclipticseasons:greenhouse_core_container"
+  ],
+  "text": "A container used to hold a greenhouse core, powering the greenhouse."
+ },
+ {
+  "items": [
+   "eclipticseasons:growth_detector"
+  ],
+  "text": "A redstone block that outputs a signal depending on the growth of the crop in front of it in this season."
+ },
+ {
+  "items": [
+   "eclipticseasons:humidity_tank"
+  ],
+  "text": "A tank that supplies humidity to a greenhouse so plants can grow in off-season conditions."
+ },
+ {
+  "items": [
+   "eclipticseasons:hyetometer",
+   "eclipticseasons:hyetometer_stage_0",
+   "eclipticseasons:hyetometer_stage_1",
+   "eclipticseasons:hyetometer_stage_2",
+   "eclipticseasons:hyetometer_stage_3",
+   "eclipticseasons:hyetometer_stage_4"
+  ],
+  "text": "Measures rainfall. Hold it to see the current precipitation level; its icon changes with the level."
+ },
+ {
+  "items": [
+   "eclipticseasons:hygrometer",
+   "eclipticseasons:hygrometer_stage_0",
+   "eclipticseasons:hygrometer_stage_1",
+   "eclipticseasons:hygrometer_stage_2",
+   "eclipticseasons:hygrometer_stage_3",
+   "eclipticseasons:hygrometer_stage_4"
+  ],
+  "text": "Measures humidity. Hold it to see the current humidity level; its icon changes with the level."
+ },
+ {
+  "items": [
+   "eclipticseasons:pinwheel_blue",
+   "eclipticseasons:pinwheel_lime",
+   "eclipticseasons:pinwheel_orange"
+  ],
+  "text": "Decorative pinwheels that spin with the wind."
+ },
+ {
+  "items": [
+   "eclipticseasons:salt_wand"
+  ],
+  "text": "A wand that uses salt, used to melt snow or interact with weather effects."
+ },
+ {
+  "items": [
+   "eclipticseasons:season_quest_ceiling_hanging_sign",
+   "eclipticseasons:season_quest_wall_hanging_sign"
+  ],
+  "text": "A hanging sign tied to the seasonal quest. Place it from the ceiling or on a wall."
+ },
+ {
+  "items": [
+   "eclipticseasons:season_sensor"
+  ],
+  "text": "A redstone block that outputs a signal depending on the current season."
+ },
+ {
+  "items": [
+   "eclipticseasons:seasonal_prayer_scroll"
+  ],
+  "text": "A scroll used to pray for a particular season or weather."
+ },
+ {
+  "items": [
+   "eclipticseasons:seasons_chronicle"
+  ],
+  "text": "A guide book for Ecliptic Seasons explaining seasons, weather and greenhouses."
+ },
+ {
+  "items": [
+   "eclipticseasons:snowless_hometown"
+  ],
+  "text": "A decoration item related to snowless regions."
+ },
+ {
+  "items": [
+   "eclipticseasons:thermometer",
+   "eclipticseasons:thermometer_stage_0",
+   "eclipticseasons:thermometer_stage_1",
+   "eclipticseasons:thermometer_stage_2",
+   "eclipticseasons:thermometer_stage_3",
+   "eclipticseasons:thermometer_stage_4",
+   "eclipticseasons:thermometer_stage_5"
+  ],
+  "text": "Measures temperature. Hold it to read the current temperature; its icon changes with the level."
+ }
+]

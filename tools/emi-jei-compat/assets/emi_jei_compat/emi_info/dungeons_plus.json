@@ -1,0 +1,36 @@
+[
+ {
+  "items": [
+   "dungeons_plus:frosted_cowl"
+  ],
+  "text": "A helmet from Dungeons+ that offers protection in cold conditions. Found in Dungeons+ structures."
+ },
+ {
+  "items": [
+   "dungeons_plus:granite_gold_ore",
+   "dungeons_plus:granite_iron_ore"
+  ],
+  "text": "Gold and iron ore variants set in granite, generated in Dungeons+ structures. Mine them for the usual ore drops."
+ },
+ {
+  "items": [
+   "dungeons_plus:leviathan_blade"
+  ],
+  "text": "A powerful sword from Dungeons+, found as loot in the Leviathan dungeon."
+ },
+ {
+  "items": [
+   "dungeons_plus:soul_cannon",
+   "dungeons_plus:soul_cannon_first_person",
+   "dungeons_plus:soul_cannon_held",
+   "dungeons_plus:soul_cannon_inventory"
+  ],
+  "text": "The Soul Cannon, a ranged weapon found in Dungeons+ structures. The extra entries are display model variants of the same item."
+ },
+ {
+  "items": [
+   "dungeons_plus:warped_axe"
+  ],
+  "text": "An axe from Dungeons+, found as loot in the Warped Garden."
+ }
+]

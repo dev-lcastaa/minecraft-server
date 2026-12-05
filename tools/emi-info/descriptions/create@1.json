@@ -1,0 +1,1024 @@
+[
+ {
+  "items": [
+   "cardboard_boots",
+   "cardboard_boots_amethyst_trim",
+   "cardboard_boots_copper_trim",
+   "cardboard_boots_diamond_trim",
+   "cardboard_boots_emerald_trim",
+   "cardboard_boots_gold_trim",
+   "cardboard_boots_iron_trim",
+   "cardboard_boots_lapis_trim",
+   "cardboard_boots_netherite_trim",
+   "cardboard_boots_quartz_trim",
+   "cardboard_boots_redstone_trim",
+   "cardboard_chestplate",
+   "cardboard_chestplate_amethyst_trim",
+   "cardboard_chestplate_copper_trim",
+   "cardboard_chestplate_diamond_trim",
+   "cardboard_chestplate_emerald_trim",
+   "cardboard_chestplate_gold_trim",
+   "cardboard_chestplate_iron_trim",
+   "cardboard_chestplate_lapis_trim",
+   "cardboard_chestplate_netherite_trim",
+   "cardboard_chestplate_quartz_trim",
+   "cardboard_chestplate_redstone_trim",
+   "cardboard_helmet",
+   "cardboard_helmet_amethyst_trim",
+   "cardboard_helmet_copper_trim",
+   "cardboard_helmet_diamond_trim",
+   "cardboard_helmet_emerald_trim",
+   "cardboard_helmet_gold_trim",
+   "cardboard_helmet_iron_trim",
+   "cardboard_helmet_lapis_trim",
+   "cardboard_helmet_netherite_trim",
+   "cardboard_helmet_quartz_trim",
+   "cardboard_helmet_redstone_trim",
+   "cardboard_leggings",
+   "cardboard_leggings_amethyst_trim",
+   "cardboard_leggings_copper_trim",
+   "cardboard_leggings_diamond_trim",
+   "cardboard_leggings_emerald_trim",
+   "cardboard_leggings_gold_trim",
+   "cardboard_leggings_iron_trim",
+   "cardboard_leggings_lapis_trim",
+   "cardboard_leggings_netherite_trim",
+   "cardboard_leggings_quartz_trim",
+   "cardboard_leggings_redstone_trim"
+  ],
+  "text": "Cheap Create cardboard armor. Provides very light protection and can be crafted from cardboard; trimmed variants are the same armor with a smithing trim applied."
+ },
+ {
+  "items": [
+   "cut_andesite_brick_slab",
+   "cut_asurine_brick_slab",
+   "cut_calcite_brick_slab",
+   "cut_crimsite_brick_slab",
+   "cut_deepslate_brick_slab",
+   "cut_diorite_brick_slab",
+   "cut_dripstone_brick_slab",
+   "cut_granite_brick_slab",
+   "cut_limestone_brick_slab",
+   "cut_ochrum_brick_slab",
+   "cut_scorchia_brick_slab",
+   "cut_scoria_brick_slab",
+   "cut_tuff_brick_slab",
+   "cut_veridium_brick_slab"
+  ],
+  "text": "Slabs made from Create's cut stone brick types (andesite, asurine, calcite, crimsite, deepslate, diorite, dripstone, granite, limestone, ochrum, scorchia, scoria, tuff, veridium). Crafted from the matching bricks or stonecut."
+ },
+ {
+  "items": [
+   "cut_andesite_brick_stairs",
+   "cut_asurine_brick_stairs",
+   "cut_calcite_brick_stairs",
+   "cut_crimsite_brick_stairs",
+   "cut_deepslate_brick_stairs",
+   "cut_diorite_brick_stairs",
+   "cut_dripstone_brick_stairs",
+   "cut_granite_brick_stairs",
+   "cut_limestone_brick_stairs",
+   "cut_ochrum_brick_stairs",
+   "cut_scorchia_brick_stairs",
+   "cut_scoria_brick_stairs",
+   "cut_tuff_brick_stairs",
+   "cut_veridium_brick_stairs"
+  ],
+  "text": "Stairs made from Create's cut stone brick types (andesite, asurine, calcite, crimsite, deepslate, diorite, dripstone, granite, limestone, ochrum, scorchia, scoria, tuff, veridium). Crafted or stonecut from the matching bricks."
+ },
+ {
+  "items": [
+   "cut_andesite_brick_wall",
+   "cut_asurine_brick_wall",
+   "cut_calcite_brick_wall",
+   "cut_crimsite_brick_wall",
+   "cut_deepslate_brick_wall",
+   "cut_diorite_brick_wall",
+   "cut_dripstone_brick_wall",
+   "cut_granite_brick_wall",
+   "cut_limestone_brick_wall",
+   "cut_ochrum_brick_wall",
+   "cut_scorchia_brick_wall",
+   "cut_scoria_brick_wall",
+   "cut_tuff_brick_wall",
+   "cut_veridium_brick_wall"
+  ],
+  "text": "Walls made from Create's cut stone brick types (andesite, asurine, calcite, crimsite, deepslate, diorite, dripstone, granite, limestone, ochrum, scorchia, scoria, tuff, veridium). Crafted or stonecut from the matching bricks."
+ },
+ {
+  "items": [
+   "cut_andesite_bricks",
+   "cut_asurine_bricks",
+   "cut_calcite_bricks",
+   "cut_crimsite_bricks",
+   "cut_deepslate_bricks",
+   "cut_diorite_bricks",
+   "cut_dripstone_bricks",
+   "cut_granite_bricks",
+   "cut_limestone_bricks",
+   "cut_ochrum_bricks",
+   "cut_scorchia_bricks",
+   "cut_scoria_bricks",
+   "cut_tuff_bricks",
+   "cut_veridium_bricks"
+  ],
+  "text": "Decorative brick blocks in Create's cut stone types. Made by stonecutting or crafting the matching cut stone; also used for stairs, slabs and walls."
+ },
+ {
+  "items": [
+   "cut_andesite_slab",
+   "cut_asurine_slab",
+   "cut_calcite_slab",
+   "cut_crimsite_slab",
+   "cut_deepslate_slab",
+   "cut_diorite_slab",
+   "cut_dripstone_slab",
+   "cut_granite_slab",
+   "cut_limestone_slab",
+   "cut_ochrum_slab",
+   "cut_scorchia_slab",
+   "cut_scoria_slab",
+   "cut_tuff_slab",
+   "cut_veridium_slab"
+  ],
+  "text": "Slabs of Create's cut stone types (andesite, asurine, calcite, crimsite, deepslate, diorite, dripstone, granite, limestone, ochrum, scorchia, scoria, tuff, veridium). Crafted or stonecut from the matching cut stone."
+ },
+ {
+  "items": [
+   "cut_andesite_stairs",
+   "cut_asurine_stairs",
+   "cut_calcite_stairs",
+   "cut_crimsite_stairs",
+   "cut_deepslate_stairs",
+   "cut_diorite_stairs",
+   "cut_dripstone_stairs",
+   "cut_granite_stairs",
+   "cut_limestone_stairs",
+   "cut_ochrum_stairs",
+   "cut_scorchia_stairs",
+   "cut_scoria_stairs",
+   "cut_tuff_stairs",
+   "cut_veridium_stairs"
+  ],
+  "text": "Stairs of Create's cut stone types (andesite, asurine, calcite, crimsite, deepslate, diorite, dripstone, granite, limestone, ochrum, scorchia, scoria, tuff, veridium). Crafted or stonecut from the matching cut stone."
+ },
+ {
+  "items": [
+   "cut_andesite_wall",
+   "cut_asurine_wall",
+   "cut_calcite_wall",
+   "cut_crimsite_wall",
+   "cut_deepslate_wall",
+   "cut_diorite_wall",
+   "cut_dripstone_wall",
+   "cut_granite_wall",
+   "cut_limestone_wall",
+   "cut_ochrum_wall",
+   "cut_scorchia_wall",
+   "cut_scoria_wall",
+   "cut_tuff_wall",
+   "cut_veridium_wall"
+  ],
+  "text": "Walls of Create's cut stone types (andesite, asurine, calcite, crimsite, deepslate, diorite, dripstone, granite, limestone, ochrum, scorchia, scoria, tuff, veridium). Crafted or stonecut from the matching cut stone."
+ },
+ {
+  "items": [
+   "cut_andesite",
+   "cut_asurine",
+   "cut_calcite",
+   "cut_crimsite",
+   "cut_deepslate",
+   "cut_diorite",
+   "cut_dripstone",
+   "cut_granite",
+   "cut_limestone",
+   "cut_ochrum",
+   "cut_scorchia",
+   "cut_scoria",
+   "cut_tuff",
+   "cut_veridium"
+  ],
+  "text": "Smooth cut variants of Create's decorative stones, made by stonecutting or crafting the raw stone. Used as a base for bricks, stairs, slabs and walls."
+ },
+ {
+  "items": [
+   "asurine",
+   "crimsite"
+  ],
+  "text": "Decorative stone found as veins deep underground, used for building. Asurine is blue and crimsite is red; both can be cut into bricks, stairs, slabs and walls."
+ },
+ {
+  "items": [
+   "andesite_pillar",
+   "asurine_pillar",
+   "calcite_pillar",
+   "crimsite_pillar",
+   "deepslate_pillar",
+   "diorite_pillar",
+   "dripstone_pillar",
+   "granite_pillar"
+  ],
+  "text": "Decorative pillar block of Create's stone types. Crafted from the stone; place it to align with the axis you face, great for columns."
+ },
+ {
+  "items": [
+   "copper_shingles",
+   "exposed_copper_shingles"
+  ],
+  "text": "Decorative copper roofing blocks that oxidize like regular copper. Craft with copper; wax or use a honeycomb to stop aging."
+ },
+ {
+  "items": [
+   "copper_shingle_slab",
+   "exposed_copper_shingle_slab"
+  ],
+  "text": "Slab version of copper shingles. Oxidizes over time like copper."
+ },
+ {
+  "items": [
+   "copper_shingle_stairs",
+   "exposed_copper_shingle_stairs"
+  ],
+  "text": "Stairs version of copper shingles. Oxidizes over time like copper."
+ },
+ {
+  "items": [
+   "copper_tiles",
+   "exposed_copper_tiles"
+  ],
+  "text": "Decorative copper tile blocks that oxidize like regular copper. Craft with copper; wax them to prevent aging."
+ },
+ {
+  "items": [
+   "copper_tile_slab",
+   "exposed_copper_tile_slab"
+  ],
+  "text": "Slab version of copper tiles. Oxidizes over time like copper."
+ },
+ {
+  "items": [
+   "copper_tile_stairs",
+   "exposed_copper_tile_stairs"
+  ],
+  "text": "Stairs version of copper tiles. Oxidizes over time like copper."
+ },
+ {
+  "items": [
+   "acacia_window",
+   "bamboo_window",
+   "birch_window",
+   "cherry_window",
+   "crimson_window",
+   "dark_oak_window",
+   "industrial_iron_window"
+  ],
+  "text": "Decorative window block of a wood or metal type. Connected windows join into seamless glass panes; craft with a log or planks plus glass."
+ },
+ {
+  "items": [
+   "acacia_window_pane",
+   "bamboo_window_pane",
+   "birch_window_pane",
+   "cherry_window_pane",
+   "crimson_window_pane",
+   "dark_oak_window_pane",
+   "industrial_iron_window_pane"
+  ],
+  "text": "Thin pane version of a Create window. Connects to neighbouring panes like glass panes."
+ },
+ {
+  "items": [
+   "black_postbox",
+   "blue_postbox",
+   "brown_postbox",
+   "cyan_postbox",
+   "gray_postbox",
+   "green_postbox"
+  ],
+  "text": "Postbox for Create's package logistics, shown in several colours. Place one and set its address; packages inserted are sent to the matching address. Craft with a dye."
+ },
+ {
+  "items": [
+   "black_seat",
+   "blue_seat",
+   "brown_seat",
+   "cyan_seat",
+   "gray_seat",
+   "green_seat"
+  ],
+  "text": "Seat that players and mobs can sit on, including on moving contraptions. Right-click to sit; use a dye on it to recolour. Available in all dye colours."
+ },
+ {
+  "items": [
+   "black_table_cloth",
+   "blue_table_cloth",
+   "brown_table_cloth",
+   "cyan_table_cloth",
+   "gray_table_cloth",
+   "green_table_cloth"
+  ],
+  "text": "Table cloth that decorates blocks such as depots and shelves. Right-click a surface with it to cover it. Available in dye colours."
+ },
+ {
+  "items": [
+   "black_toolbox",
+   "blue_toolbox",
+   "brown_toolbox",
+   "cyan_toolbox",
+   "gray_toolbox",
+   "green_toolbox"
+  ],
+  "text": "Portable storage for tools that players near it can access via a keybind. Right-click to place; Sneak-pick up to keep contents. Available in dye colours."
+ },
+ {
+  "items": [
+   "black_valve_handle",
+   "blue_valve_handle",
+   "brown_valve_handle",
+   "copper_valve_handle",
+   "cyan_valve_handle",
+   "gray_valve_handle",
+   "green_valve_handle"
+  ],
+  "text": "Hand-operated rotation source. Right-click to turn it, rotating attached shafts and cogs in either direction. Use a dye to recolour."
+ },
+ {
+  "items": [
+   "andesite_bars",
+   "andesite_casing",
+   "andesite_door",
+   "andesite_ladder",
+   "andesite_scaffolding",
+   "brass_bars",
+   "brass_casing",
+   "brass_door",
+   "brass_ladder",
+   "brass_scaffolding",
+   "copper_bars",
+   "copper_casing",
+   "copper_door",
+   "copper_ladder",
+   "copper_scaffolding"
+  ],
+  "text": "Decorative metal or alloy building block. Includes doors, ladders, scaffolding, bars and casings in Create's andesite, brass and copper styles. Casings are used to build machines."
+ },
+ {
+  "items": [
+   "andesite_table_cloth",
+   "brass_table_cloth",
+   "copper_table_cloth"
+  ],
+  "text": "Table cover made from Create's metals. Place on a depot or similar block to decorate it. Available in andesite, brass and copper."
+ },
+ {
+  "items": [
+   "andesite_encased_cogwheel",
+   "andesite_encased_large_cogwheel",
+   "andesite_encased_shaft",
+   "brass_encased_cogwheel",
+   "brass_encased_large_cogwheel",
+   "brass_encased_shaft"
+  ],
+  "text": "Encased version of a shaft or cogwheel. Encases kinetic parts with andesite or brass casing so they can chain power through walls and connect to neighbours."
+ },
+ {
+  "items": [
+   "andesite_funnel",
+   "andesite_tunnel",
+   "brass_funnel",
+   "brass_tunnel"
+  ],
+  "text": "Logistics block for item transport. Funnels insert or extract items between containers and belts; tunnels cover belts and split items. Brass versions add filtering."
+ },
+ {
+  "items": [
+   "crushed_raw_aluminum",
+   "crushed_raw_copper",
+   "crushed_raw_gold",
+   "crushed_raw_iron",
+   "crushed_raw_lead",
+   "crushed_raw_nickel",
+   "crushed_raw_osmium",
+   "crushed_raw_platinum",
+   "crushed_raw_quicksilver",
+   "crushed_raw_silver",
+   "crushed_raw_tin",
+   "crushed_raw_uranium",
+   "crushed_raw_zinc"
+  ],
+  "text": "Crushed ore produced by crushing raw ore with Create crushing wheels. Smelt, blast or wash it to get ingots or nuggets."
+ },
+ {
+  "items": [
+   "cardboard_package_10x12",
+   "cardboard_package_10x8",
+   "cardboard_package_12x10",
+   "cardboard_package_12x12"
+  ],
+  "text": "Cardboard package used in Create's logistics network. Contains items sent through Chain Conveyors and Postboxes. Different sizes hold different layouts."
+ },
+ {
+  "items": [
+   "clipboard",
+   "clipboard_0",
+   "clipboard_1",
+   "clipboard_2"
+  ],
+  "text": "Clipboard for taking notes and ticking off checklists. Right-click to open and edit it, or place it on a wall. Numbered entries are page-state variants of the same item."
+ },
+ {
+  "items": [
+   "chest_minecart_contraption",
+   "furnace_minecart_contraption"
+  ],
+  "text": "Minecart carrying a chest or furnace as part of a Create contraption. Created with a Cart Assembler and moves along rails."
+ },
+ {
+  "items": [
+   "andesite_alloy"
+  ],
+  "text": "Basic Create material made from andesite and zinc or iron nuggets. Crafted into shafts, cogwheels and casings. Used throughout early Create automation."
+ },
+ {
+  "items": [
+   "andesite_alloy_block"
+  ],
+  "text": "Compact storage block of nine andesite alloy. Can be crafted back into the alloy ingots."
+ },
+ {
+  "items": [
+   "adjustable_chain_gearshift"
+  ],
+  "text": "Rotation block that changes speed of a power chain. Powered by a redstone signal, it can alter the rotation speed of connected parts."
+ },
+ {
+  "items": [
+   "analog_lever"
+  ],
+  "text": "Lever that outputs a variable redstone signal. Right-click to raise strength, sneak and right-click to lower it."
+ },
+ {
+  "items": [
+   "attribute_filter"
+  ],
+  "text": "Filter that matches items by attributes such as being edible, enchanted or colored. Set in the filter menu, then use in funnels, depots, and similar logistics."
+ },
+ {
+  "items": [
+   "filter"
+  ],
+  "text": "Filter that lets you select a list of exact items. Use it with funnels, deployers and brass tunnels to allow or block specific items."
+ },
+ {
+  "items": [
+   "bar_of_chocolate"
+  ],
+  "text": "Tasty chocolate snack made by pouring molten chocolate into a Create Basin and compressing it. Eat it for a quick food bonus."
+ },
+ {
+  "items": [
+   "basin"
+  ],
+  "text": "Container used by mixers and presses for liquid-and-item recipes. Place under a Mechanical Mixer or Press and pipe fluids in or drop items in."
+ },
+ {
+  "items": [
+   "belt_connector"
+  ],
+  "text": "Mechanical belt for moving items and entities. Use on two shafts or cogwheels to connect them; right-click with a dye or shaft to change settings."
+ },
+ {
+  "items": [
+   "blaze_burner"
+  ],
+  "text": "Heating block used to power Create's mixer and basin recipes. Right-click to light it with blaze cake or fuel; adds a heated or superheated state beneath basins."
+ },
+ {
+  "items": [
+   "blaze_cake"
+  ],
+  "text": "Special cake that gives a Blaze Burner superheated state. Right-click with it on a lit blaze burner to boost it temporarily."
+ },
+ {
+  "items": [
+   "blaze_cake_base"
+  ],
+  "text": "Intermediate used to craft Blaze Cake. Combine with a blaze rod or heat to finish."
+ },
+ {
+  "items": [
+   "bound_cardboard_block"
+  ],
+  "text": "Cardboard block that has been bound with string. Used for packaging and storage; can be unbound by breaking."
+ },
+ {
+  "items": [
+   "brass_block"
+  ],
+  "text": "Compact storage block of brass. Crafted from nine brass ingots or dye-free decorative use."
+ },
+ {
+  "items": [
+   "brass_hand"
+  ],
+  "text": "Mechanical hand placed on a Mechanical Arm, letting it grab items with filters. Used to build item-moving automation."
+ },
+ {
+  "items": [
+   "brass_ingot"
+  ],
+  "text": "Alloy ingot made from copper and zinc in a Basin with heat. Used for brass casings, sheets and advanced Create machines."
+ },
+ {
+  "items": [
+   "brass_nugget"
+  ],
+  "text": "Small piece of brass, crafted from an ingot or smelted from items. Nine nuggets make one ingot."
+ },
+ {
+  "items": [
+   "brass_sheet"
+  ],
+  "text": "Thin brass plate made by rolling a brass ingot in a Mechanical Press. Used in advanced crafting such as precision mechanisms."
+ },
+ {
+  "items": [
+   "builders_tea"
+  ],
+  "text": "Hot tea made from tea and milk. Drinking it restores hunger and grants a Haste effect."
+ },
+ {
+  "items": [
+   "cardboard"
+  ],
+  "text": "Light, cheap material made by pressing paper. Used for packages and cardboard armor and tools."
+ },
+ {
+  "items": [
+   "cardboard_block"
+  ],
+  "text": "Block of compressed cardboard. Craft from cardboard; used for building and packaging."
+ },
+ {
+  "items": [
+   "cardboard_sword"
+  ],
+  "text": "Silly weak sword made of cardboard. Deals very little damage but is cheap to craft."
+ },
+ {
+  "items": [
+   "cart_assembler"
+  ],
+  "text": "Rail block that turns a minecart into a contraption carrier. Power it with redstone to assemble contraptions riding on a minecart."
+ },
+ {
+  "items": [
+   "chain_conveyor"
+  ],
+  "text": "Conveyor made of chains that carries items and packages between machines. Use with wrench to connect to other chain conveyors."
+ },
+ {
+  "items": [
+   "chocolate_bucket"
+  ],
+  "text": "Bucket filled with molten chocolate. Place it to create a chocolate fluid source, or use it with pipes."
+ },
+ {
+  "items": [
+   "chocolate_glazed_berries"
+  ],
+  "text": "Sweet berries dipped in chocolate. Made by dipping berries in a Basin with molten chocolate."
+ },
+ {
+  "items": [
+   "chromatic_compound"
+  ],
+  "text": "Intermediate material made by processing glowstone, redstone and similar ingredients. Used to make Refined Radiance and Shadow Steel."
+ },
+ {
+  "items": [
+   "chute"
+  ],
+  "text": "Vertical item transport tube. Items move downward, and with a fan they move upward. Connect with funnels, hatches or depots."
+ },
+ {
+  "items": [
+   "cinder_flour"
+  ],
+  "text": "Powder made by crushing netherrack. Used as an ingredient in some Create recipes such as Blaze Burner components."
+ },
+ {
+  "items": [
+   "clockwork_bearing"
+  ],
+  "text": "Bearing that rotates a contraption like a clock hand. Add a rotation structure and attach with Super Glue."
+ },
+ {
+  "items": [
+   "clutch"
+  ],
+  "text": "Rotation switch. When powered by redstone, it disconnects power from one side to the other, stopping rotation."
+ },
+ {
+  "items": [
+   "cogwheel"
+  ],
+  "text": "Small gear that transfers rotation to adjacent cogs and changes direction. Craft with andesite alloy and wood."
+ },
+ {
+  "items": [
+   "content_observer"
+  ],
+  "text": "Observer that outputs a redstone signal when the container, belt or tank it faces holds a specific item or fluid. Can be filtered."
+ },
+ {
+  "items": [
+   "contraption_controls"
+  ],
+  "text": "Control panel that lets a rider operate a moving contraption. Place it on a contraption and use it to send signals to the contraption."
+ },
+ {
+  "items": [
+   "controller_rail"
+  ],
+  "text": "Powered rail for Create carts. Accelerates a Cart Assembler or minecart contraption and keeps it moving at the right speed."
+ },
+ {
+  "items": [
+   "controls"
+  ],
+  "text": "Train control block placed in a train carriage. Sit in the seat and use it to drive the train."
+ },
+ {
+  "items": [
+   "copper_backtank"
+  ],
+  "text": "Wearable air tank that supplies air to Create tools and diving gear. Worn like a chestplate; fills when connected to a Rotation power source and works with the Extendo Grip."
+ },
+ {
+  "items": [
+   "copper_backtank_placeable"
+  ],
+  "text": "Placeable version of the Copper Backtank. When powered, it fills with air and keeps nearby players supplied."
+ },
+ {
+  "items": [
+   "copper_diving_boots"
+  ],
+  "text": "Boots that let players walk along the bottom of water or lava and sink quickly. Cannot swim up except with other help."
+ },
+ {
+  "items": [
+   "copper_diving_helmet"
+  ],
+  "text": "Helmet that lets the player breathe underwater when supplied air from a Copper Backtank."
+ },
+ {
+  "items": [
+   "copper_nugget"
+  ],
+  "text": "Small piece of copper. Nine nuggets make one copper ingot, and they can be used in recipes."
+ },
+ {
+  "items": [
+   "copper_sheet"
+  ],
+  "text": "Thin copper plate made by rolling a copper ingot in a Mechanical Press. Used for crafting and roofing, and oxidizes over time."
+ },
+ {
+  "items": [
+   "copycat_panel"
+  ],
+  "text": "Thin decorative panel that takes on the look of any block. Right-click with a block to copy its appearance."
+ },
+ {
+  "items": [
+   "copycat_step"
+  ],
+  "text": "Half-step decorative block that copies the look of any block. Right-click with a block to apply its texture."
+ },
+ {
+  "items": [
+   "crafter_slot_cover"
+  ],
+  "text": "Cover that blocks a slot on a Mechanical Crafter. Place it on a slot to keep it empty in the crafting grid."
+ },
+ {
+  "items": [
+   "crafting_blueprint"
+  ],
+  "text": "Blueprint that shows a recipe for the Mechanical Crafter. Place it and fill the recipe slots to use in automated crafting."
+ },
+ {
+  "items": [
+   "creative_blaze_cake"
+  ],
+  "text": "Creative-only cake that gives a Blaze Burner permanent superheated state. Not obtainable in survival."
+ },
+ {
+  "items": [
+   "creative_crate"
+  ],
+  "text": "Creative-only crate with unlimited items of one type. Set the item and it can be taken without limit."
+ },
+ {
+  "items": [
+   "creative_fluid_tank"
+  ],
+  "text": "Creative-only tank with unlimited fluid. Configure the fluid and it fills pipes and machines forever."
+ },
+ {
+  "items": [
+   "creative_motor"
+  ],
+  "text": "Creative-only rotation source with adjustable speed. Not obtainable in survival."
+ },
+ {
+  "items": [
+   "crushing_wheel"
+  ],
+  "text": "Large wheel that crushes items passing between two linked wheels. Place two facing each other and power them with rotation to process ore."
+ },
+ {
+  "items": [
+   "cuckoo_clock"
+  ],
+  "text": "Decorative clock that tells time in-game. It chimes when day or night changes and can also be powered to move."
+ },
+ {
+  "items": [
+   "deepslate_zinc_ore"
+  ],
+  "text": "Zinc ore found in deepslate caves. Mine it for raw zinc, which can be smelted into zinc ingots for brass."
+ },
+ {
+  "items": [
+   "deployer"
+  ],
+  "text": "Machine that acts like a player. Powered by rotation, it can place blocks, use items, or attack in front of it."
+ },
+ {
+  "items": [
+   "depot"
+  ],
+  "text": "Slab that holds an item for processing. Used with deployers, presses and fans so items can be processed in place."
+ },
+ {
+  "items": [
+   "desk_bell"
+  ],
+  "text": "Bell that rings when pressed. Use it to call attention; it outputs a redstone signal when rung."
+ },
+ {
+  "items": [
+   "display_board"
+  ],
+  "text": "Large board that shows text from a Display Link. Connect a Display Link to show data such as train schedules."
+ },
+ {
+  "items": [
+   "display_link"
+  ],
+  "text": "Block that sends data to a display board or sign. Place it next to a source and a target and configure what it shows."
+ },
+ {
+  "items": [
+   "dough"
+  ],
+  "text": "Basic food ingredient made from wheat flour and water. Can be baked into bread or used in recipes."
+ },
+ {
+  "items": [
+   "electron_tube"
+  ],
+  "text": "Component used in advanced Create crafting, such as the precision mechanism, made from polished rose quartz."
+ },
+ {
+  "items": [
+   "elevator_contact"
+  ],
+  "text": "Floor sensor for elevators. Place it on each floor so the elevator pulley knows where to stop."
+ },
+ {
+  "items": [
+   "elevator_pulley"
+  ],
+  "text": "Pulls a cabin up and down. Place it above the shaft and power it to build working elevators."
+ },
+ {
+  "items": [
+   "empty_blaze_burner"
+  ],
+  "text": "Blaze burner without a blaze. Insert a captured blaze or blaze cake to make a working heater."
+ },
+ {
+  "items": [
+   "empty_schematic"
+  ],
+  "text": "Blank schematic used to save a structure. Use with a Schematic Table to load or print."
+ },
+ {
+  "items": [
+   "encased_chain_drive"
+  ],
+  "text": "Chain drive that links rotation along a chain of connected blocks. Use with Gearshift or wrench to pass power."
+ },
+ {
+  "items": [
+   "encased_fan"
+  ],
+  "text": "Fan that pushes or pulls air to process items. Needs rotation and heat or water to bake or wash items."
+ },
+ {
+  "items": [
+   "experience_block"
+  ],
+  "text": "Compact storage of experience. Obtained by crafting nine experience nuggets; can be placed to make a block."
+ },
+ {
+  "items": [
+   "experience_nugget"
+  ],
+  "text": "Item holding experience. Right-click to gain XP, or craft nine into a block of experience."
+ },
+ {
+  "items": [
+   "extendo_grip"
+  ],
+  "text": "Tool that extends reach. Hold in your off-hand to gain longer range for items and breaking; uses air from a backtank."
+ },
+ {
+  "items": [
+   "factory_gauge"
+  ],
+  "text": "Smart gauge for automating factories. Place it on a machine and set a requested item; it requests supplies."
+ },
+ {
+  "items": [
+   "fluid_pipe"
+  ],
+  "text": "Pipe that carries fluids between tanks and machines. Connect with a wrench and a pump moves the fluid."
+ },
+ {
+  "items": [
+   "fluid_tank"
+  ],
+  "text": "Large tank that stores fluids. Multiple tanks can be stacked and merge into a bigger tank."
+ },
+ {
+  "items": [
+   "fluid_valve"
+  ],
+  "text": "Valve that opens or closes a fluid pipe. Control it with a wrench or rotation."
+ },
+ {
+  "items": [
+   "flywheel"
+  ],
+  "text": "Heavy wheel that stores rotation. Adds inertia to help smooth power; also decorative."
+ },
+ {
+  "items": [
+   "framed_glass"
+  ],
+  "text": "Clear glass block with a metal frame. Connected framed glass joins into a seamless window."
+ },
+ {
+  "items": [
+   "framed_glass_door"
+  ],
+  "text": "Door made of framed glass. Opens like a normal door and lets light through."
+ },
+ {
+  "items": [
+   "framed_glass_pane"
+  ],
+  "text": "Thin pane of framed glass. Connects to nearby panes and glass blocks."
+ },
+ {
+  "items": [
+   "framed_glass_trapdoor"
+  ],
+  "text": "Trapdoor made of framed glass. Opens like a normal trapdoor and lets light through."
+ },
+ {
+  "items": [
+   "horizontal_framed_glass"
+  ],
+  "text": "Framed glass block with horizontal frame lines. Connects to nearby horizontal framed glass."
+ },
+ {
+  "items": [
+   "horizontal_framed_glass_pane"
+  ],
+  "text": "Pane version of horizontal framed glass. Connects to neighbouring panes."
+ },
+ {
+  "items": [
+   "gantry_carriage"
+  ],
+  "text": "Block that moves along a Gantry Shaft carrying a contraption. Place on a shaft and power it to slide."
+ },
+ {
+  "items": [
+   "gantry_shaft"
+  ],
+  "text": "Rail for gantry carriages. Powered by rotation, it moves the carriage and contraption along it."
+ },
+ {
+  "items": [
+   "gearbox"
+  ],
+  "text": "Casing that redirects rotation. Connects shafts on all sides and can reverse direction."
+ },
+ {
+  "items": [
+   "gearshift"
+  ],
+  "text": "Redstone-controlled rotation reverser. When powered, it flips the direction of rotation."
+ },
+ {
+  "items": [
+   "goggles"
+  ],
+  "text": "Engineer's Goggles show detailed info on kinetic machines. Wear them to read speed and stress when looking at Create blocks."
+ },
+ {
+  "items": [
+   "golden_sheet"
+  ],
+  "text": "Thin gold plate made by pressing a gold ingot. Used in advanced Create crafting."
+ },
+ {
+  "items": [
+   "hand_crank"
+  ],
+  "text": "Manual rotation source. Hold right-click to turn the crank and power connected shafts."
+ },
+ {
+  "items": [
+   "handheld_worldshaper"
+  ],
+  "text": "Creative-only tool for building. Select shapes and apply them to a large area; not obtainable in survival."
+ },
+ {
+  "items": [
+   "haunted_bell"
+  ],
+  "text": "Bell that makes it dark when rung. Ring it to reduce light and disrupt nearby mobs."
+ },
+ {
+  "items": [
+   "honey_bucket"
+  ],
+  "text": "Bucket of honey. Place it to create a honey fluid source or use it with pipes."
+ },
+ {
+  "items": [
+   "honeyed_apple"
+  ],
+  "text": "Apple coated in honey. Made in a Basin with honey; eat it for a sweet boost."
+ },
+ {
+  "items": [
+   "hose_pulley"
+  ],
+  "text": "Pulley with a hose that pumps fluid from a body of liquid. Lower it into a pool to drain or fill an area."
+ },
+ {
+  "items": [
+   "incomplete_precision_mechanism"
+  ],
+  "text": "Intermediate used while crafting a precision mechanism by sequenced assembly. Not meant to be used directly."
+ },
+ {
+  "items": [
+   "incomplete_track"
+  ],
+  "text": "Intermediate used while crafting a train track by sequenced assembly. Not meant to be used directly."
+ },
+ {
+  "items": [
+   "industrial_iron_block"
+  ],
+  "text": "Decorative iron block with an industrial look. Crafted from iron sheets and used in building."
+ },
+ {
+  "items": [
+   "iron_sheet"
+  ],
+  "text": "Thin iron plate made by pressing an iron ingot. Used for crafting and casings."
+ },
+ {
+  "items": [
+   "item_drain"
+  ],
+  "text": "Drains items into a fluid container. Place over a basin or tank to empty fluids from items."
+ },
+ {
+  "items": [
+   "item_hatch"
+  ],
+  "text": "Opening that lets items enter or leave a chute or belt. Place on the side of a conveyor."
+ }
+]

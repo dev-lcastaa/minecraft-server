@@ -1,0 +1,181 @@
+[
+ {
+  "items": [
+   "beeftenderloin",
+   "ham",
+   "legcow",
+   "porkloin",
+   "porkribs",
+   "sheeploin",
+   "sheeprack",
+   "sheepshank"
+  ],
+  "text": "Raw cut of meat obtained by butchering a carcass with a cleaver. Cook it in a furnace, smoker or campfire before eating."
+ },
+ {
+  "items": [
+   "cleaver"
+  ],
+  "text": "A heavy butcher's blade used to process hanging carcasses into meat and hides. Right-click a hooked carcass with it to carve it up."
+ },
+ {
+  "items": [
+   "coockedbeeftenderloin",
+   "cooked_ham",
+   "cooked_leg_cow",
+   "cooked_sheeploin",
+   "cookedporkloin",
+   "cookedporkribs",
+   "cookedsheeprack",
+   "cookedsheepshank"
+  ],
+  "text": "Cooked cut of meat obtained by butchering an animal and cooking the raw cut. Can be eaten as food."
+ },
+ {
+  "items": [
+   "cow_hide",
+   "goat_fur",
+   "hoglinskin",
+   "sheephide"
+  ],
+  "text": "Hide taken from a butchered carcass. Tan it on a leather tanner rack to make leather."
+ },
+ {
+  "items": [
+   "dead_cow",
+   "deadchiken",
+   "deadgoat",
+   "deadhoglin",
+   "deadllama",
+   "deadpig",
+   "deadrabbitblack",
+   "deadrabbitblackandwhite",
+   "deadrabbitbrown",
+   "deadrabbitgold",
+   "deadrabbitsalt",
+   "deadrabbitwhite",
+   "deadsheep",
+   "deadstrider"
+  ],
+  "text": "Carcass item of a slaughtered animal. Place it or hang it on a meat hook, then use a cleaver to butcher it into cuts of meat and hides."
+ },
+ {
+  "items": [
+   "deadchickenblock",
+   "deadchickenblockskinned",
+   "deadcowblock",
+   "deadcowblockskinned",
+   "deadcowblockskinned_2",
+   "deadgoatblock",
+   "deadgoatskinnedblock",
+   "deadhoglinblock",
+   "deadllamablock",
+   "deadllamaskinnedblock",
+   "deadpigblock",
+   "deadrabbitblock",
+   "deadrabbitblock_2",
+   "deadrabbitblock_3",
+   "deadrabbitblock_4",
+   "deadrabbitblock_5",
+   "deadrabbitblockw_1",
+   "deadrabiitskinnedblock",
+   "deadsheepblock",
+   "deadsheepblock_2",
+   "deadsheepskinnedblock",
+   "deadstriderblock",
+   "deadstriderblockskinned"
+  ],
+  "text": "Placed carcass block of a slaughtered animal. Hang it on a meat hook and use a cleaver to butcher it into cuts of meat and hides."
+ },
+ {
+  "items": [
+   "hokedhoglin",
+   "hooked_goat",
+   "hookedcow",
+   "hookedcowprocess_1",
+   "hookedcowprocess_12",
+   "hookedcowprocess_2",
+   "hookedcowprocess_22",
+   "hookedcowprocess_3",
+   "hookedcowprocess_32",
+   "hookedcowskinned",
+   "hookedcowskinned_2",
+   "hookedgoatp_1",
+   "hookedgoatp_12",
+   "hookedgoatp_2",
+   "hookedgoatp_22",
+   "hookedgoatp_3",
+   "hookedgoatp_32",
+   "hookedgoatskinned",
+   "hookedhoglin_1",
+   "hookedhoglin_12",
+   "hookedhoglinp_2",
+   "hookedhoglinp_22",
+   "hookedhoglinp_3",
+   "hookedhoglinp_32",
+   "hookedllama",
+   "hookedllamap_1",
+   "hookedllamap_12",
+   "hookedllamap_2",
+   "hookedllamap_22",
+   "hookedllamap_3",
+   "hookedllamap_32",
+   "hookedllamaskinned",
+   "hookedpig",
+   "hookedpigp_1",
+   "hookedpigp_12",
+   "hookedpigp_2",
+   "hookedpigp_22",
+   "hookedpigp_3",
+   "hookedpigp_32",
+   "hookedsheep",
+   "hookedsheepp_1",
+   "hookedsheepp_12",
+   "hookedsheepp_2",
+   "hookedsheepp_22",
+   "hookedsheepp_3",
+   "hookedsheepp_32",
+   "hookedsheepskinned",
+   "hookedsheepskinned_2"
+  ],
+  "text": "Stage of a carcass hanging on a meat hook while it is being butchered. Use a cleaver on it to skin it and cut off meat, step by step."
+ },
+ {
+  "items": [
+   "hook"
+  ],
+  "text": "Place on a block to hang a carcass from. Right-click it with a dead animal item to hang it, then work on it with a cleaver."
+ },
+ {
+  "items": [
+   "rack",
+   "rackcow",
+   "rackgoat",
+   "rackhoglin",
+   "racksheep"
+  ],
+  "text": "A rack used to stretch and cure hides into leather. Place a hide on it to tan it."
+ },
+ {
+  "items": [
+   "roasted_goat",
+   "roastedllama",
+   "roaster",
+   "roaster_cow",
+   "roaster_cow_roasted",
+   "roaster_goat",
+   "roaster_pig",
+   "roaster_pig_roasted",
+   "roaster_sheep",
+   "roaster_sheep_roasted",
+   "roasterllama"
+  ],
+  "text": "Roasting pan for cooking a whole animal. Place a carcass on it and cook it over a heat source to get roasted meat."
+ },
+ {
+  "items": [
+   "skullcow"
+  ],
+  "text": "Cow skull, a decorative item obtained when butchering a cow carcass."
+ }
+]

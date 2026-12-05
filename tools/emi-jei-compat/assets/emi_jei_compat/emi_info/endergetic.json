@@ -1,0 +1,247 @@
+[
+ {
+  "items": [
+   "endergetic:acidian_lantern",
+   "endergetic:ender_campfire",
+   "endergetic:ender_lantern",
+   "endergetic:ender_torch"
+  ],
+  "text": "Light source made with ender or acidian flame. Ender light blocks do not burn out in the End and give a distinct glow."
+ },
+ {
+  "items": [
+   "endergetic:activated_mystical_obsidian_activation_rune",
+   "endergetic:mystical_obsidian_activation_rune",
+   "endergetic:mystical_obsidian_rune"
+  ],
+  "text": "Rune block with a mystical obsidian base. Activation runes react to redstone signals or magic, and can be turned on."
+ },
+ {
+  "items": [
+   "endergetic:black_bolloom_balloon",
+   "endergetic:blue_bolloom_balloon",
+   "endergetic:bolloom_balloon",
+   "endergetic:brown_bolloom_balloon",
+   "endergetic:cyan_bolloom_balloon",
+   "endergetic:gray_bolloom_balloon",
+   "endergetic:green_bolloom_balloon",
+   "endergetic:light_blue_bolloom_balloon",
+   "endergetic:light_gray_bolloom_balloon",
+   "endergetic:lime_bolloom_balloon",
+   "endergetic:magenta_bolloom_balloon",
+   "endergetic:orange_bolloom_balloon",
+   "endergetic:pink_bolloom_balloon",
+   "endergetic:purple_bolloom_balloon",
+   "endergetic:red_bolloom_balloon",
+   "endergetic:white_bolloom_balloon",
+   "endergetic:yellow_bolloom_balloon"
+  ],
+  "text": "Colourful bolloom balloon. Right-click it onto a block or fence to tie it there and it floats up; its colour depends on the dye used."
+ },
+ {
+  "items": [
+   "endergetic:bolloom_bud"
+  ],
+  "text": "Bud of the bolloom plant, found on the underside of end islands. Grows into bolloom fruit, and bolloom fruit can be eaten."
+ },
+ {
+  "items": [
+   "endergetic:bolloom_crate"
+  ],
+  "text": "Storage block holding nine bolloom fruit. Crafted from bolloom fruit and can be crafted back."
+ },
+ {
+  "items": [
+   "endergetic:bolloom_fruit"
+  ],
+  "text": "Fruit of the bolloom plant in the End. Edible, and used to craft bolloom balloons and crates."
+ },
+ {
+  "items": [
+   "endergetic:boof_block"
+  ],
+  "text": "Bouncy block that launches entities upward and inflates when struck. Crafted from booflo hide."
+ },
+ {
+  "items": [
+   "endergetic:booflo_hide"
+  ],
+  "text": "Hide dropped by booflo, used to craft boof blocks and booflo vests."
+ },
+ {
+  "items": [
+   "endergetic:booflo_spawn_egg",
+   "endergetic:eetle_spawn_egg",
+   "endergetic:puff_bug_spawn_egg",
+   "endergetic:purpoid_spawn_egg"
+  ],
+  "text": "Spawn egg that creates the named Endergetic Expansion creature when used on a block."
+ },
+ {
+  "items": [
+   "endergetic:booflo_vest"
+  ],
+  "text": "Chest armor made from booflo hide. Lets you use the booflo's inflation trick for extra jumping height and cushioning."
+ },
+ {
+  "items": [
+   "endergetic:chiseled_end_stone_bricks",
+   "endergetic:chiseled_eumus_bricks",
+   "endergetic:cracked_end_stone_bricks",
+   "endergetic:cracked_eumus_bricks",
+   "endergetic:cracked_purpur_block",
+   "endergetic:eumus_brick",
+   "endergetic:eumus_brick_slab",
+   "endergetic:eumus_brick_stairs",
+   "endergetic:eumus_brick_wall",
+   "endergetic:eumus_bricks"
+  ],
+  "text": "Decorative building block of the End biomes, in chiseled, cracked, brick, slab, stair and wall forms. Crafted from eumus or End stone materials."
+ },
+ {
+  "items": [
+   "endergetic:chiseled_poise_bookshelf",
+   "endergetic:poise_bookshelf"
+  ],
+  "text": "Poise wood bookshelf that counts toward enchantment power like a normal bookshelf. Crafted from poise planks and books."
+ },
+ {
+  "items": [
+   "endergetic:cooked_eetle_egg"
+  ],
+  "text": "Eetle egg cooked in a furnace, smoker or campfire. Can be eaten as food."
+ },
+ {
+  "items": [
+   "endergetic:crystal_holder"
+  ],
+  "text": "Holder that supports an end crystal. Craft it from obsidian and place an end crystal on top."
+ },
+ {
+  "items": [
+   "endergetic:eetle_egg"
+  ],
+  "text": "Egg laid by eetles. Can be cooked into an edible item, and hatches into baby eetles if left in the End."
+ },
+ {
+  "items": [
+   "endergetic:end_corrock",
+   "endergetic:end_corrock_block",
+   "endergetic:end_corrock_crown",
+   "endergetic:infested_corrock",
+   "endergetic:nether_corrock",
+   "endergetic:nether_corrock_block",
+   "endergetic:nether_corrock_crown",
+   "endergetic:overworld_corrock",
+   "endergetic:overworld_corrock_block",
+   "endergetic:overworld_corrock_crown",
+   "endergetic:petrified_end_corrock",
+   "endergetic:petrified_end_corrock_block",
+   "endergetic:petrified_end_corrock_crown",
+   "endergetic:petrified_infested_corrock",
+   "endergetic:petrified_nether_corrock",
+   "endergetic:petrified_nether_corrock_block",
+   "endergetic:petrified_nether_corrock_crown",
+   "endergetic:petrified_overworld_corrock",
+   "endergetic:petrified_overworld_corrock_block",
+   "endergetic:petrified_overworld_corrock_crown",
+   "endergetic:petrified_speckled_end_corrock",
+   "endergetic:petrified_speckled_nether_corrock",
+   "endergetic:petrified_speckled_overworld_corrock",
+   "endergetic:speckled_end_corrock",
+   "endergetic:speckled_nether_corrock",
+   "endergetic:speckled_overworld_corrock"
+  ],
+  "text": "Corrock plants grow on End islands and in other dimensions, and must be kept in the End to stay alive. Plants, blocks and crowns exist per dimension, with petrified and speckled versions."
+ },
+ {
+  "items": [
+   "endergetic:eumus"
+  ],
+  "text": "Eumus is the soil of the Endergetic End Wilds biomes, found on End islands. Poismoss grows on it."
+ },
+ {
+  "items": [
+   "endergetic:eumus_poismoss",
+   "endergetic:eumus_poismoss_path",
+   "endergetic:poismoss",
+   "endergetic:poismoss_path"
+  ],
+  "text": "Poismoss and its path variants cover eumus in the End Wilds biome. Found naturally on End islands."
+ },
+ {
+  "items": [
+   "endergetic:glowing_poise_stem",
+   "endergetic:glowing_poise_wood",
+   "endergetic:poise_stem",
+   "endergetic:poise_wood",
+   "endergetic:stripped_poise_stem",
+   "endergetic:stripped_poise_wood"
+  ],
+  "text": "Log of the poise tree from the End. Stems and wood can be stripped and crafted into planks."
+ },
+ {
+  "items": [
+   "endergetic:large_poise_boat",
+   "endergetic:poise_boat",
+   "endergetic:poise_chest_boat",
+   "endergetic:poise_furnace_boat"
+  ],
+  "text": "Boat made from poise wood. Chest and furnace variants carry storage or smelting, and the large boat carries more passengers."
+ },
+ {
+  "items": [
+   "endergetic:music_disc_kilobyte"
+  ],
+  "text": "Music disc that plays the track Kilobyte. Use it in a jukebox; found as loot in the End."
+ },
+ {
+  "items": [
+   "endergetic:mystical_obsidian",
+   "endergetic:mystical_obsidian_wall"
+  ],
+  "text": "Mystical obsidian, a decorative variant of obsidian with magical runes. Used in building and with runes."
+ },
+ {
+  "items": [
+   "endergetic:poise_beehive",
+   "endergetic:poise_boards",
+   "endergetic:poise_bush",
+   "endergetic:poise_button",
+   "endergetic:poise_chest",
+   "endergetic:poise_cluster",
+   "endergetic:poise_door",
+   "endergetic:poise_fence",
+   "endergetic:poise_fence_gate",
+   "endergetic:poise_hanging_sign",
+   "endergetic:poise_ladder",
+   "endergetic:poise_planks",
+   "endergetic:poise_pressure_plate",
+   "endergetic:poise_sign",
+   "endergetic:poise_slab",
+   "endergetic:poise_stairs",
+   "endergetic:poise_trapdoor",
+   "endergetic:tall_poise_bush",
+   "endergetic:trapped_poise_chest"
+  ],
+  "text": "Building block or furniture made from the poise tree of the End. They behave like their vanilla wooden counterparts. Poise bushes and clusters are natural decoration."
+ },
+ {
+  "items": [
+   "endergetic:portaplasm"
+  ],
+  "text": "Portaplasm, a strange material from the End used in Endergetic Expansion crafting. Found in the End."
+ },
+ {
+  "items": [
+   "endergetic:puffbug_bottle"
+  ],
+  "text": "Bottle with a puff bug inside. Throw or use it to release the bug, which can be placed in a hive."
+ },
+ {
+  "items": [
+   "endergetic:puffbug_hive"
+  ],
+  "text": "Hive that houses puff bugs. Right-click it with a bottle to collect them and use it for puff bug production."
+ }
+]

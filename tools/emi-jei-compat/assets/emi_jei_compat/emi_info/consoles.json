@@ -1,0 +1,39 @@
+[
+ {
+  "items": [
+   "consoles:dock",
+   "consoles:switch_in_dock",
+   "consoles:switcsh"
+  ],
+  "text": "Decorative Nintendo Switch pieces: the dock, the Switch sitting in its dock, and the handheld Switch. Place them as retro-gaming decor."
+ },
+ {
+  "items": [
+   "consoles:dreamcast",
+   "consoles:ds",
+   "consoles:gameboys",
+   "consoles:gamecube",
+   "consoles:n_64",
+   "consoles:nes",
+   "consoles:ps_1",
+   "consoles:ps_2",
+   "consoles:ps_4",
+   "consoles:ps_5",
+   "consoles:psp",
+   "consoles:sega_genesis",
+   "consoles:snes",
+   "consoles:wii",
+   "consoles:xbox",
+   "consoles:xbox_1",
+   "consoles:xbox_series_s",
+   "consoles:xbox_series_x"
+  ],
+  "text": "Decorative video game console blocks styled after real consoles from many generations. They are purely cosmetic and can be placed around a room, often next to a television."
+ },
+ {
+  "items": [
+   "consoles:tv"
+  ],
+  "text": "A decorative television block. Place it with a console beside it for a gaming-room look."
+ }
+]

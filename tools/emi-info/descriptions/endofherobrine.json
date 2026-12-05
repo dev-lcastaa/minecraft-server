@@ -1,0 +1,8 @@
+[
+{"items":["blackstone_totem","netherrack_totem"],"text":"Totem blocks of the Herobrine mod. They are placed in rituals or structures to summon or interact with Herobrine."},
+{"items":["cursed_head","herobrine_head"],"text":"Decorative head blocks tied to Herobrine. Place them or wear them."},
+{"items":["cracked_stone_bricks","mossy_cobblestone","mossy_stone_bricks","glowstone","glowing_obsidian"],"text":"Block variants from End of Herobrine, mainly found in the mod's structures and used for building."},
+{"items":["patimuss_door"],"text":"A decorative door added by End of Herobrine."},
+{"items":["builder_spawn_egg","lurker_spawn_egg","pigman_spawn_egg"],"text":"Spawn eggs for the mod's hostile Herobrine-related mobs. Use on the ground to spawn one."},
+{"items":["chicken_spawn_egg","cow_spawn_egg","husk_spawn_egg","pig_spawn_egg","rabbit_spawn_egg","sheep_spawn_egg","silverfish_spawn_egg","skeleton_spawn_egg","stray_spawn_egg","villager_spawn_egg","zombie_spawn_egg","zombie_villager_spawn_egg"],"text":"Spawn eggs for the mod's corrupted or altered versions of vanilla mobs. Use on the ground to spawn one."}
+]

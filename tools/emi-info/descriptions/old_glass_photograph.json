@@ -1,0 +1,8 @@
+[
+{"items": ["collodion_kit"], "text": "A kit of materials used to sensitize glass plates for wet plate photography."},
+{"items": ["darkroom_table"], "text": "A workstation where exposed plates are developed and fixed into photographs."},
+{"items": ["developer", "fixer"], "text": "Chemicals used at the Darkroom Table: the developer reveals the image on an exposed plate and the fixer makes it permanent."},
+{"items": ["glass_plate", "glass_plate_sensitized", "glass_plate_developed"], "text": "A glass plate in the stages of photography: blank, sensitized with a Collodion Kit, and developed after exposure."},
+{"items": ["wet_plate_camera"], "text": "A camera that exposes a sensitized glass plate when used. Take it to the Darkroom Table to develop the picture."},
+{"items": ["photograph"], "text": "A finished wet plate photograph. It can be hung up for display."}
+]

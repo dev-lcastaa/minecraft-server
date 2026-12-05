@@ -1,0 +1,439 @@
+[
+ {
+  "items": [
+   "holly_boat",
+   "ironwood_boat",
+   "jacaranda_boat",
+   "mahogany_boat",
+   "maple_boat",
+   "palm_boat",
+   "pine_boat",
+   "rainbow_eucalyptus_boat"
+  ],
+  "text": "Wooden boats made from Biomes We've Gone wood types. Place on water and right-click to ride; crafted from five matching planks."
+ },
+ {
+  "items": [
+   "green_enchanted_chest_boat",
+   "holly_chest_boat",
+   "ironwood_chest_boat",
+   "jacaranda_chest_boat",
+   "mahogany_chest_boat",
+   "maple_chest_boat",
+   "palm_chest_boat",
+   "pine_chest_boat",
+   "rainbow_eucalyptus_chest_boat"
+  ],
+  "text": "Boats with a chest for extra storage, in Biomes We've Gone wood types. Place on water to sail and open the chest by interacting with it. Crafted from a matching boat and a chest."
+ },
+ {
+  "items": [
+   "green_enchanted_planks",
+   "green_enchanted_slab",
+   "green_enchanted_stairs",
+   "green_enchanted_fence",
+   "green_enchanted_fence_gate",
+   "green_enchanted_door",
+   "green_enchanted_trapdoor",
+   "green_enchanted_button",
+   "green_enchanted_pressure_plate",
+   "holly_planks",
+   "holly_slab",
+   "holly_stairs",
+   "holly_fence",
+   "holly_fence_gate",
+   "holly_door",
+   "holly_trapdoor",
+   "holly_button",
+   "holly_pressure_plate",
+   "ironwood_planks",
+   "ironwood_slab",
+   "ironwood_stairs",
+   "ironwood_fence",
+   "ironwood_fence_gate",
+   "ironwood_door",
+   "ironwood_trapdoor",
+   "ironwood_button",
+   "ironwood_pressure_plate",
+   "jacaranda_planks",
+   "jacaranda_slab",
+   "jacaranda_stairs",
+   "jacaranda_fence",
+   "jacaranda_fence_gate",
+   "jacaranda_door",
+   "jacaranda_trapdoor",
+   "jacaranda_button",
+   "jacaranda_pressure_plate",
+   "mahogany_planks",
+   "mahogany_slab",
+   "mahogany_stairs",
+   "mahogany_fence",
+   "mahogany_fence_gate",
+   "mahogany_door",
+   "mahogany_trapdoor",
+   "mahogany_button",
+   "mahogany_pressure_plate",
+   "maple_planks",
+   "maple_slab",
+   "maple_stairs",
+   "maple_fence",
+   "maple_fence_gate",
+   "maple_door",
+   "maple_trapdoor",
+   "maple_button",
+   "maple_pressure_plate",
+   "palm_planks",
+   "palm_slab",
+   "palm_stairs",
+   "palm_fence",
+   "palm_fence_gate",
+   "palm_door",
+   "palm_trapdoor",
+   "palm_button",
+   "palm_pressure_plate",
+   "pine_planks",
+   "pine_slab",
+   "pine_stairs",
+   "pine_fence",
+   "pine_fence_gate",
+   "pine_door",
+   "pine_trapdoor",
+   "pine_button",
+   "pine_pressure_plate",
+   "rainbow_eucalyptus_planks",
+   "rainbow_eucalyptus_slab",
+   "rainbow_eucalyptus_stairs",
+   "rainbow_eucalyptus_fence",
+   "rainbow_eucalyptus_fence_gate",
+   "rainbow_eucalyptus_door",
+   "rainbow_eucalyptus_trapdoor",
+   "rainbow_eucalyptus_button",
+   "rainbow_eucalyptus_pressure_plate"
+  ],
+  "text": "Building blocks in Biomes We've Gone wood types: planks, slabs, stairs, fences, gates, doors, trapdoors, buttons and pressure plates. Crafted from the matching planks like vanilla wood."
+ },
+ {
+  "items": [
+   "green_enchanted_sign",
+   "green_enchanted_hanging_sign",
+   "holly_sign",
+   "holly_hanging_sign",
+   "ironwood_sign",
+   "ironwood_hanging_sign",
+   "jacaranda_sign",
+   "jacaranda_hanging_sign",
+   "mahogany_sign",
+   "mahogany_hanging_sign",
+   "maple_sign",
+   "maple_hanging_sign",
+   "palm_sign",
+   "palm_hanging_sign",
+   "pine_sign",
+   "pine_hanging_sign",
+   "rainbow_eucalyptus_sign",
+   "rainbow_eucalyptus_hanging_sign"
+  ],
+  "text": "Signs and hanging signs in Biomes We've Gone wood types. Place and right-click to write text; crafted from matching planks (hanging signs also need chains)."
+ },
+ {
+  "items": [
+   "green_enchanted_log",
+   "green_enchanted_wood",
+   "holly_log",
+   "holly_wood",
+   "ironwood_log",
+   "ironwood_wood",
+   "jacaranda_log",
+   "jacaranda_wood",
+   "mahogany_log",
+   "mahogany_wood",
+   "maple_log",
+   "maple_wood",
+   "palm_log",
+   "palm_wood",
+   "pine_log",
+   "pine_wood",
+   "rainbow_eucalyptus_log",
+   "rainbow_eucalyptus_wood",
+   "palo_verde_log",
+   "palo_verde_wood"
+  ],
+  "text": "Logs and bark-covered wood blocks from Biomes We've Gone trees. Chop them for lumber and craft into planks."
+ },
+ {
+  "items": [
+   "green_enchanted_bookshelf",
+   "holly_bookshelf",
+   "ironwood_bookshelf",
+   "jacaranda_bookshelf",
+   "mahogany_bookshelf",
+   "maple_bookshelf",
+   "palm_bookshelf",
+   "pine_bookshelf",
+   "rainbow_eucalyptus_bookshelf"
+  ],
+  "text": "Bookshelves in Biomes We've Gone wood types. Crafted from matching planks and books; they boost enchanting tables like vanilla bookshelves."
+ },
+ {
+  "items": [
+   "green_enchanted_crafting_table",
+   "holly_crafting_table",
+   "ironwood_crafting_table",
+   "jacaranda_crafting_table",
+   "mahogany_crafting_table",
+   "maple_crafting_table",
+   "palm_crafting_table",
+   "pine_crafting_table",
+   "rainbow_eucalyptus_crafting_table"
+  ],
+  "text": "Crafting tables in Biomes We've Gone wood types. They work exactly like the vanilla crafting table."
+ },
+ {
+  "items": [
+   "green_enchanted_leaves",
+   "holly_leaves",
+   "holly_berry_leaves",
+   "ironwood_leaves",
+   "jacaranda_leaves",
+   "indigo_jacaranda_leaves",
+   "mahogany_leaves",
+   "maple_leaves",
+   "palm_leaves",
+   "pine_leaves",
+   "rainbow_eucalyptus_leaves",
+   "palo_verde_leaves",
+   "orange_birch_leaves",
+   "orange_oak_leaves",
+   "orange_spruce_leaves",
+   "orchard_leaves",
+   "red_birch_leaves",
+   "red_maple_leaves",
+   "red_oak_leaves",
+   "red_spruce_leaves"
+  ],
+  "text": "Leaf blocks of Biomes We've Gone trees, including autumn-coloured variants. They decay without nearby logs, can drop saplings, and can be sheared to collect."
+ },
+ {
+  "items": [
+   "green_enchanted_sapling",
+   "holly_sapling",
+   "indigo_jacaranda_sapling",
+   "ironwood_sapling",
+   "jacaranda_sapling",
+   "mahogany_sapling",
+   "maple_sapling",
+   "orange_birch_sapling",
+   "orange_oak_sapling",
+   "orange_spruce_sapling",
+   "orchard_sapling",
+   "palm_sapling",
+   "palo_verde_sapling",
+   "pine_sapling",
+   "rainbow_eucalyptus_sapling",
+   "red_birch_sapling",
+   "red_maple_sapling",
+   "red_oak_sapling",
+   "red_spruce_sapling"
+  ],
+  "text": "Saplings for Biomes We've Gone trees. Plant on suitable soil to grow the tree; dropped by matching leaves."
+ },
+ {
+  "items": [
+   "imbued_blue_enchanted_wood",
+   "imbued_green_enchanted_wood"
+  ],
+  "text": "Glowing enchanted wood from the large enchanted trees. A decorative log-like block that gives off light."
+ },
+ {
+  "items": [
+   "green_mushroom",
+   "green_mushroom_block"
+  ],
+  "text": "A green mushroom and its huge-mushroom block, found in Biomes We've Gone mushroom areas. The block is the building piece of giant green mushrooms."
+ },
+ {
+  "items": [
+   "mushroom_wreath",
+   "oddion_wreath",
+   "petal_wreath",
+   "holly_wreath"
+  ],
+  "text": "Decorative wreaths that hang on walls. Different wreaths are crafted from different plants of the mod."
+ },
+ {
+  "items": [
+   "oddion_bulb"
+  ],
+  "text": "Bulb of the oddion plant, found in Biomes We've Gone. Used as a decorative and crafting ingredient."
+ },
+ {
+  "items": [
+   "man_o_war_bucket"
+  ],
+  "text": "A bucket holding a captured man o' war. Right-click on water to release it."
+ },
+ {
+  "items": [
+   "man_o_war_spawn_egg",
+   "oddion_spawn_egg",
+   "pumpkin_warden_spawn_egg"
+  ],
+  "text": "Spawn eggs for Biomes We've Gone mobs. Use on a block to spawn the creature; creative mode only."
+ },
+ {
+  "items": [
+   "music_disc_better_days",
+   "music_disc_pixie_club"
+  ],
+  "text": "Music discs added by Biomes We've Gone. Play them in a jukebox."
+ },
+ {
+  "items": [
+   "leaf_pile"
+  ],
+  "text": "A thin decorative layer of fallen leaves that can be placed on the ground."
+ },
+ {
+  "items": [
+   "lush_dirt",
+   "lush_dirt_path",
+   "lush_farmland",
+   "lush_grass_block"
+  ],
+  "text": "Lush soil blocks from Biomes We've Gone: lush dirt, grass block, path and farmland. They behave like their vanilla counterparts with a richer look."
+ },
+ {
+  "items": [
+   "overgrown_dacite",
+   "overgrown_stone",
+   "podzol_dacite",
+   "peat",
+   "packed_black_ice",
+   "packed_borealis_ice"
+  ],
+  "text": "Natural terrain blocks of Biomes We've Gone such as overgrown stone, podzol dacite, peat and packed ice varieties. Found in matching biomes and used for building."
+ },
+ {
+  "items": [
+   "pink_sand",
+   "purple_sand",
+   "quicksand",
+   "red_quicksand"
+  ],
+  "text": "Sand-type blocks. Pink and purple sand are decorative desert sands; quicksand and red quicksand are hazardous blocks that entities sink into."
+ },
+ {
+  "items": [
+   "pink_sandstone",
+   "pink_sandstone_slab",
+   "pink_sandstone_stairs",
+   "pink_sandstone_wall",
+   "purple_sandstone",
+   "purple_sandstone_slab",
+   "purple_sandstone_stairs",
+   "purple_sandstone_wall"
+  ],
+  "text": "Pink and purple sandstone and its slabs, stairs and walls, found in Biomes We've Gone deserts and used for building."
+ },
+ {
+  "items": [
+   "mossy_dacite_brick_slab",
+   "mossy_dacite_brick_stairs",
+   "mossy_dacite_brick_wall",
+   "mossy_dacite_bricks",
+   "mossy_red_rock_brick_slab",
+   "mossy_red_rock_brick_stairs",
+   "mossy_red_rock_brick_wall",
+   "mossy_red_rock_bricks",
+   "mossy_stone",
+   "mossy_stone_slab",
+   "mossy_stone_stairs",
+   "mossy_stone_wall",
+   "mossy_white_dacite_brick_slab",
+   "mossy_white_dacite_brick_stairs",
+   "mossy_white_dacite_brick_wall",
+   "mossy_white_dacite_bricks"
+  ],
+  "text": "Mossy stone and brick building blocks with matching slabs, stairs and walls, from Biomes We've Gone."
+ },
+ {
+  "items": [
+   "polished_red_rock",
+   "polished_red_rock_slab",
+   "polished_red_rock_stairs",
+   "polished_red_rock_wall",
+   "red_rock",
+   "red_rock_brick_slab",
+   "red_rock_brick_stairs",
+   "red_rock_brick_wall",
+   "red_rock_bricks",
+   "red_rock_slab",
+   "red_rock_stairs",
+   "red_rock_tile_slab",
+   "red_rock_tile_stairs",
+   "red_rock_tile_wall",
+   "red_rock_tiles",
+   "red_rock_wall"
+  ],
+  "text": "Red rock, polished and brick or tile variants with matching slabs, stairs and walls. Natural in badlands-like biomes of Biomes We've Gone and used for building."
+ },
+ {
+  "items": [
+   "pink_allium_petal_block"
+  ],
+  "text": "A decorative block made of pink allium petals."
+ },
+ {
+  "items": [
+   "pumpkin_burrow"
+  ],
+  "text": "A pumpkin-like block structure home found in Biomes We've Gone, used as decoration."
+ },
+ {
+  "items": [
+   "mini_cactus",
+   "prickly_pear_cactus"
+  ],
+  "text": "Small desert cacti from Biomes We've Gone. They prick entities that touch them; the prickly pear can be harvested."
+ },
+ {
+  "items": [
+   "hydrangea_hedge",
+   "hydrangea_bush",
+   "jacaranda_bush",
+   "indigo_jacaranda_bush",
+   "pink_allium_flower_bush"
+  ],
+  "text": "Dense flowering bushes found in Biomes We've Gone. Decorative; may be sheared or broken for drops."
+ },
+ {
+  "items": [
+   "green_tulip",
+   "guzmania",
+   "horseweed",
+   "incan_lily",
+   "iris",
+   "japanese_orchid",
+   "kovan_flower",
+   "lazarus_bellflower",
+   "lollipop_flower",
+   "magenta_amaranth",
+   "magenta_pitcher_plant",
+   "magenta_tulip",
+   "orange_amaranth",
+   "orange_daisy",
+   "osiria_rose",
+   "peach_leather_flower",
+   "pink_allium",
+   "pink_anemone",
+   "pink_daffodil",
+   "poison_ivy",
+   "prairie_grass",
+   "protea_flower",
+   "purple_amaranth",
+   "purple_sage",
+   "purple_tulip"
+  ],
+  "text": "Decorative flowers and plants from Biomes We've Gone. Place on suitable ground to decorate; they can be used as dye ingredients or crafting components."
+ }
+]

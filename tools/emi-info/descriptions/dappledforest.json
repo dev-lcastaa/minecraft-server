@@ -1,0 +1,12 @@
+[
+{"items": ["black_wool_slab", "blue_wool_slab", "brown_wool_slab", "cyan_wool_slab", "gray_wool_slab", "green_wool_slab", "light_blue_wool_slab", "light_gray_wool_slab", "lime_wool_slab", "magenta_wool_slab", "orange_wool_slab", "pink_wool_slab", "purple_wool_slab", "red_wool_slab", "white_wool_slab", "yellow_wool_slab"], "text": "Slabs made of wool in every dye colour, for soft decorative building."},
+{"items": ["black_wool_stairs", "blue_wool_stairs", "brown_wool_stairs", "cyan_wool_stairs", "gray_wool_stairs", "green_wool_stairs", "light_blue_wool_stairs", "light_gray_wool_stairs", "lime_wool_stairs", "magenta_wool_stairs", "orange_wool_stairs", "pink_wool_stairs", "purple_wool_stairs", "red_wool_stairs", "white_wool_stairs", "yellow_wool_stairs"], "text": "Stairs made of wool in every dye colour, for soft decorative building."},
+{"items": ["golden_poplar_leaves", "orange_poplar_leaves", "poplar_leaves", "red_poplar_leaves"], "text": "Autumn-coloured poplar leaves (golden, orange, yellow and red) that form the canopy of poplar trees in Dappled Forest biomes."},
+{"items": ["golden_poplar_sapling", "orange_poplar_sapling", "red_poplar_sapling", "yellow_poplar_sapling"], "text": "Saplings for each colour of poplar tree. Plant on dirt and let grow, with bone meal to speed it up."},
+{"items": ["poplar_log", "poplar_wood", "stripped_poplar_log", "stripped_poplar_wood", "poplar_planks"], "text": "Poplar logs, wood, their stripped versions and planks, from poplar trees found in dappled forests. Use them as normal building wood."},
+{"items": ["poplar_button", "poplar_door", "poplar_fence", "poplar_fence_gate", "poplar_hanging_sign", "poplar_pressure_plate", "poplar_sign", "poplar_slab", "poplar_stairs", "poplar_trapdoor"], "text": "Poplar wood building blocks: button, door, fence, fence gate, signs, pressure plate, slab, stairs and trapdoor."},
+{"items": ["john_block"], "text": "A novelty decorative block added by Dappled Forest."},
+{"items": ["red_shrub", "yellow_shrub"], "text": "Decorative shrubs that grow in dappled forest biomes. Can be placed for decoration."},
+{"items": ["shelf_mushroom"], "text": "A decorative bracket mushroom that grows on tree trunks in the forest."},
+{"items": ["steppe_dirt"], "text": "A variant of dirt found in the steppe-like areas of Dappled Forest biomes."}
+]

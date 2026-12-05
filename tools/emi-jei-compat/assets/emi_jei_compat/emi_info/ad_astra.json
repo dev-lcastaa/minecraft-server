@@ -1,0 +1,855 @@
+[
+ {
+  "items": [
+   "ad_astra:aeronos_door",
+   "ad_astra:aeronos_fence",
+   "ad_astra:aeronos_fence_gate",
+   "ad_astra:aeronos_ladder",
+   "ad_astra:aeronos_planks",
+   "ad_astra:aeronos_slab",
+   "ad_astra:aeronos_stairs",
+   "ad_astra:aeronos_trapdoor",
+   "ad_astra:strophar_door",
+   "ad_astra:strophar_fence",
+   "ad_astra:strophar_fence_gate",
+   "ad_astra:strophar_ladder",
+   "ad_astra:strophar_planks",
+   "ad_astra:strophar_slab",
+   "ad_astra:strophar_stairs",
+   "ad_astra:strophar_trapdoor"
+  ],
+  "text": "Building blocks made from Aeronos and Strophar, the giant glowing mushrooms of Venus. Craft them from the planks like normal wood-style blocks."
+ },
+ {
+  "items": [
+   "ad_astra:aeronos_cap",
+   "ad_astra:aeronos_stem",
+   "ad_astra:strophar_cap",
+   "ad_astra:strophar_stem"
+  ],
+  "text": "Stem and cap blocks of the huge Aeronos and Strophar mushrooms that grow in the Venus biomes. Craft the stems into planks."
+ },
+ {
+  "items": [
+   "ad_astra:aeronos_mushroom",
+   "ad_astra:strophar_mushroom"
+  ],
+  "text": "A small glowing mushroom of Venus. It grows in the dark Venus biomes and can be placed as decoration."
+ },
+ {
+  "items": [
+   "ad_astra:glacian_button",
+   "ad_astra:glacian_door",
+   "ad_astra:glacian_fence",
+   "ad_astra:glacian_fence_gate",
+   "ad_astra:glacian_planks",
+   "ad_astra:glacian_pressure_plate",
+   "ad_astra:glacian_slab",
+   "ad_astra:glacian_stairs",
+   "ad_astra:glacian_trapdoor"
+  ],
+  "text": "Wooden building blocks crafted from Glacian planks, the wood of the frozen Glacio planet. Used like regular wood blocks."
+ },
+ {
+  "items": [
+   "ad_astra:glacian_log",
+   "ad_astra:stripped_glacian_log"
+  ],
+  "text": "Log of the Glacian trees found on Glacio. Craft it into Glacian planks; stripped by using an axe."
+ },
+ {
+  "items": [
+   "ad_astra:glacian_leaves"
+  ],
+  "text": "Leaves of the Glacian tree on Glacio. Break them to sometimes get saplings or sticks."
+ },
+ {
+  "items": [
+   "ad_astra:glacian_fur"
+  ],
+  "text": "Soft fur sheared or dropped from Glacian Rams on Glacio. Used as a crafting material."
+ },
+ {
+  "items": [
+   "ad_astra:black_flag",
+   "ad_astra:blue_flag",
+   "ad_astra:brown_flag",
+   "ad_astra:cyan_flag",
+   "ad_astra:gray_flag",
+   "ad_astra:green_flag",
+   "ad_astra:light_blue_flag",
+   "ad_astra:light_gray_flag",
+   "ad_astra:lime_flag",
+   "ad_astra:magenta_flag",
+   "ad_astra:orange_flag",
+   "ad_astra:pink_flag",
+   "ad_astra:purple_flag",
+   "ad_astra:red_flag",
+   "ad_astra:white_flag",
+   "ad_astra:yellow_flag"
+  ],
+  "text": "A decorative flag in 16 colours. Place it on the ground to plant it, for example to mark a landing site on another planet."
+ },
+ {
+  "items": [
+   "ad_astra:small_black_industrial_lamp",
+   "ad_astra:small_blue_industrial_lamp",
+   "ad_astra:small_brown_industrial_lamp",
+   "ad_astra:small_cyan_industrial_lamp",
+   "ad_astra:small_gray_industrial_lamp",
+   "ad_astra:small_green_industrial_lamp",
+   "ad_astra:small_light_blue_industrial_lamp",
+   "ad_astra:small_light_gray_industrial_lamp",
+   "ad_astra:small_lime_industrial_lamp",
+   "ad_astra:small_magenta_industrial_lamp",
+   "ad_astra:small_orange_industrial_lamp",
+   "ad_astra:small_pink_industrial_lamp",
+   "ad_astra:small_purple_industrial_lamp",
+   "ad_astra:small_red_industrial_lamp",
+   "ad_astra:small_white_industrial_lamp",
+   "ad_astra:small_yellow_industrial_lamp"
+  ],
+  "text": "A small, compact industrial lamp in 16 colours. Gives off light and is used for sci-fi style lighting and decoration."
+ },
+ {
+  "items": [
+   "ad_astra:black_industrial_lamp",
+   "ad_astra:blue_industrial_lamp",
+   "ad_astra:brown_industrial_lamp",
+   "ad_astra:cyan_industrial_lamp",
+   "ad_astra:gray_industrial_lamp",
+   "ad_astra:green_industrial_lamp",
+   "ad_astra:light_blue_industrial_lamp",
+   "ad_astra:light_gray_industrial_lamp",
+   "ad_astra:lime_industrial_lamp",
+   "ad_astra:magenta_industrial_lamp",
+   "ad_astra:orange_industrial_lamp",
+   "ad_astra:pink_industrial_lamp",
+   "ad_astra:purple_industrial_lamp",
+   "ad_astra:red_industrial_lamp",
+   "ad_astra:white_industrial_lamp",
+   "ad_astra:yellow_industrial_lamp"
+  ],
+  "text": "A bright industrial lamp in 16 colours, crafted from dye and a lamp base. Used for space-station and base lighting."
+ },
+ {
+  "items": [
+   "ad_astra:calorite_plating",
+   "ad_astra:desh_plating",
+   "ad_astra:iron_plating",
+   "ad_astra:ostrum_plating",
+   "ad_astra:steel_plating"
+  ],
+  "text": "Decorative metal plating block. Used as a building block and as a base for plating slabs, stairs, buttons and pressure plates."
+ },
+ {
+  "items": [
+   "ad_astra:calorite_plating_slab",
+   "ad_astra:calorite_plating_stairs",
+   "ad_astra:desh_plating_slab",
+   "ad_astra:desh_plating_stairs",
+   "ad_astra:iron_plating_slab",
+   "ad_astra:iron_plating_stairs",
+   "ad_astra:ostrum_plating_slab",
+   "ad_astra:ostrum_plating_stairs",
+   "ad_astra:steel_plating_slab",
+   "ad_astra:steel_plating_stairs"
+  ],
+  "text": "Slab and stair variants of the metal plating blocks, used for building space bases and rockets."
+ },
+ {
+  "items": [
+   "ad_astra:calorite_plating_button",
+   "ad_astra:calorite_plating_pressure_plate",
+   "ad_astra:desh_plating_button",
+   "ad_astra:desh_plating_pressure_plate",
+   "ad_astra:iron_plating_button",
+   "ad_astra:iron_plating_pressure_plate",
+   "ad_astra:ostrum_plating_button",
+   "ad_astra:ostrum_plating_pressure_plate",
+   "ad_astra:steel_plating_button",
+   "ad_astra:steel_plating_pressure_plate"
+  ],
+  "text": "Metal plating buttons and pressure plates that give a redstone signal. Pressing or stepping on them powers adjacent redstone components."
+ },
+ {
+  "items": [
+   "ad_astra:calorite_sliding_door",
+   "ad_astra:desh_sliding_door",
+   "ad_astra:iron_sliding_door",
+   "ad_astra:ostrum_sliding_door",
+   "ad_astra:steel_sliding_door"
+  ],
+  "text": "Automatic-style sliding doors in iron, steel, desh, ostrum and calorite. They open and close with a sliding motion when given redstone power or used."
+ },
+ {
+  "items": [
+   "ad_astra:airlock"
+  ],
+  "text": "A large sliding door that seals oxygen inside a base. Place it in a sealed room wall to move between vacuum and breathable air."
+ },
+ {
+  "items": [
+   "ad_astra:reinforced_door"
+  ],
+  "text": "A strong reinforced door that holds in oxygen, used for sealed bases on other planets."
+ },
+ {
+  "items": [
+   "ad_astra:steel_door",
+   "ad_astra:steel_trapdoor"
+  ],
+  "text": "Steel doors and trapdoors. They are sturdy and hold in oxygen in sealed rooms."
+ },
+ {
+  "items": [
+   "ad_astra:calorite_factory_block",
+   "ad_astra:desh_factory_block",
+   "ad_astra:etrium_factory_block",
+   "ad_astra:iron_factory_block",
+   "ad_astra:ostrum_factory_block",
+   "ad_astra:steel_factory_block"
+  ],
+  "text": "Industrial factory-style decorative block in various metals. Used for space-station building."
+ },
+ {
+  "items": [
+   "ad_astra:calorite_panel",
+   "ad_astra:desh_panel",
+   "ad_astra:etrium_panel",
+   "ad_astra:iron_panel",
+   "ad_astra:ostrum_panel",
+   "ad_astra:steel_panel"
+  ],
+  "text": "Decorative metal panel block in various metals, used for building space bases and stations."
+ },
+ {
+  "items": [
+   "ad_astra:calorite_plateblock",
+   "ad_astra:desh_plateblock",
+   "ad_astra:etrium_plateblock",
+   "ad_astra:iron_plateblock",
+   "ad_astra:ostrum_plateblock",
+   "ad_astra:steel_plateblock"
+  ],
+  "text": "Block form of a metal plate, in various metals. Used for decoration and station building."
+ },
+ {
+  "items": [
+   "ad_astra:calorite_pillar",
+   "ad_astra:desh_pillar",
+   "ad_astra:glacio_pillar",
+   "ad_astra:glowing_calorite_pillar",
+   "ad_astra:glowing_desh_pillar",
+   "ad_astra:glowing_iron_pillar",
+   "ad_astra:glowing_ostrum_pillar",
+   "ad_astra:glowing_steel_pillar",
+   "ad_astra:iron_pillar",
+   "ad_astra:marked_iron_pillar",
+   "ad_astra:mars_pillar",
+   "ad_astra:mercury_pillar",
+   "ad_astra:moon_pillar",
+   "ad_astra:ostrum_pillar",
+   "ad_astra:permafrost_pillar",
+   "ad_astra:steel_pillar",
+   "ad_astra:venus_pillar"
+  ],
+  "text": "Decorative pillar blocks. Planet-stone and metal pillars are used for building; glowing and marked metal pillars emit light or carry markings."
+ },
+ {
+  "items": [
+   "ad_astra:calorite_plate",
+   "ad_astra:desh_plate",
+   "ad_astra:etrium_plate",
+   "ad_astra:iron_plate",
+   "ad_astra:ostrum_plate",
+   "ad_astra:steel_plate"
+  ],
+  "text": "A crafting plate made by pressing an ingot in the Compressor (or hammering). Used for rockets, engines, tanks and suits."
+ },
+ {
+  "items": [
+   "ad_astra:etrium_rod",
+   "ad_astra:iron_rod",
+   "ad_astra:steel_rod"
+  ],
+  "text": "A rod made by compressing an ingot. Used in crafting rockets and machines."
+ },
+ {
+  "items": [
+   "ad_astra:calorite_ingot",
+   "ad_astra:desh_ingot",
+   "ad_astra:etrium_ingot",
+   "ad_astra:ostrum_ingot",
+   "ad_astra:steel_ingot"
+  ],
+  "text": "Metal ingot used in Ad Astra crafting. Made by smelting its raw material or alloying in a furnace or Etrionic Blast Furnace."
+ },
+ {
+  "items": [
+   "ad_astra:calorite_nugget",
+   "ad_astra:desh_nugget",
+   "ad_astra:etrium_nugget",
+   "ad_astra:ostrum_nugget",
+   "ad_astra:steel_nugget"
+  ],
+  "text": "A small nugget of metal. Nine combine into an ingot."
+ },
+ {
+  "items": [
+   "ad_astra:calorite_block",
+   "ad_astra:desh_block",
+   "ad_astra:etrium_block",
+   "ad_astra:ostrum_block",
+   "ad_astra:steel_block"
+  ],
+  "text": "Storage block of nine ingots. Can be crafted back into ingots."
+ },
+ {
+  "items": [
+   "ad_astra:encased_calorite_block",
+   "ad_astra:encased_desh_block",
+   "ad_astra:encased_etrium_block",
+   "ad_astra:encased_iron_block",
+   "ad_astra:encased_ostrum_block",
+   "ad_astra:encased_steel_block"
+  ],
+  "text": "Decorative encased metal block, crafted from plates and a metal block. Used for building."
+ },
+ {
+  "items": [
+   "ad_astra:raw_calorite",
+   "ad_astra:raw_desh",
+   "ad_astra:raw_ostrum"
+  ],
+  "text": "Raw ore chunk dropped by the matching ore. Smelt it into an ingot."
+ },
+ {
+  "items": [
+   "ad_astra:raw_calorite_block",
+   "ad_astra:raw_desh_block",
+   "ad_astra:raw_ostrum_block"
+  ],
+  "text": "Storage block of nine raw ore chunks."
+ },
+ {
+  "items": [
+   "ad_astra:deepslate_calorite_ore",
+   "ad_astra:deepslate_desh_ore",
+   "ad_astra:deepslate_ice_shard_ore",
+   "ad_astra:deepslate_ostrum_ore",
+   "ad_astra:glacio_coal_ore",
+   "ad_astra:glacio_copper_ore",
+   "ad_astra:glacio_ice_shard_ore",
+   "ad_astra:glacio_iron_ore",
+   "ad_astra:glacio_lapis_ore",
+   "ad_astra:mars_diamond_ore",
+   "ad_astra:mars_ice_shard_ore",
+   "ad_astra:mars_iron_ore",
+   "ad_astra:mars_ostrum_ore",
+   "ad_astra:mercury_iron_ore",
+   "ad_astra:moon_cheese_ore",
+   "ad_astra:moon_desh_ore",
+   "ad_astra:moon_ice_shard_ore",
+   "ad_astra:moon_iron_ore",
+   "ad_astra:venus_calorite_ore",
+   "ad_astra:venus_coal_ore",
+   "ad_astra:venus_diamond_ore",
+   "ad_astra:venus_gold_ore"
+  ],
+  "text": "Ore found on other planets. Mine with a suitable pickaxe to get raw ore, ice shards, cheese, or gems; some ores need a better pickaxe."
+ },
+ {
+  "items": [
+   "ad_astra:ice_shard"
+  ],
+  "text": "A shard of ice found in ores on other planets. Used to make water in the Water Pump and as cryo fuel, and for creating oxygen."
+ },
+ {
+  "items": [
+   "ad_astra:cheese"
+  ],
+  "text": "Edible cheese found in Moon Cheese Ore. It can be eaten."
+ },
+ {
+  "items": [
+   "ad_astra:cheese_block"
+  ],
+  "text": "A block of cheese, crafted from cheese."
+ },
+ {
+  "items": [
+   "ad_astra:gas_tank",
+   "ad_astra:large_gas_tank"
+  ],
+  "text": "Tanks that hold gas such as oxygen. Carry or place them to store gas for suits and machines."
+ },
+ {
+  "items": [
+   "ad_astra:calorite_tank",
+   "ad_astra:desh_tank",
+   "ad_astra:ostrum_tank",
+   "ad_astra:steel_tank"
+  ],
+  "text": "Fluid tank for rockets, made in steel, desh, ostrum and calorite. Higher tiers hold more fuel and are needed for higher rocket tiers."
+ },
+ {
+  "items": [
+   "ad_astra:calorite_engine",
+   "ad_astra:desh_engine",
+   "ad_astra:ostrum_engine",
+   "ad_astra:steel_engine"
+  ],
+  "text": "Rocket engine in steel, desh, ostrum and calorite. Higher tiers are used for higher tier rockets."
+ },
+ {
+  "items": [
+   "ad_astra:engine_frame"
+  ],
+  "text": "A frame used in crafting rocket engines."
+ },
+ {
+  "items": [
+   "ad_astra:rocket_fin",
+   "ad_astra:rocket_nose_cone"
+  ],
+  "text": "Rocket part used for crafting the rocket. Combine with tanks, engines and plates in the NASA Workbench."
+ },
+ {
+  "items": [
+   "ad_astra:nasa_workbench"
+  ],
+  "text": "The NASA Workbench is used to build rockets. Place all required parts in its slots to assemble a rocket."
+ },
+ {
+  "items": [
+   "ad_astra:tier_1_rocket",
+   "ad_astra:tier_2_rocket",
+   "ad_astra:tier_3_rocket",
+   "ad_astra:tier_4_rocket"
+  ],
+  "text": "A rocket that carries you to other planets. Fill with fuel, right-click to enter and press the launch key; higher tiers reach farther planets."
+ },
+ {
+  "items": [
+   "ad_astra:tier_1_rover"
+  ],
+  "text": "A drivable moon rover with a built-in tank. Right-click to board and drive across planet surfaces."
+ },
+ {
+  "items": [
+   "ad_astra:launch_pad"
+  ],
+  "text": "A launch pad for rockets. Place a rocket on it and it will fuel it and make launching easier."
+ },
+ {
+  "items": [
+   "ad_astra:fuel_bucket",
+   "ad_astra:cryo_fuel_bucket",
+   "ad_astra:oil_bucket",
+   "ad_astra:hydrogen_bucket",
+   "ad_astra:oxygen_bucket"
+  ],
+  "text": "A bucket of fluid used by Ad Astra machines: fuel and cryo fuel power rockets, oil is refined into fuel, hydrogen and oxygen are gases."
+ },
+ {
+  "items": [
+   "ad_astra:fuel_refinery"
+  ],
+  "text": "Refines oil into rocket fuel. Needs power and a supply of oil."
+ },
+ {
+  "items": [
+   "ad_astra:cryo_freezer"
+  ],
+  "text": "Turns ice shards and other materials into cryo fuel, needed for high-tier rockets. Needs power."
+ },
+ {
+  "items": [
+   "ad_astra:oxygen_loader"
+  ],
+  "text": "Converts water into oxygen and loads oxygen into tanks and items. Needs power."
+ },
+ {
+  "items": [
+   "ad_astra:oxygen_distributor"
+  ],
+  "text": "Spreads oxygen through a sealed room so you can breathe without a suit. Needs power, oxygen and a closed room."
+ },
+ {
+  "items": [
+   "ad_astra:oxygen_sensor"
+  ],
+  "text": "Outputs a redstone signal if its space is filled with oxygen."
+ },
+ {
+  "items": [
+   "ad_astra:oxygen_gear"
+  ],
+  "text": "Helps with breathing in space when worn with a suit."
+ },
+ {
+  "items": [
+   "ad_astra:gravity_normalizer"
+  ],
+  "text": "Normalizes gravity inside a sealed room so it matches Earth. Needs power."
+ },
+ {
+  "items": [
+   "ad_astra:water_pump"
+  ],
+  "text": "Pumps water from nearby water sources into attached pipes or tanks. Needs power."
+ },
+ {
+  "items": [
+   "ad_astra:compressor"
+  ],
+  "text": "Compresses ingots into plates and rods. Needs power."
+ },
+ {
+  "items": [
+   "ad_astra:etrionic_blast_furnace"
+  ],
+  "text": "A powered blast furnace that makes alloys like steel and higher-tier metals. Needs power."
+ },
+ {
+  "items": [
+   "ad_astra:coal_generator"
+  ],
+  "text": "Burns coal and other fuel to generate energy for machines."
+ },
+ {
+  "items": [
+   "ad_astra:solar_panel"
+  ],
+  "text": "Generates energy from sunlight. Place it in the sun and link it to machines with cables."
+ },
+ {
+  "items": [
+   "ad_astra:photovoltaic_etrium_cell",
+   "ad_astra:photovoltaic_vesnium_cell"
+  ],
+  "text": "Photovoltaic cells used to craft solar panels."
+ },
+ {
+  "items": [
+   "ad_astra:energizer"
+  ],
+  "text": "Charges items and tools with energy. Needs power."
+ },
+ {
+  "items": [
+   "ad_astra:etrionic_capacitor",
+   "ad_astra:etrionic_capacitor_off"
+  ],
+  "text": "An energy storage capacitor that can store a large amount of energy."
+ },
+ {
+  "items": [
+   "ad_astra:etrionic_core"
+  ],
+  "text": "A crafting component for high-tech machines."
+ },
+ {
+  "items": [
+   "ad_astra:desh_cable",
+   "ad_astra:steel_cable",
+   "ad_astra:cable_duct"
+  ],
+  "text": "Energy transfer cables, carrying energy between machines and generators. The cable duct hides a cable inside a duct."
+ },
+ {
+  "items": [
+   "ad_astra:desh_fluid_pipe",
+   "ad_astra:ostrum_fluid_pipe",
+   "ad_astra:fluid_pipe_duct"
+  ],
+  "text": "Fluid transport pipes that move fluids such as oil or fuel between machines. The pipe duct hides a pipe inside."
+ },
+ {
+  "items": [
+   "ad_astra:vent"
+  ],
+  "text": "A vent that lets air or oxygen pass through, used in oxygen systems."
+ },
+ {
+  "items": [
+   "ad_astra:fan"
+  ],
+  "text": "A fan used in crafting machines and rockets."
+ },
+ {
+  "items": [
+   "ad_astra:wheel"
+  ],
+  "text": "A wheel used in crafting the rover."
+ },
+ {
+  "items": [
+   "ad_astra:astrodux"
+  ],
+  "text": "A guidebook item that explains Ad Astra and its space progression. Right-click to open."
+ },
+ {
+  "items": [
+   "ad_astra:radio"
+  ],
+  "text": "A decorative radio that can play music. Right-click to use."
+ },
+ {
+  "items": [
+   "ad_astra:ti_69"
+  ],
+  "text": "A decorative calculator. Right-click to use."
+ },
+ {
+  "items": [
+   "ad_astra:earth_globe",
+   "ad_astra:glacio_globe",
+   "ad_astra:mars_globe",
+   "ad_astra:mercury_globe",
+   "ad_astra:moon_globe",
+   "ad_astra:venus_globe"
+  ],
+  "text": "A decorative globe of a planet. Place it on a surface to display it."
+ },
+ {
+  "items": [
+   "ad_astra:space_painting"
+  ],
+  "text": "A set of space-themed paintings. Place it on a wall like a normal painting."
+ },
+ {
+  "items": [
+   "ad_astra:rendered_item"
+  ],
+  "text": "A technical placeholder item used for rendering. It is not meant to be obtained normally."
+ },
+ {
+  "items": [
+   "ad_astra:wrench"
+  ],
+  "text": "Used to rotate, dismantle and configure Ad Astra machines and pipes."
+ },
+ {
+  "items": [
+   "ad_astra:zip_gun"
+  ],
+  "text": "A gun that fires Ad Astra projectiles. Aim and use it to shoot."
+ },
+ {
+  "items": [
+   "ad_astra:infernal_spire_block"
+  ],
+  "text": "A block of rock found in the Infernal biome of Venus."
+ },
+ {
+  "items": [
+   "ad_astra:sky_stone"
+  ],
+  "text": "A decorative stone block."
+ },
+ {
+  "items": [
+   "ad_astra:conglomerate",
+   "ad_astra:polished_conglomerate"
+  ],
+  "text": "A decorative stone of Mars. Polished conglomerate is made by smelting or polishing it."
+ },
+ {
+  "items": [
+   "ad_astra:jet_suit",
+   "ad_astra:jet_suit_boots",
+   "ad_astra:jet_suit_helmet",
+   "ad_astra:jet_suit_pants"
+  ],
+  "text": "The Jet Suit is the top-tier space suit with a built-in jetpack. It allows flight in space and survival on all planets. Needs oxygen and fuel."
+ },
+ {
+  "items": [
+   "ad_astra:netherite_space_boots",
+   "ad_astra:netherite_space_helmet",
+   "ad_astra:netherite_space_pants",
+   "ad_astra:netherite_space_suit"
+  ],
+  "text": "Netherite space suit pieces, resistant to extreme heat and damage. Wear all pieces to survive in space with an oxygen tank."
+ },
+ {
+  "items": [
+   "ad_astra:space_boots",
+   "ad_astra:space_helmet",
+   "ad_astra:space_pants",
+   "ad_astra:space_suit"
+  ],
+  "text": "Space suit pieces needed to survive on other planets. Wear all four and supply oxygen to breathe in space."
+ },
+ {
+  "items": [
+   "ad_astra:corrupted_lunarian_spawn_egg",
+   "ad_astra:glacian_ram_spawn_egg",
+   "ad_astra:lunarian_spawn_egg",
+   "ad_astra:lunarian_wandering_trader_spawn_egg",
+   "ad_astra:martian_raptor_spawn_egg",
+   "ad_astra:mogler_spawn_egg",
+   "ad_astra:pygro_brute_spawn_egg",
+   "ad_astra:pygro_spawn_egg",
+   "ad_astra:star_crawler_spawn_egg",
+   "ad_astra:sulfur_creeper_spawn_egg",
+   "ad_astra:zombified_mogler_spawn_egg",
+   "ad_astra:zombified_pygro_spawn_egg"
+  ],
+  "text": "Spawn eggs for Ad Astra creatures. Use on a block to spawn the matching mob."
+ },
+ {
+  "items": [
+   "ad_astra:glacio_cobblestone",
+   "ad_astra:glacio_cobblestone_slab",
+   "ad_astra:glacio_cobblestone_stairs",
+   "ad_astra:mars_cobblestone",
+   "ad_astra:mars_cobblestone_slab",
+   "ad_astra:mars_cobblestone_stairs",
+   "ad_astra:mercury_cobblestone",
+   "ad_astra:mercury_cobblestone_slab",
+   "ad_astra:mercury_cobblestone_stairs",
+   "ad_astra:moon_cobblestone",
+   "ad_astra:moon_cobblestone_slab",
+   "ad_astra:moon_cobblestone_stairs",
+   "ad_astra:venus_cobblestone",
+   "ad_astra:venus_cobblestone_slab",
+   "ad_astra:venus_cobblestone_stairs"
+  ],
+  "text": "Cobblestone variants of the planetary stones. Obtained by mining the matching stone; slabs and stairs are decorative."
+ },
+ {
+  "items": [
+   "ad_astra:glacio_stone",
+   "ad_astra:glacio_stone_slab",
+   "ad_astra:glacio_stone_stairs",
+   "ad_astra:mars_stone",
+   "ad_astra:mars_stone_slab",
+   "ad_astra:mars_stone_stairs",
+   "ad_astra:mercury_stone",
+   "ad_astra:mercury_stone_slab",
+   "ad_astra:mercury_stone_stairs",
+   "ad_astra:moon_stone",
+   "ad_astra:moon_stone_slab",
+   "ad_astra:moon_stone_stairs",
+   "ad_astra:venus_stone",
+   "ad_astra:venus_stone_slab",
+   "ad_astra:venus_stone_stairs"
+  ],
+  "text": "Natural stone of other planets, with slab and stair variants. Mine it to get its cobblestone or smelt for stone."
+ },
+ {
+  "items": [
+   "ad_astra:polished_glacio_stone",
+   "ad_astra:polished_glacio_stone_slab",
+   "ad_astra:polished_glacio_stone_stairs",
+   "ad_astra:polished_mars_stone",
+   "ad_astra:polished_mars_stone_slab",
+   "ad_astra:polished_mars_stone_stairs",
+   "ad_astra:polished_mercury_stone",
+   "ad_astra:polished_mercury_stone_slab",
+   "ad_astra:polished_mercury_stone_stairs",
+   "ad_astra:polished_moon_stone",
+   "ad_astra:polished_moon_stone_slab",
+   "ad_astra:polished_moon_stone_stairs",
+   "ad_astra:polished_permafrost",
+   "ad_astra:polished_permafrost_slab",
+   "ad_astra:polished_permafrost_stairs",
+   "ad_astra:polished_venus_stone",
+   "ad_astra:polished_venus_stone_slab",
+   "ad_astra:polished_venus_stone_stairs"
+  ],
+  "text": "Polished stone blocks in many planetary stones with slab and stair forms. Used for building."
+ },
+ {
+  "items": [
+   "ad_astra:chiseled_glacio_stone_bricks",
+   "ad_astra:chiseled_glacio_stone_slab",
+   "ad_astra:chiseled_glacio_stone_stairs",
+   "ad_astra:chiseled_mars_stone_bricks",
+   "ad_astra:chiseled_mars_stone_slab",
+   "ad_astra:chiseled_mars_stone_stairs",
+   "ad_astra:chiseled_mercury_stone_bricks",
+   "ad_astra:chiseled_mercury_stone_slab",
+   "ad_astra:chiseled_mercury_stone_stairs",
+   "ad_astra:chiseled_moon_stone_bricks",
+   "ad_astra:chiseled_moon_stone_slab",
+   "ad_astra:chiseled_moon_stone_stairs",
+   "ad_astra:chiseled_permafrost_brick_slab",
+   "ad_astra:chiseled_permafrost_brick_stairs",
+   "ad_astra:chiseled_permafrost_bricks",
+   "ad_astra:chiseled_venus_stone_bricks",
+   "ad_astra:chiseled_venus_stone_slab",
+   "ad_astra:chiseled_venus_stone_stairs",
+   "ad_astra:cracked_glacio_stone_bricks",
+   "ad_astra:cracked_mars_stone_bricks",
+   "ad_astra:cracked_mercury_stone_bricks",
+   "ad_astra:cracked_moon_stone_bricks",
+   "ad_astra:cracked_permafrost_bricks",
+   "ad_astra:cracked_venus_sandstone_bricks",
+   "ad_astra:cracked_venus_stone_bricks"
+  ],
+  "text": "Chiseled and cracked variants of planet stone bricks for decoration."
+ },
+ {
+  "items": [
+   "ad_astra:glacio_stone_brick_slab",
+   "ad_astra:glacio_stone_brick_stairs",
+   "ad_astra:glacio_stone_brick_wall",
+   "ad_astra:glacio_stone_bricks",
+   "ad_astra:mars_stone_brick_slab",
+   "ad_astra:mars_stone_brick_stairs",
+   "ad_astra:mars_stone_brick_wall",
+   "ad_astra:mars_stone_bricks",
+   "ad_astra:mercury_stone_brick_slab",
+   "ad_astra:mercury_stone_brick_stairs",
+   "ad_astra:mercury_stone_brick_wall",
+   "ad_astra:mercury_stone_bricks",
+   "ad_astra:moon_stone_brick_slab",
+   "ad_astra:moon_stone_brick_stairs",
+   "ad_astra:moon_stone_brick_wall",
+   "ad_astra:moon_stone_bricks",
+   "ad_astra:permafrost_brick_slab",
+   "ad_astra:permafrost_brick_stairs",
+   "ad_astra:permafrost_brick_wall",
+   "ad_astra:permafrost_bricks",
+   "ad_astra:venus_sandstone_brick_slab",
+   "ad_astra:venus_sandstone_brick_stairs",
+   "ad_astra:venus_sandstone_bricks",
+   "ad_astra:venus_stone_brick_slab",
+   "ad_astra:venus_stone_brick_stairs",
+   "ad_astra:venus_stone_brick_wall",
+   "ad_astra:venus_stone_bricks"
+  ],
+  "text": "Brick-style blocks of planet stones, with slab, stair and wall forms. Used for building and decoration."
+ },
+ {
+  "items": [
+   "ad_astra:permafrost",
+   "ad_astra:permafrost_tiles"
+  ],
+  "text": "Frozen permafrost blocks of Glacio, with tile variants. Used for building."
+ },
+ {
+  "items": [
+   "ad_astra:mars_sand",
+   "ad_astra:moon_sand",
+   "ad_astra:venus_sand"
+  ],
+  "text": "Sand of other planets. Falls like regular sand."
+ },
+ {
+  "items": [
+   "ad_astra:moon_deepslate"
+  ],
+  "text": "Deepslate on the Moon found at deep levels."
+ },
+ {
+  "items": [
+   "ad_astra:venus_sandstone"
+  ],
+  "text": "Sandstone made from Venus sand, used for building."
+ }
+]

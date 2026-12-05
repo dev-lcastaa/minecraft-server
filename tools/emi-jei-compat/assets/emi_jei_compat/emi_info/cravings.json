@@ -1,0 +1,28 @@
+[
+ {
+  "items": [
+   "cravings:fancy_full",
+   "cravings:fishy_full",
+   "cravings:gross_full",
+   "cravings:healthy_full",
+   "cravings:hearty_full",
+   "cravings:meaty_full",
+   "cravings:raw_full",
+   "cravings:sweet_full"
+  ],
+  "text": "Cravings icon shown when a craving of this category (Fancy, Fishy, Gross, Healthy, Hearty, Meaty, Raw, Sweet) has been satisfied. It is a display icon, not a usable item."
+ },
+ {
+  "items": [
+   "cravings:fancy_minimal",
+   "cravings:fishy_minimal",
+   "cravings:gross_minimal",
+   "cravings:healthy_minimal",
+   "cravings:hearty_minimal",
+   "cravings:meaty_minimal",
+   "cravings:raw_minimal",
+   "cravings:sweet_minimal"
+  ],
+  "text": "Cravings icon shown for a craving of this category (Fancy, Fishy, Gross, Healthy, Hearty, Meaty, Raw, Sweet) in the minimal style. It is a display icon, not a usable item."
+ }
+]

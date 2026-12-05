@@ -1,0 +1,82 @@
+[
+ {
+  "items": [
+   "dynamictrees:oak_branch",
+   "dynamictrees:spruce_branch",
+   "dynamictrees:birch_branch",
+   "dynamictrees:jungle_branch",
+   "dynamictrees:acacia_branch",
+   "dynamictrees:dark_oak_branch",
+   "dynamictrees:cherry_branch",
+   "dynamictrees:mangrove_branch",
+   "dynamictrees:crimson_branch",
+   "dynamictrees:warped_branch",
+   "dynamictrees:branch"
+  ],
+  "text": "Branch items of Dynamic Trees. Dynamic trees are built from branch blocks that grow from a rooty soil; branches drop sticks and logs when the tree is felled."
+ },
+ {
+  "items": [
+   "dynamictrees:root_branch"
+  ],
+  "text": "Root branch block of a dynamic tree, part of the tree structure growing out of rooty soil."
+ },
+ {
+  "items": [
+   "dynamictrees:mangrove_roots"
+  ],
+  "text": "Mangrove roots block used by dynamic mangrove trees as part of their root system."
+ },
+ {
+  "items": [
+   "dynamictrees:oak_seed",
+   "dynamictrees:apple_oak_seed",
+   "dynamictrees:spruce_seed",
+   "dynamictrees:birch_seed",
+   "dynamictrees:jungle_seed",
+   "dynamictrees:acacia_seed",
+   "dynamictrees:dark_oak_seed",
+   "dynamictrees:cherry_seed",
+   "dynamictrees:mangrove_seed",
+   "dynamictrees:azalea_seed",
+   "dynamictrees:crimson_seed",
+   "dynamictrees:warped_seed",
+   "dynamictrees:cocoa_seed",
+   "dynamictrees:standard_seed"
+  ],
+  "text": "Dynamic Trees seeds. Plant one on dirt (right-click the ground or drop it) to grow a dynamic tree of that species; they drop from leaves and can be crafted with saplings."
+ },
+ {
+  "items": [
+   "dynamictrees:mega_jungle_seed",
+   "dynamictrees:mega_spruce_seed",
+   "dynamictrees:mega_crimson_seed",
+   "dynamictrees:mega_warped_seed"
+  ],
+  "text": "Seeds for mega variants of dynamic trees, which grow thicker multi-block trunks. Plant on dirt to start the tree."
+ },
+ {
+  "items": [
+   "dynamictrees:staff"
+  ],
+  "text": "A Dynamic Trees staff. Right-click rooty soil or a tree to inspect and modify it, such as changing its species or growth."
+ },
+ {
+  "items": [
+   "dynamictrees:dendro_potion"
+  ],
+  "text": "Dendro potion used to transform a tree's species or fertilise dynamic trees when applied to rooty soil."
+ },
+ {
+  "items": [
+   "dynamictrees:dirt_bucket"
+  ],
+  "text": "A bucket filled with dirt, used to create or manage rooty soil for dynamic trees."
+ },
+ {
+  "items": [
+   "dynamictrees:manual"
+  ],
+  "text": "The Dynamic Trees manual, an in-game guide explaining tree growth, species and mechanics."
+ }
+]

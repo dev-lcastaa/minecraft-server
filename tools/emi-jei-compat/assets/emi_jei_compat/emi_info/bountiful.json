@@ -1,0 +1,26 @@
+[
+ {
+  "items": [
+   "bountiful:bounty",
+   "bountiful:bounty-common",
+   "bountiful:bounty-uncommon",
+   "bountiful:bounty-rare",
+   "bountiful:bounty-epic"
+  ],
+  "text": "A bounty contract listing items or entities to deliver and a reward. Pick them up from a Bounty Board and hold the right-click to read objectives; common to epic is the rarity."
+ },
+ {
+  "items": [
+   "bountiful:bountyboard"
+  ],
+  "text": "A board where villagers post bounties. Right-click it to take available bounties; it refreshes over time."
+ },
+ {
+  "items": [
+   "bountiful:decree",
+   "bountiful:decree-known",
+   "bountiful:decree-unknown"
+  ],
+  "text": "A decree that adds new bounties to a Bounty Board. Unknown decrees reveal their contents when opened."
+ }
+]

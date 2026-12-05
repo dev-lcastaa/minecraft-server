@@ -1,0 +1,11 @@
+[
+{"items":["oak_branch","spruce_branch","birch_branch","jungle_branch","acacia_branch","dark_oak_branch","cherry_branch","mangrove_branch","crimson_branch","warped_branch","branch"],"text":"Branch items of Dynamic Trees. Dynamic trees are built from branch blocks that grow from a rooty soil; branches drop sticks and logs when the tree is felled."},
+{"items":["root_branch"],"text":"Root branch block of a dynamic tree, part of the tree structure growing out of rooty soil."},
+{"items":["mangrove_roots"],"text":"Mangrove roots block used by dynamic mangrove trees as part of their root system."},
+{"items":["oak_seed","apple_oak_seed","spruce_seed","birch_seed","jungle_seed","acacia_seed","dark_oak_seed","cherry_seed","mangrove_seed","azalea_seed","crimson_seed","warped_seed","cocoa_seed","standard_seed"],"text":"Dynamic Trees seeds. Plant one on dirt (right-click the ground or drop it) to grow a dynamic tree of that species; they drop from leaves and can be crafted with saplings."},
+{"items":["mega_jungle_seed","mega_spruce_seed","mega_crimson_seed","mega_warped_seed"],"text":"Seeds for mega variants of dynamic trees, which grow thicker multi-block trunks. Plant on dirt to start the tree."},
+{"items":["staff"],"text":"A Dynamic Trees staff. Right-click rooty soil or a tree to inspect and modify it, such as changing its species or growth."},
+{"items":["dendro_potion"],"text":"Dendro potion used to transform a tree's species or fertilise dynamic trees when applied to rooty soil."},
+{"items":["dirt_bucket"],"text":"A bucket filled with dirt, used to create or manage rooty soil for dynamic trees."},
+{"items":["manual"],"text":"The Dynamic Trees manual, an in-game guide explaining tree growth, species and mechanics."}
+]

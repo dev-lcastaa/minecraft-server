@@ -1,0 +1,712 @@
+[
+ {
+  "items": [
+   "dragon_scale"
+  ],
+  "text": "Drops from the Ender Dragon on every kill after the first. Used in Quark crafting recipes."
+ },
+ {
+  "items": [
+   "dirty_glass"
+  ],
+  "text": "A grimy glass block used for decoration. Crafted from glass."
+ },
+ {
+  "items": [
+   "dirty_glass_pane"
+  ],
+  "text": "A thin pane version of dirty glass, crafted from dirty glass blocks."
+ },
+ {
+  "items": [
+   "dusky_myalite"
+  ],
+  "text": "A darker myalite variant found embedded in the Spiral Spires of the outer End. Used for decorative building."
+ },
+ {
+  "items": [
+   "myalite_crystal"
+  ],
+  "text": "Found atop Spiral Spires in the outer End; can also be grown under growing corundum. Several in a line teleport Endermen or ender pearl users from one end to the other."
+ },
+ {
+  "items": [
+   "duskbound_lantern"
+  ],
+  "text": "A decorative lantern crafted from duskbound blocks and an ender pearl. It gives off light."
+ },
+ {
+  "items": [
+   "encased_pipe"
+  ],
+  "text": "A copper pipe encased in glass, so you can see items moving through it. Crafted from a pipe and glass. Moves items fed in by hoppers or droppers."
+ },
+ {
+  "items": [
+   "ender_watcher"
+  ],
+  "text": "Emits a redstone signal based on how close to the centre of its eye a player is looking."
+ },
+ {
+  "items": [
+   "feeding_trough"
+  ],
+  "text": "Animals eat any items placed in it and can breed from it. They sometimes overeat, will not breed if too many are nearby, and give no XP."
+ },
+ {
+  "items": [
+   "flamerang"
+  ],
+  "text": "Works like a Pickarang (a throwable pickaxe boomerang), but items it picks up are immune to fire and lava while travelling. Made by upgrading a Pickarang with a netherite ingot at a smithing table."
+ },
+ {
+  "items": [
+   "forgotten_hat"
+  ],
+  "text": "A wearable hat dropped by Forgotten, powerful skeletons found deep underground."
+ },
+ {
+  "items": [
+   "glow_lichen_growth"
+  ],
+  "text": "Glowing lichen found in the rare Glimmering Weald biome deep underground."
+ },
+ {
+  "items": [
+   "glow_shroom"
+  ],
+  "text": "A glowing mushroom found in the Glimmering Weald deep underground. Bone meal grows a large version."
+ },
+ {
+  "items": [
+   "glow_shroom_block"
+  ],
+  "text": "The cap block of large glow shrooms, found in the Glimmering Weald and grown with bone meal."
+ },
+ {
+  "items": [
+   "glow_shroom_ring"
+  ],
+  "text": "A decorative ring that grows on the sides of large glow shrooms in the Glimmering Weald."
+ },
+ {
+  "items": [
+   "glow_shroom_stem"
+  ],
+  "text": "The stem block of large glow shrooms, found in the Glimmering Weald and grown with bone meal."
+ },
+ {
+  "items": [
+   "glowberry_sack"
+  ],
+  "text": "A storage block crafted from nine glow berries."
+ },
+ {
+  "items": [
+   "gunpowder_sack"
+  ],
+  "text": "A storage block crafted from nine gunpowder."
+ },
+ {
+  "items": [
+   "nether_wart_sack"
+  ],
+  "text": "A storage block crafted from nine nether wart."
+ },
+ {
+  "items": [
+   "golden_apple_crate"
+  ],
+  "text": "A storage block crafted from golden apples. Can be used as a beacon base."
+ },
+ {
+  "items": [
+   "golden_carrot_crate"
+  ],
+  "text": "A storage block crafted from golden carrots."
+ },
+ {
+  "items": [
+   "gravisand"
+  ],
+  "text": "Sand that only falls when given a redstone signal, taking adjacent gravisand with it; if it cannot fall it floats upward. Crafted from sand and an ender pearl."
+ },
+ {
+  "items": [
+   "grate"
+  ],
+  "text": "An iron grate crafted from iron bars. Unleashed animals will not walk on it, and items fall through."
+ },
+ {
+  "items": [
+   "hammer"
+  ],
+  "text": "An experimental Quark item that changes how blocks are placed. Check the mod config; it may not be enabled in normal play."
+ },
+ {
+  "items": [
+   "iron_rod"
+  ],
+  "text": "A thin iron rod crafted from iron ingots and an end rod. Breaks any block in front of it when pushed by a piston."
+ },
+ {
+  "items": [
+   "magnet"
+  ],
+  "text": "When powered, pushes and pulls copper and iron blocks, depending on the side. The force is the redstone signal minus distance; the strongest magnet wins."
+ },
+ {
+  "items": [
+   "magnetized_block"
+  ],
+  "text": "A block in motion that is being moved by a magnet."
+ },
+ {
+  "items": [
+   "matrix_enchanter"
+  ],
+  "text": "Enchanting table replacement using Matrix Enchanting. Generate enchantment pieces with lapis and XP, place them on a grid, and merge duplicates to raise their level."
+ },
+ {
+  "items": [
+   "monster_box"
+  ],
+  "text": "A block that spawns hostile mobs around it. Found in dungeons."
+ },
+ {
+  "items": [
+   "moss_paste"
+  ],
+  "text": "Made by smelting moss blocks in a furnace. Used to craft midori blocks."
+ },
+ {
+  "items": [
+   "mud_brick_lattice"
+  ],
+  "text": "A decorative open lattice crafted from mud bricks."
+ },
+ {
+  "items": [
+   "paper_lantern"
+  ],
+  "text": "A decorative paper lantern that gives off light."
+ },
+ {
+  "items": [
+   "paper_lantern_sakura"
+  ],
+  "text": "A decorative paper lantern with a cherry blossom pattern that gives off light."
+ },
+ {
+  "items": [
+   "paper_wall"
+  ],
+  "text": "Paper screens crafted from bamboo and paper, for Japanese-style walls."
+ },
+ {
+  "items": [
+   "jungle_slab"
+  ],
+  "text": "A slab made of jungle wood."
+ },
+ {
+  "items": [
+   "oak_slab"
+  ],
+  "text": "A slab made of oak wood."
+ },
+ {
+  "items": [
+   "music_disc_chatter",
+   "music_disc_clock",
+   "music_disc_crickets",
+   "music_disc_drips",
+   "music_disc_fire",
+   "music_disc_ocean",
+   "music_disc_rain",
+   "music_disc_wind"
+  ],
+  "text": "Ambience discs that loop ambient sounds (wind, rain, ocean, crickets, fire, drips, clock, chatter) forever in a jukebox. Obtained when a skeleton kills a spider."
+ },
+ {
+  "items": [
+   "music_disc_endermosh"
+  ],
+  "text": "A Quark music disc that plays an energetic track in a jukebox. Found in End city loot chests."
+ },
+ {
+  "items": [
+   "egg_parrot_blue",
+   "egg_parrot_gray",
+   "egg_parrot_green",
+   "egg_parrot_red_blue",
+   "egg_parrot_yellow_blue"
+  ],
+  "text": "Parrot eggs in each parrot colour. Parrots lay them occasionally; place or throw them to hatch a baby parrot of that colour."
+ },
+ {
+  "items": [
+   "forgotten_pirate_spawn_egg",
+   "forgotten_spawn_egg",
+   "foxhound_spawn_egg"
+  ],
+  "text": "Spawn eggs for the Forgotten, Forgotten Pirate and Foxhound mobs from Quark. Use on a block to spawn the mob."
+ },
+ {
+  "items": [
+   "gray_shingles",
+   "gray_shingles_slab",
+   "gray_shingles_stairs",
+   "gray_shingles_vertical_slab",
+   "green_shingles",
+   "green_shingles_slab",
+   "green_shingles_stairs",
+   "green_shingles_vertical_slab",
+   "light_blue_shingles",
+   "light_blue_shingles_slab",
+   "light_blue_shingles_stairs",
+   "light_blue_shingles_vertical_slab",
+   "light_gray_shingles",
+   "light_gray_shingles_slab",
+   "light_gray_shingles_stairs",
+   "light_gray_shingles_vertical_slab",
+   "lime_shingles",
+   "lime_shingles_slab",
+   "lime_shingles_stairs",
+   "lime_shingles_vertical_slab",
+   "magenta_shingles",
+   "magenta_shingles_slab",
+   "magenta_shingles_stairs",
+   "magenta_shingles_vertical_slab",
+   "orange_shingles",
+   "orange_shingles_slab",
+   "orange_shingles_stairs",
+   "orange_shingles_vertical_slab"
+  ],
+  "text": "Terracotta shingles in each dye colour, with slab, stair and vertical slab versions. Craft from terracotta of the matching colour for roofs."
+ },
+ {
+  "items": [
+   "framed_glass",
+   "framed_glass_pane",
+   "gray_framed_glass",
+   "gray_framed_glass_pane",
+   "green_framed_glass",
+   "green_framed_glass_pane",
+   "light_blue_framed_glass",
+   "light_blue_framed_glass_pane",
+   "light_gray_framed_glass",
+   "light_gray_framed_glass_pane",
+   "lime_framed_glass",
+   "lime_framed_glass_pane",
+   "magenta_framed_glass",
+   "magenta_framed_glass_pane",
+   "orange_framed_glass",
+   "orange_framed_glass_pane"
+  ],
+  "text": "Framed glass and framed glass panes in clear and every dye colour: glass with a solid border that connects only to itself. Crafted from glass and sticks or dye."
+ },
+ {
+  "items": [
+   "gray_frame_empty",
+   "gray_frame_map",
+   "green_frame_empty",
+   "green_frame_map",
+   "light_blue_frame_empty",
+   "light_blue_frame_map",
+   "light_gray_frame_empty",
+   "light_gray_frame_map",
+   "lime_frame_empty",
+   "lime_frame_map",
+   "magenta_frame_empty",
+   "magenta_frame_map",
+   "orange_frame_empty",
+   "orange_frame_map"
+  ],
+  "text": "Internal item models for coloured item frames. Not normally obtained as items."
+ },
+ {
+  "items": [
+   "dyed_glow_item_frame",
+   "dyed_item_frame"
+  ],
+  "text": "Item frames, including a glow version, that can be dyed like leather armour. Use them like normal item frames."
+ },
+ {
+  "items": [
+   "glass_item_frame",
+   "glowing_glass_item_frame"
+  ],
+  "text": "Item frames that hide the frame when an item is inside, leaving just the item. You can right-click through them to open an inventory behind. The glowing version works the same."
+ },
+ {
+  "items": [
+   "dirty_shard",
+   "gray_shard",
+   "green_shard",
+   "light_blue_shard",
+   "light_gray_shard",
+   "lime_shard",
+   "magenta_shard",
+   "orange_shard"
+  ],
+  "text": "Glass shards in several colours, used to craft matching glass and framed glass."
+ },
+ {
+  "items": [
+   "gray_stool",
+   "green_stool",
+   "light_blue_stool",
+   "light_gray_stool",
+   "lime_stool",
+   "magenta_stool",
+   "orange_stool"
+  ],
+  "text": "Stools in each dye colour. Right-click to sit; they stay in place when moved by a piston, and placing a block on top turns them into a table."
+ },
+ {
+  "items": [
+   "green_corundum",
+   "indigo_corundum",
+   "orange_corundum"
+  ],
+  "text": "Corundum blocks found underground in large clusters of two colours each. They slowly grow upward deep underground; waxing stops growth. Can redirect beacon beams."
+ },
+ {
+  "items": [
+   "green_corundum_cluster",
+   "indigo_corundum_cluster",
+   "orange_corundum_cluster"
+  ],
+  "text": "Corundum crystal clusters that grow alongside the matching corundum, either naturally or when left to grow. They can redirect beacon beams."
+ },
+ {
+  "items": [
+   "green_corundum_pane",
+   "indigo_corundum_pane",
+   "orange_corundum_pane"
+  ],
+  "text": "Corundum sheets, thin panes crafted from corundum blocks of the same colour."
+ },
+ {
+  "items": [
+   "green_crystal_lamp",
+   "indigo_crystal_lamp",
+   "orange_crystal_lamp"
+  ],
+  "text": "Crystal lamps in corundum colours. When turned on they tint the colour of a beacon beam."
+ },
+ {
+  "items": [
+   "hollow_acacia_log",
+   "hollow_ancient_log",
+   "hollow_azalea_log",
+   "hollow_birch_log",
+   "hollow_blossom_log",
+   "hollow_cherry_log",
+   "hollow_crimson_stem",
+   "hollow_dark_oak_log",
+   "hollow_jungle_log",
+   "hollow_mangrove_log",
+   "hollow_oak_log",
+   "hollow_spruce_log",
+   "hollow_warped_stem"
+  ],
+  "text": "Hollow logs and stems crafted from logs of the matching type. Sneak into the hollow side to crawl inside, and climb while inside."
+ },
+ {
+  "items": [
+   "lootr_ancient_chest_boat",
+   "lootr_azalea_chest_boat",
+   "lootr_blossom_chest_boat"
+  ],
+  "text": "Chest boats from Lootr, where each player gets their own loot. Found as loot rather than crafted."
+ },
+ {
+  "items": [
+   "lootr_acacia_trapped_chest",
+   "lootr_ancient_trapped_chest",
+   "lootr_azalea_trapped_chest",
+   "lootr_bamboo_trapped_chest",
+   "lootr_birch_trapped_chest",
+   "lootr_blossom_trapped_chest",
+   "lootr_cherry_trapped_chest",
+   "lootr_crimson_trapped_chest",
+   "lootr_dark_oak_trapped_chest",
+   "lootr_jungle_trapped_chest",
+   "lootr_mangrove_trapped_chest",
+   "lootr_nether_brick_trapped_chest",
+   "lootr_oak_trapped_chest",
+   "lootr_prismarine_trapped_chest",
+   "lootr_purpur_trapped_chest",
+   "lootr_spruce_trapped_chest",
+   "lootr_warped_trapped_chest"
+  ],
+  "text": "Trapped loot chests from Lootr in many wood and material types. Found in structures, they hold loot separate for each player and give a redstone signal when opened."
+ },
+ {
+  "items": [
+   "lootr_acacia_chest",
+   "lootr_ancient_chest",
+   "lootr_azalea_chest",
+   "lootr_bamboo_chest",
+   "lootr_birch_chest",
+   "lootr_blossom_chest",
+   "lootr_cherry_chest",
+   "lootr_crimson_chest",
+   "lootr_dark_oak_chest",
+   "lootr_jungle_chest",
+   "lootr_mangrove_chest",
+   "lootr_nether_brick_chest",
+   "lootr_oak_chest",
+   "lootr_prismarine_chest",
+   "lootr_purpur_chest",
+   "lootr_spruce_chest",
+   "lootr_warped_chest"
+  ],
+  "text": "Loot chests from Lootr in many wood and material types. Found in structures, they hold loot that is separate for each player, so no one can empty a chest before you."
+ },
+ {
+  "items": [
+   "jungle_trapped_chest",
+   "mangrove_trapped_chest",
+   "nether_brick_trapped_chest",
+   "oak_trapped_chest"
+  ],
+  "text": "Trapped chests in various wood and nether brick types. They work like normal trapped chests and emit a redstone signal when opened."
+ },
+ {
+  "items": [
+   "jungle_chest",
+   "mangrove_chest",
+   "nether_brick_chest",
+   "oak_chest"
+  ],
+  "text": "Chests in various wood and nether brick types. They work like normal chests with a matching look, crafted from planks or bricks."
+ },
+ {
+  "items": [
+   "jungle_bookshelf",
+   "mangrove_bookshelf"
+  ],
+  "text": "Bookshelves in extra wood types. They boost enchanting like regular bookshelves."
+ },
+ {
+  "items": [
+   "iron_ladder",
+   "jungle_ladder",
+   "mangrove_ladder"
+  ],
+  "text": "Ladders in other materials. Climb like normal ladders; right-click onto another ladder to drop it down."
+ },
+ {
+  "items": [
+   "jungle_post",
+   "mangrove_post",
+   "oak_post"
+  ],
+  "text": "Posts crafted from logs. They can be placed on any axis, and chains and lanterns connect to them."
+ },
+ {
+  "items": [
+   "flowering_azalea_hedge",
+   "jungle_hedge",
+   "lavender_blossom_hedge",
+   "mangrove_hedge",
+   "oak_hedge",
+   "orange_blossom_hedge"
+  ],
+  "text": "Leaf hedges, wall-style fences made from leaf blocks of the matching tree. Crafted from leaves and sticks, and they connect like fences."
+ },
+ {
+  "items": [
+   "flowering_azalea_leaf_carpet",
+   "jungle_leaf_carpet",
+   "lavender_blossom_leaf_carpet",
+   "mangrove_leaf_carpet",
+   "oak_leaf_carpet",
+   "orange_blossom_leaf_carpet"
+  ],
+  "text": "Leaf carpets, thin flat carpets made from leaves of the matching tree. Crafted from leaf blocks."
+ },
+ {
+  "items": [
+   "lavender_blossom_leaves",
+   "orange_blossom_leaves"
+  ],
+  "text": "Leaves of the Serene and Warm Trumpet blossom trees from Quark."
+ },
+ {
+  "items": [
+   "lavender_blossom_sapling",
+   "orange_blossom_sapling"
+  ],
+  "text": "Saplings of the Serene and Warm Trumpet blossom trees. Plant them to grow Quark blossom trees."
+ },
+ {
+  "items": [
+   "diorite_bricks_vertical_slab",
+   "diorite_vertical_slab",
+   "dirt_bricks_vertical_slab",
+   "dripstone_block_vertical_slab",
+   "dripstone_bricks_vertical_slab",
+   "duskbound_block_vertical_slab",
+   "end_stone_brick_vertical_slab",
+   "exposed_cut_copper_vertical_slab",
+   "granite_bricks_vertical_slab",
+   "granite_vertical_slab",
+   "iron_plate_vertical_slab",
+   "jasper_bricks_vertical_slab",
+   "jasper_vertical_slab",
+   "jungle_vertical_slab",
+   "limestone_bricks_vertical_slab",
+   "limestone_vertical_slab",
+   "mangrove_vertical_slab",
+   "midori_block_vertical_slab",
+   "mossy_cobblestone_bricks_vertical_slab",
+   "mossy_cobblestone_vertical_slab",
+   "mossy_stone_brick_vertical_slab",
+   "mud_brick_vertical_slab",
+   "myalite_bricks_vertical_slab",
+   "myalite_vertical_slab",
+   "nether_brick_vertical_slab",
+   "netherrack_bricks_vertical_slab",
+   "oak_vertical_slab",
+   "oxidized_cut_copper_vertical_slab"
+  ],
+  "text": "Vertical slabs: half-width slabs placed upright against a wall instead of flat. Made from three slabs of the same block in many stone, wood, brick and copper types."
+ },
+ {
+  "items": [
+   "diorite_bricks_stairs",
+   "dirt_bricks_stairs",
+   "dripstone_block_stairs",
+   "dripstone_bricks_stairs",
+   "duskbound_block_stairs",
+   "granite_bricks_stairs",
+   "iron_plate_stairs",
+   "jasper_bricks_stairs",
+   "jasper_stairs",
+   "limestone_bricks_stairs",
+   "limestone_stairs",
+   "midori_block_stairs",
+   "mossy_cobblestone_bricks_stairs",
+   "myalite_bricks_stairs",
+   "myalite_stairs",
+   "netherrack_bricks_stairs"
+  ],
+  "text": "Stairs in many stone, brick, jasper, limestone, myalite, midori and plate types. Craft from six blocks of the matching material."
+ },
+ {
+  "items": [
+   "diorite_bricks_wall",
+   "dirt_bricks_wall",
+   "dripstone_block_wall",
+   "dripstone_bricks_wall",
+   "granite_bricks_wall",
+   "jasper_bricks_wall",
+   "jasper_wall",
+   "limestone_bricks_wall",
+   "limestone_wall",
+   "mossy_cobblestone_bricks_wall",
+   "myalite_bricks_wall",
+   "myalite_wall",
+   "netherrack_bricks_wall"
+  ],
+  "text": "Walls in many stone and brick types from Quark. They connect to adjacent blocks and block fences like normal walls."
+ },
+ {
+  "items": [
+   "diorite_slab",
+   "dirt_bricks_slab",
+   "dripstone_block_slab",
+   "dripstone_bricks_slab",
+   "duskbound_block_slab",
+   "end_stone_brick_slab",
+   "granite_bricks_slab",
+   "granite_slab",
+   "iron_plate_slab",
+   "jasper_bricks_slab",
+   "jasper_slab",
+   "limestone_bricks_slab",
+   "limestone_slab",
+   "midori_block_slab",
+   "mossy_cobblestone_bricks_slab",
+   "mossy_cobblestone_slab",
+   "mossy_stone_brick_slab",
+   "myalite_bricks_slab",
+   "myalite_slab",
+   "nether_brick_slab",
+   "netherrack_bricks_slab"
+  ],
+  "text": "Slabs in many stone, brick, wood and metal types from Quark. Place for half-height steps or stack for a full block."
+ },
+ {
+  "items": [
+   "diorite_pillar",
+   "dripstone_pillar",
+   "granite_pillar",
+   "iron_pillar",
+   "jasper_pillar",
+   "limestone_pillar",
+   "midori_pillar",
+   "mud_pillar",
+   "myalite_pillar"
+  ],
+  "text": "Pillars in many stone and metal types. Crafted from two slabs and rotate to face the direction placed."
+ },
+ {
+  "items": [
+   "dirt_bricks",
+   "dripstone_bricks",
+   "granite_bricks",
+   "jasper_bricks",
+   "limestone_bricks",
+   "mossy_cobblestone_bricks",
+   "myalite_bricks",
+   "netherrack_bricks"
+  ],
+  "text": "Brick and lattice blocks in several stone types from Quark, crafted from the matching stone or brick. Used for decorative building."
+ },
+ {
+  "items": [
+   "duskbound_block",
+   "jasper",
+   "limestone",
+   "midori_block",
+   "myalite"
+  ],
+  "text": "Decorative stones from Quark. Jasper is found in mesas and deserts, limestone in swamps and oceans, myalite in the outer End highlands (it changes colour with an invisible field), midori is crafted from moss paste, and duskbound is a craftable dark block."
+ },
+ {
+  "items": [
+   "gold_button",
+   "iron_button"
+  ],
+  "text": "Metal buttons. The gold button gives a very short 2-tick pulse; the iron button a long 5-second pulse."
+ },
+ {
+  "items": [
+   "obsidian_pressure_plate"
+  ],
+  "text": "A pressure plate made of obsidian that only triggers when a player steps on it."
+ },
+ {
+  "items": [
+   "nether_brick_fence_gate"
+  ],
+  "text": "A fence gate made of nether bricks to match nether brick fences. Opens and closes like other fence gates."
+ },
+ {
+  "items": [
+   "gold_bars"
+  ],
+  "text": "Gold bars, a gold version of iron bars crafted from gold ingots."
+ },
+ {
+  "items": [
+   "iron_plate"
+  ],
+  "text": "Iron plates, smooth metal building blocks crafted from iron ingots. Slabs, stairs and vertical slabs are available."
+ }
+]

@@ -1,0 +1,50 @@
+[
+ {
+  "items": [
+   "alexsdelight:raw_bison",
+   "alexsdelight:raw_bunfungus",
+   "alexsdelight:raw_bunfungus_drumstick",
+   "alexsdelight:raw_catfish_slice",
+   "alexsdelight:kangaroo_shank",
+   "alexsdelight:loose_moose_rib"
+  ],
+  "text": "Raw meat from Alex's Mobs creatures. Cook it in a furnace, smoker, campfire or skillet, or use it in recipes."
+ },
+ {
+  "items": [
+   "alexsdelight:cooked_bison",
+   "alexsdelight:cooked_bunfungus",
+   "alexsdelight:cooked_bunfungus_drumstick",
+   "alexsdelight:cooked_catfish_slice",
+   "alexsdelight:cooked_centipede_leg",
+   "alexsdelight:cooked_kangaroo_shank",
+   "alexsdelight:cooked_loose_moose_rib"
+  ],
+  "text": "Cooked meat from Alex's Mobs creatures. Eat it to restore hunger."
+ },
+ {
+  "items": [
+   "alexsdelight:bison_mince",
+   "alexsdelight:bison_patty"
+  ],
+  "text": "Minced and shaped bison meat, an ingredient for dishes such as the bison burger."
+ },
+ {
+  "items": [
+   "alexsdelight:bison_burger",
+   "alexsdelight:bunfungus_sandwich",
+   "alexsdelight:gongylidia_bruschetta"
+  ],
+  "text": "Ready-to-eat meals made from Alex's Mobs ingredients. Eat to restore hunger."
+ },
+ {
+  "items": [
+   "alexsdelight:acacia_blossom_soup",
+   "alexsdelight:kangaroo_stew",
+   "alexsdelight:kangaroo_pasta",
+   "alexsdelight:lobster_pasta",
+   "alexsdelight:maggot_salad"
+  ],
+  "text": "Dishes made from Alex's Mobs ingredients. Prepared in a cooking pot and served with a bowl; eat to restore hunger."
+ }
+]

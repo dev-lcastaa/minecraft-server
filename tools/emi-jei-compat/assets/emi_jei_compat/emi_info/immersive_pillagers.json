@@ -1,0 +1,38 @@
+[
+ {
+  "items": [
+   "immersive_pillagers:crude_totem_of_undying"
+  ],
+  "text": "A weaker totem of undying carried by pillagers. Hold it in a hand to be saved from death once."
+ },
+ {
+  "items": [
+   "immersive_pillagers:raiders_horn"
+  ],
+  "text": "A horn that calls out like a raid horn when used."
+ },
+ {
+  "items": [
+   "immersive_pillagers:reinforced_chest"
+  ],
+  "text": "A sturdy chest that must be opened with a Rusty Key."
+ },
+ {
+  "items": [
+   "immersive_pillagers:rusty_key"
+  ],
+  "text": "A key that unlocks a Reinforced Chest. Dropped by pillagers."
+ },
+ {
+  "items": [
+   "immersive_pillagers:research_note"
+  ],
+  "text": "A note holding illager research, obtained from pillager structures."
+ },
+ {
+  "items": [
+   "immersive_pillagers:wanted_poster"
+  ],
+  "text": "A poster that can be hung on walls, showing a wanted notice."
+ }
+]

@@ -1,0 +1,91 @@
+[
+ {
+  "items": [
+   "abnormals_delight:adzuki_cake_slice",
+   "abnormals_delight:banana_cake_slice",
+   "abnormals_delight:chocolate_cake_slice",
+   "abnormals_delight:mint_cake_slice",
+   "abnormals_delight:strawberry_cake_slice",
+   "abnormals_delight:vanilla_cake_slice",
+   "abnormals_delight:yucca_gateau_slice"
+  ],
+  "text": "Slices cut from the cakes added by this mod. Eat them as a sweet snack."
+ },
+ {
+  "items": [
+   "abnormals_delight:aspen_cabinet",
+   "abnormals_delight:azalea_cabinet",
+   "abnormals_delight:driftwood_cabinet",
+   "abnormals_delight:grimwood_cabinet",
+   "abnormals_delight:kousa_cabinet",
+   "abnormals_delight:laurel_cabinet",
+   "abnormals_delight:maple_cabinet",
+   "abnormals_delight:morado_cabinet",
+   "abnormals_delight:pine_cabinet",
+   "abnormals_delight:plum_cabinet",
+   "abnormals_delight:poise_cabinet",
+   "abnormals_delight:river_cabinet",
+   "abnormals_delight:rosewood_cabinet",
+   "abnormals_delight:willow_cabinet",
+   "abnormals_delight:wisteria_cabinet",
+   "abnormals_delight:yucca_cabinet"
+  ],
+  "text": "Storage cabinets made from wood types of Abnormals mods. They work like Farmer's Delight cabinets and open to hold items."
+ },
+ {
+  "items": [
+   "abnormals_delight:cherry_cookie",
+   "abnormals_delight:maple_cookie",
+   "abnormals_delight:mulberry_cookie"
+  ],
+  "text": "Sweet cookies made with cherries, maple syrup or mulberries. Eat as a quick snack."
+ },
+ {
+  "items": [
+   "abnormals_delight:cherry_cream_soda",
+   "abnormals_delight:passion_aloe_nectar",
+   "abnormals_delight:pickerelweed_juice"
+  ],
+  "text": "Bottled drinks made from Abnormals mod ingredients. Drink for a refreshing effect and get the bottle back."
+ },
+ {
+  "items": [
+   "abnormals_delight:cooked_duck_fillet",
+   "abnormals_delight:cooked_perch_slice",
+   "abnormals_delight:cooked_pike_slice",
+   "abnormals_delight:cooked_venison_shanks",
+   "abnormals_delight:seared_venison"
+  ],
+  "text": "Cooked meat and fish from Abnormals mob ingredients, made by smelting or cooking the raw version."
+ },
+ {
+  "items": [
+   "abnormals_delight:duck_fillet",
+   "abnormals_delight:perch_slice",
+   "abnormals_delight:pike_slice",
+   "abnormals_delight:venison_shanks"
+  ],
+  "text": "Raw meat or fish cut from Abnormals mobs with a knife. Cook it before eating."
+ },
+ {
+  "items": [
+   "abnormals_delight:duck_noodles",
+   "abnormals_delight:dune_platter",
+   "abnormals_delight:escargot",
+   "abnormals_delight:maple_glazed_bacon",
+   "abnormals_delight:passion_fruit_glazed_duck",
+   "abnormals_delight:perch_with_mushrooms",
+   "abnormals_delight:pike_with_beetroot",
+   "abnormals_delight:slabdish",
+   "abnormals_delight:venison_with_bamboo_shoots"
+  ],
+  "text": "Prepared meals made at a Cooking Pot with ingredients from Abnormals mods. Eat them for a filling dish."
+ },
+ {
+  "items": [
+   "abnormals_delight:necromium_knife",
+   "abnormals_delight:silver_knife"
+  ],
+  "text": "Knives for Farmer's Delight style cutting, made from Necromium or silver. Used to cut food, harvest and process ingredients."
+ }
+]

@@ -1,0 +1,10 @@
+[
+{"items": ["automation_nasa_workbench"], "text": "An automatable version of the Ad Astra NASA Workbench. Pipes and hoppers can feed it so rockets and parts are crafted automatically."},
+{"items": ["fuel_loader"], "text": "Loads fuel into a rocket or vehicle placed next to it. Supply fuel through fluid pipes or buckets."},
+{"items": ["gravity_normalizer"], "text": "A deprecated block that normalized gravity in an area. It has been replaced by other gravity features."},
+{"items": ["lander_icon"], "text": "A display icon for the Lander. It is not a normal usable item."},
+{"items": ["oxygen_can", "netherite_oxygen_can", "creative_oxygen_can"], "text": "Portable oxygen storage that supplies a wearer's space suit. The Netherite can holds more oxygen and the Creative can never runs out."},
+{"items": ["module_acid_rain_proof_unit", "module_gravity_normalizing_unit", "module_space_breathing_unit", "module_space_fire_proof_unit"], "text": "Module units for Mekanism-style armor that provide Ad Astra protections: acid rain proofing, gravity normalizing, space breathing and space fire proofing."},
+{"items": ["pneumatic_acid_rain_proof_upgrade", "pneumatic_gravity_normalizing_upgrade", "pneumatic_space_breathing_upgrade", "pneumatic_space_fire_proof_upgrade"], "text": "Pneumatic armor upgrades that grant Ad Astra protections: acid rain proofing, gravity normalizing, space breathing and space fire proofing."},
+{"items": ["rocket_sensor"], "text": "A sensor block that outputs a redstone signal depending on the state of a nearby rocket."}
+]

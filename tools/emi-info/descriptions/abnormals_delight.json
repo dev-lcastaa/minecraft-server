@@ -1,0 +1,10 @@
+[
+{"items": ["adzuki_cake_slice", "banana_cake_slice", "chocolate_cake_slice", "mint_cake_slice", "strawberry_cake_slice", "vanilla_cake_slice", "yucca_gateau_slice"], "text": "Slices cut from the cakes added by this mod. Eat them as a sweet snack."},
+{"items": ["aspen_cabinet", "azalea_cabinet", "driftwood_cabinet", "grimwood_cabinet", "kousa_cabinet", "laurel_cabinet", "maple_cabinet", "morado_cabinet", "pine_cabinet", "plum_cabinet", "poise_cabinet", "river_cabinet", "rosewood_cabinet", "willow_cabinet", "wisteria_cabinet", "yucca_cabinet"], "text": "Storage cabinets made from wood types of Abnormals mods. They work like Farmer's Delight cabinets and open to hold items."},
+{"items": ["cherry_cookie", "maple_cookie", "mulberry_cookie"], "text": "Sweet cookies made with cherries, maple syrup or mulberries. Eat as a quick snack."},
+{"items": ["cherry_cream_soda", "passion_aloe_nectar", "pickerelweed_juice"], "text": "Bottled drinks made from Abnormals mod ingredients. Drink for a refreshing effect and get the bottle back."},
+{"items": ["cooked_duck_fillet", "cooked_perch_slice", "cooked_pike_slice", "cooked_venison_shanks", "seared_venison"], "text": "Cooked meat and fish from Abnormals mob ingredients, made by smelting or cooking the raw version."},
+{"items": ["duck_fillet", "perch_slice", "pike_slice", "venison_shanks"], "text": "Raw meat or fish cut from Abnormals mobs with a knife. Cook it before eating."},
+{"items": ["duck_noodles", "dune_platter", "escargot", "maple_glazed_bacon", "passion_fruit_glazed_duck", "perch_with_mushrooms", "pike_with_beetroot", "slabdish", "venison_with_bamboo_shoots"], "text": "Prepared meals made at a Cooking Pot with ingredients from Abnormals mods. Eat them for a filling dish."},
+{"items": ["necromium_knife", "silver_knife"], "text": "Knives for Farmer's Delight style cutting, made from Necromium or silver. Used to cut food, harvest and process ingredients."}
+]

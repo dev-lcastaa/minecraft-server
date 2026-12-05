@@ -1,0 +1,190 @@
+[
+ {
+  "items": [
+   "horror_element_mod:blood_1",
+   "horror_element_mod:blood_2",
+   "horror_element_mod:blood_3",
+   "horror_element_mod:blood_4",
+   "horror_element_mod:blood_5",
+   "horror_element_mod:blood_6",
+   "horror_element_mod:blood_7",
+   "horror_element_mod:blood_8",
+   "horror_element_mod:blood_9",
+   "horror_element_mod:blood_10",
+   "horror_element_mod:green_blood_1",
+   "horror_element_mod:green_blood_2",
+   "horror_element_mod:acid_blood_1",
+   "horror_element_mod:acid_blood_2"
+  ],
+  "text": "Decorative blood, green blood and acid blood splatters that stick to floors and walls for horror builds. Creative-tab decoration with no function."
+ },
+ {
+  "items": [
+   "horror_element_mod:alex_head",
+   "horror_element_mod:steve_head",
+   "horror_element_mod:herobrine_head",
+   "horror_element_mod:villager_head",
+   "horror_element_mod:spider_head",
+   "horror_element_mod:colonial_marine_head",
+   "horror_element_mod:desert_marine_head",
+   "horror_element_mod:german_officer_head",
+   "horror_element_mod:russian_officer_head",
+   "horror_element_mod:hazzmat_head",
+   "horror_element_mod:primitive_head",
+   "horror_element_mod:phished_head",
+   "horror_element_mod:impaled_head",
+   "horror_element_mod:slashed_skull"
+  ],
+  "text": "Gruesome decorative head and skull blocks of various characters and soldiers for horror scenes. Purely cosmetic."
+ },
+ {
+  "items": [
+   "horror_element_mod:beheaded_body",
+   "horror_element_mod:colonial_marine_body",
+   "horror_element_mod:marine_body",
+   "horror_element_mod:hazzmat_body",
+   "horror_element_mod:scientist_body",
+   "horror_element_mod:rotten_body",
+   "horror_element_mod:sliced_body",
+   "horror_element_mod:spiked_body",
+   "horror_element_mod:self_terminated_body",
+   "horror_element_mod:crucified_body",
+   "horror_element_mod:human_remains",
+   "horror_element_mod:severed_hand",
+   "horror_element_mod:trapped_leg",
+   "horror_element_mod:dead_experiment"
+  ],
+  "text": "Decorative corpses and body parts such as soldiers, scientists and failed experiments. Place them to set up horror scenes; they have no function."
+ },
+ {
+  "items": [
+   "horror_element_mod:hanging_corpse_1",
+   "horror_element_mod:hanging_corpse_2",
+   "horror_element_mod:hanging_villager",
+   "horror_element_mod:spiked_villager",
+   "horror_element_mod:chained_entity",
+   "horror_element_mod:impaled_knight",
+   "horror_element_mod:impaled_skeleton",
+   "horror_element_mod:impaled_soldier",
+   "horror_element_mod:barbed_wire_body",
+   "horror_element_mod:dead_cow",
+   "horror_element_mod:dead_pig"
+  ],
+  "text": "Decorative hanging, impaled, chained and dead creatures for horror builds. Purely cosmetic blocks."
+ },
+ {
+  "items": [
+   "horror_element_mod:axe_and_log",
+   "horror_element_mod:blooded_log",
+   "horror_element_mod:bloody_tombstone"
+  ],
+  "text": "Grim decorative blocks: a log with an axe stuck in it, a blood-soaked log and a bloody tombstone. Cosmetic only."
+ },
+ {
+  "items": [
+   "horror_element_mod:axed_door_bamboo_fell",
+   "horror_element_mod:axed_door_birch",
+   "horror_element_mod:axed_door_birch_fell",
+   "horror_element_mod:axed_door_dark_oak_fell",
+   "horror_element_mod:axed_door_darkoak",
+   "horror_element_mod:axed_door_jungle",
+   "horror_element_mod:axed_door_jungle_fell",
+   "horror_element_mod:axed_door_oak",
+   "horror_element_mod:axed_door_oak_fell",
+   "horror_element_mod:axed_door_spruce",
+   "horror_element_mod:axed_door_spruce_fell",
+   "horror_element_mod:axeddoorbamboo",
+   "horror_element_mod:destroyed_door_iron",
+   "horror_element_mod:destroyed_door_iron_fell"
+  ],
+  "text": "Smashed, axed-open doors in wood, bamboo and iron types, including fallen variants. Decorative blocks for abandoned or ransacked horror settings."
+ },
+ {
+  "items": [
+   "horror_element_mod:barricade_birch",
+   "horror_element_mod:barricade_birch_bloody",
+   "horror_element_mod:barricade_dark_oak_bloody",
+   "horror_element_mod:barricade_darkoak",
+   "horror_element_mod:barricade_oak_bloody",
+   "horror_element_mod:barricade_spruce_bloody",
+   "horror_element_mod:barricadeoak",
+   "horror_element_mod:barricadespruce"
+  ],
+  "text": "Wooden barricades in several wood types, with plain and bloody versions. Decorative blocks for boarding up doors and windows."
+ },
+ {
+  "items": [
+   "horror_element_mod:barbed_wire",
+   "horror_element_mod:barbed_wire_bloody"
+  ],
+  "text": "Decorative barbed wire, plain or bloody, for fences and horror or war scenes."
+ },
+ {
+  "items": [
+   "horror_element_mod:eyes_closed_red",
+   "horror_element_mod:eyesclosedwhite",
+   "horror_element_mod:redeyes",
+   "horror_element_mod:white_eyes",
+   "horror_element_mod:yelloweyes",
+   "horror_element_mod:yelloweyesclosed"
+  ],
+  "text": "Creepy glowing eyes decoration in red, white and yellow, with open and closed versions. Cosmetic wall or dark-corner decoration."
+ },
+ {
+  "items": [
+   "horror_element_mod:goldtrigered",
+   "horror_element_mod:goldtrigerrer",
+   "horror_element_mod:oakon",
+   "horror_element_mod:redstone_trigerrer",
+   "horror_element_mod:stonetrigerer",
+   "horror_element_mod:stonetrigerred"
+  ],
+  "text": "Redstone triggerer blocks that look like stone, gold or wood and are used to trigger redstone-based horror effects. Cosmetic skins of the same idea."
+ },
+ {
+  "items": [
+   "horror_element_mod:broken_light",
+   "horror_element_mod:light_on",
+   "horror_element_mod:redlantern",
+   "horror_element_mod:redlanternchain",
+   "horror_element_mod:broken_tv"
+  ],
+  "text": "Horror lighting and electronics: broken lights, a red lantern, a red lantern chain and a broken TV. Decorative blocks."
+ },
+ {
+  "items": [
+   "horror_element_mod:atmosphere_block"
+  ],
+  "text": "When given a redstone signal, sets the time to midnight and triggers a thunderstorm for instant horror atmosphere."
+ },
+ {
+  "items": [
+   "horror_element_mod:sound_block"
+  ],
+  "text": "Horror sound block that plays creepy ambient sounds. Place it and power it to set the mood for a horror build."
+ },
+ {
+  "items": [
+   "horror_element_mod:cursed_painting",
+   "horror_element_mod:cursed_painting_screamer"
+  ],
+  "text": "Cursed paintings that trigger a screamer effect on the player when they receive a redstone signal."
+ },
+ {
+  "items": [
+   "horror_element_mod:sign_1",
+   "horror_element_mod:sign_2",
+   "horror_element_mod:woodden_shutter",
+   "horror_element_mod:woodenshutteropenened",
+   "horror_element_mod:hospital_bed"
+  ],
+  "text": "Decorative horror-setting blocks: signs, wooden window shutters (closed and open) and a hospital bed. Cosmetic only."
+ },
+ {
+  "items": [
+   "horror_element_mod:cordycepsfarmer",
+   "horror_element_mod:scarecrow_farmer"
+  ],
+  "text": "Decorative infected farmer figures: a cordyceps-infected farmer and a scarecrow farmer. Cosmetic blocks for horror farms."
+ }
+]

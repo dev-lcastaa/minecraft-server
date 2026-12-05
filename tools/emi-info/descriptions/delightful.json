@@ -1,0 +1,541 @@
+[
+ {
+  "items": [
+   "adamantium_knife",
+   "alf_knife",
+   "allthemodium_knife",
+   "aluminum_knife",
+   "amethyst_knife",
+   "black_opal_knife",
+   "blazing_knife",
+   "bone_knife",
+   "brass_knife",
+   "bronze_knife",
+   "certus_quartz_knife",
+   "cloggrum_knife",
+   "constantan_knife",
+   "copper_knife",
+   "draco_arcanus_knife",
+   "electrum_knife",
+   "elementium_knife",
+   "emerald_knife",
+   "enderite_knife",
+   "experience_knife",
+   "fiery_knife",
+   "fluix_knife",
+   "forgotten_knife",
+   "froststeel_knife",
+   "gilded_netherite_knife",
+   "gilded_quartz_knife",
+   "gravitite_knife",
+   "holystone_knife",
+   "infused_veridium_knife",
+   "invar_knife",
+   "ironwood_knife",
+   "kiwano_knife",
+   "knightmetal_knife",
+   "lapis_lazuli_knife",
+   "lead_knife",
+   "leaf_knife",
+   "living_knife",
+   "manasteel_knife",
+   "mythril_knife",
+   "necronium_knife",
+   "nether_quartz_knife",
+   "netherite_opal_knife",
+   "nickel_knife",
+   "obsidian_infused_enderite_knife",
+   "onyx_knife",
+   "osmium_knife",
+   "pearlescent_knife",
+   "phoenix_knife",
+   "refined_glowstone_knife",
+   "refined_obsidian_knife",
+   "resonarium_knife",
+   "rose_gold_knife",
+   "silver_knife",
+   "sinisite_knife",
+   "skyjade_knife",
+   "skyroot_knife",
+   "soul_steel_knife",
+   "steel_knife",
+   "steeleaf_knife",
+   "stratus_knife",
+   "terra_knife",
+   "thyrium_knife",
+   "tin_knife",
+   "utherium_knife",
+   "valkyrum_knife",
+   "veridium_knife",
+   "warden_knife",
+   "zanite_knife",
+   "zinc_knife"
+  ],
+  "text": "Knife that works on a Cutting Board to slice food and harvest plants. These knife types are made from mod-specific metals and gems, and are only craftable when the matching mod is installed."
+ },
+ {
+  "items": [
+   "blueberry_pie_slice",
+   "chorus_pie_slice",
+   "gloomgourd_pie_slice",
+   "green_apple_pie_slice",
+   "mulberry_pie_slice",
+   "mutton_pie_slice",
+   "salmonberry_pie_slice",
+   "source_berry_pie_slice"
+  ],
+  "text": "Slice of a pie. Cut a whole pie with a Knife to get slices; each can be eaten as a snack."
+ },
+ {
+  "items": [
+   "matcha_ice_cream_block",
+   "salmonberry_ice_cream_block",
+   "source_berry_ice_cream_block"
+  ],
+  "text": "Placeable block of ice cream. Right-click it with a Bowl to serve portions."
+ },
+ {
+  "items": [
+   "matcha_ice_cream",
+   "salmonberry_ice_cream",
+   "source_berry_ice_cream"
+  ],
+  "text": "Frozen treat made from milk and fruit; a quick snack."
+ },
+ {
+  "items": [
+   "cantaloupe_gummy",
+   "matcha_gummy",
+   "salmonberry_gummy",
+   "source_berry_gummy"
+  ],
+  "text": "Chewy candy; eat it for a quick boost."
+ },
+ {
+  "items": [
+   "matcha_milkshake",
+   "salmonberry_milkshake",
+   "source_berry_milkshake"
+  ],
+  "text": "Drink made with milk, ice cream and fruit. Cools you off."
+ },
+ {
+  "items": [
+   "baobab_fruit_crate",
+   "bastion_fruit_crate",
+   "bombegranate_crate",
+   "frostaya_crate",
+   "green_apple_crate",
+   "mendosteen_crate",
+   "yucca_fruit_crate"
+  ],
+  "text": "Storage crate for a fruit crop. Craft it from the fruit; break it down again to get the items back."
+ },
+ {
+  "items": [
+   "acorn_sack",
+   "blueberry_sack",
+   "salmonberry_sack"
+  ],
+  "text": "Sack that stores a large amount of berries or acorns compactly. Craft it from the item; break it down again for items."
+ },
+ {
+  "items": [
+   "glow_jam_cookie",
+   "source_berry_cookie"
+  ],
+  "text": "Cookie made with jam or berries, eaten as a snack. It can also be crafted into decorative tiles."
+ },
+ {
+  "items": [
+   "glow_jam_cookie_tile_slab",
+   "glow_jam_cookie_tile_stairs",
+   "glow_jam_cookie_tile_wall",
+   "glow_jam_cookie_tiles",
+   "source_berry_cookie_tile_slab",
+   "source_berry_cookie_tile_stairs",
+   "source_berry_cookie_tile_wall",
+   "source_berry_cookie_tiles"
+  ],
+  "text": "Decorative building blocks (tiles, slabs, stairs and walls) crafted from cookies."
+ },
+ {
+  "items": [
+   "basalt_cabinet",
+   "quartz_cabinet"
+  ],
+  "text": "Decorative cabinet that stores items, like the Farmer's Delight cabinets but in different materials."
+ },
+ {
+  "items": [
+   "azalea_tea",
+   "lavender_tea"
+  ],
+  "text": "Hot tea brewed from flowers. Drinking it gives a short beneficial effect."
+ },
+ {
+  "items": [
+   "cactus_soup",
+   "cactus_soup_cup",
+   "sinigang",
+   "sinigang_cup",
+   "venison_stew",
+   "venison_stew_cup"
+  ],
+  "text": "Warm soup or stew cooked in a Cooking Pot. Comes as a bowl or a cup variant; grants Comfort."
+ },
+ {
+  "items": [
+   "acorn"
+  ],
+  "text": "Nut dropped by oak leaves. Eat it raw, roast it, or press it into nut butter; plant as a seed."
+ },
+ {
+  "items": [
+   "aged_roe"
+  ],
+  "text": "Roe that has been aged. Used in recipes for caviar and similar delicacies."
+ },
+ {
+  "items": [
+   "animal_fat"
+  ],
+  "text": "Fat dropped by or crafted from meat. Used for cooking oil and similar recipes."
+ },
+ {
+  "items": [
+   "animal_oil_bottle"
+  ],
+  "text": "Oil bottled from animal fat. Used as a cooking ingredient."
+ },
+ {
+  "items": [
+   "baklava"
+  ],
+  "text": "Layered pastry with nuts and honey as a block. Cut it with a Knife for slices."
+ },
+ {
+  "items": [
+   "baklava_slice"
+  ],
+  "text": "Slice of baklava. Cut from a whole baklava; eaten as a sweet snack."
+ },
+ {
+  "items": [
+   "berry_matcha_latte"
+  ],
+  "text": "Iced matcha latte with berries; a cool refreshing drink."
+ },
+ {
+  "items": [
+   "cactus_chili"
+  ],
+  "text": "Chili made from cactus and spices; a hearty meal."
+ },
+ {
+  "items": [
+   "cactus_flesh"
+  ],
+  "text": "Chunk of cactus cut with a Knife. Used in cactus dishes."
+ },
+ {
+  "items": [
+   "cactus_steak"
+  ],
+  "text": "Cooked slab of cactus; a filling plant-based food."
+ },
+ {
+  "items": [
+   "cantaloupe"
+  ],
+  "text": "Large fruit that grows on stems like melons. Cut it with a Knife into slices."
+ },
+ {
+  "items": [
+   "cantaloupe_bread"
+  ],
+  "text": "Bread with cantaloupe; a filling snack."
+ },
+ {
+  "items": [
+   "cantaloupe_popsicle"
+  ],
+  "text": "Frozen cantaloupe treat on a stick."
+ },
+ {
+  "items": [
+   "cantaloupe_seeds"
+  ],
+  "text": "Seeds for growing cantaloupe. Plant on farmland."
+ },
+ {
+  "items": [
+   "cantaloupe_slice"
+  ],
+  "text": "Slice of cantaloupe cut with a Knife. Eat raw or use in recipes."
+ },
+ {
+  "items": [
+   "caviar"
+  ],
+  "text": "Delicacy of processed roe. Eaten as a snack or used in dishes."
+ },
+ {
+  "items": [
+   "cheeseburger"
+  ],
+  "text": "Burger with cheese, patty and vegetables. Crafted from ingredients."
+ },
+ {
+  "items": [
+   "chopped_clover"
+  ],
+  "text": "Clover chopped on a Cutting Board. Used as an ingredient."
+ },
+ {
+  "items": [
+   "chorus_muffin"
+  ],
+  "text": "Muffin made with chorus fruit. Eating it may teleport you like chorus fruit."
+ },
+ {
+  "items": [
+   "chunkwich"
+  ],
+  "text": "Sandwich with thick chunks of meat; a hearty meal."
+ },
+ {
+  "items": [
+   "coconut_curry"
+  ],
+  "text": "Curry with coconut milk and vegetables; a filling meal cooked in a Cooking Pot."
+ },
+ {
+  "items": [
+   "cooked_goat"
+  ],
+  "text": "Goat meat cooked in a Skillet, Stove or furnace. A filling meat food."
+ },
+ {
+  "items": [
+   "cooked_marshmallow_stick"
+  ],
+  "text": "Marshmallow toasted on a stick over a fire. Eat it or use in s'mores."
+ },
+ {
+  "items": [
+   "cooked_venison_chops"
+  ],
+  "text": "Venison chops cooked in a Skillet, Stove or furnace. A filling meat food."
+ },
+ {
+  "items": [
+   "crab_rangoon"
+  ],
+  "text": "Fried dumpling filled with crab and cream cheese-style filling."
+ },
+ {
+  "items": [
+   "deluxe_cheeseburger"
+  ],
+  "text": "Cheeseburger with extra toppings; a very filling meal."
+ },
+ {
+  "items": [
+   "ender_nectar"
+  ],
+  "text": "Strange sweet drink made from ender ingredients. Drinking it has an odd effect."
+ },
+ {
+  "items": [
+   "field_salad"
+  ],
+  "text": "Salad of fresh field greens and vegetables."
+ },
+ {
+  "items": [
+   "glow_jam_jar"
+  ],
+  "text": "Jar of glow berry jam. Used in cookies and sandwiches."
+ },
+ {
+  "items": [
+   "green_tea_leaf"
+  ],
+  "text": "Leaf harvested from the tea plant. Used for green tea and matcha."
+ },
+ {
+  "items": [
+   "honey_glazed_walnut"
+  ],
+  "text": "Walnut coated with honey; a sweet snack."
+ },
+ {
+  "items": [
+   "jam_jar"
+  ],
+  "text": "Jar of jam. Used as a spread and for cookies."
+ },
+ {
+  "items": [
+   "large_amethyst_knife"
+  ],
+  "text": "Knife made from amethyst; works on a Cutting Board to slice food."
+ },
+ {
+  "items": [
+   "long_prickly_pear_juice"
+  ],
+  "text": "Juice made from prickly pears; a refreshing drink."
+ },
+ {
+  "items": [
+   "marshmallow_stick"
+  ],
+  "text": "Marshmallow on a stick. Hold it over a campfire to roast it."
+ },
+ {
+  "items": [
+   "matcha"
+  ],
+  "text": "Powder ground from green tea leaves. Used in matcha lattes, ice cream and gummies."
+ },
+ {
+  "items": [
+   "matcha_latte"
+  ],
+  "text": "Hot latte made with matcha and milk."
+ },
+ {
+  "items": [
+   "mini_melon"
+  ],
+  "text": "Small melon fruit. Eat it or use it in recipes."
+ },
+ {
+  "items": [
+   "nut_butter_and_jam_sandwich"
+  ],
+  "text": "Sandwich with nut butter and jam on bread."
+ },
+ {
+  "items": [
+   "nut_butter_bottle"
+  ],
+  "text": "Bottle of nut butter pressed from nuts. Used in recipes and sandwiches."
+ },
+ {
+  "items": [
+   "nut_dough"
+  ],
+  "text": "Dough made with nuts. Used for baking."
+ },
+ {
+  "items": [
+   "passion_fruit_tart_slice"
+  ],
+  "text": "Slice of passion fruit tart. Cut a whole tart with a Knife to get slices; eat as a snack."
+ },
+ {
+  "items": [
+   "prickly_pear_juice"
+  ],
+  "text": "Juice made from prickly pears; a refreshing drink."
+ },
+ {
+  "items": [
+   "raw_goat"
+  ],
+  "text": "Raw goat meat dropped by goats. Cook before eating."
+ },
+ {
+  "items": [
+   "roasted_acorn"
+  ],
+  "text": "Acorn roasted in a furnace or Stove; a tasty snack."
+ },
+ {
+  "items": [
+   "rock_candy"
+  ],
+  "text": "Rose-flavoured rock candy; a sweet snack."
+ },
+ {
+  "items": [
+   "roe_blini"
+  ],
+  "text": "Blini pancake topped with roe."
+ },
+ {
+  "items": [
+   "roe_roll"
+  ],
+  "text": "Roll of rice and roe; a light meal."
+ },
+ {
+  "items": [
+   "salmon_and_roe_blini"
+  ],
+  "text": "Blini pancake topped with salmon and roe."
+ },
+ {
+  "items": [
+   "salmonberries"
+  ],
+  "text": "Berries from salmonberry bushes. Eat raw or use in pies and ice cream."
+ },
+ {
+  "items": [
+   "salmonberry_pie"
+  ],
+  "text": "Whole salmonberry pie as a block. Cut it with a Knife to get slices."
+ },
+ {
+  "items": [
+   "salmonberry_pips"
+  ],
+  "text": "Seeds from salmonberries. Plant to grow salmonberry bushes."
+ },
+ {
+  "items": [
+   "smore"
+  ],
+  "text": "Marshmallow and chocolate sandwiched between cookies; a sweet snack."
+ },
+ {
+  "items": [
+   "stuffed_cantaloupe"
+  ],
+  "text": "Bowl of stuffed cantaloupe served from the block; a lasting meal."
+ },
+ {
+  "items": [
+   "stuffed_cantaloupe_block"
+  ],
+  "text": "Feast block of a stuffed cantaloupe. Place it and right-click with a Bowl to serve portions."
+ },
+ {
+  "items": [
+   "sturgeon_roe"
+  ],
+  "text": "Roe from a sturgeon. Used to make caviar."
+ },
+ {
+  "items": [
+   "venison_chops"
+  ],
+  "text": "Raw venison chops dropped by deer. Cook before eating."
+ },
+ {
+  "items": [
+   "wild_salmonberries"
+  ],
+  "text": "Wild salmonberry bush that grows in forests. Harvest it for berries."
+ },
+ {
+  "items": [
+   "wrapped_cantaloupe"
+  ],
+  "text": "Cantaloupe wrapped around fish or meat; a filling meal."
+ }
+]

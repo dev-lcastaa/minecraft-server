@@ -1,0 +1,5 @@
+[
+{"items": ["gender_stick"], "text": "A stick that is used on an animal to set its gender."},
+{"items": ["sterile_stick"], "text": "A stick that is used on an animal to make it sterile so it cannot breed."},
+{"items": ["magnifying_glass"], "text": "Right-click an animal to inspect its gender and breeding info."}
+]

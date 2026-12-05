@@ -1,0 +1,964 @@
+[
+{
+"items": [
+"abyssal_altar"
+],
+"text": "An altar found in the Abyssal Chasm. Right-click it with a Gazing Pearl to summon a Deep One Mage, which then hands out gifts or fights depending on the pearl's mood."
+},
+{
+"items": [
+"abyssmarine",
+"abyssmarine_bricks",
+"abyssmarine_pillar",
+"abyssmarine_tiles"
+],
+"text": "Dark decorative stone from the Abyssal Chasm. Found in deep-sea ruins and crafted into bricks, pillars and tiles for building."
+},
+{
+"items": [
+"abyssmarine_brick_slab",
+"abyssmarine_slab"
+],
+"text": "Slabs in Abyssmarine and Abyssmarine Brick styles, used for building with the dark deep-sea stone."
+},
+{
+"items": [
+"abyssmarine_brick_stairs",
+"abyssmarine_stairs"
+],
+"text": "Stairs in Abyssmarine and Abyssmarine Brick styles, used for building with the dark deep-sea stone."
+},
+{
+"items": [
+"abyssmarine_brick_wall",
+"abyssmarine_wall"
+],
+"text": "Walls in Abyssmarine and Abyssmarine Brick styles, used for building with the dark deep-sea stone."
+},
+{
+"items": [
+"acid_bucket"
+],
+"text": "A bucket of corrosive acid from the Toxic Caves. Place it to make acid pools that damage creatures and corrode many blocks."
+},
+{
+"items": [
+"acidic_radrock"
+],
+"text": "Radrock soaked in acid, found around the acid lakes of the Toxic Caves. It is a block that glows toxic green."
+},
+{
+"items": [
+"advancement_tab_icon"
+],
+"text": "Icon item used only for the Alex's Caves advancement tab. It is not meant to be obtained or used in normal play."
+},
+{
+"items": [
+"alex_meal"
+],
+"text": "A tongue-in-cheek junk meal from the mod's author. Eat it to restore hunger."
+},
+{
+"items": [
+"amber"
+],
+"text": "Block of golden fossilised tree resin found in the Amber Monolith of the Primordial Caves. Sometimes contains trapped prehistoric creatures."
+},
+{
+"items": [
+"amber_curiosity"
+],
+"text": "A decorative amber block with a small preserved curiosity inside. Found in Primordial Caves and used as a decoration."
+},
+{
+"items": [
+"amber_monolith"
+],
+"text": "A tall glowing amber pillar found in the Primordial Caves, often with an ancient creature trapped inside."
+},
+{
+"items": [
+"ambersol"
+],
+"text": "A glowing sun-like amber lamp block found in the Primordial Caves. It gives off bright light and is used as a natural light source."
+},
+{
+"items": [
+"ancient_leaves"
+],
+"text": "Leaves of the ancient pewen trees of the Primordial Caves. Used for decoration and to keep ancient trees alive."
+},
+{
+"items": [
+"ancient_sapling"
+],
+"text": "Sapling for the ancient pewen tree. Plant it on soil to grow a prehistoric tree."
+},
+{
+"items": [
+"archaic_vine"
+],
+"text": "A prehistoric vine found hanging in the Primordial Caves. Climb it like a vine or use it for decoration."
+},
+{
+"items": [
+"atlatitan_egg",
+"grottoceratops_egg"
+],
+"text": "Dinosaur eggs found in the Primordial Caves. Place the egg and keep it warm to hatch a baby dinosaur, which can later be tamed with food."
+},
+{
+"items": [
+"azure_magnet"
+],
+"text": "A powerful azure magnet used in the Magnetic Caves. It attracts or repels metal and magnetic things when charged by magnetic activators."
+},
+{
+"items": [
+"azure_neodymium_ingot"
+],
+"text": "An ingot of azure neodymium, a blue magnetic metal found in the Magnetic Caves. Used to craft magnetic tools and blocks."
+},
+{
+"items": [
+"azure_neodymium_node"
+],
+"text": "A node of azure neodymium that creates a magnetic field. It pulls or pushes metal objects and works with scarlet nodes."
+},
+{
+"items": [
+"azure_neodymium_pillar"
+],
+"text": "A decorative pillar made from azure neodymium, a blue magnetic metal of the Magnetic Caves."
+},
+{
+"items": [
+"baleen_bone"
+],
+"text": "A bone covered in baleen from the deep sea. Used as a crafting material."
+},
+{
+"items": [
+"beholder"
+],
+"text": "A mechanical eye block. When placed on the face of a wall it detects entities in front of it and can be used to create tracking and hologram effects."
+},
+{
+"items": [
+"bioluminescent_torch"
+],
+"text": "A glowing torch from the Abyssal Chasm that works underwater."
+},
+{
+"items": [
+"bioluminesscence"
+],
+"text": "A glowing bioluminescent block found in the dark depths of the Abyssal Chasm. Gives off light."
+},
+{
+"items": [
+"biome_treat"
+],
+"text": "A candy that locates a cave biome. Right-click to bind it, then eat it to be pointed toward the biome; it is made from sweets."
+},
+{
+"items": [
+"block_of_azure_neodymium",
+"block_of_scarlet_neodymium"
+],
+"text": "Storage blocks of azure or scarlet neodymium, the magnetic metals of the Magnetic Caves. Crafted from nine ingots."
+},
+{
+"items": [
+"block_of_chiseled_chocolate",
+"block_of_chocolate",
+"block_of_frosted_chocolate",
+"block_of_polished_chocolate"
+],
+"text": "Building blocks of chocolate found in the Candy Cavity. Come in plain, polished, chiseled and frosted variants."
+},
+{
+"items": [
+"block_of_chocolate_frosting",
+"block_of_frosting",
+"block_of_vanilla_frosting"
+],
+"text": "Soft sugary frosting blocks found in the Candy Cavity. Used for building and decoration."
+},
+{
+"items": [
+"block_of_pearl"
+],
+"text": "A decorative storage block crafted from pearls."
+},
+{
+"items": [
+"block_of_uranium"
+],
+"text": "A storage block of uranium, a radioactive material from the Toxic Caves. Crafted from uranium and glows green."
+},
+{
+"items": [
+"bone_nodule",
+"bone_ribs",
+"bone_worms",
+"hollow_bone",
+"heavy_bone"
+],
+"text": "Decorative bone blocks and remains found in the Forlorn Hollows. Used for building and decoration."
+},
+{
+"items": [
+"burrowing_arrow"
+],
+"text": "An arrow that digs into blocks on impact. Used to mine or tunnel when fired from a bow."
+},
+{
+"items": [
+"cake_layer"
+],
+"text": "A layer of cake found in the Candy Cavity. Place it as a decorative block or eat it."
+},
+{
+"items": [
+"candy_cane",
+"caramel",
+"caramel_apple",
+"chocolate_ice_cream",
+"chocolate_ice_cream_scoop",
+"hot_chocolate_bottle",
+"jelly_bean",
+"large_peppermint",
+"lollipop_bunch",
+"gumball_pile",
+"green_soylent",
+"cookie_block"
+],
+"text": "Candy-themed foods and treats from the Candy Cavity. Eat them for hunger, and some give special effects."
+},
+{
+"items": [
+"candy_cane_block",
+"chiseled_candy_cane_block"
+],
+"text": "Candy cane building blocks found in the Candy Cavity, used for building and decoration."
+},
+{
+"items": [
+"candy_cane_hook",
+"candy_cane_hook_active",
+"candy_cane_pole"
+],
+"text": "Candy cane pieces for sweet decoration and traversal in the Candy Cavity."
+},
+{
+"items": [
+"carmine_froglight"
+],
+"text": "A glowing red froglight found in the Candy Cavity region and used for decoration."
+},
+{
+"items": [
+"cave_book"
+],
+"text": "The Cave Compendium, a book for documenting rare cave biomes you have discovered. Right-click to open it."
+},
+{
+"items": [
+"cave_codex"
+],
+"text": "A translated cave tablet. Made by translating a Cave Tablet at a Spelunkery Table and used to craft cave biome maps."
+},
+{
+"items": [
+"cave_map",
+"cave_map_filled",
+"cave_map_inventory",
+"cave_map_loading"
+],
+"text": "A map that shows where a cave biome is located. Right-click to use and follow it to find the cave."
+},
+{
+"items": [
+"cave_painting_ambersol",
+"cave_painting_dark",
+"cave_painting_dino_nuggets",
+"cave_painting_enderman",
+"cave_painting_footprint",
+"cave_painting_footprints",
+"cave_painting_friendship",
+"cave_painting_grottoceratops",
+"cave_painting_grottoceratops_friend",
+"cave_painting_hunt",
+"cave_painting_mystery_1",
+"cave_painting_mystery_2",
+"cave_painting_mystery_3",
+"cave_painting_mystery_4",
+"cave_painting_mystery_5",
+"cave_painting_mystery_6",
+"cave_painting_mystery_7",
+"cave_painting_mystery_8",
+"cave_painting_mystery_9",
+"cave_painting_pewen",
+"cave_painting_portal",
+"cave_painting_relicheirus",
+"cave_painting_relicheirus_slash",
+"cave_painting_subterranodon",
+"cave_painting_subterranodon_ride",
+"cave_painting_tree_stars",
+"cave_painting_tremorsaurus",
+"cave_painting_tremorsaurus_friend",
+"cave_painting_trilocaris",
+"cave_painting_vallumraptor_chest",
+"cave_painting_vallumraptor_friend"
+],
+"text": "Prehistoric cave paintings that can be hung on walls like paintings. Each shows a different scene from the Primordial Caves."
+},
+{
+"items": [
+"cave_tablet"
+],
+"text": "An ancient tablet from an Underground Cabin. Translate it at a Spelunkery Table to make a Cave Codex."
+},
+{
+"items": [
+"charred_remnant"
+],
+"text": "A burnt leftover found in the Forlorn Hollows. Used as a crafting material."
+},
+{
+"items": [
+"cinder_block",
+"cinder_brick"
+],
+"text": "Grey building blocks and bricks from the Toxic Caves. Used for building."
+},
+{
+"items": [
+"cinder_block_slab"
+],
+"text": "A slab of Cinder Block, used for building."
+},
+{
+"items": [
+"cinder_block_stairs"
+],
+"text": "Stairs made of Cinder Block, used for building."
+},
+{
+"items": [
+"cinder_block_wall"
+],
+"text": "A wall made of Cinder Block, used for building."
+},
+{
+"items": [
+"cloak_of_darkness",
+"hood_of_darkness"
+],
+"text": "Armour pieces of the Forlorn Hollows. They grant stealth in the dark and make you hard to see when wearing them."
+},
+{
+"items": [
+"confection_oven"
+],
+"text": "A candy-making machine used in the Candy Cavity to turn ingredients into sweets and treats."
+},
+{
+"items": [
+"conversion_crucible"
+],
+"text": "A crucible used to convert chemicals and materials using acid and the Toxic Caves' resources."
+},
+{
+"items": [
+"cooked_dinosaur_chop",
+"cooked_lanternfish",
+"cooked_mussel",
+"cooked_radgill",
+"cooked_trilocaris_tail",
+"cooked_tripodfish"
+],
+"text": "Cooked meats and seafood from Alex's Caves. Made by cooking the raw version in a furnace, smoker or campfire, and eaten to restore hunger."
+},
+{
+"items": [
+"copper_valve"
+],
+"text": "A copper valve used with fluid and drain mechanisms. Controls the flow of liquid."
+},
+{
+"items": [
+"coprolith",
+"coprolith_coal_ore"
+],
+"text": "Fossilised dung rock from the Primordial Caves. Coprolith Coal Ore is a coal ore found in it."
+},
+{
+"items": [
+"coprolith_slab"
+],
+"text": "A slab of Coprolith, used for building."
+},
+{
+"items": [
+"coprolith_stairs"
+],
+"text": "Stairs made of Coprolith, used for building."
+},
+{
+"items": [
+"coprolith_wall"
+],
+"text": "A wall made of Coprolith, used for building."
+},
+{
+"items": [
+"corrodent_teeth"
+],
+"text": "Teeth dropped by corrodents in the Abyssal Chasm. Used for crafting."
+},
+{
+"items": [
+"curly_fern",
+"cycad",
+"fiddlehead",
+"flytrap",
+"dusk_anemone",
+"frostmint",
+"licoroot",
+"licoroot_sprout",
+"licoroot_vine",
+"giant_sweetberry"
+],
+"text": "Plants from the caves of Alex's Caves. Some can be eaten or used to craft."
+},
+{
+"items": [
+"dark_tatters"
+],
+"text": "Dark scraps of cloth from the Forlorn Hollows. Used to craft the Cloak and Hood of Darkness."
+},
+{
+"items": [
+"darkened_apple"
+],
+"text": "A strange apple from the Forlorn Hollows. Eating it grants darkness-related effects."
+},
+{
+"items": [
+"deep_sea_sushi_roll"
+],
+"text": "A sushi roll made from deep-sea ingredients. Eat to restore hunger."
+},
+{
+"items": [
+"depth_charge"
+],
+"text": "An explosive charge that detonates underwater. Used to blast open stone deep beneath the sea."
+},
+{
+"items": [
+"depth_glass"
+],
+"text": "A thick glass block from the Abyssal Chasm. It is strong and can be used underwater."
+},
+{
+"items": [
+"desolate_dagger"
+],
+"text": "A dagger from the Forlorn Hollows that deals damage and drains the life of enemies."
+},
+{
+"items": [
+"dinosaur_chop"
+],
+"text": "Raw meat dropped by dinosaurs of the Primordial Caves. Cook it before eating."
+},
+{
+"items": [
+"dinosaur_nugget",
+"dinosaur_nugget_1",
+"dinosaur_nugget_2",
+"dinosaur_nugget_3"
+],
+"text": "Dino nuggets, food from the Primordial Caves. Eat them to restore hunger."
+},
+{
+"items": [
+"dinosaur_pottery_sherd",
+"footprint_pottery_sherd",
+"guardian_pottery_sherd",
+"hero_pottery_sherd"
+],
+"text": "Pottery sherds used on decorated pots, adding a design to a pot face. Found in cave structures."
+},
+{
+"items": [
+"dinosaur_train"
+],
+"text": "A toy dinosaur train piece from the Candy Cavity. A decorative item."
+},
+{
+"items": [
+"disc_fragment_fusion",
+"disc_fragment_tasty"
+],
+"text": "Fragments of a music disc. Combine them to craft the full music disc."
+},
+{
+"items": [
+"diving_boots",
+"diving_chestplate",
+"diving_helmet",
+"diving_leggings"
+],
+"text": "Heavy diving armour for exploring the Abyssal Chasm. Lets you survive deep underwater and resist pressure; the full set grants extra underwater abilities."
+},
+{
+"items": [
+"dough_block"
+],
+"text": "A block of soft dough from the Candy Cavity, used for building and baking."
+},
+{
+"items": [
+"drain"
+],
+"text": "A drain block that sucks fluid away from nearby blocks. Used to clear liquids."
+},
+{
+"items": [
+"dreadbow",
+"dreadbow_inventory",
+"dreadbow_pulling_0_inventory",
+"dreadbow_pulling_1_inventory",
+"dreadbow_pulling_2_inventory"
+],
+"text": "A bow from the Forlorn Hollows that fires arrows with dark energy that also fire a spectral arrow shot. Draw it like a normal bow."
+},
+{
+"items": [
+"energized_galena_azure",
+"energized_galena_neutral",
+"energized_galena_scarlet"
+],
+"text": "Galena blocks charged with magnetic energy. Used in the Magnetic Caves to power magnetic machinery."
+},
+{
+"items": [
+"enigmatic_engine"
+],
+"text": "A strange machine that powers magnetic devices. Used with magnets in the Magnetic Caves."
+},
+{
+"items": [
+"extinction_spear",
+"extinction_spear_inventory",
+"extinction_spear_throwing"
+],
+"text": "A powerful spear from the Primordial Caves. Hold right-click to throw it, and it damages enemies hard."
+},
+{
+"items": [
+"fern_thatch"
+],
+"text": "A thatch block made from ferns, used for building and decoration."
+},
+{
+"items": [
+"ferrouslime_ball"
+],
+"text": "A magnetic ferrous slimeball from the Magnetic Caves. Used for crafting and magnetic mechanisms."
+},
+{
+"items": [
+"fertilizer"
+],
+"text": "Fertiliser that boosts plant growth. Use it on plants like bone meal."
+},
+{
+"items": [
+"fissile_core"
+],
+"text": "A radioactive core from the Toxic Caves. Used to craft nuclear materials and machines."
+},
+{
+"items": [
+"floater"
+],
+"text": "A buoyant item that floats on water. Used for decorating or marking positions."
+},
+{
+"items": [
+"flood_basalt"
+],
+"text": "A dark volcanic rock formed from flows of lava in the Forlorn Hollows. Used for building."
+},
+{
+"items": [
+"forsaken_idol"
+],
+"text": "An ancient idol found in the Forlorn Hollows. Used as decoration."
+},
+{
+"items": [
+"frosted_gingerbread_block",
+"frosted_gingerbread_bricks",
+"gingerbread_block",
+"gingerbread_bricks"
+],
+"text": "Gingerbread building blocks from the Candy Cavity, with plain and frosted variants."
+},
+{
+"items": [
+"frosted_gingerbread_brick_slab",
+"frosted_gingerbread_slab",
+"gingerbread_brick_slab",
+"gingerbread_slab"
+],
+"text": "Slabs in gingerbread and frosted gingerbread styles, used for building."
+},
+{
+"items": [
+"frosted_gingerbread_brick_stairs",
+"frosted_gingerbread_stairs",
+"gingerbread_brick_stairs",
+"gingerbread_stairs"
+],
+"text": "Stairs in gingerbread and frosted gingerbread styles, used for building."
+},
+{
+"items": [
+"frosted_gingerbread_brick_wall",
+"frosted_gingerbread_wall",
+"gingerbread_brick_wall",
+"gingerbread_wall"
+],
+"text": "Walls in gingerbread and frosted gingerbread styles, used for building."
+},
+{
+"items": [
+"frosted_gingerbread_door",
+"gingerbread_door"
+],
+"text": "Gingerbread and frosted gingerbread doors, used for sweet builds."
+},
+{
+"items": [
+"frostmint_spear",
+"frostmint_spear_inventory",
+"frostmint_spear_throwing"
+],
+"text": "A spear made of frostmint. Throw it to deal damage and freeze enemies."
+},
+{
+"items": [
+"galena",
+"galena_bricks",
+"galena_pillar"
+],
+"text": "Galena is a grey metallic stone from the Magnetic Caves. Used for building as bricks and pillars."
+},
+{
+"items": [
+"galena_brick_slab",
+"galena_slab"
+],
+"text": "Slabs of Galena and Galena Brick, used for building."
+},
+{
+"items": [
+"galena_brick_stairs",
+"galena_stairs"
+],
+"text": "Stairs of Galena and Galena Brick, used for building."
+},
+{
+"items": [
+"galena_brick_wall",
+"galena_wall"
+],
+"text": "Walls of Galena and Galena Brick, used for building."
+},
+{
+"items": [
+"galena_gauntlet"
+],
+"text": "A gauntlet made of galena that uses magnetism. Use it to pull yourself toward metal blocks or pull metal toward you."
+},
+{
+"items": [
+"galena_iron_ore"
+],
+"text": "An iron ore found within galena in the Magnetic Caves. Mine it for iron."
+},
+{
+"items": [
+"galena_spire"
+],
+"text": "A spire of galena found in the Magnetic Caves. Used for decoration."
+},
+{
+"items": [
+"game_controller"
+],
+"text": "A game controller that lets you control a hologram projector. Use it for interactive mechanisms."
+},
+{
+"items": [
+"gazing_pearl"
+],
+"text": "A pearl that looks around with a creature's eye. Used with the Abyssal Altar."
+},
+{
+"items": [
+"gelatin_blue",
+"gelatin_green",
+"gelatin_pink",
+"gelatin_red",
+"gelatin_yellow"
+],
+"text": "Gelatin in different colours from the Candy Cavity. Eat it or use it for crafting sweets."
+},
+{
+"items": [
+"geothermal_vent",
+"geothermal_vent_medium",
+"geothermal_vent_thin"
+],
+"text": "Vents that release hot steam and heat in the Primordial Caves. They can burn creatures standing on them."
+},
+{
+"items": [
+"gingerbarrel"
+],
+"text": "A gingerbread barrel that stores items in the Candy Cavity."
+},
+{
+"items": [
+"gingerbread_boots",
+"gingerbread_chestplate",
+"gingerbread_helmet",
+"gingerbread_leggings"
+],
+"text": "Gingerbread armour. Sweet-themed armour from the Candy Cavity."
+},
+{
+"items": [
+"gingerbread_crumbs"
+],
+"text": "Crumbs of gingerbread. Used as a crafting ingredient and in sweets."
+},
+{
+"items": [
+"glow_ink_bomb",
+"ink_bomb"
+],
+"text": "Throwable bombs that burst into ink on impact. The glow version leaves a glowing ink cloud."
+},
+{
+"items": [
+"gobthumper"
+],
+"text": "A mechanical thumper that taps the ground and attracts creatures. Used in caves."
+},
+{
+"items": [
+"gossamer_worm_bucket",
+"lanternfish_bucket"
+],
+"text": "A bucket holding a live deep-sea creature. Use it on water to release it."
+},
+{
+"items": [
+"guano",
+"guano_block",
+"guano_layer"
+],
+"text": "Bat droppings found in the Forlorn Hollows. Guano can be used for fertiliser and building."
+},
+{
+"items": [
+"guanostone",
+"guanostone_bricks",
+"guanostone_chiseled",
+"guanostone_tiles"
+],
+"text": "Guanostone is a stone found in the Forlorn Hollows. Used for building in several styles."
+},
+{
+"items": [
+"guanostone_brick_slab",
+"guanostone_slab"
+],
+"text": "Slabs of Guanostone and Guanostone Brick, used for building."
+},
+{
+"items": [
+"guanostone_brick_stairs",
+"guanostone_stairs"
+],
+"text": "Stairs of Guanostone and Guanostone Brick, used for building."
+},
+{
+"items": [
+"guanostone_brick_wall",
+"guanostone_wall"
+],
+"text": "Walls of Guanostone and Guanostone Brick, used for building."
+},
+{
+"items": [
+"guanostone_redstone_ore"
+],
+"text": "A redstone ore found within guanostone in the Forlorn Hollows. Mine it for redstone."
+},
+{
+"items": [
+"gummy_ring_blue",
+"gummy_ring_green",
+"gummy_ring_pink",
+"gummy_ring_red",
+"gummy_ring_yellow"
+],
+"text": "Gummy rings in various colours from the Candy Cavity. Eat them to restore hunger."
+},
+{
+"items": [
+"hazmat_block",
+"hazmat_skull_block",
+"hazmat_warning_block"
+],
+"text": "Decorative hazmat blocks from the Toxic Caves with warning designs."
+},
+{
+"items": [
+"hazmat_boots",
+"hazmat_chestplate",
+"hazmat_leggings",
+"hazmat_mask"
+],
+"text": "Hazmat armour that protects you from radiation in the Toxic Caves. Wear the full set to resist toxic effects."
+},
+{
+"items": [
+"heart_of_iron"
+],
+"text": "A heart made of iron from the Magnetic Caves. Used to craft magnetic items."
+},
+{
+"items": [
+"heavyweight"
+],
+"text": "A heavy item used in the Magnetic Caves. It is used as a weight in machinery."
+},
+{
+"items": [
+"holocoder",
+"holocoder_bound"
+],
+"text": "A tool for recording and binding holograms. Use it to bind to a hologram projector."
+},
+{
+"items": [
+"hologram_projector"
+],
+"text": "A block that projects a hologram of a recorded creature or item. Bind it with a Holocoder."
+},
+{
+"items": [
+"immortal_embryo"
+],
+"text": "A mysterious embryo from the Primordial Caves. Used in rare crafting."
+},
+{
+"items": [
+"lanternfish"
+],
+"text": "A glowing deep-sea fish from the Abyssal Chasm. Cook it before eating, or catch it with a bucket."
+},
+{
+"items": [
+"licowitch_radiant_essence"
+],
+"text": "A cheap knock-off of radiant essence, dropped by licowitches in the Candy Cavity. It is mostly a novelty item."
+},
+{
+"items": [
+"limestone",
+"limestone_chiseled",
+"limestone_pillar"
+],
+"text": "Limestone is a pale stone found in the Primordial Caves, used for building."
+},
+{
+"items": [
+"limestone_slab"
+],
+"text": "A slab of Limestone, used for building."
+},
+{
+"items": [
+"limestone_stairs"
+],
+"text": "Stairs made of Limestone, used for building."
+},
+{
+"items": [
+"limestone_wall"
+],
+"text": "A wall made of Limestone, used for building."
+},
+{
+"items": [
+"limestone_spear",
+"limestone_spear_inventory",
+"limestone_spear_throwing"
+],
+"text": "A spear made of limestone. Hold right-click to throw it at enemies."
+},
+{
+"items": [
+"magic_conch"
+],
+"text": "A conch that calls creatures of the deep. Use it to summon a sea creature."
+},
+{
+"items": [
+"magnetic_activator"
+],
+"text": "A block that switches magnetic devices on and off with redstone."
+},
+{
+"items": [
+"magnetic_levitation_rail"
+],
+"text": "A rail that uses magnetism to move minecarts quickly. Used for Magnetic Caves transport."
+},
+{
+"items": [
+"magnetic_light"
+],
+"text": "A light block powered by magnetism from the Magnetic Caves."
+},
+{
+"items": [
+"marine_snow"
+],
+"text": "Snow-like particles of the deep sea collected in the Abyssal Chasm. Used for decoration."
+},
+{
+"items": [
+"metal_barrel"
+],
+"text": "A metal barrel that stores items or fluids."
+},
+{
+"items": [
+"metal_rebar"
+],
+"text": "Metal rebar bars used for building and decoration."
+}
+]

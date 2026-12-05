@@ -1,0 +1,180 @@
+[
+ {
+  "items": [
+   "fish_n_ships:acacia_canoe",
+   "fish_n_ships:birch_canoe",
+   "fish_n_ships:cherry_canoe",
+   "fish_n_ships:crimson_canoe",
+   "fish_n_ships:dark_oak_canoe",
+   "fish_n_ships:driftwood_canoe",
+   "fish_n_ships:jungle_canoe",
+   "fish_n_ships:mangrove_canoe",
+   "fish_n_ships:oak_canoe",
+   "fish_n_ships:spruce_canoe",
+   "fish_n_ships:warped_canoe"
+  ],
+  "text": "Small paddled canoe for one or two riders. Craft from planks and a wooden shovel in a boat-like pattern, then right-click water to place it."
+ },
+ {
+  "items": [
+   "fish_n_ships:acacia_canoe_with_chest",
+   "fish_n_ships:birch_canoe_with_chest",
+   "fish_n_ships:cherry_canoe_with_chest",
+   "fish_n_ships:crimson_canoe_with_chest",
+   "fish_n_ships:dark_oak_canoe_with_chest",
+   "fish_n_ships:driftwood_canoe_with_chest",
+   "fish_n_ships:jungle_canoe_with_chest",
+   "fish_n_ships:mangrove_canoe_with_chest",
+   "fish_n_ships:oak_canoe_with_chest",
+   "fish_n_ships:spruce_canoe_with_chest",
+   "fish_n_ships:warped_canoe_with_chest"
+  ],
+  "text": "A canoe with a chest attached. Craft a canoe together with a chest; sneak and right-click it to open the storage."
+ },
+ {
+  "items": [
+   "fish_n_ships:acacia_canoe_with_double_chest",
+   "fish_n_ships:birch_canoe_with_double_chest",
+   "fish_n_ships:cherry_canoe_with_double_chest",
+   "fish_n_ships:crimson_canoe_with_double_chest",
+   "fish_n_ships:dark_oak_canoe_with_double_chest",
+   "fish_n_ships:driftwood_canoe_with_double_chest",
+   "fish_n_ships:jungle_canoe_with_double_chest",
+   "fish_n_ships:mangrove_canoe_with_double_chest",
+   "fish_n_ships:oak_canoe_with_double_chest",
+   "fish_n_ships:spruce_canoe_with_double_chest",
+   "fish_n_ships:warped_canoe_with_double_chest"
+  ],
+  "text": "A canoe carrying a large double chest. Craft a canoe with two chests, or a chest canoe with another chest; sneak and right-click to open it."
+ },
+ {
+  "items": [
+   "fish_n_ships:acacia_dinghy",
+   "fish_n_ships:birch_dinghy",
+   "fish_n_ships:cherry_dinghy",
+   "fish_n_ships:crimson_dinghy",
+   "fish_n_ships:dark_oak_dinghy",
+   "fish_n_ships:driftwood_dinghy",
+   "fish_n_ships:jungle_dinghy",
+   "fish_n_ships:mangrove_dinghy",
+   "fish_n_ships:oak_dinghy",
+   "fish_n_ships:spruce_dinghy",
+   "fish_n_ships:warped_dinghy"
+  ],
+  "text": "Small wooden dinghy boat for a rider or two. Place it on water with right-click; see EMI for its recipe."
+ },
+ {
+  "items": [
+   "fish_n_ships:acacia_dinghy_with_chest",
+   "fish_n_ships:birch_dinghy_with_chest",
+   "fish_n_ships:cherry_dinghy_with_chest",
+   "fish_n_ships:crimson_dinghy_with_chest",
+   "fish_n_ships:dark_oak_dinghy_with_chest",
+   "fish_n_ships:driftwood_dinghy_with_chest",
+   "fish_n_ships:jungle_dinghy_with_chest",
+   "fish_n_ships:mangrove_dinghy_with_chest",
+   "fish_n_ships:oak_dinghy_with_chest",
+   "fish_n_ships:spruce_dinghy_with_chest",
+   "fish_n_ships:warped_dinghy_with_chest"
+  ],
+  "text": "A dinghy with a chest attached for carrying cargo. Sneak and right-click it to open the storage."
+ },
+ {
+  "items": [
+   "fish_n_ships:acacia_raft",
+   "fish_n_ships:birch_raft",
+   "fish_n_ships:cherry_raft",
+   "fish_n_ships:crimson_raft",
+   "fish_n_ships:dark_oak_raft",
+   "fish_n_ships:driftwood_raft",
+   "fish_n_ships:jungle_raft",
+   "fish_n_ships:mangrove_raft",
+   "fish_n_ships:oak_raft",
+   "fish_n_ships:spruce_raft",
+   "fish_n_ships:warped_raft"
+  ],
+  "text": "Simple log raft that floats on water and carries riders. Craft from three logs in a row and place it on water."
+ },
+ {
+  "items": [
+   "fish_n_ships:acacia_sailboat",
+   "fish_n_ships:birch_sailboat",
+   "fish_n_ships:cherry_sailboat",
+   "fish_n_ships:crimson_sailboat",
+   "fish_n_ships:dark_oak_sailboat",
+   "fish_n_ships:driftwood_sailboat",
+   "fish_n_ships:jungle_sailboat",
+   "fish_n_ships:mangrove_sailboat",
+   "fish_n_ships:oak_sailboat",
+   "fish_n_ships:spruce_sailboat",
+   "fish_n_ships:warped_sailboat"
+  ],
+  "text": "Sailing boat that catches the wind for fast travel on open water. Craft from planks and a banner, which becomes the sail, then place it on water."
+ },
+ {
+  "items": [
+   "fish_n_ships:acacia_sailboat_with_chest",
+   "fish_n_ships:birch_sailboat_with_chest",
+   "fish_n_ships:cherry_sailboat_with_chest",
+   "fish_n_ships:crimson_sailboat_with_chest",
+   "fish_n_ships:dark_oak_sailboat_with_chest",
+   "fish_n_ships:driftwood_sailboat_with_chest",
+   "fish_n_ships:jungle_sailboat_with_chest",
+   "fish_n_ships:mangrove_sailboat_with_chest",
+   "fish_n_ships:oak_sailboat_with_chest",
+   "fish_n_ships:spruce_sailboat_with_chest",
+   "fish_n_ships:warped_sailboat_with_chest"
+  ],
+  "text": "A sailboat with a chest attached for carrying cargo. Sneak and right-click it to open the storage."
+ },
+ {
+  "items": [
+   "fish_n_ships:acacia_supply_raft",
+   "fish_n_ships:birch_supply_raft",
+   "fish_n_ships:cherry_supply_raft",
+   "fish_n_ships:crimson_supply_raft",
+   "fish_n_ships:dark_oak_supply_raft",
+   "fish_n_ships:driftwood_supply_raft",
+   "fish_n_ships:jungle_supply_raft",
+   "fish_n_ships:mangrove_supply_raft",
+   "fish_n_ships:oak_supply_raft",
+   "fish_n_ships:spruce_supply_raft",
+   "fish_n_ships:warped_supply_raft"
+  ],
+  "text": "Raft with a chest on top for hauling goods across water. Craft a raft together with a chest."
+ },
+ {
+  "items": [
+   "fish_n_ships:crimson_boat",
+   "fish_n_ships:warped_boat",
+   "fish_n_ships:driftwood_boat"
+  ],
+  "text": "Boat made from crimson, warped or driftwood planks, behaving like the vanilla boat. Craft from planks and place it on water."
+ },
+ {
+  "items": [
+   "fish_n_ships:crimson_boat_with_chest",
+   "fish_n_ships:warped_boat_with_chest",
+   "fish_n_ships:driftwood_boat_with_chest"
+  ],
+  "text": "Crimson, warped or driftwood boat with a chest attached for cargo. Made by combining a boat and a chest; sneak and right-click to open the storage."
+ },
+ {
+  "items": [
+   "fish_n_ships:icebreaker"
+  ],
+  "text": "Sturdy iron ship that can plough through ice on frozen water while carrying riders. Crafted from iron ingots and iron blocks."
+ },
+ {
+  "items": [
+   "fish_n_ships:ship"
+  ],
+  "text": "Large ship with a furnace-powered engine room for crossing water with passengers and storage. Crafted from a chest boat, copper, a blast furnace, iron and planks."
+ },
+ {
+  "items": [
+   "fish_n_ships:trawling_net"
+  ],
+  "text": "Net made from string, iron and wool that is attached to a boat to catch fish and items from the water as you sail."
+ }
+]

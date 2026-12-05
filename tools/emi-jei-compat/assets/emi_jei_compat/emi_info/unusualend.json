@@ -1,0 +1,806 @@
+[
+ {
+  "items": [
+   "unusualend:ancient_bow_pulling_0",
+   "unusualend:ancient_bow_pulling_1",
+   "unusualend:ancient_bow_pulling_2",
+   "unusualend:crystal_catalyst_0",
+   "unusualend:crystal_catalyst_1",
+   "unusualend:crystal_catalyst_2",
+   "unusualend:enderblob_shield_0",
+   "unusualend:void_tracker_0",
+   "unusualend:void_tracker_1",
+   "unusualend:void_tracker_2",
+   "unusualend:void_tracker_3",
+   "unusualend:void_tracker_4",
+   "unusualend:void_tracker_5",
+   "unusualend:void_tracker_6",
+   "unusualend:void_tracker_7",
+   "unusualend:void_tracker_8",
+   "unusualend:void_tracker_9"
+  ],
+  "text": "Internal model variant used to animate the matching item while it is drawn or in a different state. Not a normal obtainable item."
+ },
+ {
+  "items": [
+   "unusualend:ancient_armor_trim_smithing_template"
+  ],
+  "text": "Smithing template for the Ancient armor trim. Use it at a smithing table with armor and a trim material to apply the trim."
+ },
+ {
+  "items": [
+   "unusualend:pearlescent_upgrade_smithing_template"
+  ],
+  "text": "Smithing template used at a smithing table to upgrade gear into Pearlescent tools and armor with a Pearlescent ingot."
+ },
+ {
+  "items": [
+   "unusualend:ancient_encased_end_stone",
+   "unusualend:ancient_encased_purpur"
+  ],
+  "text": "Ancient polished decorative blocks found in the ruins of the Unusual End, useful for building."
+ },
+ {
+  "items": [
+   "unusualend:ancient_podium"
+  ],
+  "text": "Decorative podium found in Ancient End ruins, used to display an item."
+ },
+ {
+  "items": [
+   "unusualend:ancient_shard"
+  ],
+  "text": "Piece of forgotten ancient technology found in Ancient End structures and used to craft Ancient gear."
+ },
+ {
+  "items": [
+   "unusualend:ancient_shortbow"
+  ],
+  "text": "Ancient bow found in Ancient End structures that fires faster than a regular bow."
+ },
+ {
+  "items": [
+   "unusualend:ancient_sword"
+  ],
+  "text": "Rare ancient sword found in Ancient End structures."
+ },
+ {
+  "items": [
+   "unusualend:blazing_orb",
+   "unusualend:golem_orb",
+   "unusualend:shulker_orb",
+   "unusualend:withering_orb"
+  ],
+  "text": "Orb items (Golem, Shulker, Withering, Blazing) that apply their effect to nearby monsters when used. Using several at once applies all their effects; animals are not affected."
+ },
+ {
+  "items": [
+   "unusualend:blob_stew",
+   "unusualend:ender_stew",
+   "unusualend:wandering_stew",
+   "unusualend:warped_stew"
+  ],
+  "text": "Stews made from Unusual End ingredients. Eat to restore hunger. The Wandering Stew also teleports you back to the Overworld."
+ },
+ {
+  "items": [
+   "unusualend:blooming_chorus_cane",
+   "unusualend:chorus_cane",
+   "unusualend:chorus_cane_flower",
+   "unusualend:chorus_fungus",
+   "unusualend:chorus_petal",
+   "unusualend:chorus_roots"
+  ],
+  "text": "Chorus plant life of the Unusual End. Harvest for chorus materials; Chorus Petals are obtained by using shears on a Chorus Flower or Chorus Cane Flower."
+ },
+ {
+  "items": [
+   "unusualend:bluk_au_chocolat",
+   "unusualend:bluk_skewer",
+   "unusualend:cooked_bluk",
+   "unusualend:cooked_bolok_fin",
+   "unusualend:raw_bluk"
+  ],
+  "text": "Food from the Warped Reef creatures. Raw Bluk and Bolok fins are cooked in a furnace, smoker or campfire; Chocolate Cooked Bluk is a more filling dish."
+ },
+ {
+  "items": [
+   "unusualend:bluk_bucket",
+   "unusualend:bolok_bucket",
+   "unusualend:enderfirefly_bucket",
+   "unusualend:glub_bucket"
+  ],
+  "text": "Bucket holding a live End creature, used to carry it. Right-click a block to release it."
+ },
+ {
+  "items": [
+   "unusualend:bluk_spawn_egg",
+   "unusualend:bolok_spawn_egg",
+   "unusualend:dragling_spawn_egg",
+   "unusualend:ender_blob_spawn_egg",
+   "unusualend:ender_firefly_spawn_egg",
+   "unusualend:enderbulb_spawn_egg",
+   "unusualend:endstone_golem_spawn_egg",
+   "unusualend:endstone_trapper_spawn_egg",
+   "unusualend:glub_spawn_egg",
+   "unusualend:small_enderbulb_spawn_egg",
+   "unusualend:spunkler_spawn_egg",
+   "unusualend:undead_enderling_spawn_egg"
+  ],
+  "text": "Spawn eggs for Unusual End creatures. Use on a block to spawn the mob."
+ },
+ {
+  "items": [
+   "unusualend:bolok_fin",
+   "unusualend:bolok_scale"
+  ],
+  "text": "Material dropped by Boloks, used for crafting and cooking."
+ },
+ {
+  "items": [
+   "unusualend:bolok_research_notes"
+  ],
+  "text": "Book of research notes about the Bolok, found in the world. Right-click to read."
+ },
+ {
+  "items": [
+   "unusualend:bolok_scale_block"
+  ],
+  "text": "Decorative block crafted from Bolok scales."
+ },
+ {
+  "items": [
+   "unusualend:bouncy_dagger"
+  ],
+  "text": "Dagger that can be enchanted with Knockback to launch targets and balloons."
+ },
+ {
+  "items": [
+   "unusualend:bouncy_gloopslate",
+   "unusualend:bouncy_gloopstone"
+  ],
+  "text": "Bouncy variant of gloopy stone that bounces entities landing on it."
+ },
+ {
+  "items": [
+   "unusualend:budding_citrine",
+   "unusualend:citrine_bud",
+   "unusualend:citrine_cluster",
+   "unusualend:large_citrine_bud"
+  ],
+  "text": "Citrine crystal growth found in the End. Budding Citrine grows buds into clusters that drop Citrine Chunks when mined."
+ },
+ {
+  "items": [
+   "unusualend:citrine_chunk"
+  ],
+  "text": "Gem mined from citrine clusters. Used to craft citrine blocks, candles, totems and amulets."
+ },
+ {
+  "items": [
+   "unusualend:building_inhibitor"
+  ],
+  "text": "Primitive claim protection: players other than its placer cannot build or break blocks nearby. The placer is immune to its effect."
+ },
+ {
+  "items": [
+   "unusualend:carved_warped_squash",
+   "unusualend:squash_o_lantern"
+  ],
+  "text": "Carved warped squash, a lantern-like light source. Using a Warped Potion on a Carved Warped Squash summons a Glub."
+ },
+ {
+  "items": [
+   "unusualend:celestial_fluid"
+  ],
+  "text": "Celestial fluid block of the Unusual End."
+ },
+ {
+  "items": [
+   "unusualend:central_pedestal",
+   "unusualend:gloopslate_pedestral"
+  ],
+  "text": "Decorative gloopslate pedestal used to display an item."
+ },
+ {
+  "items": [
+   "unusualend:charged_gloopstone",
+   "unusualend:shiny_gloopstone"
+  ],
+  "text": "Special glowing variant of gloopstone found in Gloopstone Lands of the End."
+ },
+ {
+  "items": [
+   "unusualend:chiseled_endstone_builder",
+   "unusualend:chiseled_endstone_dragon",
+   "unusualend:chiseled_endstone_friendship",
+   "unusualend:chiseled_endstone_scared",
+   "unusualend:chiseled_endstone_us",
+   "unusualend:chiseled_endstone_work"
+  ],
+  "text": "Chiseled End stone blocks carved with different designs, available in several variants. Used for decoration."
+ },
+ {
+  "items": [
+   "unusualend:chiseled_glass",
+   "unusualend:chiseled_glass_pane"
+  ],
+  "text": "Decorative chiseled glass block and its pane."
+ },
+ {
+  "items": [
+   "unusualend:cracked_lens_hardglass",
+   "unusualend:lens_hardglass"
+  ],
+  "text": "Reinforced glass blocks, sturdy and blast-resistant; the cracked version is a damaged variant."
+ },
+ {
+  "items": [
+   "unusualend:chiseled_gloopstone_bricks",
+   "unusualend:chiseled_gneiss_brick",
+   "unusualend:chiseled_polished_gloopslate",
+   "unusualend:chiseled_polished_purpur_tiles",
+   "unusualend:chiseled_polished_warped_stone"
+  ],
+  "text": "Chiseled decorative stone blocks in the Unusual End palette."
+ },
+ {
+  "items": [
+   "unusualend:chorus_cane_block",
+   "unusualend:chorus_petals_block",
+   "unusualend:stripped_chorus_cane_block"
+  ],
+  "text": "Compact decorative block made from chorus plant material."
+ },
+ {
+  "items": [
+   "unusualend:chorus_flute"
+  ],
+  "text": "Instrument made from chorus cane. Right-click to play it."
+ },
+ {
+  "items": [
+   "unusualend:chorus_helmet"
+  ],
+  "text": "Helmet made of chorus. Wearing it can let you dodge an attack by teleporting."
+ },
+ {
+  "items": [
+   "unusualend:chorus_juice",
+   "unusualend:chorus_pie",
+   "unusualend:chorus_tea"
+  ],
+  "text": "Chorus-based food and drink. Consume to restore hunger."
+ },
+ {
+  "items": [
+   "unusualend:chorus_nest_fence_gate",
+   "unusualend:chorus_nest_mosaic",
+   "unusualend:chorus_nest_mosaic_fence",
+   "unusualend:chorus_nest_mosaic_slab",
+   "unusualend:chorus_nest_mosaic_stairs",
+   "unusualend:chorus_nest_planks",
+   "unusualend:chorus_nest_planks_door",
+   "unusualend:chorus_nest_slab",
+   "unusualend:chorus_nest_stairs",
+   "unusualend:chorus_nest_trapdoor",
+   "unusualend:stripped_chorus_nest_planks",
+   "unusualend:stripped_chorus_nest_slab",
+   "unusualend:stripped_chorus_nest_stairs"
+  ],
+  "text": "Wooden-style building blocks made from chorus cane: planks, stairs, slabs, fences, gates, doors, trapdoors and mosaics, with stripped versions."
+ },
+ {
+  "items": [
+   "unusualend:citrine_amulet"
+  ],
+  "text": "Amulet crafted from citrine that grants a protective effect while carried."
+ },
+ {
+  "items": [
+   "unusualend:citrine_block",
+   "unusualend:citrine_pillar",
+   "unusualend:condensed_citrine_block",
+   "unusualend:polished_citrine",
+   "unusualend:polished_citrine_tiles"
+  ],
+  "text": "Decorative building blocks crafted from citrine."
+ },
+ {
+  "items": [
+   "unusualend:citrine_candle"
+  ],
+  "text": "Candle crafted from citrine that gives light."
+ },
+ {
+  "items": [
+   "unusualend:citrine_gum"
+  ],
+  "text": "Chewy item crafted from citrine."
+ },
+ {
+  "items": [
+   "unusualend:citrine_totem"
+  ],
+  "text": "Totem crafted from citrine."
+ },
+ {
+  "items": [
+   "unusualend:cracked_endermite_eggs",
+   "unusualend:endermite_eggs"
+  ],
+  "text": "Endermite eggs placed in the End; they can hatch Endermites."
+ },
+ {
+  "items": [
+   "unusualend:creative_health_boost",
+   "unusualend:creative_serenity",
+   "unusualend:creative_swift_strikes"
+  ],
+  "text": "Creative-mode effect item (Health Boost II, Serenity, Swift Strikes) that applies its potion effect."
+ },
+ {
+  "items": [
+   "unusualend:crystal_catalyst"
+  ],
+  "text": "Used on a Beacon, Conduit or Pearlescent Infuser to enhance it. Renaming it Beacon, Infuser or Conduit changes its look only."
+ },
+ {
+  "items": [
+   "unusualend:crystal_flower",
+   "unusualend:crystal_torch",
+   "unusualend:potted_crystal_flower"
+  ],
+  "text": "Crystal plant and torch found in the Unusual End; the torch gives light."
+ },
+ {
+  "items": [
+   "unusualend:disc_fragment_flying_ships"
+  ],
+  "text": "Fragment of the Flying Ships music disc. Collect fragments to craft the disc."
+ },
+ {
+  "items": [
+   "unusualend:music_disc_endstone_golem_theme",
+   "unusualend:music_disc_flying_ships",
+   "unusualend:music_disc_queen"
+  ],
+  "text": "Music discs by RedWolf (Endstone Golem Theme, Flying Ships, Queen). Play in a jukebox."
+ },
+ {
+  "items": [
+   "unusualend:dragling_plush",
+   "unusualend:dragon_lamp"
+  ],
+  "text": "Dragling-themed decoration."
+ },
+ {
+  "items": [
+   "unusualend:dripping_gloopstone",
+   "unusualend:gloopslate",
+   "unusualend:gloopstone",
+   "unusualend:gloopy_endstone",
+   "unusualend:prismalitic_gloopslate"
+  ],
+  "text": "Natural gloopy stone of the Gloopstone Lands. Gloopslate slowly turns End Stone below it into Gloopy End Stone."
+ },
+ {
+  "items": [
+   "unusualend:end_blob"
+  ],
+  "text": "Dropped by Enderblobs. Used to tame Ender Fireflies (Flampyrs)."
+ },
+ {
+  "items": [
+   "unusualend:end_blob_jelly"
+  ],
+  "text": "Jelly dropped by Enderblobs; used in crafting."
+ },
+ {
+  "items": [
+   "unusualend:enderblob_moult"
+  ],
+  "text": "Obtained by using a Brush on an Enderblob."
+ },
+ {
+  "items": [
+   "unusualend:enderblob_block",
+   "unusualend:enderblob_moult_block",
+   "unusualend:enderblob_moult_brick_slab",
+   "unusualend:enderblob_moult_brick_stairs",
+   "unusualend:enderblob_moult_bricks",
+   "unusualend:enderblob_moult_wall"
+  ],
+  "text": "Decorative blocks made from Enderblob materials, including bricks, slabs, stairs and walls."
+ },
+ {
+  "items": [
+   "unusualend:ender_firefly_egg"
+  ],
+  "text": "Egg of a Flampyr. Use it in a Swamp or Mangrove to release one."
+ },
+ {
+  "items": [
+   "unusualend:enderblob_shield"
+  ],
+  "text": "Shield crafted from Enderblob materials that protects the user."
+ },
+ {
+  "items": [
+   "unusualend:enderbulb_lens"
+  ],
+  "text": "Lens dropped by Enderbulbs, used in crafting."
+ },
+ {
+  "items": [
+   "unusualend:enderling_scrap"
+  ],
+  "text": "Scrap dropped by Undead Enderlings."
+ },
+ {
+  "items": [
+   "unusualend:spectral_block",
+   "unusualend:spectral_cloth"
+  ],
+  "text": "Spectral material from Undead Enderlings used for decoration and crafting. Enderling Cloth armor grants invisibility and Spectral Stride."
+ },
+ {
+  "items": [
+   "unusualend:spectral_leggings"
+  ],
+  "text": "Leggings that grant Spectral Stride when sprinting (lighter and faster). Crouching pacifies nearby Undead Enderlings."
+ },
+ {
+  "items": [
+   "unusualend:endstone_pillar",
+   "unusualend:endstone_tiles",
+   "unusualend:infested_end_stone",
+   "unusualend:infused_end_stone_tiles",
+   "unusualend:purpur_embedded_end_stone",
+   "unusualend:warped_end_stone",
+   "unusualend:weak_end_stone_bricks"
+  ],
+  "text": "Decorative End stone variants found in or crafted for the Unusual End."
+ },
+ {
+  "items": [
+   "unusualend:endstone_sprouts",
+   "unusualend:grown_warped_bush",
+   "unusualend:small_warped_algae",
+   "unusualend:warped_algae",
+   "unusualend:warped_bush",
+   "unusualend:warped_endstone_sprouts",
+   "unusualend:warped_moss",
+   "unusualend:warped_sprouts"
+  ],
+  "text": "Warped Reef plants and moss found in the End."
+ },
+ {
+  "items": [
+   "unusualend:fading_block"
+  ],
+  "text": "Block that is solid only to players; other entities can walk through it."
+ },
+ {
+  "items": [
+   "unusualend:firefly_bulb"
+  ],
+  "text": "Glowing bulb dropped by Flampyrs."
+ },
+ {
+  "items": [
+   "unusualend:floating_pouch"
+  ],
+  "text": "Pouch that stores items."
+ },
+ {
+  "items": [
+   "unusualend:flower_pot_cane",
+   "unusualend:flower_pot_chorus_roots",
+   "unusualend:flower_pot_shiny_spirea",
+   "unusualend:flower_pot_warped_bush",
+   "unusualend:potted_chorus_cane",
+   "unusualend:potted_chorus_fungus",
+   "unusualend:potted_chorus_grass",
+   "unusualend:potted_chorus_roots",
+   "unusualend:potted_gloopy_bush",
+   "unusualend:potted_gloopy_tendrils",
+   "unusualend:potted_shiny_spirea",
+   "unusualend:potted_warped_bush"
+  ],
+  "text": "Flower pot holding an Unusual End plant."
+ },
+ {
+  "items": [
+   "unusualend:flowering_gloopy_pile",
+   "unusualend:flowering_purpur_grass",
+   "unusualend:gloopy_bush",
+   "unusualend:gloopy_tendrils",
+   "unusualend:purpur_grass"
+  ],
+  "text": "Plants growing in the Unusual End."
+ },
+ {
+  "items": [
+   "unusualend:gloopilon_bulb",
+   "unusualend:gloopilon_seeds",
+   "unusualend:gloopilon_slice",
+   "unusualend:gloopilon_stem"
+  ],
+  "text": "Gloopilon plant parts. Gloopilon seeds grow the plant, and slices are edible."
+ },
+ {
+  "items": [
+   "unusualend:gloopslate_bricks",
+   "unusualend:gloopslate_bricks_slab",
+   "unusualend:gloopslate_bricks_stairs",
+   "unusualend:gloopstone_brick_slab",
+   "unusualend:gloopstone_brick_stairs",
+   "unusualend:gloopstone_brick_wall",
+   "unusualend:gloopstone_bricks",
+   "unusualend:gloopstone_lamp",
+   "unusualend:gloopstone_lantern",
+   "unusualend:gloopstone_tiles",
+   "unusualend:gneiss",
+   "unusualend:gneiss_brick_slab",
+   "unusualend:gneiss_brick_stairs",
+   "unusualend:gneiss_brick_wall",
+   "unusualend:gneiss_bricks",
+   "unusualend:gneiss_pile",
+   "unusualend:gneiss_pillar",
+   "unusualend:polished_gloopslate",
+   "unusualend:polished_gloopslate_slab",
+   "unusualend:polished_gloopslate_stairs",
+   "unusualend:polished_gloopstone",
+   "unusualend:polished_gloopstone_slab",
+   "unusualend:polished_gloopstone_stairs",
+   "unusualend:polished_gneiss",
+   "unusualend:polished_gneiss_slab",
+   "unusualend:polished_gneiss_stairs"
+  ],
+  "text": "Decorative gloopy and gneiss stone blocks including bricks, tiles, slabs, stairs, walls and lamps."
+ },
+ {
+  "items": [
+   "unusualend:gloopy_urn"
+  ],
+  "text": "Urn found in the End that holds loot when broken. Rarely contains special items."
+ },
+ {
+  "items": [
+   "unusualend:golem_altar"
+  ],
+  "text": "Altar activated with a Dragon Breath bottle to summon the Endstone Golem."
+ },
+ {
+  "items": [
+   "unusualend:healing_lantern"
+  ],
+  "text": "Lantern that heals nearby players."
+ },
+ {
+  "items": [
+   "unusualend:infuser_infos"
+  ],
+  "text": "Informational item showing Pearlescent Infuser buffs."
+ },
+ {
+  "items": [
+   "unusualend:leeching_wand"
+  ],
+  "text": "Wand that damages targets and heals you. Can be enchanted with Benevolence or Bonding."
+ },
+ {
+  "items": [
+   "unusualend:lurker_sludge"
+  ],
+  "text": "Sludge dropped by Lurkers."
+ },
+ {
+  "items": [
+   "unusualend:lurker_spine"
+  ],
+  "text": "Spine dropped by Spunklers."
+ },
+ {
+  "items": [
+   "unusualend:pearlescent_axe",
+   "unusualend:pearlescent_hoe",
+   "unusualend:pearlescent_pickaxe",
+   "unusualend:pearlescent_shovel",
+   "unusualend:pearlescent_sword"
+  ],
+  "text": "Pearlescent tools and weapons crafted from Pearlescent ingots."
+ },
+ {
+  "items": [
+   "unusualend:pearlescent_block",
+   "unusualend:pearlescent_ingot"
+  ],
+  "text": "Pearlescent ingot or its storage block, used for Pearlescent gear."
+ },
+ {
+  "items": [
+   "unusualend:pearlescent_ring"
+  ],
+  "text": "Ring crafted from Pearlescent materials."
+ },
+ {
+  "items": [
+   "unusualend:pearlescent_infuser"
+  ],
+  "text": "Infuser that grants Pearlescent buffs when used with a Crystal Catalyst."
+ },
+ {
+  "items": [
+   "unusualend:phantom_arrow"
+  ],
+  "text": "Special arrow crafted from phantom materials."
+ },
+ {
+  "items": [
+   "unusualend:phantom_membrane_block"
+  ],
+  "text": "Storage block crafted from phantom membranes."
+ },
+ {
+  "items": [
+   "unusualend:polished_purpur",
+   "unusualend:polished_purpur_brick_slab",
+   "unusualend:polished_purpur_brick_stairs",
+   "unusualend:polished_purpur_bricks",
+   "unusualend:polished_purpur_slab",
+   "unusualend:polished_purpur_stairs",
+   "unusualend:polished_purpur_tiles",
+   "unusualend:polished_purpur_tiles_lantern",
+   "unusualend:polished_purpur_tiles_slab",
+   "unusualend:polished_purpur_tiles_stairs",
+   "unusualend:polished_raw_purpur_brick_wall",
+   "unusualend:purpur_tank",
+   "unusualend:raw_purpur_block",
+   "unusualend:raw_purpur_block_slab",
+   "unusualend:raw_purpur_block_stairs",
+   "unusualend:raw_purpur_wall",
+   "unusualend:rooted_raw_purpur"
+  ],
+  "text": "Raw and polished purpur building blocks. The Purpur Tank stores more items in a small space."
+ },
+ {
+  "items": [
+   "unusualend:prismalite_block",
+   "unusualend:prismalite_gem",
+   "unusualend:prismalite_shard",
+   "unusualend:prismatic_gum",
+   "unusualend:prismatic_mirror",
+   "unusualend:prismatic_pearl",
+   "unusualend:prismatic_pearl_display"
+  ],
+  "text": "Prismalite and prismatic items of the Unusual End; the Prismatic Mirror can link to a Teleportation Anchor."
+ },
+ {
+  "items": [
+   "unusualend:scale_horse_armor"
+  ],
+  "text": "Horse armor made from Bolok scales."
+ },
+ {
+  "items": [
+   "unusualend:shiny_charge",
+   "unusualend:shiny_crystal",
+   "unusualend:shiny_crystal_block",
+   "unusualend:shiny_crystal_bricks",
+   "unusualend:shiny_crystal_tile_stairs",
+   "unusualend:shiny_crystal_tiles",
+   "unusualend:shiny_crystal_tiles_slab",
+   "unusualend:shiny_gum",
+   "unusualend:shiny_spirea"
+  ],
+  "text": "Shiny crystal materials and blocks from the Unusual End, used for crafting and decoration."
+ },
+ {
+  "items": [
+   "unusualend:shulker_shooter"
+  ],
+  "text": "Weapon that shoots shulker bullets."
+ },
+ {
+  "items": [
+   "unusualend:small_warped_squash",
+   "unusualend:warped_berries",
+   "unusualend:warped_squash",
+   "unusualend:warped_squash_wedge"
+  ],
+  "text": "Warped squash and berries from the Warped Reef. Warped Berries feed and attract Glubs."
+ },
+ {
+  "items": [
+   "unusualend:spirit_grim_helmet",
+   "unusualend:spirit_malice_helmet",
+   "unusualend:spirit_mania_helmet",
+   "unusualend:spirit_smile_helmet",
+   "unusualend:spirit_twist_helmet",
+   "unusualend:spirit_vice_helmet"
+  ],
+  "text": "Spirit mask helmets obtained from Undead Enderlings."
+ },
+ {
+  "items": [
+   "unusualend:stabilised_void",
+   "unusualend:teleportation_anchor",
+   "unusualend:void_explosive",
+   "unusualend:void_mirror",
+   "unusualend:void_particles_block",
+   "unusualend:void_rune",
+   "unusualend:void_totem",
+   "unusualend:void_tracker",
+   "unusualend:warped_anchor",
+   "unusualend:warping_waystone"
+  ],
+  "text": "Void and teleportation items. Some items can be linked to a Teleportation Anchor and teleport you to it. The Void Totem triggers from anywhere in the inventory."
+ },
+ {
+  "items": [
+   "unusualend:wandering_pearl"
+  ],
+  "text": "Pearl that teleports you randomly to a nearby safe spot, faster than an Ender Pearl."
+ },
+ {
+  "items": [
+   "unusualend:warped_boots",
+   "unusualend:warped_chestplate",
+   "unusualend:warped_spear"
+  ],
+  "text": "Warped Bolok-style gear. Boots let you stand on Warped Bubbles."
+ },
+ {
+  "items": [
+   "unusualend:warped_balloon",
+   "unusualend:warped_bubble"
+  ],
+  "text": "Warped balloon that captures entities; touching a Warped Bubble pops it and pushes the player where they look."
+ },
+ {
+  "items": [
+   "unusualend:warped_chest"
+  ],
+  "text": "Chest that can be opened by multiple players at once and may contain rare items."
+ },
+ {
+  "items": [
+   "unusualend:warped_infusion",
+   "unusualend:warped_potion"
+  ],
+  "text": "Drinks from the Warped Reef; a Warped Potion can summon a Glub."
+ },
+ {
+  "items": [
+   "unusualend:warped_lamp",
+   "unusualend:warped_lantern"
+  ],
+  "text": "Warped lighting blocks."
+ },
+ {
+  "items": [
+   "unusualend:warped_spores"
+  ],
+  "text": "Spores from warped plants."
+ },
+ {
+  "items": [
+   "unusualend:polished_warped_stone",
+   "unusualend:polished_warped_stone_slab",
+   "unusualend:polished_warped_stone_stairs",
+   "unusualend:warped_stone",
+   "unusualend:warped_stone_brick_wall",
+   "unusualend:warped_stone_bricks",
+   "unusualend:warped_stone_bricks_slab",
+   "unusualend:warped_stone_bricks_stairs",
+   "unusualend:warped_stone_embedded_citrine",
+   "unusualend:warped_stone_pillar",
+   "unusualend:warped_stone_tiles",
+   "unusualend:warped_stone_tiles_slab",
+   "unusualend:warped_stone_tiles_stairs"
+  ],
+  "text": "Warped stone building blocks of the Warped Reef, in brick and tile variants."
+ }
+]

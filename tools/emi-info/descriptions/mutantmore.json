@@ -1,0 +1,220 @@
+[
+ {
+  "items": [
+   "adaptive_crossbow",
+   "adaptive_crossbow_base",
+   "adaptive_crossbow_base_loaded_icicle",
+   "adaptive_crossbow_base_pulling_icicle_0",
+   "adaptive_crossbow_base_pulling_icicle_1",
+   "adaptive_crossbow_base_pulling_icicle_2",
+   "adaptive_crossbow_inventory",
+   "adaptive_crossbow_loaded_icicle",
+   "adaptive_crossbow_loaded_icicle_inventory",
+   "adaptive_crossbow_pulling_icicle_0",
+   "adaptive_crossbow_pulling_icicle_1",
+   "adaptive_crossbow_pulling_icicle_2"
+  ],
+  "text": "Adaptive crossbow, a crossbow that can fire icicle ammo from a charge. Draw it like a normal crossbow; shown in different loaded and pulling states."
+ },
+ {
+  "items": [
+   "black_mutant_shulker_shield",
+   "blue_mutant_shulker_shield",
+   "brown_mutant_shulker_shield",
+   "cyan_mutant_shulker_shield",
+   "gray_mutant_shulker_shield",
+   "green_mutant_shulker_shield",
+   "light_blue_mutant_shulker_shield",
+   "light_gray_mutant_shulker_shield",
+   "lime_mutant_shulker_shield",
+   "magenta_mutant_shulker_shield",
+   "mutant_shulker_shield",
+   "mutant_shulker_shield_blocking",
+   "orange_mutant_shulker_shield",
+   "pink_mutant_shulker_shield",
+   "purple_mutant_shulker_shield",
+   "red_mutant_shulker_shield",
+   "white_mutant_shulker_shield",
+   "yellow_mutant_shulker_shield"
+  ],
+  "text": "Shield made from a mutant shulker shell, dyeable in the 16 vanilla colours. Hold use to block incoming attacks and projectiles."
+ },
+ {
+  "items": [
+   "compound_z",
+   "compound_z_stage_0",
+   "compound_z_stage_1",
+   "compound_z_stage_2",
+   "compound_z_stage_3",
+   "compound_z_stage_4",
+   "compound_z_stage_5",
+   "compound_z_stage_6",
+   "compound_z_stage_7",
+   "compound_z_stage_8",
+   "incomplete_compound_z"
+  ],
+  "text": "Compound Z, the key ingredient of mutant creatures. Obtained by crafting stages that require a mutated chemical; used to build mutant spawn eggs."
+ },
+ {
+  "items": [
+   "desert_horn",
+   "desert_horn_tooting"
+  ],
+  "text": "Horn crafted from a mutant husk's vocal cords. Use it to blow a blast that stuns or damages nearby mobs."
+ },
+ {
+  "items": [
+   "disc_fragment_adrenaline_rush",
+   "disc_fragment_aegis",
+   "disc_fragment_forces_unknown"
+  ],
+  "text": "Fragment of a music disc. Combine fragments in crafting to build the full disc."
+ },
+ {
+  "items": [
+   "formula_y",
+   "formula_y_stage_0",
+   "formula_y_stage_1",
+   "formula_y_stage_2",
+   "formula_y_stage_3",
+   "formula_y_stage_4",
+   "formula_y_stage_5",
+   "incomplete_formula_y"
+  ],
+  "text": "Formula Y, a mutation chemical used in crafting mutant items. Obtained through intermediate stages while brewing."
+ },
+ {
+  "items": [
+   "freezing_fan",
+   "heatstorm_generator",
+   "snowstorm_generator"
+  ],
+  "text": "Fan or generator made from mutant parts. It produces an area of freezing or heat effect around it when powered."
+ },
+ {
+  "items": [
+   "hog_helm",
+   "hogfist_gauntlet",
+   "hoglance",
+   "hoglance_charging",
+   "hoglance_gui",
+   "hoglance_handheld"
+  ],
+  "text": "Hoglin-themed gear crafted from a mutant hoglin's tusk. Strong melee equipment for fighters."
+ },
+ {
+  "items": [
+   "husk_hammer",
+   "husk_hammer_gui",
+   "husk_hammer_handheld"
+  ],
+  "text": "Heavy hammer made from mutant husk parts. Swinging it deals strong knockback damage."
+ },
+ {
+  "items": [
+   "icicle_ammo_charge"
+  ],
+  "text": "Ammunition for the adaptive crossbow, made from ice and the mutant frozen zombie's spikes."
+ },
+ {
+  "items": [
+   "leafblower"
+  ],
+  "text": "Leaf blower made from a mutant jungle zombie arm. Use it to blast a stream of air that pushes mobs and removes leaves."
+ },
+ {
+  "items": [
+   "music_disc_adrenaline_rush",
+   "music_disc_aegis",
+   "music_disc_forces_unknown"
+  ],
+  "text": "Mutant music disc. Play it in a jukebox; crafted from disc fragments."
+ },
+ {
+  "items": [
+   "mutant_blaze_core",
+   "mutant_blaze_shields",
+   "mutant_frozen_zombie_spikes",
+   "mutant_hoglin_tusk",
+   "mutant_husk_vocal_cords",
+   "mutant_jungle_zombie_arm",
+   "mutant_jungle_zombie_vine",
+   "mutant_jungle_zombie_vine_seed",
+   "mutant_shulker_shell",
+   "mutant_shulker_trap",
+   "mutant_shulker_turret"
+  ],
+  "text": "Component dropped by a mutant mob. Used in crafting equipment and devices made from these mutants."
+ },
+ {
+  "items": [
+   "mutant_blaze_spawn_egg",
+   "mutant_frozen_zombie_spawn_egg",
+   "mutant_hoglin_spawn_egg",
+   "mutant_husk_spawn_egg",
+   "mutant_jungle_zombie_spawn_egg",
+   "mutant_phantom_spawn_egg",
+   "mutant_shulker_spawn_egg",
+   "mutant_wither_skeleton_spawn_egg",
+   "rodling_spawn_egg",
+   "template_mutant_spawn_egg"
+  ],
+  "text": "Spawn egg that creates the named mutant creature when used on a block."
+ },
+ {
+  "items": [
+   "mutant_wither_skeleton_arms",
+   "mutant_wither_skeleton_boots",
+   "mutant_wither_skeleton_chestplate",
+   "mutant_wither_skeleton_leggings",
+   "mutant_wither_skeleton_limb",
+   "mutant_wither_skeleton_pelvis",
+   "mutant_wither_skeleton_rib",
+   "mutant_wither_skeleton_rib_cage",
+   "mutant_wither_skeleton_shoulder_pad",
+   "mutant_wither_skeleton_skull"
+  ],
+  "text": "Part dropped by the mutant wither skeleton. Used to craft the mutant wither skeleton armor and weapons."
+ },
+ {
+  "items": [
+   "quicksand",
+   "red_quicksand"
+  ],
+  "text": "Quicksand block that slowly swallows entities standing in it. Found in desert areas and under sand."
+ },
+ {
+  "items": [
+   "rodling_checker",
+   "rodling_helmet",
+   "rodling_shields"
+  ],
+  "text": "Gear and parts of the rodling, a small friendly mutant. Used to craft equipment."
+ },
+ {
+  "items": [
+   "sand_cannon"
+  ],
+  "text": "Cannon crafted from mutant parts. Launches sand projectiles at enemies."
+ },
+ {
+  "items": [
+   "sentry_vine"
+  ],
+  "text": "Vine block that stings mobs touching it. Crafted from mutant jungle zombie vine seeds."
+ },
+ {
+  "items": [
+   "wither_bomb"
+  ],
+  "text": "Bomb that releases a wither burst. Throw it to damage nearby mobs."
+ },
+ {
+  "items": [
+   "withered_scimitar",
+   "withered_scimitar_gui",
+   "withered_scimitar_handheld"
+  ],
+  "text": "Scimitar crafted from mutant wither skeleton parts. A powerful sword that inflicts the wither effect on hit."
+ }
+]

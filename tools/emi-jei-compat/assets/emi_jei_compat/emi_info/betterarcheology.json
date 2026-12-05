@@ -1,0 +1,214 @@
+[
+ {
+  "items": [
+   "betterarcheology:archeology_table"
+  ],
+  "text": "Workstation used to identify Unidentified Artifacts and to combine fossil pieces. Place an artifact and fuel it with experience to reveal what it really is."
+ },
+ {
+  "items": [
+   "betterarcheology:artifact_shards"
+  ],
+  "text": "Fragments of ancient artifacts found while brushing suspicious blocks. Used as a crafting material for archeology items."
+ },
+ {
+  "items": [
+   "betterarcheology:bomb"
+  ],
+  "text": "A rusty ancient bomb found in archeology digs. Throw or place it to cause an explosion."
+ },
+ {
+  "items": [
+   "betterarcheology:chicken_fossil",
+   "betterarcheology:creeper_fossil",
+   "betterarcheology:guardian_fossil",
+   "betterarcheology:ocelot_fossil",
+   "betterarcheology:sheep_fossil",
+   "betterarcheology:villager_fossil",
+   "betterarcheology:wolf_fossil"
+  ],
+  "text": "Decorative fossil blocks of mob skeletons, made by combining a fossil body and skull. Chicken, creeper, guardian, ocelot, sheep, villager and wolf variants exist."
+ },
+ {
+  "items": [
+   "betterarcheology:chicken_fossil_body",
+   "betterarcheology:creeper_fossil_body",
+   "betterarcheology:guardian_fossil_body",
+   "betterarcheology:ocelot_fossil_body",
+   "betterarcheology:sheep_fossil_body",
+   "betterarcheology:villager_fossil_body",
+   "betterarcheology:wolf_fossil_body"
+  ],
+  "text": "Fossilised body pieces of various mobs, dug up by brushing suspicious blocks. Combine with the matching skull to make a full fossil block."
+ },
+ {
+  "items": [
+   "betterarcheology:chicken_fossil_head",
+   "betterarcheology:creeper_fossil_head",
+   "betterarcheology:guardian_fossil_head",
+   "betterarcheology:ocelot_fossil_head",
+   "betterarcheology:sheep_fossil_head",
+   "betterarcheology:villager_fossil_head",
+   "betterarcheology:wolf_fossil_head"
+  ],
+  "text": "Fossilised skulls of various mobs, dug up by brushing suspicious blocks. Combine with the matching body to make a full fossil block."
+ },
+ {
+  "items": [
+   "betterarcheology:chiseled_bone_block"
+  ],
+  "text": "A decorative bone block with a chiseled pattern."
+ },
+ {
+  "items": [
+   "betterarcheology:cracked_mud_brick_slab"
+  ],
+  "text": "A half-height slab of cracked mud bricks, for decorative building."
+ },
+ {
+  "items": [
+   "betterarcheology:cracked_mud_brick_stairs"
+  ],
+  "text": "Stairs made of cracked mud bricks, for decorative building."
+ },
+ {
+  "items": [
+   "betterarcheology:cracked_mud_bricks"
+  ],
+  "text": "Weathered mud bricks with a cracked look, found in ruined structures."
+ },
+ {
+  "items": [
+   "betterarcheology:diamond_brush",
+   "betterarcheology:iron_brush",
+   "betterarcheology:netherite_brush"
+  ],
+  "text": "Upgraded brushes for archeology. Use on suspicious sand and dirt to uncover loot faster than a copper brush; higher tiers are quicker and more durable."
+ },
+ {
+  "items": [
+   "betterarcheology:evoker_trap"
+  ],
+  "text": "A trap block found in ancient ruins that summons evoker fangs when triggered. Beware when digging near it."
+ },
+ {
+  "items": [
+   "betterarcheology:fossiliferous_dirt"
+  ],
+  "text": "Dirt containing buried fossils. Mine it to find fossil pieces and bones."
+ },
+ {
+  "items": [
+   "betterarcheology:growth_totem"
+  ],
+  "text": "An ancient totem that boosts nearby crop growth when placed. Found as an archeology artifact."
+ },
+ {
+  "items": [
+   "betterarcheology:infested_mud_bricks"
+  ],
+  "text": "Mud bricks that look like normal ones but release silverfish when broken."
+ },
+ {
+  "items": [
+   "betterarcheology:loot_vase",
+   "betterarcheology:loot_vase_creeper",
+   "betterarcheology:loot_vase_green",
+   "betterarcheology:vase",
+   "betterarcheology:vase_creeper",
+   "betterarcheology:vase_green"
+  ],
+  "text": "Ancient decorative vases in several designs. Break loot vases to get treasure from inside; plain vases are decoration only."
+ },
+ {
+  "items": [
+   "betterarcheology:penetrating_strike_artifact"
+  ],
+  "text": "An identified ancient artifact that grants the Penetrating Strike enchantment effect, letting attacks bypass part of enemy armor."
+ },
+ {
+  "items": [
+   "betterarcheology:radiance_totem"
+  ],
+  "text": "An ancient totem that gives a radiant, glowing effect to nearby entities when placed."
+ },
+ {
+  "items": [
+   "betterarcheology:rotten_door"
+  ],
+  "text": "A decayed wooden door found in ruins, used for decoration."
+ },
+ {
+  "items": [
+   "betterarcheology:rotten_fence"
+  ],
+  "text": "A decayed wooden fence found in ruins, used for decoration."
+ },
+ {
+  "items": [
+   "betterarcheology:rotten_fence_gate"
+  ],
+  "text": "A decayed wooden fence gate found in ruins, used for decoration."
+ },
+ {
+  "items": [
+   "betterarcheology:rotten_log"
+  ],
+  "text": "A decayed log found in ancient ruins and structures."
+ },
+ {
+  "items": [
+   "betterarcheology:rotten_planks"
+  ],
+  "text": "Decayed wooden planks found in ancient ruins, used for decoration."
+ },
+ {
+  "items": [
+   "betterarcheology:rotten_pressure_plate"
+  ],
+  "text": "A decayed wooden pressure plate used for decoration or redstone."
+ },
+ {
+  "items": [
+   "betterarcheology:rotten_slab"
+  ],
+  "text": "A half-height slab of rotten planks."
+ },
+ {
+  "items": [
+   "betterarcheology:rotten_stairs"
+  ],
+  "text": "Stairs made of rotten planks."
+ },
+ {
+  "items": [
+   "betterarcheology:rotten_trapdoor"
+  ],
+  "text": "A decayed wooden trapdoor found in ruins, used for decoration."
+ },
+ {
+  "items": [
+   "betterarcheology:soul_totem"
+  ],
+  "text": "An ancient totem tied to souls. Place it to gain a soul-related effect nearby."
+ },
+ {
+  "items": [
+   "betterarcheology:suspicious_dirt",
+   "betterarcheology:suspicious_red_sand"
+  ],
+  "text": "Buried blocks hiding archeology loot. Use a brush on them to slowly uncover fossils, artifacts and other treasures."
+ },
+ {
+  "items": [
+   "betterarcheology:torrent_totem"
+  ],
+  "text": "An ancient totem that calls on water power, benefiting nearby entities with aquatic effects when placed."
+ },
+ {
+  "items": [
+   "betterarcheology:unidentified_artifact"
+  ],
+  "text": "A mysterious artifact found by brushing suspicious blocks. Identify it at an Archeology Table to reveal a random artifact."
+ }
+]

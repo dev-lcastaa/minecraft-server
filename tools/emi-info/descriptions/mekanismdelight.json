@@ -1,0 +1,12 @@
+[
+{"items": ["alloy_jelly_medley", "atomic_jelly", "creative_jelly", "exoversal_jelly", "hypercharged_jelly", "infused_jelly", "radiance_jelly", "reinforced_jelly", "shining_jelly", "singular_jelly", "spectrum_jelly", "subatomic_jelly", "thermonuclear_jelly"], "text": "Jellies themed on Mekanism materials and alloy tiers. Eaten as a sweet snack."},
+{"items": ["atomic_shake", "creative_shake", "exoversal_shake", "hypercharged_shake", "infused_shake", "radiance_shake", "reinforced_shake", "shining_shake", "singular_shake", "spectrum_shake", "subatomic_shake", "thermonuclear_shake"], "text": "Milkshakes themed on Mekanism materials and tiers. Drink them as a sweet treat."},
+{"items": ["antimatter_stew", "robit_stew"], "text": "Whimsical stews themed on Mekanism items, eaten from a bowl."},
+{"items": ["better_gold_knife", "bronze_knife", "lapis_lazuli_knife", "osmium_knife", "plaslitherite_knife", "refined_glowstone_knife", "refined_obsidian_knife", "refined_redstone_knife", "steel_knife"], "text": "Farmer's Delight style knives made from Mekanism materials. Used to cut food, slice cakes and harvest ingredients."},
+{"items": ["dt_drink", "fissile_fuel_drink"], "text": "Novelty drinks themed on Mekanism fuels."},
+{"items": ["formerly_robit"], "text": "A joke dish themed on a Robit, eaten as food."},
+{"items": ["plutonium_hamburger", "polonium_hamburger", "sawdust_hamburger"], "text": "Themed hamburgers made from Mekanism materials, eaten as a hearty meal."},
+{"items": ["polonium_ice_cream"], "text": "A frozen dessert themed on polonium."},
+{"items": ["salted_rice_ball"], "text": "A rice ball seasoned with salt, eaten as a snack."},
+{"items": ["sps_pie"], "text": "A pie themed on the Supercritical Phase Shifter, eaten as a dessert."}
+]

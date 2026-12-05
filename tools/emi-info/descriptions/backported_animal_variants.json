@@ -1,0 +1,4 @@
+[
+{"items": ["blue_egg", "brown_egg"], "text": "Colored chicken eggs laid by cold and warm chickens. Throw them like normal eggs to hatch chicks."},
+{"items": ["cold_chicken_spawn_egg", "cold_cow_spawn_egg", "cold_pig_spawn_egg", "warm_chicken_spawn_egg", "warm_cow_spawn_egg", "warm_pig_spawn_egg"], "text": "Spawn eggs for the cold and warm climate variants of chickens, cows and pigs."}
+]

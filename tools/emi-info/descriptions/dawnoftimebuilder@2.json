@@ -1,0 +1,724 @@
+[
+ {
+  "items": [
+   "sake_bottle"
+  ],
+  "text": "A ceramic bottle of Japanese sake, used as decoration. Place it on a surface."
+ },
+ {
+  "items": [
+   "sake_cup"
+  ],
+  "text": "A small cup for sake, used as table decoration."
+ },
+ {
+  "items": [
+   "sand_slab"
+  ],
+  "text": "A slab of sand that can be placed like other slabs."
+ },
+ {
+  "items": [
+   "tatami_mat"
+  ],
+  "text": "A long tatami floor mat for Japanese-style interiors. Place it on the floor."
+ },
+ {
+  "items": [
+   "small_tatami_mat"
+  ],
+  "text": "A small tatami floor mat for Japanese-style interiors. Place it on the floor."
+ },
+ {
+  "items": [
+   "straight_raked_gravel"
+  ],
+  "text": "Zen garden gravel with straight raked lines. Place on the ground for decoration."
+ },
+ {
+  "items": [
+   "white_cushion"
+  ],
+  "text": "A white cushion. Right-click to sit on it, great beside low tables."
+ },
+ {
+  "items": [
+   "white_little_flag"
+  ],
+  "text": "A white noren flag, a short cloth banner hung in doorways or shop fronts."
+ },
+ {
+  "items": [
+   "white_spiral_template"
+  ],
+  "text": "A template used to paint a white spiral pattern onto painted blocks."
+ },
+ {
+  "items": [
+   "spruce_legless_chair"
+  ],
+  "text": "A legless Japanese-style chair. Right-click to sit on it."
+ },
+ {
+  "items": [
+   "spruce_low_table"
+  ],
+  "text": "A low table to place beside cushions and tatami mats."
+ },
+ {
+  "items": [
+   "waxed_oak_chair"
+  ],
+  "text": "A waxed oak chair. Right-click to sit on it."
+ },
+ {
+  "items": [
+   "waxed_oak_table"
+  ],
+  "text": "A waxed oak table for dining and decorating."
+ },
+ {
+  "items": [
+   "waxed_oak_chandelier"
+  ],
+  "text": "A hanging chandelier in waxed oak that gives off light."
+ },
+ {
+  "items": [
+   "stone_lantern"
+  ],
+  "text": "A Japanese stone lantern that gives off light. Place it in gardens."
+ },
+ {
+  "items": [
+   "stone_oven"
+  ],
+  "text": "A Chinese stone oven that can smelt and cook items like a furnace."
+ },
+ {
+  "items": [
+   "stone_bricks_fireplace"
+  ],
+  "text": "A stone brick fireplace that gives off light and heat when lit."
+ },
+ {
+  "items": [
+   "stone_bricks_chimney"
+  ],
+  "text": "A stone brick chimney that carries smoke up from a fireplace."
+ },
+ {
+  "items": [
+   "slate_bricks_chimney"
+  ],
+  "text": "A slate brick chimney that carries smoke up from a fireplace."
+ },
+ {
+  "items": [
+   "stone_bricks_arrowslit"
+  ],
+  "text": "A stone brick wall block with a narrow arrowslit opening for castle defences."
+ },
+ {
+  "items": [
+   "stone_bricks_machicolation"
+  ],
+  "text": "A castle-style stone brick overhang block used under battlements."
+ },
+ {
+  "items": [
+   "sandstone_crenelation"
+  ],
+  "text": "Sandstone battlement block for the top of walls."
+ },
+ {
+  "items": [
+   "red_painted_crenelation"
+  ],
+  "text": "Red painted battlement block for the top of walls."
+ },
+ {
+  "items": [
+   "sandstone_faucet"
+  ],
+  "text": "A sandstone faucet that pours water down when placed beneath a water source."
+ },
+ {
+  "items": [
+   "stone_bricks_faucet"
+  ],
+  "text": "A stone brick faucet that pours water down when placed beneath a water source."
+ },
+ {
+  "items": [
+   "sandstone_water_jet"
+  ],
+  "text": "A decorative sandstone water jet that sprays water upward from a water source."
+ },
+ {
+  "items": [
+   "stone_bricks_water_jet"
+  ],
+  "text": "A decorative stone brick water jet that sprays water upward from a water source."
+ },
+ {
+  "items": [
+   "water_source_trickle"
+  ],
+  "text": "A decorative trickling water source used in fountains and pools."
+ },
+ {
+  "items": [
+   "sandstone_pool"
+  ],
+  "text": "A sandstone pool basin that holds water for fountains."
+ },
+ {
+  "items": [
+   "sandstone_small_pool"
+  ],
+  "text": "A small sandstone pool basin that holds water for fountains."
+ },
+ {
+  "items": [
+   "stone_bricks_pool"
+  ],
+  "text": "A stone brick pool basin that holds water for fountains."
+ },
+ {
+  "items": [
+   "stone_bricks_small_pool"
+  ],
+  "text": "A small stone brick pool basin that holds water for fountains."
+ },
+ {
+  "items": [
+   "unfired_clay_roof_tile"
+  ],
+  "text": "An unfired roof tile. Smelt it in a furnace to harden it into a roof tile."
+ },
+ {
+  "items": [
+   "unfired_clay_round_tile"
+  ],
+  "text": "An unfired round tile. Smelt it in a furnace to harden it into a round tile."
+ },
+ {
+  "items": [
+   "unfired_clay_tile"
+  ],
+  "text": "An unfired clay tile. Smelt it in a furnace to harden it into a clay tile."
+ },
+ {
+  "items": [
+   "yellow_pigmented_lime"
+  ],
+  "text": "Lime pigmented yellow, used to make yellow plastered stone."
+ },
+ {
+  "items": [
+   "reinforced_waxed_oak"
+  ],
+  "text": "A reinforced waxed oak block, a sturdy decorative wood block."
+ },
+ {
+  "items": [
+   "sculpted_waxed_oak"
+  ],
+  "text": "A sculpted waxed oak block with carved decoration."
+ },
+ {
+  "items": [
+   "reinforced_red_painted_relief"
+  ],
+  "text": "A reinforced red painted relief block with carved decoration."
+ },
+ {
+  "items": [
+   "sandstone_sculpted_relief"
+  ],
+  "text": "A sandstone block with a sculpted relief carving."
+ },
+ {
+  "items": [
+   "roman_fresco_black"
+  ],
+  "text": "A black Roman fresco wall block for decoration."
+ },
+ {
+  "items": [
+   "roman_fresco_red"
+  ],
+  "text": "A red Roman fresco wall block for decoration."
+ },
+ {
+  "items": [
+   "serpent_sculpted_column"
+  ],
+  "text": "A sandstone column sculpted with a serpent, in Pre-Columbian style."
+ },
+ {
+  "items": [
+   "sandstone_column"
+  ],
+  "text": "A sandstone column for pillars and porticoes."
+ },
+ {
+  "items": [
+   "sandstone_sided_column"
+  ],
+  "text": "A sandstone column with a flat side for walls and porticoes."
+ },
+ {
+  "items": [
+   "red_plastered_stone_column"
+  ],
+  "text": "A red plastered stone column for pillars and porticoes."
+ },
+ {
+  "items": [
+   "yellow_plastered_stone_column"
+  ],
+  "text": "A yellow plastered stone column for pillars and porticoes."
+ },
+ {
+  "items": [
+   "roofing_slates"
+  ],
+  "text": "Slate roofing tile block for roofs, with stair, slab, edge, plate and wall shapes."
+ },
+ {
+  "items": [
+   "wrought_iron_fence"
+  ],
+  "text": "A wrought iron fence that connects to neighbouring fences and walls."
+ },
+ {
+  "items": [
+   "spruce_foundation"
+  ],
+  "text": "A spruce foundation block used as a base for timber-framed buildings."
+ },
+ {
+  "items": [
+   "spruce_leaves_edge"
+  ],
+  "text": "Thin edge piece made of spruce leaves, for hedges and thatch-like trim."
+ },
+ {
+  "items": [
+   "spruce_leaves_plate"
+  ],
+  "text": "Thin plate piece made of spruce leaves, for hedges and thatch-like trim."
+ },
+ {
+  "items": [
+   "red_painted_blue_round",
+   "red_painted_blue_wave",
+   "red_painted_white_spiral"
+  ],
+  "text": "Red painted wall blocks with a decorative blue or white pattern, used for East Asian style walls."
+ },
+ {
+  "items": [
+   "white_painted_oak_window"
+  ],
+  "text": "A white painted oak window frame block, placed in walls for East Asian and timber-framed buildings."
+ },
+ {
+  "items": [
+   "precolumbian_banner_pattern",
+   "roman_banner_pattern"
+  ],
+  "text": "Banner patterns that stamp a culture's emblem onto a banner. Combine with a banner in a loom to apply the design."
+ },
+ {
+  "items": [
+   "precolumbian_emblem",
+   "roman_emblem"
+  ],
+  "text": "Decorative emblem block bearing a cultural symbol, used as wall decoration. Craft it and place it on walls."
+ },
+ {
+  "items": [
+   "puuc_cobbled_limestone_stairs",
+   "puuc_limestone_stairs",
+   "rammed_dirt_stairs",
+   "red_painted_oak_planks_stairs",
+   "red_painted_puuc_limestone_stairs",
+   "red_painted_stone_stairs",
+   "red_plastered_stone_stairs",
+   "red_terracotta_stairs",
+   "roofing_slates_stairs",
+   "sandstone_bricks_stairs",
+   "sandstone_bricks_turquoise_pattern_stairs",
+   "sculpted_waxed_oak_stairs",
+   "slate_bricks_stairs",
+   "smooth_black_terracotta_stairs",
+   "smooth_white_terracotta_stairs",
+   "spruce_boards_stairs",
+   "stone_bricks_masonry_stairs",
+   "terracotta_stairs",
+   "thatch_bamboo_stairs",
+   "thatch_wheat_stairs",
+   "wattle_and_daub_stairs",
+   "waxed_acacia_stairs",
+   "waxed_oak_planks_stairs",
+   "weathered_oak_planks_stairs",
+   "white_painted_puuc_limestone_stairs",
+   "white_painted_stone_stairs",
+   "white_wattle_and_daub_stairs",
+   "yellow_painted_stone_stairs",
+   "yellow_plastered_stone_stairs",
+   "yellow_wattle_and_daub_stairs"
+  ],
+  "text": "Stair variants of Dawn of Time building blocks in matching stone, plaster, wood, thatch and terracotta styles. Craft them from their parent block for roofs, steps and trim."
+ },
+ {
+  "items": [
+   "puuc_cobbled_limestone_slab",
+   "puuc_limestone_slab",
+   "rammed_dirt_slab",
+   "red_painted_oak_planks_slab",
+   "red_painted_puuc_limestone_slab",
+   "red_painted_stone_slab",
+   "red_painted_support_slab",
+   "red_plastered_stone_slab",
+   "red_terracotta_slab",
+   "roofing_slates_slab",
+   "sandstone_bricks_slab",
+   "sandstone_bricks_turquoise_pattern_slab",
+   "sculpted_waxed_oak_slab",
+   "slate_bricks_slab",
+   "smooth_black_terracotta_slab",
+   "smooth_white_terracotta_slab",
+   "spruce_boards_slab",
+   "spruce_support_slab",
+   "stepping_stones_slab",
+   "stone_bricks_masonry_slab",
+   "terracotta_slab",
+   "thatch_bamboo_slab",
+   "thatch_wheat_slab",
+   "warped_support_slab",
+   "wattle_and_daub_slab",
+   "waxed_acacia_slab",
+   "waxed_oak_planks_slab",
+   "waxed_oak_support_slab",
+   "weathered_oak_planks_slab",
+   "white_painted_puuc_limestone_slab",
+   "white_painted_stone_slab",
+   "white_wattle_and_daub_slab",
+   "yellow_painted_stone_slab",
+   "yellow_plastered_stone_slab",
+   "yellow_wattle_and_daub_slab"
+  ],
+  "text": "Slab variants of Dawn of Time building blocks in matching stone, plaster, wood, thatch and terracotta styles. Craft them from the parent block for floors and trim."
+ },
+ {
+  "items": [
+   "puuc_cobbled_limestone_edge",
+   "puuc_limestone_edge",
+   "rammed_dirt_edge",
+   "red_painted_oak_planks_edge",
+   "red_painted_puuc_limestone_edge",
+   "red_painted_stone_edge",
+   "red_painted_stone_frieze_edge",
+   "red_plastered_stone_edge",
+   "red_terracotta_edge",
+   "roofing_slates_edge",
+   "sandstone_bricks_edge",
+   "sandstone_bricks_turquoise_pattern_edge",
+   "sandstone_edge",
+   "sculpted_waxed_oak_edge",
+   "slate_bricks_edge",
+   "smooth_black_terracotta_edge",
+   "smooth_sandstone_edge",
+   "smooth_white_terracotta_edge",
+   "spruce_boards_edge",
+   "spruce_planks_edge",
+   "stone_bricks_edge",
+   "stone_bricks_masonry_edge",
+   "stone_edge",
+   "terracotta_edge",
+   "thatch_bamboo_edge",
+   "thatch_wheat_edge",
+   "warped_planks_edge",
+   "wattle_and_daub_edge",
+   "waxed_acacia_edge",
+   "waxed_oak_planks_edge",
+   "weathered_oak_planks_edge",
+   "white_painted_puuc_limestone_edge",
+   "white_painted_stone_edge",
+   "white_wattle_and_daub_edge",
+   "yellow_painted_stone_edge",
+   "yellow_plastered_stone_edge",
+   "yellow_wattle_and_daub_edge"
+  ],
+  "text": "Thin edge pieces: a slim half-width strip of the parent block, handy for trim, ledges and roof edges. Craft with the parent block or a stonecutter."
+ },
+ {
+  "items": [
+   "puuc_cobbled_limestone_plate",
+   "puuc_limestone_plate",
+   "rammed_dirt_plate",
+   "red_painted_oak_planks_plate",
+   "red_painted_puuc_limestone_plate",
+   "red_painted_stone_plate",
+   "red_plastered_stone_plate",
+   "red_terracotta_plate",
+   "roofing_slates_plate",
+   "sandstone_bricks_plate",
+   "sandstone_bricks_turquoise_pattern_plate",
+   "sandstone_plate",
+   "sculpted_waxed_oak_plate",
+   "slate_bricks_plate",
+   "smooth_black_terracotta_plate",
+   "smooth_sandstone_plate",
+   "smooth_white_terracotta_plate",
+   "spruce_boards_plate",
+   "spruce_planks_plate",
+   "stone_bricks_masonry_plate",
+   "stone_bricks_plate",
+   "stone_plate",
+   "terracotta_plate",
+   "thatch_bamboo_plate",
+   "thatch_wheat_plate",
+   "warped_planks_plate",
+   "wattle_and_daub_plate",
+   "waxed_acacia_plate",
+   "waxed_oak_planks_plate",
+   "weathered_oak_planks_plate",
+   "white_painted_puuc_limestone_plate",
+   "white_painted_stone_plate",
+   "white_wattle_and_daub_plate",
+   "yellow_painted_stone_plate",
+   "yellow_plastered_stone_plate",
+   "yellow_wattle_and_daub_plate"
+  ],
+  "text": "Plate pieces: a very thin flat layer of the parent block, useful for floors, thin roofs and detailing. Craft with the parent block."
+ },
+ {
+  "items": [
+   "red_terracotta_wall",
+   "roofing_slates_wall",
+   "sandstone_bricks_turquoise_pattern_wall",
+   "sandstone_bricks_wall",
+   "slate_bricks_wall",
+   "smooth_black_terracotta_wall",
+   "smooth_white_terracotta_wall",
+   "spruce_wall",
+   "stone_bricks_masonry_wall",
+   "terracotta_wall",
+   "warped_wall",
+   "waxed_oak_wall"
+  ],
+  "text": "Wall variants of Dawn of Time building blocks that connect to neighbouring walls and fences, matching the parent material."
+ },
+ {
+  "items": [
+   "red_oak_timber_frame",
+   "red_oak_timber_frame_corner",
+   "red_oak_timber_frame_crossed",
+   "red_oak_timber_frame_pillar",
+   "red_oak_timber_frame_squared",
+   "red_painted_timber_frame",
+   "red_painted_timber_frame_pillar",
+   "spruce_timber_frame",
+   "spruce_timber_frame_pillar",
+   "waxed_oak_timber_frame",
+   "waxed_oak_timber_frame_corner",
+   "waxed_oak_timber_frame_crossed",
+   "waxed_oak_timber_frame_pillar",
+   "waxed_oak_timber_frame_squared",
+   "weathered_oak_timber_frame",
+   "weathered_oak_timber_frame_corner",
+   "weathered_oak_timber_frame_crossed",
+   "weathered_oak_timber_frame_fancy",
+   "weathered_oak_timber_frame_pillar",
+   "weathered_oak_timber_frame_squared",
+   "yellow_oak_timber_frame",
+   "yellow_oak_timber_frame_corner",
+   "yellow_oak_timber_frame_crossed",
+   "yellow_oak_timber_frame_pillar",
+   "yellow_oak_timber_frame_squared"
+  ],
+  "text": "Timber frame blocks in several wood and paint colours (corner, crossed, squared, pillar and fancy patterns) for half-timbered walls. Craft them from planks and the matching base block."
+ },
+ {
+  "items": [
+   "red_painted_door",
+   "red_painted_windowed_door",
+   "spruce_paper_door",
+   "waxed_acacia_door",
+   "waxed_oak_door"
+  ],
+  "text": "Decorative doors in waxed or painted wood and spruce paper styles. Right-click to open and close like a regular door."
+ },
+ {
+  "items": [
+   "waxed_oak_trapdoor",
+   "weathered_oak_trapdoor"
+  ],
+  "text": "Decorative trapdoors in waxed and weathered oak. Right-click to open and close like a regular trapdoor."
+ },
+ {
+  "items": [
+   "red_painted_oak_shutters",
+   "red_painted_shutters",
+   "red_painted_small_shutters",
+   "waxed_acacia_shutters",
+   "waxed_acacia_small_shutters",
+   "waxed_oak_shutters",
+   "waxed_oak_small_shutters"
+  ],
+  "text": "Window shutters in waxed and painted wood, in full-size and small versions. Right-click to open and close them."
+ },
+ {
+  "items": [
+   "waxed_oak_fence_gate"
+  ],
+  "text": "Waxed oak fence gate matching the waxed oak fence. Right-click to open and close."
+ },
+ {
+  "items": [
+   "red_painted_fence",
+   "reinforced_black_wrought_iron_fence",
+   "reinforced_golden_wrought_iron_fence",
+   "waxed_oak_fence"
+  ],
+  "text": "Decorative fences, including waxed oak, red painted and wrought iron styles, that connect to neighbouring fences and walls."
+ },
+ {
+  "items": [
+   "red_painted_fancy_railing",
+   "red_painted_railing",
+   "waxed_acacia_fancy_railing",
+   "waxed_oak_baluster"
+  ],
+  "text": "Railings and balusters in waxed and painted wood, for balconies, stairs and terraces. They connect to neighbouring pieces."
+ },
+ {
+  "items": [
+   "red_painted_pergola",
+   "spruce_pergola",
+   "warped_pergola",
+   "waxed_oak_pergola"
+  ],
+  "text": "Pergolas in several wood types: open lattice roof beams for patios and garden shade. Craft from planks and sticks."
+ },
+ {
+  "items": [
+   "puuc_limestone_tight_lattice",
+   "red_painted_lattice",
+   "spruce_lattice",
+   "warped_lattice",
+   "waxed_oak_lattice",
+   "white_painted_lattice"
+  ],
+  "text": "Lattice panels in wood, painted wood or stone, used as open screens, windows and garden trellises."
+ },
+ {
+  "items": [
+   "red_painted_beam",
+   "red_painted_roof_support",
+   "red_painted_support_beam",
+   "spruce_beam",
+   "spruce_roof_support",
+   "spruce_support_beam",
+   "warped_beam",
+   "warped_support_beam",
+   "waxed_acacia_roof_support",
+   "waxed_oak_beam",
+   "waxed_oak_support_beam"
+  ],
+  "text": "Beams and roof supports in various wood types and paints. Place them under eaves, ceilings and roofs as structural decoration."
+ },
+ {
+  "items": [
+   "red_painted_log",
+   "red_painted_oak_log_stripped",
+   "waxed_acacia_log_stripped",
+   "waxed_oak_log_stripped",
+   "weathered_oak_log_stripped"
+  ],
+  "text": "Logs in waxed, weathered and painted oak and acacia, in plain and stripped form. Used as sturdy decorative building logs."
+ },
+ {
+  "items": [
+   "red_painted_oak_planks",
+   "spruce_boards",
+   "waxed_acacia_planks",
+   "waxed_oak_planks",
+   "weathered_oak_planks"
+  ],
+  "text": "Planks and boards in waxed, weathered, painted and spruce wood, for building and decoration."
+ },
+ {
+  "items": [
+   "red_paper_lantern",
+   "red_round_paper_lantern"
+  ],
+  "text": "Red paper lanterns that give off light when placed. Hang or place them as East Asian decoration."
+ },
+ {
+  "items": [
+   "puuc_limestone",
+   "puuc_limestone_crossed",
+   "puuc_limestone_decorated",
+   "puuc_limestone_wave",
+   "red_chiseled_plastered_stone",
+   "red_ornamented_chiseled_plastered_stone",
+   "red_ornamented_plastered_stone",
+   "red_ornamented_plastered_stone_frieze",
+   "red_painted_puuc_limestone",
+   "red_painted_stone",
+   "red_plastered_stone",
+   "red_plastered_stone_frieze",
+   "red_plastered_stone_window",
+   "red_sculpted_plastered_stone_frieze",
+   "red_small_plastered_stone_frieze",
+   "white_painted_puuc_limestone",
+   "white_painted_stone",
+   "yellow_painted_stone",
+   "yellow_plastered_stone",
+   "yellow_plastered_stone_window"
+  ],
+  "text": "Plastered, painted and carved stone building blocks in red, yellow and white, including friezes, columns and windows. Craft them with plaster or dye and stone."
+ },
+ {
+  "items": [
+   "smooth_black_terracotta",
+   "smooth_white_terracotta"
+  ],
+  "text": "Smooth and plain terracotta building blocks and their stair, slab, edge, plate and wall shapes."
+ },
+ {
+  "items": [
+   "thatch_bamboo",
+   "thatch_wheat"
+  ],
+  "text": "Thatch roofing blocks made from wheat or bamboo, in full, stair, slab, edge and plate shapes."
+ },
+ {
+  "items": [
+   "wattle_and_daub",
+   "white_wattle_and_daub",
+   "yellow_wattle_and_daub"
+  ],
+  "text": "Wattle and daub: a medieval wall material of woven wood and plaster, in white, yellow and plain variants with matching stair, slab, edge and plate shapes."
+ },
+ {
+  "items": [
+   "puuc_cobbled_limestone",
+   "rammed_dirt",
+   "sandstone_bricks",
+   "sandstone_bricks_turquoise_pattern",
+   "slate_bricks",
+   "stepping_stones",
+   "stone_bricks_masonry",
+   "waxed_oak_framed_rammed_dirt",
+   "waxed_oak_framed_rammed_dirt_pillar"
+  ],
+  "text": "Stone, sandstone and slate building blocks and shapes in a variety of styles. Craft from the base material, ideally with a stonecutter."
+ }
+]

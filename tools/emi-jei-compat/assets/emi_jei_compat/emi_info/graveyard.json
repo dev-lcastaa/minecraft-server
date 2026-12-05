@@ -1,0 +1,491 @@
+[
+ {
+  "items": [
+   "graveyard:oak_coffin",
+   "graveyard:spruce_coffin",
+   "graveyard:birch_coffin",
+   "graveyard:jungle_coffin",
+   "graveyard:acacia_coffin",
+   "graveyard:dark_oak_coffin",
+   "graveyard:mangrove_coffin",
+   "graveyard:cherry_coffin",
+   "graveyard:bamboo_coffin",
+   "graveyard:crimson_coffin",
+   "graveyard:warped_coffin"
+  ],
+  "text": "A wooden coffin in many wood types. A two-block chest-like container; found in graveyards, often with loot inside."
+ },
+ {
+  "items": [
+   "graveyard:oak_coffin_base",
+   "graveyard:spruce_coffin_base",
+   "graveyard:birch_coffin_base",
+   "graveyard:jungle_coffin_base",
+   "graveyard:acacia_coffin_base",
+   "graveyard:dark_oak_coffin_base",
+   "graveyard:mangrove_coffin_base",
+   "graveyard:cherry_coffin_base",
+   "graveyard:bamboo_coffin_base",
+   "graveyard:crimson_coffin_base",
+   "graveyard:warped_coffin_base"
+  ],
+  "text": "The bottom half of a coffin in each wood type. Mostly a world-generation and decoration piece; place it to build custom tombs."
+ },
+ {
+  "items": [
+   "graveyard:oak_coffin_lid",
+   "graveyard:spruce_coffin_lid",
+   "graveyard:birch_coffin_lid",
+   "graveyard:jungle_coffin_lid",
+   "graveyard:acacia_coffin_lid",
+   "graveyard:dark_oak_coffin_lid",
+   "graveyard:mangrove_coffin_lid",
+   "graveyard:cherry_coffin_lid",
+   "graveyard:bamboo_coffin_lid",
+   "graveyard:crimson_coffin_lid",
+   "graveyard:warped_coffin_lid"
+  ],
+  "text": "The lid half of a coffin in each wood type. Place it on a coffin base for decoration or to build custom tombs."
+ },
+ {
+  "items": [
+   "graveyard:sarcophagus"
+  ],
+  "text": "A stone sarcophagus that works as a chest-like container. Found in graveyard crypts and usually holds loot."
+ },
+ {
+  "items": [
+   "graveyard:sarcophagus_base"
+  ],
+  "text": "The bottom half of a sarcophagus. A decorative building piece for tombs and crypts."
+ },
+ {
+  "items": [
+   "graveyard:sarcophagus_lid"
+  ],
+  "text": "The lid half of a sarcophagus. Place it on a sarcophagus base for decoration."
+ },
+ {
+  "items": [
+   "graveyard:acolyte_spawn_egg",
+   "graveyard:ghoul_spawn_egg",
+   "graveyard:lich_spawn_egg",
+   "graveyard:nameless_hanged_spawn_egg",
+   "graveyard:nightmare_spawn_egg",
+   "graveyard:reaper_spawn_egg",
+   "graveyard:revenant_spawn_egg",
+   "graveyard:skeleton_creeper_spawn_egg",
+   "graveyard:tormented_villager_spawn_egg",
+   "graveyard:wraith_spawn_egg",
+   "graveyard:corrupted_evoker_spawn_egg",
+   "graveyard:corrupted_pillager_spawn_egg",
+   "graveyard:corrupted_vindicator_spawn_egg"
+  ],
+  "text": "Spawn eggs for the hostile undead and corrupted mobs of The Graveyard. Use on a block to spawn the matching creature."
+ },
+ {
+  "items": [
+   "graveyard:crow_spawn_egg",
+   "graveyard:raven_spawn_egg",
+   "graveyard:magpie_spawn_egg"
+  ],
+  "text": "Spawn eggs for the crow, raven and magpie, ambient birds that live around graveyards. Use on a block to spawn one."
+ },
+ {
+  "items": [
+   "graveyard:altar"
+  ],
+  "text": "A ritual altar found in graveyard dungeons. It needs all three bone staff fragments to be used."
+ },
+ {
+  "items": [
+   "graveyard:altar_center",
+   "graveyard:altar_corner",
+   "graveyard:altar_side"
+  ],
+  "text": "Corrupted Deepslate pieces that form the floor of graveyard altars. Decorative blocks for dark ritual spaces."
+ },
+ {
+  "items": [
+   "graveyard:corruption"
+  ],
+  "text": "A creeping corrupted block that spreads in graveyard altars and the Corrupted Champion's arena. Purely a hostile-looking decoration block."
+ },
+ {
+  "items": [
+   "graveyard:backstabbed_full_skeleton",
+   "graveyard:backstabbed_full_wither_skeleton",
+   "graveyard:hanged_full_skeleton",
+   "graveyard:hanged_full_wither_skeleton",
+   "graveyard:hanged_skeleton",
+   "graveyard:hanged_wither_skeleton",
+   "graveyard:laterally_lying_skeleton",
+   "graveyard:laterally_lying_wither_skeleton",
+   "graveyard:leaning_skeleton",
+   "graveyard:leaning_wither_skeleton",
+   "graveyard:lying_full_skeleton",
+   "graveyard:lying_full_wither_skeleton",
+   "graveyard:lying_skeleton",
+   "graveyard:lying_wither_skeleton",
+   "graveyard:seated_full_skeleton",
+   "graveyard:seated_full_wither_skeleton",
+   "graveyard:shot_full_skeleton",
+   "graveyard:shot_full_wither_skeleton",
+   "graveyard:sideways_full_skeleton",
+   "graveyard:sideways_full_wither_skeleton",
+   "graveyard:sword_in_skeleton",
+   "graveyard:sword_in_wither_skeleton",
+   "graveyard:creeper_skeleton"
+  ],
+  "text": "Decorative skeleton corpse blocks (normal and wither versions) posed hanging, seated, impaled, lying or leaning. Found in graveyards and dungeons; place them for spooky scenes."
+ },
+ {
+  "items": [
+   "graveyard:bone_remains",
+   "graveyard:wither_bone_remains",
+   "graveyard:small_skeleton_remains",
+   "graveyard:small_wither_skeleton_remains",
+   "graveyard:skeleton_hand",
+   "graveyard:wither_skeleton_hand",
+   "graveyard:skeleton_skull_with_axe",
+   "graveyard:wither_skeleton_skull_with_axe",
+   "graveyard:skull_on_pike",
+   "graveyard:wither_skull_on_pike",
+   "graveyard:skull_pile",
+   "graveyard:wither_skull_pile",
+   "graveyard:skull_with_rib_cage",
+   "graveyard:wither_skull_with_rib_cage",
+   "graveyard:torso_pile",
+   "graveyard:wither_torso_pile"
+  ],
+  "text": "Decorative bone, skull and torso piles in normal and wither versions. Found around graveyards; place them to dress up crypts and battlefields."
+ },
+ {
+  "items": [
+   "graveyard:black_bone_staff",
+   "graveyard:cyan_bone_staff",
+   "graveyard:purple_bone_staff",
+   "graveyard:red_bone_staff",
+   "graveyard:white_bone_staff"
+  ],
+  "text": "A ghouling staff in one of five colours. Craft from the three bone staff fragments plus a dye; used to call, store and command a tamed Ghouling."
+ },
+ {
+  "items": [
+   "graveyard:lower_bone_staff",
+   "graveyard:middle_bone_staff",
+   "graveyard:upper_bone_staff"
+  ],
+  "text": "One of three ominous bone staff fragments. Gathered in the graveyard altar structure; combine all three with a dye to craft a bone staff."
+ },
+ {
+  "items": [
+   "graveyard:bone_dagger"
+  ],
+  "text": "A sharp dagger carved from bone. A light melee weapon found as graveyard loot."
+ },
+ {
+  "items": [
+   "graveyard:black_terracotta_urn",
+   "graveyard:blue_terracotta_urn",
+   "graveyard:brown_terracotta_urn",
+   "graveyard:cyan_terracotta_urn",
+   "graveyard:gray_terracotta_urn",
+   "graveyard:green_terracotta_urn",
+   "graveyard:light_blue_terracotta_urn",
+   "graveyard:light_gray_terracotta_urn",
+   "graveyard:lime_terracotta_urn",
+   "graveyard:magenta_terracotta_urn",
+   "graveyard:orange_terracotta_urn",
+   "graveyard:pink_terracotta_urn",
+   "graveyard:purple_terracotta_urn",
+   "graveyard:red_terracotta_urn",
+   "graveyard:white_terracotta_urn",
+   "graveyard:yellow_terracotta_urn",
+   "graveyard:terracotta_urn"
+  ],
+  "text": "Large terracotta urns in every colour. Decorative pots that can hold items; found in graveyards and crypts."
+ },
+ {
+  "items": [
+   "graveyard:black_urn",
+   "graveyard:blue_urn",
+   "graveyard:brown_urn",
+   "graveyard:cyan_urn",
+   "graveyard:gray_urn",
+   "graveyard:green_urn",
+   "graveyard:light_blue_urn",
+   "graveyard:light_gray_urn",
+   "graveyard:lime_urn",
+   "graveyard:magenta_urn",
+   "graveyard:orange_urn",
+   "graveyard:pink_urn",
+   "graveyard:purple_urn",
+   "graveyard:red_urn",
+   "graveyard:white_urn",
+   "graveyard:yellow_urn"
+  ],
+  "text": "Large glazed urns in every dye colour. Decorative pots that can hold items; craft them from glazed terracotta."
+ },
+ {
+  "items": [
+   "graveyard:small_black_urn",
+   "graveyard:small_blue_urn",
+   "graveyard:small_brown_urn",
+   "graveyard:small_cyan_urn",
+   "graveyard:small_gray_urn",
+   "graveyard:small_green_urn",
+   "graveyard:small_light_blue_urn",
+   "graveyard:small_light_gray_urn",
+   "graveyard:small_lime_urn",
+   "graveyard:small_magenta_urn",
+   "graveyard:small_orange_urn",
+   "graveyard:small_pink_urn",
+   "graveyard:small_purple_urn",
+   "graveyard:small_red_urn",
+   "graveyard:small_white_urn",
+   "graveyard:small_yellow_urn"
+  ],
+  "text": "Small decorative urns in every dye colour. Can hold items and make nice shelf or table decoration."
+ },
+ {
+  "items": [
+   "graveyard:vase_block"
+  ],
+  "text": "A decorative ceramic vase block. Place it for ambient decoration."
+ },
+ {
+  "items": [
+   "graveyard:blackstone_gravestone",
+   "graveyard:bricks_gravestone",
+   "graveyard:cobblestone_gravestone",
+   "graveyard:cracked_blackstone_gravestone",
+   "graveyard:deepslate_gravestone",
+   "graveyard:gilded_blackstone_gravestone",
+   "graveyard:gravestone",
+   "graveyard:mossy_cobblestone_gravestone",
+   "graveyard:mossy_stone_bricks_gravestone",
+   "graveyard:quartz_bricks_gravestone",
+   "graveyard:red_sandstone_gravestone",
+   "graveyard:sandstone_gravestone",
+   "graveyard:stone_bricks_gravestone"
+  ],
+  "text": "Gravestones in many stone types, crafted from stone-like blocks. Found throughout graveyards; purely decorative."
+ },
+ {
+  "items": [
+   "graveyard:candle_holder"
+  ],
+  "text": "A candle holder for gothic lighting. Place it and add candles."
+ },
+ {
+  "items": [
+   "graveyard:charred_door"
+  ],
+  "text": "A door made of charred planks, the burnt wood used in graveyard builds."
+ },
+ {
+  "items": [
+   "graveyard:charred_fence"
+  ],
+  "text": "A fence made of charred planks."
+ },
+ {
+  "items": [
+   "graveyard:charred_fence_gate"
+  ],
+  "text": "A fence gate made of charred planks."
+ },
+ {
+  "items": [
+   "graveyard:charred_log",
+   "graveyard:charred_wood",
+   "graveyard:stripped_charred_log",
+   "graveyard:stripped_charred_wood"
+  ],
+  "text": "Charred logs and wood (plain and stripped), the burnt tree trunks found in graveyards. Craft into charred planks."
+ },
+ {
+  "items": [
+   "graveyard:charred_planks"
+  ],
+  "text": "Planks made from charred logs, the burnt wood used in graveyard builds."
+ },
+ {
+  "items": [
+   "graveyard:charred_slab"
+  ],
+  "text": "A slab made of charred planks."
+ },
+ {
+  "items": [
+   "graveyard:charred_stairs"
+  ],
+  "text": "Stairs made of charred planks."
+ },
+ {
+  "items": [
+   "graveyard:charred_trapdoor"
+  ],
+  "text": "A trapdoor made of charred planks."
+ },
+ {
+  "items": [
+   "graveyard:scorched_door"
+  ],
+  "text": "A door made of scorched planks, a darker burnt wood used in graveyard builds."
+ },
+ {
+  "items": [
+   "graveyard:scorched_fence"
+  ],
+  "text": "A fence made of scorched planks."
+ },
+ {
+  "items": [
+   "graveyard:scorched_fence_gate"
+  ],
+  "text": "A fence gate made of scorched planks."
+ },
+ {
+  "items": [
+   "graveyard:scorched_log",
+   "graveyard:scorched_wood",
+   "graveyard:stripped_scorched_log",
+   "graveyard:stripped_scorched_wood"
+  ],
+  "text": "Scorched logs and wood (plain and stripped), the burnt tree trunks found in graveyards. Craft into scorched planks."
+ },
+ {
+  "items": [
+   "graveyard:scorched_planks"
+  ],
+  "text": "Planks made from scorched logs, a burnt wood used in graveyard builds."
+ },
+ {
+  "items": [
+   "graveyard:scorched_slab"
+  ],
+  "text": "A slab made of scorched planks."
+ },
+ {
+  "items": [
+   "graveyard:scorched_stairs"
+  ],
+  "text": "Stairs made of scorched planks."
+ },
+ {
+  "items": [
+   "graveyard:scorched_trapdoor"
+  ],
+  "text": "A trapdoor made of scorched planks."
+ },
+ {
+  "items": [
+   "graveyard:dark_iron_bars"
+  ],
+  "text": "Bars made of dark iron. Used like iron bars for windows and cages in gothic builds."
+ },
+ {
+  "items": [
+   "graveyard:dark_iron_block"
+  ],
+  "text": "A storage block crafted from nine dark iron ingots, also used as a dark building block."
+ },
+ {
+  "items": [
+   "graveyard:dark_iron_door"
+  ],
+  "text": "A door crafted from dark iron ingots. Needs a redstone signal or to be opened by hand like other doors."
+ },
+ {
+  "items": [
+   "graveyard:dark_iron_ingot"
+  ],
+  "text": "A dark iron ingot used to craft dark iron blocks, bars, doors and trapdoors."
+ },
+ {
+  "items": [
+   "graveyard:dark_iron_trapdoor"
+  ],
+  "text": "A trapdoor crafted from dark iron ingots."
+ },
+ {
+  "items": [
+   "graveyard:diary_page"
+  ],
+  "text": "A diary page item with lore about the graveyard. Found as loot in graveyard structures."
+ },
+ {
+  "items": [
+   "graveyard:fire_brazier"
+  ],
+  "text": "A brazier that burns a normal fire, giving light and a gothic look."
+ },
+ {
+  "items": [
+   "graveyard:soul_fire_brazier"
+  ],
+  "text": "A brazier that burns blue soul fire. Place it for eerie lighting in crypts."
+ },
+ {
+  "items": [
+   "graveyard:incarnated_evil_music_disc"
+  ],
+  "text": "A music disc with the track Incarnated Evil by Rotch Gwylt. Play it in a jukebox."
+ },
+ {
+  "items": [
+   "graveyard:ossuary"
+  ],
+  "text": "A carving station. Use it to turn bone blocks into skeleton decorations such as hanged, seated or impaled skeletons and skull piles."
+ },
+ {
+  "items": [
+   "graveyard:pedestal"
+  ],
+  "text": "A small pillar block used as a pedestal in graveyard builds."
+ },
+ {
+  "items": [
+   "graveyard:smoldering_debris"
+  ],
+  "text": "Smoldering debris left by burnt ruins. Decorative block found in graveyards and burnt areas."
+ },
+ {
+  "items": [
+   "graveyard:tg_andesite",
+   "graveyard:tg_coarse_dirt",
+   "graveyard:tg_deepslate",
+   "graveyard:tg_diorite",
+   "graveyard:tg_dirt",
+   "graveyard:tg_granite",
+   "graveyard:tg_grass_block",
+   "graveyard:tg_moss_block",
+   "graveyard:tg_podzol",
+   "graveyard:tg_rooted_dirt",
+   "graveyard:tg_stone",
+   "graveyard:tg_tuff"
+  ],
+  "text": "Terrain-matching variants of vanilla blocks used by the mod's world generation (graveyard terrain). They look like their vanilla versions and are used as plain building blocks."
+ },
+ {
+  "items": [
+   "graveyard:vial_of_blood"
+  ],
+  "text": "A vial of blood used as decoration. Place it on a surface."
+ },
+ {
+  "items": [
+   "graveyard:vial_of_blood_01",
+   "graveyard:vial_of_blood_02",
+   "graveyard:vial_of_blood_03",
+   "graveyard:vial_of_blood_04",
+   "graveyard:vial_of_blood_05",
+   "graveyard:vial_of_blood_06",
+   "graveyard:vial_of_blood_07",
+   "graveyard:vial_of_blood_08"
+  ],
+  "text": "Decorative blood vial blocks in different arrangements. Place them on tables and shelves for a macabre look."
+ }
+]

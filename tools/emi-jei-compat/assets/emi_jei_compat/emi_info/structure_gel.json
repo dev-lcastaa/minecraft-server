@@ -1,0 +1,40 @@
+[
+ {
+  "items": [
+   "structure_gel:blue_gel",
+   "structure_gel:cyan_gel",
+   "structure_gel:green_gel",
+   "structure_gel:orange_gel",
+   "structure_gel:red_gel",
+   "structure_gel:yellow_gel"
+  ],
+  "text": "Structure Gel blocks that mark where structure pieces connect or generate in structures. They have no use in normal survival play."
+ },
+ {
+  "items": [
+   "structure_gel:building_tool",
+   "structure_gel:building_tool_clone",
+   "structure_gel:building_tool_extend",
+   "structure_gel:building_tool_fill",
+   "structure_gel:building_tool_flood",
+   "structure_gel:building_tool_line",
+   "structure_gel:building_tool_move",
+   "structure_gel:building_tool_none",
+   "structure_gel:building_tool_replace",
+   "structure_gel:building_tool_shape"
+  ],
+  "text": "The Building Tool and its mode variants, a creative tool for fast building. Use it to select regions and clone, extend, fill, flood, line, move, replace or shape blocks."
+ },
+ {
+  "items": [
+   "structure_gel:data_handler"
+  ],
+  "text": "A structure-authoring block that runs data markers inside structures, such as spawning mobs or placing loot. Operator-only."
+ },
+ {
+  "items": [
+   "structure_gel:dynamic_spawner"
+  ],
+  "text": "A spawner block that can be configured to spawn custom mobs, mainly for structure builders. Operator-only."
+ }
+]

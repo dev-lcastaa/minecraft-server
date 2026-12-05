@@ -1,0 +1,361 @@
+[
+ {
+  "items": [
+   "the_bumblezone:ancient_wax_bricks",
+   "the_bumblezone:ancient_wax_bricks_slab",
+   "the_bumblezone:ancient_wax_bricks_stairs",
+   "the_bumblezone:ancient_wax_compound_eyes",
+   "the_bumblezone:ancient_wax_compound_eyes_slab",
+   "the_bumblezone:ancient_wax_compound_eyes_stairs",
+   "the_bumblezone:ancient_wax_diamond",
+   "the_bumblezone:ancient_wax_diamond_slab",
+   "the_bumblezone:ancient_wax_diamond_stairs"
+  ],
+  "text": "Ancient wax building blocks in brick, compound-eye and diamond patterns, with matching slabs and stairs. Found in Bumblezone structures like the Cell Maze."
+ },
+ {
+  "items": [
+   "the_bumblezone:carvable_wax",
+   "the_bumblezone:carvable_wax_bricks",
+   "the_bumblezone:carvable_wax_chains",
+   "the_bumblezone:carvable_wax_chiseled",
+   "the_bumblezone:carvable_wax_diamond",
+   "the_bumblezone:carvable_wax_flower",
+   "the_bumblezone:carvable_wax_grate",
+   "the_bumblezone:carvable_wax_music",
+   "the_bumblezone:carvable_wax_wavy"
+  ],
+  "text": "Smooth wax blocks that can be carved into decorative patterns. Use a stonecutter or carve them with a tool to switch between the pattern variants."
+ },
+ {
+  "items": [
+   "the_bumblezone:luminescent_wax_channel",
+   "the_bumblezone:luminescent_wax_channel_blue",
+   "the_bumblezone:luminescent_wax_channel_green",
+   "the_bumblezone:luminescent_wax_channel_purple",
+   "the_bumblezone:luminescent_wax_channel_red",
+   "the_bumblezone:luminescent_wax_channel_white",
+   "the_bumblezone:luminescent_wax_channel_yellow",
+   "the_bumblezone:luminescent_wax_corner",
+   "the_bumblezone:luminescent_wax_corner_blue",
+   "the_bumblezone:luminescent_wax_corner_green",
+   "the_bumblezone:luminescent_wax_corner_purple",
+   "the_bumblezone:luminescent_wax_corner_red",
+   "the_bumblezone:luminescent_wax_corner_white",
+   "the_bumblezone:luminescent_wax_corner_yellow",
+   "the_bumblezone:luminescent_wax_node",
+   "the_bumblezone:luminescent_wax_node_blue",
+   "the_bumblezone:luminescent_wax_node_green",
+   "the_bumblezone:luminescent_wax_node_purple",
+   "the_bumblezone:luminescent_wax_node_red",
+   "the_bumblezone:luminescent_wax_node_white",
+   "the_bumblezone:luminescent_wax_node_yellow"
+  ],
+  "text": "Glowing wax pieces (channels, corners and nodes) in several colours that connect together to form light lines. Used for decorative lighting and circuits in builds."
+ },
+ {
+  "items": [
+   "the_bumblezone:banner_pattern_arrows",
+   "the_bumblezone:banner_pattern_bee",
+   "the_bumblezone:banner_pattern_eyes",
+   "the_bumblezone:banner_pattern_honeycombs",
+   "the_bumblezone:banner_pattern_peace",
+   "the_bumblezone:banner_pattern_pluses",
+   "the_bumblezone:banner_pattern_sun",
+   "the_bumblezone:banner_pattern_swords"
+  ],
+  "text": "Banner patterns from the Bumblezone. Use them in a loom with a banner and dye to add the pattern. Found in Bumblezone structures."
+ },
+ {
+  "items": [
+   "the_bumblezone:bee_bread"
+  ],
+  "text": "A food made from bee-related ingredients, found and crafted in the Bumblezone. Eat it for nourishment and positive effects."
+ },
+ {
+  "items": [
+   "the_bumblezone:bee_cannon"
+  ],
+  "text": "A cannon that fires bees at targets. Load it with bees and use it to launch them."
+ },
+ {
+  "items": [
+   "the_bumblezone:bee_queen_spawn_egg",
+   "the_bumblezone:beehemoth_spawn_egg",
+   "the_bumblezone:honey_slime_spawn_egg",
+   "the_bumblezone:rootmin_spawn_egg",
+   "the_bumblezone:sentry_watcher_spawn_egg",
+   "the_bumblezone:variant_bee_spawn_egg"
+  ],
+  "text": "Spawn eggs for Bumblezone mobs. Use on a block to spawn the matching creature."
+ },
+ {
+  "items": [
+   "the_bumblezone:bee_soup"
+  ],
+  "text": "A hearty soup made from bee ingredients. Eat it to restore hunger."
+ },
+ {
+  "items": [
+   "the_bumblezone:bee_stinger"
+  ],
+  "text": "A sharp stinger dropped by bees. Used as a crafting material, for example for stinger spears."
+ },
+ {
+  "items": [
+   "the_bumblezone:stinger_spear",
+   "the_bumblezone:stinger_spear_throwing"
+  ],
+  "text": "A spear made with bee stingers that can be thrown. Hits poison enemies. The throwing entry is the in-flight form."
+ },
+ {
+  "items": [
+   "the_bumblezone:beehive_beeswax"
+  ],
+  "text": "Beeswax collected from beehives. Used as a crafting material in Bumblezone recipes."
+ },
+ {
+  "items": [
+   "the_bumblezone:bumble_bee_chestplate_1",
+   "the_bumblezone:bumble_bee_chestplate_2",
+   "the_bumblezone:bumble_bee_chestplate_trans_1",
+   "the_bumblezone:bumble_bee_chestplate_trans_2"
+  ],
+  "text": "Bumble bee chestplate armour variants, including a trans colour version. Wearing bee armour pieces gives bonuses in the Bumblezone and with bees."
+ },
+ {
+  "items": [
+   "the_bumblezone:honey_bee_leggings_1",
+   "the_bumblezone:honey_bee_leggings_2"
+  ],
+  "text": "Honey bee leggings armour. Wearing bee armour pieces gives bonuses in the Bumblezone and with bees."
+ },
+ {
+  "items": [
+   "the_bumblezone:carpenter_bee_boots_1",
+   "the_bumblezone:carpenter_bee_boots_2"
+  ],
+  "text": "Carpenter bee boots armour. Wearing bee armour pieces gives bonuses in the Bumblezone and with bees."
+ },
+ {
+  "items": [
+   "the_bumblezone:stingless_bee_helmet_1",
+   "the_bumblezone:stingless_bee_helmet_2"
+  ],
+  "text": "Stingless bee helmet armour. Wearing bee armour pieces gives bonuses in the Bumblezone and with bees."
+ },
+ {
+  "items": [
+   "the_bumblezone:buzzing_briefcase"
+  ],
+  "text": "A briefcase that can hold bees. Right-click to release or store them."
+ },
+ {
+  "items": [
+   "the_bumblezone:crystal_cannon"
+  ],
+  "text": "A cannon that fires honey crystal shards or similar ammo at targets. Load it and use it as a ranged weapon."
+ },
+ {
+  "items": [
+   "the_bumblezone:crystalline_flower"
+  ],
+  "text": "A crystalline flower that can be used to unlock enchantments by consuming experience. Place it and right-click to use."
+ },
+ {
+  "items": [
+   "the_bumblezone:dirt_pellet"
+  ],
+  "text": "A small pellet of dirt used as ammo. Throw or fire it with a Bee Cannon-style launcher."
+ },
+ {
+  "items": [
+   "the_bumblezone:empty_honeycomb_brood_block",
+   "the_bumblezone:honeycomb_brood_block",
+   "the_bumblezone:honeycomb_brood_block_creative_tab_icon"
+  ],
+  "text": "Honeycomb brood blocks hold bee larva. Larva grow when fed honey or sugar-based items and eventually hatch into bees."
+ },
+ {
+  "items": [
+   "the_bumblezone:porous_honeycomb_block",
+   "the_bumblezone:filled_porous_honeycomb_block"
+  ],
+  "text": "A honeycomb block with holes that can be filled with honey. Right-click with a honey bottle to fill it."
+ },
+ {
+  "items": [
+   "the_bumblezone:essence_calming",
+   "the_bumblezone:essence_continuity",
+   "the_bumblezone:essence_knowing",
+   "the_bumblezone:essence_life",
+   "the_bumblezone:essence_of_the_bees",
+   "the_bumblezone:essence_radiance",
+   "the_bumblezone:essence_raging"
+  ],
+  "text": "Essences are rewards obtained from Bumblezone boss and structure rituals. Hold them to receive special effects, calm, knowing, life, radiance or rage."
+ },
+ {
+  "items": [
+   "the_bumblezone:flower_headwear"
+  ],
+  "text": "A decorative flower crown worn on the head. Bees treat it as a flower."
+ },
+ {
+  "items": [
+   "the_bumblezone:glistering_honey_crystal",
+   "the_bumblezone:honey_crystal",
+   "the_bumblezone:honey_crystal_shards"
+  ],
+  "text": "Crystalline honey found in the Bumblezone. Honey crystals can be used to craft items; shards are broken from them."
+ },
+ {
+  "items": [
+   "the_bumblezone:honey_crystal_shield",
+   "the_bumblezone:honey_crystal_shield_blocking"
+  ],
+  "text": "A shield made from honey crystal. Hold right-click to block attacks."
+ },
+ {
+  "items": [
+   "the_bumblezone:heavy_air",
+   "the_bumblezone:windy_air"
+  ],
+  "text": "Invisible air blocks used in the Bumblezone to change movement. Heavy air slows entities down while windy air pushes them. Not obtainable in survival."
+ },
+ {
+  "items": [
+   "the_bumblezone:honey_bucket"
+  ],
+  "text": "A bucket of honey. Place it to create honey fluid."
+ },
+ {
+  "items": [
+   "the_bumblezone:honey_cocoon"
+  ],
+  "text": "A sticky cocoon block of honey that traps and holds things. Found in the Bumblezone."
+ },
+ {
+  "items": [
+   "the_bumblezone:honey_compass"
+  ],
+  "text": "A compass that points to Bumblezone structures. Use it to locate honey-related structures."
+ },
+ {
+  "items": [
+   "the_bumblezone:honey_web",
+   "the_bumblezone:redstone_honey_web"
+  ],
+  "text": "Sticky honey webbing that slows entities. The redstone version emits a signal when something touches it."
+ },
+ {
+  "items": [
+   "the_bumblezone:sticky_honey_redstone",
+   "the_bumblezone:sticky_honey_residue"
+  ],
+  "text": "Sticky honey blocks that stick to surfaces. The redstone version emits a redstone signal."
+ },
+ {
+  "items": [
+   "the_bumblezone:music_disc_a_last_first_last",
+   "the_bumblezone:music_disc_bee_laxing_with_the_hom_bees",
+   "the_bumblezone:music_disc_bee_ware_of_the_temple",
+   "the_bumblezone:music_disc_beenna_box",
+   "the_bumblezone:music_disc_drowning_in_despair",
+   "the_bumblezone:music_disc_hive_speed_beepop",
+   "the_bumblezone:music_disc_honey_bee_rat_faced_boy",
+   "the_bumblezone:music_disc_knowing_renren",
+   "the_bumblezone:music_disc_la_bee_da_loca",
+   "the_bumblezone:music_disc_life_renren",
+   "the_bumblezone:music_disc_perzzona_hive",
+   "the_bumblezone:music_disc_radiance_renren",
+   "the_bumblezone:music_disc_rivers_of_honey_moserao",
+   "the_bumblezone:music_disc_string_like_a_bee"
+  ],
+  "text": "Bumblezone music discs. Play them in a jukebox. Found in Bumblezone structures."
+ },
+ {
+  "items": [
+   "the_bumblezone:pile_of_pollen",
+   "the_bumblezone:pile_of_pollen_suspicious"
+  ],
+  "text": "Piles of pollen found in the Bumblezone. Suspicious pollen can hide items that are revealed with a brush."
+ },
+ {
+  "items": [
+   "the_bumblezone:pollen_puff"
+  ],
+  "text": "A puff of pollen. Throw it to make a pollen cloud that can affect bees and mobs."
+ },
+ {
+  "items": [
+   "the_bumblezone:potion_candle"
+  ],
+  "text": "A candle that releases potion effects when lit. Made using potions and wax."
+ },
+ {
+  "items": [
+   "the_bumblezone:royal_jelly_block",
+   "the_bumblezone:royal_jelly_bottle",
+   "the_bumblezone:royal_jelly_bucket"
+  ],
+  "text": "Royal jelly is a very sticky, nutritious substance. Drink from bottles or place the block and bucket for sticky surfaces; it can feed bee larva."
+ },
+ {
+  "items": [
+   "the_bumblezone:string_curtain_black",
+   "the_bumblezone:string_curtain_blue",
+   "the_bumblezone:string_curtain_brown",
+   "the_bumblezone:string_curtain_cyan",
+   "the_bumblezone:string_curtain_gray",
+   "the_bumblezone:string_curtain_green",
+   "the_bumblezone:string_curtain_light_blue",
+   "the_bumblezone:string_curtain_light_gray",
+   "the_bumblezone:string_curtain_lime",
+   "the_bumblezone:string_curtain_magenta",
+   "the_bumblezone:string_curtain_orange",
+   "the_bumblezone:string_curtain_pink",
+   "the_bumblezone:string_curtain_purple",
+   "the_bumblezone:string_curtain_red",
+   "the_bumblezone:string_curtain_white",
+   "the_bumblezone:string_curtain_yellow"
+  ],
+  "text": "Decorative string curtains in all dye colours. Craft from string and dye; entities can pass through them."
+ },
+ {
+  "items": [
+   "the_bumblezone:sugar_infused_cobblestone",
+   "the_bumblezone:sugar_infused_stone"
+  ],
+  "text": "Stone-like blocks infused with sugar, found in the Bumblezone and used for building."
+ },
+ {
+  "items": [
+   "the_bumblezone:sugar_water_bottle",
+   "the_bumblezone:sugar_water_bucket"
+  ],
+  "text": "Sugar water, a sweet liquid used in the Bumblezone. Drink or place it."
+ },
+ {
+  "items": [
+   "the_bumblezone:super_candle",
+   "the_bumblezone:super_candle_black",
+   "the_bumblezone:super_candle_blue",
+   "the_bumblezone:super_candle_brown",
+   "the_bumblezone:super_candle_cyan",
+   "the_bumblezone:super_candle_gray",
+   "the_bumblezone:super_candle_green",
+   "the_bumblezone:super_candle_light_blue",
+   "the_bumblezone:super_candle_light_gray",
+   "the_bumblezone:super_candle_lime",
+   "the_bumblezone:super_candle_magenta",
+   "the_bumblezone:super_candle_orange",
+   "the_bumblezone:super_candle_pink",
+   "the_bumblezone:super_candle_purple",
+   "the_bumblezone:super_candle_red",
+   "the_bumblezone:super_candle_white",
+   "the_bumblezone:super_candle_yellow"
+  ],
+  "text": "Large long-burning candles that can be stacked and are available in all dye colours. Light them with flint and steel for ambience and light."
+ }
+]

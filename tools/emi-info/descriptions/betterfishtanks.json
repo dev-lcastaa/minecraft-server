@@ -1,0 +1,229 @@
+[
+ {
+  "items": [
+   "aquarist_table"
+  ],
+  "text": "Crafting station for fish tank gear. Right-click to open it."
+ },
+ {
+  "items": [
+   "common_fish_egg",
+   "epic_fish_egg",
+   "exotic_fish_egg",
+   "legendary_fish_egg",
+   "rare_fish_egg",
+   "uncommon_fish_egg"
+  ],
+  "text": "Fish eggs of a given rarity (common to legendary). Place them in a fish tank to hatch a fish of that rarity; higher rarities give rarer fish."
+ },
+ {
+  "items": [
+   "cooked_minishrimp",
+   "raw_minishrimp"
+  ],
+  "text": "Minishrimp is a small shrimp item. The raw form is used as fish tank food or cooked for eating."
+ },
+ {
+  "items": [
+   "driedkelp_container",
+   "flakes_container",
+   "minishrimp_container",
+   "pellets_container"
+  ],
+  "text": "A container of fish food. Use it to feed the fish in a fish tank."
+ },
+ {
+  "items": [
+   "pellet_mix"
+  ],
+  "text": "A mix of ingredients used to make fish food pellets."
+ },
+ {
+  "items": [
+   "glass_container"
+  ],
+  "text": "An empty glass container used to craft and hold fish food."
+ },
+ {
+  "items": [
+   "fish_bag_empty",
+   "fish_bag_full",
+   "fish_bag_item",
+   "random_fish_bag"
+  ],
+  "text": "Bag used to carry fish. Right-click a fish to catch it, then right-click a tank to release it. Random fish bags contain a random fish."
+ },
+ {
+  "items": [
+   "fish_tank_block"
+  ],
+  "text": "A glass fish tank that holds fish and decorations. Add fish via fish bags or eggs, and feed them with fish food."
+ },
+ {
+  "items": [
+   "guide_book"
+  ],
+  "text": "The guide book for the mod, explaining how to build and care for a fish tank."
+ },
+ {
+  "items": [
+   "shipwreck_stripped_acacia_log",
+   "shipwreck_stripped_bamboo_block",
+   "shipwreck_stripped_birch_log",
+   "shipwreck_stripped_cherry_log",
+   "shipwreck_stripped_dark_oak_log",
+   "shipwreck_stripped_jungle_log",
+   "shipwreck_stripped_mangrove_log",
+   "shipwreck_stripped_oak_log",
+   "shipwreck_stripped_spruce_log"
+  ],
+  "text": "Decorative shipwreck wood for fish tanks, in many wood types. Place inside a tank as scenery."
+ },
+ {
+  "items": [
+   "tiny_branch_acacia_log",
+   "tiny_branch_bamboo_block",
+   "tiny_branch_birch_log",
+   "tiny_branch_cherry_log",
+   "tiny_branch_dark_oak_log",
+   "tiny_branch_jungle_log",
+   "tiny_branch_mangrove_log",
+   "tiny_branch_oak_log",
+   "tiny_branch_spruce_log",
+   "tiny_branch_stripped_acacia_log",
+   "tiny_branch_stripped_bamboo_block",
+   "tiny_branch_stripped_birch_log",
+   "tiny_branch_stripped_cherry_log",
+   "tiny_branch_stripped_dark_oak_log",
+   "tiny_branch_stripped_jungle_log",
+   "tiny_branch_stripped_mangrove_log",
+   "tiny_branch_stripped_oak_log",
+   "tiny_branch_stripped_spruce_log"
+  ],
+  "text": "Tiny decorative branches for fish tank scenery, in many wood types (stripped or not)."
+ },
+ {
+  "items": [
+   "small_branch_acacia_log",
+   "small_branch_bamboo_block",
+   "small_branch_birch_log",
+   "small_branch_cherry_log",
+   "small_branch_dark_oak_log",
+   "small_branch_jungle_log",
+   "small_branch_mangrove_log",
+   "small_branch_oak_log",
+   "small_branch_spruce_log",
+   "small_branch_stripped_acacia_log",
+   "small_branch_stripped_bamboo_block",
+   "small_branch_stripped_birch_log",
+   "small_branch_stripped_cherry_log",
+   "small_branch_stripped_dark_oak_log",
+   "small_branch_stripped_jungle_log",
+   "small_branch_stripped_mangrove_log",
+   "small_branch_stripped_oak_log",
+   "small_branch_stripped_spruce_log"
+  ],
+  "text": "Small decorative branches for fish tank scenery, in many wood types (stripped or not)."
+ },
+ {
+  "items": [
+   "medium_branch_acacia_log",
+   "medium_branch_bamboo_block",
+   "medium_branch_birch_log",
+   "medium_branch_cherry_log",
+   "medium_branch_dark_oak_log",
+   "medium_branch_jungle_log",
+   "medium_branch_mangrove_log",
+   "medium_branch_oak_log",
+   "medium_branch_spruce_log",
+   "medium_branch_stripped_acacia_log",
+   "medium_branch_stripped_bamboo_block",
+   "medium_branch_stripped_birch_log",
+   "medium_branch_stripped_cherry_log",
+   "medium_branch_stripped_dark_oak_log",
+   "medium_branch_stripped_jungle_log",
+   "medium_branch_stripped_mangrove_log",
+   "medium_branch_stripped_oak_log",
+   "medium_branch_stripped_spruce_log"
+  ],
+  "text": "Medium decorative branches for fish tank scenery, in many wood types (stripped or not)."
+ },
+ {
+  "items": [
+   "tiny_stone_andesite",
+   "tiny_stone_calcite",
+   "tiny_stone_deepslate",
+   "tiny_stone_diorite",
+   "tiny_stone_dripstone_block",
+   "tiny_stone_granite",
+   "tiny_stone_stone",
+   "tiny_stone_tuff"
+  ],
+  "text": "Tiny decorative stones for fish tank scenery, in many stone types."
+ },
+ {
+  "items": [
+   "small_stone_andesite",
+   "small_stone_calcite",
+   "small_stone_deepslate",
+   "small_stone_diorite",
+   "small_stone_dripstone_block",
+   "small_stone_granite",
+   "small_stone_stone",
+   "small_stone_tuff"
+  ],
+  "text": "Small decorative stones for fish tank scenery, in many stone types."
+ },
+ {
+  "items": [
+   "structure_cave_andesite_amethyst_block",
+   "structure_cave_andesite_diamond_block",
+   "structure_cave_andesite_emerald_block",
+   "structure_cave_andesite_lapis_block",
+   "structure_cave_andesite_redstone_block",
+   "structure_cave_calcite_amethyst_block",
+   "structure_cave_calcite_diamond_block",
+   "structure_cave_calcite_emerald_block",
+   "structure_cave_calcite_lapis_block",
+   "structure_cave_calcite_redstone_block",
+   "structure_cave_deepslate_amethyst_block",
+   "structure_cave_deepslate_diamond_block",
+   "structure_cave_deepslate_emerald_block",
+   "structure_cave_deepslate_lapis_block",
+   "structure_cave_deepslate_redstone_block",
+   "structure_cave_diorite_amethyst_block",
+   "structure_cave_diorite_diamond_block",
+   "structure_cave_diorite_emerald_block",
+   "structure_cave_diorite_lapis_block",
+   "structure_cave_diorite_redstone_block",
+   "structure_cave_dripstone_block_amethyst_block",
+   "structure_cave_dripstone_block_diamond_block",
+   "structure_cave_dripstone_block_emerald_block",
+   "structure_cave_dripstone_block_lapis_block",
+   "structure_cave_dripstone_block_redstone_block",
+   "structure_cave_granite_amethyst_block",
+   "structure_cave_granite_diamond_block",
+   "structure_cave_granite_emerald_block",
+   "structure_cave_granite_lapis_block",
+   "structure_cave_granite_redstone_block",
+   "structure_cave_stone_amethyst_block",
+   "structure_cave_stone_diamond_block",
+   "structure_cave_stone_emerald_block",
+   "structure_cave_stone_lapis_block",
+   "structure_cave_stone_redstone_block",
+   "structure_cave_tuff_amethyst_block",
+   "structure_cave_tuff_diamond_block",
+   "structure_cave_tuff_emerald_block",
+   "structure_cave_tuff_lapis_block",
+   "structure_cave_tuff_redstone_block"
+  ],
+  "text": "A decorative cave structure for fish tanks, made of a base stone with an ore or crystal block. Place inside a tank as scenery."
+ },
+ {
+  "items": [
+   "tower_mossy_stone_bricks",
+   "tower_stone_bricks"
+  ],
+  "text": "A decorative stone-brick tower for fish tank scenery."
+ }
+]

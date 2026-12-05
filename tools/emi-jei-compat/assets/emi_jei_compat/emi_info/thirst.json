@@ -1,0 +1,22 @@
+[
+ {
+  "items": [
+   "thirst:clay_bowl",
+   "thirst:terracotta_bowl"
+  ],
+  "text": "A bowl that is shaped from clay and then fired into a terracotta bowl. Terracotta bowls can be filled with water."
+ },
+ {
+  "items": [
+   "thirst:terracotta_water_bowl",
+   "thirst:wooden_water_bowl"
+  ],
+  "text": "A bowl filled with water. Drink it to restore thirst."
+ },
+ {
+  "items": [
+   "thirst:sand_filter"
+  ],
+  "text": "A filter used to purify dirty water so it becomes safe to drink."
+ }
+]

@@ -1,0 +1,20 @@
+[
+{"items": ["ancient_fish_eggs", "salmon_eggs"], "text": "Fish roe used as an ingredient for sushi, rolls and noodle soup."},
+{"items": ["bowl_of_paella", "paella_plate"], "text": "A rice dish with seafood. Serve the paella plate with bowls to eat portions."},
+{"items": ["caesar_salad", "potato_salad", "sea_salad", "squid_salad"], "text": "Prepared salads, eaten as filling meals."},
+{"items": ["caviar_toast", "sea_pickle_slices", "shrimp_chips"], "text": "Small seafood snacks, quick to eat."},
+{"items": ["egg_roll", "fish_egg_roll", "sea_pickle_roll", "shrimp_roll"], "text": "Whole rolls placed as blocks. Cut them into slices with a knife."},
+{"items": ["fish_egg_roll_slice", "sea_pickle_roll_slice"], "text": "Slices of rolls, eaten as a snack."},
+{"items": ["elder_guardian_eye"], "text": "An eye from an elder guardian, used in strange recipes like Pasta With Eyeball."},
+{"items": ["fish_egg_noodle_soup", "glow_squid_stew", "shrimp_stew"], "text": "Hot seafood soups and stews, eaten from a bowl."},
+{"items": ["fishing_net"], "text": "A net tool used to catch seafood such as shrimp."},
+{"items": ["fried_shrimp", "shrimp_rice", "steamed_beef", "seafood_skewer", "takoyaki", "squid_and_pickles", "pasta_with_eyeball", "stuffed_pufferfish", "plate_of_stuffed_pufferfish", "globular_rice"], "text": "Prepared seafood and rice meals made in the kitchen. Eat them for a filling meal."},
+{"items": ["glow_squid_tentacles", "squid_tentacles"], "text": "Raw tentacles from squids. Cook or use them in recipes."},
+{"items": ["grilled_squid_tentacles"], "text": "Squid tentacles cooked until grilled, ready to eat."},
+{"items": ["nautilus_juice", "sea_grape_juice"], "text": "Bottled drinks made from sea ingredients."},
+{"items": ["sea_grape", "sea_grape_fruit", "sea_grape_plant", "wild_sea_grape"], "text": "Sea grape plants grow in water and give edible sea grapes. Plant them or harvest wild ones."},
+{"items": ["sea_grape_crate", "sea_pickle_crate"], "text": "Storage crates that compactly hold sea grapes or sea pickles."},
+{"items": ["shrimp", "shrimp_slices"], "text": "Shrimp caught with a fishing net, and sliced shrimp. Cook or use in recipes."},
+{"items": ["sponge_cake"], "text": "A whole sponge cake placed as a block. Right-click to take slices."},
+{"items": ["sponge_cake_slice"], "text": "A slice of sponge cake, eaten as a snack."}
+]

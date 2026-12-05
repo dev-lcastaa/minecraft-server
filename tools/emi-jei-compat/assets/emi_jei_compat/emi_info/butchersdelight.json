@@ -1,0 +1,181 @@
+[
+ {
+  "items": [
+   "butchersdelight:beeftenderloin",
+   "butchersdelight:ham",
+   "butchersdelight:legcow",
+   "butchersdelight:porkloin",
+   "butchersdelight:porkribs",
+   "butchersdelight:sheeploin",
+   "butchersdelight:sheeprack",
+   "butchersdelight:sheepshank"
+  ],
+  "text": "Raw cut of meat obtained by butchering a carcass with a cleaver. Cook it in a furnace, smoker or campfire before eating."
+ },
+ {
+  "items": [
+   "butchersdelight:cleaver"
+  ],
+  "text": "A heavy butcher's blade used to process hanging carcasses into meat and hides. Right-click a hooked carcass with it to carve it up."
+ },
+ {
+  "items": [
+   "butchersdelight:coockedbeeftenderloin",
+   "butchersdelight:cooked_ham",
+   "butchersdelight:cooked_leg_cow",
+   "butchersdelight:cooked_sheeploin",
+   "butchersdelight:cookedporkloin",
+   "butchersdelight:cookedporkribs",
+   "butchersdelight:cookedsheeprack",
+   "butchersdelight:cookedsheepshank"
+  ],
+  "text": "Cooked cut of meat obtained by butchering an animal and cooking the raw cut. Can be eaten as food."
+ },
+ {
+  "items": [
+   "butchersdelight:cow_hide",
+   "butchersdelight:goat_fur",
+   "butchersdelight:hoglinskin",
+   "butchersdelight:sheephide"
+  ],
+  "text": "Hide taken from a butchered carcass. Tan it on a leather tanner rack to make leather."
+ },
+ {
+  "items": [
+   "butchersdelight:dead_cow",
+   "butchersdelight:deadchiken",
+   "butchersdelight:deadgoat",
+   "butchersdelight:deadhoglin",
+   "butchersdelight:deadllama",
+   "butchersdelight:deadpig",
+   "butchersdelight:deadrabbitblack",
+   "butchersdelight:deadrabbitblackandwhite",
+   "butchersdelight:deadrabbitbrown",
+   "butchersdelight:deadrabbitgold",
+   "butchersdelight:deadrabbitsalt",
+   "butchersdelight:deadrabbitwhite",
+   "butchersdelight:deadsheep",
+   "butchersdelight:deadstrider"
+  ],
+  "text": "Carcass item of a slaughtered animal. Place it or hang it on a meat hook, then use a cleaver to butcher it into cuts of meat and hides."
+ },
+ {
+  "items": [
+   "butchersdelight:deadchickenblock",
+   "butchersdelight:deadchickenblockskinned",
+   "butchersdelight:deadcowblock",
+   "butchersdelight:deadcowblockskinned",
+   "butchersdelight:deadcowblockskinned_2",
+   "butchersdelight:deadgoatblock",
+   "butchersdelight:deadgoatskinnedblock",
+   "butchersdelight:deadhoglinblock",
+   "butchersdelight:deadllamablock",
+   "butchersdelight:deadllamaskinnedblock",
+   "butchersdelight:deadpigblock",
+   "butchersdelight:deadrabbitblock",
+   "butchersdelight:deadrabbitblock_2",
+   "butchersdelight:deadrabbitblock_3",
+   "butchersdelight:deadrabbitblock_4",
+   "butchersdelight:deadrabbitblock_5",
+   "butchersdelight:deadrabbitblockw_1",
+   "butchersdelight:deadrabiitskinnedblock",
+   "butchersdelight:deadsheepblock",
+   "butchersdelight:deadsheepblock_2",
+   "butchersdelight:deadsheepskinnedblock",
+   "butchersdelight:deadstriderblock",
+   "butchersdelight:deadstriderblockskinned"
+  ],
+  "text": "Placed carcass block of a slaughtered animal. Hang it on a meat hook and use a cleaver to butcher it into cuts of meat and hides."
+ },
+ {
+  "items": [
+   "butchersdelight:hokedhoglin",
+   "butchersdelight:hooked_goat",
+   "butchersdelight:hookedcow",
+   "butchersdelight:hookedcowprocess_1",
+   "butchersdelight:hookedcowprocess_12",
+   "butchersdelight:hookedcowprocess_2",
+   "butchersdelight:hookedcowprocess_22",
+   "butchersdelight:hookedcowprocess_3",
+   "butchersdelight:hookedcowprocess_32",
+   "butchersdelight:hookedcowskinned",
+   "butchersdelight:hookedcowskinned_2",
+   "butchersdelight:hookedgoatp_1",
+   "butchersdelight:hookedgoatp_12",
+   "butchersdelight:hookedgoatp_2",
+   "butchersdelight:hookedgoatp_22",
+   "butchersdelight:hookedgoatp_3",
+   "butchersdelight:hookedgoatp_32",
+   "butchersdelight:hookedgoatskinned",
+   "butchersdelight:hookedhoglin_1",
+   "butchersdelight:hookedhoglin_12",
+   "butchersdelight:hookedhoglinp_2",
+   "butchersdelight:hookedhoglinp_22",
+   "butchersdelight:hookedhoglinp_3",
+   "butchersdelight:hookedhoglinp_32",
+   "butchersdelight:hookedllama",
+   "butchersdelight:hookedllamap_1",
+   "butchersdelight:hookedllamap_12",
+   "butchersdelight:hookedllamap_2",
+   "butchersdelight:hookedllamap_22",
+   "butchersdelight:hookedllamap_3",
+   "butchersdelight:hookedllamap_32",
+   "butchersdelight:hookedllamaskinned",
+   "butchersdelight:hookedpig",
+   "butchersdelight:hookedpigp_1",
+   "butchersdelight:hookedpigp_12",
+   "butchersdelight:hookedpigp_2",
+   "butchersdelight:hookedpigp_22",
+   "butchersdelight:hookedpigp_3",
+   "butchersdelight:hookedpigp_32",
+   "butchersdelight:hookedsheep",
+   "butchersdelight:hookedsheepp_1",
+   "butchersdelight:hookedsheepp_12",
+   "butchersdelight:hookedsheepp_2",
+   "butchersdelight:hookedsheepp_22",
+   "butchersdelight:hookedsheepp_3",
+   "butchersdelight:hookedsheepp_32",
+   "butchersdelight:hookedsheepskinned",
+   "butchersdelight:hookedsheepskinned_2"
+  ],
+  "text": "Stage of a carcass hanging on a meat hook while it is being butchered. Use a cleaver on it to skin it and cut off meat, step by step."
+ },
+ {
+  "items": [
+   "butchersdelight:hook"
+  ],
+  "text": "Place on a block to hang a carcass from. Right-click it with a dead animal item to hang it, then work on it with a cleaver."
+ },
+ {
+  "items": [
+   "butchersdelight:rack",
+   "butchersdelight:rackcow",
+   "butchersdelight:rackgoat",
+   "butchersdelight:rackhoglin",
+   "butchersdelight:racksheep"
+  ],
+  "text": "A rack used to stretch and cure hides into leather. Place a hide on it to tan it."
+ },
+ {
+  "items": [
+   "butchersdelight:roasted_goat",
+   "butchersdelight:roastedllama",
+   "butchersdelight:roaster",
+   "butchersdelight:roaster_cow",
+   "butchersdelight:roaster_cow_roasted",
+   "butchersdelight:roaster_goat",
+   "butchersdelight:roaster_pig",
+   "butchersdelight:roaster_pig_roasted",
+   "butchersdelight:roaster_sheep",
+   "butchersdelight:roaster_sheep_roasted",
+   "butchersdelight:roasterllama"
+  ],
+  "text": "Roasting pan for cooking a whole animal. Place a carcass on it and cook it over a heat source to get roasted meat."
+ },
+ {
+  "items": [
+   "butchersdelight:skullcow"
+  ],
+  "text": "Cow skull, a decorative item obtained when butchering a cow carcass."
+ }
+]

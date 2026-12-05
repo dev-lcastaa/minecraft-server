@@ -1,0 +1,69 @@
+[
+ {
+  "items": [
+   "mutantmonsters:chemical_x",
+   "mutantmonsters:splash_chemical_x",
+   "mutantmonsters:lingering_chemical_x"
+  ],
+  "text": "Chemical X, a mutagen that turns creepers, endermen, skeletons, snow golems and zombies into mutants. Throw the splash or lingering version at the mob, or use it on a mob."
+ },
+ {
+  "items": [
+   "mutantmonsters:creeper_shard"
+  ],
+  "text": "A shard dropped by mutant creepers, used to craft the creeper minion tracker."
+ },
+ {
+  "items": [
+   "mutantmonsters:creeper_minion_tracker"
+  ],
+  "text": "Tracker that lets you command creeper minions that follow you."
+ },
+ {
+  "items": [
+   "mutantmonsters:hulk_hammer",
+   "mutantmonsters:hulk_hammer_in_hand"
+  ],
+  "text": "A heavy hammer dropped by the mutant zombie (Hulk). Hold right-click to charge, then swing to smash blocks and mobs."
+ },
+ {
+  "items": [
+   "mutantmonsters:endersoul_hand",
+   "mutantmonsters:endersoul_hand_in_hand"
+  ],
+  "text": "Hand of the mutant enderman. Right-click a block to pick it up and place it elsewhere; the in-hand entry is a model variant."
+ },
+ {
+  "items": [
+   "mutantmonsters:mutant_skeleton_skull",
+   "mutantmonsters:mutant_skeleton_rib_cage",
+   "mutantmonsters:mutant_skeleton_shoulder_pad",
+   "mutantmonsters:mutant_skeleton_pelvis",
+   "mutantmonsters:mutant_skeleton_limb",
+   "mutantmonsters:mutant_skeleton_rib",
+   "mutantmonsters:mutant_skeleton_arms"
+  ],
+  "text": "Bone parts dropped by mutant skeletons and used to craft mutant skeleton armor and tools."
+ },
+ {
+  "items": [
+   "mutantmonsters:mutant_skeleton_chestplate",
+   "mutantmonsters:mutant_skeleton_leggings",
+   "mutantmonsters:mutant_skeleton_boots"
+  ],
+  "text": "Armor crafted from mutant skeleton bone parts."
+ },
+ {
+  "items": [
+   "mutantmonsters:mutant_creeper_spawn_egg",
+   "mutantmonsters:mutant_enderman_spawn_egg",
+   "mutantmonsters:mutant_skeleton_spawn_egg",
+   "mutantmonsters:mutant_snow_golem_spawn_egg",
+   "mutantmonsters:mutant_zombie_spawn_egg",
+   "mutantmonsters:spider_pig_spawn_egg",
+   "mutantmonsters:creeper_minion_spawn_egg",
+   "mutantmonsters:template_spawn_egg"
+  ],
+  "text": "Spawn eggs for Mutant Monsters mobs. Use on the ground to spawn one."
+ }
+]
