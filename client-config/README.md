@@ -105,6 +105,12 @@ SHA-256: `230af45e645ebe36f621d0b4362afed6ad0faf940129f4363aaba8058f245576`
   This is a server-side fix.
 - Doggy Talents: the pack-overhaul JAR adds the dog inventory button to Better
   Inventory's screen (top-right, beside settings). This needs the JAR on the client.
+- Dog food: dogs eat the dog-safe Delight foods in `serverfixes:dog_food`, which
+  fill their hunger and saturation and apply good effects. Nourishment pauses
+  their hunger. This needs the JAR and `modpack-fixes` datapack on the server.
+- Inventory effects: the survival inventory shows active effects as a compact,
+  non-overlapping icon grid above the panel instead of EMI's top boxes. Hover a
+  tile for name and time left. Client only.
 - Cold Sweat drinks: juices cool you by 5 and teas, coffee, cocoa and other hot
   drinks warm you by 5 (`modpack-fixes` datapack, server only).
 - Effect descriptions: `kubejs/assets/<mod>/lang/en_us.json` adds

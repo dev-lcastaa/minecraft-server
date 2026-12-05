@@ -1,0 +1,601 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "abnormals_delight:cooked_duck_fillet",
+      "required": false
+    },
+    {
+      "id": "abnormals_delight:cooked_venison_shanks",
+      "required": false
+    },
+    {
+      "id": "abnormals_delight:duck_fillet",
+      "required": false
+    },
+    {
+      "id": "abnormals_delight:duck_noodles",
+      "required": false
+    },
+    {
+      "id": "abnormals_delight:dune_platter",
+      "required": false
+    },
+    {
+      "id": "abnormals_delight:pike_with_beetroot",
+      "required": false
+    },
+    {
+      "id": "abnormals_delight:seared_venison",
+      "required": false
+    },
+    {
+      "id": "abnormals_delight:slabdish",
+      "required": false
+    },
+    {
+      "id": "abnormals_delight:venison_shanks",
+      "required": false
+    },
+    {
+      "id": "abnormals_delight:venison_with_bamboo_shoots",
+      "required": false
+    },
+    {
+      "id": "alexsdelight:bison_burger",
+      "required": false
+    },
+    {
+      "id": "alexsdelight:bison_mince",
+      "required": false
+    },
+    {
+      "id": "alexsdelight:bison_patty",
+      "required": false
+    },
+    {
+      "id": "alexsdelight:cooked_bison",
+      "required": false
+    },
+    {
+      "id": "alexsdelight:cooked_catfish_slice",
+      "required": false
+    },
+    {
+      "id": "alexsdelight:cooked_kangaroo_shank",
+      "required": false
+    },
+    {
+      "id": "alexsdelight:cooked_loose_moose_rib",
+      "required": false
+    },
+    {
+      "id": "alexsdelight:kangaroo_pasta",
+      "required": false
+    },
+    {
+      "id": "alexsdelight:kangaroo_shank",
+      "required": false
+    },
+    {
+      "id": "alexsdelight:kangaroo_stew",
+      "required": false
+    },
+    {
+      "id": "alexsdelight:lobster_pasta",
+      "required": false
+    },
+    {
+      "id": "alexsdelight:loose_moose_rib",
+      "required": false
+    },
+    {
+      "id": "alexsdelight:raw_bison",
+      "required": false
+    },
+    {
+      "id": "alexsdelight:raw_catfish_slice",
+      "required": false
+    },
+    {
+      "id": "butchersdelightfoods:beefribs",
+      "required": false
+    },
+    {
+      "id": "butchersdelightfoods:beeftenderloin",
+      "required": false
+    },
+    {
+      "id": "butchersdelightfoods:coockedbeeftenderloin",
+      "required": false
+    },
+    {
+      "id": "butchersdelightfoods:cooked_goat_loin",
+      "required": false
+    },
+    {
+      "id": "butchersdelightfoods:cooked_goat_rack",
+      "required": false
+    },
+    {
+      "id": "butchersdelightfoods:cooked_goat_shank",
+      "required": false
+    },
+    {
+      "id": "butchersdelightfoods:cooked_ham",
+      "required": false
+    },
+    {
+      "id": "butchersdelightfoods:cooked_llama_leg",
+      "required": false
+    },
+    {
+      "id": "butchersdelightfoods:cooked_llama_loin",
+      "required": false
+    },
+    {
+      "id": "butchersdelightfoods:cooked_llama_ribs",
+      "required": false
+    },
+    {
+      "id": "butchersdelightfoods:cooked_sheeploin",
+      "required": false
+    },
+    {
+      "id": "butchersdelightfoods:cookedbeefribs",
+      "required": false
+    },
+    {
+      "id": "butchersdelightfoods:cookedporkloin",
+      "required": false
+    },
+    {
+      "id": "butchersdelightfoods:cookedporkribs",
+      "required": false
+    },
+    {
+      "id": "butchersdelightfoods:cookedsheeprack",
+      "required": false
+    },
+    {
+      "id": "butchersdelightfoods:cookedsheepshank",
+      "required": false
+    },
+    {
+      "id": "butchersdelightfoods:goat_loin",
+      "required": false
+    },
+    {
+      "id": "butchersdelightfoods:goat_shank",
+      "required": false
+    },
+    {
+      "id": "butchersdelightfoods:goatrack",
+      "required": false
+    },
+    {
+      "id": "butchersdelightfoods:ham",
+      "required": false
+    },
+    {
+      "id": "butchersdelightfoods:llama_leg",
+      "required": false
+    },
+    {
+      "id": "butchersdelightfoods:llama_loin",
+      "required": false
+    },
+    {
+      "id": "butchersdelightfoods:llamma_ribs",
+      "required": false
+    },
+    {
+      "id": "butchersdelightfoods:porkloin",
+      "required": false
+    },
+    {
+      "id": "butchersdelightfoods:porkribs",
+      "required": false
+    },
+    {
+      "id": "butchersdelightfoods:sheeploin",
+      "required": false
+    },
+    {
+      "id": "butchersdelightfoods:sheeprack",
+      "required": false
+    },
+    {
+      "id": "butchersdelightfoods:sheepshank",
+      "required": false
+    },
+    {
+      "id": "delightful:aged_roe",
+      "required": false
+    },
+    {
+      "id": "delightful:caviar",
+      "required": false
+    },
+    {
+      "id": "delightful:cooked_goat",
+      "required": false
+    },
+    {
+      "id": "delightful:cooked_venison_chops",
+      "required": false
+    },
+    {
+      "id": "delightful:crab_rangoon",
+      "required": false
+    },
+    {
+      "id": "delightful:raw_goat",
+      "required": false
+    },
+    {
+      "id": "delightful:roe_roll",
+      "required": false
+    },
+    {
+      "id": "delightful:venison_chops",
+      "required": false
+    },
+    {
+      "id": "delightful:venison_stew",
+      "required": false
+    },
+    {
+      "id": "delightful:venison_stew_cup",
+      "required": false
+    },
+    {
+      "id": "delightful:wrapped_cantaloupe",
+      "required": false
+    },
+    {
+      "id": "dungeonsdelight:cooked_sniffer_shank",
+      "required": false
+    },
+    {
+      "id": "dungeonsdelight:cooked_snifferwurst",
+      "required": false
+    },
+    {
+      "id": "dungeonsdelight:sniffer_shank",
+      "required": false
+    },
+    {
+      "id": "dungeonsdelight:snifferwurst",
+      "required": false
+    },
+    {
+      "id": "dungeonsdelight:snuffledog",
+      "required": false
+    },
+    {
+      "id": "dungeonsdelight:soaked_skewer",
+      "required": false
+    },
+    {
+      "id": "farmersdelight:bacon",
+      "required": false
+    },
+    {
+      "id": "farmersdelight:bacon_and_eggs",
+      "required": false
+    },
+    {
+      "id": "farmersdelight:bacon_sandwich",
+      "required": false
+    },
+    {
+      "id": "farmersdelight:baked_cod_stew",
+      "required": false
+    },
+    {
+      "id": "farmersdelight:beef_patty",
+      "required": false
+    },
+    {
+      "id": "farmersdelight:beef_stew",
+      "required": false
+    },
+    {
+      "id": "farmersdelight:chicken_cuts",
+      "required": false
+    },
+    {
+      "id": "farmersdelight:chicken_sandwich",
+      "required": false
+    },
+    {
+      "id": "farmersdelight:chicken_soup",
+      "required": false
+    },
+    {
+      "id": "farmersdelight:cod_roll",
+      "required": false
+    },
+    {
+      "id": "farmersdelight:cod_slice",
+      "required": false
+    },
+    {
+      "id": "farmersdelight:cooked_bacon",
+      "required": false
+    },
+    {
+      "id": "farmersdelight:cooked_chicken_cuts",
+      "required": false
+    },
+    {
+      "id": "farmersdelight:cooked_cod_slice",
+      "required": false
+    },
+    {
+      "id": "farmersdelight:cooked_mutton_chops",
+      "required": false
+    },
+    {
+      "id": "farmersdelight:cooked_salmon_slice",
+      "required": false
+    },
+    {
+      "id": "farmersdelight:dog_food",
+      "required": false
+    },
+    {
+      "id": "farmersdelight:ham",
+      "required": false
+    },
+    {
+      "id": "farmersdelight:minced_beef",
+      "required": false
+    },
+    {
+      "id": "farmersdelight:mutton_chops",
+      "required": false
+    },
+    {
+      "id": "farmersdelight:noodle_soup",
+      "required": false
+    },
+    {
+      "id": "farmersdelight:pasta_with_meatballs",
+      "required": false
+    },
+    {
+      "id": "farmersdelight:pasta_with_mutton_chop",
+      "required": false
+    },
+    {
+      "id": "farmersdelight:pumpkin_soup",
+      "required": false
+    },
+    {
+      "id": "farmersdelight:roast_chicken",
+      "required": false
+    },
+    {
+      "id": "farmersdelight:roasted_mutton_chops",
+      "required": false
+    },
+    {
+      "id": "farmersdelight:salmon_roll",
+      "required": false
+    },
+    {
+      "id": "farmersdelight:salmon_slice",
+      "required": false
+    },
+    {
+      "id": "farmersdelight:smoked_ham",
+      "required": false
+    },
+    {
+      "id": "farmersdelight:squid_ink_pasta",
+      "required": false
+    },
+    {
+      "id": "farmersdelight:stuffed_potato",
+      "required": false
+    },
+    {
+      "id": "festive_delight:salmon_verrines",
+      "required": false
+    },
+    {
+      "id": "festive_delight:spring_rolls",
+      "required": false
+    },
+    {
+      "id": "miners_delight:baked_cod_stew_cup",
+      "required": false
+    },
+    {
+      "id": "miners_delight:baked_squid",
+      "required": false
+    },
+    {
+      "id": "miners_delight:baked_tentacles",
+      "required": false
+    },
+    {
+      "id": "miners_delight:beef_stew_cup",
+      "required": false
+    },
+    {
+      "id": "miners_delight:bone_broth_cup",
+      "required": false
+    },
+    {
+      "id": "miners_delight:bowl_of_stuffed_squid",
+      "required": false
+    },
+    {
+      "id": "miners_delight:chicken_soup_cup",
+      "required": false
+    },
+    {
+      "id": "miners_delight:fish_stew_cup",
+      "required": false
+    },
+    {
+      "id": "miners_delight:glow_squid",
+      "required": false
+    },
+    {
+      "id": "miners_delight:rabbit_stew_cup",
+      "required": false
+    },
+    {
+      "id": "miners_delight:squid",
+      "required": false
+    },
+    {
+      "id": "miners_delight:squid_sandwich",
+      "required": false
+    },
+    {
+      "id": "miners_delight:strider_stew_cup",
+      "required": false
+    },
+    {
+      "id": "miners_delight:tentacles",
+      "required": false
+    },
+    {
+      "id": "miners_delight:tentacles_on_a_stick",
+      "required": false
+    },
+    {
+      "id": "mynethersdelight:bacon-wrapped_sausage_on_a_stick",
+      "required": false
+    },
+    {
+      "id": "mynethersdelight:cooked_loin",
+      "required": false
+    },
+    {
+      "id": "mynethersdelight:hoglin_loin",
+      "required": false
+    },
+    {
+      "id": "mynethersdelight:hoglin_sausage",
+      "required": false
+    },
+    {
+      "id": "mynethersdelight:hotdog",
+      "required": false
+    },
+    {
+      "id": "mynethersdelight:hotdog_with_mixed_salad",
+      "required": false
+    },
+    {
+      "id": "mynethersdelight:minced_strider",
+      "required": false
+    },
+    {
+      "id": "mynethersdelight:plate_of_cold_striderloaf",
+      "required": false
+    },
+    {
+      "id": "mynethersdelight:plate_of_striderloaf",
+      "required": false
+    },
+    {
+      "id": "mynethersdelight:plate_of_stuffed_hoglin",
+      "required": false
+    },
+    {
+      "id": "mynethersdelight:plate_of_stuffed_hoglin_ham",
+      "required": false
+    },
+    {
+      "id": "mynethersdelight:plate_of_stuffed_hoglin_snout",
+      "required": false
+    },
+    {
+      "id": "mynethersdelight:roasted_sausage",
+      "required": false
+    },
+    {
+      "id": "mynethersdelight:sausage_and_potatoes",
+      "required": false
+    },
+    {
+      "id": "mynethersdelight:scotch_eggs",
+      "required": false
+    },
+    {
+      "id": "mynethersdelight:strider_slice",
+      "required": false
+    },
+    {
+      "id": "oceanic_delight:ancient_fish_eggs",
+      "required": false
+    },
+    {
+      "id": "oceanic_delight:fish_egg_roll",
+      "required": false
+    },
+    {
+      "id": "oceanic_delight:fish_egg_roll_slice",
+      "required": false
+    },
+    {
+      "id": "oceanic_delight:fried_shrimp",
+      "required": false
+    },
+    {
+      "id": "oceanic_delight:glow_squid_tentacles",
+      "required": false
+    },
+    {
+      "id": "oceanic_delight:grilled_squid_tentacles",
+      "required": false
+    },
+    {
+      "id": "oceanic_delight:salmon_eggs",
+      "required": false
+    },
+    {
+      "id": "oceanic_delight:sea_pickle_roll",
+      "required": false
+    },
+    {
+      "id": "oceanic_delight:sea_pickle_roll_slice",
+      "required": false
+    },
+    {
+      "id": "oceanic_delight:seafood_skewer",
+      "required": false
+    },
+    {
+      "id": "oceanic_delight:shrimp",
+      "required": false
+    },
+    {
+      "id": "oceanic_delight:shrimp_chips",
+      "required": false
+    },
+    {
+      "id": "oceanic_delight:shrimp_rice",
+      "required": false
+    },
+    {
+      "id": "oceanic_delight:shrimp_roll",
+      "required": false
+    },
+    {
+      "id": "oceanic_delight:shrimp_slices",
+      "required": false
+    },
+    {
+      "id": "oceanic_delight:squid_tentacles",
+      "required": false
+    }
+  ]
+}

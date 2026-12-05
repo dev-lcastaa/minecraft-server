@@ -1,5 +1,6 @@
 import importlib.util
 import json
+import os
 from pathlib import Path
 import re
 import shutil
@@ -23,6 +24,8 @@ def compile_to(classes, *extra):
     cp = classpath()
     if cp is None:
         raise SystemExit("Forge 1.20.1 SRG libraries not found; set MC_LIBRARIES")
+    # Doggy Talents Next is SRG-mapped, so its jar compiles alongside Forge for the dog food handler.
+    cp = os.pathsep.join([cp, *map(str, sorted((ROOT / "mods").glob("DoggyTalentsNext-*.jar")))])
     subprocess.run(["java", "-m", "jdk.compiler/com.sun.tools.javac.Main", "-source", "17", "-target", "17",
                     "-proc:none", "-nowarn", "-cp", cp, "-d", str(classes),
                     *map(str, (SOURCE / "src").rglob("*.java")), *map(str, extra)], check=True, cwd=ROOT)

@@ -180,6 +180,8 @@ loaded();
             self.assertIn("serverfixes/overhaul/PhantomRest.class", jar.namelist())
             self.assertIn("serverfixes/overhaul/DogInventoryLink.class", jar.namelist())
             self.assertIn("serverfixes/overhaul/LocatorBarSync.class", jar.namelist())
+            self.assertIn("serverfixes/overhaul/DogFood.class", jar.namelist())
+            self.assertIn("serverfixes/overhaul/EffectGrid.class", jar.namelist())
             for relative in ("META-INF/coremods.json", "coremods/backrooms_death.js", "coremods/phantom_rest.js"):
                 self.assertEqual(jar.read(relative), (SOURCE / relative).read_bytes())
             self.assertEqual(json.loads(jar.read("pack.mcmeta"))["pack"]["pack_format"], 15)
@@ -355,6 +357,75 @@ class BackroomsRetentionTest {
         compat = (SOURCE / "src/serverfixes/overhaul/Compat.java").read_text()
         self.assertIn("FMLEnvironment.dist == Dist.CLIENT", compat)
         self.assertIn("DogInventoryLink::onScreenInit", compat)
+
+    def test_dogs_eat_only_dog_safe_delight_foods(self):
+        tag = ROOT / "server-config/new-world/datapacks/modpack-fixes/data/serverfixes/tags/items/dog_food.json"
+        foods = {value["id"] for value in json.loads(tag.read_text())["values"]}
+        for food in ("butchersdelightfoods:cooked_ham", "butchersdelightfoods:cookedbeefribs",
+                     "farmersdelight:beef_stew", "farmersdelight:dog_food", "miners_delight:bone_broth_cup"):
+            self.assertIn(food, foods)
+        # Alliums, chocolate, sweets, spice and monster parts are unsafe even with meat.
+        for food in ("farmersdelight:hamburger", "farmersdelight:fish_stew", "abnormals_delight:chocolate_cake_slice",
+                     "farmersdelight:honey_glazed_ham", "mynethersdelight:spicy_curry",
+                     "dungeonsdelight:spider_meat", "delightful:salmonberries", "delightful:cactus_steak"):
+            self.assertNotIn(food, foods)
+        spec = importlib.util.spec_from_file_location("dog_food_build", ROOT / "tools/dog-food/build.py")
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        self.assertEqual(sorted(foods), module.dog_foods(), "rerun tools/dog-food/build.py")
+
+        dtn = str(next((ROOT / "mods").glob("DoggyTalentsNext-*.jar")))
+        javap = ["java", "-m", "jdk.jdeps/com.sun.tools.javap.Main", "-p", "-cp", dtn]
+        self.assertIn("private static final java.util.List<doggytalents.api.inferface.IDogFoodHandler> commonHandlers;",
+                      self.run_checked(javap + ["doggytalents.api.feature.FoodHandler"]))
+        self.assertIn("private final doggytalents.common.entity.DogHungerManager hungerManager;",
+                      self.run_checked(javap + ["doggytalents.common.entity.Dog"]))
+        manager = self.run_checked(javap + ["doggytalents.common.entity.DogHungerManager"])
+        self.assertIn("private float hungerTick;", manager)
+        self.assertIn("private int saturation;", manager)
+        compat = (SOURCE / "src/serverfixes/overhaul/Compat.java").read_text()
+        self.assertIn('ModList.get().isLoaded("doggytalents")', compat)
+        self.assertIn("DogFood::onLivingTick", compat)
+
+    def test_inventory_effect_grid_hides_emi_and_never_overlaps(self):
+        emi = str(next((ROOT / "mods").glob("emi-*.jar")))
+        javap = ["java", "-m", "jdk.jdeps/com.sun.tools.javap.Main", "-cp", emi]
+        self.assertIn("public static dev.emi.emi.config.EffectLocation effectLocation;",
+                      self.run_checked(javap + ["dev.emi.emi.config.EmiConfig"]))
+        self.assertIn("HIDDEN;", self.run_checked(javap + ["dev.emi.emi.config.EffectLocation"]))
+        spec = importlib.util.spec_from_file_location("overhaul_build", SOURCE / "build.py")
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        cp = os.pathsep.join([str(ROOT / "mods" / JAR_NAME), module.classpath()])
+        fixture = """
+import serverfixes.overhaul.EffectGrid;
+class EffectGridTest {
+  static void check(boolean value, String message) {if (!value) throw new AssertionError(message);}
+  public static void main(String[] args) throws Exception {
+    var layout = EffectGrid.class.getDeclaredMethod("layout", int.class, int.class, int.class);
+    var capacity = EffectGrid.class.getDeclaredMethod("capacity", int.class);
+    layout.setAccessible(true); capacity.setAccessible(true);
+    for (int top : new int[] {30, 60, 120}) {
+      int count = (int) capacity.invoke(null, top);
+      check(count >= 6, "room for a full row");
+      int[][] cells = (int[][]) layout.invoke(null, count, 100, top);
+      for (int i = 0; i < cells.length; i++) {
+        check(cells[i][0] >= 100 && cells[i][0] + 24 <= 250, "inside the clear width " + top);
+        check(cells[i][1] + 24 <= top && (cells[i][1] >= 0 || i < 6), "above the panel " + top);
+        for (int j = 0; j < i; j++)
+          check(Math.abs(cells[i][0] - cells[j][0]) >= 25 || Math.abs(cells[i][1] - cells[j][1]) >= 25, "overlap");
+      }
+    }
+  }
+}
+"""
+        with tempfile.TemporaryDirectory() as temporary:
+            path = Path(temporary) / "EffectGridTest.java"
+            path.write_text(fixture)
+            self.run_checked(["java", "-cp", cp, str(path)])
+        compat = (SOURCE / "src/serverfixes/overhaul/Compat.java").read_text()
+        for listener in ("EffectGrid::onRenderPre", "EffectGrid::onVanillaEffects", "EffectGrid::onRenderPost"):
+            self.assertIn(listener, compat)
 
     def test_locator_bar_pushes_moving_player_waypoints(self):
         waypoints = "com.blackgear.vanillabackport.common.api.modules.waypoints."

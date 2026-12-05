@@ -203,6 +203,25 @@ same button to Better Inventory's screen, in the top-right corner beside the
 settings button. It works like the original: it opens the Pack Puppy
 inventories of your dogs within 12 blocks. Clients need the JAR.
 
+**Dogs eat Delight food.** Doggy Talents Next dogs can be fed the 149 dog-safe
+Delight foods in the `serverfixes:dog_food` tag (`modpack-fixes` datapack):
+Butcher's Delight cuts, cooked meats, meat stews and broths, fish and seafood
+rolls. Foods containing onion, garlic, chocolate, grapes, alcohol, caffeine,
+sweets, spice or monster parts are left out. Feeding uses DTN's hunger scale
+(5 dog hunger per food point), adds the food's saturation, applies its
+non-harmful effects with their usual chances and returns any bowl to you.
+Nourishment stops the dog's hunger from draining, and Comfort heals it.
+`tools/dog-food/build.py` regenerates the tag from the food catalog and recipe
+ingredients. Multiplayer needs the JAR and datapack on the server only.
+
+**Inventory effects no longer overlap.** EMI's `effect-location: top` squeezes
+more than five effects into overlapping boxes, which also cover tabs in the
+top-right corner of the survival inventory. The pack-overhaul JAR hides EMI's
+and vanilla's effect boxes on that screen only. It draws a grid of 24-pixel
+icons left-aligned above the panel instead, with up to six per row and three
+rows, and a `+N` tile for the rest. Hover a tile to see the effect's name,
+level and time left. Client only.
+
 ### November 7, 2026 Enhanced Celestials compatibility fix
 
 Keep Enhanced Celestials 2 only; the original Enhanced Celestials cannot load

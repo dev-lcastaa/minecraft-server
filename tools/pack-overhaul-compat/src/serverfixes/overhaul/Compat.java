@@ -10,7 +10,9 @@ import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.EnchantmentInstance;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.common.MinecraftForge;
+import net.minecraftforge.fml.ModList;
 import net.minecraftforge.fml.common.Mod;
+import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 import net.minecraftforge.fml.loading.FMLEnvironment;
 import net.minecraftforge.registries.ForgeRegistries;
 
@@ -18,7 +20,16 @@ import net.minecraftforge.registries.ForgeRegistries;
 public final class Compat {
     public Compat() {
         MinecraftForge.EVENT_BUS.addListener(LocatorBarSync::onPlayerTick);
-        if (FMLEnvironment.dist == Dist.CLIENT) MinecraftForge.EVENT_BUS.addListener(DogInventoryLink::onScreenInit);
+        if (ModList.get().isLoaded("doggytalents")) {
+            FMLJavaModLoadingContext.get().getModEventBus().addListener(DogFood::onCommonSetup);
+            MinecraftForge.EVENT_BUS.addListener(DogFood::onLivingTick);
+        }
+        if (FMLEnvironment.dist == Dist.CLIENT) {
+            MinecraftForge.EVENT_BUS.addListener(DogInventoryLink::onScreenInit);
+            MinecraftForge.EVENT_BUS.addListener(EffectGrid::onRenderPre);
+            MinecraftForge.EVENT_BUS.addListener(EffectGrid::onVanillaEffects);
+            MinecraftForge.EVENT_BUS.addListener(EffectGrid::onRenderPost);
+        }
     }
 
     public static List<EnchantmentInstance> select(RandomSource random, ItemStack stack, int power, boolean treasure) {
