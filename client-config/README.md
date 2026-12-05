@@ -100,6 +100,16 @@ SHA-256: `230af45e645ebe36f621d0b4362afed6ad0faf940129f4363aaba8058f245576`
   (phantoms after about three slowed days without rest). It also resets everyone
   in the dimension when a sleep fast-forward reaches morning. Multiplayer only
   needs it on the server. Install it locally for singleplayer.
+- Locator Bar: the pack-overhaul JAR pushes VanillaBackport waypoint updates
+  whenever a player moves, so other players' dots follow them at any distance.
+  This is a server-side fix.
+- Doggy Talents: the pack-overhaul JAR adds the dog inventory button to Better
+  Inventory's screen (top-right, beside settings). This needs the JAR on the client.
+- Cold Sweat drinks: juices cool you by 5 and teas, coffee, cocoa and other hot
+  drinks warm you by 5 (`modpack-fixes` datapack, server only).
+- Effect descriptions: `kubejs/assets/<mod>/lang/en_us.json` adds
+  `effect.<mod>.<id>.description` text for the 101 effects that had none. EMIffect
+  shows it in EMI's status effect info. Client only.
 - Backrooms: deaths keep all inventory, Better Inventory storage and exact XP,
   with the normal death screen followed by bed/anchor respawn. If the spawn is
   unavailable, use the normal Overworld spawn fallback. The pack-overhaul

@@ -1,0 +1,14 @@
+{
+  "effect.xaerominimap.no_cave_maps.description": "Disables the minimap's cave mode.",
+  "effect.xaerominimap.no_cave_maps_beneficial.description": "Disables the minimap's cave mode.",
+  "effect.xaerominimap.no_cave_maps_harmful.description": "Disables the minimap's cave mode.",
+  "effect.xaerominimap.no_entity_radar.description": "Hides entities from the minimap's radar.",
+  "effect.xaerominimap.no_entity_radar_beneficial.description": "Hides entities from the minimap's radar.",
+  "effect.xaerominimap.no_entity_radar_harmful.description": "Hides entities from the minimap's radar.",
+  "effect.xaerominimap.no_minimap.description": "Disables the minimap.",
+  "effect.xaerominimap.no_minimap_beneficial.description": "Disables the minimap.",
+  "effect.xaerominimap.no_minimap_harmful.description": "Disables the minimap.",
+  "effect.xaerominimap.no_waypoints.description": "Disables minimap waypoints.",
+  "effect.xaerominimap.no_waypoints_beneficial.description": "Disables minimap waypoints.",
+  "effect.xaerominimap.no_waypoints_harmful.description": "Disables minimap waypoints."
+}

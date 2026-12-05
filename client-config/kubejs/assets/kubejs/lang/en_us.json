@@ -1,13 +1,15 @@
 {
-  "item.kubejs.chicken_alfredo": "Chicken Alfredo",
-  "item.kubejs.unbottled_liquid_smoke": "Unbottled Liquid Smoke",
-  "item.kubejs.liquid_smoke": "Liquid Smoke",
+  "effect.kubejs.thirst.description": "Drains your thirst over time, like Hunger does to your food; higher levels drain it faster.",
+  "effect.kubejs.thirst_nourishment.description": "Stops your thirst from draining; hunger still drains normally.",
   "item.kubejs.bbq_sauce": "BBQ Sauce",
+  "item.kubejs.brisket_mac_and_cheese": "Brisket Mac and Cheese",
+  "item.kubejs.butter_chicken": "Butter Chicken",
+  "item.kubejs.chicken_alfredo": "Chicken Alfredo",
+  "item.kubejs.ham_and_potato_hash": "Ham & Potato Hash",
+  "item.kubejs.liquid_smoke": "Liquid Smoke",
+  "item.kubejs.lobster_mac_and_cheese": "Lobster Mac and Cheese",
+  "item.kubejs.mushroom_stuffed_baked_potato": "Mushroom-Stuffed Baked Potato",
   "item.kubejs.rack_roast": "Rack Roast",
   "item.kubejs.rib_mushroom_pot": "Rib & Mushroom Pot",
-  "item.kubejs.lobster_mac_and_cheese": "Lobster Mac and Cheese",
-  "item.kubejs.ham_and_potato_hash": "Ham & Potato Hash",
-  "item.kubejs.mushroom_stuffed_baked_potato": "Mushroom-Stuffed Baked Potato",
-  "item.kubejs.brisket_mac_and_cheese": "Brisket Mac and Cheese",
-  "item.kubejs.butter_chicken": "Butter Chicken"
+  "item.kubejs.unbottled_liquid_smoke": "Unbottled Liquid Smoke"
 }

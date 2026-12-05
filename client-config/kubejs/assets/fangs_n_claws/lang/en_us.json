@@ -1,0 +1,9 @@
+{
+  "effect.fangs_n_claws.acid.description": "Reduces armor and armor toughness by 50%; higher levels reduce them further.",
+  "effect.fangs_n_claws.bleeding.description": "Reduces movement speed and deals damage while you move; higher levels worsen both. Sneaking for 2 seconds stops the bleeding.",
+  "effect.fangs_n_claws.flamebrand.description": "Builds up with each hit; at 3 stacks it explodes, dealing 8 damage to nearby creatures and setting them on fire.",
+  "effect.fangs_n_claws.frozen.description": "Freezes you in place, preventing horizontal movement and jumping.",
+  "effect.fangs_n_claws.hellfire_flamebrand.description": "Builds up with each hit; at 3 stacks it explodes, dealing 12 damage to creatures within 5 blocks and setting them on fire.",
+  "effect.fangs_n_claws.mithridatic.description": "Has no gameplay effect in this version of the mod.",
+  "effect.fangs_n_claws.venom.description": "Reduces movement speed. Players get reversed movement, swapped attack and use buttons and a purple tint; mobs wander aimlessly and can't target anything."
+}

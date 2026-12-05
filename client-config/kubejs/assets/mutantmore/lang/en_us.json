@@ -1,0 +1,5 @@
+{
+  "effect.mutantmore.enraged.description": "Builds up as you take damage, up to level IV; your attacks deal bonus damage based on the level, and each hit lowers it by one.",
+  "effect.mutantmore.freezing.description": "Rapidly freezes you as if stuck in powder snow, slowing you and dealing freeze damage; higher levels freeze faster.",
+  "effect.mutantmore.jumping_fatigue.description": "Greatly reduces jump height."
+}

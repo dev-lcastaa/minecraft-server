@@ -1,0 +1,10 @@
+{
+  "effect.alexscaves.bubbled.description": "Traps the target in a water bubble: land creatures are slowed and slowly drown unless they have Water Breathing, while water creatures can breathe but sink.",
+  "effect.alexscaves.darkness_incarnate.description": "Grants fast flight and prevents fall damage; the effect ends early if you enter bright light.",
+  "effect.alexscaves.deepsight.description": "Greatly reduces fog underwater and brightens underwater vision, letting you see much farther.",
+  "effect.alexscaves.irradiated.description": "Deals radiation damage over time and drains hunger; higher levels deal damage more often. Each worn piece of hazmat armor reduces the damage.",
+  "effect.alexscaves.magnetizing.description": "Makes the entity magnetic, so it is pulled around by magnets as if wearing magnetic gear.",
+  "effect.alexscaves.rage.description": "Increases attack damage the lower your health is; higher levels increase the bonus. Enraged mobs attack random nearby creatures.",
+  "effect.alexscaves.stunned.description": "Prevents moving and jumping; stunned mobs also can't look around.",
+  "effect.alexscaves.sugar_rush.description": "Increases movement speed by 70% and makes the world around you move in slow motion."
+}

@@ -1,0 +1,8 @@
+{
+  "effect.ender_sins.bouncy.description": "Increases attack knockback and knockback resistance, and knocks attackers far away; higher levels increase both stats further.",
+  "effect.ender_sins.crystal_regeneration.description": "Grants Regeneration to your owner and their other nearby pets, and slowly heals you when you haven't been hurt for a few seconds.",
+  "effect.ender_sins.enderling_agility.description": "Increases movement speed; when attacked, the attacker loses track of you and you turn invisible for 6 seconds. Higher levels increase speed further.",
+  "effect.ender_sins.glow_vision.description": "Makes your attack target glow and grants Night Vision to players within 16 blocks.",
+  "effect.ender_sins.golem_aura.description": "Increases max health by 20 per level; when hit, you may slam the ground, damaging and slowing nearby monsters.",
+  "effect.ender_sins.hooked.description": "Reduces movement speed and attack reach and increases gravity; higher levels strengthen all three."
+}

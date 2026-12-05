@@ -1,0 +1,20 @@
+{
+  "effect.scp_ultimate.bloodeffect.description": "Covers your screen in blood.",
+  "effect.scp_ultimate.disorientationeffect.description": "Distorts your vision with a blurry screen effect.",
+  "effect.scp_ultimate.insomnia_effect.description": "Keeps you from resting: getting into bed hurts you.",
+  "effect.scp_ultimate.nightvisioneffect.description": "Grants Night Vision from night vision goggles and reveals SCP-966.",
+  "effect.scp_ultimate.scared_effect.description": "Makes your view shake with fear.",
+  "effect.scp_ultimate.scp_002effect.description": "You are being consumed by flesh, taking constant damage.",
+  "effect.scp_ultimate.scp_008effect.description": "A zombie infection that randomly deals damage over time. Infected players and humans that die rise as zombies. Cured by SCP-500.",
+  "effect.scp_ultimate.scp_027effect.description": "Rats appear around you and swarm toward you.",
+  "effect.scp_ultimate.scp_087effect.description": "Periodically plays SCP-087's eerie staircase sounds.",
+  "effect.scp_ultimate.scp_1499_effect.description": "Transports you to the SCP-1499 dimension while you wear the gas mask; taking it off returns you to the Overworld.",
+  "effect.scp_ultimate.scp_178effect.description": "Reveals SCP-178 entities, which appear around you while you wear the 3-D glasses and vanish when the effect ends.",
+  "effect.scp_ultimate.scp_217effect.description": "The clockwork virus: you hear constant ticking. Cured by SCP-500.",
+  "effect.scp_ultimate.scp_409effect.description": "Crystallizes you: freezes you in place and deals damage every 2 seconds. Cured by SCP-500.",
+  "effect.scp_ultimate.scp_513effect.description": "SCP-513-1 apparitions occasionally appear near you, sometimes with eerie cave sounds.",
+  "effect.scp_ultimate.scp_538effect.description": "Inflicts Mining Fatigue and Weakness and makes your screen wobble; when it ends you die and SCP-538 spiders burst out. Cured by SCP-500.",
+  "effect.scp_ultimate.scp_718effect.description": "When it ends, deals heavy damage as SCP-718 bursts out of you.",
+  "effect.scp_ultimate.scp_872effect.description": "An animal affected by SCP-872 hunts nearby players and hurts them up close.",
+  "effect.scp_ultimate.scp_966effect.description": "Lets you see SCP-966, which is otherwise invisible."
+}

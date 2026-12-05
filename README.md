@@ -185,6 +185,24 @@ morning, Forge's sleep-finished event resets the timer for every player in that
 dimension, including players who stayed awake. If nobody sleeps, the timer keeps
 counting. With `doDaylightCycle` off, the timer does not advance.
 
+**Locator Bar follows moving players.** VanillaBackport 1.2.2 checks whether an
+entity moved at the end of `Entity.setPosRaw`, after the new position is already
+stored, so a moving player never sent waypoint updates. Up close, the client
+only uses the other player's real position while they stay within 3 blocks of
+the last position it received. After that the dot pointed at where they used to
+be, so the bar seemed to stop working beyond about 5 blocks.
+[`LocatorBarSync`](./tools/pack-overhaul-compat/src/serverfixes/overhaul/LocatorBarSync.java)
+calls VanillaBackport's own `ServerWaypointManager.updateWaypoint` at the end of
+every player tick in which that player moved. Player transmit and receive
+ranges stay at VanillaBackport's 60,000,000 blocks. Sneaking, invisibility and
+carved pumpkins or mob heads still hide you. This is a server-side fix.
+
+**Dog inventories from Better Inventory.** Doggy Talents Next only adds its dog
+inventory button to the vanilla inventory screen. The pack-overhaul JAR adds the
+same button to Better Inventory's screen, in the top-right corner beside the
+settings button. It works like the original: it opens the Pack Puppy
+inventories of your dogs within 12 blocks. Clients need the JAR.
+
 ### November 7, 2026 Enhanced Celestials compatibility fix
 
 Keep Enhanced Celestials 2 only; the original Enhanced Celestials cannot load
@@ -1166,6 +1184,16 @@ Mars a −10 °F offset on its biomes, so the wastelands and canyons ran about
 35–80 °F (comfortable despite −65 °C) and the polar caps about −21 to 2 °F; it
 now uses the same band as the other ≤ −50 °C bodies. Cold Sweat's Moon offset is
 already in range and unchanged. These files also need a server restart.
+
+#### Drink temperatures
+
+Drinking a juice or nectar instantly cools your body temperature by 5 Cold
+Sweat points. Teas, coffee, hot cocoa and hot chocolate, lattes, apple cider,
+hot cream and bone broth warm it by 5. This covers the Strong, Long, Spiced and
+Sweetened kettle drinks too. `tools/drink-temperatures/build.py` picks drinks
+by name from the food catalog and the KubeJS drinks, then writes
+`cold_sweat/item/food/cooling_drinks.json` and `warming_drinks.json` in
+`modpack-fixes`. Rerun it after adding drinks. These files need a server restart.
 
 #### Dynamic Lights performance
 

@@ -2,6 +2,7 @@ import importlib.util
 import json
 import os
 from pathlib import Path
+import re
 import subprocess
 import tempfile
 import unittest
@@ -177,6 +178,8 @@ loaded();
             self.assertIn("serverfixes/overhaul/Compat.class", jar.namelist())
             self.assertIn("serverfixes/overhaul/BackroomsDeath.class", jar.namelist())
             self.assertIn("serverfixes/overhaul/PhantomRest.class", jar.namelist())
+            self.assertIn("serverfixes/overhaul/DogInventoryLink.class", jar.namelist())
+            self.assertIn("serverfixes/overhaul/LocatorBarSync.class", jar.namelist())
             for relative in ("META-INF/coremods.json", "coremods/backrooms_death.js", "coremods/phantom_rest.js"):
                 self.assertEqual(jar.read(relative), (SOURCE / relative).read_bytes())
             self.assertEqual(json.loads(jar.read("pack.mcmeta"))["pack"]["pack_format"], 15)
@@ -330,6 +333,86 @@ class BackroomsRetentionTest {
             self.run_checked(["java", "-cp", cp, str(ROOT / "tests/BackroomsDeathCoremodTest.java"),
                               str(ROOT), str(folder)])
             self.run_checked(["java", "-cp", str(folder) + os.pathsep + jar_cp, "BackroomsRetentionTest"])
+
+    def test_dog_inventory_button_targets_real_better_inventory_screen(self):
+        source = (SOURCE / "src/serverfixes/overhaul/DogInventoryLink.java").read_text()
+        screen = re.search(r'BETTER_INVENTORY_SCREEN = "([^"]+)"', source).group(1)
+        button = re.search(r'DOG_INVENTORY_BUTTON = "([^"]+)"', source).group(1)
+        x = int(re.search(r"int X = (\d+);", source).group(1))
+        y = int(re.search(r"int Y = (\d+);", source).group(1))
+        jars = {prefix: next((ROOT / "mods").glob(prefix + "*.jar")) for prefix in ("betterinventory-", "DoggyTalentsNext-")}
+        javap = ["java", "-m", "jdk.jdeps/com.sun.tools.javap.Main", "-constants", "-cp"]
+        self.assertIn("class " + screen + " extends net.minecraft.client.gui.screens.inventory.AbstractContainerScreen",
+                      self.run_checked(javap + [str(jars["betterinventory-"]), screen]))
+        self.assertIn("public " + button + "(int, int, net.minecraft.client.gui.screens.Screen);",
+                      self.run_checked(javap + [str(jars["DoggyTalentsNext-"]), button]))
+        layout = self.run_checked(javap + [str(jars["betterinventory-"]), "dev.fallingcloud.betterinventory.BetterInventoryLayout"])
+        value = lambda name: int(re.search(rf"int {name} = (\d+);", layout).group(1))
+        # DTN's button is 13x10; keep it inside the screen, right of settings and above the side tabs.
+        self.assertGreaterEqual(x, value("SETTINGS_X") + value("SETTINGS_SIZE"))
+        self.assertLessEqual(x + 13, value("IMAGE_W"))
+        self.assertLessEqual(y + 10, value("SIDE_TAB_Y"))
+        compat = (SOURCE / "src/serverfixes/overhaul/Compat.java").read_text()
+        self.assertIn("FMLEnvironment.dist == Dist.CLIENT", compat)
+        self.assertIn("DogInventoryLink::onScreenInit", compat)
+
+    def test_locator_bar_pushes_moving_player_waypoints(self):
+        waypoints = "com.blackgear.vanillabackport.common.api.modules.waypoints."
+        stubs = {
+            "net.minecraft.world.phys.Vec3": "public record Vec3(double x, double y, double z) {}",
+            "net.minecraft.world.level.Level": "public class Level {}",
+            "net.minecraft.server.level.ServerLevel": "public class ServerLevel extends net.minecraft.world.level.Level {}",
+            "net.minecraft.world.entity.player.Player": "public class Player {}",
+            "net.minecraft.server.level.ServerPlayer":
+                "public class ServerPlayer extends net.minecraft.world.entity.player.Player implements "
+                + waypoints + "WaypointTransmitter { public net.minecraft.world.phys.Vec3 pos; "
+                "public ServerLevel level; public net.minecraft.world.level.Level m_9236_() {return level;} "
+                "public net.minecraft.world.phys.Vec3 m_20182_() {return pos;} }",
+            "net.minecraftforge.event.TickEvent":
+                "public class TickEvent { public enum Phase {START, END} public Phase phase; "
+                "public static class PlayerTickEvent extends TickEvent { "
+                "public net.minecraft.world.entity.player.Player player; } }",
+            waypoints + "WaypointTransmitter": "public interface WaypointTransmitter {}",
+            waypoints + "ServerWaypointManager":
+                "public class ServerWaypointManager { public static int updates; "
+                "static final ServerWaypointManager INSTANCE=new ServerWaypointManager(); "
+                "public static ServerWaypointManager get(net.minecraft.server.level.ServerLevel l) {return INSTANCE;} "
+                "public void updateWaypoint(WaypointTransmitter w) {updates++;} }",
+        }
+        fixture = """
+import net.minecraft.server.level.*;
+import net.minecraft.world.phys.Vec3;
+import net.minecraftforge.event.TickEvent;
+import com.blackgear.vanillabackport.common.api.modules.waypoints.ServerWaypointManager;
+import serverfixes.overhaul.LocatorBarSync;
+class LocatorBarBehaviorTest {
+  static void check(boolean value) {if(!value) throw new AssertionError(ServerWaypointManager.updates);}
+  static void tick(ServerPlayer player, TickEvent.Phase phase) {
+    var event=new TickEvent.PlayerTickEvent();event.player=player;event.phase=phase;LocatorBarSync.onPlayerTick(event);
+  }
+  public static void main(String[] args) {
+    var player=new ServerPlayer();player.level=new ServerLevel();player.pos=new Vec3(0,64,0);
+    tick(player,TickEvent.Phase.END);check(ServerWaypointManager.updates==1);
+    tick(player,TickEvent.Phase.END);check(ServerWaypointManager.updates==1);
+    player.pos=new Vec3(500,64,0);tick(player,TickEvent.Phase.START);check(ServerWaypointManager.updates==1);
+    tick(player,TickEvent.Phase.END);check(ServerWaypointManager.updates==2);
+    System.out.println("Locator Bar movement sync passed");
+  }
+}
+"""
+        with tempfile.TemporaryDirectory(prefix="locator-bar-test-") as temporary:
+            folder = Path(temporary)
+            for name, body in stubs.items():
+                path = folder / (name.replace(".", "/") + ".java")
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_text("package " + name.rsplit(".", 1)[0] + "; " + body)
+            (folder / "LocatorBarBehaviorTest.java").write_text(fixture)
+            jar = ROOT / "mods" / JAR_NAME
+            self.run_checked(["java", "-m", "jdk.compiler/com.sun.tools.javac.Main", "-source", "17", "-target", "17",
+                              "-proc:none", "-cp", str(jar), "-d", str(folder), *map(str, folder.rglob("*.java"))])
+            self.run_checked(["java", "-cp", str(folder) + os.pathsep + str(jar), "LocatorBarBehaviorTest"])
+        with ZipFile(ROOT / "mods/VanillaBackport-forge-1.20.1-1.2.2.jar") as jar:
+            self.assertIn(waypoints.replace(".", "/") + "ServerWaypointManager.class", jar.namelist())
 
     def test_phantom_rest_counts_day_time_and_resets_everyone_after_sleep(self):
         spec = importlib.util.spec_from_file_location("overhaul_build", SOURCE / "build.py")

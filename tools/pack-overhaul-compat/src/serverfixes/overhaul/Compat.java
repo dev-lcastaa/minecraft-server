@@ -8,11 +8,19 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.EnchantmentInstance;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.fml.common.Mod;
+import net.minecraftforge.fml.loading.FMLEnvironment;
 import net.minecraftforge.registries.ForgeRegistries;
 
 @Mod("pack_overhaul_compat")
 public final class Compat {
+    public Compat() {
+        MinecraftForge.EVENT_BUS.addListener(LocatorBarSync::onPlayerTick);
+        if (FMLEnvironment.dist == Dist.CLIENT) MinecraftForge.EVENT_BUS.addListener(DogInventoryLink::onScreenInit);
+    }
+
     public static List<EnchantmentInstance> select(RandomSource random, ItemStack stack, int power, boolean treasure) {
         List<EnchantmentInstance> result = new ArrayList<>();
         int enchantability = stack.m_41720_().m_6473_();

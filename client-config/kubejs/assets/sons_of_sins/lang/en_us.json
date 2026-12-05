@@ -1,0 +1,14 @@
+{
+  "effect.sons_of_sins.acid_bloodstream.description": "Makes you immune to Poison, and your attacks poison their targets.",
+  "effect.sons_of_sins.allure.description": "Your blood's scent draws nearby monsters, making them target you.",
+  "effect.sons_of_sins.arctic_cells.description": "Makes you immune to freezing and your attacks freeze targets, but your footing becomes slippery like ice.",
+  "effect.sons_of_sins.boiling.description": "Your attacks set targets on fire, and you occasionally release scalding steam that burns and pushes away nearby creatures.",
+  "effect.sons_of_sins.cell_division.description": "When this creature dies, it splits into two copies of itself.",
+  "effect.sons_of_sins.greed.description": "Drags you into the ground: you can't jump, and you pass through and sink into blocks.",
+  "effect.sons_of_sins.hercules_fury.description": "Your attacks deal 6 extra damage and launch targets; higher levels deal more damage.",
+  "effect.sons_of_sins.hydrophobia.description": "Constantly damages you while you are in water.",
+  "effect.sons_of_sins.insanity.description": "Makes your view sway and tilt while an unsettling sound plays.",
+  "effect.sons_of_sins.instinct.description": "Reduces damage taken by 30% while out of water, with a chance to teleport behind your attacker.",
+  "effect.sons_of_sins.last_breath.description": "If you are killed by a creature, you explode; higher levels make a bigger explosion.",
+  "effect.sons_of_sins.stretchy_tendons.description": "Prevents fall damage and makes you bounce like a slime when landing, unless sneaking."
+}

@@ -125,6 +125,17 @@ class ModpackFixesTest(unittest.TestCase):
         names = json.loads((lang / "dawnoftimebuilder/lang/en_us.json").read_text())
         self.assertEqual(len(names), 134)
 
+    def test_emi_effect_descriptions_fill_missing_effects(self):
+        descriptions = {}
+        for path in (ROOT / "client-config/kubejs/assets").glob("*/lang/en_us.json"):
+            descriptions.update({key: value for key, value in json.loads(path.read_text()).items()
+                                 if re.fullmatch(r"effect\.[a-z0-9_]+\.[a-z0-9_/]+\.description", key)})
+        self.assertGreaterEqual(len(descriptions), 101)
+        self.assertTrue(all(len(text) >= 15 for text in descriptions.values()))
+        for key in ("effect.kubejs.thirst.description", "effect.kubejs.thirst_nourishment.description",
+                    "effect.alexscaves.irradiated.description", "effect.mynethersdelight.b_pungent.description"):
+            self.assertIn(key, descriptions)
+
     def test_spawn_balance_modifiers(self):
         modifiers = sorted((DATA / "serverfixes/forge/biome_modifier/spawn_balance").rglob("*.json"))
         self.assertGreater(len(modifiers), 80)
@@ -250,6 +261,24 @@ class ModpackFixesTest(unittest.TestCase):
         with mod_jar("ColdSweat-") as jar:
             self.assertIn("data/cold_sweat/cold_sweat/world/dimension_temp/adastra/venus.json",
                           jar.namelist())
+
+    def test_juices_cool_and_hot_drinks_warm_instantly(self):
+        cooling = load("serverfixes/cold_sweat/item/food/cooling_drinks.json")
+        warming = load("serverfixes/cold_sweat/item/food/warming_drinks.json")
+        self.assertEqual(cooling["temperature"], -5)
+        self.assertEqual(warming["temperature"], 5)
+        for data in (cooling, warming):
+            self.assertNotIn("duration", data)
+        cool, warm = set(cooling["item"]["items"]), set(warming["item"]["items"])
+        self.assertFalse(cool & warm)
+        for item in ("farmersdelight:melon_juice", "kubejs:thirst_nourished_strong_endersdelight_chorus_juice",
+                     "abnormals_delight:passion_aloe_nectar"):
+            self.assertIn(item, cool)
+        for item in ("farmersrespite:strong_green_tea", "farmersdelight:hot_cocoa", "farmersrespite:coffee",
+                     "alexscaves:hot_chocolate_bottle", "mynethersdelight:hot_cream",
+                     "kubejs:thirst_nourished_strong_farmersrespite_long_black_tea"):
+            self.assertIn(item, warm)
+        self.assertNotIn("farmersdelight:milk_bottle", cool | warm)
 
     def test_space_dimension_temperatures_follow_planet_data(self):
         # Without oxygen, a suited player feels the world 75% blended toward ~75 °F, so world

@@ -1,0 +1,12 @@
+{
+  "effect.cravings.fancy_effect.description": "Shows your current craving for Fancy food and the time left; eat a Fancy food before it ends to earn XP and Night Vision.",
+  "effect.cravings.fishy_effect.description": "Shows your current craving for Fishy food and the time left; eat a Fishy food before it ends to earn XP and Water Breathing.",
+  "effect.cravings.gross_effect.description": "Shows your current craving for Gross food and the time left; eat a Gross food before it ends to earn XP and Resistance.",
+  "effect.cravings.healthy_effect.description": "Shows your current craving for Healthy food and the time left; eat a Healthy food before it ends to earn XP and Haste.",
+  "effect.cravings.hearty_effect.description": "Shows your current craving for Hearty food and the time left; eat a Hearty food before it ends to earn XP and Health Boost.",
+  "effect.cravings.meaty_effect.description": "Shows your current craving for Meaty food and the time left; eat a Meaty food before it ends to earn XP and Strength.",
+  "effect.cravings.palate_cleansing.description": "Instantly rerolls your current craving into a new one, then gives you an Upset Stomach. Fails if you have no craving or already have an Upset Stomach.",
+  "effect.cravings.raw_effect.description": "Shows your current craving for Raw food and the time left; eat a Raw food before it ends to earn XP, along with Nausea.",
+  "effect.cravings.sweet_effect.description": "Shows your current craving for Sweet food and the time left; eat a Sweet food before it ends to earn XP and Speed.",
+  "effect.cravings.upset_stomach.description": "Your stomach is recovering from a Palate Cleanser; another Palate Cleanser won't work until this wears off."
+}

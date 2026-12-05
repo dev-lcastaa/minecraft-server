@@ -1,0 +1,37 @@
+{
+  "item": {
+    "items": [
+      "abnormals_delight:passion_aloe_nectar",
+      "abnormals_delight:pickerelweed_juice",
+      "biomeswevegone:aloe_vera_juice",
+      "delightful:ender_nectar",
+      "delightful:long_prickly_pear_juice",
+      "delightful:prickly_pear_juice",
+      "endersdelight:chorus_juice",
+      "farmersdelight:melon_juice",
+      "farmersrespite:strong_melon_juice",
+      "kubejs:thirst_nourished_abnormals_delight_pickerelweed_juice",
+      "kubejs:thirst_nourished_biomeswevegone_aloe_vera_juice",
+      "kubejs:thirst_nourished_delightful_long_prickly_pear_juice",
+      "kubejs:thirst_nourished_delightful_prickly_pear_juice",
+      "kubejs:thirst_nourished_endersdelight_chorus_juice",
+      "kubejs:thirst_nourished_farmersdelight_melon_juice",
+      "kubejs:thirst_nourished_farmersrespite_strong_melon_juice",
+      "kubejs:thirst_nourished_oceanic_delight_nautilus_juice",
+      "kubejs:thirst_nourished_oceanic_delight_sea_grape_juice",
+      "kubejs:thirst_nourished_strong_abnormals_delight_pickerelweed_juice",
+      "kubejs:thirst_nourished_strong_biomeswevegone_aloe_vera_juice",
+      "kubejs:thirst_nourished_strong_delightful_long_prickly_pear_juice",
+      "kubejs:thirst_nourished_strong_delightful_prickly_pear_juice",
+      "kubejs:thirst_nourished_strong_endersdelight_chorus_juice",
+      "kubejs:thirst_nourished_strong_oceanic_delight_nautilus_juice",
+      "kubejs:thirst_nourished_strong_oceanic_delight_sea_grape_juice",
+      "kubejs:thirst_nourished_strong_unusualend_chorus_juice",
+      "kubejs:thirst_nourished_unusualend_chorus_juice",
+      "oceanic_delight:nautilus_juice",
+      "oceanic_delight:sea_grape_juice",
+      "unusualend:chorus_juice"
+    ]
+  },
+  "temperature": -5
+}

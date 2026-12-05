@@ -1,0 +1,7 @@
+{
+  "effect.xaeroworldmap.no_cave_maps.description": "Disables cave mode on the world map.",
+  "effect.xaeroworldmap.no_cave_maps_harmful.description": "Disables cave mode on the world map.",
+  "effect.xaeroworldmap.no_world_map.description": "Prevents you from opening the world map.",
+  "effect.xaeroworldmap.no_world_map_beneficial.description": "Prevents you from opening the world map.",
+  "effect.xaeroworldmap.no_world_map_harmful.description": "Prevents you from opening the world map."
+}
