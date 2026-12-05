@@ -182,6 +182,7 @@ loaded();
             self.assertIn("serverfixes/overhaul/LocatorBarSync.class", jar.namelist())
             self.assertIn("serverfixes/overhaul/DogFood.class", jar.namelist())
             self.assertIn("serverfixes/overhaul/EffectGrid.class", jar.namelist())
+            self.assertIn("serverfixes/overhaul/EffectGridEmiPlugin.class", jar.namelist())
             for relative in ("META-INF/coremods.json", "coremods/backrooms_death.js", "coremods/phantom_rest.js"):
                 self.assertEqual(jar.read(relative), (SOURCE / relative).read_bytes())
             self.assertEqual(json.loads(jar.read("pack.mcmeta"))["pack"]["pack_format"], 15)
@@ -387,8 +388,8 @@ class BackroomsRetentionTest {
         self.assertIn('ModList.get().isLoaded("doggytalents")', compat)
         self.assertIn("DogFood::onLivingTick", compat)
 
-    def test_inventory_effect_grid_hides_emi_and_never_overlaps(self):
-        emi = str(next((ROOT / "mods").glob("emi-*.jar")))
+    def test_inventory_effects_stack_beside_the_panel_and_clear_emi(self):
+        emi = str(next((ROOT / "mods").glob("emi-*forge.jar")))
         javap = ["java", "-m", "jdk.jdeps/com.sun.tools.javap.Main", "-cp", emi]
         self.assertIn("public static dev.emi.emi.config.EffectLocation effectLocation;",
                       self.run_checked(javap + ["dev.emi.emi.config.EmiConfig"]))
@@ -397,24 +398,34 @@ class BackroomsRetentionTest {
         module = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(module)
         cp = os.pathsep.join([str(ROOT / "mods" / JAR_NAME), module.classpath()])
+        plugin = self.run_checked(["java", "-m", "jdk.jdeps/com.sun.tools.javap.Main", "-v", "-cp", cp,
+                                   "serverfixes.overhaul.EffectGridEmiPlugin"])
+        self.assertIn("Ldev/emi/emi/api/EmiEntrypoint;", plugin)
+        self.assertIn("addExclusionArea", plugin)
         fixture = """
 import serverfixes.overhaul.EffectGrid;
 class EffectGridTest {
   static void check(boolean value, String message) {if (!value) throw new AssertionError(message);}
   public static void main(String[] args) throws Exception {
-    var layout = EffectGrid.class.getDeclaredMethod("layout", int.class, int.class, int.class);
-    var capacity = EffectGrid.class.getDeclaredMethod("capacity", int.class);
-    layout.setAccessible(true); capacity.setAccessible(true);
-    for (int top : new int[] {30, 60, 120}) {
-      int count = (int) capacity.invoke(null, top);
-      check(count >= 6, "room for a full row");
-      int[][] cells = (int[][]) layout.invoke(null, count, 100, top);
+    var slots = EffectGrid.class.getDeclaredMethod("slots", int.class, int.class, int.class, int.class, int.class);
+    slots.setAccessible(true);
+    // {screen width, panel left}: roomy, one column of room on the right, none on the right.
+    for (int[] screen : new int[][] {{640, 232}, {380, 176}, {360, 180}}) {
+      int width = screen[0], left = screen[1], top = 40;
+      int[][] cells = (int[][]) slots.invoke(null, left, top, 176, 166, width);
+      check(cells.length >= 6, "room for a full column " + width);
+      boolean right = cells[0][0] >= left + 176;
+      check(right == (width >= left + 176 + 2 + 24), "right side when it fits " + width);
       for (int i = 0; i < cells.length; i++) {
-        check(cells[i][0] >= 100 && cells[i][0] + 24 <= 250, "inside the clear width " + top);
-        check(cells[i][1] + 24 <= top && (cells[i][1] >= 0 || i < 6), "above the panel " + top);
+        int x = cells[i][0], y = cells[i][1];
+        check(x + 24 <= left || x >= left + 176, "beside the panel, not on it " + width);
+        check(y >= top && y + 24 <= top + 166, "level with the panel, never above it " + width);
+        check(x >= 0 && x + 24 <= width, "on screen " + width);
+        if (i > 0 && y > cells[i - 1][1]) check(x == cells[i - 1][0], "stacked in a column " + width);
         for (int j = 0; j < i; j++)
-          check(Math.abs(cells[i][0] - cells[j][0]) >= 25 || Math.abs(cells[i][1] - cells[j][1]) >= 25, "overlap");
+          check(Math.abs(x - cells[j][0]) >= 25 || Math.abs(y - cells[j][1]) >= 25, "overlap " + width);
       }
+      check(cells[1][0] == cells[0][0] && cells[1][1] == cells[0][1] + 25, "fills top-down " + width);
     }
   }
 }
@@ -424,7 +435,8 @@ class EffectGridTest {
             path.write_text(fixture)
             self.run_checked(["java", "-cp", cp, str(path)])
         compat = (SOURCE / "src/serverfixes/overhaul/Compat.java").read_text()
-        for listener in ("EffectGrid::onRenderPre", "EffectGrid::onVanillaEffects", "EffectGrid::onRenderPost"):
+        for listener in ("EffectGrid::onScreenInit", "EffectGrid::onScreenClosing", "EffectGrid::onRenderPre",
+                         "EffectGrid::onVanillaEffects", "EffectGrid::onRenderPost"):
             self.assertIn(listener, compat)
 
     def test_locator_bar_pushes_moving_player_waypoints(self):

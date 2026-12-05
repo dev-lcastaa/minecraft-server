@@ -2,6 +2,7 @@ package serverfixes.overhaul;
 
 import com.google.common.collect.Ordering;
 import java.lang.reflect.Field;
+import java.util.Arrays;
 import java.util.List;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
@@ -17,17 +18,17 @@ import net.minecraftforge.client.event.ScreenEvent;
 import net.minecraftforge.client.extensions.common.IClientMobEffectExtensions;
 
 /**
- * Replaces the survival inventory's effect boxes, which EMI and vanilla squeeze until they overlap, with a
- * compact grid of icons above the panel that leaves its top-right corner free for other mods' tabs.
+ * Replaces the survival inventory's effect boxes, which EMI and vanilla squeeze until they overlap, with
+ * 24-pixel icons stacked in columns beside the panel. Nothing is drawn above the panel, so tabs other mods
+ * place over its top-right corner stay clear, and {@link EffectGridEmiPlugin} keeps EMI's sidebars off it.
  */
 public final class EffectGrid {
     static final String EMI_CONFIG = "dev.emi.emi.config.EmiConfig";
     static final String EMI_LOCATION = "dev.emi.emi.config.EffectLocation";
     static final int TILE = 24;
     static final int STEP = TILE + 1;
-    // Width left of the corner where mod tabs sit above the 176-wide panel.
-    static final int CLEAR_WIDTH = 150;
-    static final int MAX_ROWS = 3;
+    static final int GAP = 2;
+    static final int MAX_COLUMNS = 3;
     private static Field emiLocation;
     private static Object emiHidden;
     private static boolean emiMissing;
@@ -40,15 +41,19 @@ public final class EffectGrid {
         return screen != null && screen.getClass() == InventoryScreen.class;
     }
 
+    public static void onScreenInit(ScreenEvent.Init.Post event) {
+        if (applies(event.getScreen())) hideEmi();
+    }
+
+    // EMI's top boxes stay hidden for as long as the inventory is open, so its own exclusion area doesn't
+    // flip between frames; any other screen gets the user's configured location back.
     public static void onRenderPre(ScreenEvent.Render.Pre event) {
-        if (!applies(event.getScreen()) || !findEmi()) return;
-        try {
-            Object current = emiLocation.get(null);
-            if (current != emiHidden) savedLocation = current;
-            emiLocation.set(null, emiHidden);
-        } catch (IllegalAccessException error) {
-            emiMissing = true;
-        }
+        if (applies(event.getScreen())) hideEmi();
+        else restoreEmi();
+    }
+
+    public static void onScreenClosing(ScreenEvent.Closing event) {
+        if (applies(event.getScreen())) restoreEmi();
     }
 
     public static void onVanillaEffects(ScreenEvent.RenderInventoryMobEffects event) {
@@ -57,7 +62,6 @@ public final class EffectGrid {
 
     public static void onRenderPost(ScreenEvent.Render.Post event) {
         if (!applies(event.getScreen())) return;
-        restoreEmi();
         draw((InventoryScreen) event.getScreen(), event.getGuiGraphics(), event.getMouseX(), event.getMouseY());
     }
 
@@ -74,6 +78,17 @@ public final class EffectGrid {
         }
     }
 
+    private static void hideEmi() {
+        if (!findEmi()) return;
+        try {
+            Object current = emiLocation.get(null);
+            if (current != emiHidden) savedLocation = current;
+            emiLocation.set(null, emiHidden);
+        } catch (IllegalAccessException error) {
+            emiMissing = true;
+        }
+    }
+
     private static void restoreEmi() {
         if (savedLocation == null || emiLocation == null) return;
         try {
@@ -83,30 +98,45 @@ public final class EffectGrid {
         savedLocation = null;
     }
 
-    /** Tile origins (x, y) for {@code count} tiles: left-aligned rows growing upward from the panel top. */
-    static int[][] layout(int count, int left, int top) {
-        int perRow = CLEAR_WIDTH / STEP;
-        int[][] cells = new int[count][];
-        for (int i = 0; i < count; i++) {
-            cells[i] = new int[] {left + i % perRow * STEP, top - 2 - TILE - i / perRow * STEP};
+    /**
+     * Every tile origin (x, y) beside the panel, in fill order: top-down columns on the right of the panel,
+     * or on the left when the screen has no room on the right. Never above the panel's top edge.
+     */
+    static int[][] slots(int left, int top, int width, int height, int screenWidth) {
+        int rows = Math.max(1, height / STEP);
+        int start = left + width + GAP;
+        int columns = Math.min(MAX_COLUMNS, (screenWidth - start + 1) / STEP);
+        boolean right = columns > 0;
+        if (!right) columns = Math.max(1, Math.min(MAX_COLUMNS, (left - GAP + 1) / STEP));
+        int[][] cells = new int[rows * columns][];
+        for (int i = 0; i < cells.length; i++) {
+            int column = i / rows;
+            int x = right ? start + column * STEP : left - GAP - TILE - column * STEP;
+            cells[i] = new int[] {x, top + i % rows * STEP};
         }
         return cells;
     }
 
-    static int capacity(int top) {
-        int rows = Math.max(1, Math.min(MAX_ROWS, (top - 2) / STEP));
-        return rows * (CLEAR_WIDTH / STEP);
+    static List<MobEffectInstance> visibleEffects() {
+        Minecraft minecraft = Minecraft.m_91087_();
+        if (minecraft.f_91074_ == null) return List.of();
+        List<MobEffectInstance> effects = Ordering.natural().sortedCopy(minecraft.f_91074_.m_21220_());
+        effects.removeIf(effect -> !IClientMobEffectExtensions.of(effect).isVisibleInInventory(effect));
+        return effects;
+    }
+
+    static int[][] cells(InventoryScreen screen, int count) {
+        int[][] slots = slots(screen.getGuiLeft(), screen.getGuiTop(), screen.getXSize(), screen.getYSize(),
+            screen.f_96543_);
+        return Arrays.copyOf(slots, Math.min(count, slots.length));
     }
 
     private static void draw(InventoryScreen screen, GuiGraphics graphics, int mouseX, int mouseY) {
         Minecraft minecraft = Minecraft.m_91087_();
-        if (minecraft.f_91074_ == null) return;
-        List<MobEffectInstance> effects = Ordering.natural().sortedCopy(minecraft.f_91074_.m_21220_());
-        effects.removeIf(effect -> !IClientMobEffectExtensions.of(effect).isVisibleInInventory(effect));
+        List<MobEffectInstance> effects = visibleEffects();
         if (effects.isEmpty()) return;
-        int capacity = capacity(screen.getGuiTop());
-        int shown = effects.size() > capacity ? capacity - 1 : effects.size();
-        int[][] cells = layout(Math.min(effects.size(), capacity), screen.getGuiLeft(), screen.getGuiTop());
+        int[][] cells = cells(screen, effects.size());
+        int shown = effects.size() > cells.length ? cells.length - 1 : effects.size();
         Font font = minecraft.f_91062_;
         MobEffectInstance hovered = null;
         for (int i = 0; i < shown; i++) {

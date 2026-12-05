@@ -26,6 +26,8 @@ public final class Compat {
         }
         if (FMLEnvironment.dist == Dist.CLIENT) {
             MinecraftForge.EVENT_BUS.addListener(DogInventoryLink::onScreenInit);
+            MinecraftForge.EVENT_BUS.addListener(EffectGrid::onScreenInit);
+            MinecraftForge.EVENT_BUS.addListener(EffectGrid::onScreenClosing);
             MinecraftForge.EVENT_BUS.addListener(EffectGrid::onRenderPre);
             MinecraftForge.EVENT_BUS.addListener(EffectGrid::onVanillaEffects);
             MinecraftForge.EVENT_BUS.addListener(EffectGrid::onRenderPost);

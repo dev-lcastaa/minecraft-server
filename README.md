@@ -217,10 +217,12 @@ ingredients. Multiplayer needs the JAR and datapack on the server only.
 **Inventory effects no longer overlap.** EMI's `effect-location: top` squeezes
 more than five effects into overlapping boxes, which also cover tabs in the
 top-right corner of the survival inventory. The pack-overhaul JAR hides EMI's
-and vanilla's effect boxes on that screen only. It draws a grid of 24-pixel
-icons left-aligned above the panel instead, with up to six per row and three
-rows, and a `+N` tile for the rest. Hover a tile to see the effect's name,
-level and time left. Client only.
+and vanilla's effect boxes on that screen only. It stacks 24-pixel icons in
+columns beside the panel instead: six per column on the right, up to three
+columns, or on the left when the screen has no room on the right. A `+N` tile
+holds the rest. Nothing is drawn above the panel, so the top-right tabs stay
+clear, and an EMI exclusion area keeps EMI's item list off the column. Hover a
+tile to see the effect's name, level and time left. Client only.
 
 ### November 7, 2026 Enhanced Celestials compatibility fix
 
