@@ -189,6 +189,31 @@ class Verify {
                 try { engine.eval("kettleSlots.kettle_slots_menu.transformer(method)"); }
                 catch (javax.script.ScriptException expected) { slotsFailed = true; }
                 if (!slotsFailed) throw new AssertionError("Changed kettle methods must fail loudly");
+                engine.eval(Files.readString(root.resolve("tools/hydration-compat/coremods/sugar_water.js")));
+                engine.put("sugarWater", engine.eval("initializeCoreMod()"));
+                for (String key : engine.eval("Object.keys(sugarWater).join(',')").toString().split(",")) {
+                    String sugarCls = engine.eval("sugarWater." + key + ".target.class").toString();
+                    String sugarName = engine.eval("sugarWater." + key + ".target.methodName").toString();
+                    String sugarDesc = engine.eval("sugarWater." + key + ".target.methodDesc").toString();
+                    ClassNode sugarNode = new ClassNode();
+                    String sugarJar = sugarCls.startsWith("dev.ghen.thirst.") ? "ThirstWasTaken-1.20.1-1.4.0.jar"
+                        : "the_bumblezone-7.15.2+1.20.1-forge.jar";
+                    try (var jar = new JarFile(root.resolve("mods/" + sugarJar).toFile())) {
+                        new ClassReader(jar.getInputStream(jar.getJarEntry(sugarCls.replace('.', '/') + ".class"))).accept(sugarNode, 0);
+                    }
+                    var sugarMethods = sugarNode.methods.stream()
+                        .filter(m -> m.name.equals(sugarName) && m.desc.equals(sugarDesc)).toList();
+                    if (sugarMethods.size() != 1) throw new AssertionError("Sugar water hook missing: " + key);
+                    MethodNode sugarMethod = sugarMethods.get(0);
+                    engine.put("method", sugarMethod);
+                    engine.eval("sugarWater." + key + ".transformer(method)");
+                    if (key.equals("sugar_water_haste") && Arrays.stream(sugarMethod.instructions.toArray()).noneMatch(n ->
+                            n instanceof org.objectweb.asm.tree.IntInsnNode i && i.operand == 300))
+                        throw new AssertionError("Sugar water Haste must last 300 ticks");
+                    sugarMethod.maxStack += 2;
+                    new Analyzer<BasicValue>(new BasicVerifier()).analyze(sugarNode.name, sugarMethod);
+                    System.out.println(key + ": installed bytecode verified");
+                }
             }
         } finally {
             try (var paths = Files.walk(work)) {

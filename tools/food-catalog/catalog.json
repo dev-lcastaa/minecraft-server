@@ -38356,7 +38356,128 @@
       "item_class": "com.telepathicgrunt.the_bumblezone.items.SugarWaterBottle",
       "nutrition": 1,
       "placeable": false,
-      "recipes": [],
+      "recipes": [
+        {
+          "conditions": [],
+          "cook_time": null,
+          "experience": 0.35,
+          "id": "thirst:sugar_water_bottle_from_campfire_cooking_acceptable",
+          "ingredient_count": 1,
+          "recipe_type": "minecraft:campfire_cooking",
+          "source": "datapacks/water-compat/data/thirst/recipes/sugar_water_bottle_from_campfire_cooking_acceptable.json",
+          "station": "campfire"
+        },
+        {
+          "conditions": [],
+          "cook_time": null,
+          "experience": 0.35,
+          "id": "thirst:sugar_water_bottle_from_campfire_cooking_acceptable",
+          "ingredient_count": 1,
+          "recipe_type": "minecraft:campfire_cooking",
+          "source": "hydration-compat-1.20.1-1.0.0.jar!data/thirst/recipes/sugar_water_bottle_from_campfire_cooking_acceptable.json",
+          "station": "campfire"
+        },
+        {
+          "conditions": [],
+          "cook_time": null,
+          "experience": 0.35,
+          "id": "thirst:sugar_water_bottle_from_campfire_cooking_dirty",
+          "ingredient_count": 1,
+          "recipe_type": "minecraft:campfire_cooking",
+          "source": "datapacks/water-compat/data/thirst/recipes/sugar_water_bottle_from_campfire_cooking_dirty.json",
+          "station": "campfire"
+        },
+        {
+          "conditions": [],
+          "cook_time": null,
+          "experience": 0.35,
+          "id": "thirst:sugar_water_bottle_from_campfire_cooking_dirty",
+          "ingredient_count": 1,
+          "recipe_type": "minecraft:campfire_cooking",
+          "source": "hydration-compat-1.20.1-1.0.0.jar!data/thirst/recipes/sugar_water_bottle_from_campfire_cooking_dirty.json",
+          "station": "campfire"
+        },
+        {
+          "conditions": [],
+          "cook_time": null,
+          "experience": 0.35,
+          "id": "thirst:sugar_water_bottle_from_campfire_cooking_slightly_dirty",
+          "ingredient_count": 1,
+          "recipe_type": "minecraft:campfire_cooking",
+          "source": "datapacks/water-compat/data/thirst/recipes/sugar_water_bottle_from_campfire_cooking_slightly_dirty.json",
+          "station": "campfire"
+        },
+        {
+          "conditions": [],
+          "cook_time": null,
+          "experience": 0.35,
+          "id": "thirst:sugar_water_bottle_from_campfire_cooking_slightly_dirty",
+          "ingredient_count": 1,
+          "recipe_type": "minecraft:campfire_cooking",
+          "source": "hydration-compat-1.20.1-1.0.0.jar!data/thirst/recipes/sugar_water_bottle_from_campfire_cooking_slightly_dirty.json",
+          "station": "campfire"
+        },
+        {
+          "conditions": [],
+          "cook_time": null,
+          "experience": 0.35,
+          "id": "thirst:sugar_water_bottle_from_smelting_acceptable",
+          "ingredient_count": 1,
+          "recipe_type": "minecraft:smelting",
+          "source": "datapacks/water-compat/data/thirst/recipes/sugar_water_bottle_from_smelting_acceptable.json",
+          "station": "furnace"
+        },
+        {
+          "conditions": [],
+          "cook_time": null,
+          "experience": 0.35,
+          "id": "thirst:sugar_water_bottle_from_smelting_acceptable",
+          "ingredient_count": 1,
+          "recipe_type": "minecraft:smelting",
+          "source": "hydration-compat-1.20.1-1.0.0.jar!data/thirst/recipes/sugar_water_bottle_from_smelting_acceptable.json",
+          "station": "furnace"
+        },
+        {
+          "conditions": [],
+          "cook_time": null,
+          "experience": 0.35,
+          "id": "thirst:sugar_water_bottle_from_smelting_dirty",
+          "ingredient_count": 1,
+          "recipe_type": "minecraft:smelting",
+          "source": "datapacks/water-compat/data/thirst/recipes/sugar_water_bottle_from_smelting_dirty.json",
+          "station": "furnace"
+        },
+        {
+          "conditions": [],
+          "cook_time": null,
+          "experience": 0.35,
+          "id": "thirst:sugar_water_bottle_from_smelting_dirty",
+          "ingredient_count": 1,
+          "recipe_type": "minecraft:smelting",
+          "source": "hydration-compat-1.20.1-1.0.0.jar!data/thirst/recipes/sugar_water_bottle_from_smelting_dirty.json",
+          "station": "furnace"
+        },
+        {
+          "conditions": [],
+          "cook_time": null,
+          "experience": 0.35,
+          "id": "thirst:sugar_water_bottle_from_smelting_slightly_dirty",
+          "ingredient_count": 1,
+          "recipe_type": "minecraft:smelting",
+          "source": "datapacks/water-compat/data/thirst/recipes/sugar_water_bottle_from_smelting_slightly_dirty.json",
+          "station": "furnace"
+        },
+        {
+          "conditions": [],
+          "cook_time": null,
+          "experience": 0.35,
+          "id": "thirst:sugar_water_bottle_from_smelting_slightly_dirty",
+          "ingredient_count": 1,
+          "recipe_type": "minecraft:smelting",
+          "source": "hydration-compat-1.20.1-1.0.0.jar!data/thirst/recipes/sugar_water_bottle_from_smelting_slightly_dirty.json",
+          "station": "furnace"
+        }
+      ],
       "saturation": 0.1,
       "target_nutrition": null,
       "target_saturation": null,
@@ -39289,7 +39410,7 @@
   "source": {
     "capture_method": "KubeJS Item registry; see export_registry.js",
     "mod_jar_count": 268,
-    "mods_sha256": "5d960824a932ff640ee5c4d3c52df6aabadcf421fb0885f8ab0b4f9de662f0aa",
+    "mods_sha256": "6da7bf02ada737f09293064c712f14bf159d124190ed9cfdf2993c9c4e529284",
     "nutrition_units": "vanilla food points; saturation is effective saturation points",
     "recipe_scope": "Declared vanilla, mod and pack recipes with skillet routes applied; conditional variants are retained.",
     "registry_capture": "2026-11-30T20:40:43-06:00",
@@ -39301,9 +39422,9 @@
     "edible_items": 883,
     "excluded_items": 8,
     "items": 1286,
-    "items_with_recipes": 712,
+    "items_with_recipes": 713,
     "placeable_foods": 381,
-    "recipe_records": 1338,
+    "recipe_records": 1350,
     "tiers": {
       "excluded": 8,
       "tier_1": 414,

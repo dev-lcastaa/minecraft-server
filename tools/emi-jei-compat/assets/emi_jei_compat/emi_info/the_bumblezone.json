@@ -331,10 +331,9 @@
  },
  {
   "items": [
-   "the_bumblezone:sugar_water_bottle",
    "the_bumblezone:sugar_water_bucket"
   ],
-  "text": "Sugar water, a sweet liquid used in the Bumblezone. Drink or place it."
+  "text": "Bucket of sugar water, crafted from a water bucket and sugar or scooped from the Bumblezone's sugar water. Place it to make sugar water, which bees and sugar cane like."
  },
  {
   "items": [
@@ -357,5 +356,11 @@
    "the_bumblezone:super_candle_yellow"
   ],
   "text": "Large long-burning candles that can be stacked and are available in all dye colours. Light them with flint and steel for ambience and light."
+ },
+ {
+  "items": [
+   "the_bumblezone:sugar_water_bottle"
+  ],
+  "text": "Sugar Water Bottle: 6 thirst, 8 quench, 1 hunger and Haste I for 15 seconds. It uses Thirst's purity: bottles filled from Bumblezone sugar water are at best Acceptable (running sugar water is cleaner than still pools), and found or fished bottles count as Acceptable. Purify it on a campfire (one level per cook) or in a furnace (up to two levels) to reach Purified."
  }
 ]

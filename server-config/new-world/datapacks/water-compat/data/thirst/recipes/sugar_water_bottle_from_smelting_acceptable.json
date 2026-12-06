@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:smelting",
+  "ingredient": [
+    {
+      "type": "forge:nbt",
+      "item": "the_bumblezone:sugar_water_bottle",
+      "nbt": "{Purity:2}"
+    }
+  ],
+  "result": {
+    "type": "forge:nbt",
+    "item": "the_bumblezone:sugar_water_bottle",
+    "nbt": {
+      "Purity": 3
+    }
+  },
+  "experience": 0.35,
+  "cookingtime": 200,
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "the_bumblezone"
+    }
+  ]
+}

@@ -12,7 +12,7 @@ SOURCE = Path(__file__).resolve().parent
 ROOT = SOURCE.parents[1]
 JAR_NAME = "hydration-compat-1.20.1-1.0.0.jar"
 DATAPACK = ROOT / "server-config/new-world/datapacks/water-compat"
-MOD_JARS = ("farmersrespite-1.20.1-2.1.2.jar", "FarmersDelight-1.20.1-1.3.4.jar")
+MOD_JARS = ("farmersrespite-1.20.1-2.1.2.jar", "FarmersDelight-1.20.1-1.3.4.jar", "ThirstWasTaken-1.20.1-1.4.0.jar")
 PHASE_SIX_MEAL_TIERS = {
     "kubejs:rack_roast": "tier_3",
     "kubejs:rib_mushroom_pot": "tier_4",

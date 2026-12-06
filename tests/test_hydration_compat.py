@@ -159,6 +159,17 @@ class HydrationCompatTest(unittest.TestCase):
         self.assertEqual(pouring["output"]["item"], "minecraft:potion")
         self.assertNotIn("Purity", pouring["output"]["nbt"])
 
+    def test_sugar_water_purifies_to_purified(self):
+        recipes = ROOT / "server-config/new-world/datapacks/water-compat/data/thirst/recipes"
+        for kind, steps in (("campfire_cooking", {0: 1, 1: 2, 2: 3}), ("smelting", {0: 2, 1: 3, 2: 3})):
+            found = {}
+            for path in recipes.glob(f"sugar_water_bottle_from_{kind}_*.json"):
+                recipe = json.loads(path.read_text())
+                self.assertEqual(recipe["type"], "minecraft:" + kind)
+                self.assertEqual(recipe["result"]["item"], "the_bumblezone:sugar_water_bottle")
+                found[int(recipe["ingredient"][0]["nbt"].strip("{}").split(":")[1])] = recipe["result"]["nbt"]["Purity"]
+            self.assertEqual(found, steps)
+
     def test_kettle_boils_plain_water(self):
         spec = importlib.util.spec_from_file_location("hydration_build", SOURCE / "build.py")
         build = importlib.util.module_from_spec(spec)
@@ -185,6 +196,9 @@ class KettleBoilTest {{ public static void main(String[] a) {{
   if (KettleBoil.shouldBoil(true, 1000, 0, true, false)) throw new AssertionError("real brews keep Farmer's Respite logic");
   if (KettleBoil.shouldBoil(false, 1000, 0, true, true)) throw new AssertionError("only water boils");
   if (KettleBoil.shouldBoil(true, 0, 0, true, true)) throw new AssertionError("empty tank does nothing");
+  if (serverfixes.hydration.SugarWater.worldPurity(3) != 2) throw new AssertionError("Bumblezone sugar water caps at Acceptable");
+  if (serverfixes.hydration.SugarWater.worldPurity(1) != 1) throw new AssertionError("dirtier sugar water stays dirty");
+  if (serverfixes.hydration.SugarWater.worldPurity(-1) != 0) throw new AssertionError("purity never goes negative");
 }} }}""")
             subprocess.run(["java", "-m", "jdk.compiler/com.sun.tools.javac.Main", "-nowarn", "-proc:none",
                             "-cp", os.pathsep.join([str(work), classpath]), "-d", str(work), str(test)],
@@ -226,6 +240,8 @@ class KettleBoilTest {{ public static void main(String[] a) {{
                     "pot_credit", "monster_credit", "pot_save_credit", "monster_save_credit"):
             self.assertIn(f"cooking_{key}: installed bytecode verified", result.stdout)
         self.assertIn("hydration_thirst_hud: installed bytecode verified", result.stdout)
+        for key in ("container", "fill", "haste"):
+            self.assertIn(f"sugar_water_{key}: installed bytecode verified", result.stdout)
         for key in ("handler", "changed", "has_input", "brew", "drops", "load", "matches", "json", "insert",
                     "extract", "menu", "quick_move", "clear", "result_index", "grid_width", "menu_size", "screen",
                     "recipe_book", "jei_transfer", "jei_background", "jei_layout", "jei_draw", "jei_tooltip"):

@@ -4,7 +4,7 @@ Snapshot date: 2026-11-30.
 
 1,286 registered items; 883 edible, 381 placeable-food items, and 119 drink-class items. These categories may overlap.
 
-1,338 declared recipe records are summarized by station and ingredient count. Recipe IDs, sources and conditions are in `catalog.json`.
+1,350 declared recipe records are summarized by station and ingredient count. Recipe IDs, sources and conditions are in `catalog.json`.
 
 Tier assignments and rebalance targets are now active. Foods in `reviewed_tiers.json` use their hand-reviewed tier; other foods use the automatic rules. Values use vanilla hunger points and effective saturation points (saturation actually restored). Tier 2 hunger keeps each item's current value clamped to 3–4; Tier 4 keeps current hunger and adds 4 saturation. Tiered foods stack to 32, 16, 8 and 4 for Tiers 1–4. Drinks are unchanged in Phase 3. Without a reviewed tier, copper carrots, golden apples (including enchanted), Butcher's Delight meats and cake slices are Tier 1. Rock candy is Tier 2, pies are Tier 3, and whole cakes are Tier 4. Items without direct food properties use their serving item's or block's food values.
 
@@ -1304,7 +1304,7 @@ Tier assignments and rebalance targets are now active. Foods in `reviewed_tiers.
 | Lumisene Bottle (`supplementaries:lumisene_bottle`) | 0 hunger / 0 saturation | Unchanged in Phase 3 | Not configured | No | Crafting Table: 3 inputs |
 | Essence Of The Bees (`the_bumblezone:essence_of_the_bees`) | No direct food values | Unchanged in Phase 3 | Not configured | No | No declared recipes |
 | Royal Jelly Bottle (`the_bumblezone:royal_jelly_bottle`) | 12 hunger / 24 saturation | Unchanged in Phase 3 | 6 / 8 | No | Crafting Table: 5 inputs ×2 |
-| Sugar Water Bottle (`the_bumblezone:sugar_water_bottle`) | 1 hunger / 0.1 saturation | Unchanged in Phase 3 | 6 / 8 | No | No declared recipes |
+| Sugar Water Bottle (`the_bumblezone:sugar_water_bottle`) | 1 hunger / 0.1 saturation | Unchanged in Phase 3 | 6 / 8 | No | Campfire: 1 input ×6; Furnace: 1 input ×6 |
 | Terracotta Water Bowl (`thirst:terracotta_water_bowl`) | No direct food values | Unchanged in Phase 3 | 4 / 5 | No | Campfire: 1 input ×2, 2 inputs; Create Filling: 2 inputs; Furnace: 2 inputs ×2 |
 | Chorus Juice (`unusualend:chorus_juice`) | 2 hunger / 5 saturation | Unchanged in Phase 3 | 8 / 13 | No | Cooking Pot: 3 inputs; Crafting Table: 4 inputs; Kettle: 2 inputs ×2 |
 | Chorus Tea (`unusualend:chorus_tea`) | 2 hunger / 5 saturation | Unchanged in Phase 3 | 10 / 14 | No | Cooking Pot: 4 inputs; Crafting Table: 3 inputs; Kettle: 2 inputs ×2 |
