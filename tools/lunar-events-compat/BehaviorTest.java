@@ -17,12 +17,14 @@ class BehaviorTest {
         check(Rules.isChaos(Rules.CHAOS) && !Rules.isChaos(Rules.HORDE), "Chaos detection");
         check(Rules.CHAOS_PLAYER_CHANCE < 0.5F, "Chaos mobs mostly fight each other");
         long day = 10 * 24000L;
-        check(Rules.seasonalDayTime(day + 18000, 18000) == day + 18000, "Midnight is unchanged");
-        check(Rules.seasonalDayTime(day + 13000, 11600) == day + 11600, "Summer: no moon before the late sunset");
-        check(Rules.seasonalDayTime(day + 23000, 400) == day + 24400, "Summer: moon gone after the early sunrise");
-        check(Rules.seasonalDayTime(day + 11000, 12400) == day + 12400, "Winter: night starts at the early sunset");
-        check(Rules.seasonalDayTime(day + 24000 + 1000, 23600) == day + 23600, "Winter: night continues past tick 24000");
-        check(Rules.seasonalDayTime(day + 24000 + 2000, 300) == day + 24300, "Winter: next morning after sunrise");
+        long start = Rules.MOON_NIGHT_START, end = 23999L;
+        check(Rules.moonClock(day + 12999) < day + start, "No moon before 7pm");
+        check(Rules.moonClock(day + 13000) == day + start, "Moon rises at 7pm");
+        check(Rules.moonClock(day + 18000) > day + start, "Moon at midnight");
+        check(Rules.moonClock(day + 24999) == day + end, "Moon still up at 6:59am");
+        check(Rules.moonClock(day + 25000) == day + 24000, "Moon set at 7am, next day's schedule");
+        check(Rules.moonClock(day + 6000) < day + start, "No moon at noon");
+        check(Rules.moonClock(500) == 0, "World start never goes negative");
         System.out.println("Lunar rules behave as specified");
     }
 }

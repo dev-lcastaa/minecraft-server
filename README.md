@@ -1275,17 +1275,17 @@ than the stock Blood, Blue and Harvest Moons, and Peaceful and Miner's nights
 never block sleep. Clients need the `client-config/kubejs/assets` language files
 for moon names and messages.
 
-Moon nights follow the season. Enhanced Celestials 2 always runs a moon from day
-tick 12500 to 23999, but Ecliptic Seasons' `DynamicDaylightDuration` moves sunset
-and sunrise (summer sunset about tick 13500 and sunrise 22500; winter sunset 10500
-and sunrise 1500 the next day), and Better Days makes each offset three times
-longer in real time. So summer moons rose about 2.5 minutes before sunset and stayed
-about 4 minutes into the morning, while winter moons rose about 5 minutes after dark
-and set about 4 minutes before dawn. The `seasonal_moon_night` coremod in the same
-JAR makes `LunarForecast` read Ecliptic Seasons' solar time instead of the raw day
-time, so moons rise just after sunset and end at sunrise. Clients need the JAR too,
-otherwise their moon sky and fades keep the old window. The EC2 debug overlay
-still shows the real day time.
+Moons run on a fixed clock: they rise at **7pm** (tick 13000) and set at **7am**
+(tick 1000 the next morning). Noon is tick 6000 and midnight tick 18000. Enhanced
+Celestials 2 always ends a moon at day tick 23999 (6am), so the `moon_night_clock`
+coremod in the same JAR shifts the clock `LunarForecast` reads by 1000 ticks, and
+the generated datapack overrides the overworld `dimension_settings` with
+`night_start_time` 12000. The override also sets `requires_clear_skies` to false.
+Before, rain switched the moon off and clearing skies switched it back on, sending
+a new rise message each time, so one night looked like several moons. Sunrise and
+sunset still move with Ecliptic Seasons; only the moon window is fixed. Clients need
+the JAR too, otherwise their moon sky and fades keep the old window. The EC2 debug
+overlay still shows the real day time.
 
 After deploying, restart the server and run `/ec lunarForecast recompute` so
 already-scheduled years include the new moons. Test with

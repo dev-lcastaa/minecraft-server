@@ -48,16 +48,16 @@ public final class Rules {
         return CHAOS.equals(moon);
     }
 
-    /**
-     * Day time as Enhanced Celestials should see it: Ecliptic Seasons' solar time (vanilla-equivalent time of day,
-     * sunset at 12000 and sunrise at 0) on the day whose night is in progress, so EC2's fixed 12500-23999 window
-     * follows the seasonal sunset and sunrise.
-     */
-    public static long seasonalDayTime(long dayTime, int solarTime) {
-        long base = dayTime - Math.floorMod(dayTime, 24000L);
-        long timeOfDay = dayTime - base;
-        if (timeOfDay < 12000L && solarTime >= 18000) base -= 24000L; // long night continues past tick 24000
-        else if (timeOfDay >= 12000L && solarTime < 6000) base += 24000L; // short night ended before tick 24000
-        return base + solarTime;
+    /** Moons rise at 7pm and set at 7am (vanilla tick 0 is 6am). */
+    public static final long MOON_RISE_TICK = 13000L;
+    public static final long MOON_SET_TICK = 1000L;
+    /** EC2 runs a moon from night_start_time to tick 23999 of its day; this shift makes that end at 7am. */
+    public static final long MOON_CLOCK_SHIFT = MOON_SET_TICK;
+    /** The night_start_time the overworld dimension settings must use so moons rise at 7pm. */
+    public static final long MOON_NIGHT_START = MOON_RISE_TICK - MOON_CLOCK_SHIFT;
+
+    /** Day time as Enhanced Celestials should see it, so its fixed night window runs from 7pm to 7am. */
+    public static long moonClock(long dayTime) {
+        return Math.max(0L, dayTime - MOON_CLOCK_SHIFT);
     }
 }

@@ -18,11 +18,14 @@ PACK = ROOT / "server-config/new-world/datapacks/lunar-events-compat"
 CLIENT_ASSETS = ROOT / "client-config/kubejs/assets"
 JAR_NAME = "lunar-events-compat-1.20.1-1.0.0.jar"
 API_JARS = ("Enhanced-Celestials-2-Core-Forge-1.20.1-1.0.3.4.jar", "Data_Anchor-forge-1.20.1-1.0.0.24.jar",
-            "Corgilib-Forge-1.20.1-4.0.3.6.jar", "Ecliptic-Seasons-1.20.1-forge-0.15.5-all.jar")
+            "Corgilib-Forge-1.20.1-4.0.3.6.jar")
 NS = "lunar_events_compat"
 DEFAULTS = "enhancedcelestials2defaultlunarevents"
 CORE = "enhancedcelestials2core"
 ALL_PHASES = list(range(8))
+# Moons run 7pm-7am: the moon_night_clock coremod shifts EC2's clock back 1000 ticks (Rules.MOON_CLOCK_SHIFT),
+# so its night window (night_start_time to tick 23999) starts at 12000 to rise at 7pm (Rules.MOON_NIGHT_START).
+MOON_NIGHT_START = 12000
 
 # Default Lunar Events that also become peaceful (no natural hostile spawns or village sieges).
 PEACEFUL_DEFAULTS = ("harvest_moon", "super_harvest_moon", "blue_moon", "super_blue_moon")
@@ -286,6 +289,11 @@ def default_event_modifiers(name):
         return json.loads(jar.read(f"data/{DEFAULTS}/{CORE}/lunar/event/{name}.json"))["modifiers"]
 
 
+def core_overworld_settings():
+    with ZipFile(ROOT / "mods" / API_JARS[0]) as jar:
+        return json.loads(jar.read(f"data/minecraft/{CORE}/lunar/dimension_settings/overworld.json"))
+
+
 def resources():
     lunar = f"data/{NS}/{CORE}/lunar"
     files = {
@@ -309,6 +317,10 @@ def resources():
         lang[f"lunar.event.{NS}.{name}"] = event["title"]
         lang[f"{NS}.notification.{name}.rise"] = event["rise"]
         lang[f"{NS}.notification.{name}.set"] = event["set"]
+
+    # One uninterrupted moon per night: rain no longer switches the moon off and on again.
+    files[f"data/minecraft/{CORE}/lunar/dimension_settings/overworld.json"] = encoded(
+        {**core_overworld_settings(), "night_start_time": MOON_NIGHT_START, "requires_clear_skies": False})
 
     # Overrides keep every original Harvest/Blue Moon modifier and add the Peaceful Moon's.
     for name in PEACEFUL_DEFAULTS:
@@ -361,7 +373,7 @@ def build_jar():
                 jar.writestr(info, data)
     finally:
         shutil.rmtree(work)
-    # Mirrored like every *_compat add-on; clients need it for seasonal moon timing (sky blend and fades).
+    # Mirrored like every *_compat add-on; clients need it for the 7pm-7am moon timing (sky blend and fades).
     (ROOT / "client-config/mods" / JAR_NAME).write_bytes((ROOT / "mods" / JAR_NAME).read_bytes())
 
 

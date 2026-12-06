@@ -256,24 +256,33 @@ class LunarEventsCompatTest(unittest.TestCase):
         finally:
             shutil.rmtree(work)
 
-    def test_moon_night_follows_seasonal_sunset_and_sunrise(self):
+    def test_moon_night_runs_7pm_to_7am_without_rain_interruptions(self):
+        settings = json.loads((PACK / "data/minecraft/enhancedcelestials2core/lunar/dimension_settings/overworld.json")
+                              .read_text())
+        rules = (SOURCE / "src/serverfixes/lunar/Rules.java").read_text()
+        self.assertIn("MOON_RISE_TICK = 13000L", rules)
+        self.assertIn("MOON_SET_TICK = 1000L", rules)
+        # EC2 runs a moon from night_start_time to tick 23999 on the shifted clock.
+        self.assertEqual(settings["night_start_time"] + 1000, 13000)
+        self.assertFalse(settings["requires_clear_skies"])
+        self.assertEqual(settings["day_length"], 24000)
         with ZipFile(MOD_JAR) as mod:
             self.assertEqual(json.loads(mod.read("META-INF/coremods.json")),
-                             {"seasonal_moon_night": "coremods/seasonal_moon_night.js"})
-            self.assertEqual(mod.read("coremods/seasonal_moon_night.js"),
-                             (SOURCE / "coremods/seasonal_moon_night.js").read_bytes())
+                             {"moon_night_clock": "coremods/moon_night_clock.js"})
+            self.assertEqual(mod.read("coremods/moon_night_clock.js"),
+                             (SOURCE / "coremods/moon_night_clock.js").read_bytes())
             self.assertIn("serverfixes/lunar/LunarClock.class", mod.namelist())
+            self.assertNotIn(b"eclipticseasons", mod.read("META-INF/mods.toml"))
         classpath = os.environ.get("LUNAR_EVENTS_TEST_CLASSPATH")
         if not classpath:
             self.skipTest("Set LUNAR_EVENTS_TEST_CLASSPATH to Nashorn and ASM JARs for bytecode execution")
         result = subprocess.run(
             ["java", "-cp", classpath, str(ROOT / "tests/LunarClockCoremodTest.java"),
-             str(SOURCE / "coremods/seasonal_moon_night.js"),
+             str(SOURCE / "coremods/moon_night_clock.js"),
              str(ROOT / "mods/Enhanced-Celestials-2-Core-Forge-1.20.1-1.0.3.4.jar")],
             cwd=ROOT, capture_output=True, text=True)
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
-        self.assertIn("Seasonal moon night coremod tests passed", result.stdout)
-
+        self.assertIn("Moon night clock coremod tests passed", result.stdout)
 
 if __name__ == "__main__":
     unittest.main()

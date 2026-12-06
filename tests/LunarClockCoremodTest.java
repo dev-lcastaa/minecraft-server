@@ -48,7 +48,7 @@ class LunarClockCoremodTest {
 
     private static void run(String[] args, javax.script.ScriptEngine engine) throws Exception {
         engine.eval(Files.readString(Path.of(args[0])));
-        engine.eval("var transform = initializeCoreMod().seasonal_moon_night");
+        engine.eval("var transform = initializeCoreMod().moon_night_clock");
         if (!FORECAST.replace('/', '.').equals(engine.eval("transform.target.name"))) {
             throw new AssertionError("Coremod targets the wrong class");
         }
@@ -78,7 +78,7 @@ class LunarClockCoremodTest {
         }
         for (String method : Set.of("buildSchedule", "setLunarEventTonight", "insertLunarEvent", "getBlend",
                 "currentLunarEventOrDefault", "lastLunarEventHolder", "getNextScheduledLunarEvent")) {
-            if (!patched.contains(method)) throw new AssertionError(method + " must use the seasonal clock");
+            if (!patched.contains(method)) throw new AssertionError(method + " must use the moon night clock");
         }
         try {
             engine.eval("transform.transformer(testClass)");
@@ -86,6 +86,6 @@ class LunarClockCoremodTest {
         } catch (javax.script.ScriptException expected) {
             if (!expected.getMessage().contains("LunarForecast changed")) throw expected;
         }
-        System.out.println("Seasonal moon night coremod tests passed");
+        System.out.println("Moon night clock coremod tests passed");
     }
 }
