@@ -107,7 +107,10 @@ SHA-256: `230af45e645ebe36f621d0b4362afed6ad0faf940129f4363aaba8058f245576`
   Inventory's screen (top-right, beside settings). This needs the JAR on the client.
 - Dog food: dogs eat the dog-safe Delight foods in `serverfixes:dog_food`, which
   fill their hunger and saturation and apply good effects. Nourishment pauses
-  their hunger. This needs the JAR and `modpack-fixes` datapack on the server.
+  their hunger. Other interactions remain available: right-click with an empty
+  hand to sit or stand, and sneak-right-click to open the dog menu. Exit Pet Mode
+  in its petting screen first if it is active. Multiplayer needs the JAR on both
+  client and server, plus the `modpack-fixes` datapack on the server.
 - Inventory effects: the survival inventory stacks active effects as icons in
   columns beside the panel instead of EMI's top boxes, so nothing overlaps the
   top-right tabs and EMI's item list moves aside. Hover a tile for name and time

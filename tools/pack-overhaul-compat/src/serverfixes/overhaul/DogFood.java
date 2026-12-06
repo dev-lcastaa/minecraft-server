@@ -67,7 +67,7 @@ public final class DogFood implements IDogFoodHandler {
 
     @Override
     public boolean canConsume(AbstractDog dog, ItemStack stack, Entity feeder) {
-        return !dog.isDefeated();
+        return isFood(stack) && !dog.isDefeated();
     }
 
     @Override

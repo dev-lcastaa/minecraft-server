@@ -359,6 +359,119 @@ class BackroomsRetentionTest {
         self.assertIn("FMLEnvironment.dist == Dist.CLIENT", compat)
         self.assertIn("DogInventoryLink::onScreenInit", compat)
 
+    def test_dog_food_does_not_block_normal_dog_interactions(self):
+        spec = importlib.util.spec_from_file_location("overhaul_build", SOURCE / "build.py")
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        cp = module.classpath()
+        self.assertIsNotNone(cp, "Forge SRG libraries required")
+        dtn = next((ROOT / "mods").glob("DoggyTalentsNext-*.jar"))
+        cp = os.pathsep.join([str(ROOT / "mods" / JAR_NAME), str(dtn), cp])
+        stubs = {
+            "net.minecraft.resources.ResourceLocation":
+                'public record ResourceLocation(String namespace, String path) {}',
+            "net.minecraft.tags.TagKey": 'public class TagKey<T> {}',
+            "net.minecraft.tags.ItemTags":
+                'public class ItemTags { public static TagKey<net.minecraft.world.item.Item> '
+                'create(net.minecraft.resources.ResourceLocation id) {return new TagKey<>();} }',
+            "net.minecraft.world.InteractionHand": 'public enum InteractionHand { MAIN_HAND, OFF_HAND }',
+            "net.minecraft.world.InteractionResult":
+                'public enum InteractionResult { SUCCESS, PASS, FAIL; public boolean m_19080_() {return this==SUCCESS;} }',
+            "net.minecraft.world.level.Level":
+                'public class Level { public boolean f_46443_; public Level(boolean client) {f_46443_=client;} }',
+            "net.minecraft.world.entity.Entity":
+                'public class Entity { public net.minecraft.world.level.Level level; public int f_19797_; '
+                'public net.minecraft.world.level.Level m_9236_() {return level;} }',
+            "net.minecraft.world.entity.LivingEntity": 'public class LivingEntity extends Entity {}',
+            "net.minecraft.world.entity.player.Player":
+                'public class Player extends net.minecraft.world.entity.LivingEntity { '
+                'public net.minecraft.world.item.ItemStack stack; public boolean sneaking; '
+                'public Player(net.minecraft.world.item.ItemStack s, boolean n) {stack=s;sneaking=n;} '
+                'public net.minecraft.world.item.ItemStack m_21120_(net.minecraft.world.InteractionHand hand) {return stack;} '
+                'public boolean m_6144_() {return sneaking;} }',
+            "net.minecraft.world.entity.ai.navigation.PathNavigation":
+                'public class PathNavigation { public void m_26573_() {} }',
+            "net.minecraft.world.food.FoodProperties": 'public class FoodProperties {}',
+            "net.minecraft.world.item.Item":
+                'public class Item { private final net.minecraft.world.food.FoodProperties food; '
+                'public Item(net.minecraft.world.food.FoodProperties value) {food=value;} '
+                'public net.minecraft.world.food.FoodProperties m_41473_() {return food;} }',
+            "net.minecraft.world.item.Items": 'public class Items { public static final Item f_42398_=new Item(null); }',
+            "net.minecraft.world.item.ItemStack":
+                'public class ItemStack { private final Item item; private final boolean tagged; '
+                'public ItemStack(Item i, boolean t) {item=i;tagged=t;} public Item m_41720_() {return item;} '
+                'public boolean m_204117_(net.minecraft.tags.TagKey<Item> tag) {return tagged;} }',
+            "doggytalents.api.inferface.AbstractDog":
+                'public class AbstractDog extends net.minecraft.world.entity.LivingEntity { public boolean defeated; '
+                'public boolean isDefeated() {return defeated;} '
+                'public java.util.List<IDogFoodHandler> getFoodHandlers() {return java.util.List.of();} }',
+            "doggytalents.common.entity.DogHungerManager":
+                'public class DogHungerManager { private float hungerTick; private int saturation; }',
+            "doggytalents.common.entity.DogIncapacitatedMananger":
+                'public class DogIncapacitatedMananger { public net.minecraft.world.InteractionResult interact('
+                'net.minecraft.world.item.ItemStack s, net.minecraft.world.entity.player.Player p, '
+                'net.minecraft.world.InteractionHand h) {return net.minecraft.world.InteractionResult.FAIL;} }',
+            "doggytalents.client.screen.DogNewInfoScreen.DogNewInfoScreen":
+                'public class DogNewInfoScreen { public static int opens; '
+                'public static void open(doggytalents.common.entity.Dog dog) {opens++;} }',
+            "doggytalents.client.screen.DogNewInfoScreen.screen.DogCannotInteractWithScreen":
+                'public class DogCannotInteractWithScreen { public static void open(doggytalents.common.entity.Dog dog) {} }',
+            "doggytalents.common.entity.Dog": """
+import doggytalents.api.inferface.AbstractDog;
+import doggytalents.api.inferface.IDogAlteration;
+import java.util.*;
+import net.minecraft.world.*;
+import net.minecraft.world.entity.*;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.entity.ai.navigation.PathNavigation;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.Level;
+public class Dog extends AbstractDog {
+  private final DogHungerManager hungerManager = new DogHungerManager();
+  private final List<IDogAlteration> alterations = new ArrayList<>();
+  public final DogIncapacitatedMananger incapacitatedMananger = new DogIncapacitatedMananger();
+  public final PathNavigation f_21344_ = new PathNavigation();
+  public boolean allowed=true, sitting, f_20899_;
+  public int lastOrderedToSitTick;
+  public Dog(boolean client) {level=new Level(client);}
+  public boolean canInteract(LivingEntity player) {return allowed && !defeated;}
+  public boolean isProtesting() {return false;}
+  public boolean m_21824_() {return true;}
+  public boolean m_21827_() {return sitting;}
+  public void m_21839_(boolean value) {sitting=value;}
+  public void m_6710_(LivingEntity target) {}
+  private void checkAndDoBackFlip() {}
+  private void displayToastIfNoPermission(Player p) {}
+  public InteractionResult m_6071_(Player p, InteractionHand h) {throw new AssertionError();}
+  private Optional<InteractionResult> handleAlterationsAndOtherHandlers(Player p, ItemStack s, InteractionHand h) {
+    throw new AssertionError();
+  }
+  private InteractionResult handleOpenDogScreen(Player p) {throw new AssertionError();}
+  private InteractionResult handleOpenDogScreenDedicated(Player p, ItemStack s) {throw new AssertionError();}
+  private InteractionResult handleDogSitStand(Player p) {throw new AssertionError();}
+  private InteractionResult handleTameDogIfNotTamed(Player p, ItemStack s, InteractionHand h) {return InteractionResult.PASS;}
+  private InteractionResult dogCheckAndRidePlayer(Player p, ItemStack s) {return InteractionResult.PASS;}
+  private InteractionResult handleSetWolfArmor(Player p, ItemStack s) {return InteractionResult.PASS;}
+  private InteractionResult handleRepairWolfArmor(Player p, ItemStack s) {return InteractionResult.PASS;}
+  private InteractionResult handleUnsetWolfArmor(Player p, ItemStack s, InteractionHand h) {return InteractionResult.PASS;}
+  private InteractionResult handleBreeding(Player p, InteractionHand h, ItemStack s) {return InteractionResult.PASS;}
+}
+""",
+        }
+        with tempfile.TemporaryDirectory(prefix="dog-interaction-test-") as temporary:
+            folder = Path(temporary)
+            for name, body in stubs.items():
+                path = folder / (name.replace(".", "/") + ".java")
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_text("package " + name.rsplit(".", 1)[0] + "; " + body)
+            self.run_checked(["java", "-m", "jdk.compiler/com.sun.tools.javac.Main", "-source", "17", "-target", "17",
+                              "-proc:none", "-cp", cp, "-d", str(folder), *map(str, folder.rglob("*.java")),
+                              str(ROOT / "tests/DogFoodInteractionTest.java")])
+            runtime = str(folder) + os.pathsep + cp
+            self.run_checked(["java", "-cp", runtime, "DogFoodInteractionTest", str(dtn), str(folder)])
+            output = self.run_checked(["java", "-cp", runtime, "DogFoodInteractionTest"])
+            self.assertIn("Dog menu, sit/stand, item and food interactions passed", output)
+
     def test_dogs_eat_only_dog_safe_delight_foods(self):
         tag = ROOT / "server-config/new-world/datapacks/modpack-fixes/data/serverfixes/tags/items/dog_food.json"
         foods = {value["id"] for value in json.loads(tag.read_text())["values"]}

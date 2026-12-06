@@ -211,8 +211,12 @@ sweets, spice or monster parts are left out. Feeding uses DTN's hunger scale
 (5 dog hunger per food point), adds the food's saturation, applies its
 non-harmful effects with their usual chances and returns any bowl to you.
 Nourishment stops the dog's hunger from draining, and Comfort heals it.
+The handler only claims tagged foods, so empty-hand right-click still makes a
+dog sit or stand, and sneak-right-click opens its menu. If Pet Mode is active,
+select **Exit Pet Mode** in its petting screen to use those controls again.
 `tools/dog-food/build.py` regenerates the tag from the food catalog and recipe
-ingredients. Multiplayer needs the JAR and datapack on the server only.
+ingredients. Multiplayer needs the compatibility JAR on both clients and server,
+and the datapack on the server.
 
 **Inventory effects no longer overlap.** EMI's `effect-location: top` squeezes
 more than five effects into overlapping boxes, which also cover tabs in the
