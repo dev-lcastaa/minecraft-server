@@ -220,7 +220,7 @@
   "items": [
    "valhelsia_structures:explorers_tent"
   ],
-  "text": "A tent item that sets up a small camp. Right-click to place it down as a shelter for travelling and camping."
+  "text": "Explorer's Tent, crafted from leather and wooden sticks and also found in Valhelsia structures. Place it and right-click to sleep in it like a portable bed. As with beds, it explodes if used in a dimension where sleeping is not allowed."
  },
  {
   "items": [

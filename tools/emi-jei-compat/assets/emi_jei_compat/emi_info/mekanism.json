@@ -422,7 +422,7 @@
   "items": [
    "mekanism:combiner"
   ],
-  "text": "Machine that combines an item with a secondary item, such as ore with cobblestone, to double ore output. Needs energy."
+  "text": "Combiner: combines a main item with a second one, mainly 8 raw ore plus cobblestone (or cobbled deepslate) into the matching ore block, so ore can be fed back into higher processing tiers. Needs energy."
  },
  {
   "items": [
@@ -446,7 +446,7 @@
   "items": [
    "mekanism:chemical_injection_chamber"
   ],
-  "text": "Machine that turns ore into shards using hydrochloric acid and oxygen. Needs energy."
+  "text": "Chemical Injection Chamber: injects hydrogen chloride gas into ore to make 4 shards per ore block (or 8 shards from 3 raw ore), the first step of 400% ore processing. Also does small conversions like terracotta to clay with water vapor. Needs energy."
  },
  {
   "items": [
@@ -500,7 +500,7 @@
   "items": [
    "mekanism:isotopic_centrifuge"
   ],
-  "text": "Machine that processes gases like uranium hexafluoride into isotopes for nuclear use. Needs energy."
+  "text": "Isotopic Centrifuge: spins gases to separate isotopes. It turns uranium hexafluoride into fissile fuel and nuclear waste into plutonium (10 to 1). Needs energy."
  },
  {
   "items": [
@@ -512,13 +512,13 @@
   "items": [
    "mekanism:solar_neutron_activator"
   ],
-  "text": "Machine that uses sunlight to convert a gas into another gas, such as nuclear waste into a processed form. Works best in open sky."
+  "text": "Solar Neutron Activator: uses sunlight's neutron radiation to slowly convert gases, mainly nuclear waste into polonium (10 to 1). Needs a clear view of the sky and only works during the day; rain slows it."
  },
  {
   "items": [
    "mekanism:pigment_mixer"
   ],
-  "text": "Machine that combines chemicals and dyes into pigments for the Painting Machine. Needs energy."
+  "text": "Pigment Mixer: mixes two pigments together into a new pigment colour for the Painting Machine. Needs energy."
  },
  {
   "items": [
@@ -584,7 +584,7 @@
   "items": [
    "mekanism:thermal_evaporation_controller"
   ],
-  "text": "Machine that evaporates brine and other fluids into salt and other products. It must be built as a multiblock with a controller and valves."
+  "text": "Controller and master block of the Thermal Evaporation Plant, a multiblock (with thermal evaporation blocks and valves) that uses heat to evaporate water into brine and brine into lithium. Place only one per structure."
  },
  {
   "items": [
@@ -662,7 +662,7 @@
   "items": [
    "mekanism:supercharged_coil"
   ],
-  "text": "Coil used as a component of the SPS multiblock, which converts polonium into antimatter."
+  "text": "Supercharged Coil, crafted from a polonium pellet, a laser, an ultimate control circuit and copper. Attach it to an SPS Port to feed the Supercritical Phase Shifter the huge amounts of energy it needs to turn polonium into antimatter."
  },
  {
   "items": [
@@ -1101,7 +1101,7 @@
   "items": [
    "mekanism:item_proxy"
   ],
-  "text": "Internal item that is not intended to be crafted or used by players."
+  "text": "Leftover item model in Mekanism with no matching item; it is never registered, so it cannot be obtained."
  },
  {
   "items": [

@@ -165,7 +165,7 @@
    "supplementaries:cage",
    "supplementaries:cage_full"
   ],
-  "text": "Use on small mobs or animals to catch and carry them. The Cage can be placed with the mob inside; the full variant holds a captured creature."
+  "text": "Cage, crafted from iron bars, iron and wooden slabs. Use it on a small animal or any baby mob to capture it (cage_full). Sneak-use to place the cage as a block, and use it again to release the mob."
  },
  {
   "items": [
@@ -199,19 +199,19 @@
    "supplementaries:candy_christmas",
    "supplementaries:candy_halloween"
   ],
-  "text": "Sweet snacks. Candy comes in regular, Christmas and Halloween forms and can be found as loot or crafted from sugar."
+  "text": "Candy: 8 are crafted from sugar, paper and a honey bottle, and it is also found in cleric chests. It is quick to eat, can always be eaten, and gives 1 hunger. Eating too much in a short time causes Nausea for 20 s. The Christmas and Halloween entries are seasonal textures."
  },
  {
   "items": [
    "supplementaries:cannon"
   ],
-  "text": "A placeable cannon. Load it with gunpowder and a cannonball, aim it and light it with flint and steel or redstone to fire."
+  "text": "Cannon, crafted from a dispenser (or slingshot and redstone), iron and planks. Load it with gunpowder as fuel and almost any item or projectile as ammo. Light it with fire or redstone to shoot after a short fuse. You can ride it to aim (dismount or fire with the shown keys). TNT-like blocks explode on impact."
  },
  {
   "items": [
    "supplementaries:cannonball"
   ],
-  "text": "Ammunition loaded into a Cannon. Crafted from iron and gunpowder; used as a projectile."
+  "text": "Cannonball, crafted from a block of lead (or iron) and found in pirate villages. Fire it from a Cannon; its damage and block-breaking power grow with its speed."
  },
  {
   "items": [
@@ -244,7 +244,7 @@
    "supplementaries:confetti_popper",
    "supplementaries:confetti_popper_head"
   ],
-  "text": "Right-click to pop it and shower confetti with a bang. The Confetti Popper Head is an internal model piece used for rendering."
+  "text": "Confetti Popper, crafted from paper, gunpowder and dye. Use it to pop a burst of confetti. The head entry is a rendering model only."
  },
  {
   "items": [
@@ -419,7 +419,7 @@
    "supplementaries:wild_flax",
    "supplementaries:flax_block"
   ],
-  "text": "Flax: found as wild flax in the world, harvested for seeds and fibre. Used for crafting string, ropes and flax bales."
+  "text": "Flax. Wild flax grows naturally and drops flax seeds. Plant the seeds to grow a two-block-tall flax crop. Flax crafts into string, sacks and awnings, and 9 make a Flax Block bale, which is also used for Fodder. Create can mill flax into string and seeds."
  },
  {
   "items": [
@@ -440,7 +440,7 @@
    "supplementaries:flute_gui",
    "supplementaries:flute_in_hand"
   ],
-  "text": "A flute that plays notes. Use on a Note Block or hold to attract tamed animals. GUI and in-hand are internal models."
+  "text": "Flute, crafted from bamboo and found in desert digs and taverns. Play it to call your nearby tamed pets to you. Use it on a pet to bind it, and the flute will then teleport that pet to you from a distance. The GUI and in-hand entries are models."
  },
  {
   "items": [
@@ -459,7 +459,7 @@
   "items": [
    "supplementaries:goblet"
   ],
-  "text": "A drinking goblet. Can hold liquids and potions."
+  "text": "Goblet (Chalice), crafted from iron ingots and nuggets and found in many structures. A placeable cup: fill it with a liquid (from a bottle or faucet), then drink from it."
  },
  {
   "items": [
@@ -525,7 +525,7 @@
   "items": [
    "supplementaries:key"
   ],
-  "text": "A key that locks and unlocks blocks like Lock Blocks and Safes. Craft with a Lock Block."
+  "text": "Key, crafted from gold. Use it on a Safe, Netherite Door or Trapdoor, or a Lock Block to bind it. After that, only someone holding that key can open it."
  },
  {
   "items": [
@@ -549,7 +549,7 @@
    "supplementaries:lunch_basket_gui",
    "supplementaries:lunch_basket_gui_open"
   ],
-  "text": "A basket for carrying food that you can eat from quickly. GUI forms are internal."
+  "text": "Lunch Basket, crafted from bamboo and carpet. In this pack it holds 18 slots of food in a 6x3 grid (our coremod overrides Supplementaries' 9-slot limit). Press the shown key to toggle it open; while open, using it eats the selected food straight from the basket. The GUI entries are models."
  },
  {
   "items": [
@@ -580,7 +580,7 @@
   "items": [
    "supplementaries:pedestal"
   ],
-  "text": "A pedestal for displaying a single item."
+  "text": "Pedestal, crafted from chiseled stone bricks and stone brick slabs. Place an item on top to display it. An End Crystal on a pedestal counts as 3 bookshelves for nearby enchanting tables."
  },
  {
   "items": [
@@ -660,10 +660,15 @@
  },
  {
   "items": [
-   "supplementaries:sack",
+   "supplementaries:sack"
+  ],
+  "text": "Sack, crafted from flax (or canvas) and string. A placeable, carryable 9-slot container that keeps its contents when broken. Carrying more than 2 sacks gives you Overencumbered (Slowness), and it gets stronger with more sacks."
+ },
+ {
+  "items": [
    "supplementaries:safe"
   ],
-  "text": "Sacks and Safes store items. Safes are locked and can only be opened by their owner."
+  "text": "Safe, crafted from a shulker box and a netherite ingot. A blast-proof, portable container that keeps its items. Bind it with a Key, after which only the key holder can open it; only the owner can break it."
  },
  {
   "items": [
@@ -713,7 +718,7 @@
   "items": [
    "supplementaries:statue"
   ],
-  "text": "A decorative statue that displays an item."
+  "text": "Statue, crafted from clay and a smooth stone slab. Rename it to a player's name to show their skin, and give it items to hold for display."
  },
  {
   "items": [
@@ -739,7 +744,7 @@
   "items": [
    "supplementaries:urn"
   ],
-  "text": "A decorative urn that holds items and can be broken."
+  "text": "Urn, found in caves and ruins. Break it to get its loot. Occasionally a small critter such as a silverfish crawls out."
  },
  {
   "items": [

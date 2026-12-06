@@ -14,7 +14,7 @@
    "endergetic:mystical_obsidian_activation_rune",
    "endergetic:mystical_obsidian_rune"
   ],
-  "text": "Rune block with a mystical obsidian base. Activation runes react to redstone signals or magic, and can be turned on."
+  "text": "Mystical Obsidian runes, built into Endergetic's End boss arena. They have no crafting recipe and are mainly decorative. Activation runes light up when activated."
  },
  {
   "items": [
@@ -152,7 +152,7 @@
    "endergetic:speckled_nether_corrock",
    "endergetic:speckled_overworld_corrock"
   ],
-  "text": "Corrock plants grow on End islands and in other dimensions, and must be kept in the End to stay alive. Plants, blocks and crowns exist per dimension, with petrified and speckled versions."
+  "text": "Corrock, a coral-like growth found in the End. Over time, corrock changes into the variant of the dimension it is in: Overworld, Nether or End. Underwater it petrifies and stops changing. Speckled and infested corrock come from Eetle nests, and infested corrock spawns Eetles."
  },
  {
   "items": [
@@ -230,18 +230,18 @@
   "items": [
    "endergetic:portaplasm"
   ],
-  "text": "Portaplasm, a strange material from the End used in Endergetic Expansion crafting. Found in the End."
+  "text": "Portaplasm, dropped by Purpoids (1 to 3, more with Looting). It has no crafting use in this version of Endergetic Expansion."
  },
  {
   "items": [
    "endergetic:puffbug_bottle"
   ],
-  "text": "Bottle with a puff bug inside. Throw or use it to release the bug, which can be placed in a hive."
+  "text": "A Puff Bug caught in a bottle: use a glass bottle on a Puff Bug to catch it. Use the bottle to release it again."
  },
  {
   "items": [
    "endergetic:puffbug_hive"
   ],
-  "text": "Hive that houses puff bugs. Right-click it with a bottle to collect them and use it for puff bug production."
+  "text": "Puff Bug Hive, which hangs under Poise trees in the End. Puff Bugs live in it and come out to fly around it. Breaking it angers them."
  }
 ]

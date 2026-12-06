@@ -142,7 +142,7 @@
   "items": [
    "alexscaves:beholder"
   ],
-  "text": "A mechanical eye block. When placed on the face of a wall it detects entities in front of it and can be used to create tracking and hologram effects."
+  "text": "Beholder, crafted from an Occult Gem and thornwood branches. Place it, then use an Occult Gem on it to bind the gem. Using the bound gem lets you see through the Beholder's eye from anywhere, even over 1,000 blocks away. Sneak to stop observing."
  },
  {
   "items": [
@@ -227,15 +227,30 @@
    "alexscaves:caramel_apple",
    "alexscaves:chocolate_ice_cream",
    "alexscaves:chocolate_ice_cream_scoop",
-   "alexscaves:hot_chocolate_bottle",
-   "alexscaves:jelly_bean",
    "alexscaves:large_peppermint",
    "alexscaves:lollipop_bunch",
    "alexscaves:gumball_pile",
-   "alexscaves:green_soylent",
    "alexscaves:cookie_block"
   ],
-  "text": "Candy-themed foods and treats from the Candy Cavity. Eat them for hunger, and some give special effects."
+  "text": "Candy Cavity sweets. Eating one restores a little hunger and has a small chance (1-4%) of 10 s of Sugar Rush (+70% speed, world in slow motion). Candy canes, large peppermints, lollipop bunches, chocolate ice cream and cookie blocks are placeable blocks you can also eat. Ice cream scoops craft ice cream blocks and sundaes. Caramel drops from Caramel Cubes; with an apple it makes a Caramel Apple (6 hunger). Gumball piles drop from Gumbeepers and craft the Gobthumper and Shot Gum."
+ },
+ {
+  "items": [
+   "alexscaves:hot_chocolate_bottle"
+  ],
+  "text": "Hot Chocolate, crafted from a block of chocolate, sugar and a glass bottle, or found in Licowitch Towers. Drinking it restores 4 hunger and some thirst, and in this pack it is a warming drink for Cold Sweat. It has a small chance of Sugar Rush."
+ },
+ {
+  "items": [
+   "alexscaves:jelly_bean"
+  ],
+  "text": "Jelly Bean. Feed a Gummy Bear a potion and it hibernates; when it wakes and scratches against a Licoroot, it drops jelly beans flavoured with that potion. Eating one restores 1 hunger and applies the potion's effects. Stacks to 16."
+ },
+ {
+  "items": [
+   "alexscaves:green_soylent"
+  ],
+  "text": "Green Soylent, found in Toxic Caves ruin chests and dropped by Brainiacs. Drink it for 3 hunger; if you are Irradiated it also heals about 3 hearts."
  },
  {
   "items": [
@@ -468,7 +483,7 @@
   "items": [
    "alexscaves:desolate_dagger"
   ],
-  "text": "A dagger from the Forlorn Hollows that deals damage and drains the life of enemies."
+  "text": "Desolate Dagger, a rare drop from Underzealots. When you hit a mob, a magical copy of the dagger appears and stabs it again with dark magic. Enchantments such as Impending Stab and Double Stab improve it."
  },
  {
   "items": [
@@ -536,7 +551,7 @@
    "alexscaves:dreadbow_pulling_1_inventory",
    "alexscaves:dreadbow_pulling_2_inventory"
   ],
-  "text": "A bow from the Forlorn Hollows that fires arrows with dark energy that also fire a spectral arrow shot. Draw it like a normal bow."
+  "text": "Dreadbow, crafted from Pure Darkness, Shadow Silk and a Vesper Wing. Draw and release it to turn a single arrow into a volley of dark magical arrows that rain down on the target. The inventory and pulling entries are its display models."
  },
  {
   "items": [
@@ -704,7 +719,7 @@
   "items": [
    "alexscaves:game_controller"
   ],
-  "text": "A game controller that lets you control a hologram projector. Use it for interactive mechanisms."
+  "text": "Game Controller, a rare collectable found in Abyssal Ruins chests. It has no function."
  },
  {
   "items": [
@@ -743,13 +758,13 @@
    "alexscaves:gingerbread_helmet",
    "alexscaves:gingerbread_leggings"
   ],
-  "text": "Gingerbread armour. Sweet-themed armour from the Candy Cavity."
+  "text": "Gingerbread Armour, assembled by Gingerbread Men in Gingerbarrels from stolen candy. Each piece makes you faster, from +10% speed when new up to +100% as it gets more damaged."
  },
  {
   "items": [
    "alexscaves:gingerbread_crumbs"
   ],
-  "text": "Crumbs of gingerbread. Used as a crafting ingredient and in sweets."
+  "text": "Gingerbread Crumbs, dropped when you hurt Gingerbread Men and found in Gingerbread Town chests. Edible (1 hunger). Used to craft gingerbread blocks, the Confection Oven, Gingerbarrels and Alex's Meal."
  },
  {
   "items": [
@@ -762,7 +777,7 @@
   "items": [
    "alexscaves:gobthumper"
   ],
-  "text": "A mechanical thumper that taps the ground and attracts creatures. Used in caves."
+  "text": "Gobthumper, crafted from gelatin, a gumball pile and a sharpened candy cane. Once placed it thumps on the ground, attracting the attention of a massive Gum Worm."
  },
  {
   "items": [
@@ -859,13 +874,13 @@
    "alexscaves:holocoder",
    "alexscaves:holocoder_bound"
   ],
-  "text": "A tool for recording and binding holograms. Use it to bind to a hologram projector."
+  "text": "Holocoder, crafted from azure neodymium, a Notor Gizmo and a Telecore. Use it on a mob to record it, which binds the Holocoder. Then use the bound Holocoder on a Hologram Projector to display that mob."
  },
  {
   "items": [
    "alexscaves:hologram_projector"
   ],
-  "text": "A block that projects a hologram of a recorded creature or item. Bind it with a Holocoder."
+  "text": "Hologram Projector, crafted from a Notor Gizmo, glass and iron. Use a bound Holocoder on it to project a hologram of the recorded mob or player."
  },
  {
   "items": [
@@ -923,7 +938,7 @@
   "items": [
    "alexscaves:magic_conch"
   ],
-  "text": "A conch that calls creatures of the deep. Use it to summon a sea creature."
+  "text": "Magic Conch, bartered from Deep One Knights. Blow it to summon Deep Ones, Knights and Mages to fight beside you for a while. The Charting Call, Lasting Morale and Taxing Bellow enchantments improve it."
  },
  {
   "items": [
@@ -985,7 +1000,7 @@
   "items": [
    "alexscaves:moth_ball"
   ],
-  "text": "A moth-repelling ball. Use it to fend off Gloomoths and similar pests, or as an ingredient for related crafting."
+  "text": "Moth Ball, crafted from guano, moth dust and string, and found in Forlorn Ruins. Place it near light sources to keep Gloomoths away from them."
  },
  {
   "items": [
@@ -1004,7 +1019,7 @@
    "alexscaves:music_disc_fusion",
    "alexscaves:music_disc_tasty"
   ],
-  "text": "Music discs added by Alex's Caves. Play them in a jukebox; they are found as loot in cave structures of the mod."
+  "text": "Alex's Caves music discs, crafted from disc fragments. Fusion (Ninni) fragments are dropped by Nucleepers. Tasty (Ninni) fragments are found in Licowitch Tower chests. Play the disc in a jukebox."
  },
  {
   "items": [
@@ -1455,7 +1470,7 @@
   "items": [
    "alexscaves:slam"
   ],
-  "text": "A heavy hammer-like weapon that smashes the ground and enemies around you."
+  "text": "Slam, canned meat crafted from sulfur dust, bone meal and a porkchop, and found in Toxic Ruins. Restores 4 hunger and removes Irradiated."
  },
  {
   "items": [
@@ -1532,7 +1547,7 @@
   "items": [
    "alexscaves:spelunkie"
   ],
-  "text": "A cave explorer's tool that helps find caves. Use it in the world to locate nearby cave biomes."
+  "text": "Spelunkie, a sulfur candy crafted from sulfur dust and sugar, and found in Toxic Ruins. Restores 2 hunger and removes Irradiated."
  },
  {
   "items": [
@@ -1606,14 +1621,14 @@
   "items": [
    "alexscaves:sundrop"
   ],
-  "text": "A bright sun-like fruit used for crafting and as a food."
+  "text": "Sundrop, crafted from caramel, gelatin and radiant essence, and found in Licowitch Towers. A placeable candy block that is also edible (5 hunger). Used to craft Rainbounce Boots."
  },
  {
   "items": [
    "alexscaves:sweet_puff",
    "alexscaves:sweet_tooth"
   ],
-  "text": "Sweet candy items from the Candy Cavity that can be eaten."
+  "text": "Sweet Puff: placeable cotton-candy puffs from the Candy Cavity, also dropped by Candicorns. Edible (1 hunger), and used to make Blocks of Frosting. Sweet Tooth: dropped by Gum Worms and used to craft the Sack of Sating."
  },
  {
   "items": [
@@ -1682,7 +1697,7 @@
   "items": [
    "alexscaves:tooting_magic_conch"
   ],
-  "text": "A magic conch. Use it to blow a horn and call or command creatures."
+  "text": "Display model for the Magic Conch while it is being blown. It is not a separate item."
  },
  {
   "items": [

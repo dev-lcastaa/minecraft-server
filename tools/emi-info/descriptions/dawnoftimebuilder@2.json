@@ -51,7 +51,7 @@
   "items": [
    "white_spiral_template"
   ],
-  "text": "A template used to paint a white spiral pattern onto painted blocks."
+  "text": "White Spiral Template, a decorative block crafted from white painted stone, showing a carved spiral pattern."
  },
  {
   "items": [
@@ -195,25 +195,25 @@
   "items": [
    "unfired_clay_roof_tile"
   ],
-  "text": "An unfired roof tile. Smelt it in a furnace to harden it into a roof tile."
+  "text": "Unfired Clay Roof Tile, crafted from clay balls and gray dye. Smelt it into a Gray Clay Roof Tile."
  },
  {
   "items": [
    "unfired_clay_round_tile"
   ],
-  "text": "An unfired round tile. Smelt it in a furnace to harden it into a round tile."
+  "text": "Unfired Clay Round Tile, crafted from clay balls and green dye. Smelt it into a Green Clay Roof Tile."
  },
  {
   "items": [
    "unfired_clay_tile"
   ],
-  "text": "An unfired clay tile. Smelt it in a furnace to harden it into a clay tile."
+  "text": "Unfired Clay Tile, crafted from clay balls. Smelt it into a Clay Tile."
  },
  {
   "items": [
    "yellow_pigmented_lime"
   ],
-  "text": "Lime pigmented yellow, used to make yellow plastered stone."
+  "text": "Yellow Pigmented Lime, crafted from calcite powder, yellow and orange dye, a water bucket and a weathered oak slab. Used to craft Yellow Wattle and Daub."
  },
  {
   "items": [

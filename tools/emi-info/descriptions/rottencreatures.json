@@ -1,9 +1,9 @@
 [
-{"items":["burned_spawn_egg","dead_beard_spawn_egg","frostbitten_spawn_egg","glacial_hunter_spawn_egg","hunter_wolf_spawn_egg","immortal_spawn_egg","mummy_spawn_egg","scarab_spawn_egg","skeleton_lackey_spawn_egg","swampy_spawn_egg","undead_miner_spawn_egg","zap_spawn_egg","zombie_lackey_spawn_egg"],"text":"Spawn eggs for Rotten Creatures mobs, such as burned, frostbitten, swampy and mummy zombies, Dead Beard, scarabs and lackeys. Use on the ground to spawn one."},
-{"items":["burned_head","dead_beard_head","frostbitten_head","glacial_hunter_head","immortal_head","mummy_head","swampy_head","undead_miner_head","zap_head"],"text":"Decorative mob heads dropped by Rotten Creatures mobs. Place them as blocks or wear them on your head."},
-{"items":["frozen_rotten_flesh","magma_rotten_flesh"],"text":"Special rotten flesh dropped by frostbitten and burned zombies. Can be eaten like rotten flesh and used in crafting."},
-{"items":["corrupted_wart"],"text":"A corrupted nether wart dropped by Rotten Creatures mobs, used in crafting."},
-{"items":["spear","spear_in_hand","spear_inventory"],"text":"A throwable spear. Hold right-click to charge and throw it at enemies. The in-hand and inventory entries are just model variants."},
-{"items":["tnt_barrel"],"text":"A barrel of TNT that explodes when ignited; used by Undead Miners."},
-{"items":["treasure_chest"],"text":"A treasure chest carrying loot, found with Dead Beard and other pirate-themed encounters."}
+{"items": ["burned_spawn_egg", "dead_beard_spawn_egg", "frostbitten_spawn_egg", "glacial_hunter_spawn_egg", "hunter_wolf_spawn_egg", "immortal_spawn_egg", "mummy_spawn_egg", "scarab_spawn_egg", "skeleton_lackey_spawn_egg", "swampy_spawn_egg", "undead_miner_spawn_egg", "zap_spawn_egg", "zombie_lackey_spawn_egg"], "text": "Spawn eggs for Rotten Creatures mobs, such as burned, frostbitten, swampy and mummy zombies, Dead Beard, scarabs and lackeys. Use on the ground to spawn one."},
+{"items": ["burned_head", "dead_beard_head", "frostbitten_head", "glacial_hunter_head", "immortal_head", "mummy_head", "swampy_head", "undead_miner_head", "zap_head"], "text": "Decorative mob heads dropped by Rotten Creatures mobs. Place them as blocks or wear them on your head."},
+{"items": ["frozen_rotten_flesh", "magma_rotten_flesh"], "text": "Special rotten flesh dropped by frostbitten and burned zombies. Can be eaten like rotten flesh and used in crafting."},
+{"items": ["corrupted_wart"], "text": "A corrupted nether wart dropped by Rotten Creatures mobs, used in crafting."},
+{"items": ["spear", "spear_in_hand", "spear_inventory"], "text": "A throwable spear. Hold right-click to charge and throw it at enemies. The in-hand and inventory entries are just model variants."},
+{"items": ["tnt_barrel"], "text": "A barrel of TNT that explodes when ignited; used by Undead Miners."},
+{"items": ["treasure_chest"], "text": "Dead Beard's Treasure Chest, carried by the undead pirate captain Dead Beard and taken by killing him. It holds a Totem of Undying plus diamonds, emeralds, gold and iron. Only the player who earned it can open it; others are told it is someone else's treasure."}
 ]

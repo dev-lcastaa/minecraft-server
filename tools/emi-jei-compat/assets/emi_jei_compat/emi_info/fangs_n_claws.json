@@ -148,7 +148,7 @@
   "items": [
    "fangs_n_claws:ghost_block"
   ],
-  "text": "A spectral block dropped by or related to ghosts; a decorative block from Fangs n Claws."
+  "text": "Ghost Block, crafted 8 at a time from Spectral Essence (dropped by Ghosts) around a glass block. Right-click it with a full block to disguise it as that block. Living creatures pass straight through it, slowed down, so it makes hidden doors and secret walls. Mobs cannot spawn on it."
  },
  {
   "items": [

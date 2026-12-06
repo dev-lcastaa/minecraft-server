@@ -3,7 +3,7 @@
   "items": [
    "farmersrespite:black_cod"
   ],
-  "text": "A hearty fish dish made with cod, eaten as a meal."
+  "text": "Black Cod, crafted from cooked cod, black tea leaves, cabbage and cooked rice in a bowl. Eat it for 10 hunger, Nourishment for 3 minutes and Caffeinated for 30 seconds."
  },
  {
   "items": [
@@ -11,7 +11,7 @@
    "farmersrespite:long_black_tea",
    "farmersrespite:strong_black_tea"
   ],
-  "text": "Black tea brewed in a Kettle. Gives a Strength-type boost; the long version lasts longer and the strong version is more potent."
+  "text": "Black tea, brewed in a Kettle from black tea leaves. Gives Caffeinated (faster movement and attacks): 30 seconds, 45 seconds for Long, or Caffeinated II for 15 seconds for Strong. In this pack it also quenches thirst and warms you by 5 degrees."
  },
  {
   "items": [
@@ -19,7 +19,7 @@
    "farmersrespite:green_tea_leaves",
    "farmersrespite:yellow_tea_leaves"
   ],
-  "text": "Tea leaves picked from tea bushes. Dry or ferment them and brew in a Kettle to make tea."
+  "text": "Tea leaves harvested from a tea bush. The bush's age decides the leaf: young bushes give green leaves, middle-aged give yellow, and older bushes give black. Brew them in a Kettle into tea."
  },
  {
   "items": [
@@ -34,7 +34,7 @@
   "items": [
    "farmersrespite:blazing_chili"
   ],
-  "text": "A spicy meal that grants fire resistance when eaten."
+  "text": "Blazing Chili, a fiery meal cooked in a cooking pot with coffee beans. Eat it for 10 hunger and Fire Resistance."
  },
  {
   "items": [
@@ -42,19 +42,19 @@
    "farmersrespite:long_coffee",
    "farmersrespite:strong_coffee"
   ],
-  "text": "Coffee brewed in a Kettle from coffee beans. Gives a Speed boost; long lasts longer, strong is more potent."
+  "text": "Coffee, brewed in a Kettle from coffee beans. Gives Caffeinated (faster movement and attacks): Caffeinated II for 5 minutes, 10 minutes of Caffeinated I for Long, or Caffeinated III for 2.5 minutes for Strong. In this pack it also quenches thirst and warms you by 5 degrees."
  },
  {
   "items": [
    "farmersrespite:coffee_beans"
   ],
-  "text": "Roasted beans from coffee berries, used to brew coffee and bake coffee cake."
+  "text": "Coffee Beans, cut from coffee berries on a cutting board with a knife. Brew coffee with them, or use them in coffee cake and blazing chili."
  },
  {
   "items": [
    "farmersrespite:coffee_berries"
   ],
-  "text": "Berries from coffee bushes. Plant them to grow coffee, or process into coffee beans."
+  "text": "Coffee Berries grow on coffee bushes, found wild in Basalt Deltas in the Nether. Eating them gives 10 seconds of Caffeinated but has an 80% chance of 5 seconds of Wither. Cut them into Coffee Beans, or replant them."
  },
  {
   "items": [
@@ -68,14 +68,14 @@
    "farmersrespite:coffee_cake_slice",
    "farmersrespite:rose_hip_pie_slice"
   ],
-  "text": "A slice of coffee cake or rose hip pie, eaten as a snack."
+  "text": "A slice of coffee cake or rose hip pie. Coffee cake gives 30 seconds of Caffeinated; rose hip pie gives 20 seconds of Regeneration."
  },
  {
   "items": [
    "farmersrespite:dandelion_tea",
    "farmersrespite:long_dandelion_tea"
   ],
-  "text": "Dandelion tea brewed in a Kettle. Provides healing; the long version lasts longer."
+  "text": "Dandelion tea, brewed in a Kettle. Gives Comfort for 3 minutes, or 4.5 minutes for Long. In this pack it also quenches thirst and warms you by 5 degrees."
  },
  {
   "items": [
@@ -83,7 +83,7 @@
    "farmersrespite:long_gamblers_tea",
    "farmersrespite:strong_gamblers_tea"
   ],
-  "text": "A risky tea brewed in a Kettle that gives a random effect when drunk."
+  "text": "Gambler's Tea, brewed in a Kettle from coffee berries and glow berries. Each sip has a 50% chance of Glowing (plus Night Vision for Strong) or Wither. In this pack it also quenches thirst and warms you by 5 degrees."
  },
  {
   "items": [
@@ -91,13 +91,13 @@
    "farmersrespite:long_green_tea",
    "farmersrespite:strong_green_tea"
   ],
-  "text": "Green tea brewed in a Kettle. Gives a protective buff; long lasts longer, strong is more potent."
+  "text": "Green tea, brewed in a Kettle from green tea leaves. Gives Haste for 3 minutes, 4.5 minutes for Long, or Haste II for 1.5 minutes for Strong. In this pack it also quenches thirst and warms you by 5 degrees."
  },
  {
   "items": [
    "farmersrespite:green_tea_cookie"
   ],
-  "text": "A cookie baked with green tea, eaten as a snack."
+  "text": "Green Tea Cookie, crafted from green tea leaves. Eat it for 2 hunger and 10 seconds of Haste."
  },
  {
   "items": [
@@ -110,13 +110,13 @@
    "farmersrespite:long_apple_cider",
    "farmersrespite:strong_apple_cider"
   ],
-  "text": "Apple cider brewed in a Kettle. Long lasts longer and strong is more potent."
+  "text": "Kettle-brewed apple cider. Long Apple Cider gives Absorption for 1.5 minutes; Strong Apple Cider gives Absorption II for 30 seconds. In this pack it also quenches thirst and warms you by 5 degrees."
  },
  {
   "items": [
    "farmersrespite:nether_wart_sourdough"
   ],
-  "text": "A bread made with nether wart, eaten as food."
+  "text": "Nether Wart Sourdough, crafted from nether wart and brown and red mushrooms. Eat it for 4 hunger; it has an 80% chance of Weakness for 10 seconds."
  },
  {
   "items": [
@@ -124,7 +124,7 @@
    "farmersrespite:long_purulent_tea",
    "farmersrespite:strong_purulent_tea"
   ],
-  "text": "A tea brewed from nether wart in a Kettle. Drink it for a beneficial effect; long lasts longer, strong is stronger."
+  "text": "Purulent tea, brewed in a Kettle from nether wart and a fermented spider eye. It extends one of your active effects by 15 seconds (30 seconds for Strong), but the normal and Long versions also give a short Weakness. In this pack it also quenches thirst and warms you by 5 degrees."
  },
  {
   "items": [
@@ -132,49 +132,49 @@
    "farmersrespite:long_rose_hip_tea",
    "farmersrespite:strong_rose_hip_tea"
   ],
-  "text": "Rose hip tea brewed in a Kettle. Gives a health-related boost; long lasts longer, strong is more potent."
+  "text": "Rose hip tea, brewed in a Kettle. Gives Regeneration for 10 seconds, 15 seconds for Long, or Regeneration II for 10 seconds for Strong. In this pack it also quenches thirst and warms you by 5 degrees."
  },
  {
   "items": [
    "farmersrespite:rose_hips"
   ],
-  "text": "Berries gathered from rose bushes, used for rose hip tea and pie."
+  "text": "Rose Hips, cut from a rose bush on a cutting board with a knife. Used for rose hip tea and rose hip pie."
  },
  {
   "items": [
    "farmersrespite:strong_hot_cocoa"
   ],
-  "text": "A strong hot cocoa brewed in a Kettle. A warming drink with a more potent effect."
+  "text": "Strong Hot Cocoa, brewed in a Kettle from hot cocoa and honey. It clears 2 harmful effects and warms you by 5 degrees."
  },
  {
   "items": [
    "farmersrespite:strong_melon_juice"
   ],
-  "text": "A strong melon juice brewed in a Kettle, drunk for a potent effect."
+  "text": "Strong Melon Juice, brewed in a Kettle from melon juice and honey. It gives Instant Health. In this pack it cools you by 5 degrees."
  },
  {
   "items": [
    "farmersrespite:tea_curry"
   ],
-  "text": "A curry flavoured with tea, eaten as a hearty meal."
+  "text": "Tea Curry, cooked in a cooking pot with yellow tea leaves. Eat it for 10 hunger and Resistance for 30 seconds."
  },
  {
   "items": [
    "farmersrespite:tea_seeds"
   ],
-  "text": "Seeds from tea bushes. Plant them on farmland to grow tea."
+  "text": "Tea Seeds, dropped by tea bushes. Plant them to grow a tea bush, then harvest leaves as it ages."
  },
  {
   "items": [
    "farmersrespite:wild_coffee_bush"
   ],
-  "text": "A wild coffee bush found in the world. Harvest it for coffee berries."
+  "text": "Wild coffee bush, found in Basalt Deltas in the Nether. Break it for coffee berries."
  },
  {
   "items": [
    "farmersrespite:wild_tea_bush"
   ],
-  "text": "A wild tea bush found in the world. Harvest it for tea leaves and seeds."
+  "text": "Wild tea bush, found in swamps. Break it for tea seeds."
  },
  {
   "items": [
@@ -182,6 +182,6 @@
    "farmersrespite:long_yellow_tea",
    "farmersrespite:strong_yellow_tea"
   ],
-  "text": "Yellow tea brewed in a Kettle. Gives a Haste-type boost; long lasts longer, strong is more potent."
+  "text": "Yellow tea, brewed in a Kettle from yellow tea leaves. Gives Resistance for 3 minutes, 4.5 minutes for Long, or Resistance II for 1.5 minutes for Strong. In this pack it also quenches thirst and warms you by 5 degrees."
  }
 ]

@@ -3,7 +3,7 @@
   "items": [
    "endersdelight:endstone_stove"
   ],
-  "text": "A stove made of end stone for the End. Works like the Farmer's Delight stove: place a cooking pot or skillet on top and it heats with fuel."
+  "text": "An End Stone Stove, crafted from end stone bricks, obsidian, dragon's breath and a campfire. Light it to heat a cooking pot or skillet placed on top, like the Farmer's Delight stove."
  },
  {
   "items": [
@@ -15,67 +15,67 @@
   "items": [
    "endersdelight:ender_shard"
   ],
-  "text": "A shard of ender material, used as an ingredient in Ender's Delight recipes."
+  "text": "Ender Shards. Place an ender pearl on a cutting board and strike it with cobblestone to break it into 2 shards."
  },
  {
   "items": [
    "endersdelight:sight_fragment"
   ],
-  "text": "A fragment gained from enderman eyes, used as an ingredient in Ender's Delight recipes."
+  "text": "Sight Fragments. Place an Enderman Sight on a cutting board and strike it with cobblestone to break it into 2 fragments."
  },
  {
   "items": [
    "endersdelight:enderman_sight"
   ],
-  "text": "An enderman sight ingredient used in Ender's Delight recipes."
+  "text": "Enderman Sight, an eye dropped when you kill an Enderman with a knife. Crush it on a cutting board with cobblestone into Sight Fragments."
  },
  {
   "items": [
    "endersdelight:voidpepper"
   ],
-  "text": "A spicy pepper from the End used as a cooking ingredient. Can be crushed into a seasoning."
+  "text": "Voidpepper grows wild on the outer End islands. Cut it on a cutting board or mill it with Create into Crushed Voidpepper, a spice for curries, stews and steak fries."
  },
  {
   "items": [
    "endersdelight:crushed_voidpepper"
   ],
-  "text": "Crushed voidpepper seasoning used in Ender's Delight recipes."
+  "text": "Crushed Voidpepper, made by cutting or milling Voidpepper. A spice for curries, Amberveil Stew and Steak Fries."
  },
  {
   "items": [
    "endersdelight:amberveil"
   ],
-  "text": "Amberveil, an ingredient from the End used in Ender's Delight dishes."
+  "text": "Amberveil, a mushroom that grows wild on the outer End islands. An ingredient in Amberveil Stew, Amberveiled Curry, Chicken Curry and Veil of Flames Risotto."
  },
  {
   "items": [
    "endersdelight:ethereal_saffron"
   ],
-  "text": "A rare End spice used in Ender's Delight dishes."
+  "text": "Ethereal Saffron, harvested from saffron bushes on the outer End islands. A spice for Amberveil Stew, Chicken Curry and Veil of Flames Risotto."
  },
  {
   "items": [
    "endersdelight:chorusflame"
   ],
-  "text": "A fiery chorus-based ingredient used in Ender's Delight recipes."
+  "text": "Chorusflame, a flame-like plant that grows wild on the outer End islands. Break it to collect it; it is mainly decorative."
  },
  {
   "items": [
    "endersdelight:mite_crust"
   ],
-  "text": "A crust made from endermite, used as an ingredient in Ender's Delight foods."
+  "text": "Mite Crust, dropped when you kill an Endermite with a knife. Edible raw and used in Ender's Delight recipes."
  },
  {
   "items": [
    "endersdelight:shulker_mollusk"
   ],
-  "text": "Mollusk meat taken from a shulker, used in Ender's Delight recipes."
+  "text": "Shulker Mollusk, dropped when you kill a Shulker with a knife. Edible, or cut it on a cutting board into Shulker Filets."
  },
  {
   "items": [
    "endersdelight:shulker_filet"
   ],
-  "text": "A cut of shulker meat, used as an ingredient in Ender's Delight dishes."
+  "text": "Shulker Filet, cut from a Shulker Mollusk on a cutting board. A raw meat ingredient for Ender's Delight dishes."
  },
  {
   "items": [
@@ -103,47 +103,67 @@
  },
  {
   "items": [
-   "endersdelight:chorus_stew",
-   "endersdelight:chorus_stew_wood"
+   "endersdelight:pearl_pasta_wood",
+   "endersdelight:twisted_cereal_wood",
+   "endersdelight:chorus_stew_wood",
+   "endersdelight:ender_paella_wood",
+   "endersdelight:endermite_stew_wood"
+  ],
+  "text": "Unused item models left in Ender's Delight for wooden-bowl versions of its dishes. The mod never registers them as items, so they cannot be obtained; the real dishes are served in a Shulker Bowl."
+ },
+ {
+  "items": [
+   "endersdelight:chorus_stew"
   ],
   "text": "Chorus stew, a hearty meal cooked in a cooking pot from chorus fruit. Serve it with a bowl; the wood variant is its placed display feast."
  },
  {
   "items": [
-   "endersdelight:amberveil_stew",
-   "endersdelight:amberveiled_curry",
-   "endersdelight:chicken_curry",
-   "endersdelight:veil_of_flames_risotto"
+   "endersdelight:amberveil_stew"
   ],
-  "text": "Hearty End-themed meals cooked in a cooking pot. Serve with a bowl or plate and eat to restore hunger."
+  "text": "Amberveil Stew, cooked in a cooking pot from Amberveil, Crushed Voidpepper and Ethereal Saffron, served in a Shulker Bowl. Restores 4 hunger and gives Regeneration for 30 seconds and Speed for 2 minutes."
  },
  {
   "items": [
-   "endersdelight:ender_paella",
-   "endersdelight:ender_paella_wood"
+   "endersdelight:amberveiled_curry"
+  ],
+  "text": "Amberveiled Curry, cooked in a cooking pot from Amberveil, Crushed Voidpepper and a chorus flower, served in a Shulker Bowl. Restores 5 hunger and gives Absorption for 3 minutes and Speed for 2 minutes."
+ },
+ {
+  "items": [
+   "endersdelight:chicken_curry"
+  ],
+  "text": "Chicken Curry, cooked in a cooking pot with Amberveil, Crushed Voidpepper and Ethereal Saffron, served in a Shulker Bowl. Restores 7 hunger with high saturation and gives Nourishment for 5 minutes."
+ },
+ {
+  "items": [
+   "endersdelight:veil_of_flames_risotto"
+  ],
+  "text": "Veil of Flames Risotto, cooked in a cooking pot from Amberveil, Ethereal Saffron and a chorus flower, served in a Shulker Bowl. Restores 7 hunger with high saturation and gives Fire Resistance for 2 minutes."
+ },
+ {
+  "items": [
+   "endersdelight:ender_paella"
   ],
   "text": "Ender paella, a rich rice dish cooked in a cooking pot. The wood variant is the placed feast form."
  },
  {
   "items": [
-   "endersdelight:endermite_stew",
-   "endersdelight:endermite_stew_wood"
+   "endersdelight:endermite_stew"
   ],
   "text": "Endermite stew, a meal cooked in a cooking pot. The wood variant is the placed feast form."
  },
  {
   "items": [
-   "endersdelight:pearl_pasta",
-   "endersdelight:pearl_pasta_wood"
+   "endersdelight:pearl_pasta"
   ],
-  "text": "Pearl pasta, an ender-themed pasta dish cooked in a cooking pot. The wood variant is the placed feast form."
+  "text": "Pearl Pasta, cooked in a cooking pot from pasta, Chorus Juice and Enderman loot, served in a Shulker Bowl. Restores 4 hunger and gives Nourishment for 5 minutes."
  },
  {
   "items": [
-   "endersdelight:twisted_cereal",
-   "endersdelight:twisted_cereal_wood"
+   "endersdelight:twisted_cereal"
   ],
-  "text": "Twisted cereal, a bowl of End-themed cereal. The wood variant is the placed feast form."
+  "text": "Twisted Cereal, crafted from Enderman Sight, Enderman loot and a milk bottle in a Shulker Bowl. Restores 4 hunger and gives Ender Phasing for 90 seconds: you teleport a short distance when attacked, but water and rain hurt you."
  },
  {
   "items": [
@@ -154,12 +174,32 @@
  },
  {
   "items": [
-   "endersdelight:crawling_sandwich",
-   "endersdelight:crispy_skewer",
-   "endersdelight:steak_fries",
-   "endersdelight:strange_eclair",
+   "endersdelight:crawling_sandwich"
+  ],
+  "text": "Crawling Sandwich, crafted from bread, Mite Crust, Shulker loot and chorus fruit. Restores 3 hunger and gives Resistance for 90 seconds, but also Nausea for 20 seconds."
+ },
+ {
+  "items": [
+   "endersdelight:crispy_skewer"
+  ],
+  "text": "Crispy Skewer, crafted from Mite Crust, chorus fruit and popped chorus fruit on a stick. A quick snack that restores 2 hunger."
+ },
+ {
+  "items": [
+   "endersdelight:steak_fries"
+  ],
+  "text": "Steak Fries, cooked in a cooking pot from beef, Crushed Voidpepper and a milk bottle, served in a Shulker Bowl. Restores 6 hunger; no effects."
+ },
+ {
+  "items": [
+   "endersdelight:strange_eclair"
+  ],
+  "text": "Strange Eclair, crafted from an eye of ender, sugar and wheat. Restores 5 hunger and gives Night Vision for 30 seconds."
+ },
+ {
+  "items": [
    "endersdelight:uncanny_cookies"
   ],
-  "text": "Ready-to-eat End-themed snacks and meals from Ender's Delight. Eat them to restore hunger."
+  "text": "Uncanny Cookies, crafted from Mite Crust, sugar and wheat. Restores 5 hunger but gives Nausea for 30 seconds."
  }
 ]

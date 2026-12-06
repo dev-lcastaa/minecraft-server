@@ -268,13 +268,13 @@
    "dawnoftimebuilder:blue_round_template",
    "dawnoftimebuilder:blue_wave_template"
   ],
-  "text": "Blue ceramic-style pattern templates in round and wave designs, used as decorative wall blocks."
+  "text": "Blue Round and Blue Wave Templates, decorative blocks crafted from blue painted stone, showing carved patterns."
  },
  {
   "items": [
    "dawnoftimebuilder:calcite_powder"
   ],
-  "text": "A fine white powder made from calcite. Used as an ingredient to craft plaster and limestone-style building blocks."
+  "text": "Calcite Powder, made by smelting or blasting calcite. Craft it with a water bucket and a weathered oak slab into Lime or Yellow Pigmented Lime."
  },
  {
   "items": [
@@ -551,7 +551,7 @@
   "items": [
    "dawnoftimebuilder:pre_columbian"
   ],
-  "text": "A Pre-Columbian themed decorative block, part of the mod's Pre-Columbian building set."
+  "text": "Icon used for Dawn of Time's Pre-Columbian building tab. It is not a real block or item and cannot be obtained."
  },
  {
   "items": [
@@ -709,7 +709,7 @@
   "items": [
    "dawnoftimebuilder:lime"
   ],
-  "text": "A lime plaster block used to build white-washed walls."
+  "text": "Lime, crafted from calcite powder, a water bucket and a weathered oak slab. Used to craft Lime Wattle and Daub."
  },
  {
   "items": [
@@ -994,7 +994,7 @@
   "items": [
    "dawnoftimebuilder:white_spiral_template"
   ],
-  "text": "A template used to paint a white spiral pattern onto painted blocks."
+  "text": "White Spiral Template, a decorative block crafted from white painted stone, showing a carved spiral pattern."
  },
  {
   "items": [
@@ -1138,25 +1138,25 @@
   "items": [
    "dawnoftimebuilder:unfired_clay_roof_tile"
   ],
-  "text": "An unfired roof tile. Smelt it in a furnace to harden it into a roof tile."
+  "text": "Unfired Clay Roof Tile, crafted from clay balls and gray dye. Smelt it into a Gray Clay Roof Tile."
  },
  {
   "items": [
    "dawnoftimebuilder:unfired_clay_round_tile"
   ],
-  "text": "An unfired round tile. Smelt it in a furnace to harden it into a round tile."
+  "text": "Unfired Clay Round Tile, crafted from clay balls and green dye. Smelt it into a Green Clay Roof Tile."
  },
  {
   "items": [
    "dawnoftimebuilder:unfired_clay_tile"
   ],
-  "text": "An unfired clay tile. Smelt it in a furnace to harden it into a clay tile."
+  "text": "Unfired Clay Tile, crafted from clay balls. Smelt it into a Clay Tile."
  },
  {
   "items": [
    "dawnoftimebuilder:yellow_pigmented_lime"
   ],
-  "text": "Lime pigmented yellow, used to make yellow plastered stone."
+  "text": "Yellow Pigmented Lime, crafted from calcite powder, yellow and orange dye, a water bucket and a weathered oak slab. Used to craft Yellow Wattle and Daub."
  },
  {
   "items": [

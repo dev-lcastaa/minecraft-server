@@ -13,7 +13,7 @@
 {"items": ["scorpion_boots", "scorpion_chestplate", "scorpion_helmet", "scorpion_leggings"], "text": "Scorpion armor set, crafted from scorpion chitin."},
 {"items": ["shrike_boots", "shrike_chestplate", "shrike_helmet", "shrike_leggings"], "text": "Shrike armor set, an upgraded armor made at a smithing table with the Shrike smithing template."},
 {"items": ["shrike_upgrade_smithing_template"], "text": "A smithing template used to upgrade armor into Shrike armor at a smithing table."},
-{"items": ["ghost_block"], "text": "A spectral block dropped by or related to ghosts; a decorative block from Fangs n Claws."},
+{"items": ["ghost_block"], "text": "Ghost Block, crafted 8 at a time from Spectral Essence (dropped by Ghosts) around a glass block. Right-click it with a full block to disguise it as that block. Living creatures pass straight through it, slowed down, so it makes hidden doors and secret walls. Mobs cannot spawn on it."},
 {"items": ["horse_blanket", "sturdy_saddle"], "text": "Mount gear: the horse blanket and sturdy saddle can be equipped on rideable animals for extra protection or utility."},
 {"items": ["silver_sword"], "text": "A sword made of silver, especially effective against undead and ghostly creatures."},
 {"items": ["snow_duvet"], "text": "A cozy duvet material from frosty creatures, used in crafting."},

@@ -15,7 +15,7 @@
    "mekanismdelight:subatomic_jelly",
    "mekanismdelight:thermonuclear_jelly"
   ],
-  "text": "Jellies themed on Mekanism materials and alloy tiers. Eaten as a sweet snack."
+  "text": "Alloy jellies, one per Mekanism alloy tier from Infused to Creative. Each is a small sweet snack worth 2 hunger with no special effect. The Alloy Jelly Medley is a placeable platter crafted from a Robit and the alloys; serve jellies from it."
  },
  {
   "items": [
@@ -32,14 +32,19 @@
    "mekanismdelight:subatomic_shake",
    "mekanismdelight:thermonuclear_shake"
   ],
-  "text": "Milkshakes themed on Mekanism materials and tiers. Drink them as a sweet treat."
+  "text": "Alloy milkshakes, crafted from a glass bottle, sugar and a Mekanism alloy. Drinking one restores 6 hunger and clears harmful effects that milk would cure. Higher tiers clear more: 1 effect for the lowest tier, up to all of them for the Creative shake."
  },
  {
   "items": [
-   "mekanismdelight:antimatter_stew",
+   "mekanismdelight:antimatter_stew"
+  ],
+  "text": "Antimatter Stew, made in the Antiprotonic Nucleosynthesizer. Eating it sets off a huge explosion and kills you outright, despite its absurd food value. It is a joke item, so don't eat it."
+ },
+ {
+  "items": [
    "mekanismdelight:robit_stew"
   ],
-  "text": "Whimsical stews themed on Mekanism items, eaten from a bowl."
+  "text": "Robit Stew, cooked in a Cooking Pot from two Formerly Robit, a carrot and a potato. Restores 16 hunger but hurts you for 1 heart when eaten."
  },
  {
   "items": [
@@ -60,13 +65,13 @@
    "mekanismdelight:dt_drink",
    "mekanismdelight:fissile_fuel_drink"
   ],
-  "text": "Novelty drinks themed on Mekanism fuels."
+  "text": "DT Drink is cooked from a bucket of Fusion Fuel in a Cooking Pot. Fissile Fuel Drink is made by injecting Fissile Fuel gas into a glass bottle. Both need Mekanism Generators, and the fissile drink is radioactive."
  },
  {
   "items": [
    "mekanismdelight:formerly_robit"
   ],
-  "text": "A joke dish themed on a Robit, eaten as food."
+  "text": "What is left of a Robit after cutting it on a Cutting Board with a knife (gives 2). Cook two with a carrot and a potato in a Cooking Pot to make Robit Stew."
  },
  {
   "items": [
@@ -74,13 +79,13 @@
    "mekanismdelight:polonium_hamburger",
    "mekanismdelight:sawdust_hamburger"
   ],
-  "text": "Themed hamburgers made from Mekanism materials, eaten as a hearty meal."
+  "text": "Mekanism hamburgers. The Sawdust Hamburger restores 12 hunger. The Plutonium and Polonium Hamburgers restore 8 but are radioactive and irradiate you when eaten (Mekanism radiation), so wear a Hazmat suit or avoid them."
  },
  {
   "items": [
    "mekanismdelight:polonium_ice_cream"
   ],
-  "text": "A frozen dessert themed on polonium."
+  "text": "Polonium Ice Cream, made in a late-game processing recipe. It restores 4 hunger but is radioactive and irradiates you when eaten."
  },
  {
   "items": [
@@ -92,6 +97,6 @@
   "items": [
    "mekanismdelight:sps_pie"
   ],
-  "text": "A pie themed on the Supercritical Phase Shifter, eaten as a dessert."
+  "text": "Supercritical Phase Shifter Pie, a 16-hunger dessert with a shimmering name. Each time you eat it there is a 1 in 100 chance to get an Antimatter Pellet."
  }
 ]

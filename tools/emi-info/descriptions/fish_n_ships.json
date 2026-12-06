@@ -61,7 +61,7 @@
    "spruce_dinghy",
    "warped_dinghy"
   ],
-  "text": "Small wooden dinghy boat for a rider or two. Place it on water with right-click; see EMI for its recipe."
+  "text": "A small rowing boat. Only the Driftwood Dinghy can be crafted (a driftwood canoe, driftwood planks and a wooden shovel). The other wood types have no recipe in this version, so they come from the creative menu or commands. Right-click water to place it."
  },
  {
   "items": [
@@ -77,7 +77,7 @@
    "spruce_dinghy_with_chest",
    "warped_dinghy_with_chest"
   ],
-  "text": "A dinghy with a chest attached for carrying cargo. Sneak and right-click it to open the storage."
+  "text": "A dinghy with a chest for cargo: craft a dinghy together with a chest (only the driftwood version is craftable). Sneak and right-click it to open the storage."
  },
  {
   "items": [

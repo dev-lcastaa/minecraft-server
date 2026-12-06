@@ -76,7 +76,7 @@
   "items": [
    "the_bumblezone:bee_cannon"
   ],
-  "text": "A cannon that fires bees at targets. Load it with bees and use it to launch them."
+  "text": "Bee Cannon. Stores up to 3 bees. Hold use, then release to fire them; the bees briefly attack whatever non-bee mob you were looking at. Repair it with Sugar Infused Stone or Cobblestone."
  },
  {
   "items": [
@@ -154,7 +154,7 @@
   "items": [
    "the_bumblezone:crystal_cannon"
   ],
-  "text": "A cannon that fires honey crystal shards or similar ammo at targets. Load it and use it as a ranged weapon."
+  "text": "Crystal Cannon. Stores up to 3 Honey Crystal Shards. Hold use, then release to fire them for high damage and knockback. Repair it with Honey Crystal Shards or Sugar Infused Stone or Cobblestone."
  },
  {
   "items": [
@@ -193,7 +193,7 @@
    "the_bumblezone:essence_radiance",
    "the_bumblezone:essence_raging"
   ],
-  "text": "Essences are rewards obtained from Bumblezone boss and structure rituals. Hold them to receive special effects, calm, knowing, life, radiance or rage."
+  "text": "Essences from the coloured Sempiternal Sanctum events; hold one in your offhand. Blue (Calming): mobs stop being angry at you. Red (Raging): kill highlighted monsters for stacking Strength. Green (Life): grows plants and heals allies and pets. Purple (Knowing): highlights mobs, chests and spawners and names your structure. Yellow (Radiance): buffs and armour repair in sunlight. White (Continuity): saves you from death. Essence of the Bees (Bee Queen questline) is eaten for permanent bee-friendly perks."
  },
  {
   "items": [
@@ -291,7 +291,7 @@
   "items": [
    "the_bumblezone:potion_candle"
   ],
-  "text": "A candle that releases potion effects when lit. Made using potions and wax."
+  "text": "Potion Candle, a Super Candle crafted with potions. While lit it gives nearby entities the effects of the potions used to craft it. When its power runs out it goes out; relight it to restart the effects."
  },
  {
   "items": [

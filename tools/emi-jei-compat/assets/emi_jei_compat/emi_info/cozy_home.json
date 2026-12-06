@@ -235,7 +235,7 @@
    "cozy_home:white_lamp",
    "cozy_home:yellow_lamp"
   ],
-  "text": "Decorative lamp in every dye colour. Place it on a surface for cozy room decoration."
+  "text": "Cozy table lamp in every dye colour, crafted from a lantern, matching wool and a wooden slab. Right-click it to switch the light on or off."
  },
  {
   "items": [
@@ -256,7 +256,7 @@
    "cozy_home:white_tent",
    "cozy_home:yellow_tent"
   ],
-  "text": "Decorative tent in every dye colour for camping scenes and outdoor decoration."
+  "text": "Decorative tent in every dye colour, crafted from sticks and matching wool. Right-click it to open or close the tent flap."
  },
  {
   "items": [
@@ -315,7 +315,7 @@
    "cozy_home:large_spruce_stump",
    "cozy_home:large_warped_fungus"
   ],
-  "text": "Large decorative stump or fungus table in different wood and fungus types, used as a rustic table."
+  "text": "Large stump table (or fungus table for crimson and warped), crafted from logs of that wood. Placed side by side, stumps connect into one longer table."
  },
  {
   "items": [
@@ -360,18 +360,18 @@
   "items": [
    "cozy_home:stump_chair"
   ],
-  "text": "Rustic stump used as a seat; right-click to sit on it."
+  "text": "Low stump seat. Right-click it to sit down. It has no crafting recipe, so you can only get it from the creative menu or with commands."
  },
  {
   "items": [
    "cozy_home:telescope"
   ],
-  "text": "Decorative telescope furniture block that can be placed in a room or on a balcony."
+  "text": "Telescope, crafted from a spyglass, copper, gold and sticks. Right-click it at night under open sky to read the moon phase and a hint about what it means, such as slimes peaking at full moon. It won't work by day or without sky access."
  },
  {
   "items": [
    "cozy_home:andesite_brick"
   ],
-  "text": "Andesite brick material from Cozy Home, used for decorative building."
+  "text": "Andesite brick, a crafting material stonecut from andesite. Used in the spruce fireplace and can be crafted back into andesite."
  }
 ]

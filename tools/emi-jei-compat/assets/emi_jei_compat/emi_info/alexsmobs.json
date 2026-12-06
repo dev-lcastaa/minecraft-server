@@ -172,7 +172,7 @@
   "items": [
    "alexsmobs:ancient_dart"
   ],
-  "text": "A dart used as ammunition for ranged attacks. Found as loot rather than crafted."
+  "text": "Ancient Dart, found in jungle temple chests and dispensers. Give it to a tamed Capuchin Monkey to arm it: instead of throwing objects, the monkey shoots darts at its targets. The dart drops back off if the monkey is untamed."
  },
  {
   "items": [
@@ -501,13 +501,13 @@
   "items": [
    "alexsmobs:ghostly_pickaxe"
   ],
-  "text": "A pickaxe with a spectral look. Used to mine blocks."
+  "text": "Ghostly Pickaxe, an iron-tier pickaxe dropped by Underminers. Drops from blocks it mines go into a hidden 9-slot ghost store and are fed straight into your inventory instead of landing on the ground. Fortune and Silk Touch work as normal; repair it with phantom membrane."
  },
  {
   "items": [
    "alexsmobs:gongylidia"
   ],
-  "text": "Fungus food cultivated by Leafcutter Ants."
+  "text": "Gongylidia, the fungus grown by Leafcutter Ants. Harvest it from a Leafcutter Ant Chamber underground; put shroomlight near the chamber so the ants don't attack you. Edible (3 hunger) and used in Alex's Delight Gongylidia Bruschetta."
  },
  {
   "items": [
@@ -531,7 +531,7 @@
   "items": [
    "alexsmobs:halo"
   ],
-  "text": "A cosmetic halo worn on the head."
+  "text": "Halo, a render-only easter egg item with no use. It appears above a Gorilla named \"Harambe\" or a Kangaroo named \"Roger\". It isn't obtainable in survival."
  },
  {
   "items": [
@@ -568,7 +568,7 @@
   "items": [
    "alexsmobs:lava_bottle"
   ],
-  "text": "A bottle filled with lava, used as an ingredient and by certain mobs. Handle with care."
+  "text": "Lava Bottle. Right-click lava with a glass bottle to fill one (it sets you on fire), or fill it with a Create Spout. Brew it into a Potion of Lava Vision, which lets you see through lava. Create can empty it back into lava."
  },
  {
   "items": [
@@ -642,7 +642,7 @@
   "items": [
    "alexsmobs:mysterious_worm"
   ],
-  "text": "A strange worm item related to Void Worms."
+  "text": "Mysterious Worm, made by putting a Crimson Mosquito Larva in a Capsid. Throw it into the void in the End to summon the Void Worm boss."
  },
  {
   "items": [
@@ -655,7 +655,7 @@
   "items": [
    "alexsmobs:pigshoes"
   ],
-  "text": "Boots with an ancient piglin look. Worn as equipment; found as rare loot."
+  "text": "Ancient Hogshoes, a rare reward from bartering with Piglins. Right-click a Tusklin with them to shoe it; they sit in the Tusklin's foot slot. They can be enchanted like boots, so enchantments such as Depth Strider or Frost Walker affect the Tusklin."
  },
  {
   "items": [

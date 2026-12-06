@@ -57,7 +57,7 @@
    "white_shard",
    "yellow_shard"
   ],
-  "text": "Coloured glass shards. They come from breaking stained glass and are crafted back into stained glass of the same colour."
+  "text": "Glass Shards drop when stained glass is broken without Silk Touch. Four shards of one colour craft back into a block of that stained glass."
  },
  {
   "items": [

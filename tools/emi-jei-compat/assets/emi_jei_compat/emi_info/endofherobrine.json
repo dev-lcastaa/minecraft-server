@@ -31,11 +31,15 @@
  },
  {
   "items": [
-   "endofherobrine:builder_spawn_egg",
-   "endofherobrine:lurker_spawn_egg",
-   "endofherobrine:pigman_spawn_egg"
+   "endofherobrine:builder_spawn_egg"
   ],
-  "text": "Spawn eggs for the mod's hostile Herobrine-related mobs. Use on the ground to spawn one."
+  "text": "Spawns a Builder, a form of Herobrine that wanders the world building eerie structures and leaving signs with messages. Creative-only spawn egg."
+ },
+ {
+  "items": [
+   "endofherobrine:lurker_spawn_egg"
+  ],
+  "text": "Spawns a Lurker, a form of Herobrine that watches you from a distance. Looking at it makes it angry; it then teleports in front of or behind you and attacks in melee. Creative-only spawn egg."
  },
  {
   "items": [
@@ -43,6 +47,7 @@
    "endofherobrine:cow_spawn_egg",
    "endofherobrine:husk_spawn_egg",
    "endofherobrine:pig_spawn_egg",
+   "endofherobrine:pigman_spawn_egg",
    "endofherobrine:rabbit_spawn_egg",
    "endofherobrine:sheep_spawn_egg",
    "endofherobrine:silverfish_spawn_egg",
@@ -52,6 +57,6 @@
    "endofherobrine:zombie_spawn_egg",
    "endofherobrine:zombie_villager_spawn_egg"
   ],
-  "text": "Spawn eggs for the mod's corrupted or altered versions of vanilla mobs. Use on the ground to spawn one."
+  "text": "Spawn eggs for mobs possessed by Herobrine. Possessed mobs stare at players and turn hostile; possessed animals defend each other and return to normal once the possession timer runs out. Creative-only."
  }
 ]

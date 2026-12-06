@@ -3,7 +3,7 @@
   "items": [
    "citadel:citadel_book"
   ],
-  "text": "A book item from the Citadel library that opens an in-game guide for mods that use it."
+  "text": "Citadel Book, a demo of the Citadel library's guide-book system with only example pages. It isn't used by any of the pack's content."
  },
  {
   "items": [

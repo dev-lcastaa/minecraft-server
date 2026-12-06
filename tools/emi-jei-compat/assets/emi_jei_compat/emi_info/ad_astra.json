@@ -588,19 +588,19 @@
   "items": [
    "ad_astra:astrodux"
   ],
-  "text": "A guidebook item that explains Ad Astra and its space progression. Right-click to open."
+  "text": "Astrodux, Ad Astra's in-game guidebook to space travel. Right-click to open it. The mod notes that some pages may be incomplete."
  },
  {
   "items": [
    "ad_astra:radio"
   ],
-  "text": "A decorative radio that can play music. Right-click to use."
+  "text": "Radio, crafted from steel plates and a steel rod. Place it and right-click to play real internet-streamed radio stations. Rockets and rovers also have a radio, opened with the Open Radio key."
  },
  {
   "items": [
    "ad_astra:ti_69"
   ],
-  "text": "A decorative calculator. Right-click to use."
+  "text": "TI-69, a handheld device crafted from glass panes, redstone and steel plates. Hold it to see the local oxygen, temperature and gravity."
  },
  {
   "items": [
@@ -617,25 +617,25 @@
   "items": [
    "ad_astra:space_painting"
   ],
-  "text": "A set of space-themed paintings. Place it on a wall like a normal painting."
+  "text": "Space Painting, found in Moon dungeon chests. Place it on a wall to hang one of Ad Astra's space-themed paintings."
  },
  {
   "items": [
    "ad_astra:rendered_item"
   ],
-  "text": "A technical placeholder item used for rendering. It is not meant to be obtained normally."
+  "text": "Shared item-model template that Ad Astra uses for items drawn as 3D models (globes, oxygen distributor and similar). It is not a real item and cannot be obtained."
  },
  {
   "items": [
    "ad_astra:wrench"
   ],
-  "text": "Used to rotate, dismantle and configure Ad Astra machines and pipes."
+  "text": "Wrench, crafted from iron plates and iron rods. Use it to configure Ad Astra pipes and cables, such as changing which sides connect or extract, and to adjust other machines."
  },
  {
   "items": [
    "ad_astra:zip_gun"
   ],
-  "text": "A gun that fires Ad Astra projectiles. Aim and use it to shoot."
+  "text": "Zip Gun, crafted from steel plates, a steel rod and a large gas tank. Fill it with oxygen or hydrogen, then use it to propel yourself forward. Hold a second one in your offhand to go further. Made for moving in zero gravity."
  },
  {
   "items": [

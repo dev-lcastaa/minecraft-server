@@ -207,7 +207,7 @@
    "charged_gloopstone",
    "shiny_gloopstone"
   ],
-  "text": "Special glowing variant of gloopstone found in Gloopstone Lands of the End."
+  "text": "Shiny Gloopstone is an ore in the Gloopstone Highlands; smelt it into Shiny Crystals. Charged Gloopstone is crafted from polished gloopstone, polished gloopslate and a Prismalite Shard."
  },
  {
   "items": [
@@ -372,7 +372,7 @@
    "dragling_plush",
    "dragon_lamp"
   ],
-  "text": "Dragling-themed decoration."
+  "text": "Dragling Plush (string and enderling scrap): a placeable plush that can also be held in your offhand. Dragon Lamp: a redstone lamp, dragon's breath and a Shiny Crystal make this decorative light."
  },
  {
   "items": [
@@ -491,7 +491,7 @@
   "items": [
    "floating_pouch"
   ],
-  "text": "Pouch that stores items."
+  "text": "Floating Pouch, crafted from string, enderling scrap and lurker sludge. Right-click to propel yourself upwards. It has a cooldown."
  },
  {
   "items": [
@@ -623,13 +623,13 @@
   "items": [
    "pearlescent_ring"
   ],
-  "text": "Ring crafted from Pearlescent materials."
+  "text": "Pearlescent Ring, a Curios ring crafted from a Pearlescent ingot, a Prismalite Shard and a Shiny Crystal. When you hit something it summons a Dragling minion (2 if you wear a Spirit Mask), then recharges. Arcane Recovery makes it recharge faster."
  },
  {
   "items": [
    "pearlescent_infuser"
   ],
-  "text": "Infuser that grants Pearlescent buffs when used with a Crystal Catalyst."
+  "text": "Pearlescent Infuser (golem orb and Pearlescent alloy). Place it on at least 4 matching blocks in the 3x3 below and use a Crystal Catalyst on it to give nearby players a buff. Citrine gives Serenity, Prismatic gives Swift Strikes and Shiny gives Health Boost II. It also infuses Pearlescent ingots."
  },
  {
   "items": [
@@ -695,7 +695,7 @@
    "shiny_gum",
    "shiny_spirea"
   ],
-  "text": "Shiny crystal materials and blocks from the Unusual End, used for crafting and decoration."
+  "text": "Shiny crystal materials. Shiny Crystals come from smelting Shiny Gloopstone or crushing Shiny Spirea. Shiny Spirea is a glowing End flower. Shiny Gum (crystal and end blob jelly) gives Regeneration when eaten. Shiny Charge is a thrown grenade that hits monsters, especially arthropods and undead. The blocks, bricks and tiles are decorative."
  },
  {
   "items": [
@@ -725,18 +725,63 @@
  },
  {
   "items": [
-   "stabilised_void",
-   "teleportation_anchor",
-   "void_explosive",
-   "void_mirror",
-   "void_particles_block",
-   "void_rune",
-   "void_totem",
-   "void_tracker",
-   "warped_anchor",
+   "stabilised_void"
+  ],
+  "text": "Stabilised Void, dropped by the Enderblob Queen. A boss trophy with no crafting use in this version."
+ },
+ {
+  "items": [
+   "teleportation_anchor"
+  ],
+  "text": "Teleportation Anchor (lodestone, end stone, ancient shard and prismalite). Right-click it with a Totem of the Void to link the totem to it."
+ },
+ {
+  "items": [
+   "void_explosive"
+  ],
+  "text": "Void Explosive, found in Unusual End structures. Ignite it with a fire item to set off a void explosion."
+ },
+ {
+  "items": [
+   "void_mirror"
+  ],
+  "text": "Void Mirror. Use it to gain Breach Linked: when the effect runs out, you are pulled back to where you used the mirror. It has a 25 s cooldown."
+ },
+ {
+  "items": [
+   "void_particles_block"
+  ],
+  "text": "Technical block used only to show particles for the Void Mirror. Not obtainable."
+ },
+ {
+  "items": [
+   "void_rune"
+  ],
+  "text": "Void Rune, an experience store. Right-click to put your XP into it, and sneak-use to take it back. It glows while holding XP."
+ },
+ {
+  "items": [
+   "void_totem"
+  ],
+  "text": "Totem of the Void, found in End City, Warped Ship and Wandering House chests. Works from anywhere in your inventory: if you fall into the void, it teleports you to safety instead of letting you die. Link it to a Teleportation Anchor to return there."
+ },
+ {
+  "items": [
+   "void_tracker"
+  ],
+  "text": "Void Tracker. Hold it to sonar-search for nearby Unusual End structures; it chimes and shows whether you are getting closer or farther away."
+ },
+ {
+  "items": [
+   "warped_anchor"
+  ],
+  "text": "Warped Anchor, found only in Warped Ship chests. A heavy weapon that inflicts Heaviness on hit. Held in your offhand, it clears Levitation."
+ },
+ {
+  "items": [
    "warping_waystone"
   ],
-  "text": "Void and teleportation items. Some items can be linked to a Teleportation Anchor and teleport you to it. The Void Totem triggers from anywhere in the inventory."
+  "text": "Warping Waystone (end stone, eye of ender and shards). Look at it and throw an ender pearl to teleport onto the waystone instead of where the pearl lands."
  },
  {
   "items": [

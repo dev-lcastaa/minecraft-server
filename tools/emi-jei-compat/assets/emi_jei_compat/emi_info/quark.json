@@ -549,7 +549,7 @@
    "quark:clear_shard",
    "quark:cyan_shard"
   ],
-  "text": "Shards of glass in different colours. They are decorative items related to glass and framed glass."
+  "text": "Glass Shards drop when glass or stained glass is broken without Silk Touch. Four shards of one colour craft back into a block of that glass. Wash Dirty Glass Shards with soap to get clear ones."
  },
  {
   "items": [
@@ -701,7 +701,7 @@
   "items": [
    "quark:cloud"
   ],
-  "text": "A solid cloud block found high in the sky. Collect it with a Glass Bottle to get a Cloud in a Bottle."
+  "text": "A temporary cloud block made by right-clicking the air with a Cloud in a Bottle. Other blocks can be placed against it, which helps when building in mid-air. Fill a Glass Bottle at cloud level to get a Cloud in a Bottle."
  },
  {
   "items": [
@@ -901,7 +901,7 @@
   "items": [
    "quark:hammer"
   ],
-  "text": "An experimental Quark item that changes how blocks are placed. Check the mod config; it may not be enabled in normal play."
+  "text": "Belongs to Quark's experimental Variant Selector, which would let you swap a placed block between its variants. The Variant Selector and Hammer are disabled in this pack, so it cannot be used."
  },
  {
   "items": [
@@ -1110,7 +1110,7 @@
    "quark:magenta_shard",
    "quark:orange_shard"
   ],
-  "text": "Glass shards in several colours, used to craft matching glass and framed glass."
+  "text": "Glass Shards drop when glass or stained glass is broken without Silk Touch. Four shards of one colour craft back into a block of that glass. Dirty Glass Shards come from Dirty Glass; wash them with soap to get clear shards."
  },
  {
   "items": [
@@ -1527,7 +1527,7 @@
    "quark:white_shard",
    "quark:yellow_shard"
   ],
-  "text": "Coloured glass shards. They come from breaking stained glass and are crafted back into stained glass of the same colour."
+  "text": "Glass Shards drop when stained glass is broken without Silk Touch. Four shards of one colour craft back into a block of that stained glass."
  },
  {
   "items": [

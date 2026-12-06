@@ -22,10 +22,15 @@
  },
  {
   "items": [
-   "stellarity:cursed_tome",
+   "stellarity:cursed_tome"
+  ],
+  "text": "Model for Stellarity's Cursed Tome, a written book (Stellarity items are vanilla items with custom models). Drop an enchanted book on the Altar of the Accursed to make it. It is a miniature wiki of Stellarity items that fills with entries as you discover them."
+ },
+ {
+  "items": [
    "stellarity:kaleidoscope"
   ],
-  "text": "Stellarity magical items that are used by right-clicking. Found in or crafted from materials of the mod."
+  "text": "Model for Stellarity's Kaleidoscope, a greatsword dropped by the Empress of Light when she is defeated in daytime. While held it charges up to 100; striking an enemy releases all the stored energy as one powerful discharge."
  },
  {
   "items": [

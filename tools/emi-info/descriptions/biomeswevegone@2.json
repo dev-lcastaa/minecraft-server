@@ -258,13 +258,13 @@
    "petal_wreath",
    "holly_wreath"
   ],
-  "text": "Decorative wreaths that hang on walls. Different wreaths are crafted from different plants of the mod."
+  "text": "Wall wreaths placed like item frames. Craft a plain Wreath with mushrooms, oddion bulbs, sakura and pink petals, or sweet berries to make the Mushroom, Oddion, Petal or Holly Wreath."
  },
  {
   "items": [
    "oddion_bulb"
   ],
-  "text": "Bulb of the oddion plant, found in Biomes We've Gone. Used as a decorative and crafting ingredient."
+  "text": "Bulb of the oddion crop, which comes from Oddion mobs, oddion crops and Forgotten village houses. Plant it to grow more, cook it on a campfire for Cooked Oddion Bulb, or use it to craft an Oddion Wreath."
  },
  {
   "items": [
@@ -387,14 +387,14 @@
   "items": [
    "pumpkin_burrow"
   ],
-  "text": "A pumpkin-like block structure home found in Biomes We've Gone, used as decoration."
+  "text": "The home of the Pumpkin Warden, found in pumpkin patches. Pumpkin Wardens walk back to their burrow and hide inside it. It also counts as a village point of interest."
  },
  {
   "items": [
    "mini_cactus",
    "prickly_pear_cactus"
   ],
-  "text": "Small desert cacti from Biomes We've Gone. They prick entities that touch them; the prickly pear can be harvested."
+  "text": "Small desert cacti from Biomes We've Gone that prick anything touching them. They can go in flower pots, and the prickly pear also fits the cactus crafting tags."
  },
  {
   "items": [
@@ -404,7 +404,7 @@
    "indigo_jacaranda_bush",
    "pink_allium_flower_bush"
   ],
-  "text": "Dense flowering bushes found in Biomes We've Gone. Decorative; may be sheared or broken for drops."
+  "text": "Dense flowering hydrangea and jacaranda bushes from Biomes We've Gone. Use shears on a Hydrangea Hedge to trim it back into a Hydrangea Bush. The flowers craft or mill into dye."
  },
  {
   "items": [
@@ -434,6 +434,6 @@
    "purple_sage",
    "purple_tulip"
   ],
-  "text": "Decorative flowers and plants from Biomes We've Gone. Place on suitable ground to decorate; they can be used as dye ingredients or crafting components."
+  "text": "Flowers from Biomes We've Gone biomes. Most craft into a matching vanilla dye, or mills into several dyes with Create. Most fit in flower pots."
  }
 ]

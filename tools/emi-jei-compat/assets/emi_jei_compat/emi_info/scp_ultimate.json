@@ -4,7 +4,7 @@
    "scp_ultimate:aditem_1",
    "scp_ultimate:aditem_2"
   ],
-  "text": "Small collectible items from the SCP Ultimate mod, used as ingredients or curiosities themed on SCP Foundation lore."
+  "text": "Icon-only items used by the SCP Ultimate mod for its advancements (Heart and Weed). They have no use in survival."
  },
  {
   "items": [
@@ -230,7 +230,7 @@
   "items": [
    "scp_ultimate:fine_syringe"
   ],
-  "text": "A syringe filled with a fine sample, used as a mod ingredient and for injecting."
+  "text": "Injectable booster. Using it gives Speed, Haste and Strength for 2 minutes, plus a short burst of Regeneration."
  },
  {
   "items": [
@@ -255,7 +255,7 @@
   "items": [
    "scp_ultimate:flesh_1"
   ],
-  "text": "A block of flesh, the organic growth associated with SCP-008 and SCP-035 themed builds."
+  "text": "Flesh block, crafted from raw beef and porkchops. It lines the SCP-002 (\"The Living Room\") containment cell, and is used to craft the SCP-127 and SCP-682 fragments."
  },
  {
   "items": [
@@ -507,7 +507,7 @@
   "items": [
    "scp_ultimate:orderer"
   ],
-  "text": "The Pointer, a tool used to mark and give orders to the mod's personnel."
+  "text": "The Pointer commands Class-D Personnel. Right-click a block to order the nearest Class-D within 15 blocks to follow you or move there. Crafted from an iron ingot, paper and planks."
  },
  {
   "items": [
@@ -570,7 +570,7 @@
   "items": [
    "scp_ultimate:power_1"
   ],
-  "text": "A power block that provides a redstone signal for facility machines."
+  "text": "Technical block that keycard readers and facility buttons place for a moment to emit a redstone signal when access is granted. Not meant to be placed by hand."
  },
  {
   "items": [
@@ -623,7 +623,7 @@
    "scp_ultimate:sacrificial_pedestal_1",
    "scp_ultimate:sacrificial_pedestal_2"
   ],
-  "text": "A sacrificial pedestal, an altar-like block for ritual-themed builds."
+  "text": "Sacrificial Pedestal, part of the SCP-2317 pillar structures in the SCP-2317 dimension. When a Class-D personnel dies next to the pedestal, it plays a sound and switches to its offered (second) state. It has no recipe; break it to collect it."
  },
  {
   "items": [
@@ -643,7 +643,7 @@
    "scp_ultimate:scp_063spawn",
    "scp_ultimate:scp_066spawn"
   ],
-  "text": "Containment Protocol items for individual SCPs. Right-click or place to spawn the matching SCP object or entity, which is held by the Foundation."
+  "text": "Containment Protocol for one SCP. Right-click the ground to build that SCP's containment cell with the SCP inside. The tooltip lists its object class, nickname and structure size, so make sure there is enough room. Made in the SCP Crafter from the SCP's fragment and paper."
  },
  {
   "items": [
@@ -683,7 +683,7 @@
    "scp_ultimate:scp_063frgament",
    "scp_ultimate:scp_066fragment"
   ],
-  "text": "Fragments of an SCP's containment protocol. Combine the fragments in crafting to make the matching containment item."
+  "text": "A fragment of a specific SCP, crafted from SCP-148 (Telekill Alloy) plus items themed on that SCP. Use it with paper in the SCP Crafter to make that SCP's Containment Protocol, or right-click an SCP Poster Blank with it to turn the poster into that SCP's poster."
  },
  {
   "items": [
@@ -726,7 +726,7 @@
   "items": [
    "scp_ultimate:scp_019"
   ],
-  "text": "SCP-019, the Pot of Obsidian, a hazardous container from the Foundation. Place it with care."
+  "text": "SCP-019, the Monster Pot (Keter). A large vase that keeps releasing hostile SCP-019-1 creatures around itself. Keep it contained."
  },
  {
   "items": [
@@ -786,7 +786,7 @@
   "items": [
    "scp_ultimate:scp_063"
   ],
-  "text": "SCP-063, a Foundation item from the SCP collection. Use or place it to trigger its effect."
+  "text": "SCP-063, the World's Best Toothbrush (Safe). Right-click a block within about 9 blocks to destroy it instantly. Each use costs durability and has a short cooldown."
  },
  {
   "items": [
@@ -1129,7 +1129,7 @@
   "items": [
    "scp_ultimate:scp_1032"
   ],
-  "text": "SCP-1032-RU, the Revengeful Apple. A food item with strange effects, obtained from its containment structure."
+  "text": "SCP-1032-RU, the Revengeful Apple (Safe). Eating it hurts you for 9 hearts of damage, so do not eat it at low health."
  },
  {
   "items": [
@@ -1309,7 +1309,7 @@
   "items": [
    "scp_ultimate:scp_2521_description"
   ],
-  "text": "SCP-2521 Description, an item or block describing the anomaly of SCP-2521."
+  "text": "A written file about SCP-2521. Right-click to read it. Reading it grants an advancement and can draw SCP-2521's attention, because in the lore it comes for anyone who describes it in text."
  },
  {
   "items": [
@@ -1375,7 +1375,7 @@
   "items": [
    "scp_ultimate:scp_3668_0"
   ],
-  "text": "SCP-3668-0, a component of the SCP-3668 anomaly."
+  "text": "Internal model item used to render SCP-3668 (Provenance). It is not normally obtainable."
  },
  {
   "items": [
@@ -1393,7 +1393,7 @@
   "items": [
    "scp_ultimate:scp_420_j"
   ],
-  "text": "SCP-420-J, an item consumed for temporary effects. Obtained from its containment structure."
+  "text": "SCP-420-J, \"The Best **** In The World\". A joke SCP: using it gives Regeneration with some Nausea and puffs out smoke."
  },
  {
   "items": [
@@ -1472,7 +1472,7 @@
    "scp_ultimate:scp_997spawn",
    "scp_ultimate:scp_999spawn"
   ],
-  "text": "A containment protocol item for an SCP object. Using it brings the matching SCP entity or object into the world, so it is mainly a creative or admin-style way to place SCPs."
+  "text": "Containment Protocol for one SCP. Right-click the ground to build that SCP's containment cell with the SCP inside. The tooltip lists its object class, nickname and structure size, so make sure there is enough room. Made in the SCP Crafter from the SCP's fragment and paper."
  },
  {
   "items": [
@@ -1496,7 +1496,7 @@
    "scp_ultimate:scp_997fragment",
    "scp_ultimate:scp_999fragment"
   ],
-  "text": "A fragment of a specific SCP object, used as a crafting component for that SCP's item or containment protocol."
+  "text": "A fragment of a specific SCP, crafted from SCP-148 (Telekill Alloy) plus items themed on that SCP. Use it with paper in the SCP Crafter to make that SCP's Containment Protocol, or right-click an SCP Poster Blank with it to turn the poster into that SCP's poster."
  },
  {
   "items": [
@@ -1549,7 +1549,7 @@
   "items": [
    "scp_ultimate:scp_573"
   ],
-  "text": "SCP-573, an item from the SCP Ultimate mod, a Foundation object that can be held or placed in an SCP display case."
+  "text": "SCP-573, \"The Pied Pipe\" (Euclid), a flute. Play it to give nearby creatures within 6 blocks Slowness IV, Mining Fatigue IV and Weakness IV for 16 seconds, and mobs stop walking toward you. It has 60 uses and a 5-second cooldown. It can be shown in an SCP Display Case."
  },
  {
   "items": [
@@ -1561,13 +1561,13 @@
   "items": [
    "scp_ultimate:scp_714_chestplate"
   ],
-  "text": "SCP-714, the Jaded Ring, worn in the chest slot. It is an SCP armor-type item that gives protective effects while worn."
+  "text": "SCP-714, the Jaded Ring (Safe), worn in the chest slot. While worn it slowly drains your hunger by 1 point every 5 seconds, matching the lore's drowsiness. Take it off before long trips."
  },
  {
   "items": [
    "scp_ultimate:scp_822"
   ],
-  "text": "SCP-822, an SCP object item from the SCP Ultimate mod."
+  "text": "SCP-822, the Landmine Cactus. It slowly grows upward and explodes when something walks on top of it, damaging nearby blocks."
  },
  {
   "items": [
@@ -1638,7 +1638,7 @@
   "items": [
    "scp_ultimate:scp_997"
   ],
-  "text": "SCP-997, an SCP object item from the SCP Ultimate mod."
+  "text": "SCP-997, the Vermin Suppressor. It instantly kills rats, silverfish and SCP-019's creatures that come within about 4 blocks."
  },
  {
   "items": [
@@ -1656,7 +1656,7 @@
   "items": [
    "scp_ultimate:scp_crafter"
   ],
-  "text": "SCP Crafter, a special crafting block. Right-click it to open a GUI for making SCP-related items."
+  "text": "The SCP Crafter. Exchange SCP-148 (Telekill Alloy) for a random SCP object, or craft a specific SCP's Containment Protocol from its fragment and paper. Crafted from a crafting table and reinforced iron."
  },
  {
   "items": [
@@ -1907,13 +1907,13 @@
   "items": [
    "scp_ultimate:syringe"
   ],
-  "text": "Syringe, a medical tool. Right-click to inject yourself or use on a target for the effect of its contents."
+  "text": "Basic injectable booster. Using it gives Speed, Haste and Strength for 40 seconds. Crafted from glass, iron and blaze powder, or by refilling an Empty Syringe with blaze powder."
  },
  {
   "items": [
    "scp_ultimate:very_fine_syringe"
   ],
-  "text": "Very Fine Syringe, a more precise syringe used in crafting and SCP-related procedures."
+  "text": "The strongest syringe. It gives Speed, Haste and Strength for 4 minutes plus a short burst of Regeneration, but has a 25% chance to kill whoever uses it."
  },
  {
   "items": [
@@ -1951,7 +1951,7 @@
   "items": [
    "scp_ultimate:tesla_1"
   ],
-  "text": "Tesla, a decorative tesla coil block for facility settings."
+  "text": "Electrified tesla coil block. Touching it deals a lethal electric shock."
  },
  {
   "items": [
@@ -2046,6 +2046,6 @@
   "items": [
    "scp_ultimate:wrench"
   ],
-  "text": "Wrench, a tool used to work on SCP machines and devices."
+  "text": "Facility wrench. Right-click a keycard reader to change its required access level. It also toggles lamps, fans and smoke blocks, opens SCP-008's container, sets server inputs, and disassembles facility furniture. Crafted from gold and iron ingots."
  }
 ]

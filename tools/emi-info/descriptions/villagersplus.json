@@ -3,6 +3,6 @@
 {"items": ["alchemist_table"], "text": "The job site block for the Alchemist villager. Place it near an unemployed villager to give them that profession."},
 {"items": ["occultist_table"], "text": "The Enchanted Basin, job site block for the Occultist villager. Place it near an unemployed villager to give them that profession."},
 {"items": ["oceanographer_table"], "text": "The Aquarium, job site block for the Oceanographer villager. Place it near an unemployed villager to give them that profession."},
-{"items": ["ore_grinder"], "text": "A grinder block that works as the job site for a mining-themed villager profession. Place it near an unemployed villager."},
-{"items": ["calm_food", "diet_food", "fish_food"], "text": "Special foods from Villagers Plus used for villager and animal interactions. Calming Food, Diet Food and Fish Food each serve a different purpose when fed."}
+{"items": ["ore_grinder"], "text": "Ore Grinder, crafted from a grindstone, iron and stone. It is the Miner villager's job site, and you can also use it yourself: add fuel, an ore and a pickaxe to grind vanilla ores into double drops (2 raw iron, copper, gold, coal, diamonds, emeralds or quartz; 8 redstone or lapis). A better pickaxe grinds faster."},
+{"items": ["calm_food", "diet_food", "fish_food"], "text": "Aquarium fish foods, crafted from bone meal plus seagrass (Fish Food), dried kelp (Diet Food) or a sea pickle (Calming Food). Right-click an Aquarium with them: Fish Food makes the fish bigger, Diet Food makes them smaller, and Calming Food toggles them between swimming and holding still."}
 ]

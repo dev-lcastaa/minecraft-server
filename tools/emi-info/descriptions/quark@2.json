@@ -141,7 +141,7 @@
   "items": [
    "hammer"
   ],
-  "text": "An experimental Quark item that changes how blocks are placed. Check the mod config; it may not be enabled in normal play."
+  "text": "Belongs to Quark's experimental Variant Selector, which would let you swap a placed block between its variants. The Variant Selector and Hammer are disabled in this pack, so it cannot be used."
  },
  {
   "items": [
@@ -350,7 +350,7 @@
    "magenta_shard",
    "orange_shard"
   ],
-  "text": "Glass shards in several colours, used to craft matching glass and framed glass."
+  "text": "Glass Shards drop when glass or stained glass is broken without Silk Touch. Four shards of one colour craft back into a block of that glass. Dirty Glass Shards come from Dirty Glass; wash them with soap to get clear shards."
  },
  {
   "items": [

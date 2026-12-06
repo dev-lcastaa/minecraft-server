@@ -1,14 +1,44 @@
 [
  {
   "items": [
-   "moretotems:explosive_totem_of_undying",
-   "moretotems:ghastly_totem_of_undying",
-   "moretotems:rotting_totem_of_undying",
-   "moretotems:skeletal_totem_of_undying",
-   "moretotems:stinging_totem_of_undying",
-   "moretotems:teleporting_totem_of_undying",
+   "moretotems:explosive_totem_of_undying"
+  ],
+  "text": "Crafted by surrounding a Totem of Undying with 8 gunpowder. Saves you from death like a normal totem, gives Regeneration III, Absorption V and Resistance III for a few seconds, and drops a primed TNT on you that explodes almost at once."
+ },
+ {
+  "items": [
+   "moretotems:stinging_totem_of_undying"
+  ],
+  "text": "Crafted by surrounding a Totem of Undying with 8 honey blocks. Saves you from death, gives Regeneration II (32 s) and Absorption II (75 s), and summons 6 Totem Bees that fight for you."
+ },
+ {
+  "items": [
+   "moretotems:teleporting_totem_of_undying"
+  ],
+  "text": "Crafted from a Totem of Undying with ender pearls and eyes of ender. Saves you from death, including falling into the void, and teleports you to your bed or respawn anchor (or world spawn if you have none), adding Absorption."
+ },
+ {
+  "items": [
+   "moretotems:ghastly_totem_of_undying"
+  ],
+  "text": "Crafted by surrounding a Totem of Undying with 8 ghast tears. Saves you from death and gives Regeneration II, Fire Resistance III, Levitation II (50 s) and Slow Falling II, lifting you away from danger."
+ },
+ {
+  "items": [
+   "moretotems:skeletal_totem_of_undying"
+  ],
+  "text": "Crafted by surrounding a Totem of Undying with 8 bones. Saves you from death and gives Sniper for 100 s (your arrows deal double base damage), plus Regeneration, Absorption II and Speed."
+ },
+ {
+  "items": [
    "moretotems:tentacled_totem_of_undying"
   ],
-  "text": "Themed totems of undying. Hold one in either hand and it saves you from death like the vanilla totem, adding its own themed effect when triggered."
+  "text": "Crafted by surrounding a Totem of Undying with 8 ink sacs. Saves you from death and gives Cephalopod for 100 s (blinds what you hit and blinds and slows what hits you), Conduit Power, Dolphin's Grace, Regeneration II and Absorption III. Great underwater."
+ },
+ {
+  "items": [
+   "moretotems:rotting_totem_of_undying"
+  ],
+  "text": "Crafted by surrounding a Totem of Undying with 8 rotten flesh. Saves you from death, gives Necrosis for 100 s (you heal and hurt like the undead, so Poison heals you), Absorption III and Poison, and summons 4 Totem Zombies that fight for you."
  }
 ]

@@ -269,7 +269,7 @@
    "firecracker_leaves",
    "green_apple_skyris_leaves"
   ],
-  "text": "Flowering and fruiting leaf variants of Biomes We've Gone trees. Decorative foliage that still decays without a nearby log."
+  "text": "Flowering leaf variants of Biomes We've Gone trees. They are decorative and decay without a nearby log like normal leaves."
  },
  {
   "items": [
@@ -432,7 +432,7 @@
    "flowering_jacaranda_bush",
    "blue_rose_bush"
   ],
-  "text": "Flowering bushes found in BWG biomes. Decorative plants that can be harvested for dye or petals."
+  "text": "Tall flowering bushes from Biomes We've Gone. Craft them into dye, or mill them with Create for several dyes. Pick them with any tool, or pot the small ones."
  },
  {
   "items": [
@@ -465,7 +465,7 @@
   "items": [
    "blooming_oddion"
   ],
-  "text": "A blooming oddion plant. Harvest it for oddion bulbs used in cooking."
+  "text": "Blooming Oddion, a fried-onion style snack. Craft it from a Cooked Oddion Bulb, eggs and wheat, then eat it."
  },
  {
   "items": [
@@ -474,7 +474,7 @@
    "flowering_barrel_cactus",
    "golden_spined_cactus"
   ],
-  "text": "Cactus types from BWG deserts. Cacti damage creatures that touch them; carved barrel cactus is a decorative variant."
+  "text": "Desert cacti from Biomes We've Gone that hurt anything touching them. Use shears on a Barrel Cactus to carve it into a Carved Barrel Cactus. The carved cactus fills with water in the rain and can also hold honey; collect it with a glass bottle or bucket."
  },
  {
   "items": [
@@ -534,6 +534,6 @@
    "fairy_slipper",
    "foxglove"
   ],
-  "text": "Flowers and plants from Biomes We've Gone biomes. Pick them in the wild; most can be crafted into dye or used for decoration."
+  "text": "Flowers from Biomes We've Gone biomes. Most craft into a matching vanilla dye, or mills into several dyes with Create. Most fit in flower pots."
  }
 ]

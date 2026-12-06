@@ -21,6 +21,6 @@
    "bountiful:decree-known",
    "bountiful:decree-unknown"
   ],
-  "text": "A decree that adds new bounties to a Bounty Board. Unknown decrees reveal their contents when opened."
+  "text": "Decree, crafted from paper, a gold ingot, a stick and purple dye. A blank decree reads \"Bring this to a Bounty Board!\". Put it in one of the board's decree slots and it is assigned a profession, such as Farming, Masonry, Fishing or Toolsmithing. The decrees on a board decide which kinds of bounty it offers. The known and unknown forms are model variants."
  }
 ]

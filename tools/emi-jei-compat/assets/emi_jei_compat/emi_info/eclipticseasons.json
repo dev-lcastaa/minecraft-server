@@ -6,7 +6,7 @@
    "eclipticseasons:summer_greenhouse_core",
    "eclipticseasons:winter_greenhouse_core"
   ],
-  "text": "Seasonal greenhouse core. Used in a greenhouse structure to make plants inside behave as if it were that season."
+  "text": "Seasonal Greenhouse Core. Made by placing the matching Greenhouse Essence into a Container of Greenhouse Core. Inside a greenhouse it boosts crops that grow in that season within its range, so you can farm them out of season."
  },
  {
   "items": [
@@ -15,7 +15,7 @@
    "eclipticseasons:summer_greenhouse_essence",
    "eclipticseasons:winter_greenhouse_essence"
   ],
-  "text": "Seasonal essence, used to craft the matching greenhouse core."
+  "text": "Seasonal Greenhouse Essence. Earned by finishing that season's line of seasonal advancements, or from a Seasonal Prayer Ritual. Put it into a Container of Greenhouse Core to make the matching Greenhouse Core."
  },
  {
   "items": [
@@ -35,7 +35,7 @@
   "items": [
    "eclipticseasons:broom"
   ],
-  "text": "A tool used to sweep away snow and similar weather buildup."
+  "text": "Broom, crafted from a hay bale on a stick. Use it to sweep away snow layers and snow blocks; some season quests need you to carry one."
  },
  {
   "items": [
@@ -53,19 +53,19 @@
   "items": [
    "eclipticseasons:empty"
   ],
-  "text": "An empty placeholder item used by greenhouse mechanics."
+  "text": "Internal placeholder from Ecliptic Seasons. It is not registered as an item, so it cannot be obtained."
  },
  {
   "items": [
    "eclipticseasons:greenhouse_core_container"
   ],
-  "text": "A container used to hold a greenhouse core, powering the greenhouse."
+  "text": "Container of Greenhouse Core. Place it in a greenhouse, then put a Greenhouse Essence in it to make a seasonal core. Use or throw a Seasonal Prayer Scroll onto it to start a Seasonal Prayer Ritual for more essences."
  },
  {
   "items": [
    "eclipticseasons:growth_detector"
   ],
-  "text": "A redstone block that outputs a signal depending on the growth of the crop in front of it in this season."
+  "text": "Growth Detector. Use it on a crop to see its climate zone, whether it counts as being in a greenhouse, whether a seasonal core or humidity is missing, and how fast it will grow right now, from rapidly to not at all."
  },
  {
   "items": [
@@ -107,26 +107,26 @@
   "items": [
    "eclipticseasons:salt_wand"
   ],
-  "text": "A wand that uses salt, used to melt snow or interact with weather effects."
+  "text": "Salt Wand. Right-click to stop seasonal snow from covering the selected area; select two corners to cover a region. Sneak and right-click to let snow cover it again."
  },
  {
   "items": [
    "eclipticseasons:season_quest_ceiling_hanging_sign",
    "eclipticseasons:season_quest_wall_hanging_sign"
   ],
-  "text": "A hanging sign tied to the seasonal quest. Place it from the ceiling or on a wall."
+  "text": "Season Quest Sign. Shows the seasonal quest available in the current season and its time window. Finishing quests rewards Greenhouse Essence."
  },
  {
   "items": [
    "eclipticseasons:season_sensor"
   ],
-  "text": "A redstone block that outputs a signal depending on the current season."
+  "text": "Season Sensor, crafted from glass, copper, redstone, a clock and planks. It gives a redstone signal for the season. In automatic mode it reads the natural season; in manual mode you pick which season to detect."
  },
  {
   "items": [
    "eclipticseasons:seasonal_prayer_scroll"
   ],
-  "text": "A scroll used to pray for a particular season or weather."
+  "text": "Seasonal Prayer Scroll, crafted from seeds. Use it on, or throw it onto, a Container of Greenhouse Core outdoors to start a Seasonal Prayer Ritual. It takes several in-game days and rewards more Greenhouse Essences."
  },
  {
   "items": [
@@ -138,7 +138,7 @@
   "items": [
    "eclipticseasons:snowless_hometown"
   ],
-  "text": "A decoration item related to snowless regions."
+  "text": "Music disc 'Snowless Homeland' by Beishanwei and Orange Soda. Play it in a jukebox."
  },
  {
   "items": [

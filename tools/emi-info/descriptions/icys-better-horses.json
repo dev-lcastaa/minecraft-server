@@ -1,8 +1,8 @@
 [
-{"items":["american_paint_horse_spawn_egg","andalusian_horse_spawn_egg","appaloosa_horse_spawn_egg","arabian_horse_spawn_egg","belgian_horse_spawn_egg","clydesdale_horse_spawn_egg","friesian_horse_spawn_egg","haflinger_horse_spawn_egg","icelandic_horse_spawn_egg","morgan_horse_spawn_egg","mustang_horse_spawn_egg","percheron_horse_spawn_egg","quarter_horse_spawn_egg","shire_horse_spawn_egg","thoroughbred_horse_spawn_egg"],"text":"Spawn eggs for the horse breeds added by Icy's Better Horses. Use on the ground to spawn a horse of that breed."},
-{"items":["canister"],"text":"A canister used as a crafting component for horse gear."},
-{"items":["wheel"],"text":"A wheel used as a crafting component for horse gear such as the cart gear."},
-{"items":["horse_cart_gear","horse_hooves_gear","horse_medkit_gear","horse_stabilizer_gear"],"text":"Gear upgrades for horses, applied in the horse's inventory to add features such as pulling a cart, hoof protection, healing or stability."},
-{"items":["upgraded_saddle"],"text":"An upgraded saddle that gives better riding options than a normal saddle."},
-{"items":["stable_handbook_book"],"text":"The Stable Handbook, a guide book for the mod's horse breeds and mechanics."}
+{"items": ["american_paint_horse_spawn_egg", "andalusian_horse_spawn_egg", "appaloosa_horse_spawn_egg", "arabian_horse_spawn_egg", "belgian_horse_spawn_egg", "clydesdale_horse_spawn_egg", "friesian_horse_spawn_egg", "haflinger_horse_spawn_egg", "icelandic_horse_spawn_egg", "morgan_horse_spawn_egg", "mustang_horse_spawn_egg", "percheron_horse_spawn_egg", "quarter_horse_spawn_egg", "shire_horse_spawn_egg", "thoroughbred_horse_spawn_egg"], "text": "Spawn eggs for the horse breeds added by Icy's Better Horses. Use on the ground to spawn a horse of that breed."},
+{"items": ["canister"], "text": "A canister used as a crafting component for horse gear."},
+{"items": ["wheel"], "text": "A wheel used as a crafting component for horse gear such as the cart gear."},
+{"items": ["horse_cart_gear", "horse_hooves_gear", "horse_medkit_gear", "horse_stabilizer_gear"], "text": "Gear upgrades for horses, applied in the horse's inventory to add features such as pulling a cart, hoof protection, healing or stability."},
+{"items": ["upgraded_saddle"], "text": "An upgraded saddle that gives better riding options than a normal saddle."},
+{"items": ["stable_handbook_book"], "text": "Item model for the Stable Handbook, Icy's Better Horses' Patchouli guide (crafted from a book plus an upgraded saddle, chest, cart wheel or horse gear). It covers claiming and bonding, breeds and classes, tack, gaits and travel, and coat genetics."}
 ]

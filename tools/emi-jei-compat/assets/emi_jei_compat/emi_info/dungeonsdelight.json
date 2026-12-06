@@ -12,7 +12,7 @@
    "dungeonsdelight:steeleaf_cleaver",
    "dungeonsdelight:stained_cleaver"
   ],
-  "text": "Dungeons Delight cleavers in several material tiers, including Twilight Forest and Stained Scrap variants. They are kitchen weapons that hit hard, and can be crafted from the matching material."
+  "text": "Cleavers are light melee weapons that can also be thrown. A thrown cleaver pierces foes and guarantees their secondary drops; cleavers also harvest Straw from grass. Enchantments such as Ricochet, Retraction, Persistence and Serrated Strike add to the throw. Stained Cleavers charge a heat meter by grasping life essence from foes."
  },
  {
   "items": [
@@ -28,13 +28,13 @@
   "items": [
    "dungeonsdelight:dungeon_stove"
   ],
-  "text": "A stove for cooking Dungeons Delight dishes. Place it on a heat source and use it to cook monster-based recipes."
+  "text": "The Dungeon Stove, crafted from Stained Scrap, tuff and a campfire. Its life-powered flame heats a Monster Pot placed on top."
  },
  {
   "items": [
    "dungeonsdelight:monster_pot"
   ],
-  "text": "A cooking pot used to prepare Dungeons Delight monster meals. Place it over a heat source, add ingredients and a container, and collect the finished dish."
+  "text": "The Monster Pot cooks monster meals. Heat it with a Dungeon Stove or a monster spawner underneath, then add ingredients and a container. Monster foods grant monster effects: plated meals give Voracity (replaces Nourishment), bowled meals give Tenacity (replaces Comfort), and spider, silverfish, stick and rot foods transform Leaping, Haste, Strength and Absorption."
  },
  {
   "items": [
@@ -43,7 +43,7 @@
    "dungeonsdelight:living_lantern",
    "dungeonsdelight:living_torch"
   ],
-  "text": "Light sources made from living, glowing material from the dungeons. Place them to light an area; the campfire can also be used for cooking."
+  "text": "Light sources kept burning by life essence. The Living Campfire slowly cooks up to 4 foods at once like a campfire; the candle, lantern and torch are decorative lights."
  },
  {
   "items": [
@@ -55,7 +55,7 @@
   "items": [
    "dungeonsdelight:amethyst_rock_candy"
   ],
-  "text": "A crystalline sweet made with amethyst. Eaten as a snack that gives a magical boost."
+  "text": "Amethyst Rock Candy. Attack a Vex or Silverfish with it to trap the mob inside, giving a Candied Vex or Silverfish Sucker."
  },
  {
   "items": [
@@ -65,7 +65,7 @@
    "dungeonsdelight:embedded_eggs",
    "dungeonsdelight:devilish_eggs"
   ],
-  "text": "Egg-based ingredients and dishes from Dungeons Delight, made from ancient eggs such as those of the Sniffer. Cleave an ancient egg to prepare it, then cook or combine it into dishes."
+  "text": "Ancient eggs come from sculk. Craft Embedded Eggs from eggs, sculk polyps and sculk, and place them. By moonlight they fester into a Heap of Ancient Eggs, faster next to spawners and sculk activators. Cut an Ancient Egg with a knife into Cleaved Ancient Eggs for cooking; Devilish Eggs is a dish made from them."
  },
  {
   "items": [
@@ -105,7 +105,7 @@
    "dungeonsdelight:poi",
    "dungeonsdelight:wormouth"
   ],
-  "text": "Prepared Dungeons Delight meals made from monster drops and dungeon ingredients. Cook them in the Monster Pot or Dungeon Stove and eat them for filling food with special effects."
+  "text": "Monster meals cooked in the Monster Pot. They grant monster effects that replace normal food buffs, and many give experience. Arcane Chili can be eaten several times and gives random effects. Bubblegunk can be chewed several times but makes you hungry. Rancid Reduction can be thrown to rot crops and weaken mobs. Check each item's tooltip for its effect."
  },
  {
   "items": [
@@ -158,7 +158,7 @@
    "dungeonsdelight:wardenzola",
    "dungeonsdelight:wardenzola_crumbles"
   ],
-  "text": "Showpiece dishes and drinks from Dungeons Delight, themed on mobs and dungeons. Prepare them in the Monster Pot or Stove and consume them for strong food or drink effects."
+  "text": "Showpiece monster dishes and drinks. Bloody Mary turns one effect into its monster version at a cost. Ghastly Spirits help you escape enemies quickly. Raw creeper foods explode and spread your active effects as a cloud. Check each item's tooltip for its exact effect."
  },
  {
   "items": [
@@ -175,11 +175,16 @@
  },
  {
   "items": [
-   "dungeonsdelight:ghast_tentacle",
+   "dungeonsdelight:ghast_tentacle"
+  ],
+  "text": "Ghast Tentacle drops from Ghasts killed with a knife or cleaver (including a thrown cleaver). Edible raw for 3 hunger, or cut it on a cutting board into 2 Ghast Calamari."
+ },
+ {
+  "items": [
    "dungeonsdelight:ghast_calamari",
    "dungeonsdelight:fried_ghast_calamari"
   ],
-  "text": "Ghast tentacle is a Nether-themed ingredient that can be prepared into calamari and fried calamari. Eat the finished dishes as food."
+  "text": "Ghast Calamari rings, cut from a Ghast Tentacle (2 per tentacle). Eat raw for 2 hunger, or cook them in a smoker into Fried Ghast Calamari, a snack that restores 4 hunger."
  },
  {
   "items": [
@@ -193,7 +198,7 @@
    "dungeonsdelight:sculk_mayo",
    "dungeonsdelight:sculk_mayo_block"
   ],
-  "text": "Feast dishes from Dungeons Delight. The block form is placed down and served by right-clicking with a bowl or plate, giving individual portions to eat."
+  "text": "Feast dishes from Dungeons Delight. Place the block form and right-click it with a bowl or plate to take a serving. Ossobuco also refills a random active monster effect."
  },
  {
   "items": [
@@ -211,7 +216,7 @@
    "dungeonsdelight:sculk_dogapple",
    "dungeonsdelight:sculk_polyp"
   ],
-  "text": "Sculk-infused fruits and polyps used as foods and ingredients. They are eaten or used in sculk-themed recipes."
+  "text": "Sculk-infused fruits. The Sculk Apple (apple, two sculk polyps and honey) and Sculk Dogapple heal instantly, and the Sculk Catblueberry gives a minor instant heal. Sculk foods also grant experience. Sculk Polyps are cut from sculk and still hold a little experience."
  },
  {
   "items": [
@@ -220,7 +225,7 @@
    "dungeonsdelight:rotbulb_crop",
    "dungeonsdelight:rotbulb_plant"
   ],
-  "text": "The Rotbulb is a rotten root vegetable. Wild Rotbulbs grow in dungeon-like places; plant the item to farm Rotbulblings, and store harvests in a crate."
+  "text": "Rotbulbs grow wild in clusters on mud underground. Plant Rotbulblings to farm them, and store harvests in a Rotbulb Crate. Rotbulb is an ingredient in rot-themed monster foods."
  },
  {
   "items": [
@@ -235,26 +240,26 @@
    "dungeonsdelight:wormroot_tendrils",
    "dungeonsdelight:wormroots_block"
   ],
-  "text": "Wormroot is a plant that grows in the Wormwood biome. Its stalk and tendrils are gathered for use in cooking, and they can be stored in a compact block."
+  "text": "Wormroots grow on stone, deepslate, tuff and dripstone in caves across the Overworld. Break them for Wormroot Tendrils, which craft into Wormwood Planks and sticks, or compact them into a Wormroots Block."
  },
  {
   "items": [
    "dungeonsdelight:gunk",
    "dungeonsdelight:gunk_arrow"
   ],
-  "text": "Gunk is a sticky substance used in Dungeons Delight recipes. It can be crafted into Gunk Arrows, which apply a harmful effect on hit."
+  "text": "Gunk drops from Rotten Zombies, rotten crops, rotten spawners and Rotten Dungeon chests. Cut it with a knife for straw, bone meal, slime and wormroot. Craft it with arrows into Gunk Arrows, which do no damage but make undead mobs attack whatever they hit."
  },
  {
   "items": [
    "dungeonsdelight:slime_bar"
   ],
-  "text": "A bar of slime used as a cooking ingredient in Dungeons Delight recipes."
+  "text": "Slime Bar, crafted from two slime balls, canvas and dried kelp. Cut it with a knife into Slime Noodles plus the canvas back."
  },
  {
   "items": [
    "dungeonsdelight:rotten_spawner"
   ],
-  "text": "A spawner for rotten monsters found in dungeons. It cannot normally be obtained in survival."
+  "text": "Rotten Spawner, a spawner whose life energy has been used up, found in Rotten Dungeons. It drops Gunk when broken."
  },
  {
   "items": [
@@ -273,7 +278,7 @@
    "dungeonsdelight:stained_scrap_grate",
    "dungeonsdelight:stained_lantern"
   ],
-  "text": "Stained Scrap is a salvaged metal material used for building blocks, bars, grates and lanterns. Fragments are combined into scrap, which is crafted into the decorative blocks."
+  "text": "Stained Scrap drops when you destroy a monster spawner. One scrap breaks into 9 Stained Scrap Fragments. Scrap crafts into blocks, cut tiles, bars, grates (items fall through), the Stained Lantern, the Dungeon Stove and Stained knives and cleavers."
  },
  {
   "items": [
@@ -297,7 +302,7 @@
    "dungeonsdelight:wormwood_button",
    "dungeonsdelight:wormwood_pressure_plate"
   ],
-  "text": "Wormwood building blocks: planks, mosaic and their slabs, stairs, fences, doors, trapdoors, buttons and pressure plates. Crafted from Wormwood logs in the usual way."
+  "text": "Wormwood building set. Planks are crafted from Wormroot Tendrils, and the rest from planks in the usual way. Wormwood buttons and pressure plates stay pressed longer the darker it is."
  },
  {
   "items": [
@@ -310,6 +315,6 @@
   "items": [
    "dungeonsdelight:wormwood_cabinet"
   ],
-  "text": "A Wormwood storage cabinet from Farmer's Delight style recipes. Open it to store items."
+  "text": "A Wormwood cabinet, a Farmer's Delight style storage block. Right-click to open its inventory, the same as a chest."
  }
 ]

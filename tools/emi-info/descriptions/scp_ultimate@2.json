@@ -334,7 +334,7 @@
   "items": [
    "scp_1032"
   ],
-  "text": "SCP-1032-RU, the Revengeful Apple. A food item with strange effects, obtained from its containment structure."
+  "text": "SCP-1032-RU, the Revengeful Apple (Safe). Eating it hurts you for 9 hearts of damage, so do not eat it at low health."
  },
  {
   "items": [
@@ -514,7 +514,7 @@
   "items": [
    "scp_2521_description"
   ],
-  "text": "SCP-2521 Description, an item or block describing the anomaly of SCP-2521."
+  "text": "A written file about SCP-2521. Right-click to read it. Reading it grants an advancement and can draw SCP-2521's attention, because in the lore it comes for anyone who describes it in text."
  },
  {
   "items": [
@@ -580,7 +580,7 @@
   "items": [
    "scp_3668_0"
   ],
-  "text": "SCP-3668-0, a component of the SCP-3668 anomaly."
+  "text": "Internal model item used to render SCP-3668 (Provenance). It is not normally obtainable."
  },
  {
   "items": [
@@ -598,7 +598,7 @@
   "items": [
    "scp_420_j"
   ],
-  "text": "SCP-420-J, an item consumed for temporary effects. Obtained from its containment structure."
+  "text": "SCP-420-J, \"The Best **** In The World\". A joke SCP: using it gives Regeneration with some Nausea and puffs out smoke."
  },
  {
   "items": [

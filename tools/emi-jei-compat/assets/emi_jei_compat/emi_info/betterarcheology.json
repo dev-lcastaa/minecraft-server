@@ -3,19 +3,19 @@
   "items": [
    "betterarcheology:archeology_table"
   ],
-  "text": "Workstation used to identify Unidentified Artifacts and to combine fossil pieces. Place an artifact and fuel it with experience to reveal what it really is."
+  "text": "Archeology Table, crafted from a brush, artifact shards and planks. Put in an Unidentified Artifact to identify it into an enchanted book with an archeology enchantment: Penetrating Strike, Soaring Winds or Tunneling."
  },
  {
   "items": [
    "betterarcheology:artifact_shards"
   ],
-  "text": "Fragments of ancient artifacts found while brushing suspicious blocks. Used as a crafting material for archeology items."
+  "text": "Artifact Shards, found by brushing suspicious blocks in ruins. Nine shards craft an Unidentified Artifact, and they are also used to build the Archeology Table."
  },
  {
   "items": [
    "betterarcheology:bomb"
   ],
-  "text": "A rusty ancient bomb found in archeology digs. Throw or place it to cause an explosion."
+  "text": "Bomb, crafted from gunpowder surrounded by iron nuggets. Throw it and it explodes shortly after landing."
  },
  {
   "items": [
@@ -27,7 +27,7 @@
    "betterarcheology:villager_fossil",
    "betterarcheology:wolf_fossil"
   ],
-  "text": "Decorative fossil blocks of mob skeletons, made by combining a fossil body and skull. Chicken, creeper, guardian, ocelot, sheep, villager and wolf variants exist."
+  "text": "Complete fossils, crafted from a matching fossil head and body. Placed fossils have effects: Chicken gives Slow Falling and Guardian gives Water Breathing to players within 10 blocks. Ocelot scares creepers and Wolf scares skeletons. Sheep plays a horn sound, and the Villager holds an item on display."
  },
  {
   "items": [
@@ -39,7 +39,7 @@
    "betterarcheology:villager_fossil_body",
    "betterarcheology:wolf_fossil_body"
   ],
-  "text": "Fossilised body pieces of various mobs, dug up by brushing suspicious blocks. Combine with the matching skull to make a full fossil block."
+  "text": "Fossil body pieces, uncovered by brushing Fossiliferous Dirt. Craft one with the matching fossil head to make a complete fossil."
  },
  {
   "items": [
@@ -51,7 +51,7 @@
    "betterarcheology:villager_fossil_head",
    "betterarcheology:wolf_fossil_head"
   ],
-  "text": "Fossilised skulls of various mobs, dug up by brushing suspicious blocks. Combine with the matching body to make a full fossil block."
+  "text": "Fossil heads, uncovered by brushing Fossiliferous Dirt. Craft one with the matching fossil body to make a complete fossil."
  },
  {
   "items": [
@@ -89,19 +89,19 @@
   "items": [
    "betterarcheology:evoker_trap"
   ],
-  "text": "A trap block found in ancient ruins that summons evoker fangs when triggered. Beware when digging near it."
+  "text": "Evoker Trap, found in ancient ruins. When triggered it summons a line of evoker fangs that bite whatever stands in front of it."
  },
  {
   "items": [
    "betterarcheology:fossiliferous_dirt"
   ],
-  "text": "Dirt containing buried fossils. Mine it to find fossil pieces and bones."
+  "text": "Fossiliferous Dirt, found in fossil dig sites. Brush it to uncover fossil heads and bodies."
  },
  {
   "items": [
    "betterarcheology:growth_totem"
   ],
-  "text": "An ancient totem that boosts nearby crop growth when placed. Found as an archeology artifact."
+  "text": "Totem of Growth, found in ruins. Place it and its glow speeds up the growth of nearby crops. Touching it makes you glow briefly."
  },
  {
   "items": [
@@ -124,13 +124,13 @@
   "items": [
    "betterarcheology:penetrating_strike_artifact"
   ],
-  "text": "An identified ancient artifact that grants the Penetrating Strike enchantment effect, letting attacks bypass part of enemy armor."
+  "text": "Unused leftover item. Better Archeology no longer registers it; Penetrating Strike now comes as an enchanted book from identifying an Unidentified Artifact."
  },
  {
   "items": [
    "betterarcheology:radiance_totem"
   ],
-  "text": "An ancient totem that gives a radiant, glowing effect to nearby entities when placed."
+  "text": "Totem of Radiance, found in ruins. Its glow outlines nearby entities and hurts monsters. Right-click it to choose what it reveals: all entities, monsters, animals or players."
  },
  {
   "items": [
@@ -190,7 +190,7 @@
   "items": [
    "betterarcheology:soul_totem"
   ],
-  "text": "An ancient totem tied to souls. Place it to gain a soul-related effect nearby."
+  "text": "Totem of Souls, found in ruins. Use it to damage the targeted creature and regain health yourself."
  },
  {
   "items": [
@@ -203,12 +203,12 @@
   "items": [
    "betterarcheology:torrent_totem"
   ],
-  "text": "An ancient totem that calls on water power, benefiting nearby entities with aquatic effects when placed."
+  "text": "Totem of Torrents, found in ruins. Use it on land for a Riptide-style dash, even without rain or water."
  },
  {
   "items": [
    "betterarcheology:unidentified_artifact"
   ],
-  "text": "A mysterious artifact found by brushing suspicious blocks. Identify it at an Archeology Table to reveal a random artifact."
+  "text": "Unidentified Artifact, crafted from 9 Artifact Shards or found in ruins. Identify it at an Archeology Table to get an enchanted book: Penetrating Strike (partly ignores Protection), Soaring Winds (elytra launch boost) or Tunneling (also mines the block below)."
  }
 ]

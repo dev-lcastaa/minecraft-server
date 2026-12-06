@@ -273,7 +273,7 @@
    "ripe_orchard_leaves",
    "ripe_yucca_leaves"
   ],
-  "text": "Fruit-bearing variants of baobab, orchard and yucca leaves that grow on mature trees and can be harvested for fruit."
+  "text": "Ripe leaves of the baobab, orchard and yucca trees. Over time they grow fruit underneath: baobab fruit, apples, green apples or yucca fruit. Pick the hanging fruit by hand; bone meal speeds up growth."
  },
  {
   "items": [
@@ -412,7 +412,7 @@
    "silver_vase_flower",
    "white_sage"
   ],
-  "text": "Decorative flowers and small plants that grow in the mod's biomes. Use them as dye ingredients or for decoration."
+  "text": "Flowers from Biomes We've Gone biomes. Most craft into a matching vanilla dye, or mills into several dyes with Create. Most fit in flower pots."
  },
  {
   "items": [
@@ -421,7 +421,7 @@
    "tall_white_allium",
    "white_allium_flower_bush"
   ],
-  "text": "Tall flowers and flower bushes that grow in the mod's biomes. Useful as decoration and dye sources."
+  "text": "Flowers from Biomes We've Gone biomes. Most craft into a matching vanilla dye, or mills into several dyes with Create. Most fit in flower pots."
  },
  {
   "items": [
@@ -439,7 +439,7 @@
    "rose_petal_block",
    "white_allium_petal_block"
   ],
-  "text": "Decorative petal blocks that mark the flower groves of the mod's biomes."
+  "text": "Petal block, crafted from roses or white alliums. Craft it back into the flowers, or into red or white wool."
  },
  {
   "items": [
@@ -447,7 +447,7 @@
    "rosy_wreath",
    "winter_rosy_wreath"
   ],
-  "text": "Decorative wreaths. The plain wreath is crafted from leaves; rosy versions add roses to it."
+  "text": "Wall wreaths placed like item frames. Craft a plain Wreath from leaves; add roses for a Rosy Wreath, or black and winter roses for a Winter Rosy Wreath."
  },
  {
   "items": [
@@ -469,7 +469,7 @@
    "white_puffball_cap",
    "white_puffball_spores"
   ],
-  "text": "Mushrooms from the mod's biomes. Can be gathered and some can be eaten after cooking."
+  "text": "Wild mushrooms from Biomes We've Gone. Right-click a grown White Puffball to harvest its caps; cook the caps to eat them or make White Puffball Stew. White Puffball Spores plant new puffballs."
  },
  {
   "items": [
@@ -477,7 +477,7 @@
    "wood_blewit_mushroom_block",
    "white_mushroom_stem"
   ],
-  "text": "Giant mushroom blocks and stems that make up the huge mushrooms of the mod's biomes."
+  "text": "Cap and stem blocks of BWG's giant Weeping Milkcap and Wood Blewit mushrooms, which generate in the mod's biomes. Mine them for building, like vanilla mushroom blocks."
  },
  {
   "items": [

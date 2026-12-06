@@ -490,13 +490,13 @@
   "items": [
    "mbackrooms:rat_nest"
   ],
-  "text": "A rat nest block found in the Backrooms. Decorative."
+  "text": "Rat Nest, found in the Backrooms. Break it for sticks, string and feathers, plus a little experience."
  },
  {
   "items": [
    "mbackrooms:rover"
   ],
-  "text": "A Rover block, a small robot-like prop for Backrooms scenes."
+  "text": "Rover, a decorative toy-rover prop from the Backrooms. Place it facing any direction; it has no function."
  },
  {
   "items": [
@@ -510,6 +510,6 @@
   "items": [
    "mbackrooms:water_blocker"
   ],
-  "text": "A functional block used in Backrooms builds to hold back water."
+  "text": "Water Blocker, an invisible technical block used in the Backrooms' pool levels to hold back water. It is not meant for normal survival use."
  }
 ]

@@ -549,7 +549,7 @@
 "clear_shard",
 "cyan_shard"
 ],
-"text": "Shards of glass in different colours. They are decorative items related to glass and framed glass."
+"text": "Glass Shards drop when glass or stained glass is broken without Silk Touch. Four shards of one colour craft back into a block of that glass. Wash Dirty Glass Shards with soap to get clear ones."
 },
 {
 "items": [
@@ -701,7 +701,7 @@
 "items": [
 "cloud"
 ],
-"text": "A solid cloud block found high in the sky. Collect it with a Glass Bottle to get a Cloud in a Bottle."
+"text": "A temporary cloud block made by right-clicking the air with a Cloud in a Bottle. Other blocks can be placed against it, which helps when building in mid-air. Fill a Glass Bottle at cloud level to get a Cloud in a Bottle."
 },
 {
 "items": [

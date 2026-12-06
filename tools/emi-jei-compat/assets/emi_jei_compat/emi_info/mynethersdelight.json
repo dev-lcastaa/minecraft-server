@@ -18,13 +18,13 @@
   "items": [
    "mynethersdelight:blazefire"
   ],
-  "text": "Nether kitchen fire item tied to the Blazier. Check its recipe and uses in EMI."
+  "text": "Unused leftover item from My Nether's Delight. The mod never registers it, so it cannot be obtained in this pack. The Blazier's flame is part of the Blazier block itself."
  },
  {
   "items": [
    "mynethersdelight:blazier"
   ],
-  "text": "Nether cooking station crafted from blaze rods and a Nether brick. It has several heat modes (live flame, embers, blazing, white-hot) that change how fast food cooks on it."
+  "text": "The Blazier, crafted from 7 blaze rods and a nether brick. Place it and put food on it to cook. Craft it together with blaze rods to raise its heat: Embers (smoking), Live flame (campfire), Blazing (baking), then White-hot (smelting). Craft it on its own to lower the heat; an unlit Blazier gives back a nether brick. A recipe needing a different heat shows 'too hot' or 'too cold'."
  },
  {
   "items": [
@@ -105,7 +105,7 @@
    "mynethersdelight:strider_egg",
    "mynethersdelight:strider_rock"
   ],
-  "text": "Strider-based dishes. Strider meat is obtained through careful hunting, minced and baked into loaves, stews and grilled meals; some can also be bartered with piglins."
+  "text": "Strider dishes. Strider Slices and Strider Eggs are obtained only through careful hunting, such as with the Poaching enchantment. Strider Rocks come from piglin bartering and bastion hoglin stables; cut them for a Strider Egg. Mince slices into loaves, stews and grilled meals. The Strider Egg cures one harmful effect."
  },
  {
   "items": [
@@ -128,17 +128,52 @@
  },
  {
   "items": [
-   "mynethersdelight:dried_ghast_with_milk",
-   "mynethersdelight:ghast_salad",
-   "mynethersdelight:ghasta",
+   "mynethersdelight:dried_ghast_with_milk"
+  ],
+  "text": "Dried Ghast with Milk, crafted from Ghasmati, milk and a bowl. A simple cereal-style meal that restores 6 hunger."
+ },
+ {
+  "items": [
+   "mynethersdelight:ghast_salad"
+  ],
+  "text": "Ghast Salad, crafted from raw ghast (Ghasta or Ghasmati), a carrot, another vegetable and a bowl. Restores 8 hunger and gives Regeneration for 15 seconds."
+ },
+ {
+  "items": [
+   "mynethersdelight:ghasta"
+  ],
+  "text": "Ghasta, a giant ghast tentacle obtained by bartering with Piglins. Edible raw (3 hunger, 30% chance of Hunger), cut it on a cutting board into Ghasmati, or cook it into Fries Ghasta, Twisted Ghasta and Giant Takoyaki."
+ },
+ {
+  "items": [
+   "mynethersdelight:ghasmati"
+  ],
+  "text": "Ghasmati, dried ghast cut from Ghasta on a cutting board. Used in Dried Ghast with Milk, Ghast Dough, Sizzling Pudding, Ghasta with Cream and (with Brewin' and Chewin') Ghast Sourdough."
+ },
+ {
+  "items": [
    "mynethersdelight:ghasta_with_cream",
-   "mynethersdelight:plate_of_ghasta_with_cream",
-   "mynethersdelight:fries_ghasta",
-   "mynethersdelight:ghasmati",
-   "mynethersdelight:twisted_ghasta",
+   "mynethersdelight:plate_of_ghasta_with_cream"
+  ],
+  "text": "Ghasta with Cream, a feast crafted from Ghasta or Ghasmati, a ghast tear, magma cream and a bowl. Place it and take Plates of Ghasta with Cream from it. Each plate restores 8 hunger and gives Nourishment for 1 minute and Caustic Pungency for 30 seconds (heat sets you on fire)."
+ },
+ {
+  "items": [
+   "mynethersdelight:fries_ghasta"
+  ],
+  "text": "Fries Ghasta, cooked in a cooking pot from Ghasta and paper. Restores 8 hunger."
+ },
+ {
+  "items": [
+   "mynethersdelight:twisted_ghasta"
+  ],
+  "text": "Twisted Ghasta, cooked in a cooking pot from Ghasta, twisting vines and a warped fungus. Restores 10 hunger and gives Nourishment for 2 minutes."
+ },
+ {
+  "items": [
    "mynethersdelight:giant_takoyaki"
   ],
-  "text": "Ghast-themed meals using ghast meat and Ghast-based pasta. Combine the ingredients in a cooking pot; plated versions can be eaten from a plate for a larger meal."
+  "text": "Giant Takoyaki, cooked in a cooking pot from two giant tentacles (Ghasta), dough and an onion. A big meal that restores 12 hunger."
  },
  {
   "items": [
@@ -155,7 +190,7 @@
   "items": [
    "mynethersdelight:hoglin_hide"
   ],
-  "text": "Leather-like hide dropped when hoglins are hunted carefully with a light weapon. Used as a trophy and as a source of leather."
+  "text": "Hoglin Hide, a good source of leather and a hunting trophy. It drops from hoglins hunted carefully: use the Poaching enchantment or a weapon lighter than a sword, because a sword damages the hide."
  },
  {
   "items": [
@@ -221,7 +256,7 @@
   "items": [
    "mynethersdelight:spicy_cotton"
   ],
-  "text": "Spicy cotton crafted from two ghasta, a hot spice and a blaze rod. Used as an ingredient in Nether cooking recipes."
+  "text": "Spicy Cotton, a candy-floss snack crafted from Ghasta, Hot Spice and a blaze rod. Eat it for 3 hunger with good saturation."
  },
  {
   "items": [

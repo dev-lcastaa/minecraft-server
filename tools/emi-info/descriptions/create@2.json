@@ -327,7 +327,7 @@
   "items": [
    "nixie_tube"
   ],
-  "text": "A decorative display tube that shows redstone signal strength or text from a named Clipboard. Dye it to change the glow colour; rename with an Anvil."
+  "text": "Nixie Tubes show the strength of a redstone signal. Use a written Clipboard on them, or connect a Display Link, to show custom text. Right-click with dye to change the colour."
  },
  {
   "items": [
@@ -526,13 +526,13 @@
   "items": [
    "refined_radiance"
   ],
-  "text": "A glowing material created by throwing Chromatic Compound into a Beacon-lit Light Bulb. Used for Refined Radiance Casing and Refined Radiance items."
+  "text": "Legacy Create material kept only so old worlds still load. It has no recipe in this version of Create and cannot be made in survival."
  },
  {
   "items": [
    "shadow_steel"
   ],
-  "text": "A dark, powerful alloy created by throwing Chromatic Compound into the Void. Used for Shadow Steel Casing and items."
+  "text": "Legacy Create material kept only so old worlds still load. It has no recipe in this version of Create and cannot be made in survival."
  },
  {
   "items": [
@@ -671,7 +671,7 @@
   "items": [
    "whisk"
   ],
-  "text": "A kitchen utensil ingredient used in Create's food-related crafting and the Mechanical Mixer."
+  "text": "The Whisk, a crafting component made from andesite alloy and an iron sheet. Its only use is crafting the Mechanical Mixer."
  },
  {
   "items": [
@@ -708,7 +708,7 @@
   "items": [
    "transmitter"
   ],
-  "text": "A radio-style transmitter used with the Redstone Link network and trains."
+  "text": "The Transmitter, a crafting component made from a lightning rod, a copper sheet and redstone. Used to craft the Redstone Link, Display Link and Stock Link."
  },
  {
   "items": [

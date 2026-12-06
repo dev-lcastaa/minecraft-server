@@ -12,7 +12,7 @@
    "armoroftheages:anubis_armor_legs",
    "armoroftheages:anubis_armor_feet"
   ],
-  "text": "Egyptian-themed Anubis armor set. Crafted and worn like other armor; the full set offers solid protection with a jackal-god look."
+  "text": "Anubis armour (Egyptian). Craft each piece by upgrading the matching netherite piece with gold and lapis blocks; it is never found as loot. Full-set bonus, Father of the Undead: permanent Health Boost and Wither I. Below half health you also get Resistance I, and below 20% health Strength I."
  },
  {
   "items": [
@@ -21,7 +21,7 @@
    "armoroftheages:pharaoh_armor_legs",
    "armoroftheages:pharaoh_armor_feet"
   ],
-  "text": "Egyptian Pharaoh armor set with a golden royal look. Crafted and worn like other armor pieces."
+  "text": "Pharaoh armour (Egyptian royal). Craft each piece by upgrading the matching diamond piece with gold blocks and more, or find it in desert pyramid chests. Full-set bonus, Son of the Dunes: permanent Fire Resistance and Glowing, plus Haste I while you stand in a desert biome."
  },
  {
   "items": [
@@ -30,7 +30,7 @@
    "armoroftheages:centurion_armor_legs",
    "armoroftheages:centurion_armor_feet"
   ],
-  "text": "Roman Centurion armor set with a crested helmet. Crafted and worn like other armor pieces."
+  "text": "Centurion armour (Roman). Craft each piece by upgrading the matching iron piece with gold ingots and red dye, or find it in ruined portal chests. Full-set bonus, Spartan Stamina: constant Saturation, so your hunger stays topped up."
  },
  {
   "items": [
@@ -39,7 +39,7 @@
    "armoroftheages:exalted_aurum_armor_legs",
    "armoroftheages:exalted_aurum_armor_feet"
   ],
-  "text": "Ornate golden Exalted Aurum armor set, inspired by Roman parade armor. Crafted and worn like other armor pieces."
+  "text": "Exalted Aurum armour (golden parade armour). Craft each piece by upgrading the matching netherite piece with gold blocks, or find it in ancient city chests. Full-set bonus, Creature of the Abyss, changes with depth. In the Nether: Fire Resistance and Resistance I. In the End: Fire Resistance and Resistance II. Underground below Y 0: Fire Resistance and Resistance I. From Y 0 to 63: Resistance I but Weakness. At Y 64 and above: Weakness and Mining Fatigue."
  },
  {
   "items": [
@@ -48,7 +48,7 @@
    "armoroftheages:holy_armor_legs",
    "armoroftheages:holy_armor_feet"
   ],
-  "text": "Crusader-style Holy armor set with a knightly look. Crafted and worn like other armor pieces."
+  "text": "Holy armour (crusader). Craft each piece by upgrading the matching netherite piece with gold or iron blocks, or find it in village temple chests. Full-set bonus, Protector of the Weak: Resistance I at all times. When a monster is within 16 blocks this rises to Resistance II and you also get Regeneration I."
  },
  {
   "items": [
@@ -57,7 +57,7 @@
    "armoroftheages:iron_plate_armor_legs",
    "armoroftheages:iron_plate_armor_feet"
   ],
-  "text": "Heavy medieval Iron Plate armor set. Crafted and worn like other armor pieces."
+  "text": "Iron Plate armour (medieval plate). Craft each piece by upgrading the matching iron piece with iron blocks, or find it in dungeon and village armourer chests. Full-set bonus, Man of Steel: permanent Resistance I."
  },
  {
   "items": [
@@ -66,7 +66,7 @@
    "armoroftheages:japanese_light_armor_legs",
    "armoroftheages:japanese_light_armor_feet"
   ],
-  "text": "Light Japanese armor set in the style of an ashigaru foot soldier. Crafted and worn like other armor pieces."
+  "text": "Japanese Light armour (dō-maru). Craft each piece by upgrading the matching leather piece with leather and string, or find it in dungeon and village weaponsmith chests. Full-set bonus, Night Butterfly: Speed I at night and Strength I while sneaking."
  },
  {
   "items": [
@@ -75,7 +75,7 @@
    "armoroftheages:o_yoroi_armor_legs",
    "armoroftheages:o_yoroi_armor_feet"
   ],
-  "text": "O-yoroi armor set, the heavy samurai armor of feudal Japan. Crafted and worn like other armor pieces."
+  "text": "O-Yoroi armour (samurai). Craft each piece by upgrading the matching iron piece with coal, redstone, iron or gold blocks, or find it in shipwreck treasure chests. Full-set bonus, Ancestral Strength: permanent Strength I. Wearing the Bamboo Hat with the O-Yoroi chestplate, leggings and boots instead grants Haste I."
  },
  {
   "items": [
@@ -84,7 +84,7 @@
    "armoroftheages:raijin_armor_legs",
    "armoroftheages:raijin_armor_feet"
   ],
-  "text": "Raijin armor set themed on the Japanese thunder god. Crafted and worn like other armor pieces."
+  "text": "Raijin armour (Japanese thunder god). Craft each piece by upgrading the matching netherite piece with gold, redstone, string or dye, or find it in bastion treasure chests. Full-set bonus, Calm as Thunder: in a thunderstorm, Speed II and Strength II. In rain, Speed II and Strength I. In clear weather, Speed I, Jump Boost II and Slow Falling."
  },
  {
   "items": [
@@ -93,12 +93,12 @@
    "armoroftheages:quetzalcoatl_armor_legs",
    "armoroftheages:quetzalcoatl_armor_feet"
   ],
-  "text": "Aztec-inspired Quetzalcoatl armor set, themed on the feathered serpent god. Crafted and worn like other armor pieces."
+  "text": "Quetzalcoatl armour (Aztec feathered serpent). Craft each piece by upgrading the matching netherite piece with bone blocks, feathers and gold, or find it in jungle temple chests. Full-set bonus, Venom Blood: permanent Hunger and Poison. In return you gain Strength I below half health and Strength III below 20% health."
  },
  {
   "items": [
    "armoroftheages:bamboo_hat"
   ],
-  "text": "A woven bamboo hat worn on the head as a decorative helmet."
+  "text": "Bamboo Hat, crafted from bamboo or found in mineshaft, shipwreck supply and taiga village chests. A light helmet. Worn with the O-Yoroi chestplate, leggings and boots, it grants Haste I (Spirit of the Field)."
  }
 ]

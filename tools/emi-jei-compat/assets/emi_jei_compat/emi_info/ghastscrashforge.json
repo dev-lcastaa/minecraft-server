@@ -3,6 +3,6 @@
   "items": [
    "ghastscrashforge:g_item"
   ],
-  "text": "A technical placeholder item from Ghast's Crash. It has no normal gameplay use."
+  "text": "Technical item from Ghast's Crash, used only as the projectile icon for the falling Ghast entity (it shows the bone meal texture). It has no recipe and no gameplay use."
  }
 ]

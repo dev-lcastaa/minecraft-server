@@ -139,7 +139,7 @@
    "stonetrigerer",
    "stonetrigerred"
   ],
-  "text": "Redstone triggerer blocks that look like stone, gold or wood and are used to trigger redstone-based horror effects. Cosmetic skins of the same idea."
+  "text": "Redstone Triggerer, a hidden pressure trap disguised as oak, stone or gold. Sneak-right-click to cycle the disguise. When an entity steps on it, it flips into its triggered state and emits a redstone signal; stepping on it again resets it. Creative-only, no recipe; always drops the oak version."
  },
  {
   "items": [
@@ -161,7 +161,7 @@
   "items": [
    "sound_block"
   ],
-  "text": "Horror sound block that plays creepy ambient sounds. Place it and power it to set the mood for a horror build."
+  "text": "Sound Block for horror builds (creative-only, no recipe). Right-click to cycle its sound: breaking glass, heartbeat, children laughing, lab alarm or predator clicking. Sneak-right-click toggles a 5-minute cooldown. A redstone signal plays the sound; breaking it stops the sound."
  },
  {
   "items": [

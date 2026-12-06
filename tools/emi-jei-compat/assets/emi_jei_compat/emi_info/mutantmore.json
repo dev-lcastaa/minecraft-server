@@ -89,7 +89,7 @@
    "mutantmore:heatstorm_generator",
    "mutantmore:snowstorm_generator"
   ],
-  "text": "Fan or generator made from mutant parts. It produces an area of freezing or heat effect around it when powered."
+  "text": "Freezing Fan: 4 are crafted from Mutant Frozen Zombie spikes, dispensers and planks. When powered by redstone it freezes and traps nearby mobs in ice. Snowstorm Generator: freezes and damages nearby mobs. Heatstorm Generator: heats and damages nearby mobs. Mobs wearing leather armour are immune to freezing."
  },
  {
   "items": [
@@ -100,7 +100,7 @@
    "mutantmore:hoglance_gui",
    "mutantmore:hoglance_handheld"
   ],
-  "text": "Hoglin-themed gear crafted from a mutant hoglin's tusk. Strong melee equipment for fighters."
+  "text": "Gear made from Mutant Hoglin tusks. Hog Helm (netherite helmet, tusks and string): you become increasingly Enraged when hurt. Hoglance (2 tusks and a stick): hold use to charge forward. Hogfist Gauntlet: use it on the ground to create a shockwave."
  },
  {
   "items": [
@@ -120,7 +120,7 @@
   "items": [
    "mutantmore:leafblower"
   ],
-  "text": "Leaf blower made from a mutant jungle zombie arm. Use it to blast a stream of air that pushes mobs and removes leaves."
+  "text": "Leafblower, crafted with a Mutant Jungle Zombie vine, a dispenser, a spore blossom, iron, glass and a lever. Sneak-use to switch modes; use it to spray poison at mobs or to clear away foliage."
  },
  {
   "items": [
@@ -195,7 +195,7 @@
   "items": [
    "mutantmore:sand_cannon"
   ],
-  "text": "Cannon crafted from mutant parts. Launches sand projectiles at enemies."
+  "text": "Sand Cannon, crafted with Mutant Husk vocal cords, a dispenser, sandstone, planks, string and a lever. Use it to shoot a Sand Boulder that crushes whatever it hits."
  },
  {
   "items": [
@@ -207,7 +207,7 @@
   "items": [
    "mutantmore:wither_bomb"
   ],
-  "text": "Bomb that releases a wither burst. Throw it to damage nearby mobs."
+  "text": "Wither Bomb, crafted from a Mutant Wither Skeleton skull and ribs, gunpowder and a splash potion. Use it to deploy a bomb that blasts nearby mobs and inflicts Wither, Slowness and Blindness."
  },
  {
   "items": [

@@ -46,7 +46,7 @@
    "create:cardboard_leggings_quartz_trim",
    "create:cardboard_leggings_redstone_trim"
   ],
-  "text": "Cheap Create cardboard armor. Provides very light protection and can be crafted from cardboard; trimmed variants are the same armor with a smithing trim applied."
+  "text": "Cardboard armor, crafted from cardboard. Gives almost no protection, but with the full set on, sneaking disguises you as a cardboard box: your hitbox shrinks, you are harder to see and mobs drop you as a target. Trimmed versions are the same armor with a smithing trim."
  },
  {
   "items": [
@@ -503,13 +503,13 @@
   "items": [
    "create:blaze_cake_base"
   ],
-  "text": "Intermediate used to craft Blaze Cake. Combine with a blaze rod or heat to finish."
+  "text": "Blaze Cake Base, compacted from cinder flour, eggs and sugar. Fill it with lava using a Spout to finish a Blaze Cake."
  },
  {
   "items": [
    "create:bound_cardboard_block"
   ],
-  "text": "Cardboard block that has been bound with string. Used for packaging and storage; can be unbound by breaking."
+  "text": "A Block of Cardboard tied with string, for building. Craft it back into cardboard when needed."
  },
  {
   "items": [
@@ -545,25 +545,25 @@
   "items": [
    "create:builders_tea"
   ],
-  "text": "Hot tea made from tea and milk. Drinking it restores hunger and grants a Haste effect."
+  "text": "Create's Builder's Tea, bottled by a Spout from Tea fluid. In this pack it is a warm drink: it restores thirst rather than hunger, warms you by 5 degrees and gives Comfort for 1 minute. It can be brewed into a Thirst-Nourished version."
  },
  {
   "items": [
    "create:cardboard"
   ],
-  "text": "Light, cheap material made by pressing paper. Used for packages and cardboard armor and tools."
+  "text": "Cardboard, made by pressing Pulp in a Mechanical Press (Pulp is mixed from bamboo, sugar cane or saplings and water). Used for Cardboard blocks, packages and the Packager, cardboard armor and the Cardboard Sword, and can be crafted into books."
  },
  {
   "items": [
    "create:cardboard_block"
   ],
-  "text": "Block of compressed cardboard. Craft from cardboard; used for building and packaging."
+  "text": "Block of Cardboard, crafted from cardboard and craftable back into it. A building block, also used to craft the Packager; tie it with string to make a Bound Block of Cardboard."
  },
  {
   "items": [
    "create:cardboard_sword"
   ],
-  "text": "Silly weak sword made of cardboard. Deals very little damage but is cheap to craft."
+  "text": "Cardboard Sword, crafted from cardboard and a stick. Mostly harmless: it deals little damage but knocks targets far back with a resonant bonk, and briefly slows spiders and other arthropods to a crawl."
  },
  {
   "items": [
@@ -593,7 +593,7 @@
   "items": [
    "create:chromatic_compound"
   ],
-  "text": "Intermediate material made by processing glowstone, redstone and similar ingredients. Used to make Refined Radiance and Shadow Steel."
+  "text": "Legacy Create material kept only so old worlds still load. It has no recipe in this version of Create and cannot be made in survival."
  },
  {
   "items": [
@@ -809,7 +809,7 @@
   "items": [
    "create:empty_blaze_burner"
   ],
-  "text": "Blaze burner without a blaze. Insert a captured blaze or blaze cake to make a working heater."
+  "text": "An empty Blaze Burner. Right-click a Blaze with it, or use it on a blaze spawner, to capture a blaze and get a working Blaze Burner. You can also light it with flint and steel for looks, but then it gives no heat to machines."
  },
  {
   "items": [
@@ -1349,7 +1349,7 @@
   "items": [
    "create:nixie_tube"
   ],
-  "text": "A decorative display tube that shows redstone signal strength or text from a named Clipboard. Dye it to change the glow colour; rename with an Anvil."
+  "text": "Nixie Tubes show the strength of a redstone signal. Use a written Clipboard on them, or connect a Display Link, to show custom text. Right-click with dye to change the colour."
  },
  {
   "items": [
@@ -1548,13 +1548,13 @@
   "items": [
    "create:refined_radiance"
   ],
-  "text": "A glowing material created by throwing Chromatic Compound into a Beacon-lit Light Bulb. Used for Refined Radiance Casing and Refined Radiance items."
+  "text": "Legacy Create material kept only so old worlds still load. It has no recipe in this version of Create and cannot be made in survival."
  },
  {
   "items": [
    "create:shadow_steel"
   ],
-  "text": "A dark, powerful alloy created by throwing Chromatic Compound into the Void. Used for Shadow Steel Casing and items."
+  "text": "Legacy Create material kept only so old worlds still load. It has no recipe in this version of Create and cannot be made in survival."
  },
  {
   "items": [
@@ -1693,7 +1693,7 @@
   "items": [
    "create:whisk"
   ],
-  "text": "A kitchen utensil ingredient used in Create's food-related crafting and the Mechanical Mixer."
+  "text": "The Whisk, a crafting component made from andesite alloy and an iron sheet. Its only use is crafting the Mechanical Mixer."
  },
  {
   "items": [
@@ -1730,7 +1730,7 @@
   "items": [
    "create:transmitter"
   ],
-  "text": "A radio-style transmitter used with the Redstone Link network and trains."
+  "text": "The Transmitter, a crafting component made from a lightning rod, a copper sheet and redstone. Used to craft the Redstone Link, Display Link and Stock Link."
  },
  {
   "items": [
