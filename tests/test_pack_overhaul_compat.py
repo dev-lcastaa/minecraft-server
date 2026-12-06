@@ -563,3 +563,18 @@ class PhantomRestBehaviorTest {
             self.run_checked(["java", "-m", "jdk.compiler/com.sun.tools.javac.Main", "-source", "17", "-target", "17",
                               "-proc:none", "-cp", str(jar), "-d", str(folder), *map(str, folder.rglob("*.java"))])
             self.run_checked(["java", "-cp", str(folder) + os.pathsep + str(jar), "PhantomRestBehaviorTest"])
+
+    def test_ore_grinder_exposes_sided_hopper_handlers(self):
+        spec = importlib.util.spec_from_file_location("overhaul_build", SOURCE / "build.py")
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        cp = module.classpath()
+        self.assertIsNotNone(cp, "Forge SRG libraries required")
+        cp = os.pathsep.join([cp, str(ROOT / "mods" / JAR_NAME),
+                              str(ROOT / "mods/villagersplus-forge-mc1.20.1-4.1.1.jar")])
+        with tempfile.TemporaryDirectory(prefix="grinder-hoppers-test-") as classes:
+            self.run_checked(["java", "-m", "jdk.compiler/com.sun.tools.javac.Main", "-proc:none", "-nowarn",
+                              "-cp", cp, "-d", classes, str(ROOT / "tests/GrinderHoppersCoremodTest.java")])
+            output = self.run_checked(["java", "-cp", os.pathsep.join([classes, cp]),
+                                       "GrinderHoppersCoremodTest", str(ROOT)])
+        self.assertIn("Ore grinder sided hopper handlers passed", output)

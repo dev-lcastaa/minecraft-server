@@ -5,7 +5,7 @@ license="MIT"
 modId="pack_overhaul_compat"
 version="1.0.0"
 displayName="Pack Overhaul Compatibility"
-description="Table-only enchanting diversity, native sack inventory interactions, penalty-free Backrooms deaths, phantom rest timing that counts skipped nights as sleep, Locator Bar updates for moving players, and a Doggy Talents inventory button in Better Inventory."
+description="Table-only enchanting diversity, native sack inventory interactions, penalty-free Backrooms deaths, phantom rest timing that counts skipped nights as sleep, Locator Bar updates for moving players, a Doggy Talents inventory button in Better Inventory, and sided hopper input/output for the Villagers Plus ore grinder."
 [[dependencies.pack_overhaul_compat]]
 modId="minecraft"
 mandatory=true

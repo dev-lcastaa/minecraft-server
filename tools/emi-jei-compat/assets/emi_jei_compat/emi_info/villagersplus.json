@@ -37,7 +37,7 @@
   "items": [
    "villagersplus:ore_grinder"
   ],
-  "text": "Ore Grinder, crafted from a grindstone, iron and stone. It is the Miner villager's job site, and you can also use it yourself: add fuel, an ore and a pickaxe to grind vanilla ores into double drops (2 raw iron, copper, gold, coal, diamonds, emeralds or quartz; 8 redstone or lapis). A better pickaxe grinds faster."
+  "text": "Ore Grinder, crafted from a grindstone, iron and stone. It is the Miner villager's job site, and you can also use it yourself: add fuel, an ore and a pickaxe to grind vanilla ores into double drops (2 raw iron, copper, gold, coal, diamonds, emeralds or quartz; 8 redstone or lapis). A better pickaxe grinds faster. Hoppers work like a furnace: ore goes in from the top, fuel and pickaxes from the sides, and the ground output and empty buckets come out of the bottom."
  },
  {
   "items": [
