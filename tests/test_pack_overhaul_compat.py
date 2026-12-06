@@ -564,6 +564,19 @@ class PhantomRestBehaviorTest {
                               "-proc:none", "-cp", str(jar), "-d", str(folder), *map(str, folder.rglob("*.java"))])
             self.run_checked(["java", "-cp", str(folder) + os.pathsep + str(jar), "PhantomRestBehaviorTest"])
 
+    def test_herobrine_letters_are_rare_and_fall_back_to_signs(self):
+        spec = importlib.util.spec_from_file_location("overhaul_build", SOURCE / "build.py")
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        cp = module.classpath()
+        self.assertIsNotNone(cp, "Forge SRG libraries required")
+        output = self.run_checked(["java", "-cp", cp, str(ROOT / "tests/HerobrineLettersCoremodTest.java"), str(ROOT)])
+        self.assertIn("Herobrine letter gate verified", output)
+        with ZipFile(ROOT / "mods" / JAR_NAME) as jar:
+            self.assertIn("serverfixes/overhaul/HerobrineLetters.class", jar.namelist())
+            self.assertEqual(json.loads(jar.read("META-INF/coremods.json"))["herobrine_letters"],
+                             "coremods/herobrine_letters.js")
+
     def test_ore_grinder_exposes_sided_hopper_handlers(self):
         spec = importlib.util.spec_from_file_location("overhaul_build", SOURCE / "build.py")
         module = importlib.util.module_from_spec(spec)

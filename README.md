@@ -1177,6 +1177,15 @@ them, stand near the area as an op and run
 placed on purpose are also removed. To remove the mod entirely, run
 `/function dynamiclights:uninstall` before deleting its JAR.
 
+#### Herobrine obsidian letters
+
+End of Herobrine's Builder spells out "HEROBRINE" one glowing-obsidian letter at
+a time. The pack-overhaul-compat coremod `herobrine_letters.js` lets only 1 in
+10 Builders that would build a letter actually do so; the rest leave a sign
+instead and the spelling does not advance. Lantern traps are unchanged, and
+letters already in the world are not removed. Test with
+`python3 -m unittest tests.test_pack_overhaul_compat`.
+
 #### Bumblezone temperature
 
 Bumblezone biomes use vanilla temperature 1.85, so Cold Sweat treated the
