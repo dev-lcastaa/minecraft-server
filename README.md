@@ -1082,7 +1082,9 @@ unchanged. Thirst only applies purity to registered water containers, so juices,
 teas and other drinks poured from kettles, kegs or spouts, or made in cooking
 pots or Create, carry no Purity tag (nor the empty tag Thirst used to leave).
 They stack with bought or crafted copies; older kettle drinks stack again after
-one pour through a kettle. Install matching hydration JARs on server/client and restart both.
+one pour through a kettle. A kettle brewing recipe whose base fluid reads as
+0 mB is skipped (and logged once by id) instead of crashing the server tick
+with a divide by zero. Install matching hydration JARs on server/client and restart both.
 Doggy Talents food bowls and dog baths no longer fill glass bottles, whether you
 click the block (the dog bath hands out water bottles itself) or the water
 inside a waterlogged bowl or bath.

@@ -169,6 +169,27 @@ function initializeCoreMod() {
       return method;
     }
   };
+  // canBrew computes tankAmount % baseAmount; a recipe whose base reads 0 mB would crash the server tick.
+  transforms.hydration_kettle_brew_guard = {
+    target: {type: 'METHOD', class: 'umpaz.farmersrespite.common.block.entity.KettleBlockEntity', methodName: 'canBrew',
+      methodDesc: '(Lumpaz/farmersrespite/common/crafting/KettleRecipe;Lumpaz/farmersrespite/common/block/entity/KettleBlockEntity;)Z'},
+    transformer: function(method) {
+      var nodes = method.instructions.toArray(), remainders = 0;
+      for (var i = 0; i < nodes.length; i++) if (nodes[i].getOpcode() === O.IREM) remainders++;
+      if (remainders !== 1) throw new Error('Hydration: kettle canBrew changed: ' + remainders);
+      var patch = new List();
+      var ok = new Label();
+      patch.add(new Var(O.ALOAD, 1));
+      patch.add(new Call(O.INVOKESTATIC, 'serverfixes/hydration/KettleBrewing', 'canBrew',
+        '(Lumpaz/farmersrespite/common/crafting/KettleRecipe;)Z', false));
+      patch.add(new Jump(O.IFNE, ok));
+      patch.add(new Insn(O.ICONST_0));
+      patch.add(new Insn(O.IRETURN));
+      patch.add(ok);
+      method.instructions.insert(patch);
+      return method;
+    }
+  };
   // Plain water never brews (Farmer's Respite needs an ingredient item), so boil it from the tick instead.
   transforms.hydration_kettle_boil = {
     target: {type: 'METHOD', class: 'umpaz.farmersrespite.common.block.entity.KettleBlockEntity', methodName: 'brewingTick',

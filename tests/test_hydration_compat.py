@@ -224,6 +224,8 @@ class KettleBoilTest {{ public static void main(String[] a) {{
     throw new AssertionError("Drinks without a smaller alternate retain their original serving");
   if (KettlePouring.preferBottleServing(Stream.empty(), true).findFirst().isPresent())
     throw new AssertionError("No matching fluid recipe stays unmatched");
+  if (serverfixes.hydration.KettleBrewing.validBase(0)) throw new AssertionError("0 mB bases would divide by zero");
+  if (!serverfixes.hydration.KettleBrewing.validBase(1000)) throw new AssertionError("Normal bases still brew");
   var emptied = new net.minecraft.nbt.CompoundTag();
   if (DrinkTags.cleanTag(emptied, false) != null) throw new AssertionError("Kettle melon juice must not keep an empty tag");
   var brewed = new net.minecraft.nbt.CompoundTag();
@@ -270,7 +272,8 @@ class KettleBoilTest {{ public static void main(String[] a) {{
         self.assertIn("hydration_kettle: installed bytecode verified", result.stdout)
         self.assertIn("hydration_monster_pot: installed bytecode verified", result.stdout)
         self.assertIn("hydration_create: installed bytecode verified", result.stdout)
-        for key in ("kettle_pour_use", "kettle_pour_recipe", "kettle_boil", "skillet_block", "skillet_item", "purity_tags"):
+        for key in ("kettle_pour_use", "kettle_pour_recipe", "kettle_boil", "skillet_block", "skillet_item", "purity_tags",
+                    "kettle_brew_guard"):
             self.assertIn(f"hydration_{key}: installed bytecode verified", result.stdout)
         for key in ("food", "cake_bite", "pot_hand", "pot_slot", "skillet_owner", "skillet_output",
                     "skillet_hand", "kettle_brew", "kettle_hand", "kettle_pour_credit", "kettle_slot", "feast_place", "feast_drops",

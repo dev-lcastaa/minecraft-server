@@ -25,7 +25,8 @@ class Verify {
                 engine.put("transforms", transforms);
                 for (String key : List.of("hydration_pot", "hydration_kettle", "hydration_monster_pot", "hydration_create",
                         "hydration_kettle_pour_use", "hydration_kettle_pour_recipe", "hydration_kettle_boil",
-                        "hydration_skillet_block", "hydration_skillet_item", "hydration_purity_tags")) {
+                        "hydration_skillet_block", "hydration_skillet_item", "hydration_purity_tags",
+                        "hydration_kettle_brew_guard")) {
                     String jarName = switch (key) {
                         case "hydration_pot" -> "FarmersDelight-1.20.1-1.3.4.jar";
                         case "hydration_monster_pot" -> "forge-dungeonsdelight-1.20.1-1.3.1.jar";
@@ -63,6 +64,18 @@ class Verify {
                         System.out.println(key + ": installed bytecode verified");
                         continue;
                     }
+                    if (key.equals("hydration_kettle_brew_guard")) {
+                        var insns = method.instructions.toArray();
+                        int guard = -1, remainder = -1;
+                        for (int i = 0; i < insns.length; i++) {
+                            if (guard < 0 && insns[i] instanceof MethodInsnNode m
+                                    && m.owner.equals("serverfixes/hydration/KettleBrewing") && m.name.equals("canBrew")) guard = i;
+                            if (insns[i].getOpcode() == Opcodes.IREM) remainder = i;
+                        }
+                        if (guard < 0 || remainder < guard) throw new AssertionError("Kettle base guard must run before the division");
+                        System.out.println(key + ": installed bytecode verified");
+                        continue;
+                    }
                     if (key.equals("hydration_purity_tags")) {
                         var insns = method.instructions.toArray();
                         long cleans = Arrays.stream(insns).filter(n -> n instanceof MethodInsnNode m
@@ -97,6 +110,10 @@ class Verify {
                 try { engine.eval("transforms.hydration_purity_tags.transformer(method)"); }
                 catch (javax.script.ScriptException expected) { purityFailed = true; }
                 if (!purityFailed) throw new AssertionError("Changed Thirst addPurity must fail loudly");
+                boolean brewGuardFailed = false;
+                try { engine.eval("transforms.hydration_kettle_brew_guard.transformer(method)"); }
+                catch (javax.script.ScriptException expected) { brewGuardFailed = true; }
+                if (!brewGuardFailed) throw new AssertionError("Changed kettle canBrew must fail loudly");
                 engine.eval(Files.readString(root.resolve("tools/hydration-compat/coremods/cooking_runtime.js")));
                 engine.put("cooking", engine.eval("initializeCoreMod()"));
                 String[] keys = engine.eval("Object.keys(cooking).join(',')").toString().split(",");
