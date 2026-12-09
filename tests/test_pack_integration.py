@@ -4,6 +4,7 @@ import re
 import shutil
 import struct
 import subprocess
+import tempfile
 import tomllib
 import unittest
 from zipfile import ZipFile
@@ -88,6 +89,27 @@ class PackIntegrationTest(unittest.TestCase):
             for path in pack.rglob("*.json"):
                 with self.subTest(json=path.relative_to(ROOT)):
                     json.loads(path.read_text())
+
+    def test_deploy_prunes_files_deleted_from_repo_datapacks(self):
+        dockerfile = (ROOT / "Dockerfile").read_text()
+        self.assertIn('ENTRYPOINT ["/usr/local/bin/prune-datapacks"]', dockerfile)
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp = Path(tmp)
+            config, data = tmp / "config", tmp / "data"
+            (config / "cooking-compat").mkdir(parents=True)
+            (data / "cooking-compat/recipes").mkdir(parents=True)
+            (data / "cooking-compat/recipes/stale.json").write_text("{}")
+            (data / "player-pack").mkdir()
+            (data / "player-pack/keep.json").write_text("{}")
+            result = subprocess.run(
+                ["sh", str(ROOT / "server-config/prune-datapacks.sh"), "started"],
+                env={"CONFIG_DATAPACKS": str(config), "DATA_DATAPACKS": str(data),
+                     "IMAGE_START": "echo", "PATH": "/usr/bin:/bin"},
+                capture_output=True, text=True, check=True,
+            )
+            self.assertFalse((data / "cooking-compat").exists())
+            self.assertTrue((data / "player-pack/keep.json").is_file())
+            self.assertTrue(result.stdout.endswith("started\n"))
 
     def test_compatibility_addons_are_unique_deployable_and_java17(self):
         registered = {"minecraft", "forge"}

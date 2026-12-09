@@ -498,7 +498,10 @@ Both normal and rotten spawner modifiers require `lootTable`, not the older
 8-12 Stained Scrap, with the original Fortune bonus.
 
 The Dockerfile copies the pack to `/config/new-world/datapacks/`, which is synced
-to `/data/new-world/datapacks/` at startup. For a live deployment, copy the pack
+to `/data/new-world/datapacks/` at startup. Because that sync never deletes files,
+the image entrypoint [`prune-datapacks.sh`](./server-config/prune-datapacks.sh)
+first removes every repo-owned datapack from `/data`, so files deleted in git also
+leave the server. For a live deployment, copy the pack
 into that world directory and run `reload` from the server console to discover it.
 If it is not enabled automatically, run `datapack enable "file/loot-compat" last`.
 No restart is needed. Keep the pack enabled and edit the repository copy rather

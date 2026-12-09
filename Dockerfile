@@ -24,3 +24,5 @@ COPY server-config/config/ /config/config/
 COPY server-config/new-world/serverconfig/ /config/new-world/serverconfig/
 COPY server-config/new-world/datapacks/ /config/new-world/datapacks/
 COPY server-config/kubejs/ /config/kubejs/
+COPY --chmod=755 server-config/prune-datapacks.sh /usr/local/bin/prune-datapacks
+ENTRYPOINT ["/usr/local/bin/prune-datapacks"]
