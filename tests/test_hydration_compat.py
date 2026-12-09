@@ -191,6 +191,7 @@ class HydrationCompatTest(unittest.TestCase):
             build.compile_to(work)
             test = work / "KettleBoilTest.java"
             test.write_text(f"""
+import serverfixes.hydration.DrinkTags;
 import serverfixes.hydration.KettleBoil;
 import serverfixes.hydration.KettlePouring;
 import umpaz.farmersrespite.common.crafting.KettlePouringRecipe;
@@ -223,6 +224,20 @@ class KettleBoilTest {{ public static void main(String[] a) {{
     throw new AssertionError("Drinks without a smaller alternate retain their original serving");
   if (KettlePouring.preferBottleServing(Stream.empty(), true).findFirst().isPresent())
     throw new AssertionError("No matching fluid recipe stays unmatched");
+  var emptied = new net.minecraft.nbt.CompoundTag();
+  if (DrinkTags.cleanTag(emptied, false) != null) throw new AssertionError("Kettle melon juice must not keep an empty tag");
+  var brewed = new net.minecraft.nbt.CompoundTag();
+  brewed.m_128405_("Purity", 3);
+  if (DrinkTags.cleanTag(brewed, false) != null) throw new AssertionError("Purity on non-water drinks only blocks stacking");
+  var named = new net.minecraft.nbt.CompoundTag();
+  named.m_128405_("Purity", 3);
+  named.m_128359_("Note", "kept");
+  if (DrinkTags.cleanTag(named, false) != named || named.m_128441_("Purity") || !named.m_128441_("Note"))
+    throw new AssertionError("Other drink data is kept");
+  var water = new net.minecraft.nbt.CompoundTag();
+  water.m_128405_("Purity", 3);
+  if (DrinkTags.cleanTag(water, true) != water || water.m_128451_("Purity") != 3)
+    throw new AssertionError("Water containers keep their purity");
 }} }}""")
             subprocess.run(["java", "-m", "jdk.compiler/com.sun.tools.javac.Main", "-nowarn", "-proc:none",
                             "-cp", os.pathsep.join([str(work), classpath]), "-d", str(work), str(test)],
@@ -255,7 +270,7 @@ class KettleBoilTest {{ public static void main(String[] a) {{
         self.assertIn("hydration_kettle: installed bytecode verified", result.stdout)
         self.assertIn("hydration_monster_pot: installed bytecode verified", result.stdout)
         self.assertIn("hydration_create: installed bytecode verified", result.stdout)
-        for key in ("kettle_pour_use", "kettle_pour_recipe", "kettle_boil", "skillet_block", "skillet_item"):
+        for key in ("kettle_pour_use", "kettle_pour_recipe", "kettle_boil", "skillet_block", "skillet_item", "purity_tags"):
             self.assertIn(f"hydration_{key}: installed bytecode verified", result.stdout)
         for key in ("food", "cake_bite", "pot_hand", "pot_slot", "skillet_owner", "skillet_output",
                     "skillet_hand", "kettle_brew", "kettle_hand", "kettle_pour_credit", "kettle_slot", "feast_place", "feast_drops",

@@ -1078,7 +1078,11 @@ For reverse pouring into an empty kettle, hydration compatibility deterministica
 prefers the smallest matching serving. Purchased melon juice therefore uses the
 native 250 mB fluid instead of an alternate recipe's 1000 mB private fluid.
 Existing nonempty tanks keep their fluid-specific recipes; brewing yields are
-unchanged. Install matching hydration JARs on server/client and restart both.
+unchanged. Thirst only applies purity to registered water containers, so juices,
+teas and other drinks poured from kettles, kegs or spouts, or made in cooking
+pots or Create, carry no Purity tag (nor the empty tag Thirst used to leave).
+They stack with bought or crafted copies; older kettle drinks stack again after
+one pour through a kettle. Install matching hydration JARs on server/client and restart both.
 Doggy Talents food bowls and dog baths no longer fill glass bottles, whether you
 click the block (the dog bath hands out water bottles itself) or the water
 inside a waterlogged bowl or bath.

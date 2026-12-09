@@ -25,12 +25,13 @@ class Verify {
                 engine.put("transforms", transforms);
                 for (String key : List.of("hydration_pot", "hydration_kettle", "hydration_monster_pot", "hydration_create",
                         "hydration_kettle_pour_use", "hydration_kettle_pour_recipe", "hydration_kettle_boil",
-                        "hydration_skillet_block", "hydration_skillet_item")) {
+                        "hydration_skillet_block", "hydration_skillet_item", "hydration_purity_tags")) {
                     String jarName = switch (key) {
                         case "hydration_pot" -> "FarmersDelight-1.20.1-1.3.4.jar";
                         case "hydration_monster_pot" -> "forge-dungeonsdelight-1.20.1-1.3.1.jar";
                         case "hydration_create" -> "create-1.20.1-6.0.8.jar";
                         case "hydration_skillet_block", "hydration_skillet_item" -> "FarmersDelight-1.20.1-1.3.4.jar";
+                        case "hydration_purity_tags" -> "ThirstWasTaken-1.20.1-1.4.0.jar";
                         default -> "farmersrespite-1.20.1-2.1.2.jar";
                     };
                     String cls = engine.eval("transforms." + key + ".target.class").toString();
@@ -62,8 +63,19 @@ class Verify {
                         System.out.println(key + ": installed bytecode verified");
                         continue;
                     }
+                    if (key.equals("hydration_purity_tags")) {
+                        var insns = method.instructions.toArray();
+                        long cleans = Arrays.stream(insns).filter(n -> n instanceof MethodInsnNode m
+                            && m.owner.equals("serverfixes/hydration/DrinkTags") && m.name.equals("clean")).count();
+                        long returns = Arrays.stream(insns).filter(n -> n.getOpcode() == Opcodes.ARETURN).count();
+                        if (cleans != 1 || returns != 1) throw new AssertionError("Purity tag cleanup missing");
+                        System.out.println(key + ": installed bytecode verified");
+                        continue;
+                    }
                     long tags = Arrays.stream(method.instructions.toArray())
-                        .filter(n -> n instanceof LdcInsnNode ldc && "Purity".equals(ldc.cst)).count();
+                        .filter(n -> key.equals("hydration_kettle") ? n instanceof LdcInsnNode ldc && "Purity".equals(ldc.cst)
+                            : n instanceof MethodInsnNode m && m.owner.equals("serverfixes/hydration/DrinkTags")
+                                && m.name.equals("purify")).count();
                     if (tags != (key.equals("hydration_kettle") ? 3 : key.equals("hydration_create") ? 2 : 1))
                         throw new AssertionError("Missing purity writes");
                     long returns = Arrays.stream(method.instructions.toArray())
@@ -81,6 +93,10 @@ class Verify {
                 try { engine.eval("transforms.hydration_kettle_pour_recipe.transformer(method)"); }
                 catch (javax.script.ScriptException expected) { pouringFailed = true; }
                 if (!pouringFailed) throw new AssertionError("Changed pouring lookup must fail loudly");
+                boolean purityFailed = false;
+                try { engine.eval("transforms.hydration_purity_tags.transformer(method)"); }
+                catch (javax.script.ScriptException expected) { purityFailed = true; }
+                if (!purityFailed) throw new AssertionError("Changed Thirst addPurity must fail loudly");
                 engine.eval(Files.readString(root.resolve("tools/hydration-compat/coremods/cooking_runtime.js")));
                 engine.put("cooking", engine.eval("initializeCoreMod()"));
                 String[] keys = engine.eval("Object.keys(cooking).join(',')").toString().split(",");

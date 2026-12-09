@@ -180,7 +180,9 @@ hooks, custom juice fluids, or carcass stack sizes.
   When empty, kettles choose the smallest matching bottle serving rather than
   an arbitrary alternate brewing fluid: purchased melon juice registers as
   250 mB, not 1000 mB. Nonempty kettles retain their fluid-specific recipes and
-  brewing yields are unchanged. Update the server JAR too and restart both sides.
+  brewing yields are unchanged. Kettle, pot and Create drinks that are not water
+  containers no longer carry purity or empty tags, so they stack with villager
+  or crafted copies. Update the server JAR too and restart both sides.
 - Inventory/carcass compatibility stops duplicate harvest drops during Carry On
   pickup checks, stacks all carcass forms to 16, and saves Better Inventory
   mutations so removed items do not return as stale pages. It also transfers

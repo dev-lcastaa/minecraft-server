@@ -13,9 +13,8 @@ function initializeCoreMod() {
   function call(owner, name, desc) {
     return new Call(O.INVOKEVIRTUAL, owner, ASMAPI.mapMethod(name), desc, false);
   }
-  function writePurity(patch, fluid) {
-    patch.add(call(fluid ? 'net/minecraftforge/fluids/FluidStack' : 'net/minecraft/world/item/ItemStack',
-      fluid ? 'getOrCreateTag' : 'm_41784_', '()Lnet/minecraft/nbt/CompoundTag;'));
+  function writePurity(patch) {
+    patch.add(call('net/minecraftforge/fluids/FluidStack', 'getOrCreateTag', '()Lnet/minecraft/nbt/CompoundTag;'));
     patch.add(new Ldc('Purity'));
     patch.add(new Insn(O.ICONST_3));
     patch.add(call('net/minecraft/nbt/CompoundTag', 'm_128405_', '(Ljava/lang/String;I)V'));
@@ -44,7 +43,8 @@ function initializeCoreMod() {
           patch.add(new Jump(O.IF_ACMPNE, done));
           patch.add(drink);
           patch.add(new Insn(O.DUP));
-          writePurity(patch, false);
+          patch.add(new Call(O.INVOKESTATIC, 'serverfixes/hydration/DrinkTags', 'purify',
+            '(Lnet/minecraft/world/item/ItemStack;)V', false));
           patch.add(done);
           method.instructions.insertBefore(nodes[i], patch);
           count++;
@@ -73,7 +73,7 @@ function initializeCoreMod() {
             '()Lnet/minecraftforge/fluids/capability/templates/FluidTank;'));
           patch.add(call('net/minecraftforge/fluids/capability/templates/FluidTank', 'getFluid',
             '()Lnet/minecraftforge/fluids/FluidStack;'));
-          writePurity(patch, true);
+          writePurity(patch);
           patch.add(done);
           method.instructions.insertBefore(nodes[i], patch);
           count++;
@@ -149,6 +149,23 @@ function initializeCoreMod() {
         count++;
       }
       if (count !== 1) throw new Error('Hydration: kettle pouring recipe lookup changed: ' + count);
+      return method;
+    }
+  };
+  // Kettle, keg and spout outputs get their purity here; strip it (and any emptied tag) from non-water drinks
+  // so they stack with bought or crafted copies.
+  transforms.hydration_purity_tags = {
+    target: {type: 'METHOD', class: 'dev.ghen.thirst.content.purity.WaterPurity', methodName: 'addPurity',
+      methodDesc: '(Lnet/minecraft/world/item/ItemStack;I)Lnet/minecraft/world/item/ItemStack;'},
+    transformer: function(method) {
+      var nodes = method.instructions.toArray(), count = 0;
+      for (var i = 0; i < nodes.length; i++) {
+        if (nodes[i].getOpcode() !== O.ARETURN) continue;
+        method.instructions.insertBefore(nodes[i], new Call(O.INVOKESTATIC, 'serverfixes/hydration/DrinkTags', 'clean',
+          '(Lnet/minecraft/world/item/ItemStack;)Lnet/minecraft/world/item/ItemStack;', false));
+        count++;
+      }
+      if (count !== 1) throw new Error('Hydration: Thirst addPurity changed: ' + count);
       return method;
     }
   };
