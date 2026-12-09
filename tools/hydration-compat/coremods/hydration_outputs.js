@@ -131,6 +131,27 @@ function initializeCoreMod() {
       methodDesc: '(Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/level/Level;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/entity/player/Player;Lnet/minecraft/world/InteractionHand;Lnet/minecraft/world/phys/BlockHitResult;)Lnet/minecraft/world/InteractionResult;'},
     transformer: guardPouring
   };
+  transforms.hydration_kettle_pour_recipe = {
+    target: {type: 'METHOD', class: 'umpaz.farmersrespite.common.block.entity.KettleBlockEntity',
+      methodName: 'getPouringRecipe',
+      methodDesc: '(Lnet/minecraft/world/item/Item;Lnet/minecraftforge/fluids/FluidStack;)Ljava/util/Optional;'},
+    transformer: function(method) {
+      var nodes = method.instructions.toArray(), count = 0;
+      for (var i = 0; i < nodes.length; i++) {
+        var node = nodes[i];
+        if (!(node instanceof Call) || node.owner !== 'java/util/stream/Stream' || node.name !== 'findFirst') continue;
+        var patch = new List();
+        patch.add(new Var(O.ALOAD, 2));
+        patch.add(call('net/minecraftforge/fluids/FluidStack', 'isEmpty', '()Z'));
+        patch.add(new Call(O.INVOKESTATIC, 'serverfixes/hydration/KettlePouring', 'preferBottleServing',
+          '(Ljava/util/stream/Stream;Z)Ljava/util/stream/Stream;', false));
+        method.instructions.insertBefore(node, patch);
+        count++;
+      }
+      if (count !== 1) throw new Error('Hydration: kettle pouring recipe lookup changed: ' + count);
+      return method;
+    }
+  };
   // Plain water never brews (Farmer's Respite needs an ingredient item), so boil it from the tick instead.
   transforms.hydration_kettle_boil = {
     target: {type: 'METHOD', class: 'umpaz.farmersrespite.common.block.entity.KettleBlockEntity', methodName: 'brewingTick',

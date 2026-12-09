@@ -57,6 +57,11 @@ SHA-256: `230af45e645ebe36f621d0b4362afed6ad0faf940129f4363aaba8058f245576`
   Quark still suppresses Automatic Recipe Unlock when NERB is installed and Map
   Washing when Supplementaries is installed; their selected toggles remain True
   without overriding Quark's compatibility protection.
+- Lantern holding (`config/amendments-client.toml`): disables only Amendments'
+  lantern-holding renderer so Fluid & Foolish/Punchy owns the hand pose, avoiding
+  sideways/centered soul lanterns in either hand. Wall lanterns and their swinging
+  animations are unchanged. Merge the `[lantern]` setting into an existing config
+  to retain custom settings, then restart Minecraft.
 - Thirst Was Taken: 140 drinks and 163 foods, verified against the live item
   registry. Includes milk buckets, Cold Sweat's filled waterskin, Doggy Talents
   drinks, Farmer's Respite strong hot cocoa, and the remaining Delight soups,
@@ -169,6 +174,10 @@ hooks, custom juice fluids, or carcass stack sizes.
   purification recipes are included. Dog water bowls cannot refill bottles.
   SCP water coolers are unchanged. Replace the hydration add-on with the current
   overlay copy; it requires Thirst version `1.20.1-1.4.0` as reported by Forge.
+  When empty, kettles choose the smallest matching bottle serving rather than
+  an arbitrary alternate brewing fluid: purchased melon juice registers as
+  250 mB, not 1000 mB. Nonempty kettles retain their fluid-specific recipes and
+  brewing yields are unchanged. Update the server JAR too and restart both sides.
 - Inventory/carcass compatibility stops duplicate harvest drops during Carry On
   pickup checks, stacks all carcass forms to 16, and saves Better Inventory
   mutations so removed items do not return as stale pages. It also transfers

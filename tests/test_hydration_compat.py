@@ -179,6 +179,11 @@ class HydrationCompatTest(unittest.TestCase):
             self.skipTest("Forge 1.20.1 SRG libraries needed; set MC_LIBRARIES")
         recipe = json.loads((ROOT / "server-config/new-world/datapacks/water-compat/data/water_compat/recipes"
                              / "kettle_water.json").read_text())
+        with ZipFile(ROOT / "mods/farmersrespite-1.20.1-2.1.2.jar") as jar:
+            native_pour = json.loads(jar.read("data/farmersrespite/recipes/pouring/melon_juice.json"))
+        alternate_pour = json.loads((ROOT / "server-config/new-world/datapacks/cooking-compat/data"
+                                     / "cooking_compat/recipes/pouring/farmersdelight_melon_juice.json").read_text())
+        self.assertEqual(native_pour["output"]["item"], alternate_pour["output"]["item"])
         work = SOURCE / (".test-" + uuid.uuid4().hex)
         work.mkdir()
         try:
@@ -187,6 +192,10 @@ class HydrationCompatTest(unittest.TestCase):
             test = work / "KettleBoilTest.java"
             test.write_text(f"""
 import serverfixes.hydration.KettleBoil;
+import serverfixes.hydration.KettlePouring;
+import umpaz.farmersrespite.common.crafting.KettlePouringRecipe;
+import net.minecraft.resources.ResourceLocation;
+import java.util.stream.Stream;
 class KettleBoilTest {{ public static void main(String[] a) {{
   if (KettleBoil.BOIL_TICKS != {recipe["brewingtime"]}) throw new AssertionError("boil time must match the shown recipe");
   if (!KettleBoil.shouldBoil(true, 1000, -1, true, true)) throw new AssertionError("untagged water boils");
@@ -199,6 +208,21 @@ class KettleBoilTest {{ public static void main(String[] a) {{
   if (serverfixes.hydration.SugarWater.worldPurity(3) != 2) throw new AssertionError("Bumblezone sugar water caps at Acceptable");
   if (serverfixes.hydration.SugarWater.worldPurity(1) != 1) throw new AssertionError("dirtier sugar water stays dirty");
   if (serverfixes.hydration.SugarWater.worldPurity(-1) != 0) throw new AssertionError("purity never goes negative");
+  var nativePour = new KettlePouringRecipe(new ResourceLocation("farmersrespite", "pouring/melon_juice"),
+      null, null, null, {native_pour["amount"]});
+  var alternate = new KettlePouringRecipe(new ResourceLocation("cooking_compat", "pouring/melon_juice"),
+      null, null, null, {alternate_pour["amount"]});
+  for (var order : java.util.List.of(java.util.List.of(alternate, nativePour), java.util.List.of(nativePour, alternate))) {{
+    var selected = KettlePouring.preferBottleServing(order.stream(), true).findFirst().orElseThrow();
+    if (selected != nativePour || selected.getAmount() != 250)
+      throw new AssertionError("Purchased melon juice must insert as 250 mB regardless of recipe order");
+  }}
+  if (KettlePouring.preferBottleServing(Stream.of(alternate), false).findFirst().orElseThrow() != alternate)
+    throw new AssertionError("An existing alternate-fluid tank keeps its 1000 mB pouring recipe");
+  if (KettlePouring.preferBottleServing(Stream.of(alternate), true).findFirst().orElseThrow() != alternate)
+    throw new AssertionError("Drinks without a smaller alternate retain their original serving");
+  if (KettlePouring.preferBottleServing(Stream.empty(), true).findFirst().isPresent())
+    throw new AssertionError("No matching fluid recipe stays unmatched");
 }} }}""")
             subprocess.run(["java", "-m", "jdk.compiler/com.sun.tools.javac.Main", "-nowarn", "-proc:none",
                             "-cp", os.pathsep.join([str(work), classpath]), "-d", str(work), str(test)],
@@ -231,7 +255,7 @@ class KettleBoilTest {{ public static void main(String[] a) {{
         self.assertIn("hydration_kettle: installed bytecode verified", result.stdout)
         self.assertIn("hydration_monster_pot: installed bytecode verified", result.stdout)
         self.assertIn("hydration_create: installed bytecode verified", result.stdout)
-        for key in ("kettle_pour_use", "kettle_boil", "skillet_block", "skillet_item"):
+        for key in ("kettle_pour_use", "kettle_pour_recipe", "kettle_boil", "skillet_block", "skillet_item"):
             self.assertIn(f"hydration_{key}: installed bytecode verified", result.stdout)
         for key in ("food", "cake_bite", "pot_hand", "pot_slot", "skillet_owner", "skillet_output",
                     "skillet_hand", "kettle_brew", "kettle_hand", "kettle_pour_credit", "kettle_slot", "feast_place", "feast_drops",

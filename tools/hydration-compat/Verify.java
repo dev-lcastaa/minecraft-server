@@ -24,7 +24,8 @@ class Verify {
                 Object transforms = engine.eval("initializeCoreMod()");
                 engine.put("transforms", transforms);
                 for (String key : List.of("hydration_pot", "hydration_kettle", "hydration_monster_pot", "hydration_create",
-                        "hydration_kettle_pour_use", "hydration_kettle_boil", "hydration_skillet_block", "hydration_skillet_item")) {
+                        "hydration_kettle_pour_use", "hydration_kettle_pour_recipe", "hydration_kettle_boil",
+                        "hydration_skillet_block", "hydration_skillet_item")) {
                     String jarName = switch (key) {
                         case "hydration_pot" -> "FarmersDelight-1.20.1-1.3.4.jar";
                         case "hydration_monster_pot" -> "forge-dungeonsdelight-1.20.1-1.3.1.jar";
@@ -53,6 +54,9 @@ class Verify {
                         String marker = key.startsWith("hydration_skillet") ? "thirst" : null;
                         boolean found = Arrays.stream(method.instructions.toArray()).anyMatch(n -> marker != null
                             ? n instanceof LdcInsnNode ldc && marker.equals(ldc.cst)
+                            : key.equals("hydration_kettle_pour_recipe")
+                            ? n instanceof MethodInsnNode m && m.owner.equals("serverfixes/hydration/KettlePouring")
+                                && m.name.equals("preferBottleServing")
                             : n instanceof FieldInsnNode f && f.name.equals("f_42589_"));
                         if (!found) throw new AssertionError("Guard missing: " + key);
                         System.out.println(key + ": installed bytecode verified");
@@ -73,6 +77,10 @@ class Verify {
                 try { engine.eval("transforms.hydration_kettle.transformer(method)"); }
                 catch (javax.script.ScriptException expected) { failed = true; }
                 if (!failed) throw new AssertionError("Changed mod methods must fail loudly");
+                boolean pouringFailed = false;
+                try { engine.eval("transforms.hydration_kettle_pour_recipe.transformer(method)"); }
+                catch (javax.script.ScriptException expected) { pouringFailed = true; }
+                if (!pouringFailed) throw new AssertionError("Changed pouring lookup must fail loudly");
                 engine.eval(Files.readString(root.resolve("tools/hydration-compat/coremods/cooking_runtime.js")));
                 engine.put("cooking", engine.eval("initializeCoreMod()"));
                 String[] keys = engine.eval("Object.keys(cooking).join(',')").toString().split(",");

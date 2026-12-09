@@ -1074,6 +1074,11 @@ ignore Thirst's campfire purification recipes, so bottles, bowls and buckets of
 water cannot be cooked on them; campfires still purify. Pot purification
 requires a serving glass bottle;
 named or effect-bearing potion inputs are excluded to avoid losing their data.
+For reverse pouring into an empty kettle, hydration compatibility deterministically
+prefers the smallest matching serving. Purchased melon juice therefore uses the
+native 250 mB fluid instead of an alternate recipe's 1000 mB private fluid.
+Existing nonempty tanks keep their fluid-specific recipes; brewing yields are
+unchanged. Install matching hydration JARs on server/client and restart both.
 Doggy Talents food bowls and dog baths no longer fill glass bottles, whether you
 click the block (the dog bath hands out water bottles itself) or the water
 inside a waterlogged bowl or bath.
