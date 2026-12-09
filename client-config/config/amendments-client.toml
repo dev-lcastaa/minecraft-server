@@ -1,3 +1,0 @@
-[lantern]
-	#Let Fluid & Foolish/Punchy handle lantern poses without a second holding renderer.
-	lantern_item_holding = false

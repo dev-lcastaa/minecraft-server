@@ -57,11 +57,14 @@ SHA-256: `230af45e645ebe36f621d0b4362afed6ad0faf940129f4363aaba8058f245576`
   Quark still suppresses Automatic Recipe Unlock when NERB is installed and Map
   Washing when Supplementaries is installed; their selected toggles remain True
   without overriding Quark's compatibility protection.
-- Lantern holding (`config/amendments-client.toml`): disables only Amendments'
-  lantern-holding renderer so Fluid & Foolish/Punchy owns the hand pose, avoiding
-  sideways/centered soul lanterns in either hand. Wall lanterns and their swinging
-  animations are unchanged. Merge the `[lantern]` setting into an existing config
-  to retain custom settings, then restart Minecraft.
+- Soul Spring Lamp (`config/punchy/punchy_config.json`): excludes
+  `cold_sweat:soulspring_lamp` from Punchy's hand rendering, including the opposite
+  hand while holding it, so Cold Sweat retains its own lamp model and arm pose.
+  Other items still use Fluid & Foolish/Punchy. Merge the supplied `itemBlacklist`
+  entry and `blacklistApplyDualHanded` entry into an existing Punchy config rather
+  than replacing other animation preferences, then restart Minecraft.
+  The earlier `amendments-client.toml` lantern setting affected vanilla lanterns,
+  not this lamp; restore `lantern_item_holding = true` if you applied that workaround.
 - Thirst Was Taken: 140 drinks and 163 foods, verified against the live item
   registry. Includes milk buckets, Cold Sweat's filled waterskin, Doggy Talents
   drinks, Farmer's Respite strong hot cocoa, and the remaining Delight soups,

@@ -1,0 +1,8 @@
+{
+  "itemBlacklist": [
+    "cold_sweat:soulspring_lamp"
+  ],
+  "blacklistApplyDualHanded": {
+    "cold_sweat:soulspring_lamp": true
+  }
+}
