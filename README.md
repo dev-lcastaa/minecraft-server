@@ -1392,6 +1392,13 @@ Carry On no longer allows picking up players. Its native entity-size and block-N
 weight levels remain enabled; carrying above the normal level adds a small,
 once-per-second hunger and thirst exhaustion cost scaled to that weight.
 
+The pack-overhaul compatibility patch restores saved attributes and health on
+Carry On's client-only render copies before any scripted render overrides.
+Vanilla skips attribute loading on clients and can clamp a healthy dog's health
+before its tame/level bonuses load, causing Visual Health to paint false wounds.
+Real mob health, genuinely injured mobs, and Simple Blood effects are unchanged.
+Both clients need the updated compatibility JAR for this visual fix.
+
 Better Inventory slot changes now save through its native inventory handlers,
 preventing old serialized pages from reappearing after items are removed.
 Existing inventory data and the native 180-to-360-slot migration are retained;

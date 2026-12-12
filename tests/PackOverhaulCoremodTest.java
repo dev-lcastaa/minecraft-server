@@ -90,7 +90,50 @@ class PackOverhaulCoremodTest {
         verifyVillagerRestock(root, minecraft, engine);
         verifyRaidHornVolume(root);
         verifyCopperPotSlots(root, engine);
-        System.out.println("Installed villager/table/sack/sound/vault/tank/raid-horn/Copper Pot coremod targets and fail-fast guards passed");
+        verifyCarriedHealth(root);
+        System.out.println("Installed villager/table/sack/sound/vault/tank/raid-horn/Copper Pot/Carry On coremod targets and fail-fast guards passed");
+    }
+
+    static void verifyCarriedHealth(Path root) throws Exception {
+        var allowed = java.util.Set.of("org.objectweb.asm.Opcodes", "org.objectweb.asm.tree.InsnList",
+            "org.objectweb.asm.tree.MethodInsnNode", "org.objectweb.asm.tree.VarInsnNode");
+        var engine = new NashornScriptEngineFactory().getScriptEngine(allowed::contains);
+        engine.eval(Files.readString(root.resolve("tools/pack-overhaul-compat/coremods/carried_entity_health.js")));
+        var clazz = read(root.resolve("mods/carryon-forge-1.20.1-2.1.2.7.jar"),
+            "tschipp/carryon/client/render/CarryRenderHelper.class");
+        engine.put("targetClass", clazz.name.replace('/', '.'));
+        if (!Boolean.TRUE.equals(engine.eval("initializeCoreMod().carried_entity_health.target.class === targetClass")))
+            throw new AssertionError("Wrong carried health target");
+        var name = engine.eval("initializeCoreMod().carried_entity_health.target.methodName");
+        var desc = engine.eval("initializeCoreMod().carried_entity_health.target.methodDesc");
+        var method = clazz.methods.stream().filter(m -> m.name.equals(name) && m.desc.equals(desc))
+            .findFirst().orElseThrow();
+        int originalSize = method.instructions.size();
+        engine.put("method", method);
+        engine.eval("initializeCoreMod().carried_entity_health.transformer(method)");
+        new org.objectweb.asm.tree.analysis.Analyzer<>(new org.objectweb.asm.tree.analysis.BasicVerifier())
+            .analyze(clazz.name, method);
+        assertCalls(method, "serverfixes/overhaul/CarriedEntityHealth", "restore", 1);
+        if (method.instructions.size() != originalSize + 3)
+            throw new AssertionError("Carry On script/render logic changed");
+        for (var node : method.instructions) {
+            if (!(node instanceof MethodInsnNode call) || !call.name.equals("getEntity")) continue;
+            var data = (org.objectweb.asm.tree.VarInsnNode) node.getNext();
+            if (data.getOpcode() != Opcodes.ALOAD || data.var != 1
+                    || !(data.getNext() instanceof MethodInsnNode nbt) || !nbt.name.equals("getContentNbt")
+                    || !(nbt.getNext() instanceof MethodInsnNode restore) || !restore.name.equals("restore")
+                    || restore.getNext().getOpcode() != Opcodes.ASTORE)
+                throw new AssertionError("Health must be restored immediately after reconstruction, before scripted overrides");
+        }
+        boolean rejected = false;
+        try { engine.eval("initializeCoreMod().carried_entity_health.transformer(method)"); }
+        catch (javax.script.ScriptException expected) { rejected = true; }
+        if (!rejected) throw new AssertionError("Carried health accepted a repeated patch");
+        engine.put("method", new org.objectweb.asm.tree.MethodNode());
+        rejected = false;
+        try { engine.eval("initializeCoreMod().carried_entity_health.transformer(method)"); }
+        catch (javax.script.ScriptException expected) { rejected = true; }
+        if (!rejected) throw new AssertionError("Carried health accepted a missing reconstruction");
     }
 
     static void verifyCopperPotSlots(Path root, javax.script.ScriptEngine engine) throws Exception {

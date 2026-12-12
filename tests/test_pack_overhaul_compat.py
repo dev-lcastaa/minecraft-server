@@ -94,6 +94,82 @@ class VaultControllerTest {
                               "-cp", str(jar), "-d", str(folder), *map(str, folder.rglob("*.java"))])
             self.run_checked(["java", "-cp", str(folder) + os.pathsep + str(jar), "VaultControllerTest"])
 
+    def test_carried_render_restores_saved_health_without_healing_or_editing_nbt(self):
+        spec = importlib.util.spec_from_file_location("overhaul_build", SOURCE / "build.py")
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        cp = os.pathsep.join([str(ROOT / "mods" / JAR_NAME), module.classpath()])
+        stubs = {
+            "net.minecraft.world.level.Level":
+                "public class Level { public boolean f_46443_ = true; }",
+            "net.minecraft.world.entity.Entity":
+                "import net.minecraft.world.level.Level; public class Entity { "
+                "public final Level level = new Level(); public Level m_9236_() {return level;} }",
+            "net.minecraft.world.entity.ai.attributes.AttributeMap":
+                "import net.minecraft.nbt.ListTag; public class AttributeMap { public float max = 8; "
+                "public void m_22168_(ListTag tags) {max = (float) tags.m_128728_(0).m_128459_(\"Base\");} }",
+            "net.minecraft.world.entity.LivingEntity":
+                "import net.minecraft.world.entity.ai.attributes.AttributeMap; "
+                "public class LivingEntity extends Entity { public final AttributeMap attributes = new AttributeMap(); "
+                "public float health = 8; public AttributeMap m_21204_() {return attributes;} "
+                "public void m_21153_(float health) {this.health = Math.max(0, Math.min(health, attributes.max));} }",
+        }
+        fixture = """
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.ListTag;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.LivingEntity;
+import serverfixes.overhaul.CarriedEntityHealth;
+class CarriedEntityHealthTest {
+    public static void main(String[] args) {
+        var saved = new CompoundTag();
+        var maxHealth = new CompoundTag();
+        maxHealth.m_128359_("Name", "minecraft:generic.max_health");
+        maxHealth.m_128347_("Base", 40);
+        var attributes = new ListTag();
+        attributes.add(maxHealth);
+        saved.m_128365_("Attributes", attributes);
+        saved.m_128350_("Health", 40);
+        saved.m_128359_("mode", "docile");
+        var before = saved.m_6426_();
+        var healthy = new LivingEntity();
+        if (CarriedEntityHealth.restore(healthy, saved) != healthy || healthy.health != 40
+                || healthy.attributes.max != 40 || !saved.equals(before))
+            throw new AssertionError("Healthy render must recover attributes before health, without editing saved NBT");
+        saved.m_128350_("Health", 5);
+        saved.m_128359_("mode", "incapacitated");
+        before = saved.m_6426_();
+        var injured = new LivingEntity();
+        CarriedEntityHealth.restore(injured, saved);
+        if (injured.health != 5 || injured.attributes.max != 40 || !saved.equals(before))
+            throw new AssertionError("Genuine injuries and dog mode must survive");
+        var server = new LivingEntity();
+        server.level.f_46443_ = false;
+        CarriedEntityHealth.restore(server, saved);
+        if (server.health != 8 || server.attributes.max != 8)
+            throw new AssertionError("Server entities must not change");
+        var nonliving = new Entity();
+        if (CarriedEntityHealth.restore(nonliving, saved) != nonliving)
+            throw new AssertionError("Nonliving render changed");
+        var missing = new LivingEntity();
+        CarriedEntityHealth.restore(missing, new CompoundTag());
+        CarriedEntityHealth.restore(missing, null);
+        if (missing.health != 8 || missing.attributes.max != 8)
+            throw new AssertionError("Absent optional NBT fields must not reset health");
+    }
+}
+"""
+        with tempfile.TemporaryDirectory(prefix="carried-health-test-") as temporary:
+            folder = Path(temporary)
+            for name, body in stubs.items():
+                path = folder / (name.replace(".", "/") + ".java")
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_text("package " + name.rsplit(".", 1)[0] + "; " + body)
+            (folder / "CarriedEntityHealthTest.java").write_text(fixture)
+            self.run_checked(["java", "-m", "jdk.compiler/com.sun.tools.javac.Main", "-proc:none",
+                              "-cp", cp, "-d", str(folder), *map(str, folder.rglob("*.java"))])
+            self.run_checked(["java", "-cp", str(folder) + os.pathsep + cp, "CarriedEntityHealthTest"])
+
     def test_compiled_enchantment_selection_distribution_and_eligibility(self):
         stubs = {
             "net.minecraft.resources.ResourceLocation":
@@ -253,7 +329,7 @@ loaded();
             self.assertIn("serverfixes/overhaul/EffectGridEmiPlugin.class", jar.namelist())
             for relative in ("META-INF/coremods.json", "coremods/backrooms_death.js", "coremods/phantom_rest.js",
                              "coremods/create_vault_controller.js", "coremods/villager_restock.js",
-                             "coremods/raid_horn_volume.js"):
+                             "coremods/raid_horn_volume.js", "coremods/carried_entity_health.js"):
                 self.assertEqual(jar.read(relative), (SOURCE / relative).read_bytes())
             self.assertEqual(json.loads(jar.read("META-INF/coremods.json"))["create_vault_controller"],
                              "coremods/create_vault_controller.js")
