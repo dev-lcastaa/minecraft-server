@@ -27,6 +27,69 @@ class PackOverhaulTest(unittest.TestCase):
         self.assertIsNotNone(cp, "Forge SRG libraries required")
         self.run_checked(["java", "-cp", cp, str(ROOT / "tests/PackOverhaulCoremodTest.java"), str(ROOT)])
 
+    def test_create_vault_reads_only_an_available_controller_chunk(self):
+        stubs = {
+            "net.minecraft.core.BlockPos":
+                "public record BlockPos(int m_123341_, int y, int m_123343_) {}",
+            "net.minecraft.core.SectionPos":
+                "public class SectionPos { public static int m_123171_(int coord) {return coord >> 4;} }",
+            "net.minecraft.world.level.block.entity.BlockEntity": "public class BlockEntity {}",
+            "net.minecraft.world.level.Level":
+                "import net.minecraft.core.BlockPos; import net.minecraft.world.level.block.entity.BlockEntity; "
+                "public class Level { public final BlockEntity entity = new BlockEntity(); "
+                "public BlockEntity m_7702_(BlockPos pos) {return entity;} }",
+            "net.minecraft.server.level.ServerLevel":
+                "import net.minecraft.core.BlockPos; import net.minecraft.world.level.Level; "
+                "import net.minecraft.world.level.block.entity.BlockEntity; "
+                "public class ServerLevel extends Level { public final ServerChunkCache cache = new ServerChunkCache(); "
+                "public ServerChunkCache m_7726_() {return cache;} "
+                "public boolean m_151570_(BlockPos pos) {return pos.y() >= 320;} "
+                'public BlockEntity m_7702_(BlockPos pos) {throw new AssertionError("Blocking lookup");} }',
+            "net.minecraft.server.level.ServerChunkCache":
+                "import net.minecraft.world.level.chunk.LevelChunk; "
+                "public class ServerChunkCache { public LevelChunk chunk; public int lookups; "
+                "public LevelChunk m_7131_(int x, int z) {lookups++; return x == -2 && z == 2 ? chunk : null;} }",
+            "net.minecraft.world.level.chunk.LevelChunk":
+                "import net.minecraft.core.BlockPos; import net.minecraft.world.level.block.entity.BlockEntity; "
+                "public class LevelChunk { public enum EntityCreationType { IMMEDIATE } "
+                "public final BlockEntity entity = new BlockEntity(); public BlockPos queried; "
+                "public BlockEntity m_5685_(BlockPos pos, EntityCreationType type) {queried = pos; return entity;} }",
+        }
+        fixture = """
+import net.minecraft.core.BlockPos;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.chunk.LevelChunk;
+import serverfixes.overhaul.VaultController;
+class VaultControllerTest {
+    public static void main(String[] args) {
+        var server = new ServerLevel();
+        var pos = new BlockPos(-17, 64, 47);
+        if (VaultController.getBlockEntityIfLoaded(server, pos) != null || server.cache.lookups != 1)
+            throw new AssertionError("An unavailable controller must not load its chunk");
+        var chunk = server.cache.chunk = new LevelChunk();
+        if (VaultController.getBlockEntityIfLoaded(server, pos) != chunk.entity || !pos.equals(chunk.queried))
+            throw new AssertionError("The next lookup must find the newly loaded controller");
+        if (VaultController.getBlockEntityIfLoaded(server, new BlockPos(-17, 320, 47)) != null)
+            throw new AssertionError("A controller outside the build height must remain unavailable");
+        var client = new Level();
+        if (VaultController.getBlockEntityIfLoaded(client, pos) != client.entity)
+            throw new AssertionError("Non-server levels must keep the normal lookup");
+    }
+}
+"""
+        with tempfile.TemporaryDirectory(prefix="vault-controller-test-") as temporary:
+            folder = Path(temporary)
+            for name, body in stubs.items():
+                path = folder / (name.replace(".", "/") + ".java")
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_text("package " + name.rsplit(".", 1)[0] + "; " + body)
+            (folder / "VaultControllerTest.java").write_text(fixture)
+            jar = ROOT / "mods" / JAR_NAME
+            self.run_checked(["java", "-m", "jdk.compiler/com.sun.tools.javac.Main", "-proc:none",
+                              "-cp", str(jar), "-d", str(folder), *map(str, folder.rglob("*.java"))])
+            self.run_checked(["java", "-cp", str(folder) + os.pathsep + str(jar), "VaultControllerTest"])
+
     def test_compiled_enchantment_selection_distribution_and_eligibility(self):
         stubs = {
             "net.minecraft.resources.ResourceLocation":
@@ -183,8 +246,11 @@ loaded();
             self.assertIn("serverfixes/overhaul/DogFood.class", jar.namelist())
             self.assertIn("serverfixes/overhaul/EffectGrid.class", jar.namelist())
             self.assertIn("serverfixes/overhaul/EffectGridEmiPlugin.class", jar.namelist())
-            for relative in ("META-INF/coremods.json", "coremods/backrooms_death.js", "coremods/phantom_rest.js"):
+            for relative in ("META-INF/coremods.json", "coremods/backrooms_death.js", "coremods/phantom_rest.js",
+                             "coremods/create_vault_controller.js"):
                 self.assertEqual(jar.read(relative), (SOURCE / relative).read_bytes())
+            self.assertEqual(json.loads(jar.read("META-INF/coremods.json"))["create_vault_controller"],
+                             "coremods/create_vault_controller.js")
             self.assertEqual(json.loads(jar.read("pack.mcmeta"))["pack"]["pack_format"], 15)
         for relative in ("kubejs/startup_scripts/bulk_storage.js", "kubejs/server_scripts/storage_drinks.js",
                          "config/easymagic-server.toml", "config/supplementaries-common.toml",

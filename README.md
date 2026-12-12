@@ -983,6 +983,10 @@ with `python3 -m unittest tests.test_pack_overhaul_compat`.
   right-click insertion/extraction. The compatibility hook enables only the
   two Sack handlers, preserving nesting protection, capacity and encumbrance.
   Quark's globally disabled Expanded Item Interactions stays disabled.
+- Create item vaults no longer load their controller's chunk on the server
+  thread. If the chunk is unavailable, the funnel's normal retry handles it once
+  the chunk loads, avoiding the watchdog hang in
+  [Creators-of-Create/Create#10888](https://github.com/Creators-of-Create/Create/issues/10888).
 - Cages automatically accept small hitboxes across mods and all baby mobs;
   taming is no longer required. `allow_all_mobs` stays false, so adult large
   mobs remain restricted.
