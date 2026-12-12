@@ -226,7 +226,9 @@ and the datapack on the server.
 **Pillager horde horns use normal volume.** Immersive Pillagers broadcasts its
 raid-horn alarm when a horde spawns, placing it eight blocks from each nearby
 player but setting sound volume to 128. The pack-overhaul coremod lowers that
-packet volume to 1; the warning and horde frequency remain unchanged.
+packet volume to 1; the warning and horde frequency remain unchanged. It emits
+the JVM's `FCONST_1` instruction without importing `java.lang.Float`, which Forge's
+coremod class filter blocks during startup.
 
 **Inventory effects no longer overlap.** EMI's `effect-location: top` squeezes
 more than five effects into overlapping boxes, which also cover tabs in the

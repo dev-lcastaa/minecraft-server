@@ -88,7 +88,7 @@ class PackOverhaulCoremodTest {
         if (!rejected) throw new AssertionError("Sound loop guard accepted an already patched method");
         verifyVaultLookup(root, engine);
         verifyVillagerRestock(root, minecraft, engine);
-        verifyRaidHornVolume(root, engine);
+        verifyRaidHornVolume(root);
         verifyCopperPotSlots(root, engine);
         System.out.println("Installed villager/table/sack/sound/vault/tank/raid-horn/Copper Pot coremod targets and fail-fast guards passed");
     }
@@ -278,24 +278,39 @@ class PackOverhaulCoremodTest {
             .analyze(clazz.name, method(clazz, name, desc));
     }
 
-    static void verifyRaidHornVolume(Path root, javax.script.ScriptEngine engine) throws Exception {
+    static void verifyRaidHornVolume(Path root) throws Exception {
+        var allowedClasses = java.util.Set.of(
+            "org.objectweb.asm.Opcodes", "org.objectweb.asm.tree.InsnNode",
+            "org.objectweb.asm.tree.LdcInsnNode");
+        var engine = new NashornScriptEngineFactory().getScriptEngine(
+            new String[] {"--language=es6"}, Thread.currentThread().getContextClassLoader(),
+            allowedClasses::contains);
         Path jarPath = root.resolve("mods/immersive_pillagers-forge-0.1.5+1.20.1.jar");
         ClassNode horde = read(jarPath, "net/conczin/immersive_pillagers/hordes/HordeSpawnUtil.class");
         engine.eval(Files.readString(root.resolve("tools/pack-overhaul-compat/coremods/raid_horn_volume.js")));
         var method = horde.methods.stream().filter(m -> m.name.equals("soundAlarm")
                 && m.desc.equals("(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/entity/Entity;)V"))
                 .findFirst().orElseThrow();
+        int originalFloatOnes = 0;
+        for (var node : method.instructions) {
+            if (node.getOpcode() == Opcodes.FCONST_1) originalFloatOnes++;
+        }
         engine.put("method", method);
         engine.eval("initializeCoreMod().raid_horn_volume.transformer(method)");
         int normalVolume = 0;
         int originalVolume = 0;
+        int originalRange = 0;
         for (var node : method.instructions) {
+            if (node.getOpcode() == Opcodes.FCONST_1) normalVolume++;
+            if (node instanceof org.objectweb.asm.tree.LdcInsnNode ldc
+                    && ldc.cst instanceof Double range && range.doubleValue() == 128.0)
+                originalRange++;
             if (!(node instanceof org.objectweb.asm.tree.LdcInsnNode ldc)
                     || !(ldc.cst instanceof Float volume)) continue;
             if (volume.floatValue() == 1.0f) normalVolume++;
             if (volume.floatValue() == 128.0f) originalVolume++;
         }
-        if (normalVolume != 1 || originalVolume != 0)
+        if (normalVolume != originalFloatOnes + 1 || originalVolume != 0 || originalRange != 1)
             throw new AssertionError("Raid horn alarm must use normal volume instead of 128x");
         new org.objectweb.asm.tree.analysis.Analyzer<>(new org.objectweb.asm.tree.analysis.BasicVerifier())
                 .analyze(horde.name, method);
