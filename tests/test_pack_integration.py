@@ -90,6 +90,10 @@ class PackIntegrationTest(unittest.TestCase):
                 with self.subTest(json=path.relative_to(ROOT)):
                     json.loads(path.read_text())
 
+    def test_chunky_generation_limit_is_set(self):
+        compose = (ROOT / "compose.yaml").read_text()
+        self.assertIn('JVM_DD_OPTS: "chunky.maxWorkingCount=250"', compose)
+
     def test_deploy_prunes_files_deleted_from_repo_datapacks(self):
         dockerfile = (ROOT / "Dockerfile").read_text()
         self.assertIn('ENTRYPOINT ["/usr/local/bin/prune-datapacks"]', dockerfile)

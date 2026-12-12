@@ -386,6 +386,9 @@ MeowIce's flags or another garbage collector.
 `JVM_XX_OPTS` adds `-XX:+UseTransparentHugePages`, backing the heap with 2 MiB
 pages through the host's `madvise` transparent huge page mode to reduce TLB
 misses; check that it appears in `/data/user_jvm_args.txt` after deployment.
+`JVM_DD_OPTS` sets `chunky.maxWorkingCount=250`, raising Chunky's in-flight
+chunk limit from its default of 50. It takes effect after a server restart;
+check for `-Dchunky.maxWorkingCount=250` in `/data/user_jvm_args.txt`.
 `JAVA_TOOL_OPTIONS` enables bounded GC and safepoint logs at
 `/data/logs/gc.log` (five rotated files, up to 20 MiB each) to correlate pauses
 with slow ticks.
