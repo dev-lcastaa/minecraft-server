@@ -24,6 +24,24 @@ class PackOverhaulCoremodTest {
             "net/minecraft/client/1.20.1-20230612.114412/client-1.20.1-20230612.114412-srg.jar");
         Path forge = Path.of(libraries).resolve(
             "net/minecraftforge/forge/1.20.1-47.4.28/forge-1.20.1-47.4.28-client.jar");
+        engine.eval(Files.readString(root.resolve("tools/pack-overhaul-compat/coremods/zombification_glint.js")));
+        ClassNode item = read(minecraft, "net/minecraft/world/item/Item.class");
+        var foil = item.methods.stream().filter(m -> m.name.equals("m_5812_")).findFirst().orElseThrow();
+        var originalFoil = foil.instructions.toArray();
+        engine.put("method", foil);
+        engine.eval("initializeCoreMod().zombification_glint.transformer(method)");
+        if (foil.instructions.getFirst().getOpcode() != Opcodes.ALOAD
+                || !(foil.instructions.getFirst().getNext() instanceof MethodInsnNode hook)
+                || !hook.owner.equals("serverfixes/overhaul/Zombification") || !hook.name.equals("hasGlint"))
+            throw new AssertionError("Zombification glint not applied");
+        for (var node : originalFoil) {
+            if (!foil.instructions.contains(node)) throw new AssertionError("Original item glint removed");
+        }
+        boolean duplicateGlintRejected = false;
+        try { engine.eval("initializeCoreMod().zombification_glint.transformer(method)"); }
+        catch (javax.script.ScriptException expected) { duplicateGlintRejected = true; }
+        if (!duplicateGlintRejected) throw new AssertionError("Duplicate glint patch accepted");
+        engine.eval(Files.readString(root.resolve("tools/pack-overhaul-compat/coremods/overhaul.js")));
         ClassNode menu = read(minecraft, "net/minecraft/world/inventory/EnchantmentMenu.class");
         var method = menu.methods.stream().filter(m -> m.name.equals("m_39471_")).findFirst().orElseThrow();
         engine.put("method", method);

@@ -3,10 +3,12 @@ import json
 import os
 from pathlib import Path
 import re
+import struct
 import subprocess
 import tempfile
 import unittest
 from zipfile import ZipFile
+import zlib
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / "tools/pack-overhaul-compat"
@@ -18,6 +20,235 @@ class PackOverhaulTest(unittest.TestCase):
         result = subprocess.run(command, cwd=ROOT, capture_output=True, text=True)
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
         return result.stdout
+
+    def test_zombification_brewing_effect_and_conversion(self):
+        spec = importlib.util.spec_from_file_location("overhaul_build", SOURCE / "build.py")
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        cp = os.pathsep.join([str(ROOT / "mods" / JAR_NAME), module.classpath()])
+        stubs = {
+            "net.minecraftforge.registries.ForgeRegistries":
+                "public class ForgeRegistries { public static final IForgeRegistry<?> MOB_EFFECTS=null, POTIONS=null; }",
+            "net.minecraftforge.registries.DeferredRegister":
+                "import java.util.function.Supplier; import net.minecraftforge.eventbus.api.IEventBus; "
+                "public class DeferredRegister<T> { public static <T> DeferredRegister<T> create(IForgeRegistry<T> r,String id) "
+                "{return new DeferredRegister<>();} public <I extends T> RegistryObject<I> register(String n,Supplier<I> s) "
+                "{return new RegistryObject<>(s);} public void register(IEventBus b) {} }",
+            "net.minecraftforge.registries.RegistryObject":
+                "import java.util.function.Supplier; public class RegistryObject<T> { private final Supplier<T> supplier; "
+                "private T value; public RegistryObject(Supplier<T> s) {supplier=s;} "
+                "public T get() {if(value==null) value=supplier.get(); return value;} }",
+            "net.minecraft.world.effect.MobEffect":
+                "import net.minecraft.world.entity.LivingEntity; import net.minecraft.world.entity.ai.attributes.*; "
+                "public class MobEffect { public double speed; public int hungerCalls, hungerAmplifier; "
+                "protected MobEffect(MobEffectCategory c,int color) {} "
+                "public MobEffect m_19472_(Attribute a,String uuid,double amount,AttributeModifier.Operation op) "
+                "{speed=amount; return this;} public void m_6742_(LivingEntity e,int amp) {hungerCalls++; hungerAmplifier=amp;} "
+                "public boolean m_6584_(int d,int a) {return false;} public void m_6386_(LivingEntity e,AttributeMap m,int a) {} }",
+            "net.minecraft.world.effect.MobEffects":
+                "public class MobEffects { public static final MobEffect f_19612_=new MobEffect(MobEffectCategory.HARMFUL,0); }",
+            "net.minecraft.world.effect.MobEffectInstance":
+                "public record MobEffectInstance(MobEffect effect,int duration) {}",
+            "net.minecraft.world.entity.ai.attributes.Attributes":
+                "public class Attributes { public static final Attribute f_22279_=new Attribute(); }",
+            "net.minecraft.world.entity.ai.attributes.Attribute": "public class Attribute {}",
+            "net.minecraft.world.entity.ai.attributes.AttributeMap": "public class AttributeMap {}",
+            "net.minecraft.world.entity.ai.attributes.AttributeModifier":
+                "public class AttributeModifier { public enum Operation { MULTIPLY_TOTAL } }",
+            "net.minecraft.world.level.Level": "public class Level {}",
+            "net.minecraft.server.level.ServerLevel":
+                "import net.minecraft.world.level.Level; import net.minecraft.world.DifficultyInstance; "
+                "import net.minecraft.core.BlockPos; import net.minecraft.world.entity.player.Player; "
+                "public class ServerLevel extends Level { public int events; "
+                "public DifficultyInstance m_6436_(BlockPos p) {return null;} "
+                "public void m_5898_(Player p,int event,BlockPos pos,int data) {events++;} }",
+            "net.minecraft.world.entity.LivingEntity":
+                "import net.minecraft.nbt.CompoundTag; import net.minecraft.world.level.Level; "
+                "import net.minecraft.server.level.ServerLevel; import net.minecraft.core.BlockPos; "
+                "public class LivingEntity { public final CompoundTag data=new CompoundTag(); "
+                "public Level level=new ServerLevel(); public boolean alive=true,baby; "
+                "public CompoundTag getPersistentData() {return data;} public Level m_9236_() {return level;} "
+                "public boolean m_6084_() {return alive;} public boolean m_6162_() {return baby;} "
+                "public BlockPos m_20183_() {return null;} }",
+            "net.minecraft.world.entity.Mob":
+                "public class Mob extends LivingEntity { public Mob converted; public boolean keepEquipment; "
+                "public <T extends Mob> T m_21406_(EntityType<T> type,boolean keep) "
+                "{keepEquipment=keep; T result=type.create(); converted=result; return result;} "
+                "public void m_6863_(boolean b) {baby=b;} }",
+            "net.minecraft.world.entity.EntityType":
+                "import java.util.function.Supplier; import net.minecraft.world.entity.monster.ZombieVillager; "
+                "public class EntityType<T extends Mob> { private final Supplier<T> supplier; "
+                "public EntityType(Supplier<T> s) {supplier=s;} public T create() {return supplier.get();} "
+                "public static final EntityType<ZombieVillager> f_20530_=new EntityType<>(ZombieVillager::new); "
+                "public static final EntityType<Mob> f_20531_=new EntityType<>(Mob::new), f_20500_=new EntityType<>(Mob::new); }",
+            "net.minecraft.world.entity.monster.piglin.AbstractPiglin": "public class AbstractPiglin extends net.minecraft.world.entity.Mob {}",
+            "net.minecraft.world.entity.monster.hoglin.Hoglin": "public class Hoglin extends net.minecraft.world.entity.Mob {}",
+            "net.minecraft.world.entity.npc.VillagerData": "public class VillagerData {}",
+            "net.minecraft.world.entity.ai.gossip.GossipContainer":
+                "import com.mojang.serialization.DynamicOps; import net.minecraft.nbt.*; "
+                "public class GossipContainer { public final CompoundTag data=new CompoundTag(); "
+                "@SuppressWarnings(\"unchecked\") public <T> T m_262795_(DynamicOps<T> ops) {return (T)data;} }",
+            "net.minecraft.world.item.trading.MerchantOffers":
+                "import net.minecraft.nbt.CompoundTag; public class MerchantOffers { "
+                "public final CompoundTag data=new CompoundTag(); public CompoundTag m_45388_() {return data;} }",
+            "net.minecraft.world.entity.npc.Villager":
+                "import net.minecraft.world.entity.Mob; import net.minecraft.world.entity.ai.gossip.GossipContainer; "
+                "import net.minecraft.world.item.trading.MerchantOffers; "
+                "public class Villager extends Mob { public final VillagerData profession=new VillagerData(); "
+                "public final GossipContainer gossip=new GossipContainer(); public final MerchantOffers offers=new MerchantOffers(); "
+                "public VillagerData m_7141_() {return profession;} public GossipContainer m_35517_() {return gossip;} "
+                "public MerchantOffers m_6616_() {return offers;} public int m_7809_() {return 37;} }",
+            "net.minecraft.world.entity.monster.ZombieVillager":
+                "import net.minecraft.world.entity.*; import net.minecraft.world.entity.npc.VillagerData; "
+                "import net.minecraft.world.level.ServerLevelAccessor; import net.minecraft.world.DifficultyInstance; "
+                "import net.minecraft.nbt.*; public class ZombieVillager extends Mob { "
+                "public VillagerData profession; public Tag gossip; public CompoundTag offers; public int xp; "
+                "public SpawnGroupData m_6518_(ServerLevelAccessor l,DifficultyInstance d,MobSpawnType s,SpawnGroupData g,CompoundTag n) "
+                "{return null;} public void m_34375_(VillagerData v) {profession=v;} public void m_34391_(Tag t) {gossip=t;} "
+                "public void m_34411_(CompoundTag t) {offers=t;} public void m_34373_(int n) {xp=n;} }",
+            "net.minecraftforge.event.ForgeEventFactory":
+                "import net.minecraft.world.entity.*; import java.util.function.Consumer; "
+                "public class ForgeEventFactory { public static boolean allowed=true; public static int conversions; "
+                "public static boolean canLivingConvert(LivingEntity e,EntityType<? extends LivingEntity> t,Consumer<Integer> timer) "
+                "{return allowed;} public static void onLivingConvert(LivingEntity s,LivingEntity t) {conversions++;} }",
+            "net.minecraft.world.item.Item": "public class Item {}",
+            "net.minecraft.world.item.PotionItem": "public class PotionItem extends Item {}",
+            "net.minecraft.world.item.Items":
+                "public class Items { public static final Item f_42589_=new PotionItem(), f_42736_=new PotionItem(), "
+                "f_42739_=new PotionItem(), f_42681_=new Item(); }",
+            "net.minecraft.world.item.ItemStack":
+                "import net.minecraft.world.item.alchemy.Potion; import net.minecraft.nbt.CompoundTag; "
+                "public class ItemStack { public static final ItemStack f_41583_=new ItemStack(new Item()); "
+                "public final Item item; public Potion potion; public final CompoundTag data=new CompoundTag(); "
+                "public ItemStack(Item i) {item=i;} public Item m_41720_() {return item;} "
+                "public boolean m_150930_(Item i) {return item==i;} public ItemStack m_41777_() "
+                "{var copy=new ItemStack(item); copy.potion=potion; copy.data.m_128391_(data); return copy;} }",
+            "net.minecraft.world.item.alchemy.Potion":
+                "import net.minecraft.world.effect.MobEffectInstance; "
+                "public class Potion { public final MobEffectInstance[] effects; "
+                "public Potion(MobEffectInstance... e) {effects=e;} }",
+            "net.minecraft.world.item.alchemy.Potions":
+                "public class Potions { public static final Potion f_43602_=new Potion(), f_43599_=new Potion(); }",
+            "net.minecraft.world.item.alchemy.PotionUtils":
+                "import net.minecraft.world.item.ItemStack; public class PotionUtils { "
+                "public static Potion m_43579_(ItemStack s) {return s.potion;} "
+                "public static ItemStack m_43549_(ItemStack s,Potion p) {s.potion=p; return s;} }",
+        }
+        # The converted villager's vanilla initialization accepts a ServerLevelAccessor.
+        stubs["net.minecraft.server.level.ServerLevel"] = stubs["net.minecraft.server.level.ServerLevel"].replace(
+            "extends Level {", "extends Level implements net.minecraft.world.level.ServerLevelAccessor {")
+        stubs["net.minecraft.world.level.ServerLevelAccessor"] = "public interface ServerLevelAccessor {}"
+        fixture = """
+import net.minecraft.world.effect.*;
+import net.minecraft.world.entity.*;
+import net.minecraft.world.entity.ai.attributes.AttributeMap;
+import net.minecraft.world.entity.npc.Villager;
+import net.minecraft.world.entity.monster.ZombieVillager;
+import net.minecraft.world.entity.monster.piglin.AbstractPiglin;
+import net.minecraft.world.entity.monster.hoglin.Hoglin;
+import net.minecraft.world.item.*;
+import net.minecraft.world.item.alchemy.*;
+import net.minecraft.world.level.Level;
+import net.minecraftforge.event.ForgeEventFactory;
+import serverfixes.overhaul.Zombification;
+class ZombificationTest {
+    static void check(boolean condition,String message) {if(!condition) throw new AssertionError(message);}
+    static void tick(Zombification effect,LivingEntity entity,int count) {
+        for(int i=0;i<count;i++) effect.m_6742_(entity,0);
+    }
+    public static void main(String[] args) {
+        var effect=(Zombification)Zombification.EFFECT.get();
+        check(effect.speed==-0.15, "Slowness I must reduce movement speed by 15 percent");
+        check(effect.m_6584_(1200,0), "Effect must tick every game tick");
+        check(Zombification.POTION.get().effects[0].duration()==1200, "Potion must last one minute");
+        var recipe=new Zombification.Recipe();
+        var head=new ItemStack(Items.f_42681_);
+        for(var bottle:new Item[]{Items.f_42589_,Items.f_42736_,Items.f_42739_}) {
+            var awkward=PotionUtils.m_43549_(new ItemStack(bottle),Potions.f_43602_);
+            awkward.data.m_128359_("custom","preserved");
+            var output=recipe.getOutput(awkward,head);
+            check(output.item==bottle && output.potion==Zombification.POTION.get(), "Wrong brewing output");
+            check(output.data.m_128461_("custom").equals("preserved"), "Brewing lost custom NBT");
+            check(awkward.potion==Potions.f_43602_ && output!=awkward, "Brewing mutated input");
+            check(Zombification.hasGlint(output) && !Zombification.hasGlint(awkward), "Potion-specific glint");
+            var water=PotionUtils.m_43549_(new ItemStack(bottle),Potions.f_43599_);
+            check(recipe.getOutput(water,head)==ItemStack.f_41583_, "Water must not skip nether wart");
+            check(recipe.getOutput(awkward,new ItemStack(new Item()))==ItemStack.f_41583_, "Wrong ingredient accepted");
+        }
+        check(recipe.getOutput(PotionUtils.m_43549_(new ItemStack(new Item()),Potions.f_43602_),head)
+            ==ItemStack.f_41583_, "Non-potion accepted");
+        check(!Zombification.hasGlint(PotionUtils.m_43549_(new ItemStack(new Item()),Zombification.POTION.get())),
+            "Non-potion acquired glint");
+        var villager=new Villager(); villager.baby=true;
+        tick(effect,villager,199);
+        check(villager.converted==null, "Converted before ten seconds");
+        tick(effect,villager,1);
+        var zombie=(ZombieVillager)villager.converted;
+        check(zombie!=null && zombie.baby && villager.keepEquipment, "Conversion or baby/equipment preservation failed");
+        check(zombie.profession==villager.profession && zombie.gossip==villager.gossip.data
+            && zombie.offers==villager.offers.data && zombie.xp==37, "Lost villager curing data");
+        check(MobEffects.f_19612_.hungerAmplifier==4, "Hunger V must use amplifier four");
+        for(var mob:new Mob[]{new AbstractPiglin(),new Hoglin()}) {
+            tick(effect,mob,200); check(mob.converted!=null, "Supported mob did not convert");
+        }
+        var pigOrOtherMob=new Mob();
+        tick(effect,pigOrOtherMob,1200);
+        check(pigOrOtherMob.converted==null, "Unsupported mob converted");
+        var interrupted=new Villager();
+        tick(effect,interrupted,150);
+        effect.m_6386_(interrupted,new AttributeMap(),0);
+        tick(effect,interrupted,199);
+        check(interrupted.converted==null, "Effect removal did not reset timer");
+        tick(effect,interrupted,1); check(interrupted.converted!=null,"Reapplied effect never converted");
+        var cancelled=new Villager();
+        ForgeEventFactory.allowed=false;
+        tick(effect,cancelled,200);
+        check(cancelled.converted==null,"Ignored Forge conversion veto");
+        ForgeEventFactory.allowed=true;
+        tick(effect,cancelled,1); check(cancelled.converted!=null,"Conversion never retried");
+        var client=new Villager(); client.level=new Level();
+        int hungerCalls=MobEffects.f_19612_.hungerCalls;
+        tick(effect,client,200);
+        check(client.converted==null && hungerCalls==MobEffects.f_19612_.hungerCalls,"Client applied server effects");
+        var dead=new Villager(); dead.alive=false;
+        tick(effect,dead,200); check(dead.converted==null,"Dead mob converted");
+    }
+}
+"""
+        with tempfile.TemporaryDirectory(prefix="zombification-test-") as temporary:
+            folder = Path(temporary)
+            for name, body in stubs.items():
+                path = folder / (name.replace(".", "/") + ".java")
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_text("package " + name.rsplit(".", 1)[0] + "; " + body)
+            (folder / "ZombificationTest.java").write_text(fixture)
+            self.run_checked(["java", "-m", "jdk.compiler/com.sun.tools.javac.Main", "-proc:none",
+                              "-cp", cp, "-d", str(folder), *map(str, folder.rglob("*.java"))])
+            self.run_checked(["java", "-cp", str(folder) + os.pathsep + cp, "ZombificationTest"])
+
+    def test_zombification_resources_are_packaged_on_both_sides(self):
+        server_jar = ROOT / "mods" / JAR_NAME
+        self.assertEqual(server_jar.read_bytes(), (ROOT / "client-config/mods" / JAR_NAME).read_bytes())
+        with ZipFile(server_jar) as jar:
+            lang = json.loads(jar.read("assets/pack_overhaul_compat/lang/en_us.json"))
+            for item in ("potion", "splash_potion", "lingering_potion"):
+                self.assertIn("Zombification", lang[f"item.minecraft.{item}.effect.zombification"])
+            icon = jar.read("assets/pack_overhaul_compat/textures/mob_effect/zombification.png")
+            self.assertEqual(icon[:8], b"\x89PNG\r\n\x1a\n")
+            self.assertEqual(struct.unpack(">II", icon[16:24]), (16, 16))
+            compressed = bytearray()
+            offset = 8
+            while offset < len(icon):
+                size = struct.unpack(">I", icon[offset:offset + 4])[0]
+                kind = icon[offset + 4:offset + 8]
+                data = icon[offset + 8:offset + 8 + size]
+                if kind == b"IDAT":
+                    compressed.extend(data)
+                offset += size + 12
+            pixels = zlib.decompress(compressed)
+            self.assertEqual(len(pixels), 16 * (1 + 16 * 4))
+            self.assertEqual(pixels[1:65], bytes(64), "Icon border should be transparent")
+            self.assertGreater(len(set(pixels)), 4, "Icon must contain visible pixel art")
 
     def test_actual_coremod_targets_and_guarded_changes(self):
         coremods = json.loads((SOURCE / "META-INF/coremods.json").read_text())

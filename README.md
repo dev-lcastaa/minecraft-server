@@ -1141,6 +1141,27 @@ The pack-overhaul compatibility coremod allows up to 65,555 bytes on
 headers. All other channels retain the vanilla limit. Deploy the updated server
 compatibility JAR and restart; clients keep the existing camera protocol.
 
+#### Zombification potion
+
+In a brewing stand, brew water bottles with **nether wart**, then add a
+**zombie head** to the awkward potions for **Potion of Zombification (1:00)**.
+Gunpowder makes splash potions; dragon's breath turns those into lingering
+potions. All three bottles glint and use a green potion color.
+
+Zombification is one harmful status effect with a zombie-face icon, combining
+**Hunger V** exhaustion and **Slowness I** movement reduction without separate
+Hunger/Slowness icons. After **10 seconds of continuous exposure**, villagers
+become zombie villagers, piglins/piglin brutes become zombified piglins, and
+hoglins become zoglins, in any dimension and difficulty. Pigs, players, and
+other mobs do not transform. Villager profession, trades, gossip, and experience
+are preserved for curing. Removing the effect resets the conversion timer;
+refreshing it does not.
+
+Vanilla throwable duration rules apply: splash duration depends on distance
+(up to one minute), and lingering clouds apply 15 seconds per exposure.
+Build with `python3 tools/pack-overhaul-compat/build.py`. Install the mirrored
+compatibility JAR on **the server and every client**, then restart both.
+
 #### EMI/JEI recipe viewer
 
 [`emi-jei-compat`](./tools/emi-jei-compat/) (client only, in

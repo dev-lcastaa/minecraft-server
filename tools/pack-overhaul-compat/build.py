@@ -4,13 +4,35 @@ import os
 from pathlib import Path
 import re
 import shutil
+import struct
 import subprocess
 import tempfile
 from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
+import zlib
 
 SOURCE = Path(__file__).resolve().parent
 ROOT = SOURCE.parents[1]
 JAR_NAME = "pack-overhaul-compat-1.20.1-1.0.0.jar"
+
+
+def zombie_icon():
+    # Original 16x16 pixel art; transparent border keeps the effect icon legible.
+    rows = [
+        "................", ".dddddddddddddd.", ".dggggggggggggd.", ".dggllggggllggd.",
+        ".dggggggggggggd.", ".dgkkkggggkkkgd.", ".dgkkkggggkkkgd.", ".dgggggddgggggd.",
+        ".dgggggddgggggd.", ".dgggddddddgggd.", ".dggdkdkdkdgggd.", ".dggddddddggggd.",
+        ".dggggggggggggd.", ".dggggddggggggd.", ".dddddddddddddd.", "................",
+    ]
+    palette = {".": (0, 0, 0, 0), "d": (49, 73, 35, 255), "g": (91, 130, 59, 255),
+               "l": (117, 149, 76, 255), "k": (23, 32, 20, 255)}
+    pixels = b"".join(b"\0" + bytes(channel for pixel in row for channel in palette[pixel])
+                      for row in rows)
+
+    def chunk(kind, data):
+        return struct.pack(">I", len(data)) + kind + data + struct.pack(">I", zlib.crc32(kind + data))
+
+    return (b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", struct.pack(">IIBBBBB", 16, 16, 8, 6, 0, 0, 0))
+            + chunk(b"IDAT", zlib.compress(pixels)) + chunk(b"IEND", b""))
 
 
 def classpath():
@@ -57,8 +79,9 @@ def build():
         classes = Path(temporary)
         compile_to(classes)
         entries = {path.relative_to(SOURCE).as_posix(): path.read_bytes()
-                   for folder in ("META-INF", "coremods")
+                   for folder in ("META-INF", "coremods", "assets")
                    for path in (SOURCE / folder).rglob("*") if path.is_file()}
+        entries["assets/pack_overhaul_compat/textures/mob_effect/zombification.png"] = zombie_icon()
         entries["pack.mcmeta"] = (SOURCE / "pack.mcmeta").read_bytes()
         entries.update({path.relative_to(classes).as_posix(): path.read_bytes()
                         for path in (classes / "serverfixes").rglob("*.class")})

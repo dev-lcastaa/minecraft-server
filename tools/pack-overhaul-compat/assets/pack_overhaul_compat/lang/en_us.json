@@ -1,0 +1,6 @@
+{
+  "effect.pack_overhaul_compat.zombification": "Zombification",
+  "item.minecraft.potion.effect.zombification": "Potion of Zombification",
+  "item.minecraft.splash_potion.effect.zombification": "Splash Potion of Zombification",
+  "item.minecraft.lingering_potion.effect.zombification": "Lingering Potion of Zombification"
+}

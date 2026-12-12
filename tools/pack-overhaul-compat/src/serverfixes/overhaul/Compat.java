@@ -20,6 +20,7 @@ import net.minecraftforge.registries.ForgeRegistries;
 @Mod("pack_overhaul_compat")
 public final class Compat {
     public Compat() {
+        Zombification.register(FMLJavaModLoadingContext.get().getModEventBus());
         MinecraftForge.EVENT_BUS.addListener(LocatorBarSync::onPlayerTick);
         MinecraftForge.EVENT_BUS.addListener(EventPriority.LOWEST, VillagerRestock::onVillagerTrades);
         MinecraftForge.EVENT_BUS.addListener(VillagerRestock::onEntityJoin);
