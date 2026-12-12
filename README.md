@@ -389,6 +389,9 @@ misses; check that it appears in `/data/user_jvm_args.txt` after deployment.
 `JVM_DD_OPTS` sets `chunky.maxWorkingCount=250`, raising Chunky's in-flight
 chunk limit from its default of 50. It takes effect after a server restart;
 check for `-Dchunky.maxWorkingCount=250` in `/data/user_jvm_args.txt`.
+`kubejs/server_scripts/chunky_player_pause.js` pauses Chunky whenever a player
+joins and continues it when the last player leaves; `continueOnRestart` resumes
+saved tasks after a restart. Use `/chunky cancel` to stop a job for good.
 `JAVA_TOOL_OPTIONS` enables bounded GC and safepoint logs at
 `/data/logs/gc.log` (five rotated files, up to 20 MiB each) to correlate pauses
 with slow ticks.
@@ -1499,7 +1502,7 @@ redeploy. Other mod configs stay persistent in the volume.
 | `thirst/item_settings.toml` | 140 explicit drink IDs and 176 food IDs | Add verified drinks, soups, cups, fruit, and moist foods from the installed pack |
 | `thirst/common.toml`, `thirst/keyword.toml` | Preserve current balance; keyword matching off | Match client gameplay settings without matching decorative food-display items |
 | `mbackrooms/Mbackrooms-Config-Common.toml` | `partialLootKeeping = false`, `setSpawpointWhenEnteringBackrooms = false` | Disable random retention outside the Backrooms and preserve bed spawns on entry |
-| `chunky/config.json` | `updateInterval = 60` | Pregeneration progress logs once a minute instead of every second |
+| `chunky/config.json` | `updateInterval = 60`, `continueOnRestart = true` | Pregeneration progress logs once a minute instead of every second; saved tasks resume after restarts |
 | `amc.json` | 36 Alex's Mobs spawn weights lowered (e.g. gazelle 40→20, elephant 30→15, tiger 30→21, kangaroo 25→12); all other settings are the live server's values | AM animals outweighed vanilla animals in savanna, jungle, cherry grove, swamp, beach, and ocean pools; works with the `modpack-fixes` spawn-balance modifiers. The full file is synced, so make AM config edits here, not in the volume |
 
 Quark common settings must match on clients; use the client package below.
