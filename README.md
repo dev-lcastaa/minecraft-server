@@ -1150,6 +1150,9 @@ JEI bridge, which predates the installed JEI 15.74:
 - Skillet recipes show their 3×3 ingredients, returned containers, and output.
   Hover over the progress arrow for the cook time. The skillet is also listed
   as the workstation.
+- The client compatibility coremod skips EMI Delight's duplicated Farmer's
+  Delight cooking, cutting, and decomposition tabs; Farmer's Delight's native
+  EMI categories and recipes remain available. This also works without JEI.
 - Upgraded tea and juice tooltips show the Thirst Nourishment duration in
   inventory and EMI. Their recipe pages show the ingredients.
 - Hovering an empty Farmer's Respite kettle tank no longer shows "Error

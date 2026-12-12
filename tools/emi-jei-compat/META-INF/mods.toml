@@ -5,7 +5,7 @@ license="MIT"
 modId="emi_jei_compat"
 version="1.0.0"
 displayName="EMI/JEI Compatibility"
-description="Adds Skillet recipe displays and fixes EMI 1.1.24's JEI bridge against JEI 15.74."
+description="Adds Skillet recipe displays, removes duplicate EMI Delight tabs, and fixes EMI 1.1.24's optional JEI bridge."
 [[dependencies.emi_jei_compat]]
 modId="emi"
 mandatory=true
@@ -14,7 +14,7 @@ ordering="AFTER"
 side="CLIENT"
 [[dependencies.emi_jei_compat]]
 modId="jei"
-mandatory=true
+mandatory=false
 versionRange="[15.35,)"
 ordering="AFTER"
 side="CLIENT"

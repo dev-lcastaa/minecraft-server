@@ -1,6 +1,8 @@
+import json
 import os
 from pathlib import Path
 import subprocess
+import tomllib
 import unittest
 from zipfile import ZipFile
 
@@ -26,12 +28,16 @@ class EmiJeiCompatTest(unittest.TestCase):
             self.assertTrue(plugin_class.startswith(b"\xca\xfe\xba\xbe"))
             self.assertIn(b"dev/emi/emi/api/EmiEntrypoint", plugin_class)
             self.assertNotIn(b"emi_jei_compat.info.thirst_nourishment", plugin_class)
+            self.assertEqual(json.loads(jar.read("META-INF/coremods.json"))[
+                "emidelight_duplicate_tabs"], "coremods/emi_delight.js")
             self.assertEqual(set(jar.namelist()), set(expected) | plugin_classes)
             for name, data in expected.items():
                 self.assertEqual(jar.read(name), data, name)
-        mods_toml = (SOURCE / "META-INF/mods.toml").read_text()
-        self.assertIn('modId="skillet_compat"', mods_toml)
-        self.assertIn('side="CLIENT"', mods_toml)
+        mods_toml = tomllib.loads((SOURCE / "META-INF/mods.toml").read_text())
+        dependencies = {dep["modId"]: dep for dep in mods_toml["dependencies"]["emi_jei_compat"]}
+        self.assertTrue(dependencies["skillet_compat"]["mandatory"])
+        self.assertFalse(dependencies["jei"]["mandatory"], "The EMI Delight fix also runs on EMI-only clients")
+        self.assertEqual({dep["side"] for dep in dependencies.values()}, {"CLIENT"})
         self.assertFalse((ROOT / "mods" / JAR.name).exists(), "EMI/JEI bridge fix is client-only")
         installed = {p.name for p in (ROOT / "mods").glob("*.jar")}
         self.assertIn("emi-1.1.24+1.20.1+forge.jar", installed)
@@ -121,10 +127,14 @@ class ScrollTest {
             self.skipTest("Set EMI_JEI_TEST_CLASSPATH to Nashorn 15.4 and ASM (incl. commons) jars")
         result = subprocess.run(["java", "-cp", classpath, str(SOURCE / "Verify.java"),
                                  str(SOURCE / "coremods/emi_jei.js"), str(ROOT / "mods/emi-1.1.24+1.20.1+forge.jar"),
-                                 str(ROOT / "mods/jei-1.20.1-forge-15.74.0.234.jar")],
+                                 str(ROOT / "mods/jei-1.20.1-forge-15.74.0.234.jar"),
+                                 str(SOURCE / "coremods/emi_delight.js"),
+                                 *([os.environ["EMI_DELIGHT_TEST_JAR"]]
+                                   if os.environ.get("EMI_DELIGHT_TEST_JAR") else [])],
                                 cwd=ROOT, capture_output=True, text=True)
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
         self.assertIn("getAllIngredientsList verified", result.stdout)
+        self.assertIn("EMI Delight duplicate categories suppressed", result.stdout)
 
 
 if __name__ == "__main__":
