@@ -593,6 +593,9 @@ is deployed and enabled the same way as `loot-compat`:
 - **Bone meal from bones:** Legionary replaces `minecraft:bone_meal` with a
   forgotten-bone recipe. `serverfixes:bone_meal_from_bone` restores
   1 bone → 3 bone meal; Legionary's recipe still works.
+- **Hoe straw harvesting:** adds `#minecraft:hoes` to Farmer's Delight's
+  `straw_harvesters` item tag, preserving knives while allowing hoes to trigger
+  the existing straw drops from grass, wheat, rice and sandy shrubs.
 - **Mutant More crash:** Mutant More's wandering-trader mixin searches for
   `#mutantmore:on_suspicious_entrance_maps` and builds a map using a
   client-only decoration type, crashing the server. The tag is replaced with an

@@ -36,6 +36,21 @@ class ModpackFixesTest(unittest.TestCase):
         self.assertEqual(recipe["ingredients"], [{"item": "minecraft:bone"}])
         self.assertEqual(recipe["result"], {"item": "minecraft:bone_meal", "count": 3})
 
+    def test_hoes_harvest_farmer_delight_straw(self):
+        tag = load("farmersdelight/tags/items/straw_harvesters.json")
+        self.assertEqual(tag, {"replace": False, "values": ["#minecraft:hoes"]})
+        with mod_jar("FarmersDelight-") as farmers_delight:
+            original_tag = json.loads(farmers_delight.read(
+                "data/farmersdelight/tags/items/straw_harvesters.json"))
+            self.assertEqual(original_tag["values"], ["#farmersdelight:tools/knives"])
+            for name in ("straw_from_grass", "straw_from_tall_grass", "straw_from_mature_wheat",
+                         "straw_from_mature_rice", "straw_from_sandy_shrub"):
+                modifier = json.loads(farmers_delight.read(f"data/farmersdelight/loot_modifiers/{name}.json"))
+                self.assertEqual(modifier["item"], "farmersdelight:straw")
+                self.assertIn({"condition": "minecraft:match_tool",
+                               "predicate": {"tag": "farmersdelight:straw_harvesters"}},
+                              modifier["conditions"])
+
     def test_copper_equipment_recycling(self):
         entries = load("serverfixes/tags/items/copper_equipment.json")["values"]
         equipment = {e if isinstance(e, str) else e["id"] for e in entries}
