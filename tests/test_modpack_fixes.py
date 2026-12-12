@@ -51,6 +51,20 @@ class ModpackFixesTest(unittest.TestCase):
                                "predicate": {"tag": "farmersdelight:straw_harvesters"}},
                               modifier["conditions"])
 
+    def test_quark_seed_pouch_holds_vegetables(self):
+        tag = load("quark/tags/items/seed_pouch_holdable.json")
+        self.assertEqual(tag, {"replace": False, "values": ["#forge:vegetables"]})
+        with mod_jar("Quark-") as quark:
+            original_tag = json.loads(quark.read(
+                "data/quark/tags/items/seed_pouch_holdable.json"))
+            self.assertIn("#forge:seeds", original_tag["values"])
+            self.assertIn("#minecraft:villager_plantable_seeds", original_tag["values"])
+        with mod_jar("FarmersDelight-") as farmers_delight:
+            vegetables = json.loads(farmers_delight.read(
+                "data/forge/tags/items/vegetables.json"))
+            self.assertIn("#forge:vegetables/onion", vegetables["values"])
+            self.assertIn("#forge:vegetables/tomato", vegetables["values"])
+
     def test_copper_equipment_recycling(self):
         entries = load("serverfixes/tags/items/copper_equipment.json")["values"]
         equipment = {e if isinstance(e, str) else e["id"] for e in entries}

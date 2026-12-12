@@ -596,6 +596,9 @@ is deployed and enabled the same way as `loot-compat`:
 - **Hoe straw harvesting:** adds `#minecraft:hoes` to Farmer's Delight's
   `straw_harvesters` item tag, preserving knives while allowing hoes to trigger
   the existing straw drops from grass, wheat, rice and sandy shrubs.
+- **Quark seed pouch vegetables:** adds `#forge:vegetables` to the pouch's
+  holdable items, allowing harvested vegetables and crops alongside its existing
+  seed support.
 - **Mutant More crash:** Mutant More's wandering-trader mixin searches for
   `#mutantmore:on_suspicious_entrance_maps` and builds a map using a
   client-only decoration type, crashing the server. The tag is replaced with an
