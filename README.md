@@ -223,6 +223,11 @@ select **Exit Pet Mode** in its petting screen to use those controls again.
 ingredients. Multiplayer needs the compatibility JAR on both clients and server,
 and the datapack on the server.
 
+**Pillager horde horns use normal volume.** Immersive Pillagers broadcasts its
+raid-horn alarm when a horde spawns, placing it eight blocks from each nearby
+player but setting sound volume to 128. The pack-overhaul coremod lowers that
+packet volume to 1; the warning and horde frequency remain unchanged.
+
 **Inventory effects no longer overlap.** EMI's `effect-location: top` squeezes
 more than five effects into overlapping boxes, which also cover tabs in the
 top-right corner of the survival inventory. The pack-overhaul JAR hides EMI's

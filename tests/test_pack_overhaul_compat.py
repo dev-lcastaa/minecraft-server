@@ -248,12 +248,15 @@ loaded();
             self.assertIn("serverfixes/overhaul/EffectGrid.class", jar.namelist())
             self.assertIn("serverfixes/overhaul/EffectGridEmiPlugin.class", jar.namelist())
             for relative in ("META-INF/coremods.json", "coremods/backrooms_death.js", "coremods/phantom_rest.js",
-                             "coremods/create_vault_controller.js", "coremods/villager_restock.js"):
+                             "coremods/create_vault_controller.js", "coremods/villager_restock.js",
+                             "coremods/raid_horn_volume.js"):
                 self.assertEqual(jar.read(relative), (SOURCE / relative).read_bytes())
             self.assertEqual(json.loads(jar.read("META-INF/coremods.json"))["create_vault_controller"],
                              "coremods/create_vault_controller.js")
             self.assertEqual(json.loads(jar.read("META-INF/coremods.json"))["villager_restock_limit"],
                              "coremods/villager_restock.js")
+            self.assertEqual(json.loads(jar.read("META-INF/coremods.json"))["raid_horn_volume"],
+                             "coremods/raid_horn_volume.js")
             self.assertEqual(json.loads(jar.read("pack.mcmeta"))["pack"]["pack_format"], 15)
         for relative in ("kubejs/startup_scripts/bulk_storage.js", "kubejs/server_scripts/storage_drinks.js",
                          "config/easymagic-server.toml", "config/supplementaries-common.toml",

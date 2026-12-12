@@ -83,7 +83,35 @@ class PackOverhaulCoremodTest {
         if (!rejected) throw new AssertionError("Sound loop guard accepted an already patched method");
         verifyVaultLookup(root, engine);
         verifyVillagerRestock(root, minecraft, engine);
-        System.out.println("Installed villager/table/sack/sound/vault/tank coremod targets and fail-fast guards passed");
+        verifyRaidHornVolume(root, engine);
+        System.out.println("Installed villager/table/sack/sound/vault/tank/raid-horn coremod targets and fail-fast guards passed");
+    }
+
+    static void verifyRaidHornVolume(Path root, javax.script.ScriptEngine engine) throws Exception {
+        Path jarPath = root.resolve("mods/immersive_pillagers-forge-0.1.5+1.20.1.jar");
+        ClassNode horde = read(jarPath, "net/conczin/immersive_pillagers/hordes/HordeSpawnUtil.class");
+        engine.eval(Files.readString(root.resolve("tools/pack-overhaul-compat/coremods/raid_horn_volume.js")));
+        var method = horde.methods.stream().filter(m -> m.name.equals("soundAlarm")
+                && m.desc.equals("(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/entity/Entity;)V"))
+                .findFirst().orElseThrow();
+        engine.put("method", method);
+        engine.eval("initializeCoreMod().raid_horn_volume.transformer(method)");
+        int normalVolume = 0;
+        int originalVolume = 0;
+        for (var node : method.instructions) {
+            if (!(node instanceof org.objectweb.asm.tree.LdcInsnNode ldc)
+                    || !(ldc.cst instanceof Float volume)) continue;
+            if (volume.floatValue() == 1.0f) normalVolume++;
+            if (volume.floatValue() == 128.0f) originalVolume++;
+        }
+        if (normalVolume != 1 || originalVolume != 0)
+            throw new AssertionError("Raid horn alarm must use normal volume instead of 128x");
+        new org.objectweb.asm.tree.analysis.Analyzer<>(new org.objectweb.asm.tree.analysis.BasicVerifier())
+                .analyze(horde.name, method);
+        boolean rejected = false;
+        try { engine.eval("initializeCoreMod().raid_horn_volume.transformer(method)"); }
+        catch (javax.script.ScriptException expected) { rejected = true; }
+        if (!rejected) throw new AssertionError("Raid horn transformer accepted an already-patched method");
     }
 
     static void verifyVillagerRestock(Path root, Path minecraft, javax.script.ScriptEngine engine) throws Exception {
