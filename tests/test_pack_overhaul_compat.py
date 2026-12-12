@@ -20,11 +20,15 @@ class PackOverhaulTest(unittest.TestCase):
         return result.stdout
 
     def test_actual_coremod_targets_and_guarded_changes(self):
+        coremods = json.loads((SOURCE / "META-INF/coremods.json").read_text())
+        self.assertEqual(coremods["copper_pot_slots"], "coremods/copper_pot_slots.js")
+        self.assertEqual(list(coremods.values()).count("coremods/copper_pot_slots.js"), 1)
         spec = importlib.util.spec_from_file_location("overhaul_build", SOURCE / "build.py")
         module = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(module)
         cp = module.classpath()
         self.assertIsNotNone(cp, "Forge SRG libraries required")
+        cp = os.pathsep.join([cp, str(ROOT / "mods" / JAR_NAME)])
         self.run_checked(["java", "-cp", cp, str(ROOT / "tests/PackOverhaulCoremodTest.java"), str(ROOT)])
 
     def test_create_vault_reads_only_an_available_controller_chunk(self):

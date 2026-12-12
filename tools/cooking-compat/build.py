@@ -163,6 +163,7 @@ def build():
     removals = []
     fluids = {}
     provenance = {}
+    copper_pot_recipes = {}
     juice_items = set()
     monster_items = set()
     items = {}
@@ -355,6 +356,20 @@ def build():
                 }, ident)
             add(ident, updated, ident)
             monster_items.add(recipe["result"]["item"])
+
+    portable_recipes = dict(originals)
+    portable_recipes.update(replacements)
+    for source, recipe in sorted(portable_recipes.items()):
+        if recipe.get("type") != "dungeonsdelight:monster_cooking":
+            continue
+        result = recipe.get("result", {})
+        if not isinstance(result, dict) or drink_item(result.get("item", "")):
+            continue
+        alias = "cooking_compat:copper_pot/" + source.replace(":", "/")
+        portable = deepcopy(recipe)
+        portable["type"] = "farmersdelight:cooking"
+        add(alias, portable, source)
+        copper_pot_recipes[alias] = source
 
     # The kettle's 2x2 grid (hydration-compat kettle_slots) accepts four item
     # ingredients and fluid outputs. Private, unbottleable intermediate fluids
@@ -690,6 +705,7 @@ def build():
             path.write_text(content)
     dump(ROOT / "tools/cooking-compat/manifest.json", {
         "sources": provenance, "removals": sorted(removals),
+        "copper_pot_recipes": copper_pot_recipes,
         "juice_items": sorted(juice_items), "monster_items": sorted(monster_items),
         "thirst_nourished_variants": variants,
         "conditional_food_limits": {

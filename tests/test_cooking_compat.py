@@ -203,6 +203,31 @@ console.log(JSON.stringify(tips))
                                  collections.Counter(map(json.dumps, BUILDER.ingredients(original))))
         self.assertEqual(len(foods), 16)
 
+    def test_copper_pot_aliases_all_monster_meals_without_bypassing_kettles(self):
+        effective = dict(self.originals)
+        effective.update(self.recipes)
+        expected_sources = {
+            ident for ident, recipe in effective.items()
+            if recipe.get("type") == "dungeonsdelight:monster_cooking"
+            and isinstance(recipe.get("result"), dict)
+            and not BUILDER.drink_item(recipe["result"].get("item", ""))
+        }
+        aliases = self.manifest["copper_pot_recipes"]
+        self.assertEqual(set(aliases.values()), expected_sources)
+        self.assertEqual(
+            {ident for ident in self.recipes if ident.startswith("cooking_compat:copper_pot/")},
+            set(aliases),
+        )
+        self.assertTrue(expected_sources)
+        for alias, source in aliases.items():
+            with self.subTest(source=source):
+                expected = deepcopy(effective[source])
+                self.assertEqual(expected["type"], "dungeonsdelight:monster_cooking")
+                self.assertLessEqual(len(expected["ingredients"]), 6)
+                expected["type"] = "farmersdelight:cooking"
+                self.assertEqual(self.recipes[alias], expected)
+                self.assertFalse(BUILDER.drink_item(expected["result"]["item"]))
+
     def test_tentacles_cross_mod_raw_cooked_and_glow(self):
         raw = set(tag("cooking_compat:raw_tentacles")["values"])
         cooked = set(tag("cooking_compat:cooked_tentacles")["values"])

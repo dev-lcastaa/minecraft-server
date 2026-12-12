@@ -1,0 +1,21 @@
+{
+  "cookingtime": 200,
+  "count": 2,
+  "experience": 1.0,
+  "ingredients": [
+    {
+      "item": "dungeonsdelight:rotbulb"
+    },
+    {
+      "tag": "dungeonsdelight:acidics"
+    },
+    {
+      "item": "minecraft:sugar"
+    }
+  ],
+  "recipe_book_tab": "misc",
+  "result": {
+    "item": "dungeonsdelight:monster_muffin"
+  },
+  "type": "farmersdelight:cooking"
+}

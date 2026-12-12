@@ -1,0 +1,37 @@
+{
+  "conditions": [
+    {
+      "modid": "dungeonsdelight",
+      "type": "forge:mod_loaded"
+    },
+    {
+      "type": "delightful:enabled",
+      "value": "rock_candy"
+    },
+    {
+      "type": "forge:not",
+      "value": {
+        "tag": "forge:gems/rose_quartz",
+        "type": "forge:tag_empty"
+      }
+    }
+  ],
+  "cookingtime": 200,
+  "experience": 0.35,
+  "ingredients": [
+    {
+      "tag": "forge:gems/rose_quartz"
+    },
+    {
+      "item": "minecraft:sugar"
+    },
+    {
+      "tag": "forge:berries"
+    }
+  ],
+  "recipe_book_tab": "misc",
+  "result": {
+    "item": "delightful:rock_candy"
+  },
+  "type": "farmersdelight:cooking"
+}

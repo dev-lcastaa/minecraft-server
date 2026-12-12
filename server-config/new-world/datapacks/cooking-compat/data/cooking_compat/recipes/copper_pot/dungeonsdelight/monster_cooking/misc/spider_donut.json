@@ -1,0 +1,21 @@
+{
+  "cookingtime": 200,
+  "count": 2,
+  "experience": 0.35,
+  "ingredients": [
+    {
+      "item": "minecraft:string"
+    },
+    {
+      "item": "dungeonsdelight:rotbulb"
+    },
+    {
+      "tag": "dungeonsdelight:acidics"
+    }
+  ],
+  "recipe_book_tab": "misc",
+  "result": {
+    "item": "dungeonsdelight:spider_donut"
+  },
+  "type": "farmersdelight:cooking"
+}

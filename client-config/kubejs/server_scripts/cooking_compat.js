@@ -152,6 +152,1750 @@ const COOKING_COMPAT_RECIPES = {
     },
     "type": "minecraft:crafting_shapeless"
   },
+  "cooking_compat:copper_pot/bounty_backport_compat/egg_in_monster_pot": {
+    "cookingtime": 100,
+    "experience": 0.1,
+    "ingredients": [
+      {
+        "tag": "forge:eggs"
+      }
+    ],
+    "recipe_book_tab": "misc",
+    "result": {
+      "item": "farmersdelight:fried_egg"
+    },
+    "type": "farmersdelight:cooking"
+  },
+  "cooking_compat:copper_pot/cooking_compat/monster_cooking/chorus_pie_filling": {
+    "cookingtime": 200,
+    "experience": 0,
+    "ingredients": [
+      {
+        "item": "minecraft:wheat"
+      },
+      {
+        "item": "minecraft:wheat"
+      },
+      {
+        "item": "minecraft:wheat"
+      },
+      {
+        "item": "minecraft:chorus_fruit"
+      },
+      {
+        "item": "minecraft:chorus_fruit"
+      },
+      {
+        "item": "minecraft:chorus_fruit"
+      }
+    ],
+    "recipe_book_tab": "misc",
+    "result": {
+      "item": "kubejs:chorus_pie_filling"
+    },
+    "type": "farmersdelight:cooking"
+  },
+  "cooking_compat:copper_pot/delightful/integration/dungeonsdelight/monster_cooking/rock_candy": {
+    "conditions": [
+      {
+        "modid": "dungeonsdelight",
+        "type": "forge:mod_loaded"
+      },
+      {
+        "type": "delightful:enabled",
+        "value": "rock_candy"
+      },
+      {
+        "type": "forge:not",
+        "value": {
+          "tag": "forge:gems/rose_quartz",
+          "type": "forge:tag_empty"
+        }
+      }
+    ],
+    "cookingtime": 200,
+    "experience": 0.35,
+    "ingredients": [
+      {
+        "tag": "forge:gems/rose_quartz"
+      },
+      {
+        "item": "minecraft:sugar"
+      },
+      {
+        "tag": "forge:berries"
+      }
+    ],
+    "recipe_book_tab": "misc",
+    "result": {
+      "item": "delightful:rock_candy"
+    },
+    "type": "farmersdelight:cooking"
+  },
+  "cooking_compat:copper_pot/dungeonsdelight/integration/twilightforest/monster_cooking/meals/arcane_chili": {
+    "conditions": [
+      {
+        "modid": "twilightforest",
+        "type": "forge:mod_loaded"
+      }
+    ],
+    "cookingtime": 200,
+    "experience": 1.0,
+    "ingredients": [
+      {
+        "item": "twilightforest:magic_beans"
+      },
+      {
+        "item": "twilightforest:ice_bomb"
+      },
+      {
+        "item": "twilightforest:ice_bomb"
+      },
+      {
+        "item": "twilightforest:hydra_chop"
+      },
+      {
+        "item": "farmersdelight:rotten_tomato"
+      }
+    ],
+    "recipe_book_tab": "meals",
+    "result": {
+      "item": "dungeonsdelight:arcane_chili"
+    },
+    "type": "farmersdelight:cooking"
+  },
+  "cooking_compat:copper_pot/dungeonsdelight/integration/twilightforest/monster_cooking/meals/blazing_blood_sausage": {
+    "conditions": [
+      {
+        "modid": "twilightforest",
+        "type": "forge:mod_loaded"
+      }
+    ],
+    "cookingtime": 200,
+    "experience": 1.0,
+    "ingredients": [
+      {
+        "tag": "twilightforest:fiery_vial"
+      },
+      {
+        "tag": "twilightforest:fiery_vial"
+      },
+      {
+        "item": "twilightforest:experiment_115"
+      },
+      {
+        "item": "twilightforest:carminite"
+      },
+      {
+        "item": "twilightforest:borer_essence"
+      }
+    ],
+    "recipe_book_tab": "meals",
+    "result": {
+      "item": "dungeonsdelight:blazing_blood_sausage"
+    },
+    "type": "farmersdelight:cooking"
+  },
+  "cooking_compat:copper_pot/dungeonsdelight/integration/twilightforest/monster_cooking/meals/hydra_fricassee": {
+    "conditions": [
+      {
+        "modid": "twilightforest",
+        "type": "forge:mod_loaded"
+      }
+    ],
+    "cookingtime": 200,
+    "experience": 1.0,
+    "ingredients": [
+      {
+        "item": "twilightforest:hydra_chop"
+      },
+      {
+        "item": "twilightforest:hydra_chop"
+      },
+      {
+        "item": "minecraft:blaze_powder"
+      },
+      {
+        "item": "minecraft:magma_cream"
+      },
+      {
+        "item": "minecraft:magma_cream"
+      },
+      {
+        "tag": "forge:milk"
+      }
+    ],
+    "recipe_book_tab": "meals",
+    "result": {
+      "item": "dungeonsdelight:hydra_fricassee"
+    },
+    "type": "farmersdelight:cooking"
+  },
+  "cooking_compat:copper_pot/dungeonsdelight/integration/twilightforest/monster_cooking/meals/scaly_fiddlehead_risotto": {
+    "conditions": [
+      {
+        "modid": "twilightforest",
+        "type": "forge:mod_loaded"
+      }
+    ],
+    "cookingtime": 200,
+    "experience": 1.0,
+    "ingredients": [
+      {
+        "item": "twilightforest:naga_scale"
+      },
+      {
+        "item": "twilightforest:naga_scale"
+      },
+      {
+        "item": "twilightforest:fiddlehead"
+      },
+      {
+        "item": "twilightforest:fiddlehead"
+      },
+      {
+        "item": "farmersdelight:rice"
+      }
+    ],
+    "recipe_book_tab": "meals",
+    "result": {
+      "item": "dungeonsdelight:scaly_fiddlehead_risotto"
+    },
+    "type": "farmersdelight:cooking"
+  },
+  "cooking_compat:copper_pot/dungeonsdelight/integration/twilightforest/monster_cooking/meals/tower_boreito": {
+    "conditions": [
+      {
+        "modid": "twilightforest",
+        "type": "forge:mod_loaded"
+      }
+    ],
+    "container": {
+      "item": "minecraft:bread"
+    },
+    "cookingtime": 200,
+    "experience": 1.0,
+    "ingredients": [
+      {
+        "tag": "dungeonsdelight:raw_ghast"
+      },
+      {
+        "tag": "dungeonsdelight:raw_ghast"
+      },
+      {
+        "item": "twilightforest:borer_essence"
+      },
+      {
+        "item": "twilightforest:borer_essence"
+      },
+      {
+        "item": "twilightforest:carminite"
+      }
+    ],
+    "recipe_book_tab": "meals",
+    "result": {
+      "item": "dungeonsdelight:tower_boreito"
+    },
+    "type": "farmersdelight:cooking"
+  },
+  "cooking_compat:copper_pot/dungeonsdelight/integration/twilightforest/monster_cooking/misc/sweetbread": {
+    "conditions": [
+      {
+        "modid": "twilightforest",
+        "type": "forge:mod_loaded"
+      }
+    ],
+    "cookingtime": 200,
+    "experience": 0.35,
+    "ingredients": [
+      {
+        "item": "dungeonsdelight:rotten_tripe"
+      },
+      {
+        "item": "farmersdelight:wheat_dough"
+      },
+      {
+        "item": "minecraft:redstone"
+      },
+      {
+        "item": "twilightforest:borer_essence"
+      }
+    ],
+    "recipe_book_tab": "misc",
+    "result": {
+      "item": "dungeonsdelight:sweetbread"
+    },
+    "type": "farmersdelight:cooking"
+  },
+  "cooking_compat:copper_pot/dungeonsdelight/monster_cooking/drinks/bloody_mary": {
+    "cookingtime": 200,
+    "experience": 1.0,
+    "ingredients": [
+      {
+        "item": "dungeonsdelight:gritty_flesh"
+      },
+      {
+        "item": "dungeonsdelight:gritty_flesh"
+      },
+      {
+        "item": "dungeonsdelight:silverfish_abdomen"
+      },
+      {
+        "tag": "forge:crops/cabbage"
+      }
+    ],
+    "recipe_book_tab": "drinks",
+    "result": {
+      "item": "dungeonsdelight:bloody_mary"
+    },
+    "type": "farmersdelight:cooking"
+  },
+  "cooking_compat:copper_pot/dungeonsdelight/monster_cooking/meals/au_rotten_potatoes": {
+    "cookingtime": 200,
+    "experience": 1.0,
+    "ingredients": [
+      {
+        "item": "minecraft:poisonous_potato"
+      },
+      {
+        "item": "minecraft:poisonous_potato"
+      },
+      {
+        "tag": "forge:milk"
+      },
+      {
+        "tag": "dungeonsdelight:sculk_cheese"
+      },
+      {
+        "tag": "dungeonsdelight:sculk_cheese"
+      }
+    ],
+    "recipe_book_tab": "meals",
+    "result": {
+      "item": "dungeonsdelight:au_rotten_potatoes"
+    },
+    "type": "farmersdelight:cooking"
+  },
+  "cooking_compat:copper_pot/dungeonsdelight/monster_cooking/meals/chicken_jockey_sandwich": {
+    "container": {
+      "item": "minecraft:bread"
+    },
+    "cookingtime": 200,
+    "experience": 1.0,
+    "ingredients": [
+      {
+        "item": "dungeonsdelight:ancient_egg"
+      },
+      {
+        "item": "minecraft:chicken"
+      },
+      {
+        "tag": "dungeonsdelight:fleshes"
+      },
+      {
+        "item": "farmersdelight:rotten_tomato"
+      },
+      {
+        "tag": "forge:crops/cabbage"
+      }
+    ],
+    "recipe_book_tab": "meals",
+    "result": {
+      "item": "dungeonsdelight:chicken_jockey_sandwich"
+    },
+    "type": "farmersdelight:cooking"
+  },
+  "cooking_compat:copper_pot/dungeonsdelight/monster_cooking/meals/chloropasta": {
+    "cookingtime": 200,
+    "experience": 1.0,
+    "ingredients": [
+      {
+        "item": "dungeonsdelight:cooked_sniffer_shank"
+      },
+      {
+        "tag": "dungeonsdelight:ancient_flora"
+      },
+      {
+        "tag": "dungeonsdelight:ancient_flora"
+      },
+      {
+        "item": "dungeonsdelight:slime_noodles"
+      },
+      {
+        "item": "dungeonsdelight:slime_noodles"
+      },
+      {
+        "item": "minecraft:moss_block"
+      }
+    ],
+    "recipe_book_tab": "meals",
+    "result": {
+      "item": "dungeonsdelight:chloropasta"
+    },
+    "type": "farmersdelight:cooking"
+  },
+  "cooking_compat:copper_pot/dungeonsdelight/monster_cooking/meals/gelled_salad": {
+    "cookingtime": 200,
+    "experience": 1.0,
+    "ingredients": [
+      {
+        "item": "dungeonsdelight:slime_noodles"
+      },
+      {
+        "item": "dungeonsdelight:slime_noodles"
+      },
+      {
+        "item": "minecraft:carrot"
+      },
+      {
+        "item": "minecraft:beetroot"
+      },
+      {
+        "tag": "forge:crops/cabbage"
+      }
+    ],
+    "recipe_book_tab": "meals",
+    "result": {
+      "item": "dungeonsdelight:gelled_salad"
+    },
+    "type": "farmersdelight:cooking"
+  },
+  "cooking_compat:copper_pot/dungeonsdelight/monster_cooking/meals/ghoulash": {
+    "cookingtime": 200,
+    "experience": 1.0,
+    "ingredients": [
+      {
+        "item": "dungeonsdelight:slime_noodles"
+      },
+      {
+        "tag": "dungeonsdelight:fleshes"
+      },
+      {
+        "item": "farmersdelight:rotten_tomato"
+      }
+    ],
+    "recipe_book_tab": "meals",
+    "result": {
+      "item": "dungeonsdelight:ghoulash"
+    },
+    "type": "farmersdelight:cooking"
+  },
+  "cooking_compat:copper_pot/dungeonsdelight/monster_cooking/meals/glow_berry_gelatin_block": {
+    "container": {
+      "item": "minecraft:bowl"
+    },
+    "cookingtime": 200,
+    "experience": 2.0,
+    "ingredients": [
+      {
+        "item": "minecraft:glow_berries"
+      },
+      {
+        "item": "minecraft:glow_berries"
+      },
+      {
+        "item": "minecraft:glow_berries"
+      },
+      {
+        "item": "dungeonsdelight:slime_bar"
+      },
+      {
+        "item": "minecraft:sugar"
+      },
+      {
+        "tag": "forge:crops/cabbage"
+      }
+    ],
+    "recipe_book_tab": "meals",
+    "result": {
+      "item": "dungeonsdelight:glow_berry_gelatin_block"
+    },
+    "type": "farmersdelight:cooking"
+  },
+  "cooking_compat:copper_pot/dungeonsdelight/monster_cooking/meals/guardian_angel_block": {
+    "container": {
+      "item": "minecraft:bowl"
+    },
+    "cookingtime": 200,
+    "experience": 2.0,
+    "ingredients": [
+      {
+        "item": "dungeonsdelight:slime_bar"
+      },
+      {
+        "item": "farmersdelight:fried_egg"
+      },
+      {
+        "item": "farmersdelight:fruit_salad"
+      },
+      {
+        "item": "minecraft:golden_carrot"
+      },
+      {
+        "item": "minecraft:cod"
+      },
+      {
+        "item": "minecraft:sugar"
+      }
+    ],
+    "recipe_book_tab": "meals",
+    "result": {
+      "item": "dungeonsdelight:guardian_angel_block"
+    },
+    "type": "farmersdelight:cooking"
+  },
+  "cooking_compat:copper_pot/dungeonsdelight/monster_cooking/meals/gyudon": {
+    "cookingtime": 200,
+    "experience": 1.0,
+    "ingredients": [
+      {
+        "item": "dungeonsdelight:gritty_flesh"
+      },
+      {
+        "tag": "dungeonsdelight:sculk_cheese"
+      },
+      {
+        "item": "farmersdelight:cooked_rice"
+      },
+      {
+        "item": "farmersdelight:fried_egg"
+      },
+      {
+        "item": "farmersdelight:onion"
+      }
+    ],
+    "recipe_book_tab": "meals",
+    "result": {
+      "item": "dungeonsdelight:gyudon"
+    },
+    "type": "farmersdelight:cooking"
+  },
+  "cooking_compat:copper_pot/dungeonsdelight/monster_cooking/meals/malicious_sandwich": {
+    "container": {
+      "item": "minecraft:bread"
+    },
+    "cookingtime": 200,
+    "experience": 1.0,
+    "ingredients": [
+      {
+        "item": "dungeonsdelight:sculk_mayo"
+      },
+      {
+        "tag": "dungeonsdelight:sculk_cheese"
+      },
+      {
+        "item": "minecraft:spider_eye"
+      },
+      {
+        "tag": "dungeonsdelight:fleshes"
+      },
+      {
+        "tag": "dungeonsdelight:fleshes"
+      }
+    ],
+    "recipe_book_tab": "meals",
+    "result": {
+      "item": "dungeonsdelight:malicious_sandwich"
+    },
+    "type": "farmersdelight:cooking"
+  },
+  "cooking_compat:copper_pot/dungeonsdelight/monster_cooking/meals/monster_burger": {
+    "container": {
+      "item": "farmersdelight:hamburger"
+    },
+    "cookingtime": 800,
+    "experience": 2.0,
+    "ingredients": [
+      {
+        "item": "dungeonsdelight:rancid_reduction"
+      },
+      {
+        "item": "dungeonsdelight:ghoulash"
+      },
+      {
+        "item": "dungeonsdelight:candied_vex_sucker"
+      },
+      {
+        "item": "dungeonsdelight:spider_salmagundi"
+      },
+      {
+        "item": "dungeonsdelight:malicious_sandwich"
+      },
+      {
+        "item": "dungeonsdelight:silverfish_fried_rice"
+      }
+    ],
+    "recipe_book_tab": "meals",
+    "result": {
+      "item": "dungeonsdelight:monster_burger"
+    },
+    "type": "farmersdelight:cooking"
+  },
+  "cooking_compat:copper_pot/dungeonsdelight/monster_cooking/meals/ossobuco_block": {
+    "container": {
+      "item": "minecraft:skeleton_skull"
+    },
+    "cookingtime": 200,
+    "experience": 2.0,
+    "ingredients": [
+      {
+        "tag": "dungeonsdelight:fleshes"
+      },
+      {
+        "tag": "dungeonsdelight:fleshes"
+      },
+      {
+        "item": "farmersdelight:rotten_tomato"
+      },
+      {
+        "item": "farmersdelight:rotten_tomato"
+      },
+      {
+        "item": "minecraft:bone"
+      },
+      {
+        "item": "minecraft:bone"
+      }
+    ],
+    "recipe_book_tab": "meals",
+    "result": {
+      "item": "dungeonsdelight:ossobuco_block"
+    },
+    "type": "farmersdelight:cooking"
+  },
+  "cooking_compat:copper_pot/dungeonsdelight/monster_cooking/meals/poisonous_poutine": {
+    "cookingtime": 200,
+    "experience": 1.0,
+    "ingredients": [
+      {
+        "item": "minecraft:poisonous_potato"
+      },
+      {
+        "item": "minecraft:poisonous_potato"
+      },
+      {
+        "item": "dungeonsdelight:spider_meat"
+      },
+      {
+        "item": "dungeonsdelight:spider_meat"
+      },
+      {
+        "tag": "dungeonsdelight:sculk_cheese"
+      }
+    ],
+    "recipe_book_tab": "meals",
+    "result": {
+      "item": "dungeonsdelight:poisonous_poutine"
+    },
+    "type": "farmersdelight:cooking"
+  },
+  "cooking_compat:copper_pot/dungeonsdelight/monster_cooking/meals/salt_soaked_stew": {
+    "cookingtime": 200,
+    "experience": 1.0,
+    "ingredients": [
+      {
+        "item": "dungeonsdelight:brined_flesh"
+      },
+      {
+        "item": "dungeonsdelight:brined_flesh"
+      },
+      {
+        "item": "minecraft:salmon"
+      },
+      {
+        "item": "minecraft:beetroot"
+      }
+    ],
+    "recipe_book_tab": "meals",
+    "result": {
+      "item": "dungeonsdelight:salt_soaked_stew"
+    },
+    "type": "farmersdelight:cooking"
+  },
+  "cooking_compat:copper_pot/dungeonsdelight/monster_cooking/meals/shiokara": {
+    "cookingtime": 200,
+    "experience": 1.0,
+    "ingredients": [
+      {
+        "tag": "dungeonsdelight:raw_ghast"
+      },
+      {
+        "item": "dungeonsdelight:rotten_tripe"
+      },
+      {
+        "item": "dungeonsdelight:rotten_tripe"
+      },
+      {
+        "item": "dungeonsdelight:rancid_reduction"
+      },
+      {
+        "item": "minecraft:ghast_tear"
+      }
+    ],
+    "recipe_book_tab": "meals",
+    "result": {
+      "item": "dungeonsdelight:shiokara"
+    },
+    "type": "farmersdelight:cooking"
+  },
+  "cooking_compat:copper_pot/dungeonsdelight/monster_cooking/meals/silverfish_and_chips_block": {
+    "container": {
+      "item": "minecraft:bowl"
+    },
+    "cookingtime": 200,
+    "experience": 2.0,
+    "ingredients": [
+      {
+        "item": "dungeonsdelight:silverfish_abdomen"
+      },
+      {
+        "item": "dungeonsdelight:slime_bar"
+      },
+      {
+        "item": "minecraft:poisonous_potato"
+      },
+      {
+        "item": "minecraft:poisonous_potato"
+      },
+      {
+        "item": "farmersdelight:wheat_dough"
+      },
+      {
+        "tag": "dungeonsdelight:extracts"
+      }
+    ],
+    "recipe_book_tab": "meals",
+    "result": {
+      "item": "dungeonsdelight:silverfish_and_chips_block"
+    },
+    "type": "farmersdelight:cooking"
+  },
+  "cooking_compat:copper_pot/dungeonsdelight/monster_cooking/meals/silverfish_fried_rice": {
+    "cookingtime": 200,
+    "experience": 1.0,
+    "ingredients": [
+      {
+        "item": "dungeonsdelight:silverfish_abdomen"
+      },
+      {
+        "item": "minecraft:carrot"
+      },
+      {
+        "tag": "forge:crops/cabbage"
+      },
+      {
+        "item": "farmersdelight:rice"
+      },
+      {
+        "tag": "forge:cooked_eggs"
+      }
+    ],
+    "recipe_book_tab": "meals",
+    "result": {
+      "item": "dungeonsdelight:silverfish_fried_rice"
+    },
+    "type": "farmersdelight:cooking"
+  },
+  "cooking_compat:copper_pot/dungeonsdelight/monster_cooking/meals/sinigang": {
+    "cookingtime": 200,
+    "experience": 1.0,
+    "ingredients": [
+      {
+        "item": "dungeonsdelight:spider_meat"
+      },
+      {
+        "item": "dungeonsdelight:spider_extract"
+      },
+      {
+        "item": "dungeonsdelight:rotbulb"
+      },
+      {
+        "item": "farmersdelight:rice"
+      },
+      {
+        "tag": "dungeonsdelight:ancient_flora"
+      }
+    ],
+    "recipe_book_tab": "meals",
+    "result": {
+      "item": "dungeonsdelight:sinigang"
+    },
+    "type": "farmersdelight:cooking"
+  },
+  "cooking_compat:copper_pot/dungeonsdelight/monster_cooking/meals/snuffledog": {
+    "container": {
+      "item": "minecraft:bread"
+    },
+    "cookingtime": 200,
+    "experience": 1.0,
+    "ingredients": [
+      {
+        "item": "dungeonsdelight:snifferwurst"
+      },
+      {
+        "tag": "dungeonsdelight:ancient_flora"
+      },
+      {
+        "tag": "dungeonsdelight:ancient_flora"
+      },
+      {
+        "item": "farmersdelight:tomato"
+      },
+      {
+        "item": "minecraft:moss_block"
+      }
+    ],
+    "recipe_book_tab": "meals",
+    "result": {
+      "item": "dungeonsdelight:snuffledog"
+    },
+    "type": "farmersdelight:cooking"
+  },
+  "cooking_compat:copper_pot/dungeonsdelight/monster_cooking/meals/spider_salmagundi": {
+    "cookingtime": 200,
+    "experience": 1.0,
+    "ingredients": [
+      {
+        "item": "minecraft:fermented_spider_eye"
+      },
+      {
+        "item": "dungeonsdelight:spider_meat"
+      },
+      {
+        "item": "dungeonsdelight:spider_meat"
+      },
+      {
+        "item": "farmersdelight:onion"
+      }
+    ],
+    "recipe_book_tab": "meals",
+    "result": {
+      "item": "dungeonsdelight:spider_salmagundi"
+    },
+    "type": "farmersdelight:cooking"
+  },
+  "cooking_compat:copper_pot/dungeonsdelight/monster_cooking/meals/terrine_loaf": {
+    "cookingtime": 200,
+    "experience": 1.0,
+    "ingredients": [
+      {
+        "item": "dungeonsdelight:brined_flesh"
+      },
+      {
+        "item": "dungeonsdelight:brined_flesh"
+      },
+      {
+        "item": "dungeonsdelight:slime_noodles"
+      },
+      {
+        "item": "dungeonsdelight:rotbulb"
+      },
+      {
+        "item": "dungeonsdelight:ancient_egg"
+      }
+    ],
+    "recipe_book_tab": "meals",
+    "result": {
+      "item": "dungeonsdelight:terrine_loaf"
+    },
+    "type": "farmersdelight:cooking"
+  },
+  "cooking_compat:copper_pot/dungeonsdelight/monster_cooking/meals/tokayaki": {
+    "cookingtime": 200,
+    "experience": 1.0,
+    "ingredients": [
+      {
+        "tag": "dungeonsdelight:raw_ghast"
+      },
+      {
+        "tag": "dungeonsdelight:raw_ghast"
+      },
+      {
+        "item": "dungeonsdelight:sculk_mayo"
+      },
+      {
+        "item": "dungeonsdelight:rotbulb"
+      }
+    ],
+    "recipe_book_tab": "meals",
+    "result": {
+      "item": "dungeonsdelight:tokayaki"
+    },
+    "type": "farmersdelight:cooking"
+  },
+  "cooking_compat:copper_pot/dungeonsdelight/monster_cooking/misc/amethyst_rock_candy": {
+    "cookingtime": 200,
+    "experience": 0.35,
+    "ingredients": [
+      {
+        "item": "minecraft:amethyst_shard"
+      },
+      {
+        "item": "minecraft:sugar"
+      },
+      {
+        "item": "minecraft:sweet_berries"
+      }
+    ],
+    "recipe_book_tab": "misc",
+    "result": {
+      "item": "dungeonsdelight:amethyst_rock_candy"
+    },
+    "type": "farmersdelight:cooking"
+  },
+  "cooking_compat:copper_pot/dungeonsdelight/monster_cooking/misc/bloated_baked_potato": {
+    "cookingtime": 200,
+    "experience": 1.0,
+    "ingredients": [
+      {
+        "item": "minecraft:poisonous_potato"
+      },
+      {
+        "item": "dungeonsdelight:rotten_tripe"
+      },
+      {
+        "item": "dungeonsdelight:rotten_tripe"
+      },
+      {
+        "tag": "dungeonsdelight:sculk_cheese"
+      },
+      {
+        "tag": "dungeonsdelight:sculk_cheese"
+      }
+    ],
+    "recipe_book_tab": "misc",
+    "result": {
+      "item": "dungeonsdelight:bloated_baked_potato"
+    },
+    "type": "farmersdelight:cooking"
+  },
+  "cooking_compat:copper_pot/dungeonsdelight/monster_cooking/misc/cob_n_candy_from_cobweb": {
+    "cookingtime": 200,
+    "experience": 0.35,
+    "ingredients": [
+      {
+        "item": "minecraft:cobweb"
+      },
+      {
+        "item": "minecraft:sugar"
+      }
+    ],
+    "recipe_book_tab": "misc",
+    "result": {
+      "item": "dungeonsdelight:cob_n_candy"
+    },
+    "type": "farmersdelight:cooking"
+  },
+  "cooking_compat:copper_pot/dungeonsdelight/monster_cooking/misc/cob_n_candy_from_string": {
+    "cookingtime": 200,
+    "experience": 0.35,
+    "ingredients": [
+      {
+        "item": "minecraft:string"
+      },
+      {
+        "item": "minecraft:string"
+      },
+      {
+        "item": "minecraft:string"
+      },
+      {
+        "item": "minecraft:string"
+      },
+      {
+        "item": "minecraft:string"
+      },
+      {
+        "item": "minecraft:sugar"
+      }
+    ],
+    "recipe_book_tab": "misc",
+    "result": {
+      "item": "dungeonsdelight:cob_n_candy"
+    },
+    "type": "farmersdelight:cooking"
+  },
+  "cooking_compat:copper_pot/dungeonsdelight/monster_cooking/misc/devilish_eggs": {
+    "cookingtime": 200,
+    "count": 2,
+    "experience": 1.0,
+    "ingredients": [
+      {
+        "item": "dungeonsdelight:cleaved_ancient_egg"
+      },
+      {
+        "item": "dungeonsdelight:cleaved_ancient_egg"
+      },
+      {
+        "item": "dungeonsdelight:sculk_mayo"
+      }
+    ],
+    "recipe_book_tab": "misc",
+    "result": {
+      "item": "dungeonsdelight:devilish_eggs"
+    },
+    "type": "farmersdelight:cooking"
+  },
+  "cooking_compat:copper_pot/dungeonsdelight/monster_cooking/misc/ghast_roll": {
+    "cookingtime": 200,
+    "experience": 1.0,
+    "ingredients": [
+      {
+        "tag": "dungeonsdelight:raw_ghast"
+      },
+      {
+        "item": "dungeonsdelight:rotbulb"
+      },
+      {
+        "item": "farmersdelight:rice"
+      },
+      {
+        "item": "minecraft:twisting_vines"
+      },
+      {
+        "item": "minecraft:ghast_tear"
+      }
+    ],
+    "recipe_book_tab": "misc",
+    "result": {
+      "item": "dungeonsdelight:ghast_roll"
+    },
+    "type": "farmersdelight:cooking"
+  },
+  "cooking_compat:copper_pot/dungeonsdelight/monster_cooking/misc/ghastly_spirits": {
+    "cookingtime": 200,
+    "experience": 1.0,
+    "ingredients": [
+      {
+        "tag": "dungeonsdelight:raw_ghast"
+      },
+      {
+        "tag": "dungeonsdelight:raw_ghast"
+      },
+      {
+        "item": "minecraft:ghast_tear"
+      },
+      {
+        "item": "minecraft:glistering_melon_slice"
+      },
+      {
+        "item": "minecraft:sugar"
+      },
+      {
+        "item": "minecraft:soul_sand"
+      }
+    ],
+    "recipe_book_tab": "misc",
+    "result": {
+      "item": "dungeonsdelight:ghastly_spirits"
+    },
+    "type": "farmersdelight:cooking"
+  },
+  "cooking_compat:copper_pot/dungeonsdelight/monster_cooking/misc/monster_muffin": {
+    "cookingtime": 200,
+    "count": 2,
+    "experience": 1.0,
+    "ingredients": [
+      {
+        "item": "dungeonsdelight:rotbulb"
+      },
+      {
+        "tag": "dungeonsdelight:acidics"
+      },
+      {
+        "item": "minecraft:sugar"
+      }
+    ],
+    "recipe_book_tab": "misc",
+    "result": {
+      "item": "dungeonsdelight:monster_muffin"
+    },
+    "type": "farmersdelight:cooking"
+  },
+  "cooking_compat:copper_pot/dungeonsdelight/monster_cooking/misc/poi": {
+    "cookingtime": 200,
+    "experience": 1.0,
+    "ingredients": [
+      {
+        "item": "dungeonsdelight:rotbulb"
+      },
+      {
+        "item": "dungeonsdelight:rotbulb"
+      },
+      {
+        "item": "dungeonsdelight:rotbulb"
+      }
+    ],
+    "recipe_book_tab": "misc",
+    "result": {
+      "item": "dungeonsdelight:poi"
+    },
+    "type": "farmersdelight:cooking"
+  },
+  "cooking_compat:copper_pot/dungeonsdelight/monster_cooking/misc/rancid_reduction": {
+    "cookingtime": 200,
+    "experience": 1.0,
+    "ingredients": [
+      {
+        "item": "dungeonsdelight:gunk"
+      },
+      {
+        "item": "dungeonsdelight:gunk"
+      },
+      {
+        "item": "minecraft:sugar"
+      },
+      {
+        "tag": "forge:milk"
+      }
+    ],
+    "recipe_book_tab": "misc",
+    "result": {
+      "item": "dungeonsdelight:rancid_reduction"
+    },
+    "type": "farmersdelight:cooking"
+  },
+  "cooking_compat:copper_pot/dungeonsdelight/monster_cooking/misc/rubaboo_from_glow_berries": {
+    "cookingtime": 200,
+    "experience": 1.0,
+    "ingredients": [
+      {
+        "item": "dungeonsdelight:gritty_flesh"
+      },
+      {
+        "item": "dungeonsdelight:gritty_flesh"
+      },
+      {
+        "item": "minecraft:glow_berries"
+      }
+    ],
+    "recipe_book_tab": "misc",
+    "result": {
+      "item": "dungeonsdelight:rubaboo"
+    },
+    "type": "farmersdelight:cooking"
+  },
+  "cooking_compat:copper_pot/dungeonsdelight/monster_cooking/misc/rubaboo_from_honey_bottle": {
+    "cookingtime": 200,
+    "experience": 1.0,
+    "ingredients": [
+      {
+        "item": "dungeonsdelight:gritty_flesh"
+      },
+      {
+        "item": "minecraft:honey_bottle"
+      }
+    ],
+    "recipe_book_tab": "misc",
+    "result": {
+      "item": "dungeonsdelight:rubaboo"
+    },
+    "type": "farmersdelight:cooking"
+  },
+  "cooking_compat:copper_pot/dungeonsdelight/monster_cooking/misc/rubaboo_from_melon_slice": {
+    "cookingtime": 200,
+    "experience": 1.0,
+    "ingredients": [
+      {
+        "item": "dungeonsdelight:gritty_flesh"
+      },
+      {
+        "item": "dungeonsdelight:gritty_flesh"
+      },
+      {
+        "item": "minecraft:melon_slice"
+      }
+    ],
+    "recipe_book_tab": "misc",
+    "result": {
+      "item": "dungeonsdelight:rubaboo"
+    },
+    "type": "farmersdelight:cooking"
+  },
+  "cooking_compat:copper_pot/dungeonsdelight/monster_cooking/misc/rubaboo_from_sugar": {
+    "cookingtime": 200,
+    "experience": 1.0,
+    "ingredients": [
+      {
+        "item": "dungeonsdelight:gritty_flesh"
+      },
+      {
+        "item": "dungeonsdelight:gritty_flesh"
+      },
+      {
+        "item": "minecraft:sugar"
+      }
+    ],
+    "recipe_book_tab": "misc",
+    "result": {
+      "item": "dungeonsdelight:rubaboo"
+    },
+    "type": "farmersdelight:cooking"
+  },
+  "cooking_compat:copper_pot/dungeonsdelight/monster_cooking/misc/rubaboo_from_sweet_berries": {
+    "cookingtime": 200,
+    "experience": 1.0,
+    "ingredients": [
+      {
+        "item": "dungeonsdelight:gritty_flesh"
+      },
+      {
+        "item": "dungeonsdelight:gritty_flesh"
+      },
+      {
+        "item": "minecraft:sweet_berries"
+      }
+    ],
+    "recipe_book_tab": "misc",
+    "result": {
+      "item": "dungeonsdelight:rubaboo"
+    },
+    "type": "farmersdelight:cooking"
+  },
+  "cooking_compat:copper_pot/dungeonsdelight/monster_cooking/misc/sculk_mayo_from_spider_extract": {
+    "cookingtime": 200,
+    "experience": 1.0,
+    "ingredients": [
+      {
+        "item": "dungeonsdelight:ancient_egg"
+      },
+      {
+        "item": "dungeonsdelight:ancient_egg"
+      },
+      {
+        "tag": "dungeonsdelight:extracts"
+      },
+      {
+        "tag": "dungeonsdelight:extracts"
+      }
+    ],
+    "recipe_book_tab": "misc",
+    "result": {
+      "item": "dungeonsdelight:sculk_mayo"
+    },
+    "type": "farmersdelight:cooking"
+  },
+  "cooking_compat:copper_pot/dungeonsdelight/monster_cooking/misc/snifferwurst": {
+    "cookingtime": 200,
+    "experience": 1.0,
+    "ingredients": [
+      {
+        "item": "dungeonsdelight:sniffer_shank"
+      },
+      {
+        "item": "dungeonsdelight:slime_bar"
+      },
+      {
+        "tag": "dungeonsdelight:ancient_flora"
+      },
+      {
+        "item": "minecraft:moss_block"
+      }
+    ],
+    "recipe_book_tab": "misc",
+    "result": {
+      "item": "dungeonsdelight:snifferwurst"
+    },
+    "type": "farmersdelight:cooking"
+  },
+  "cooking_compat:copper_pot/dungeonsdelight/monster_cooking/misc/soaked_skewer": {
+    "cookingtime": 200,
+    "experience": 1.0,
+    "ingredients": [
+      {
+        "item": "dungeonsdelight:brined_flesh"
+      },
+      {
+        "tag": "dungeonsdelight:sea_plants"
+      },
+      {
+        "tag": "dungeonsdelight:sea_plants"
+      }
+    ],
+    "recipe_book_tab": "misc",
+    "result": {
+      "item": "dungeonsdelight:soaked_skewer"
+    },
+    "type": "farmersdelight:cooking"
+  },
+  "cooking_compat:copper_pot/dungeonsdelight/monster_cooking/misc/spider_donut": {
+    "cookingtime": 200,
+    "count": 2,
+    "experience": 0.35,
+    "ingredients": [
+      {
+        "item": "minecraft:string"
+      },
+      {
+        "item": "dungeonsdelight:rotbulb"
+      },
+      {
+        "tag": "dungeonsdelight:acidics"
+      }
+    ],
+    "recipe_book_tab": "misc",
+    "result": {
+      "item": "dungeonsdelight:spider_donut"
+    },
+    "type": "farmersdelight:cooking"
+  },
+  "cooking_compat:copper_pot/dungeonsdelight/monster_cooking/misc/spider_extract": {
+    "cookingtime": 200,
+    "experience": 0.35,
+    "ingredients": [
+      {
+        "item": "dungeonsdelight:spider_meat"
+      },
+      {
+        "item": "minecraft:spider_eye"
+      }
+    ],
+    "recipe_book_tab": "misc",
+    "result": {
+      "item": "dungeonsdelight:spider_extract"
+    },
+    "type": "farmersdelight:cooking"
+  },
+  "cooking_compat:copper_pot/dungeonsdelight/monster_cooking/misc/spider_tanghulu": {
+    "cookingtime": 200,
+    "experience": 1.0,
+    "ingredients": [
+      {
+        "item": "minecraft:spider_eye"
+      },
+      {
+        "item": "minecraft:spider_eye"
+      },
+      {
+        "item": "minecraft:spider_eye"
+      },
+      {
+        "item": "minecraft:beetroot"
+      },
+      {
+        "item": "minecraft:sugar"
+      }
+    ],
+    "recipe_book_tab": "misc",
+    "result": {
+      "item": "dungeonsdelight:spider_tanghulu"
+    },
+    "type": "farmersdelight:cooking"
+  },
+  "cooking_compat:copper_pot/dungeonsdelight/monster_cooking/misc/wardenzola": {
+    "cookingtime": 200,
+    "experience": 0.35,
+    "ingredients": [
+      {
+        "item": "dungeonsdelight:sculk_polyp"
+      },
+      {
+        "item": "dungeonsdelight:sculk_polyp"
+      },
+      {
+        "tag": "forge:milk"
+      }
+    ],
+    "recipe_book_tab": "misc",
+    "result": {
+      "item": "dungeonsdelight:wardenzola"
+    },
+    "type": "farmersdelight:cooking"
+  },
+  "cooking_compat:copper_pot/endersdelight/chorus_pie": {
+    "cookingtime": 200,
+    "experience": 1.0,
+    "ingredients": [
+      {
+        "item": "kubejs:chorus_pie_filling"
+      },
+      {
+        "item": "minecraft:sugar"
+      },
+      {
+        "item": "farmersdelight:pie_crust"
+      },
+      {
+        "item": "minecraft:sugar"
+      }
+    ],
+    "recipe_book_tab": "meals",
+    "result": {
+      "item": "endersdelight:chorus_pie"
+    },
+    "type": "farmersdelight:cooking"
+  },
+  "cooking_compat:copper_pot/endersdelight/cooking/amberveil_stew": {
+    "container": {
+      "item": "endersdelight:shulker_bowl"
+    },
+    "cookingtime": 200,
+    "experience": 1.0,
+    "ingredients": [
+      {
+        "item": "endersdelight:amberveil"
+      },
+      {
+        "item": "endersdelight:crushed_voidpepper"
+      },
+      {
+        "item": "endersdelight:ethereal_saffron"
+      },
+      {
+        "item": "minecraft:chorus_flower"
+      }
+    ],
+    "recipe_book_tab": "meals",
+    "result": {
+      "item": "endersdelight:amberveil_stew"
+    },
+    "type": "farmersdelight:cooking"
+  },
+  "cooking_compat:copper_pot/endersdelight/cooking/amberveiled_curry": {
+    "container": {
+      "item": "endersdelight:shulker_bowl"
+    },
+    "cookingtime": 200,
+    "experience": 1.0,
+    "ingredients": [
+      {
+        "item": "endersdelight:amberveil"
+      },
+      {
+        "item": "endersdelight:crushed_voidpepper"
+      },
+      {
+        "item": "minecraft:chorus_flower"
+      }
+    ],
+    "recipe_book_tab": "meals",
+    "result": {
+      "item": "endersdelight:amberveiled_curry"
+    },
+    "type": "farmersdelight:cooking"
+  },
+  "cooking_compat:copper_pot/endersdelight/cooking/chicken_curry": {
+    "container": {
+      "item": "endersdelight:shulker_bowl"
+    },
+    "cookingtime": 200,
+    "experience": 1.0,
+    "ingredients": [
+      {
+        "item": "endersdelight:amberveil"
+      },
+      {
+        "item": "endersdelight:ethereal_saffron"
+      },
+      {
+        "item": "endersdelight:crushed_voidpepper"
+      },
+      {
+        "item": "minecraft:chicken"
+      },
+      {
+        "item": "farmersdelight:chicken_cuts"
+      },
+      {
+        "item": "farmersdelight:rice"
+      }
+    ],
+    "recipe_book_tab": "meals",
+    "result": {
+      "item": "endersdelight:chicken_curry"
+    },
+    "type": "farmersdelight:cooking"
+  },
+  "cooking_compat:copper_pot/endersdelight/cooking/chorus_stew": {
+    "container": {
+      "item": "endersdelight:shulker_bowl"
+    },
+    "cookingtime": 200,
+    "experience": 1.0,
+    "ingredients": [
+      {
+        "item": "minecraft:chorus_fruit"
+      },
+      {
+        "item": "minecraft:chorus_flower"
+      }
+    ],
+    "recipe_book_tab": "meals",
+    "result": {
+      "item": "endersdelight:chorus_stew"
+    },
+    "type": "farmersdelight:cooking"
+  },
+  "cooking_compat:copper_pot/endersdelight/cooking/ender_paella": {
+    "container": {
+      "item": "endersdelight:shulker_bowl"
+    },
+    "cookingtime": 200,
+    "experience": 1.0,
+    "ingredients": [
+      {
+        "tag": "endersdelight:enderman_sight"
+      },
+      {
+        "tag": "endersdelight:shulker_loot"
+      },
+      {
+        "item": "minecraft:chorus_flower"
+      },
+      {
+        "item": "farmersdelight:rice"
+      }
+    ],
+    "recipe_book_tab": "meals",
+    "result": {
+      "item": "endersdelight:ender_paella"
+    },
+    "type": "farmersdelight:cooking"
+  },
+  "cooking_compat:copper_pot/endersdelight/cooking/endermite_stew": {
+    "container": {
+      "item": "endersdelight:shulker_bowl"
+    },
+    "cookingtime": 200,
+    "experience": 1.0,
+    "ingredients": [
+      {
+        "tag": "endersdelight:enderman_loot"
+      },
+      {
+        "item": "endersdelight:mite_crust"
+      }
+    ],
+    "recipe_book_tab": "meals",
+    "result": {
+      "item": "endersdelight:endermite_stew"
+    },
+    "type": "farmersdelight:cooking"
+  },
+  "cooking_compat:copper_pot/endersdelight/cooking/pearl_pasta": {
+    "container": {
+      "item": "endersdelight:shulker_bowl"
+    },
+    "cookingtime": 200,
+    "experience": 1.0,
+    "ingredients": [
+      {
+        "tag": "endersdelight:enderman_loot"
+      },
+      {
+        "tag": "forge:pasta"
+      },
+      {
+        "item": "endersdelight:chorus_juice"
+      }
+    ],
+    "recipe_book_tab": "meals",
+    "result": {
+      "item": "endersdelight:pearl_pasta"
+    },
+    "type": "farmersdelight:cooking"
+  },
+  "cooking_compat:copper_pot/endersdelight/cooking/steak_fries": {
+    "container": {
+      "item": "endersdelight:shulker_bowl"
+    },
+    "cookingtime": 200,
+    "experience": 1.0,
+    "ingredients": [
+      {
+        "item": "endersdelight:crushed_voidpepper"
+      },
+      {
+        "item": "minecraft:beef"
+      },
+      {
+        "item": "farmersdelight:milk_bottle"
+      },
+      {
+        "item": "minecraft:potato"
+      }
+    ],
+    "recipe_book_tab": "meals",
+    "result": {
+      "item": "endersdelight:steak_fries"
+    },
+    "type": "farmersdelight:cooking"
+  },
+  "cooking_compat:copper_pot/endersdelight/cooking/stuffed_shulker": {
+    "container": {
+      "item": "minecraft:shulker_shell"
+    },
+    "cookingtime": 200,
+    "experience": 1.0,
+    "ingredients": [
+      {
+        "item": "endersdelight:shulker_mollusk"
+      },
+      {
+        "item": "minecraft:chorus_fruit"
+      },
+      {
+        "item": "farmersdelight:rice"
+      },
+      {
+        "item": "farmersdelight:tomato"
+      },
+      {
+        "item": "minecraft:brown_mushroom"
+      }
+    ],
+    "recipe_book_tab": "meals",
+    "result": {
+      "item": "endersdelight:stuffed_shulker"
+    },
+    "type": "farmersdelight:cooking"
+  },
+  "cooking_compat:copper_pot/endersdelight/cooking/veil_of_flames_risotto": {
+    "container": {
+      "item": "endersdelight:shulker_bowl"
+    },
+    "cookingtime": 200,
+    "experience": 1.0,
+    "ingredients": [
+      {
+        "item": "endersdelight:amberveil"
+      },
+      {
+        "item": "endersdelight:ethereal_saffron"
+      },
+      {
+        "item": "minecraft:chorus_flower"
+      }
+    ],
+    "recipe_book_tab": "meals",
+    "result": {
+      "item": "endersdelight:veil_of_flames_risotto"
+    },
+    "type": "farmersdelight:cooking"
+  },
+  "cooking_compat:copper_pot/endersdelight/crawling_sandwich": {
+    "cookingtime": 200,
+    "experience": 1.0,
+    "ingredients": [
+      {
+        "tag": "endersdelight:shulker_loot"
+      },
+      {
+        "item": "endersdelight:mite_crust"
+      },
+      {
+        "item": "minecraft:chorus_fruit"
+      },
+      {
+        "item": "minecraft:bread"
+      }
+    ],
+    "recipe_book_tab": "meals",
+    "result": {
+      "count": 1,
+      "item": "endersdelight:crawling_sandwich"
+    },
+    "type": "farmersdelight:cooking"
+  },
+  "cooking_compat:copper_pot/endersdelight/crispy_skewer": {
+    "cookingtime": 200,
+    "experience": 1.0,
+    "ingredients": [
+      {
+        "item": "endersdelight:mite_crust"
+      },
+      {
+        "item": "minecraft:popped_chorus_fruit"
+      },
+      {
+        "item": "minecraft:chorus_fruit"
+      },
+      {
+        "item": "minecraft:stick"
+      }
+    ],
+    "recipe_book_tab": "meals",
+    "result": {
+      "count": 1,
+      "item": "endersdelight:crispy_skewer"
+    },
+    "type": "farmersdelight:cooking"
+  },
+  "cooking_compat:copper_pot/endersdelight/strange_eclair": {
+    "cookingtime": 200,
+    "experience": 1.0,
+    "ingredients": [
+      {
+        "item": "minecraft:ender_eye"
+      },
+      {
+        "item": "minecraft:wheat"
+      },
+      {
+        "item": "minecraft:wheat"
+      },
+      {
+        "item": "minecraft:sugar"
+      }
+    ],
+    "recipe_book_tab": "meals",
+    "result": {
+      "count": 1,
+      "item": "endersdelight:strange_eclair"
+    },
+    "type": "farmersdelight:cooking"
+  },
+  "cooking_compat:copper_pot/endersdelight/twisted_cereal": {
+    "container": {
+      "item": "endersdelight:shulker_bowl"
+    },
+    "cookingtime": 200,
+    "experience": 1.0,
+    "ingredients": [
+      {
+        "tag": "endersdelight:enderman_sight"
+      },
+      {
+        "tag": "endersdelight:enderman_loot"
+      },
+      {
+        "item": "minecraft:popped_chorus_fruit"
+      },
+      {
+        "item": "farmersdelight:milk_bottle"
+      }
+    ],
+    "recipe_book_tab": "meals",
+    "result": {
+      "count": 1,
+      "item": "endersdelight:twisted_cereal"
+    },
+    "type": "farmersdelight:cooking"
+  },
+  "cooking_compat:copper_pot/endersdelight/uncanny_cookies": {
+    "cookingtime": 200,
+    "experience": 1.0,
+    "ingredients": [
+      {
+        "item": "endersdelight:mite_crust"
+      },
+      {
+        "item": "minecraft:sugar"
+      },
+      {
+        "item": "minecraft:wheat"
+      },
+      {
+        "item": "minecraft:wheat"
+      }
+    ],
+    "recipe_book_tab": "meals",
+    "result": {
+      "count": 1,
+      "item": "endersdelight:uncanny_cookies"
+    },
+    "type": "farmersdelight:cooking"
+  },
   "cooking_compat:cutting/alexscaves_curly_fern_dye": {
     "ingredients": [
       {

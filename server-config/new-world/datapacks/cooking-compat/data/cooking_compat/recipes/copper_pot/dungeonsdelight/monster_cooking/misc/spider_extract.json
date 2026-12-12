@@ -1,0 +1,17 @@
+{
+  "cookingtime": 200,
+  "experience": 0.35,
+  "ingredients": [
+    {
+      "item": "dungeonsdelight:spider_meat"
+    },
+    {
+      "item": "minecraft:spider_eye"
+    }
+  ],
+  "recipe_book_tab": "misc",
+  "result": {
+    "item": "dungeonsdelight:spider_extract"
+  },
+  "type": "farmersdelight:cooking"
+}

@@ -1,0 +1,29 @@
+{
+  "conditions": [
+    {
+      "modid": "twilightforest",
+      "type": "forge:mod_loaded"
+    }
+  ],
+  "cookingtime": 200,
+  "experience": 0.35,
+  "ingredients": [
+    {
+      "item": "dungeonsdelight:rotten_tripe"
+    },
+    {
+      "item": "farmersdelight:wheat_dough"
+    },
+    {
+      "item": "minecraft:redstone"
+    },
+    {
+      "item": "twilightforest:borer_essence"
+    }
+  ],
+  "recipe_book_tab": "misc",
+  "result": {
+    "item": "dungeonsdelight:sweetbread"
+  },
+  "type": "farmersdelight:cooking"
+}

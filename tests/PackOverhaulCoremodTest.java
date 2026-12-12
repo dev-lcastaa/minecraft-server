@@ -5,7 +5,12 @@ import java.util.jar.JarFile;
 import org.objectweb.asm.ClassReader;
 import org.objectweb.asm.Opcodes;
 import org.objectweb.asm.tree.ClassNode;
+import org.objectweb.asm.tree.IntInsnNode;
 import org.objectweb.asm.tree.MethodInsnNode;
+import org.objectweb.asm.tree.AbstractInsnNode;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.ListTag;
+import serverfixes.overhaul.CopperPotInventory;
 import org.openjdk.nashorn.api.scripting.NashornScriptEngineFactory;
 
 class PackOverhaulCoremodTest {
@@ -84,7 +89,193 @@ class PackOverhaulCoremodTest {
         verifyVaultLookup(root, engine);
         verifyVillagerRestock(root, minecraft, engine);
         verifyRaidHornVolume(root, engine);
-        System.out.println("Installed villager/table/sack/sound/vault/tank/raid-horn coremod targets and fail-fast guards passed");
+        verifyCopperPotSlots(root, engine);
+        System.out.println("Installed villager/table/sack/sound/vault/tank/raid-horn/Copper Pot coremod targets and fail-fast guards passed");
+    }
+
+    static void verifyCopperPotSlots(Path root, javax.script.ScriptEngine engine) throws Exception {
+        Path minerJar = root.resolve("mods/miners_delight-1.20.1-1.4.5-backport.jar");
+        Path script = root.resolve("tools/pack-overhaul-compat/coremods/copper_pot_slots.js");
+        engine.eval(Files.readString(script));
+
+        ClassNode entity = read(minerJar,
+            "com/sammy/minersdelight/content/block/copper_pot/CopperPotBlockEntity.class");
+        engine.put("clazz", entity);
+        engine.eval("initializeCoreMod().copper_pot_entity.transformer(clazz)");
+        for (String[] field : new String[][] {
+                {"MEAL_DISPLAY_SLOT", "6"}, {"CONTAINER_SLOT", "7"}, {"OUTPUT_SLOT", "8"},
+                {"INVENTORY_SIZE", "9"}}) {
+            var value = entity.fields.stream().filter(f -> f.name.equals(field[0])).findFirst().orElseThrow().value;
+            if (!Integer.valueOf(field[1]).equals(value))
+                throw new AssertionError("Wrong Copper Pot field value: " + field[0] + "=" + value);
+        }
+        assertCalls(method(entity, "m_142466_", "(Lnet/minecraft/nbt/CompoundTag;)V"),
+            "serverfixes/overhaul/CopperPotInventory", "migrateLegacyInventory", 1);
+        assertCalls(method(entity, "writeItems", "(Lnet/minecraft/nbt/CompoundTag;)Lnet/minecraft/nbt/CompoundTag;"),
+            "serverfixes/overhaul/CopperPotInventory", "markCurrentInventory", 1);
+        assertCalls(method(entity, "createFakeRecipeWrapper", "()Lnet/minecraftforge/items/wrapper/RecipeWrapper;"),
+            "serverfixes/overhaul/CopperPotInventory", "createRecipeWrapper", 1);
+        assertCalls(method(entity, "getMealFromItem",
+            "(Lnet/minecraft/world/item/ItemStack;)Lnet/minecraft/world/item/ItemStack;"),
+            "serverfixes/overhaul/CopperPotInventory", "migrateLegacyInventory", 1);
+        assertCalls(method(entity, "takeServingFromItem", "(Lnet/minecraft/world/item/ItemStack;)V"),
+            "serverfixes/overhaul/CopperPotInventory", "migrateLegacyInventory", 1);
+        assertHasInt(method(entity, "hasInput", "()Z"), 6);
+        assertCountInt(method(entity, "canCook",
+            "(Lvectorwing/farmersdelight/common/crafting/CookingPotRecipe;)Z"), 6, 2);
+        assertCountInt(method(entity, "processCooking",
+            "(Lvectorwing/farmersdelight/common/crafting/CookingPotRecipe;" +
+            "Lcom/sammy/minersdelight/content/block/copper_pot/CopperPotBlockEntity;)Z"), 6, 3);
+        assertCountInt(method(entity, "getDroppableInventory", "()Lnet/minecraft/core/NonNullList;"), 9, 1);
+        assertHasInt(method(entity, "getDroppableInventory", "()Lnet/minecraft/core/NonNullList;"), 6);
+        analyze(entity, "m_142466_", "(Lnet/minecraft/nbt/CompoundTag;)V");
+        analyze(entity, "getMealFromItem",
+            "(Lnet/minecraft/world/item/ItemStack;)Lnet/minecraft/world/item/ItemStack;");
+        analyze(entity, "takeServingFromItem", "(Lnet/minecraft/world/item/ItemStack;)V");
+        analyze(entity, "createFakeRecipeWrapper", "()Lnet/minecraftforge/items/wrapper/RecipeWrapper;");
+        analyze(entity, "canCook", "(Lvectorwing/farmersdelight/common/crafting/CookingPotRecipe;)Z");
+        analyze(entity, "processCooking",
+            "(Lvectorwing/farmersdelight/common/crafting/CookingPotRecipe;" +
+            "Lcom/sammy/minersdelight/content/block/copper_pot/CopperPotBlockEntity;)Z");
+        analyze(entity, "getDroppableInventory", "()Lnet/minecraft/core/NonNullList;");
+        analyze(entity, "moveMealToOutput", "()V");
+        analyze(entity, "useStoredContainersOnMeal", "()V");
+
+        ClassNode itemHandler = read(minerJar,
+            "com/sammy/minersdelight/content/block/copper_pot/CopperPotItemHandler.class");
+        engine.put("clazz", itemHandler);
+        engine.eval("initializeCoreMod().copper_pot_item_handler.transformer(clazz)");
+        for (String[] field : new String[][] {
+                {"SLOTS_INPUT", "6"}, {"SLOT_CONTAINER_INPUT", "7"}, {"SLOT_MEAL_OUTPUT", "8"}}) {
+            var value = itemHandler.fields.stream().filter(f -> f.name.equals(field[0])).findFirst().orElseThrow().value;
+            if (!Integer.valueOf(field[1]).equals(value))
+                throw new AssertionError("Wrong Copper Pot handler field value: " + field[0] + "=" + value);
+        }
+        assertHasInt(method(itemHandler, "insertItem",
+            "(ILnet/minecraft/world/item/ItemStack;Z)Lnet/minecraft/world/item/ItemStack;"), 6);
+        assertHasInt(method(itemHandler, "insertItem",
+            "(ILnet/minecraft/world/item/ItemStack;Z)Lnet/minecraft/world/item/ItemStack;"), 7);
+        assertHasInt(method(itemHandler, "extractItem",
+            "(IIZ)Lnet/minecraft/world/item/ItemStack;"), 8);
+
+        ClassNode inventoryHandler = read(minerJar,
+            "com/sammy/minersdelight/content/block/copper_pot/CopperPotBlockEntity$1.class");
+        engine.put("clazz", inventoryHandler);
+        engine.eval("initializeCoreMod().copper_pot_inventory_handler.transformer(clazz)");
+        assertHasInt(method(inventoryHandler, "onContentsChanged", "(I)V"), 6);
+
+        ClassNode menu = read(minerJar, "com/sammy/minersdelight/content/block/copper_pot/CopperPotMenu.class");
+        engine.put("clazz", menu);
+        engine.eval("initializeCoreMod().copper_pot_menu.transformer(clazz)");
+        var constructor = method(menu, "<init>",
+            "(ILnet/minecraft/world/entity/player/Inventory;" +
+            "Lcom/sammy/minersdelight/content/block/copper_pot/CopperPotBlockEntity;" +
+            "Lnet/minecraft/world/inventory/ContainerData;)V");
+        assertHasInt(constructor, 21);
+        assertCountInt(constructor, 2, 1);
+        assertCountInt(constructor, 3, 3);
+        assertContainsInt(constructor, 6);
+        assertContainsInt(constructor, 7);
+        assertContainsInt(constructor, 8);
+        var quickMove = method(menu, "m_7648_",
+            "(Lnet/minecraft/world/entity/player/Player;I)Lnet/minecraft/world/item/ItemStack;");
+        assertHasInt(quickMove, 6);
+        assertHasInt(quickMove, 7);
+        assertHasInt(quickMove, 8);
+        assertHasInt(method(menu, "m_6650_", "()V"), 6);
+        assertHasInt(method(menu, "m_6636_", "()I"), 7);
+        assertHasInt(method(menu, "m_6635_", "()I"), 3);
+        assertHasInt(method(menu, "m_6653_", "()I"), 7);
+        analyze(menu, "<init>",
+            "(ILnet/minecraft/world/entity/player/Inventory;" +
+            "Lcom/sammy/minersdelight/content/block/copper_pot/CopperPotBlockEntity;" +
+            "Lnet/minecraft/world/inventory/ContainerData;)V");
+        analyze(itemHandler, "insertItem",
+            "(ILnet/minecraft/world/item/ItemStack;Z)Lnet/minecraft/world/item/ItemStack;");
+        analyze(menu, "m_7648_",
+            "(Lnet/minecraft/world/entity/player/Player;I)Lnet/minecraft/world/item/ItemStack;");
+
+        verifyCopperPotInventoryMigration();
+    }
+
+    static void verifyCopperPotInventoryMigration() {
+        CompoundTag root = new CompoundTag();
+        CompoundTag inventory = new CompoundTag();
+        ListTag items = new ListTag();
+        for (int slot = 0; slot < 7; slot++) {
+            CompoundTag stack = new CompoundTag();
+            stack.m_128344_("Slot", (byte) slot);
+            items.add(stack);
+        }
+        inventory.m_128405_("Size", 7);
+        inventory.m_128365_("Items", items);
+        root.m_128365_("Inventory", inventory);
+
+        CopperPotInventory.migrateLegacyInventory(root);
+        int[] expected = {0, 1, 2, 3, 6, 7, 8};
+        ListTag migrated = root.m_128469_("Inventory").m_128437_("Items", 10);
+        if (root.m_128451_("CopperPotInventoryVersion") != 1
+                || root.m_128469_("Inventory").m_128451_("Size") != 9)
+            throw new AssertionError("Legacy Copper Pot inventory metadata not upgraded");
+        for (int i = 0; i < expected.length; i++) {
+            if ((migrated.m_128728_(i).m_128445_("Slot") & 0xFF) != expected[i])
+                throw new AssertionError("Wrong migrated Copper Pot slot at " + i);
+        }
+        CopperPotInventory.migrateLegacyInventory(root);
+        migrated = root.m_128469_("Inventory").m_128437_("Items", 10);
+        if ((migrated.m_128728_(4).m_128445_("Slot") & 0xFF) != 6)
+            throw new AssertionError("Legacy Copper Pot inventory migrated more than once");
+    }
+
+    static org.objectweb.asm.tree.MethodNode method(ClassNode clazz, String name, String desc) {
+        return clazz.methods.stream().filter(m -> m.name.equals(name) && m.desc.equals(desc))
+            .findFirst().orElseThrow(() -> new AssertionError("Missing method " + name + desc));
+    }
+
+    static void assertCalls(org.objectweb.asm.tree.MethodNode method, String owner, String name, int expected) {
+        int calls = 0;
+        for (var node : method.instructions) {
+            if (node instanceof MethodInsnNode call && call.owner.equals(owner) && call.name.equals(name)) calls++;
+        }
+        if (calls != expected) throw new AssertionError("Expected " + expected + " calls to " + owner + "." + name);
+    }
+
+    static void assertHasInt(org.objectweb.asm.tree.MethodNode method, int value) {
+        assertCountInt(method, value, 1);
+    }
+
+    static void assertContainsInt(org.objectweb.asm.tree.MethodNode method, int value) {
+        int count = 0;
+        for (var node : method.instructions) {
+            Integer actual = intValue(node);
+            if (actual != null && actual == value) count++;
+        }
+        if (count == 0) throw new AssertionError("Missing integer constant " + value +
+            " in " + method.name + method.desc);
+    }
+
+    static void assertCountInt(org.objectweb.asm.tree.MethodNode method, int value, int expected) {
+        int count = 0;
+        for (var node : method.instructions) {
+            Integer actual = intValue(node);
+            if (actual != null && actual == value) count++;
+        }
+        if (count != expected)
+            throw new AssertionError("Expected " + expected + " integer constants " + value +
+                " in " + method.name + method.desc + ", got " + count);
+    }
+
+    static Integer intValue(AbstractInsnNode node) {
+        int opcode = node.getOpcode();
+        if (opcode >= Opcodes.ICONST_M1 && opcode <= Opcodes.ICONST_5) return opcode - Opcodes.ICONST_0;
+        if (node instanceof IntInsnNode value &&
+                (opcode == Opcodes.BIPUSH || opcode == Opcodes.SIPUSH)) return value.operand;
+        return null;
+    }
+
+    static void analyze(ClassNode clazz, String name, String desc) throws Exception {
+        new org.objectweb.asm.tree.analysis.Analyzer<>(new org.objectweb.asm.tree.analysis.BasicVerifier())
+            .analyze(clazz.name, method(clazz, name, desc));
     }
 
     static void verifyRaidHornVolume(Path root, javax.script.ScriptEngine engine) throws Exception {

@@ -825,6 +825,11 @@ interchangeable. Existing compatible cutting recipes remain.
 
 Sixteen Ender's Delight foods previously made by ordinary crafting move to
 17 Dungeons Delight Monster Pot recipes. Non-food crafting is preserved.
+The Miner's Delight Copper Pot also gets a 3×2 input grid and aliases for
+Monster Pot recipes that are not routed to kettles, leaving existing kettle
+recipes unchanged. Its client GUI override is in
+[`client-config/kubejs/assets/miners_delight/`](./client-config/kubejs/assets/miners_delight/),
+and existing Copper Pot inventories are migrated when first loaded.
 Sixteen tea/juice recipes move to Farmer's Respite kettles: nine crafting,
 five Cooking Pot and two Monster Pot recipes. These include Christmas Tea,
 Spider Bubble Tea, Taro Milk Tea and both Chorus Tea ingredient routes.
