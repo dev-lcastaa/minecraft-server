@@ -1388,6 +1388,10 @@ Butcher's Delight harvesting callbacks from dropping items during Carry On's
 permission checks, while retaining the checks and normal pickup behavior.
 All 87 carcass forms stack to **16**.
 
+Carry On no longer allows picking up players. Its native entity-size and block-NBT
+weight levels remain enabled; carrying above the normal level adds a small,
+once-per-second hunger and thirst exhaustion cost scaled to that weight.
+
 Better Inventory slot changes now save through its native inventory handlers,
 preventing old serialized pages from reappearing after items are removed.
 Existing inventory data and the native 180-to-360-slot migration are retained;
@@ -1548,6 +1552,7 @@ redeploy. Other mod configs stay persistent in the volume.
 | File | Change | Reason |
 | --- | --- | --- |
 | `vanillabackport-common.toml` | `has_zombie_horses = false` | Zombie Horse Spawn already adds natural zombie horses |
+| `carryon-common.toml` | Player pickup disabled; native entity/tile weight levels enabled | Prevents carrying players and keeps the heavy-carry penalty aligned with Carry On |
 | `quark-common.toml` | `Expanded Item Interactions = false` | Duplicates Puzzles Lib/Easy Shulker Boxes container item interactions |
 | `quark-common.toml` | `Shulker Tooltips = false` | Duplicates Easy Shulker Boxes tooltips |
 | `quark-common.toml` | `Horses Swim = false` | Duplicates Horses Can Swim |

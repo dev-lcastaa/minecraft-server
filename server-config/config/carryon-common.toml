@@ -1,0 +1,4 @@
+[settings]
+heavyEntities = true
+heavyTiles = true
+pickupPlayers = false
