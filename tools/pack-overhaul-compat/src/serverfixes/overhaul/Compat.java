@@ -10,6 +10,7 @@ import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.EnchantmentInstance;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.common.MinecraftForge;
+import net.minecraftforge.eventbus.api.EventPriority;
 import net.minecraftforge.fml.ModList;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
@@ -20,6 +21,8 @@ import net.minecraftforge.registries.ForgeRegistries;
 public final class Compat {
     public Compat() {
         MinecraftForge.EVENT_BUS.addListener(LocatorBarSync::onPlayerTick);
+        MinecraftForge.EVENT_BUS.addListener(EventPriority.LOWEST, VillagerRestock::onVillagerTrades);
+        MinecraftForge.EVENT_BUS.addListener(VillagerRestock::onEntityJoin);
         if (ModList.get().isLoaded("doggytalents")) {
             FMLJavaModLoadingContext.get().getModEventBus().addListener(DogFood::onCommonSetup);
             MinecraftForge.EVENT_BUS.addListener(DogFood::onLivingTick);

@@ -241,16 +241,19 @@ loaded();
             self.assertIn("serverfixes/overhaul/Compat.class", jar.namelist())
             self.assertIn("serverfixes/overhaul/BackroomsDeath.class", jar.namelist())
             self.assertIn("serverfixes/overhaul/PhantomRest.class", jar.namelist())
+            self.assertIn("serverfixes/overhaul/VillagerRestock.class", jar.namelist())
             self.assertIn("serverfixes/overhaul/DogInventoryLink.class", jar.namelist())
             self.assertIn("serverfixes/overhaul/LocatorBarSync.class", jar.namelist())
             self.assertIn("serverfixes/overhaul/DogFood.class", jar.namelist())
             self.assertIn("serverfixes/overhaul/EffectGrid.class", jar.namelist())
             self.assertIn("serverfixes/overhaul/EffectGridEmiPlugin.class", jar.namelist())
             for relative in ("META-INF/coremods.json", "coremods/backrooms_death.js", "coremods/phantom_rest.js",
-                             "coremods/create_vault_controller.js"):
+                             "coremods/create_vault_controller.js", "coremods/villager_restock.js"):
                 self.assertEqual(jar.read(relative), (SOURCE / relative).read_bytes())
             self.assertEqual(json.loads(jar.read("META-INF/coremods.json"))["create_vault_controller"],
                              "coremods/create_vault_controller.js")
+            self.assertEqual(json.loads(jar.read("META-INF/coremods.json"))["villager_restock_limit"],
+                             "coremods/villager_restock.js")
             self.assertEqual(json.loads(jar.read("pack.mcmeta"))["pack"]["pack_format"], 15)
         for relative in ("kubejs/startup_scripts/bulk_storage.js", "kubejs/server_scripts/storage_drinks.js",
                          "config/easymagic-server.toml", "config/supplementaries-common.toml",

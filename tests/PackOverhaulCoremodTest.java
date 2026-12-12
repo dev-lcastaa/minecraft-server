@@ -82,7 +82,29 @@ class PackOverhaulCoremodTest {
         catch (javax.script.ScriptException expected) { rejected = true; }
         if (!rejected) throw new AssertionError("Sound loop guard accepted an already patched method");
         verifyVaultLookup(root, engine);
-        System.out.println("Installed table/sack/sound/vault/tank coremod targets and fail-fast guards passed");
+        verifyVillagerRestock(root, minecraft, engine);
+        System.out.println("Installed villager/table/sack/sound/vault/tank coremod targets and fail-fast guards passed");
+    }
+
+    static void verifyVillagerRestock(Path root, Path minecraft, javax.script.ScriptEngine engine) throws Exception {
+        engine.eval(Files.readString(root.resolve("tools/pack-overhaul-compat/coremods/villager_restock.js")));
+        ClassNode villagers = read(minecraft, "net/minecraft/world/entity/npc/Villager.class");
+        engine.put("clazz", villagers);
+        engine.eval("initializeCoreMod().villager_restock_limit.transformer(clazz)");
+        for (String name : new String[] {"m_35521_", "m_35522_"}) {
+            var method = villagers.methods.stream().filter(m -> m.name.equals(name)).findFirst().orElseThrow();
+            int sixes = 0;
+            for (var node : method.instructions) {
+                if (node instanceof org.objectweb.asm.tree.IntInsnNode value && value.operand == 6) sixes++;
+            }
+            if (sixes != 1) throw new AssertionError("Villager restock limit not raised in " + name);
+            new org.objectweb.asm.tree.analysis.Analyzer<>(new org.objectweb.asm.tree.analysis.BasicVerifier())
+                .analyze(villagers.name, method);
+        }
+        boolean rejected = false;
+        try { engine.eval("initializeCoreMod().villager_restock_limit.transformer(clazz)"); }
+        catch (javax.script.ScriptException expected) { rejected = true; }
+        if (!rejected) throw new AssertionError("Restock transformer accepted already-patched methods");
     }
 
     static void verifyVaultLookup(Path root, javax.script.ScriptEngine engine) throws Exception {

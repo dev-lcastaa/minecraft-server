@@ -175,6 +175,11 @@ Ecliptic Seasons' clear-after-sleep. Better Days must be installed on clients
 together with the matching `config/betterdays-common.toml` from the client
 overlay. Restart the server after changing the config.
 
+Villager trading is adjusted for the same slower clock. Trade offers have twice
+their normal stock, and villagers may restock up to six times per in-game day
+instead of two. This keeps more stock available between their work periods
+without changing prices or the number of offers.
+
 **Phantoms follow the slower day.** Vanilla counts the phantom timer in real
 ticks, so it would trigger after about one slowed in-game day without sleep.
 The [`pack-overhaul compatibility hooks`](./tools/pack-overhaul-compat/coremods/phantom_rest.js)
