@@ -1132,6 +1132,15 @@ are ordinary blocks without persistent inventory. A coordinate-only reservoir
 would not safely survive moving/replacing blocks or support finite refills.
 Their existing behavior remains unchanged.
 
+#### Old Glass Photograph camera
+
+The camera sends a 256x256 grayscale image (65,536 bytes), exceeding vanilla's
+32,767-byte serverbound custom-payload limit and disconnecting the photographer.
+The pack-overhaul compatibility coremod allows up to 65,555 bytes on
+`old_glass_photograph:main` only, covering the image plus its bounded packet
+headers. All other channels retain the vanilla limit. Deploy the updated server
+compatibility JAR and restart; clients keep the existing camera protocol.
+
 #### EMI/JEI recipe viewer
 
 [`emi-jei-compat`](./tools/emi-jei-compat/) (client only, in

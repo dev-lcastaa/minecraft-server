@@ -22,6 +22,8 @@ class PackOverhaulCoremodTest {
         if (libraries == null) libraries = System.getProperty("user.home") + "/.local/share/ModrinthApp/meta/libraries";
         Path minecraft = Path.of(libraries).resolve(
             "net/minecraft/client/1.20.1-20230612.114412/client-1.20.1-20230612.114412-srg.jar");
+        Path forge = Path.of(libraries).resolve(
+            "net/minecraftforge/forge/1.20.1-47.4.28/forge-1.20.1-47.4.28-client.jar");
         ClassNode menu = read(minecraft, "net/minecraft/world/inventory/EnchantmentMenu.class");
         var method = menu.methods.stream().filter(m -> m.name.equals("m_39471_")).findFirst().orElseThrow();
         engine.put("method", method);
@@ -91,7 +93,119 @@ class PackOverhaulCoremodTest {
         verifyRaidHornVolume(root);
         verifyCopperPotSlots(root, engine);
         verifyCarriedHealth(root);
-        System.out.println("Installed villager/table/sack/sound/vault/tank/raid-horn/Copper Pot/Carry On coremod targets and fail-fast guards passed");
+        verifyPhotoPayload(root, forge);
+        System.out.println("Installed pack-overhaul coremod targets and fail-fast guards passed");
+    }
+
+    static void verifyPhotoPayload(Path root, Path forge) throws Exception {
+        var allowed = java.util.Set.of("net.minecraftforge.coremod.api.ASMAPI", "org.objectweb.asm.Opcodes",
+            "org.objectweb.asm.tree.InsnList", "org.objectweb.asm.tree.IntInsnNode",
+            "org.objectweb.asm.tree.VarInsnNode", "org.objectweb.asm.tree.FieldInsnNode",
+            "org.objectweb.asm.tree.MethodInsnNode");
+        var engine = new NashornScriptEngineFactory().getScriptEngine(allowed::contains);
+        engine.eval(Files.readString(root.resolve("tools/pack-overhaul-compat/coremods/photo_payload.js")));
+        var packet = read(forge, "net/minecraft/network/protocol/game/ServerboundCustomPayloadPacket.class");
+        engine.eval("var photoTarget = initializeCoreMod().photo_payload_limit");
+        engine.put("packetClass", packet.name.replace('/', '.'));
+        if (!Boolean.TRUE.equals(engine.eval("photoTarget.target.class === packetClass")))
+            throw new AssertionError("Wrong photo packet class");
+        var name = engine.eval("photoTarget.target.methodName");
+        var desc = engine.eval("photoTarget.target.methodDesc");
+        var method = packet.methods.stream().filter(m -> m.name.equals(name)
+            && m.desc.equals(desc)).findFirst().orElseThrow();
+        engine.put("method", method);
+        engine.eval("photoTarget.transformer(method)");
+        new org.objectweb.asm.tree.analysis.Analyzer<>(new org.objectweb.asm.tree.analysis.BasicVerifier())
+            .analyze(packet.name, method);
+        boolean rejected = false;
+        try { engine.eval("photoTarget.transformer(method)"); }
+        catch (javax.script.ScriptException expected) { rejected = true; }
+        if (!rejected) throw new AssertionError("Photo limit accepted a repeated patch");
+
+        var payload = read(root.resolve("mods/old_glass_photograph-0.1.5-forge-1.20.1.jar"),
+            "com/kuronami/oldglassphotograph/network/PhotoMapPixelsPayload.class");
+        var writer = new org.objectweb.asm.ClassWriter(0);
+        packet.accept(writer);
+        var payloadWriter = new org.objectweb.asm.ClassWriter(0);
+        payload.accept(payloadWriter);
+        Map<String, byte[]> definitions = Map.of(packet.name.replace('/', '.'), writer.toByteArray(),
+            payload.name.replace('/', '.'), payloadWriter.toByteArray());
+        var loader = new ClassLoader(PackOverhaulCoremodTest.class.getClassLoader()) {
+            @Override
+            protected Class<?> loadClass(String name, boolean resolve) throws ClassNotFoundException {
+                if (!definitions.containsKey(name)) return super.loadClass(name, resolve);
+                var clazz = findLoadedClass(name);
+                if (clazz == null) {
+                    byte[] bytes = definitions.get(name);
+                    clazz = defineClass(name, bytes, 0, bytes.length);
+                }
+                if (resolve) resolveClass(clazz);
+                return clazz;
+            }
+        };
+        var decode = loader.loadClass(packet.name.replace('/', '.'))
+            .getConstructor(net.minecraft.network.FriendlyByteBuf.class);
+        var photoClass = loader.loadClass(payload.name.replace('/', '.'));
+        byte[] pixels = new byte[65536];
+        new java.util.Random(42).nextBytes(pixels);
+        var photo = photoClass.getConstructor(int.class, int.class, int.class, byte[].class)
+            .newInstance(-1, -1, -1, pixels);
+        var encoded = new net.minecraft.network.FriendlyByteBuf(io.netty.buffer.Unpooled.buffer());
+        try {
+            encoded.m_130130_(1);
+            photoClass.getMethod("write", net.minecraft.network.FriendlyByteBuf.class).invoke(photo, encoded);
+            if (encoded.readableBytes() <= 32767) throw new AssertionError("Photo must reproduce vanilla overflow");
+            var wire = new net.minecraft.network.FriendlyByteBuf(io.netty.buffer.Unpooled.buffer());
+            try {
+                wire.m_130085_(new net.minecraft.resources.ResourceLocation("old_glass_photograph:main"));
+                wire.writeBytes(encoded);
+                var decodedPacket = decode.newInstance(wire);
+                var data = (net.minecraft.network.FriendlyByteBuf)
+                    decodedPacket.getClass().getMethod("m_179590_").invoke(decodedPacket);
+                try {
+                    if (data.m_130242_() != 1) throw new AssertionError("Forge message ID changed");
+                    var decodedPhoto = photoClass.getMethod("read", net.minecraft.network.FriendlyByteBuf.class)
+                        .invoke(null, data);
+                    if (!java.util.Arrays.equals(pixels, (byte[]) photoClass.getMethod("gray").invoke(decodedPhoto))
+                            || data.readableBytes() != 0)
+                        throw new AssertionError("Camera pixels did not survive the packet round trip");
+                } finally {
+                    data.release();
+                }
+            } finally {
+                wire.release();
+            }
+        } finally {
+            encoded.release();
+        }
+        checkPhotoPacket(decode, "old_glass_photograph:main", 65555, true);
+        checkPhotoPacket(decode, "old_glass_photograph:main", 65556, false);
+        checkPhotoPacket(decode, "other:main", 32767, true);
+        checkPhotoPacket(decode, "other:main", 32768, false);
+        checkPhotoPacket(decode, "old_glass_photograph:other", 32768, false);
+    }
+
+    static void checkPhotoPacket(java.lang.reflect.Constructor<?> decode, String channel, int size,
+                                 boolean accepted) throws Exception {
+        var buffer = new net.minecraft.network.FriendlyByteBuf(io.netty.buffer.Unpooled.buffer());
+        try {
+            buffer.m_130085_(new net.minecraft.resources.ResourceLocation(channel));
+            buffer.writeZero(size);
+            try {
+                var packet = decode.newInstance(buffer);
+                var data = (net.minecraft.network.FriendlyByteBuf) packet.getClass().getMethod("m_179590_").invoke(packet);
+                try {
+                    if (!accepted || data.readableBytes() != size)
+                        throw new AssertionError("Wrong packet acceptance: " + channel + " / " + size);
+                } finally {
+                    data.release();
+                }
+            } catch (java.lang.reflect.InvocationTargetException exception) {
+                if (accepted || !(exception.getCause() instanceof IllegalArgumentException)) throw exception;
+            }
+        } finally {
+            buffer.release();
+        }
     }
 
     static void verifyCarriedHealth(Path root) throws Exception {

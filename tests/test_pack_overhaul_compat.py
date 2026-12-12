@@ -329,7 +329,8 @@ loaded();
             self.assertIn("serverfixes/overhaul/EffectGridEmiPlugin.class", jar.namelist())
             for relative in ("META-INF/coremods.json", "coremods/backrooms_death.js", "coremods/phantom_rest.js",
                              "coremods/create_vault_controller.js", "coremods/villager_restock.js",
-                             "coremods/raid_horn_volume.js", "coremods/carried_entity_health.js"):
+                             "coremods/raid_horn_volume.js", "coremods/carried_entity_health.js",
+                             "coremods/photo_payload.js"):
                 self.assertEqual(jar.read(relative), (SOURCE / relative).read_bytes())
             self.assertEqual(json.loads(jar.read("META-INF/coremods.json"))["create_vault_controller"],
                              "coremods/create_vault_controller.js")
