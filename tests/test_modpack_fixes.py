@@ -244,6 +244,38 @@ class ModpackFixesTest(unittest.TestCase):
                       process)
         self.assertIn("tag @s remove ts.dl.near", process)
 
+    def test_vex_tick_functions_keep_stellarity_pixies_bounded(self):
+        with mod_jar("dungeons-and-taverns-3") as jar:
+            original_mobs = jar.read("data/nova_structures/functions/mobs.mcfunction").decode()
+        with mod_jar("Stellarity-") as jar:
+            pixie = "data/stellarity/functions/mobs/pixie/"
+            original_check = jar.read(pixie + "check.mcfunction").decode()
+            main = jar.read("data/stellarity/functions/mobs/main.mcfunction").decode()
+        # The upstream bug: merging Tags replaces Stellarity's stellarity.pixie tag.
+        self.assertIn('Tags:["vex"]', original_mobs)
+        self.assertIn("run function stellarity:mobs/pixie/check", main)
+        self.assertIn("if entity @e[type=vex,tag=stellarity.pixie]", original_check)
+        self.assertIn("matches 40.. run function stellarity:mobs/pixie/spawn", original_check)
+        self.assertIn("tp @s ~ -1000 ~", original_check)
+
+        mobs = (DATA / "nova_structures/functions/mobs.mcfunction").read_text()
+        code = [line for line in mobs.splitlines() if line and not line.startswith("#")]
+        self.assertEqual(len(code), 2)
+        self.assertNotIn("Tags:", code[0])
+        self.assertTrue(code[0].startswith("execute as @e[type=vex,tag=!vex,tag=!stellarity.pixie] run data merge"))
+        self.assertIn("Health:2.0f,LifeTicks:400", code[0])
+        self.assertEqual(code[1], "tag @e[type=vex,tag=!vex,tag=!stellarity.pixie] add vex")
+
+        check = (DATA / "stellarity/functions/mobs/pixie/check.mcfunction").read_text()
+        counts = [line for line in check.splitlines() if "if entity @e[type=vex,tag=stellarity.pixie]" in line]
+        self.assertEqual(len(counts), 1)
+        self.assertIn("unless score #serverfixes.now stellarity.misc = #serverfixes.pixie_tick", counts[0])
+        self.assertIn("matches 40.. run function serverfixes:stellarity/spawn_pixie", check)
+        self.assertTrue(check.rstrip().endswith("tp @s ~ -1000 ~"))
+        spawn = (DATA / "serverfixes/functions/stellarity/spawn_pixie.mcfunction").read_text().splitlines()
+        self.assertEqual(spawn, ["function stellarity:mobs/pixie/spawn",
+                                 "scoreboard players add #pixie_count stellarity.misc 1"])
+
     def test_bumblezone_is_warm_not_lethal(self):
         # Bumblezone biomes are vanilla temperature 1.85, which Cold Sweat reads as 115 °F,
         # above the 100 °F maximum habitable temperature.
