@@ -386,9 +386,11 @@ MeowIce's flags or another garbage collector.
 `JVM_XX_OPTS` adds `-XX:+UseTransparentHugePages`, backing the heap with 2 MiB
 pages through the host's `madvise` transparent huge page mode to reduce TLB
 misses; check that it appears in `/data/user_jvm_args.txt` after deployment.
-`JVM_DD_OPTS` sets `chunky.maxWorkingCount=250`, raising Chunky's in-flight
-chunk limit from its default of 50. It takes effect after a server restart;
-check for `-Dchunky.maxWorkingCount=250` in `/data/user_jvm_args.txt`.
+`JVM_DD_OPTS` sets `chunky.maxWorkingCount=64`, raising Chunky's in-flight
+chunk limit from its default of 50. A pause only takes effect once the in-flight
+chunks finish; at 250 that took about a minute after a player joined and caused
+join lag, so the limit stays low. It takes effect after a server restart;
+check for `-Dchunky.maxWorkingCount=64` in `/data/user_jvm_args.txt`.
 `kubejs/server_scripts/chunky_player_pause.js` pauses Chunky whenever a player
 joins and continues it when the last player leaves; `continueOnRestart` resumes
 saved tasks after a restart. Use `/chunky cancel` to stop a job for good.
@@ -983,9 +985,9 @@ with `python3 -m unittest tests.test_pack_overhaul_compat`.
   right-click insertion/extraction. The compatibility hook enables only the
   two Sack handlers, preserving nesting protection, capacity and encumbrance.
   Quark's globally disabled Expanded Item Interactions stays disabled.
-- Create item vaults no longer load their controller's chunk on the server
-  thread. If the chunk is unavailable, the funnel's normal retry handles it once
-  the chunk loads, avoiding the watchdog hang in
+- Create item vaults and fluid tanks no longer load their controller's chunk
+  on the server thread. If the chunk is unavailable, the funnel's or pipe's
+  normal retry handles it once the chunk loads, avoiding the watchdog hang in
   [Creators-of-Create/Create#10888](https://github.com/Creators-of-Create/Create/issues/10888).
 - Cages automatically accept small hitboxes across mods and all baby mobs;
   taming is no longer required. `allow_all_mobs` stays false, so adult large
@@ -1276,6 +1278,13 @@ before. Light behavior and settings are unchanged. With `$unlimited` set to
 1, the original full scan runs. `tests/test_modpack_fixes.py` pins the
 override to the installed JAR, so a Dynamic Lights update that changes
 `main` fails the test until the override is regenerated.
+
+Dynamic Lights also caches per-entity scores (`ts.dl.*`), which vanilla only
+clears when an entity dies, so entities that unload with their chunks leave
+entries behind. On the live server they reached about 36,000, and every
+autosave rewrote them. `kubejs/server_scripts/dynamic_lights_score_cleanup.js`
+drops `ts.dl.*` entries of entities that are not loaded on startup and every
+5 minutes; Dynamic Lights recreates them when the entity is next near a player.
 
 #### Extra lunar events (Enhanced Celestials 2)
 

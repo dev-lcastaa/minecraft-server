@@ -92,7 +92,7 @@ class PackIntegrationTest(unittest.TestCase):
 
     def test_chunky_generation_limit_is_set(self):
         compose = (ROOT / "compose.yaml").read_text()
-        self.assertIn('JVM_DD_OPTS: "chunky.maxWorkingCount=250"', compose)
+        self.assertIn('JVM_DD_OPTS: "chunky.maxWorkingCount=64"', compose)
 
     def test_deploy_prunes_files_deleted_from_repo_datapacks(self):
         dockerfile = (ROOT / "Dockerfile").read_text()

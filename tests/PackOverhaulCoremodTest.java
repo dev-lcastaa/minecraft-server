@@ -82,34 +82,42 @@ class PackOverhaulCoremodTest {
         catch (javax.script.ScriptException expected) { rejected = true; }
         if (!rejected) throw new AssertionError("Sound loop guard accepted an already patched method");
         verifyVaultLookup(root, engine);
-        System.out.println("Installed table/sack/sound/vault coremod targets and fail-fast guards passed");
+        System.out.println("Installed table/sack/sound/vault/tank coremod targets and fail-fast guards passed");
     }
 
     static void verifyVaultLookup(Path root, javax.script.ScriptEngine engine) throws Exception {
         engine.eval(Files.readString(root.resolve("tools/pack-overhaul-compat/coremods/create_vault_controller.js")));
-        var clazz = read(root.resolve("mods/create-1.20.1-6.0.8.jar"),
+        verifyControllerLookup(root, engine, "create_vault_controller",
                 "com/simibubi/create/content/logistics/vault/ItemVaultBlockEntity.class");
-        engine.put("vaultClass", clazz.name.replace('/', '.'));
-        if (!Boolean.TRUE.equals(engine.eval("initializeCoreMod().create_vault_controller.target.class === vaultClass")))
-            throw new AssertionError("Wrong vault coremod class");
-        var name = engine.eval("initializeCoreMod().create_vault_controller.target.methodName");
-        var desc = engine.eval("initializeCoreMod().create_vault_controller.target.methodDesc");
+        verifyControllerLookup(root, engine, "create_tank_controller",
+                "com/simibubi/create/content/fluids/tank/FluidTankBlockEntity.class");
+    }
+
+    static void verifyControllerLookup(Path root, javax.script.ScriptEngine engine, String coremod, String entry)
+            throws Exception {
+        var clazz = read(root.resolve("mods/create-1.20.1-6.0.8.jar"), entry);
+        var transformer = "initializeCoreMod()." + coremod;
+        engine.put("controllerClass", clazz.name.replace('/', '.'));
+        if (!Boolean.TRUE.equals(engine.eval(transformer + ".target.class === controllerClass")))
+            throw new AssertionError("Wrong coremod class for " + coremod);
+        var name = engine.eval(transformer + ".target.methodName");
+        var desc = engine.eval(transformer + ".target.methodDesc");
         var controller = clazz.methods.stream().filter(m -> m.name.equals(name) && m.desc.equals(desc))
                 .findFirst().orElseThrow();
         engine.put("method", controller);
-        engine.eval("initializeCoreMod().create_vault_controller.transformer(method)");
+        engine.eval(transformer + ".transformer(method)");
         new org.objectweb.asm.tree.analysis.Analyzer<>(new org.objectweb.asm.tree.analysis.BasicVerifier())
                 .analyze(clazz.name, controller);
         int lookups = 0;
         for (var node : controller.instructions) {
             if (!(node instanceof MethodInsnNode call)) continue;
-            if (call.name.equals("m_7702_")) throw new AssertionError("Blocking vault lookup remains");
+            if (call.name.equals("m_7702_")) throw new AssertionError("Blocking controller lookup remains: " + coremod);
             if (call.owner.equals("serverfixes/overhaul/VaultController")
                     && call.name.equals("getBlockEntityIfLoaded") && call.getOpcode() == Opcodes.INVOKESTATIC
                     && call.desc.equals("(Lnet/minecraft/world/level/Level;Lnet/minecraft/core/BlockPos;)"
                             + "Lnet/minecraft/world/level/block/entity/BlockEntity;")) lookups++;
         }
-        if (lookups != 1) throw new AssertionError("Vault controller lookup not redirected");
+        if (lookups != 1) throw new AssertionError("Controller lookup not redirected: " + coremod);
     }
 
     static ClassNode read(Path path, String entry) throws Exception {

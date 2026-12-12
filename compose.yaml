@@ -12,7 +12,7 @@ services:
       MAX_PLAYERS: "2"
       MEMORY: "12G"
       USE_AIKAR_FLAGS: "TRUE"
-      JVM_DD_OPTS: "chunky.maxWorkingCount=250"
+      JVM_DD_OPTS: "chunky.maxWorkingCount=64"
       JVM_XX_OPTS: "-XX:+UseTransparentHugePages"
       JAVA_TOOL_OPTIONS: "-Xlog:gc*,safepoint:file=/data/logs/gc.log:time,uptime,level,tags:filecount=5,filesize=20M"
       ENABLE_RCON: "TRUE"
