@@ -26,6 +26,10 @@ ALL_PHASES = list(range(8))
 # Moons run 7pm-7am: the moon_night_clock coremod shifts EC2's clock back 1000 ticks (Rules.MOON_CLOCK_SHIFT),
 # so its night window (night_start_time to tick 23999) starts at 12000 to rise at 7pm (Rules.MOON_NIGHT_START).
 MOON_NIGHT_START = 12000
+# EC2 allows an event once more than MIN days have passed since the last one and forces one after MAX days,
+# so a moon comes every 2-3 nights.
+MIN_DAYS_BETWEEN_MOONS = 1
+MAX_DAYS_BETWEEN_MOONS = 3
 
 # Default Lunar Events that also become peaceful (no natural hostile spawns or village sieges).
 PEACEFUL_DEFAULTS = ("harvest_moon", "super_harvest_moon", "blue_moon", "super_blue_moon")
@@ -320,7 +324,9 @@ def resources():
 
     # One uninterrupted moon per night: rain no longer switches the moon off and on again.
     files[f"data/minecraft/{CORE}/lunar/dimension_settings/overworld.json"] = encoded(
-        {**core_overworld_settings(), "night_start_time": MOON_NIGHT_START, "requires_clear_skies": False})
+        {**core_overworld_settings(), "night_start_time": MOON_NIGHT_START, "requires_clear_skies": False,
+         "min_days_between_all_events": MIN_DAYS_BETWEEN_MOONS,
+         "max_days_between_all_events": MAX_DAYS_BETWEEN_MOONS})
 
     # Overrides keep every original Harvest/Blue Moon modifier and add the Peaceful Moon's.
     for name in PEACEFUL_DEFAULTS:

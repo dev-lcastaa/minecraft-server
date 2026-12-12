@@ -1,8 +1,8 @@
 {
   "day_length": 24000,
   "default": "enhancedcelestials2core:default",
-  "max_days_between_all_events": 98,
-  "min_days_between_all_events": 3,
+  "max_days_between_all_events": 3,
+  "min_days_between_all_events": 1,
   "night_start_time": 12000,
   "requires_clear_skies": false,
   "tracked_past_events_max_count": 100,

@@ -1,5 +1,6 @@
 import importlib.util
 import json
+import re
 import os
 from pathlib import Path
 import shutil
@@ -256,6 +257,15 @@ class LunarEventsCompatTest(unittest.TestCase):
         finally:
             shutil.rmtree(work)
 
+    def test_ender_moon_mob_list_matches_rules(self):
+        spec = importlib.util.spec_from_file_location("lunar_build", SOURCE / "build.py")
+        build = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(build)
+        rules = (SOURCE / "src/serverfixes/lunar/Rules.java").read_text()
+        block = rules[rules.index("ENDER_MOBS = Set.of("):]
+        listed = set(re.findall(r'"([a-z_]+:[a-z_]+)"', block[:block.index(");")]))
+        self.assertEqual(listed, {id for id, *_ in build.ENDER})
+
     def test_moon_night_runs_7pm_to_7am_without_rain_interruptions(self):
         settings = json.loads((PACK / "data/minecraft/enhancedcelestials2core/lunar/dimension_settings/overworld.json")
                               .read_text())
@@ -266,6 +276,8 @@ class LunarEventsCompatTest(unittest.TestCase):
         self.assertEqual(settings["night_start_time"] + 1000, 13000)
         self.assertFalse(settings["requires_clear_skies"])
         self.assertEqual(settings["day_length"], 24000)
+        # A moon every 2-3 nights: EC2 needs a gap above the minimum and forces one at the maximum.
+        self.assertEqual((settings["min_days_between_all_events"], settings["max_days_between_all_events"]), (1, 3))
         with ZipFile(MOD_JAR) as mod:
             self.assertEqual(json.loads(mod.read("META-INF/coremods.json")),
                              {"moon_night_clock": "coremods/moon_night_clock.js"})

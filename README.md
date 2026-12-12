@@ -1314,7 +1314,11 @@ nine Overworld moons:
 - **Baby Horde:** most new mob spawns become babies.
 - **Miner's:** Haste II, Night Vision and doubled ore drops.
 - **Black:** blindness all night.
-- **Ender:** endermen, endermites, rare shulkers and modded ender mobs.
+- **Ender:** endermen, endermites, rare shulkers and modded ender mobs. A
+  minute before it sets, chat warns that its creatures are leaving; when the
+  moon ends every mob it brought (including enderiophage offspring) vanishes,
+  and ones in unloaded chunks vanish when their chunk loads. Spawn-egg,
+  spawner and name-tagged mobs stay.
 - **Spider:** spiders, cave spiders, silverfish and scorpions.
 - **Chaos:** 4× monsters and 2× animals, using the Super Horde's mixed monster
   list, all spawning on the surface. Every mob near a fight picks the nearest
@@ -1326,13 +1330,15 @@ Harvest, Blue and their Super variants are also peaceful now. The
 `lunar-events-compat` mod (`mods/lunar-events-compat-1.20.1-1.0.0.jar`, built by
 the same script; clients without it can still join, and the client copy only
 matters in singleplayer) adds what the datapack format can't: peaceful spawn blocking,
-Horde health and armour, babies, Ender Moon shulker cleanup and Chaos fighting.
+Horde health and armour, babies, Ender Moon cleanup and Chaos fighting.
 It replaced a KubeJS script that errored on every spawn on the server, where
 KubeJS cannot resolve vanilla method names such as `getGameTime()`. Delete
 `/data/kubejs/server_scripts/lunar_events_compat.js` on the server if it is
-still there. The new moons are rarer
-than the stock Blood, Blue and Harvest Moons, and Peaceful and Miner's nights
-never block sleep. Clients need the `client-config/kubejs/assets` language files
+still there. A moon comes every 2–3 nights: the overworld `dimension_settings`
+override sets `min_days_between_all_events` 1 (EC2 needs a gap above it) and
+`max_days_between_all_events` 3 (EC2 forces an event then). Each moon's own
+`min_nights` still spaces out repeats. Peaceful and Miner's nights never block
+sleep. Clients need the `client-config/kubejs/assets` language files
 for moon names and messages.
 
 Moons run on a fixed clock: they rise at **7pm** (tick 13000) and set at **7am**

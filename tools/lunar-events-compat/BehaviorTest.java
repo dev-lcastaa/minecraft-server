@@ -15,6 +15,14 @@ class BehaviorTest {
         check(Rules.blocksEnderShulker(Rules.ENDER, "NATURAL", 12) && !Rules.blocksEnderShulker(Rules.ENDER, "NATURAL", 3),
             "Ender shulkers only in the dark");
         check(Rules.isChaos(Rules.CHAOS) && !Rules.isChaos(Rules.HORDE), "Chaos detection");
+        String phage = "alexsmobs:enderiophage";
+        check(Rules.tagsEnderMob(Rules.ENDER, phage, "NATURAL") && Rules.tagsEnderMob(Rules.ENDER, phage, null),
+            "Ender Moon spawns and phage offspring are tagged");
+        check(!Rules.tagsEnderMob(Rules.ENDER, phage, "SPAWN_EGG") && !Rules.tagsEnderMob(Rules.HORDE, phage, "NATURAL")
+            && !Rules.tagsEnderMob(Rules.ENDER, "minecraft:zombie", "NATURAL"), "Only Ender Moon ender mobs are tagged");
+        check(!Rules.warnsEnderSet(10 * 24000L + 18000, 7) && !Rules.warnsEnderSet(11 * 24000L + 1000 - 500, 7)
+            && Rules.warnsEnderSet(11 * 24000L + 1000 - 400, 7), "Warns a real minute before the 7am set");
+        check(!Rules.warnsEnderSet(24000L + 1000, 0), "Frozen time never warns");
         check(Rules.CHAOS_PLAYER_CHANCE < 0.5F, "Chaos mobs mostly fight each other");
         long day = 10 * 24000L;
         long start = Rules.MOON_NIGHT_START, end = 23999L;

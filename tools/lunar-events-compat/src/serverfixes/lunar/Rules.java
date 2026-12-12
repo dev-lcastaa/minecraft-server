@@ -44,6 +44,28 @@ public final class Rules {
         return ENDER.equals(moon) && spawnType.equals("NATURAL") && light > SHULKER_MAX_LIGHT;
     }
 
+    /** Mobs the Ender Moon brings (build.py ENDER); fresh ones are tagged and removed when the moon is over. */
+    public static final Set<String> ENDER_MOBS = Set.of("minecraft:enderman", "minecraft:endermite",
+        "minecraft:shulker", "unusualend:undead_enderling", "unusualend:ender_blob", "endergetic:charger_eetle",
+        "endergetic:glider_eetle", "alexsmobs:enderiophage", "mutantmonsters:mutant_enderman");
+    /** Moon-made spawns; null covers mobs added without finalizeSpawn, such as enderiophages bursting out of a host. */
+    public static final Set<String> ENDER_MOON_SPAWNS = Set.of("NATURAL", "REINFORCEMENT", "MOB_SUMMONED", "EVENT");
+    public static final int ENDER_WARNING_SECONDS = 60;
+
+    public static boolean tagsEnderMob(String moon, String type, String spawnType) {
+        return ENDER.equals(moon) && ENDER_MOBS.contains(type) && (spawnType == null || ENDER_MOON_SPAWNS.contains(spawnType));
+    }
+
+    /** Real seconds until the 7am moon set, given how many day ticks pass each second (Better Days varies it). */
+    public static double secondsUntilSet(long dayTime, long dayTicksPerSecond) {
+        if (dayTicksPerSecond <= 0) return Double.POSITIVE_INFINITY;
+        return Math.floorMod(MOON_SET_TICK - dayTime, 24000L) / (double) dayTicksPerSecond;
+    }
+
+    public static boolean warnsEnderSet(long dayTime, long dayTicksPerSecond) {
+        return secondsUntilSet(dayTime, dayTicksPerSecond) <= ENDER_WARNING_SECONDS;
+    }
+
     public static boolean isChaos(String moon) {
         return CHAOS.equals(moon);
     }

@@ -1,13 +1,16 @@
 package serverfixes.lunar;
 
 import dev.corgitaco.enhancedcelestials2core.EnhancedCelestials;
-import java.lang.ref.WeakReference;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 import java.util.WeakHashMap;
+import net.minecraft.ChatFormatting;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.AgeableMob;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
@@ -50,12 +53,21 @@ import net.minecraftforge.fml.common.Mod;
  */
 @Mod("lunar_events_compat")
 public final class LunarEvents {
+    /** Older builds only tagged shulkers; both tags still leave with the moon. */
     static final String SHULKER_TAG = "lunar_events_compat.ender_moon_shulker";
+    static final String ENDER_TAG = "lunar_events_compat.ender_moon_mob";
     static final UUID HEALTH_ID = UUID.fromString("5d1c7a52-5f0e-4a8e-9a43-6f2b0c1e7a01");
     static final UUID ARMOR_ID = UUID.fromString("5d1c7a52-5f0e-4a8e-9a43-6f2b0c1e7a02");
     static final UUID TOUGHNESS_ID = UUID.fromString("5d1c7a52-5f0e-4a8e-9a43-6f2b0c1e7a03");
     static final Map<Level, String> MOONS = new WeakHashMap<>();
-    static final List<WeakReference<Shulker>> SHULKERS = new ArrayList<>();
+    static final Map<Level, EnderState> ENDER_STATES = new WeakHashMap<>();
+
+    static final class EnderState {
+        String moon = "";
+        long lastDayTime = -1;
+        boolean warned;
+        long cleanupAt = -1;
+    }
 
     public LunarEvents() {
         MinecraftForge.EVENT_BUS.register(this);
@@ -92,16 +104,47 @@ public final class LunarEvents {
         Level level = event.level;
         if (event.phase != TickEvent.Phase.END || level.m_5776_()) return;
         long time = level.m_46467_();
-        if (time % 20 == 0) MOONS.put(level, lookup(level));
-        if (time % 80 == 0 && !SHULKERS.isEmpty() && !Rules.ENDER.equals(moon(level))) {
-            SHULKERS.removeIf(ref -> {
-                Shulker shulker = ref.get();
-                if (shulker == null || shulker.m_213877_()) return true;
-                if (shulker.m_9236_() != level) return false;
-                shulker.m_146870_();
-                return true;
-            });
+        if (time % 20 != 0) return;
+        String moon = lookup(level);
+        MOONS.put(level, moon);
+        if (level instanceof ServerLevel server) trackEnderMoon(server, moon, time);
+    }
+
+    /** Warns a minute before the Ender Moon sets, then sends every mob it brought back to the void. */
+    static void trackEnderMoon(ServerLevel level, String moon, long time) {
+        EnderState state = ENDER_STATES.computeIfAbsent(level, key -> new EnderState());
+        long dayTime = level.m_46468_();
+        boolean ender = Rules.ENDER.equals(moon);
+        if (ender) {
+            long rate = state.lastDayTime < 0 ? 0 : dayTime - state.lastDayTime;
+            if (!state.warned && rate > 0 && rate < 1000 && Rules.warnsEnderSet(dayTime, rate)) {
+                warn(level);
+                state.warned = true;
+            }
+        } else if (Rules.ENDER.equals(state.moon)) {
+            // A moon cut short (/time set, /ec commands) still gets its full minute of warning.
+            if (!state.warned) warn(level);
+            state.cleanupAt = state.warned ? time : time + Rules.ENDER_WARNING_SECONDS * 20L;
+            state.warned = false;
         }
+        state.moon = moon;
+        state.lastDayTime = dayTime;
+        if (state.cleanupAt >= 0 && time >= state.cleanupAt && !ender) {
+            state.cleanupAt = -1;
+            List<Entity> leaving = new ArrayList<>();
+            for (Entity entity : level.m_8583_()) if (isEnderMoonMob(entity)) leaving.add(entity);
+            leaving.forEach(Entity::m_146870_);
+        }
+    }
+
+    static void warn(ServerLevel level) {
+        Component message = Component.m_237113_("The Ender Moon is fading... its creatures return to the void in "
+            + Rules.ENDER_WARNING_SECONDS + " seconds.").m_130940_(ChatFormatting.DARK_PURPLE);
+        for (ServerPlayer player : level.m_6907_()) player.m_213846_(message);
+    }
+
+    static boolean isEnderMoonMob(Entity entity) {
+        return entity.m_19880_().contains(ENDER_TAG) || entity.m_19880_().contains(SHULKER_TAG);
     }
 
     @SubscribeEvent
@@ -120,13 +163,8 @@ public final class LunarEvents {
         } else if (Rules.makesBaby(moon, mob instanceof Enemy || mob instanceof AgeableMob, spawnType,
                 mob.m_217043_().m_188500_())) {
             mob.m_6863_(true);
-        } else if (mob instanceof Shulker shulker && Rules.ENDER.equals(moon) && spawnType.equals("NATURAL")) {
-            if (Rules.blocksEnderShulker(moon, spawnType, level.m_46803_(mob.m_20183_()))) {
-                event.setSpawnCancelled(true);
-            } else {
-                shulker.m_20049_(SHULKER_TAG);
-                SHULKERS.add(new WeakReference<>(shulker));
-            }
+        } else if (mob instanceof Shulker && Rules.blocksEnderShulker(moon, spawnType, level.m_46803_(mob.m_20183_()))) {
+            event.setSpawnCancelled(true);
         }
     }
 
@@ -147,11 +185,15 @@ public final class LunarEvents {
     public void onJoin(EntityJoinLevelEvent event) {
         Level level = event.getLevel();
         if (level.m_5776_() || !(event.getEntity() instanceof Mob mob)) return;
-        // Shulkers do not despawn, so Ender Moon shulkers leave with the moon even after a chunk reload.
-        if (mob instanceof Shulker && mob.m_19880_().contains(SHULKER_TAG) && !Rules.ENDER.equals(moon(level))) {
+        // Ender Moon mobs in unloaded chunks (many never despawn) leave as soon as their chunk loads again.
+        boolean ender = Rules.ENDER.equals(moon(level));
+        if (!ender && isEnderMoonMob(mob)) {
             event.setCanceled(true);
             return;
         }
+        if (ender && !event.loadedFromDisk() && !mob.m_8077_() && Rules.tagsEnderMob(Rules.ENDER, typeId(mob),
+                mob.getSpawnType() == null ? null : mob.getSpawnType().name()))
+            mob.m_20049_(ENDER_TAG);
         if (!canBrawl(mob)) return;
         mob.f_21346_.m_25352_(0, new ChaosTargetGoal(mob));
         // Mobs with no attack of their own (most animals) get a simple melee so every mob can fight.
