@@ -1,35 +1,74 @@
 package serverfixes.forgescale;
 
 import com.mojang.logging.LogUtils;
-import java.util.Arrays;
+import java.util.concurrent.RejectedExecutionException;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.event.TickEvent;
+import net.minecraftforge.event.server.ServerStartedEvent;
+import net.minecraftforge.event.server.ServerStoppedEvent;
 import net.minecraftforge.eventbus.api.EventPriority;
 import net.minecraftforge.fml.common.Mod;
 
 @Mod("forgescale")
 public final class ForgeScale {
-    private final long[] ticks = new long[1200];
-    private int count;
-    private long start;
+    private Scheduler scheduler;
+    private TickWindow window;
 
     public ForgeScale() {
+        MinecraftForge.EVENT_BUS.addListener(this::started);
+        MinecraftForge.EVENT_BUS.addListener(this::stopped);
         MinecraftForge.EVENT_BUS.addListener(EventPriority.HIGHEST, this::begin);
         MinecraftForge.EVENT_BUS.addListener(EventPriority.LOWEST, this::end);
     }
 
+    private void started(ServerStartedEvent event) {
+        window = new TickWindow();
+        int threads = Math.max(1, Math.min(4, Runtime.getRuntime().availableProcessors() / 4));
+        if (Boolean.parseBoolean(System.getProperty("forgescale.scheduler", "true"))) {
+            scheduler = new Scheduler(threads, 64);
+        }
+        LogUtils.getLogger().info("ForgeScale scheduler workers={}", scheduler == null ? 0 : threads);
+    }
+
+    private void stopped(ServerStoppedEvent event) {
+        if (scheduler != null) scheduler.close();
+        scheduler = null;
+        window = null;
+    }
+
     private void begin(TickEvent.ServerTickEvent event) {
-        if (event.phase == TickEvent.Phase.START) start = System.nanoTime();
+        if (event.phase != TickEvent.Phase.START || window == null) return;
+        long now = System.nanoTime();
+        if (scheduler != null) scheduler.drain(8);
+        var players = event.getServer().m_6846_().m_11314_();
+        int gliding = 0;
+        for (var player : players) if (player.m_21255_()) gliding++;
+        var snapshot = window.begin(now, new TickWindow.WorldSnapshot(players.size(), gliding));
+        if (snapshot != null) summarize(snapshot);
     }
 
     private void end(TickEvent.ServerTickEvent event) {
-        if (event.phase != TickEvent.Phase.END) return;
-        ticks[count++] = System.nanoTime() - start;
-        if (count != ticks.length) return;
-        count = 0;
-        Arrays.sort(ticks);
-        LogUtils.getLogger().info("ForgeScale 1200 ticks (us): p50={} p95={} p99={} max={} over50ms={} parallelSave={}",
-            ticks[599] / 1000, ticks[1139] / 1000, ticks[1187] / 1000, ticks[1199] / 1000,
-            Arrays.stream(ticks).filter(t -> t > 50_000_000L).count(), Boolean.getBoolean("forgescale.parallelSave"));
+        if (event.phase == TickEvent.Phase.END && window != null) window.end(System.nanoTime());
+    }
+
+    private void summarize(TickWindow.Snapshot snapshot) {
+        if (scheduler != null) {
+            TickWindow current = window;
+            try {
+                scheduler.submit(Scheduler.Priority.BACKGROUND, snapshot, () -> current == window, ForgeScale::log);
+                return;
+            } catch (RejectedExecutionException full) {
+                LogUtils.getLogger().warn("ForgeScale scheduler full; summarizing ticks inline", full);
+            }
+        }
+        log(snapshot.compute());
+    }
+
+    private static void log(TickWindow.Report report) {
+        LogUtils.getLogger().info("ForgeScale 1200 ticks (us): p50={} p95={} p99={} max={} over50ms={} parallelSave={} "
+                + "loopMax={} gapMax={} loopPlayers={} loopGliding={}",
+            report.median() / 1000, report.p95() / 1000, report.p99() / 1000, report.max() / 1000,
+            report.overBudget(), Boolean.getBoolean("forgescale.parallelSave"), report.maxLoop() / 1000,
+            report.maxGap() / 1000, report.slowestLoop().players(), report.slowestLoop().gliding());
     }
 }

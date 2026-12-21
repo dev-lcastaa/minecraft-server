@@ -1,0 +1,161 @@
+package serverfixes.forgescale;
+
+import java.lang.management.ManagementFactory;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.RejectedExecutionException;
+import java.util.concurrent.TimeUnit;
+import java.util.function.BooleanSupplier;
+import static serverfixes.forgescale.Scheduler.Priority.*;
+
+public class ForgeScaleSchedulerTest {
+    public static void main(String[] args) throws Exception {
+        priorityAndCapacity();
+        ownershipAndShutdown();
+        loopTiming();
+        if (args.length > 0) benchmark();
+    }
+
+    private static void await(BooleanSupplier ready) throws InterruptedException {
+        long deadline = System.nanoTime() + TimeUnit.SECONDS.toNanos(5);
+        while (!ready.getAsBoolean()) {
+            if (System.nanoTime() >= deadline) throw new AssertionError("Timed out");
+            Thread.sleep(1);
+        }
+    }
+
+    private static void priorityAndCapacity() throws Exception {
+        var entered = new CountDownLatch(1);
+        var release = new CountDownLatch(1);
+        var order = new ArrayList<Integer>();
+        var applied = new ArrayList<Integer>();
+        try (var pool = new Scheduler(1, 5)) {
+            pool.submit(NORMAL, () -> {
+                entered.countDown();
+                release.await();
+                return 0;
+            }, () -> false, applied::add);
+            await(() -> entered.getCount() == 0);
+            var cancelled = pool.submit(URGENT, () -> -1, () -> true, applied::add);
+            cancelled.cancel();
+            for (int i : List.of(1, 2, 3, 4)) {
+                pool.submit(i == 2 || i == 3 ? URGENT : BACKGROUND, () -> {
+                    order.add(i);
+                    return i;
+                }, () -> true, applied::add);
+            }
+            try {
+                pool.submit(NORMAL, () -> 5, () -> true, applied::add);
+                throw new AssertionError("Queue admitted too many jobs");
+            } catch (RejectedExecutionException expected) {}
+            release.countDown();
+            await(() -> {
+                int before = applied.size();
+                pool.drain(1);
+                if (applied.size() - before > 1) throw new AssertionError("Drain exceeded budget");
+                return applied.size() == 4;
+            });
+            if (!order.equals(List.of(2, 3, 1, 4)) || !order.equals(applied))
+                throw new AssertionError("Unexpected execution or delivery: " + order + " / " + applied);
+        }
+    }
+
+    private static void ownershipAndShutdown() throws Exception {
+        var owner = Thread.currentThread();
+        var started = new CountDownLatch(2);
+        var stopped = new CountDownLatch(2);
+        var results = new ArrayList<Thread>();
+        var pool = new Scheduler(2, 2);
+        try (pool) {
+            for (int i = 0; i < 2; i++) {
+                pool.submit(NORMAL, () -> {
+                    try {
+                        pool.drain(1);
+                        throw new AssertionError("Worker received server access");
+                    } catch (IllegalStateException expected) {}
+                    started.countDown();
+                    if (!started.await(3, TimeUnit.SECONDS)) throw new AssertionError("No concurrent worker");
+                    return Thread.currentThread();
+                }, () -> Thread.currentThread() == owner, worker -> {
+                    if (Thread.currentThread() != owner) throw new AssertionError("Wrong delivery thread");
+                    results.add(worker);
+                });
+            }
+            await(() -> {
+                pool.drain(2);
+                return results.size() == 2;
+            });
+            if (results.contains(owner) || results.get(0) == results.get(1)) throw new AssertionError(results);
+            var running = new CountDownLatch(2);
+            for (int i = 0; i < 2; i++) {
+                pool.submit(NORMAL, () -> {
+                    running.countDown();
+                    try {
+                        Thread.sleep(30000);
+                        return 1;
+                    } finally {
+                        stopped.countDown();
+                    }
+                }, () -> true, value -> { throw new AssertionError("Applied during shutdown"); });
+            }
+            await(() -> running.getCount() == 0);
+        }
+        if (stopped.getCount() != 0) throw new AssertionError("Workers survived shutdown");
+        try {
+            pool.submit(URGENT, () -> 1, () -> true, ignored -> {});
+            throw new AssertionError("Accepted work after close");
+        } catch (RejectedExecutionException expected) {}
+    }
+
+    private static void loopTiming() {
+        var window = new TickWindow();
+        var flying = new TickWindow.WorldSnapshot(1, 1);
+        var idle = new TickWindow.WorldSnapshot(0, 0);
+        long now = 0;
+        for (int i = 0; i < 1200; i++) {
+            if (window.begin(now, i == 1199 ? flying : idle) != null) throw new AssertionError("Early report");
+            now += i == 1199 ? 51_000_000 : 50_000_000;
+            window.end(now);
+        }
+        now += 21_340_000_000L;
+        var snapshot = window.begin(now, idle);
+        TickWindow.Snapshot next = null;
+        for (int i = 0; i < 1200; i++) {
+            window.end(now + 1);
+            now += 3;
+            next = window.begin(now, idle);
+        }
+        if (next.compute().maxLoop() != 3) throw new AssertionError("Gap carried into next window");
+        var result = snapshot.compute();
+        if (result.maxLoop() != 21_391_000_000L || result.maxGap() != 21_340_000_000L
+                || result.overBudget() != 1 || result.max() != 51_000_000 || result.slowestLoop() != flying)
+            throw new AssertionError(result);
+    }
+
+    private static void benchmark() throws Exception {
+        var cpu = ManagementFactory.getThreadMXBean();
+        var ready = new CountDownLatch(2);
+        var times = new ArrayList<Long>();
+        try (var pool = new Scheduler(2, 2)) {
+            long start = System.nanoTime();
+            for (int i = 0; i < 2; i++) {
+                pool.submit(NORMAL, () -> {
+                    ready.countDown();
+                    ready.await();
+                    long begin = cpu.getCurrentThreadCpuTime();
+                    long end = System.nanoTime() + 500_000_000L;
+                    while (System.nanoTime() < end) Thread.onSpinWait();
+                    return cpu.getCurrentThreadCpuTime() - begin;
+                }, () -> true, times::add);
+            }
+            await(() -> {
+                pool.drain(2);
+                return times.size() == 2;
+            });
+            long elapsed = System.nanoTime() - start;
+            System.out.printf("Two workers: %.1f ms CPU in %.1f ms wall time%n",
+                (times.get(0) + times.get(1)) / 1e6, elapsed / 1e6);
+        }
+    }
+}

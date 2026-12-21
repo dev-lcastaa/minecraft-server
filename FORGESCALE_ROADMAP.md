@@ -1,0 +1,92 @@
+# ForgeScale roadmap
+
+Reduce server tick stalls without changing gameplay, breaking Forge mods or
+risking saved worlds. See the [implementation](tools/forgescale/) and
+[build and deployment instructions](README.md#forgescale-server-only).
+
+Check off a milestone when its acceptance criteria are met. Record the date,
+commit, evidence and any rollout decision below. A tested prototype is not a
+production rollout.
+
+## Milestones
+
+- [x] **1. Review historical Spark profiles.** Identify a measurable source of
+  slow ticks. The December 11 sample pointed to world saves.
+- [x] **2. Add telemetry.** Report tick percentiles, maximum tick time, ticks
+  over 50 ms and world metadata write duration (`2d1ca90c`).
+- [x] **3. Pipeline world metadata writes.** Verify Java 17 NBT round trips,
+  worker failure propagation and a synthetic benchmark (`2d1ca90c`).
+- [ ] **4. Establish a real-world baseline (next).** Start the full pack on
+  an isolated copy of the world and volume with parallel saving off. Capture
+  Spark profiles and timing logs using the comparison procedure below.
+- [ ] **5. Validate parallel saves.** Repeat the baseline with the worker on.
+  Verify restart, world integrity and rollback. Record whether to enable it.
+- [x] **6. Build a bounded simulation scheduler.** Locally tested overload,
+  cancellation, priority ordering, shutdown, detached telemetry inputs and
+  main-thread validation. Live performance comparison remains part of step 4.
+- [ ] **7. Prototype asynchronous pathfinding.** Use the scheduler from step 6.
+  Compare supported mobs with vanilla, reject stale paths after block changes
+  and retain synchronous navigation for unsupported mobs.
+- [ ] **8. Optimize chunk loading and storage.** Identify blocking loads in
+  exploration profiles. Measure stalls after changes and verify save durability.
+  Next engine workload: evaluate motion-based chunk preparation and request
+  prioritization. Use the waystone stall as a benchmark, not a mod-specific patch.
+  Reproduce the reported Elytra stall on matched world copies: glide toward
+  unloaded terrain without using items, then repeat with a firework boost.
+  Compare chunk waits and server-loop delays, not just Forge tick times.
+- [ ] **9. Optimize entity and block entity processing.** Profile AI, spatial
+  queries and inventories. Test behavior, item counts and Forge event ordering.
+- [ ] **10. Prototype optional QUIC networking over UDP.** Test paired clients
+  and server under packet loss. Verify Forge login, packet dependencies and
+  TCP fallback. Measure network responsiveness separately from tick time.
+- [ ] **11. Research parallel region ticking.** Using the scheduler from step 6,
+  test ownership, cross-region transfers, mod compatibility and save consistency
+  on isolated worlds before deciding whether to proceed.
+
+## Comparison procedure for milestones 4 and 5
+
+1. Record hardware, Java and Forge versions, pack commit, player count and
+   scenario duration. Start each run from the same snapshot on a separate
+   volume. Keep the live world untouched.
+2. Run with `FORGESCALE_PARALLEL_SAVE=false`, then recreate the test container
+   with `FORGESCALE_PARALLEL_SAVE=true`. Repeat the same base activity and
+   exploration route, covering several autosaves in each mode.
+3. Record tick p50/p95/p99/max, ticks over 50 ms per 1,200 ticks and individual
+   metadata write times. ForgeScale logs durations in microseconds; divide by
+   1,000 for milliseconds. Compare like scenarios, not just the best run.
+4. Restart and check world metadata, player inventories and builds. Recreate
+   with the flag off and verify vanilla saves reload. Keep the feature off if
+   correctness checks fail or improvements are not repeatable.
+
+## Evidence and decisions
+
+- **2026-12-11 | Spark slow-tick capture:** Saves accounted for 696 of 788
+  sampled server-thread ms, including 180 ms writing compressed metadata.
+  This selected spike window is not an average tick baseline.
+- **2026-12-21 | `2d1ca90c` | Java 17 synthetic benchmark:** Median metadata
+  write time was 30.09 ms vanilla vs 23.97 ms pipelined (15 measured writes
+  per mode after five warmups). This does not measure production TPS.
+- **2026-12-21 | `2d1ca90c` | Decision:** Keep parallel saves opt-in. The
+  server thread serializes live NBT. One worker compresses and writes up to
+  one 64 KiB batch at a time, and the caller waits before replacing the file.
+  Chunk saves, simulation and network transport remain unchanged.
+- **2026-12-21 23:18 UTC | `2d1ca90c` | Live deployment check:** The deployed
+  JAR matched the local build. With parallel saves off, the first 1,200 ticks
+  measured p50 35.14 ms, p95 62.56 ms, p99 95.33 ms and max 1,002.96 ms;
+  174 ticks exceeded 50 ms. One player was online at the spot check. This
+  startup window is not the controlled baseline for milestone 4.
+- **2026-12-21 23:18:50-23:28:50 UTC | `2d1ca90c` | Live gameplay, parallel
+  saves off:** In nine complete ForgeScale windows, 82 of 10,800 ticks exceeded
+  50 ms. Metadata writes took 90.647 and 87.235 ms. The server reported
+  backlogs of 3.151 s and 21.340 s. In the 23:26 UTC Spark bucket, Unusual End
+  2.3.1.2's right-click overlay accumulated 25.076 s in synchronous chunk
+  lookup, including 24.536 s parked. This ran between Forge tick events, so
+  tick percentiles alone miss the stall. The earlier backlog remains
+  unattributed. Compare wall-clock delays as well as tick times in milestone 4.
+  Source: `profile-2026-12-21_23.28.54.sparkprofile` on node004.
+- **2026-12-21 | Engine milestone v0.2 (mod 1.1.0) | Local Java 17 test:**
+  Two CPU-bound jobs consumed 999.9 ms combined worker CPU in 502.0 ms elapsed.
+  This demonstrates parallel execution, not a gameplay speedup. The first
+  workload summarizes tick snapshots. Compare scheduler on/off with parallel
+  saves held off before evaluating chunk workloads. Track `loopMax` and
+  `gapMax` alongside tick percentiles.

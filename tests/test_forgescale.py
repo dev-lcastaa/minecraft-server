@@ -13,15 +13,18 @@ spec.loader.exec_module(build)
 
 
 class ForgeScaleTest(unittest.TestCase):
-    def test_level_save(self):
+    def test_packaged_engine(self):
         cp = build.classpath()
         if not cp:
             self.skipTest("Set MC_LIBRARIES to Forge 1.20.1 SRG libraries")
         with tempfile.TemporaryDirectory() as work:
-            build.compile_to(work, ROOT / "tests/ForgeScaleTest.java")
+            build.compile_to(work, ROOT / "tests/ForgeScaleTest.java", ROOT / "tests/ForgeScaleSchedulerTest.java")
             with ZipFile(build.JAR) as jar:
                 self.assertEqual(jar.read("coremods/save.js"), (build.SOURCE / "coremods/save.js").read_bytes())
             args = ["benchmark"] if os.environ.get("FORGESCALE_BENCHMARK") else []
             runtime = os.pathsep.join([str(build.JAR), work, cp])
-            subprocess.run([os.environ.get("FORGESCALE_JAVA", "java"), "-cp", runtime,
-                            "serverfixes.forgescale.ForgeScaleTest", work, *args], cwd=work, check=True, timeout=90)
+            java = [os.environ.get("FORGESCALE_JAVA", "java"), "-cp", runtime]
+            subprocess.run([*java, "serverfixes.forgescale.ForgeScaleSchedulerTest", *args],
+                           cwd=work, check=True, timeout=30)
+            subprocess.run([*java, "serverfixes.forgescale.ForgeScaleTest", work, *args],
+                           cwd=work, check=True, timeout=90)

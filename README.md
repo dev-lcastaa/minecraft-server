@@ -421,12 +421,28 @@ distinct supply bounties and rewards. These source changes take effect after the
 next deploy/restart, not on the currently running server; profile the first
 refresh afterward to measure the improvement.
 
-**ForgeScale (server only).** The December 11 slow-tick Spark capture attributed
+#### ForgeScale (server only)
+
+See the [ForgeScale roadmap](FORGESCALE_ROADMAP.md) for milestones, benchmark
+results and rollout decisions.
+
+The December 11 slow-tick Spark capture attributed
 696 of 788 sampled server-thread milliseconds to saves, including 180 ms in
 compressed world metadata writing. This is a selected spike window, not average
 tick cost. ForgeScale logs the `level.dat` temporary write duration and reports
 Forge tick p50/p95/p99/max in microseconds plus ticks over 50 ms every 1,200
 ticks. The write timing excludes world data construction and file rotation.
+
+ForgeScale 1.1.0 also reports `loopMax` (start to next start) and `gapMax`
+(end to next start), both in microseconds and including normal tick pacing.
+`loopPlayers` and `loopGliding` describe the start of the longest loop.
+Gaps of at least 250 ms produce a separate warning when the next tick starts.
+
+`FORGESCALE_SCHEDULER` defaults to `true`. The server admits up to 64 jobs,
+including undelivered results, with one worker per four JVM-visible processors
+(minimum one, maximum four). Only detached telemetry summaries use this pool
+so far. Set `FORGESCALE_SCHEDULER=false` and recreate the container to calculate
+summaries inline instead. The save worker is independent of this switch.
 
 The default uses vanilla saving. On a separate copy of the world and volume,
 set `FORGESCALE_PARALLEL_SAVE=true` in the Compose environment and recreate the
@@ -439,7 +455,8 @@ world data before rollout. Unset the variable and recreate to revert.
 
 Rebuild with `python3 tools/forgescale/build.py` using the same `MC_LIBRARIES`
 as the compatibility mods. Run `FORGESCALE_BENCHMARK=1 python3 -m unittest
-tests.test_forgescale` for a synthetic NBT comparison and round-trip checks.
+tests.test_forgescale` for worker CPU vs wall time, a synthetic NBT comparison
+and round-trip checks.
 `FORGESCALE_JAVA` optionally selects the Java 17 runtime for the test.
 
 The November 3 hardware check of `node004` reported an Intel Core i7-4790
