@@ -496,10 +496,12 @@ which work completes and include unsuccessful attempts. Compare exploration
 with travel through existing terrain. Set `FORGESCALE_CHUNK_TRACE=false` and
 recreate the container to remove the task wrappers and future observers.
 
-**Test F: experimental terrain workers (ForgeScale 1.6.0).** Disabled by
-default. Use an isolated copy of the world with its own data volume and ports.
-The Compose volume has a fixed name: changing only the project name does not
-isolate it. Never mount the live data volume in the test server.
+**Test F: experimental terrain workers (ForgeScale 1.6.0).** This temporary
+deployment enables two workers and requires the existing external volume
+`minecraft-forge-test-f`. The original `minecraft-forge-data` is not mounted.
+To restore it after testing, stop the test server, revert the temporary
+deployment commit and redeploy. Confirm the original volume is mounted and
+`ForgeScale terrain workers=0`. Do not delete either volume.
 
 Run the same route twice from fresh copies of one snapshot, first with
 `FORGESCALE_PARALLEL_CHUNKS=false`, then `true`. Keep chunk tracing on and

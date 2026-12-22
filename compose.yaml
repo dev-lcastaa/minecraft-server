@@ -14,7 +14,7 @@ services:
       USE_AIKAR_FLAGS: "TRUE"
       JVM_DD_OPTS: "chunky.maxWorkingCount=64"
       JVM_XX_OPTS: "-XX:+UseTransparentHugePages"
-      JAVA_TOOL_OPTIONS: "-Dforgescale.scheduler=${FORGESCALE_SCHEDULER:-true} -Dforgescale.chunkTrace=${FORGESCALE_CHUNK_TRACE:-true} -Dforgescale.parallelChunks=${FORGESCALE_PARALLEL_CHUNKS:-false} -Dforgescale.prefetch=${FORGESCALE_PREFETCH:-false} -Dforgescale.loadedQueries=${FORGESCALE_LOADED_QUERIES:-true} -Dforgescale.loadedPredicates=${FORGESCALE_LOADED_PREDICATES:-true} -Dforgescale.parallelSave=${FORGESCALE_PARALLEL_SAVE:-false} -Xlog:gc*,safepoint:file=/data/logs/gc.log:time,uptime,level,tags:filecount=5,filesize=20M"
+      JAVA_TOOL_OPTIONS: "-Dforgescale.scheduler=${FORGESCALE_SCHEDULER:-true} -Dforgescale.chunkTrace=${FORGESCALE_CHUNK_TRACE:-true} -Dforgescale.parallelChunks=${FORGESCALE_PARALLEL_CHUNKS:-true} -Dforgescale.prefetch=${FORGESCALE_PREFETCH:-false} -Dforgescale.loadedQueries=${FORGESCALE_LOADED_QUERIES:-true} -Dforgescale.loadedPredicates=${FORGESCALE_LOADED_PREDICATES:-true} -Dforgescale.parallelSave=${FORGESCALE_PARALLEL_SAVE:-false} -Xlog:gc*,safepoint:file=/data/logs/gc.log:time,uptime,level,tags:filecount=5,filesize=20M"
       ENABLE_RCON: "TRUE"
       RCON_PASSWORD: ${RCON_PASSWORD:?Set a strong RCON_PASSWORD outside source control}
       CFG_RCON_PASSWORD: ${RCON_PASSWORD:?Set a strong RCON_PASSWORD outside source control}
@@ -23,7 +23,7 @@ services:
       - "24454:24454/udp"
       - "${RCON_BIND_IP:-192.168.1.208}:25575:25575"
     volumes:
-      - minecraft-data:/data
+      - test-f-data:/data
     restart: unless-stopped
     mem_limit: 16g
     memswap_limit: 18g # Total RAM + swap: allows up to 2 GiB of swap.
@@ -36,5 +36,6 @@ services:
       retries: 10
 
 volumes:
-  minecraft-data:
-    name: minecraft-forge-data
+  test-f-data:
+    external: true
+    name: minecraft-forge-test-f
