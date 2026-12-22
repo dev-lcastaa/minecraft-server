@@ -30,6 +30,7 @@ public final class ForgeScale {
         window = new TickWindow();
         ChunkPipeline.start();
         NoiseGraph.start();
+        LogUtils.getLogger().info("ForgeScale terrain math={}", TerrainMath.ENABLED);
         HeightCache.start();
         ChunkWorkers.start();
         WorldgenDispatcher.start();

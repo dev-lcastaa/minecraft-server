@@ -13,6 +13,8 @@ import net.minecraft.world.level.levelgen.DensityFunction.Visitor;
 
 public final class NoiseGraph implements Visitor {
     private static volatile boolean enabled;
+    private static volatile boolean biomeEnabled;
+    private static final LongAdder biomeSamplers = new LongAdder();
     private static final LongAdder traversals = new LongAdder();
     private static final LongAdder mapped = new LongAdder();
     private static final LongAdder reused = new LongAdder();
@@ -26,16 +28,26 @@ public final class NoiseGraph implements Visitor {
 
     static void start() {
         enabled = Boolean.getBoolean("forgescale.noiseGraph");
+        biomeEnabled = enabled && Boolean.getBoolean("forgescale.biomeGraph");
         LogUtils.getLogger().info("ForgeScale noise graph={}", enabled);
+        LogUtils.getLogger().info("ForgeScale biome graph={}", biomeEnabled);
     }
 
     static void stop() {
+        biomeEnabled = false;
         enabled = false;
     }
 
     static void report() {
-        if (enabled) LogUtils.getLogger().info("ForgeScale noise graph: traversals={} mapped={} reused={} splineLists={}",
-            traversals.sumThenReset(), mapped.sumThenReset(), reused.sumThenReset(), splineLists.sumThenReset());
+        if (enabled) LogUtils.getLogger().info("ForgeScale noise graph: traversals={} mapped={} reused={} splineLists={} biomeSamplers={}",
+            traversals.sumThenReset(), mapped.sumThenReset(), reused.sumThenReset(), splineLists.sumThenReset(),
+            biomeSamplers.sumThenReset());
+    }
+
+    public static Visitor biome(Visitor original) {
+        if (!biomeEnabled) return original;
+        biomeSamplers.increment();
+        return wrap(original);
     }
 
     // The delegate binds interpolators and caches to one NoiseChunk. Never share a traversal.

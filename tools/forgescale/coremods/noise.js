@@ -20,6 +20,39 @@ function initializeCoreMod() {
     return {type: 'METHOD', class: 'net.minecraft.world.level.levelgen.' + owner, methodName: name, methodDesc: desc};
   }
 
+  function biome(method) {
+    var nodes = method.instructions.toArray();
+    var slot = method.maxLocals++;
+    var found = 0;
+    for (var i = 0; i < nodes.length; i++) {
+      var node = nodes[i];
+      if (node.getOpcode() !== O.INVOKEDYNAMIC || node.name !== 'm_214017_' ||
+          node.desc !== '(L' + level + 'NoiseChunk;)' + visitor) continue;
+      var next = nodes[i + 1];
+      if (next.getOpcode() !== O.INVOKEINTERFACE || next.owner !== level + 'DensityFunction' ||
+          next.name !== 'm_207456_' || next.desc !== '(' + visitor + ')' + density ||
+          nodes[i - 1].getOpcode() !== O.ALOAD || nodes[i - 1].var !== 0)
+        throw new Error('ForgeScale: unexpected climate mapping');
+      // All six climate roots use the same NoiseChunk binding within this sampler only.
+      if (found === 0) {
+        var code = new List();
+        code.add(new Call(O.INVOKESTATIC, graph, 'biome', '(' + visitor + ')' + visitor, false));
+        code.add(new Insn(O.DUP));
+        code.add(new Var(O.ASTORE, slot));
+        method.instructions.insert(node, code);
+      } else {
+        method.instructions.remove(nodes[i - 1]);
+        method.instructions.set(node, new Var(O.ALOAD, slot));
+      }
+      method.instructions.set(next, new Call(O.INVOKESTATIC, graph, 'map',
+        '(' + density + visitor + ')' + density, false));
+      found++;
+    }
+    if (found !== 6) throw new Error('ForgeScale: unexpected climate roots');
+    method.maxStack++;
+    return method;
+  }
+
   function edges(owner, count, name, result) {
     return {
       target: target(owner, name || 'm_207456_', '(' + visitor + ')' + (result || density)),
@@ -41,6 +74,11 @@ function initializeCoreMod() {
   }
 
   return {
+    forgescale_biome_graph: {
+      target: target('NoiseChunk', 'm_224359_', '(L' + level + 'NoiseRouter;Ljava/util/List;)' +
+        'Lnet/minecraft/world/level/biome/Climate$Sampler;'),
+      transformer: biome
+    },
     forgescale_noise_chunk: {
       target: target('NoiseChunk', '<init>', '(IL' + level + 'RandomState;IIL' + level + 'NoiseSettings;L' +
         level + 'DensityFunctions$BeardifierOrMarker;L' + level + 'NoiseGeneratorSettings;L' + level +

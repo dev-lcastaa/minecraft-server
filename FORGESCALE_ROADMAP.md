@@ -9,7 +9,7 @@ Check off a milestone when its acceptance criteria are met. Record the date,
 commit, evidence and any rollout decision below. A tested prototype is not a
 production rollout.
 
-## Current engine target: Test I noise setup and height evaluation
+## Current engine target: Test J biome setup and terrain math
 
 Replace the scheduling of real chunk work, not the callers that request it.
 Keep existing compatibility hooks independently switchable; do not count
@@ -67,6 +67,13 @@ stream construction during noise setup. Bound repeated base-height queries
 by generation state. Test both together, with separate switches for
 isolation. Do not share interpolators or mutable noise columns across queries.
 See the [comparison procedure](README.md#forgescale-server-only).
+
+**Test J (mod 2.0.0):** Extend graph reuse to biome climate inputs, reduce
+Perlin gradient lookup and spline search overhead, and specialize aquifer
+grid coordinates. Compare with Test I on fresh snapshot copies. Verify
+numerical and saved terrain equivalence before considering production.
+Keep entity ticks on the owner thread: Test I showed movement, collision,
+AI and Forge events inside entity ticks, not independent worker jobs.
 
 ## Milestones
 
@@ -249,3 +256,12 @@ See the [comparison procedure](README.md#forgescale-server-only).
   These are nested wall-time samples, not additive CPU times. The narrow
   structure height hooks reported no offloads. No controlled speedup yet.
   Source: `profile-2026-12-22_02.41.06.sparkprofile` on node004.
+- **2026-12-22 02:55:58-03:00:59 UTC | `f3dd993e` | Test I:** Three
+  complete windows recorded 4,366 FULL completions (22.42/s), 6,899
+  structure starts averaging 9.31 ms and 2.36 s maximum mailbox delay.
+  Terrain workers sampled 53.60 s in climate sampler setup and 73.48 s
+  in aquifer evaluation. The entity tick list sampled 93.42 s excluding
+  chunk retrieval. These were not identical route replays. A reported
+  visual seam disappeared after disabling persistent client previews;
+  this does not establish saved terrain equivalence.
+  Source: `profile-2026-12-22_03.01.01.sparkprofile` on node004.

@@ -496,15 +496,16 @@ which work completes and include unsuccessful attempts. Compare exploration
 with travel through existing terrain. Set `FORGESCALE_CHUNK_TRACE=false` and
 recreate the container to remove the task wrappers and future observers.
 
-**Tests F/G/H/I: experimental world.** This temporary deployment enables two
+**Tests F through J: experimental world.** This temporary deployment enables two
 workers each for terrain, structure heights and worldgen dispatch. It requires the existing external volume
 `minecraft-forge-test-f`. The original `minecraft-forge-data` is not mounted.
 To restore it after testing, stop the test server, restore the production
 volume mapping from `7e253d59`, set `FORGESCALE_PARALLEL_CHUNKS`,
 `FORGESCALE_PARALLEL_STRUCTURES`, `FORGESCALE_WORLDGEN_DISPATCHER`,
-`FORGESCALE_NOISE_GRAPH` and `FORGESCALE_HEIGHT_CACHE` to `false`, and
+`FORGESCALE_NOISE_GRAPH`, `FORGESCALE_HEIGHT_CACHE`, `FORGESCALE_BIOME_GRAPH`
+and `FORGESCALE_TERRAIN_MATH` to `false`, and
 redeploy. Confirm the original volume is mounted, the three experimental
-worker counts are zero and both Test I switches are off. Do not delete either volume.
+worker counts are zero and the Test I/J switches are off. Do not delete either volume.
 
 **Test F:** Run the same route twice from fresh copies of one snapshot, first with
 `FORGESCALE_PARALLEL_CHUNKS=false`, then `true`. Keep chunk tracing on and
@@ -591,6 +592,27 @@ before comparing mailbox queue tails, FULL throughput, loop p99 and
 all-thread Spark samples under noise construction. If results diverge,
 stop the experiment and isolate the switches on fresh copies. Disabling
 the switches does not regenerate already saved terrain.
+
+**Test J: biome setup and terrain math (ForgeScale 2.0.0).** This test
+keeps Test I enabled and adds two switches. Set both to `false` and
+recreate the container for the Test I baseline.
+
+- `FORGESCALE_BIOME_GRAPH` requires `FORGESCALE_NOISE_GRAPH`. It reuses
+  mapped density nodes across the six climate inputs of one biome sampler.
+  Check `ForgeScale biome graph=true` and `biomeSamplers` in the noise
+  graph report. No biome result is shared between chunks.
+- `FORGESCALE_TERRAIN_MATH` enables a flat Perlin gradient lookup, a direct
+  spline interval search and exact floor division for aquifer grid cells.
+  Check `ForgeScale terrain math=true`. This JVM-wide switch applies from
+  startup. It does not change fluid selection, RNG order or entity ticking.
+
+Keep the watchdog enabled. Use fresh copies of the same world snapshot
+and compare saved biomes, blocks, water/lava boundaries, structures and
+reloads, not just the client map or cached terrain previews. Repeat the
+same route with all-thread Spark and compare climate sampler setup,
+biome and noise latency, FULL completions per second and loop p99.
+Use `FORGESCALE_BENCHMARK=1` with the engine tests for the optional
+synthetic Perlin comparison; this is not a server throughput measurement.
 
 **Optional predictive prefetch:** set `FORGESCALE_PREFETCH=true` with the
 scheduler enabled. Verify `ForgeScale predictive chunk tickets enabled` at startup.

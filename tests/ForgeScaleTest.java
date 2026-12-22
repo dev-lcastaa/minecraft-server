@@ -9,6 +9,7 @@ import com.mojang.brigadier.context.StringRange;
 import java.io.File;
 import java.io.IOException;
 import java.io.OutputStream;
+import java.lang.invoke.MethodHandles;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Path;
 import java.util.Arrays;
@@ -39,8 +40,11 @@ import net.minecraft.world.level.LevelHeightAccessor;
 import net.minecraft.world.level.levelgen.DensityFunction;
 import net.minecraft.world.level.levelgen.DensityFunctions.Spline;
 import net.minecraft.world.level.levelgen.Heightmap;
+import net.minecraft.world.level.levelgen.LegacyRandomSource;
 import net.minecraft.world.level.levelgen.NoiseRouter;
 import net.minecraft.world.level.levelgen.RandomState;
+import net.minecraft.world.level.levelgen.synth.ImprovedNoise;
+import net.minecraft.world.level.levelgen.synth.SimplexNoise;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.ProtoChunk;
 import net.minecraft.world.level.chunk.ChunkAccess;
@@ -57,7 +61,7 @@ import org.objectweb.asm.tree.analysis.BasicVerifier;
 import org.openjdk.nashorn.api.scripting.NashornScriptEngineFactory;
 
 public class ForgeScaleTest {
-    private static void checkPipeline(ScriptEngine engine) throws Exception {
+    private static void checkPipeline(ScriptEngine engine, boolean benchmark) throws Exception {
         try (var script = ForgeScaleTest.class.getResourceAsStream("/coremods/chunk_pipeline.js")) {
             engine.eval(new String(script.readAllBytes(), StandardCharsets.UTF_8));
         }
@@ -73,10 +77,20 @@ public class ForgeScaleTest {
             engine.eval(new String(script.readAllBytes(), StandardCharsets.UTF_8));
         }
         var noise = checkHooks(engine, Map.of("noise_chunk", List.of("wrap", "wrap"),
+            "biome_graph", List.of("biome", "map", "map", "map", "map", "map", "map"),
             "router", java.util.Collections.nCopies(15, "map"), "spline_coordinate", List.of("map"),
-            "spline", List.of("coordinates"), "spline_children", List.of("children"),
+            "spline", List.of("coordinates"),
             "binary", List.of("map", "map"), "marker", List.of("map"), "clamp", List.of("map"),
             "holder", List.of("map"), "base_height", List.of("key", "lookup", "store")));
+        noise.putAll(checkHooks(engine, Map.of("spline_children", List.of("children"))));
+        try (var script = ForgeScaleTest.class.getResourceAsStream("/coremods/terrain_math.js")) {
+            engine.eval(new String(script.readAllBytes(), StandardCharsets.UTF_8));
+        }
+        var math = checkHooks(engine, Map.of("perlin", List.of("dot"), "interval", List.of("interval"),
+            "aquifer", List.of("cell", "cell", "cell"), "grid_x", List.of("cell"),
+            "grid_y", List.of("cell"), "grid_z", List.of("cell")));
+        System.setProperty("forgescale.terrainMath", "true");
+        checkTerrainMath(math.get(ImprovedNoise.class.getName()), benchmark);
         checkHeightCache();
         checkNoiseGraph(noise);
         if (StructureHeights.corners(null, 0, 1, 0, 1) != null
@@ -90,15 +104,19 @@ public class ForgeScaleTest {
         var transformed = new java.util.HashMap<String, ClassNode>();
         for (var entry : expected.entrySet()) {
             engine.eval("var pipeline = initializeCoreMod().forgescale_" + entry.getKey());
-            var owner = new ClassNode();
-            new ClassReader((String) engine.eval("pipeline.target.class")).accept(owner, 0);
+            String target = (String) engine.eval("pipeline.target.class");
+            var owner = transformed.get(target);
+            if (owner == null) {
+                owner = new ClassNode();
+                new ClassReader(target).accept(owner, 0);
+                transformed.put(target, owner);
+            }
             String name = (String) engine.eval("pipeline.target.methodName");
             String desc = (String) engine.eval("pipeline.target.methodDesc");
             var method = owner.methods.stream().filter(m -> m.name.equals(name) && m.desc.equals(desc))
                 .findFirst().orElseThrow();
             engine.put("method", method);
             engine.eval("pipeline.transformer(method)");
-            transformed.put(owner.name.replace('/', '.'), owner);
             new Analyzer<>(new BasicVerifier()).analyze(owner.name, method);
             var calls = Arrays.stream(method.instructions.toArray()).filter(MethodInsnNode.class::isInstance)
                 .map(MethodInsnNode.class::cast).filter(c -> c.owner.startsWith("serverfixes/forgescale/"))
@@ -106,7 +124,9 @@ public class ForgeScaleTest {
             if (!calls.equals(entry.getValue())) throw new AssertionError(name + calls);
             if (entry.getKey().equals("structure_corners") || entry.getKey().equals("jigsaw_heights")
                     || entry.getKey().equals("dependencies") || entry.getKey().equals("base_height")
-                    || entry.getKey().equals("noise_chunk") || entry.getKey().equals("router")) {
+                    || entry.getKey().equals("noise_chunk") || entry.getKey().equals("router")
+                    || entry.getKey().equals("biome_graph") || entry.getKey().equals("aquifer")
+                    || entry.getKey().equals("interval")) {
                 var writer = new ClassWriter(ClassWriter.COMPUTE_FRAMES);
                 owner.accept(writer);
                 byte[] bytes = writer.toByteArray();
@@ -118,6 +138,82 @@ public class ForgeScaleTest {
             }
         }
         return transformed;
+    }
+
+    private static void checkTerrainMath(ClassNode perlin, boolean benchmark) throws Exception {
+        for (int size : new int[]{12, 16}) {
+            for (int i = -4096; i <= 4096; i++)
+                if (TerrainMath.cell(i, size) != Math.floorDiv(i, size)) throw new AssertionError("Aquifer cell " + i);
+            for (int i : new int[]{Integer.MIN_VALUE, Integer.MAX_VALUE, -30000000, 30000000})
+                if (TerrainMath.cell(i, size) != Math.floorDiv(i, size)) throw new AssertionError("Aquifer limit " + i);
+        }
+        var original = CubicSpline.Multipoint.class.getDeclaredMethod("m_216148_", float[].class, float.class);
+        original.setAccessible(true);
+        float[] knots = {-2, -1, 0, 0.2f, 1, 3, 7};
+        for (float k : knots)
+            for (float v : new float[]{Math.nextDown(k), k, Math.nextUp(k), Float.NaN, -0f})
+                if (TerrainMath.interval(knots, v) != (int) original.invoke(null, knots, v))
+                    throw new AssertionError("Spline interval " + v);
+
+        var type = new ClassLoader(ForgeScaleTest.class.getClassLoader()) {
+            Class<?> define(ClassNode node) {
+                var writer = new ClassWriter(ClassWriter.COMPUTE_FRAMES);
+                node.accept(writer);
+                var bytes = writer.toByteArray();
+                return defineClass(null, bytes, 0, bytes.length);
+            }
+        };
+        var simplex = new ClassNode();
+        new ClassReader(SimplexNoise.class.getName()).accept(simplex, 0);
+        type.define(simplex);
+        var fast = type.define(perlin);
+        var constructor = fast.getConstructor(net.minecraft.util.RandomSource.class);
+        var sample = fast.getMethod("m_75327_", double.class, double.class, double.class, double.class, double.class);
+        var rng = new Random(407);
+        for (long seed : new long[]{0, -1, 8675309}) {
+            var baseline = new ImprovedNoise(new LegacyRandomSource(seed));
+            var optimized = constructor.newInstance(new LegacyRandomSource(seed));
+            for (int i = 0; i < 4096; i++) {
+                double x = rng.nextDouble() * 60000000 - 30000000;
+                double y = rng.nextDouble() * 384 - 64;
+                double z = rng.nextDouble() * 60000000 - 30000000;
+                double scale = i % 2 == 0 ? 0 : 0.125;
+                double expected = baseline.m_75327_(x, y, z, scale, 0.5);
+                double actual = (double) sample.invoke(optimized, x, y, z, scale, 0.5);
+                if (Double.doubleToRawLongBits(actual) != Double.doubleToRawLongBits(expected))
+                    throw new AssertionError("Changed Perlin sample " + i);
+            }
+        }
+        if (benchmark) {
+            var lookup = MethodHandles.publicLookup();
+            var methods = List.of(
+                lookup.unreflect(ImprovedNoise.class.getMethod("m_164308_", double.class, double.class, double.class))
+                    .bindTo(new ImprovedNoise(new LegacyRandomSource(42))),
+                lookup.unreflect(fast.getMethod("m_164308_", double.class, double.class, double.class))
+                    .bindTo(constructor.newInstance(new LegacyRandomSource(42))));
+            long[][] times = new long[2][11];
+            try {
+                for (int r = -6; r < 11; r++) {
+                    double expected = 0;
+                    for (int i = 0; i < 2; i++) {
+                        int mode = (r + i) & 1;
+                        var method = methods.get(mode);
+                        double sum = 0;
+                        long start = System.nanoTime();
+                        for (int j = 0; j < 500000; j++)
+                            sum += (double) method.invokeExact(j * 0.07, j * -0.023, j * 0.16);
+                        if (r >= 0) times[mode][r] = System.nanoTime() - start;
+                        if (i == 1 && sum != expected) throw new AssertionError("Perlin checksum");
+                        expected = sum;
+                    }
+                }
+            } catch (Throwable failure) {
+                throw new AssertionError(failure);
+            }
+            for (var row : times) Arrays.sort(row);
+            System.out.printf("500k Perlin median: vanilla %.2f ms, optimized %.2f ms%n",
+                times[0][5] / 1e6, times[1][5] / 1e6);
+        }
     }
 
     private static void checkHeightCache() throws Exception {
@@ -209,8 +305,16 @@ public class ForgeScaleTest {
             var original = router.m_224412_(visitor).f_209391_();
             int before = count.getAndSet(0);
             System.setProperty("forgescale.noiseGraph", "true");
+            System.setProperty("forgescale.biomeGraph", "true");
             NoiseGraph.start();
             try {
+                var climate = NoiseGraph.biome(visitor);
+                var root = NoiseGraph.map(s, climate);
+                for (int i = 1; i < 6; i++)
+                    if (NoiseGraph.map(s, climate) != root) throw new AssertionError("Repeated climate mapping");
+                if (NoiseGraph.map(s, NoiseGraph.biome(visitor)) == root)
+                    throw new AssertionError("Climate mapping crossed samplers");
+                count.set(0);
                 var traversal = NoiseGraph.wrap(visitor);
                 var mapped = router.m_224412_(traversal).f_209391_();
                 if (count.get() >= before || count.get() != 2 || NoiseGraph.map(s, traversal) != mapped
@@ -226,6 +330,7 @@ public class ForgeScaleTest {
             } finally {
                 NoiseGraph.stop();
                 System.clearProperty("forgescale.noiseGraph");
+                System.clearProperty("forgescale.biomeGraph");
             }
         }
     }
@@ -564,7 +669,7 @@ public class ForgeScaleTest {
         checkQuery(engine, "forgescale_waystone");
         checkMissingChunk();
         checkPredicates(engine);
-        checkPipeline(engine);
+        checkPipeline(engine, args.length > 1);
         checkTerrainHooks(engine);
 
         File file = Path.of(args[0], "level.dat").toFile();

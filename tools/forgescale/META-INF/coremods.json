@@ -4,6 +4,7 @@
   "forgescale_chunk_pipeline": "coremods/chunk_pipeline.js",
   "forgescale_chunk_workers": "coremods/chunk_workers.js",
   "forgescale_noise_graph": "coremods/noise.js",
+  "forgescale_terrain_math": "coremods/terrain_math.js",
   "forgescale_structure_heights": "coremods/structure_heights.js",
   "forgescale_loaded_queries": "coremods/loaded_queries.js",
   "forgescale_loaded_predicates": "coremods/loaded_predicates.js"

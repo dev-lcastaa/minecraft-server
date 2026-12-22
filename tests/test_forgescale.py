@@ -22,7 +22,8 @@ class ForgeScaleTest(unittest.TestCase):
             with ZipFile(build.JAR) as jar:
                 for path in ("META-INF/coremods.json", "coremods/save.js", "coremods/chunk_wait.js",
                              "coremods/loaded_queries.js", "coremods/loaded_predicates.js", "coremods/chunk_pipeline.js",
-                             "coremods/chunk_workers.js", "coremods/structure_heights.js", "coremods/noise.js"):
+                             "coremods/chunk_workers.js", "coremods/structure_heights.js", "coremods/noise.js",
+                             "coremods/terrain_math.js"):
                     self.assertEqual(jar.read(path), (build.SOURCE / path).read_bytes())
             args = ["benchmark"] if os.environ.get("FORGESCALE_BENCHMARK") else []
             lights, = (ROOT / "mods").glob("dynamiclights-*.jar")
