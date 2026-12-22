@@ -23,20 +23,51 @@ import serverfixes.forgescale.ChunkPlanner.*;
 final class ChunkPrefetch {
     static final boolean CORRIDOR = Boolean.getBoolean("forgescale.collisionReadiness");
     static final boolean ASYNC = Boolean.getBoolean("forgescale.asyncReadiness");
+    static final boolean ADAPTIVE = ASYNC && CORRIDOR && Boolean.getBoolean("forgescale.adaptiveFlight");
+    static final boolean ELASTIC = ASYNC && CORRIDOR && Boolean.getBoolean("forgescale.elasticTickets");
     static final int LIFETIME = 80;
     private static final TicketType<Long> TYPE = TicketType.m_9465_("forgescale_prefetch", Long::compare, LIFETIME);
     private final Map<UUID, Position> previous = new HashMap<>();
     private final Tickets tickets = new Tickets();
     private List<Target> ready = List.of();
     private List<Target> corridor = List.of();
+    private List<Target> ahead = List.of();
     private long expires, plannedAt;
     private Scheduler.Ticket planning;
     private long tick;
     private int requested, throttled, immediate, admissions;
+    private int extended, peakCapacity = 6;
 
     record Request(BooleanSupplier loaded, Runnable release, Supplier<CompletableFuture<Boolean>> start) {}
 
+    static final class FlightBudget {
+        private double latency = 8;
+        private int demand;
+        int capacity = 6;
+
+        void sample(int ticks) {
+            latency += (ticks - latency) / 8;
+        }
+
+        int horizon() {
+            return Math.min(36, Math.max(8, (int) Math.ceil(latency) + ChunkPlanner.INTERVAL));
+        }
+
+        void adjust(int active, boolean gliding, boolean spare) {
+            if (!gliding || !spare || latency < 10 || active < capacity - 1) {
+                demand = 0;
+                capacity = Math.max(6, capacity - 1);
+            } else if (active >= capacity && latency >= 14) {
+                if (++demand == 3) {
+                    capacity = Math.min(12, capacity + 1);
+                    demand = 0;
+                }
+            } else demand = 0;
+        }
+    }
+
     static final class Tickets {
+        final FlightBudget budget = new FlightBudget();
         private record Lease(long expires, Request request) {}
         private final Map<Key, Lease> active = new java.util.LinkedHashMap<>();
         private final HashSet<Key> completed = new HashSet<>();
@@ -94,7 +125,7 @@ final class ChunkPrefetch {
         int admit(List<Target> targets, long tick, int limit, Function<Target, Request> acquire) {
             int added = 0;
             for (Target target : targets) {
-                if (added >= limit || active.size() >= 6) break;
+                if (added >= limit || active.size() >= budget.capacity) break;
                 if (active.containsKey(target.key())) continue;
                 Request request = acquire.apply(target);
                 if (request == null) continue;
@@ -110,6 +141,15 @@ final class ChunkPrefetch {
             else misses++;
         }
 
+        void publish(long tick) {
+            if (!ChunkPriority.ENABLED) return;
+            var ages = new HashMap<Key, Integer>();
+            active.forEach((key, lease) -> {
+                if (!completed.contains(key)) ages.put(key, (int) (tick + LIFETIME - lease.expires));
+            });
+            ChunkPriority.predict(ages);
+        }
+
         void expire(long tick) {
             active.entrySet().removeIf(entry -> {
                 Key key = entry.getKey();
@@ -117,7 +157,9 @@ final class ChunkPrefetch {
                 if (tick != Long.MAX_VALUE && !completed.contains(key) && lease.request().loaded().getAsBoolean()) {
                     completed.add(key);
                     loaded++;
-                    readyTicks += (int) (tick - (lease.expires() - LIFETIME));
+                    int elapsed = (int) (tick - (lease.expires() - LIFETIME));
+                    readyTicks += elapsed;
+                    budget.sample(elapsed);
                 }
                 if (tick < lease.expires()) return false;
                 if (!completed.remove(key)) expired++;
@@ -135,19 +177,25 @@ final class ChunkPrefetch {
 
     void beginTick(MinecraftServer server) {
         if (!ASYNC) return;
-        if (tick % ChunkPlanner.INTERVAL == 0) admissions = 2;
+        if (tick % ChunkPlanner.INTERVAL == 0) admissions = tickets.budget.capacity > 6 ? 3 : 2;
         tickets.pump();
         if (!CORRIDOR) return;
         var imminent = new ArrayList<Target>();
         for (var player : server.m_6846_().m_11314_()) {
             if (!player.m_21255_()) continue;
             var v = player.m_20184_();
-            imminent.addAll(ChunkPlanner.imminent(position(player), v.f_82479_, v.f_82481_));
+            imminent.addAll(ADAPTIVE
+                ? ChunkPlanner.imminent(position(player), v.f_82479_, v.f_82481_, tickets.budget.horizon(),
+                    server.m_6846_().m_11312_())
+                : ChunkPlanner.imminent(position(player), v.f_82479_, v.f_82481_));
         }
         imminent.sort(java.util.Comparator.comparingDouble(Target::arrival));
+        if (ADAPTIVE) ahead = imminent;
         if (ChunkPriority.FLIGHT) prioritize(server, imminent, tick);
-        int added = tickets.admit(imminent, tick, admissions, target -> request(server, target));
+        int added = tickets.admit(imminent, tick, admissions, target ->
+            target.arrival() <= 8 ? request(server, target) : null);
         immediate += added;
+        if (added > 0) tickets.publish(tick);
         requested += added;
         admissions -= added;
     }
@@ -162,7 +210,7 @@ final class ChunkPrefetch {
     private static void addMissing(MinecraftServer server, Map<Key, Integer> urgent, List<Target> targets, int age) {
         for (Target target : targets) {
             int eta = (int) Math.ceil(target.arrival()) - age;
-            if (urgent.size() == 8 || eta > 30) break;
+            if (urgent.size() == (ELASTIC ? 12 : 8) || eta > (ADAPTIVE ? 36 : 30)) break;
             if (missing(server, target) != null) urgent.merge(target.key(), eta, Math::min);
         }
     }
@@ -170,6 +218,15 @@ final class ChunkPrefetch {
     void endTick(MinecraftServer server, Scheduler scheduler, boolean spareTime) {
         tick++;
         tickets.expire(tick);
+        if (spareTime && !ahead.isEmpty() && admissions > 0) {
+            int added = tickets.admit(ahead, tick, admissions, target -> request(server, target));
+            extended += added;
+            requested += added;
+            admissions -= added;
+        }
+        if (ELASTIC && tick % ChunkPlanner.INTERVAL == 0)
+            tickets.budget.adjust(tickets.active.size(), server.m_6846_().m_11314_().stream()
+                .anyMatch(ServerPlayer::m_21255_), spareTime);
         if (ChunkPriority.FLIGHT && CORRIDOR && !ASYNC) prioritize(server, List.of(), tick);
         if (!ready.isEmpty()) {
             if (ASYNC) {
@@ -187,11 +244,8 @@ final class ChunkPrefetch {
                 if (!ASYNC || tick - plannedAt >= ChunkPlanner.INTERVAL) ready = List.of();
             }
         }
-        if (ChunkPriority.ENABLED) {
-            var pending = new HashSet<>(tickets.active.keySet());
-            pending.removeAll(tickets.completed);
-            ChunkPriority.predict(pending);
-        }
+        tickets.publish(tick);
+        peakCapacity = Math.max(peakCapacity, tickets.budget.capacity);
         if (tick % ChunkPlanner.INTERVAL != 0) return;
         if (planning != null) {
             planning.cancel();
@@ -212,9 +266,12 @@ final class ChunkPrefetch {
         if (tick % 1200 == 0) {
             LogUtils.getLogger().info("ForgeScale prefetch 1200 ticks: requested={} active={} throttled={} "
                     + "ready={} readyTicksTotal={} expiredUnready={} rayHits={} rayMisses={} "
-                    + "futureRequests={} unavailable={} recycled={} immediate={} failed={}",
+                    + "futureRequests={} unavailable={} recycled={} immediate={} failed={} horizon={} capacity={} peakCapacity={} ahead={}",
                 requested, tickets.active.size(), throttled, tickets.loaded, tickets.readyTicks,
-                tickets.expired, tickets.hits, tickets.misses, tickets.started, tickets.unavailable, tickets.recycled, immediate, tickets.failed);
+                tickets.expired, tickets.hits, tickets.misses, tickets.started, tickets.unavailable, tickets.recycled, immediate, tickets.failed,
+                ADAPTIVE ? tickets.budget.horizon() : 8, tickets.budget.capacity, peakCapacity, extended);
+            peakCapacity = tickets.budget.capacity;
+            extended = 0;
             immediate = tickets.failed = 0;
             tickets.started = tickets.unavailable = tickets.recycled = 0;
             requested = throttled = 0;

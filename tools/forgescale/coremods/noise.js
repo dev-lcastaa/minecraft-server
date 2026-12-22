@@ -84,7 +84,11 @@ function initializeCoreMod() {
         code.add(new Jump(O.IFEQ, original));
         code.add(new Var(O.ALOAD, 0));
         code.add(new Field(O.GETFIELD, level + 'NoiseChunk', 'f_209171_', 'I'));
-        code.add(new Call(O.INVOKESTATIC, heights, 'beginSlice', '(I)V', false));
+        code.add(new Var(O.ALOAD, 0));
+        code.add(new Field(O.GETFIELD, level + 'NoiseChunk', 'f_188720_', 'I'));
+        code.add(new Var(O.ALOAD, 0));
+        code.add(new Field(O.GETFIELD, level + 'NoiseChunk', 'f_188719_', 'I'));
+        code.add(new Call(O.INVOKESTATIC, heights, 'beginSlice', '(III)V', false));
         code.add(original);
         method.instructions.insert(code);
         return method;

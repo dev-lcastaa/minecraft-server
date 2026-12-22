@@ -9,7 +9,7 @@ Check off a milestone when its acceptance criteria are met. Record the date,
 commit, evidence and any rollout decision below. A tested prototype is not a
 production rollout.
 
-## Current engine target: Test O early FULL requests and arrival deadlines
+## Current engine target: Test P adaptive flight and generation capacity
 
 Replace the scheduling of real chunk work, not the callers that request it.
 Keep existing compatibility hooks independently switchable; do not count
@@ -120,6 +120,15 @@ waits; an overdue required read still has to wait for real terrain. Test
 exact vertical blended-noise lookahead and coordinate wrapping against saved
 terrain. Use validated regional candidates for shadow navigation scheduling,
 not gameplay decisions. Keep worker ceilings unchanged.
+
+**Test P (mod 2.6.0):** All 17 slow collision waits in Test O had pending
+ticket hints (8.922 s total, 971 ms worst). Adapt flight lead and ticket
+capacity to observed readiness, reserve work-conserving queue turns and
+split upper structure density samples across existing workers. Compare
+ticket ages, sustained generation throughput, tail waits and terrain
+equivalence on identical snapshot copies before expanding ownership.
+Mandatory reads still wait; structure callbacks and world mutations stay
+on their original execution paths.
 
 ## Milestones
 

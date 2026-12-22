@@ -44,6 +44,10 @@ services:
         -Dforgescale.structureDensity=${FORGESCALE_STRUCTURE_DENSITY:-true}
         -Dforgescale.fastWrap=${FORGESCALE_FAST_WRAP:-true}
         -Dforgescale.regionIndex=${FORGESCALE_REGION_INDEX:-true}
+        -Dforgescale.adaptiveFlight=${FORGESCALE_ADAPTIVE_FLIGHT:-true}
+        -Dforgescale.elasticTickets=${FORGESCALE_ELASTIC_TICKETS:-true}
+        -Dforgescale.collisionTurns=${FORGESCALE_COLLISION_TURNS:-true}
+        -Dforgescale.splitDensity=${FORGESCALE_SPLIT_DENSITY:-true}
         -Dforgescale.loadedQueries=${FORGESCALE_LOADED_QUERIES:-true}
         -Dforgescale.loadedPredicates=${FORGESCALE_LOADED_PREDICATES:-true}
         -Dforgescale.parallelSave=${FORGESCALE_PARALLEL_SAVE:-false}

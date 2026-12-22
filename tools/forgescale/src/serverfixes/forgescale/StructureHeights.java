@@ -27,6 +27,8 @@ import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemp
 public final class StructureHeights {
     static final boolean COLUMNS = Boolean.getBoolean("forgescale.startColumns");
     public static final boolean DENSITY = Boolean.getBoolean("forgescale.structureDensity");
+    static final boolean SPLIT = DENSITY && Boolean.getBoolean("forgescale.splitDensity");
+    private final AtomicInteger upperSamples = new AtomicInteger(), upperHits = new AtomicInteger();
     private static final ThreadLocal<Slice> slice = new ThreadLocal<>();
     private final AtomicInteger launches = new AtomicInteger(), reused = new AtomicInteger();
     private final AtomicInteger columnBatches = new AtomicInteger();
@@ -61,11 +63,12 @@ public final class StructureHeights {
         var active = current;
         if (active != null) LogUtils.getLogger().info(
             "ForgeScale structure heights: cornerBatches={} prepared={} used={} ready={} fallback={} "
-                + "offloaded={} claimed={} failed={} columnBatches={} densityBatches={} densityHits={}",
+                + "offloaded={} claimed={} failed={} columnBatches={} densityBatches={} densityHits={} upperSamples={} upperHits={}",
             active.corners.getAndSet(0), active.prepared.getAndSet(0), active.used.getAndSet(0),
             active.ready.getAndSet(0), active.fallback.getAndSet(0), active.offloaded.getAndSet(0),
             active.claimed.getAndSet(0), active.failed.getAndSet(0), active.columnBatches.getAndSet(0),
-            active.launches.getAndSet(0), active.reused.getAndSet(0));
+            active.launches.getAndSet(0), active.reused.getAndSet(0),
+            active.upperSamples.getAndSet(0), active.upperHits.getAndSet(0));
     }
 
     static void runStart(Runnable task) {
@@ -82,7 +85,18 @@ public final class StructureHeights {
     static final class Slice {
         int stride, x, z, first;
         BlendedNoise source;
-        FutureTask<double[]> values;
+        FutureTask<double[]> values, upper;
+        int top;
+
+        private static FutureTask<double[]> batch(StructureHeights pool, BlendedNoise noise,
+                int x, int y, int z, int step, int count) {
+            return pool.submit((px, pz) -> {
+                double[] result = new double[count];
+                for (int i = 0; i < count; i++)
+                    result[i] = noise.m_207386_(new DensityFunction.SinglePointContext(px, y + (i + 1) * step, pz));
+                return result;
+            }, x, z);
+        }
 
         Double lookup(StructureHeights pool, BlendedNoise noise, int cx, int y, int cz) {
             if (source != noise || x != cx || z != cz) {
@@ -90,30 +104,33 @@ public final class StructureHeights {
                 z = cz;
                 source = noise;
                 first = y;
-                int step = stride;
                 // Only immutable vanilla noise and primitive coordinates cross the thread boundary.
-                values = pool.submit((px, pz) -> {
-                    double[] result = new double[16];
-                    for (int i = 0; i < result.length; i++)
-                        result[i] = noise.m_207386_(new DensityFunction.SinglePointContext(px, y + (i + 1) * step, pz));
-                    return result;
-                }, cx, cz);
+                values = batch(pool, noise, cx, y, cz, stride, 16);
                 if (values != null) pool.launches.incrementAndGet();
+                int extra = Math.min(32, (top - y) / stride - 16);
+                upper = SPLIT && extra > 0 && values != null
+                    ? batch(pool, noise, cx, y + 16 * stride, cz, stride, extra) : null;
+                if (upper != null) pool.upperSamples.addAndGet(extra);
                 return null;
             }
             int delta = y - first;
-            if (values == null || delta <= 0 || delta % stride != 0 || delta / stride > 16 || !values.isDone())
-                return null;
-            double[] data = completed(values);
-            pool.reused.incrementAndGet();
-            return data[delta / stride - 1];
+            if (delta <= 0 || delta % stride != 0) return null;
+            int index = delta / stride - 1;
+            var batch = index < 16 ? values : upper;
+            if (batch == null || !batch.isDone()) return null;
+            double[] data = completed(batch);
+            int offset = index < 16 ? index : index - 16;
+            if (offset >= data.length) return null;
+            (index < 16 ? pool.reused : pool.upperHits).incrementAndGet();
+            return data[offset];
         }
     }
 
-    public static void beginSlice(int stride) {
+    public static void beginSlice(int stride, int minCell, int cells) {
         var state = slice.get();
         if (state != null) {
             state.stride = stride;
+            state.top = (minCell + cells) * stride;
             state.source = null;
         }
     }

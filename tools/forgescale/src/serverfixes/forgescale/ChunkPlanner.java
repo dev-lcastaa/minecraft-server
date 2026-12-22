@@ -25,9 +25,13 @@ record ChunkPlanner(List<Motion> motions, int viewDistance, boolean corridor) im
     }
 
     static List<Target> imminent(Position pos, double vx, double vz) {
+        return imminent(pos, vx, vz, 8, 1);
+    }
+
+    static List<Target> imminent(Position pos, double vx, double vz, int ticks, int viewDistance) {
         if (!pos.gliding() || !Double.isFinite(vx) || !Double.isFinite(vz)) return List.of();
         var from = new Position(pos.player(), pos.dimension(), pos.x() - vx * INTERVAL, pos.z() - vz * INTERVAL, true);
-        return new ChunkPlanner(List.of(new Motion(from, pos)), 1, true).project(8);
+        return new ChunkPlanner(List.of(new Motion(from, pos)), viewDistance, true).project(ticks);
     }
 
     @Override public List<Target> compute() {

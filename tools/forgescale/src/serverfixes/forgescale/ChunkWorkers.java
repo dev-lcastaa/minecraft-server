@@ -20,7 +20,7 @@ public final class ChunkWorkers implements AutoCloseable {
     private final ThreadPoolExecutor pool;
     private final String lane;
     private final Semaphore slots;
-    private final WorldgenDispatcher.Turns turns = new WorldgenDispatcher.Turns();
+    private final WorldgenDispatcher.Turns turns;
     private final AtomicInteger fallback = new AtomicInteger();
 
     // Only tag executors originating in the server's dependency-gated ChunkMap path.
@@ -36,6 +36,7 @@ public final class ChunkWorkers implements AutoCloseable {
 
     ChunkWorkers(int threads, int capacity, String lane) {
         this.lane = lane;
+        turns = new WorldgenDispatcher.Turns(WorldgenDispatcher.COLLISION_TURNS && !lane.equals("structure"));
         slots = new Semaphore(capacity);
         var ids = new AtomicInteger();
         pool = new ThreadPoolExecutor(threads, threads, 30, TimeUnit.SECONDS,

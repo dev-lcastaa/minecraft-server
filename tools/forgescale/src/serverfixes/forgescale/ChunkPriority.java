@@ -18,15 +18,15 @@ public final class ChunkPriority {
     private static final LongAdder waits = new LongAdder(), anticipated = new LongAdder(), neighbors = new LongAdder();
     private static final LongAdder flightPromotions = new LongAdder();
     private static final LongAdder promoted = new LongAdder();
-    private static volatile Set<Key> predicted = Set.of();
+    private static volatile Map<Key, Integer> predicted = Map.of();
     private static volatile Set<Key> entities = Set.of();
     private static final LongAdder entityPromotions = new LongAdder();
     private static volatile Wait waiting;
 
-    private record Wait(Key key, CompletableFuture<?> future, Wait previous, Integer eta, boolean ticketed) {}
+    private record Wait(Key key, CompletableFuture<?> future, Wait previous, Integer eta, Integer ticketAge) {}
 
-    static void predict(Set<Key> keys) {
-        if (ENABLED) predicted = Set.copyOf(keys);
+    static void predict(Map<Key, Integer> ages) {
+        if (ENABLED) predicted = Map.copyOf(ages);
     }
 
     static void flight(Map<Key, Integer> keys) {
@@ -44,14 +44,16 @@ public final class ChunkPriority {
 
     static void await(Key key, CompletableFuture<?> future) {
         waits.increment();
-        if (flight.containsKey(key) || predicted.contains(key)) anticipated.increment();
-        waiting = new Wait(key, future, waiting, flight.get(key), predicted.contains(key));
+        Integer age = predicted.get(key);
+        if (flight.containsKey(key) || age != null) anticipated.increment();
+        waiting = new Wait(key, future, waiting, flight.get(key), age);
     }
 
     static String forecast() {
         var head = waiting;
         if (head == null) return "none";
-        return (head.eta == null ? "outside" : "eta:" + head.eta) + (head.ticketed ? "+ticket" : "");
+        return (head.eta == null ? "outside" : "eta:" + head.eta)
+            + (head.ticketAge == null ? "" : "+ticket ticketAgeTicks=" + head.ticketAge);
     }
 
     static void resume() {
@@ -62,7 +64,7 @@ public final class ChunkPriority {
 
     static void reset() {
         waiting = null;
-        predicted = Set.of();
+        predicted = Map.of();
         flight = Map.of();
         waits.reset();
         anticipated.reset();
@@ -117,7 +119,7 @@ public final class ChunkPriority {
             }
         }
         if (boost > 11) return boost;
-        for (var key : predicted) {
+        for (var key : predicted.keySet()) {
             if (distance(key) <= radius) return 11;
         }
         return boost < 6 && entities.contains(center) ? 6 : boost;

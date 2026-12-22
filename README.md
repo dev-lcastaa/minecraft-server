@@ -496,7 +496,7 @@ which work completes and include unsuccessful attempts. Compare exploration
 with travel through existing terrain. Set `FORGESCALE_CHUNK_TRACE=false` and
 recreate the container to remove the task wrappers and future observers.
 
-**Tests F through O: experimental world.** Test O starts from Test K's four
+**Tests F through P: experimental world.** Test P starts from Test K's four
 terrain workers and two each for structure heights and worldgen dispatch,
 then adjusts terrain and dispatch capacity. It requires the existing external volume
 `minecraft-forge-test-f`. The original `minecraft-forge-data` is not mounted.
@@ -508,9 +508,11 @@ volume mapping from `7e253d59`, set `FORGESCALE_PARALLEL_CHUNKS`,
 `FORGESCALE_AQUIFER_INDICES`, `FORGESCALE_COLLISION_READINESS`,
 `FORGESCALE_PREFETCH`, `FORGESCALE_EXPANDED_DISPATCH`, `FORGESCALE_ADAPTIVE_WORKERS`,
 `FORGESCALE_AQUIFER_SURFACE`, `FORGESCALE_ENTITY_MOTION`, `FORGESCALE_START_COLUMNS`,
-`FORGESCALE_COLUMN_NOISE`, `FORGESCALE_SHADOW_PATHS`, `FORGESCALE_FLIGHT_PRIORITY`
+`FORGESCALE_COLUMN_NOISE`, `FORGESCALE_SHADOW_PATHS`, `FORGESCALE_FLIGHT_PRIORITY`,
 `FORGESCALE_REGION_QUERIES`, `FORGESCALE_ASYNC_READINESS`, `FORGESCALE_DEADLINES`,
-`FORGESCALE_STRUCTURE_DENSITY`, `FORGESCALE_FAST_WRAP` and `FORGESCALE_REGION_INDEX` to `false`, and
+`FORGESCALE_STRUCTURE_DENSITY`, `FORGESCALE_FAST_WRAP`, `FORGESCALE_REGION_INDEX`,
+`FORGESCALE_ADAPTIVE_FLIGHT`, `FORGESCALE_ELASTIC_TICKETS`, `FORGESCALE_COLLISION_TURNS`
+and `FORGESCALE_SPLIT_DENSITY` to `false`, and
 redeploy. Confirm the original volume is mounted, the three experimental
 worker counts are zero and the experimental switches are off. Keep the
 shared RNG fix separate from performance experiments. Do not delete either volume.
@@ -776,12 +778,36 @@ and the watchdog on. Compare against Test N on identical snapshot copies.
   `indexQueries` and `validatedHits`. The partial index cannot establish
   absence and never replaces authoritative entity searches.
 
+**Test P: adaptive flight and split density (ForgeScale 2.6.0).**
+Disable these four switches and recreate the container to turn off Test P.
+Use the original build and settings for an exact Test O baseline.
+
+- `FORGESCALE_ADAPTIVE_FLIGHT`: use an exponentially smoothed ticket-to-ready
+  time plus five ticks to project gliding velocity 8–36 ticks ahead, still
+  bounded by view distance plus three chunks (maximum 16). Only the first
+  eight ticks bypass the spare-time check. Track `horizon`, `ahead` admissions
+  and `ticketAgeTicks` on slow waits. Age is measured in ticks, not wall time.
+- `FORGESCALE_ELASTIC_TICKETS`: three consecutive five-tick checks with
+  gliding, spare time, a full budget and at least 14 ticks of smoothed latency
+  add one slot, up to 12. Above six slots allow three admissions per five
+  ticks. Lost headroom or demand shrinks the limit without revoking live
+  leases. Check `peakCapacity`, `capacity` and generation backlog.
+- `FORGESCALE_COLLISION_TURNS`: one in four terrain and dispatcher turns
+  can bypass normal queue aging for section releases, blocked requests or
+  imminent flight dependencies. No worker waits for urgent work. Monitor
+  `collisionBypasses`, non-flight queue delays and slow collision reads.
+- `FORGESCALE_SPLIT_DENSITY`: a second independent structure task can
+  prepare up to 32 more samples above the first 16, bounded by the top
+  interpolation cell. Compare `upperHits` with `upperSamples` and structure
+  latency; unfinished samples fall back to the original calculation.
+
 **Predictive prefetch:** set `FORGESCALE_PREFETCH=true` with the
 scheduler enabled. Verify `ForgeScale predictive chunk tickets enabled` at startup.
 Every five ticks a worker can project horizontal movement from detached
 positions. Gliding gets a longer lookahead. The server rechecks the player,
 dimension, border and chunk availability before requesting up to two new
-non-forced FULL tickets per plan. At most six ForgeScale tickets are held for
+non-forced FULL tickets per plan. The base six-ticket limit (see Test P for
+elastic limits) holds each lease for
 up to 80 ticks each. Minecraft may generate additional neighboring chunks to
 service a ticket; the limit is not a cap on total loaded chunks or disk use.
 Long-range admissions pause when tick time is tight. `ForgeScale prefetch 1200 ticks`

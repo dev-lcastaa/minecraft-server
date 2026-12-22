@@ -23,6 +23,8 @@ public class ForgeScaleSchedulerTest {
         ownershipAndShutdown();
         dependencyPriority();
         orderedStarts();
+        reservedTurns();
+        adaptiveFlight();
         scaling();
         entityMotion();
         shadowPaths();
@@ -37,21 +39,24 @@ public class ForgeScaleSchedulerTest {
     }
 
     public static void densitySlice() throws Exception {
+        System.setProperty("forgescale.splitDensity", "true");
         var noise = new net.minecraft.world.level.levelgen.synth.BlendedNoise(
             new net.minecraft.world.level.levelgen.LegacyRandomSource(132), .25, .125, 80, 160, 8);
         try (var pool = new ChunkWorkers(2, 8, "structure")) {
             var heights = new StructureHeights(pool);
             var slice = new StructureHeights.Slice();
             slice.stride = 8;
+            slice.top = 320;
             if (slice.lookup(heights, noise, -32, -64, 8) != null) throw new AssertionError("First sample not vanilla");
             slice.values.get(5, TimeUnit.SECONDS);
-            for (int y = -56; y <= 64; y += 8) {
+            slice.upper.get(5, TimeUnit.SECONDS);
+            for (int y = -56; y <= 320; y += 8) {
                 var point = new net.minecraft.world.level.levelgen.DensityFunction.SinglePointContext(-32, y, 8);
                 double actual = slice.lookup(heights, noise, -32, y, 8);
                 if (Double.doubleToRawLongBits(actual) != Double.doubleToRawLongBits(noise.m_207386_(point)))
                     throw new AssertionError("Changed density at " + y);
             }
-            if (slice.lookup(heights, noise, -32, 3, 8) != null || slice.lookup(heights, noise, -32, 72, 8) != null
+            if (slice.lookup(heights, noise, -32, 3, 8) != null || slice.lookup(heights, noise, -32, 328, 8) != null
                     || slice.lookup(heights, noise, -32, 0, 9) != null) throw new AssertionError("Wrong density reuse");
         }
     }
@@ -117,13 +122,14 @@ public class ForgeScaleSchedulerTest {
         var edge = new ChunkPriority(new Key("overworld", -7, 10), 2);
         var outer = new ChunkPriority(new Key("overworld", -8, 10), 2);
         var other = new ChunkPriority(new Key("nether", -5, 8), 2);
-        ChunkPriority.predict(java.util.Set.of(target));
+        ChunkPriority.predict(java.util.Map.of(target, 13));
         int prediction = edge.bonus(0);
         if (prediction <= 8 || outer.bonus(0) != 0 || other.bonus(8) != 8)
             throw new AssertionError("Dependency footprint or dimension");
         var first = new CompletableFuture<Void>();
         var nested = new CompletableFuture<Void>();
         ChunkPriority.await(target, first);
+        if (!ChunkPriority.forecast().contains("ticketAgeTicks=13")) throw new AssertionError("Missing ticket age");
         ChunkPriority.await(new Key("nether", -5, 8), nested);
         nested.complete(null);
         ChunkPriority.resume();
@@ -506,6 +512,48 @@ public class ForgeScaleSchedulerTest {
                 new Key("overworld", 1, 0), new Key("overworld", 0, 1)))
                 || keys.stream().distinct().count() != keys.size())
             throw new AssertionError("Incomplete collision corridor " + keys);
+    }
+
+    private static void reservedTurns() {
+        var queue = new WorldgenDispatcher.Turns(true);
+        var turns = new ArrayList<Runnable>();
+        var results = new ArrayList<Integer>();
+        for (int i = 0; i < 40; i++) {
+            int id = i;
+            queue.submit(turns::add, () -> results.add(id), 0);
+        }
+        var key = new Key("overworld", 5, 4);
+        for (int i = 40; i < 43; i++) {
+            int id = i;
+            queue.submit(turns::add, () -> results.add(id), 0, new ChunkPriority(key, 0));
+        }
+        ChunkPriority.flight(java.util.Map.of(key, 5));
+        turns.forEach(Runnable::run);
+        ChunkPriority.reset();
+        if (!results.subList(0, 5).equals(List.of(40, 0, 1, 2, 41))
+                || results.size() != 43 || results.stream().distinct().count() != 43)
+            throw new AssertionError("Reservation bypass or fairness " + results);
+    }
+
+    private static void adaptiveFlight() {
+        var budget = new ChunkPrefetch.FlightBudget();
+        var origin = new Position(UUID.randomUUID(), "overworld", 0, 0, true);
+        for (int i = 0; i < 30; i++) budget.sample(65);
+        var far = ChunkPlanner.imminent(origin, 4, 0, budget.horizon(), 8);
+        if (far.stream().noneMatch(t -> t.arrival() > 20) || far.stream().anyMatch(t -> t.arrival() > 36))
+            throw new AssertionError("Slow publication did not extend bounded lead");
+        budget.adjust(6, true, true);
+        budget.adjust(6, true, true);
+        if (budget.capacity != 6) throw new AssertionError("Grew on transient pressure");
+        for (int i = 0; i < 30; i++) budget.adjust(budget.capacity, true, true);
+        if (budget.capacity != 12) throw new AssertionError("No bounded capacity growth");
+        budget.adjust(12, true, false);
+        if (budget.capacity != 11) throw new AssertionError("Ignored tick pressure");
+        for (int i = 0; i < 40; i++) {
+            budget.sample(1);
+            budget.adjust(12, false, true);
+        }
+        if (budget.capacity != 6 || budget.horizon() != 8) throw new AssertionError("Did not recover");
     }
 
     private static void tickets() {

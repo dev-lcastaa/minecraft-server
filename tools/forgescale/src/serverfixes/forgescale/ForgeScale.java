@@ -90,6 +90,8 @@ public final class ForgeScale {
             else LogUtils.getLogger().warn("ForgeScale region queries require scheduler");
         }
         LogUtils.getLogger().info("ForgeScale region queries={}", regions != null);
+        LogUtils.getLogger().info("ForgeScale adaptive flight={} elastic tickets={} collision turns={} split density={}",
+            ChunkPrefetch.ADAPTIVE, ChunkPrefetch.ELASTIC, WorldgenDispatcher.COLLISION_TURNS, StructureHeights.SPLIT);
         LogUtils.getLogger().info("ForgeScale deadlines={} async readiness={} structure density={} fast wrap={} region index={}",
             ChunkPriority.DEADLINES, ChunkPrefetch.ASYNC, StructureHeights.DENSITY, TerrainMath.FAST_WRAP,
             regions != null && RegionQueries.INDEX);

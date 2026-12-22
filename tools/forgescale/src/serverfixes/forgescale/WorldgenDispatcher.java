@@ -19,6 +19,8 @@ import net.minecraft.world.level.levelgen.NoiseBasedChunkGenerator;
 
 public final class WorldgenDispatcher {
     static final boolean EXPANDED = Boolean.getBoolean("forgescale.expandedDispatch");
+    static final boolean COLLISION_TURNS = ChunkPriority.DEADLINES && Boolean.getBoolean("forgescale.collisionTurns");
+    private static final AtomicInteger bypasses = new AtomicInteger();
     private static volatile WorldgenDispatcher current;
     private final WeakHashMap<ServerLevel, Turns> starts = new WeakHashMap<>();
     private final AtomicInteger ordered = new AtomicInteger();
@@ -53,10 +55,11 @@ public final class WorldgenDispatcher {
         var active = current;
         if (active != null) LogUtils.getLogger().info(
             "ForgeScale worldgen dispatched: biomes={} noise={} surface={} serial={} fallback={} "
-                + "references={} lighting={} publicationHandoffs={} orderedStarts={}",
+                + "references={} lighting={} publicationHandoffs={} orderedStarts={} collisionBypasses={}",
             active.biomes.getAndSet(0), active.noise.getAndSet(0), active.surface.getAndSet(0),
             active.serial.getAndSet(0), active.fallback.getAndSet(0), active.references.getAndSet(0),
-            active.lighting.getAndSet(0), active.publication.getAndSet(0), active.ordered.getAndSet(0));
+            active.lighting.getAndSet(0), active.publication.getAndSet(0), active.ordered.getAndSet(0),
+            bypasses.getAndSet(0));
     }
 
     public static Executor select(Executor mailbox, CompletableFuture<Either<List<ChunkAccess>,
@@ -105,6 +108,16 @@ public final class WorldgenDispatcher {
         private record Start(long order, int bonus, ChunkPriority priority, Runnable task) {}
         private final ArrayList<Start> pending = new ArrayList<>();
         private long sequence;
+        private final boolean reserve;
+        private int turns;
+
+        Turns() {
+            this(false);
+        }
+
+        Turns(boolean reserve) {
+            this.reserve = reserve;
+        }
 
         boolean submit(Executor owner, Runnable task, int bonus) {
             return submit(owner, task, bonus, null);
@@ -130,13 +143,25 @@ public final class WorldgenDispatcher {
                 // Re-rank when a worker becomes free. The largest bonus bounds overtaking.
                 int best = 0;
                 long rank = Long.MAX_VALUE;
+                // One in four worker turns can reach past the age cutoff. Never idle a worker.
+                boolean reserved = reserve && (turns++ & 3) == 0;
+                int urgent = -1, highest = 21;
                 for (int i = 0; i < pending.size(); i++) {
                     var entry = pending.get(i);
-                    if (entry.order - 32 >= rank) break;
+                    if (!reserved && entry.order - 32 >= rank) break;
                     int boost = entry.priority == null ? entry.bonus : entry.priority.rankBonus(entry.bonus);
+                    if (reserved && boost > highest) {
+                        urgent = i;
+                        highest = boost;
+                    }
                     if (entry.order - boost < rank) {
                         best = i;
                         rank = entry.order - boost;
+                    }
+                    if (urgent >= 0 && urgent != best) {
+                        best = urgent;
+                        rank = pending.get(best).order - highest;
+                        bypasses.incrementAndGet();
                     }
                 }
                 next = pending.remove(best);
