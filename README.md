@@ -496,14 +496,15 @@ which work completes and include unsuccessful attempts. Compare exploration
 with travel through existing terrain. Set `FORGESCALE_CHUNK_TRACE=false` and
 recreate the container to remove the task wrappers and future observers.
 
-**Tests F/G/H: experimental workers.** This temporary deployment enables two
+**Tests F/G/H/I: experimental world.** This temporary deployment enables two
 workers each for terrain, structure heights and worldgen dispatch. It requires the existing external volume
 `minecraft-forge-test-f`. The original `minecraft-forge-data` is not mounted.
 To restore it after testing, stop the test server, restore the production
 volume mapping from `7e253d59`, set `FORGESCALE_PARALLEL_CHUNKS`,
-`FORGESCALE_PARALLEL_STRUCTURES` and `FORGESCALE_WORLDGEN_DISPATCHER` to
-`false`, and redeploy. Confirm the original volume is mounted and all three
-experimental worker counts are zero. Do not delete either volume.
+`FORGESCALE_PARALLEL_STRUCTURES`, `FORGESCALE_WORLDGEN_DISPATCHER`,
+`FORGESCALE_NOISE_GRAPH` and `FORGESCALE_HEIGHT_CACHE` to `false`, and
+redeploy. Confirm the original volume is mounted, the three experimental
+worker counts are zero and both Test I switches are off. Do not delete either volume.
 
 **Test F:** Run the same route twice from fresh copies of one snapshot, first with
 `FORGESCALE_PARALLEL_CHUNKS=false`, then `true`. Keep chunk tracing on and
@@ -565,6 +566,31 @@ task lifetimes, not CPU. Keep the 60-second watchdog. For a baseline,
 recreate with `FORGESCALE_WORLDGEN_DISPATCHER=false` and use a fresh
 copy of the same snapshot. Check terrain and structure equivalence,
 FULL throughput and loop p99 before interpreting any speedup.
+
+**Test I: noise setup and base heights (ForgeScale 1.9.0).** Both options
+are on in the isolated deployment and independently reversible by recreating
+the container. Keep the Test H dispatcher and watchdog settings fixed.
+
+- `FORGESCALE_NOISE_GRAPH` reuses mapped density nodes by identity within
+  a single `NoiseChunk` constructor visitor. It also maps spline child lists
+  in order without creating a stream per branch. Minecraft still computes
+  the bounds and interpolation. No mapped node cache crosses visitors,
+  chunks or threads. Check `ForgeScale noise graph` for `traversals`,
+  `mapped`, `reused` and `splineLists`.
+- `FORGESCALE_HEIGHT_CACHE` stores up to 8,192 integer base heights per
+  server using generator, random state, heightmap, vertical bounds and exact
+  X/Z. No live chunks or mutable columns are cached. The first repeated
+  query and every 64th repeat thereafter are recomputed. A detected
+  disagreement logs an error, returns the fresh value and disables height
+  caching until restart. Check `hits`, `misses`, `checks`, `evictions`
+  and `size`. These checks test repeatability, not vanilla equivalence.
+
+Replay fresh copies of the same seed and route with both options off, then
+both on. Compare structure starts, heights, chunk contents and reloads
+before comparing mailbox queue tails, FULL throughput, loop p99 and
+all-thread Spark samples under noise construction. If results diverge,
+stop the experiment and isolate the switches on fresh copies. Disabling
+the switches does not regenerate already saved terrain.
 
 **Optional predictive prefetch:** set `FORGESCALE_PREFETCH=true` with the
 scheduler enabled. Verify `ForgeScale predictive chunk tickets enabled` at startup.

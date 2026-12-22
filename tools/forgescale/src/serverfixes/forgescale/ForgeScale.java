@@ -29,6 +29,8 @@ public final class ForgeScale {
     private void started(ServerStartedEvent event) {
         window = new TickWindow();
         ChunkPipeline.start();
+        NoiseGraph.start();
+        HeightCache.start();
         ChunkWorkers.start();
         WorldgenDispatcher.start();
         StructureHeights.start();
@@ -52,6 +54,8 @@ public final class ForgeScale {
     }
 
     private void stopping(ServerStoppingEvent event) {
+        HeightCache.stop();
+        NoiseGraph.stop();
         WorldgenDispatcher.stop();
         StructureHeights.stop();
         ChunkWorkers.stop();
@@ -63,6 +67,8 @@ public final class ForgeScale {
     }
 
     private void stopped(ServerStoppedEvent event) {
+        HeightCache.stop();
+        NoiseGraph.stop();
         WorldgenDispatcher.stop();
         StructureHeights.stop();
         ChunkWorkers.stop();
@@ -86,6 +92,8 @@ public final class ForgeScale {
         var snapshot = window.begin(now, new TickWindow.WorldSnapshot(players.size(), gliding));
         if (snapshot != null) {
             ChunkPipeline.report();
+            NoiseGraph.report();
+            HeightCache.report();
             ChunkWorkers.report();
             WorldgenDispatcher.report();
             StructureHeights.report();

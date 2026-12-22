@@ -26,6 +26,8 @@ import java.util.concurrent.RejectedExecutionException;
 import java.util.concurrent.TimeUnit;
 import javax.script.ScriptEngine;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Holder;
+import net.minecraft.util.CubicSpline;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.NbtIo;
 import net.minecraft.resources.ResourceLocation;
@@ -33,6 +35,12 @@ import net.minecraft.server.level.ChunkHolder;
 import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.EmptyBlockGetter;
+import net.minecraft.world.level.LevelHeightAccessor;
+import net.minecraft.world.level.levelgen.DensityFunction;
+import net.minecraft.world.level.levelgen.DensityFunctions.Spline;
+import net.minecraft.world.level.levelgen.Heightmap;
+import net.minecraft.world.level.levelgen.NoiseRouter;
+import net.minecraft.world.level.levelgen.RandomState;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.ProtoChunk;
 import net.minecraft.world.level.chunk.ChunkAccess;
@@ -61,6 +69,16 @@ public class ForgeScaleTest {
         }
         checkHooks(engine, Map.of("structure_corners", List.of("corners"),
             "jigsaw_heights", List.of("prepare", "height", "height")));
+        try (var script = ForgeScaleTest.class.getResourceAsStream("/coremods/noise.js")) {
+            engine.eval(new String(script.readAllBytes(), StandardCharsets.UTF_8));
+        }
+        var noise = checkHooks(engine, Map.of("noise_chunk", List.of("wrap", "wrap"),
+            "router", java.util.Collections.nCopies(15, "map"), "spline_coordinate", List.of("map"),
+            "spline", List.of("coordinates"), "spline_children", List.of("children"),
+            "binary", List.of("map", "map"), "marker", List.of("map"), "clamp", List.of("map"),
+            "holder", List.of("map"), "base_height", List.of("key", "lookup", "store")));
+        checkHeightCache();
+        checkNoiseGraph(noise);
         if (StructureHeights.corners(null, 0, 1, 0, 1) != null
                 || StructureHeights.prepare(null, false, null, null, null) != null)
             throw new AssertionError("Disabled structure hook changed vanilla path");
@@ -68,7 +86,8 @@ public class ForgeScaleTest {
         checkWorldgenDispatch();
     }
 
-    private static void checkHooks(ScriptEngine engine, Map<String, List<String>> expected) throws Exception {
+    private static Map<String, ClassNode> checkHooks(ScriptEngine engine, Map<String, List<String>> expected) throws Exception {
+        var transformed = new java.util.HashMap<String, ClassNode>();
         for (var entry : expected.entrySet()) {
             engine.eval("var pipeline = initializeCoreMod().forgescale_" + entry.getKey());
             var owner = new ClassNode();
@@ -79,13 +98,15 @@ public class ForgeScaleTest {
                 .findFirst().orElseThrow();
             engine.put("method", method);
             engine.eval("pipeline.transformer(method)");
+            transformed.put(owner.name.replace('/', '.'), owner);
             new Analyzer<>(new BasicVerifier()).analyze(owner.name, method);
             var calls = Arrays.stream(method.instructions.toArray()).filter(MethodInsnNode.class::isInstance)
                 .map(MethodInsnNode.class::cast).filter(c -> c.owner.startsWith("serverfixes/forgescale/"))
                 .map(c -> c.name).toList();
             if (!calls.equals(entry.getValue())) throw new AssertionError(name + calls);
             if (entry.getKey().equals("structure_corners") || entry.getKey().equals("jigsaw_heights")
-                    || entry.getKey().equals("dependencies")) {
+                    || entry.getKey().equals("dependencies") || entry.getKey().equals("base_height")
+                    || entry.getKey().equals("noise_chunk") || entry.getKey().equals("router")) {
                 var writer = new ClassWriter(ClassWriter.COMPUTE_FRAMES);
                 owner.accept(writer);
                 byte[] bytes = writer.toByteArray();
@@ -94,6 +115,117 @@ public class ForgeScaleTest {
                         defineClass(null, bytes, 0, bytes.length).getDeclaredMethods();
                     }
                 }.verify();
+            }
+        }
+        return transformed;
+    }
+
+    private static void checkHeightCache() throws Exception {
+        var bounds = LevelHeightAccessor.m_186487_(-64, 384);
+        var state = allocate(RandomState.class);
+        var surface = Heightmap.Types.WORLD_SURFACE_WG;
+        if (HeightCache.key(null, -17, 11, surface, bounds, state) != null)
+            throw new AssertionError("Cache enabled before start");
+        System.setProperty("forgescale.heightCache", "true");
+        HeightCache.start();
+        try {
+            var key = HeightCache.key(null, -17, 11, surface, bounds, state);
+            HeightCache.store(-42, key);
+            if (HeightCache.lookup(key) != null) throw new AssertionError("Missing sampled verification");
+            HeightCache.store(-42, key);
+            if (HeightCache.lookup(HeightCache.key(null, -17, 11, surface, bounds, state)) != -42
+                    || HeightCache.lookup(HeightCache.key(null, 11, -17, surface, bounds, state)) != null
+                    || HeightCache.lookup(HeightCache.key(null, -17, 11, Heightmap.Types.OCEAN_FLOOR_WG, bounds, state)) != null
+                    || HeightCache.lookup(HeightCache.key(null, -17, 11, surface, bounds, allocate(RandomState.class))) != null
+                    || HeightCache.lookup(HeightCache.key(null, -17, 11, surface, LevelHeightAccessor.m_186487_(0, 256), state)) != null)
+                throw new AssertionError("Height query leaked across inputs");
+            for (int i = 0; i < 8192; i++) HeightCache.store(i, HeightCache.key(null, i, 0, surface, bounds, state));
+            if (HeightCache.lookup(key) != null) throw new AssertionError("No height eviction");
+            HeightCache.store(12, key);
+            if (HeightCache.store(13, key) != 13 || HeightCache.key(null, 0, 0, surface, bounds, state) != null)
+                throw new AssertionError("Cache did not shut off after a mismatch");
+        } finally {
+            HeightCache.stop();
+            System.clearProperty("forgescale.heightCache");
+        }
+    }
+
+    private static void checkNoiseGraph(Map<String, ClassNode> transformed) throws Exception {
+        // Vanilla codec registration needs a live Forge registry. Isolate the arithmetic and mapping methods.
+        var loader = new ClassLoader(ForgeScaleTest.class.getClassLoader()) {
+            @Override protected Class<?> loadClass(String name, boolean resolve) throws ClassNotFoundException {
+                if (!name.startsWith("net.minecraft.world.level.levelgen.DensityFunction")
+                        && !name.startsWith("net.minecraft.util.CubicSpline")
+                        && !name.equals(NoiseRouter.class.getName()) && !name.startsWith(NoiseGraph.class.getName())
+                        && !name.equals(NoiseFixture.class.getName()) && !name.equals(Axis.class.getName()))
+                    return super.loadClass(name, resolve);
+                var loaded = findLoadedClass(name);
+                if (loaded != null) return loaded;
+                var node = transformed.get(name);
+                if (node == null) {
+                    node = new ClassNode();
+                    try {
+                        new ClassReader(name).accept(node, 0);
+                    } catch (IOException error) {
+                        throw new ClassNotFoundException(name, error);
+                    }
+                }
+                if (name.startsWith("net.minecraft.world.level.levelgen.")) node.methods.removeIf(m -> m.name.equals("<clinit>"));
+                var writer = new ClassWriter(ClassWriter.COMPUTE_FRAMES);
+                node.accept(writer);
+                var bytes = writer.toByteArray();
+                var type = defineClass(name, bytes, 0, bytes.length);
+                if (resolve) resolveClass(type);
+                return type;
+            }
+        };
+        loader.loadClass(NoiseFixture.class.getName()).getMethod("run").invoke(null);
+    }
+
+    public record Axis(int offset) implements DensityFunction.SimpleFunction {
+        public double m_207386_(DensityFunction.FunctionContext context) { return (context.m_207115_() + offset) / 64.0; }
+        public double m_207402_() { return -1000; }
+        public double m_207401_() { return 1000; }
+        public net.minecraft.util.KeyDispatchDataCodec<? extends DensityFunction> m_214023_() {
+            throw new UnsupportedOperationException();
+        }
+    }
+
+    public static class NoiseFixture {
+        public static void run() {
+            var count = new AtomicInteger();
+            DensityFunction.Visitor visitor = input -> {
+                count.incrementAndGet();
+                return input instanceof Axis axis ? new Axis(axis.offset() + 1) : input;
+            };
+            var axis = new Axis(-2);
+            var coordinate = new Spline.Coordinate(new Holder.Direct<>(axis));
+            var leaf = CubicSpline.<Spline.Point, Spline.Coordinate>m_184252_(coordinate)
+                .m_184298_(-1, 2, 0.2f).m_184298_(1, -1, 0.5f).m_184297_();
+            var s = new Spline(CubicSpline.<Spline.Point, Spline.Coordinate>m_184252_(coordinate)
+                .m_216117_(-1, leaf).m_216117_(1, leaf).m_184297_());
+            var router = new NoiseRouter(s, s, s, s, s, s, s, s, s, s, s, s, s, s, s);
+            if (NoiseGraph.wrap(visitor) != visitor) throw new AssertionError("Inactive noise graph");
+            var original = router.m_224412_(visitor).f_209391_();
+            int before = count.getAndSet(0);
+            System.setProperty("forgescale.noiseGraph", "true");
+            NoiseGraph.start();
+            try {
+                var traversal = NoiseGraph.wrap(visitor);
+                var mapped = router.m_224412_(traversal).f_209391_();
+                if (count.get() >= before || count.get() != 2 || NoiseGraph.map(s, traversal) != mapped
+                        || NoiseGraph.map(new Axis(-2), traversal) == NoiseGraph.map(axis, traversal)
+                        || NoiseGraph.map(s, NoiseGraph.wrap(visitor)) == mapped)
+                    throw new AssertionError("Shared a binding across visits or lost identity reuse");
+                for (int x = -128; x <= 128; x++) {
+                    var point = new DensityFunction.SinglePointContext(x, 0, -x);
+                    if (Double.doubleToLongBits(original.m_207386_(point)) != Double.doubleToLongBits(mapped.m_207386_(point)))
+                        throw new AssertionError("Spline changed at " + x);
+                }
+                System.out.println("Shared spline visitor calls: " + before + " -> 2");
+            } finally {
+                NoiseGraph.stop();
+                System.clearProperty("forgescale.noiseGraph");
             }
         }
     }

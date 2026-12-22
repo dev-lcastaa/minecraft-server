@@ -9,7 +9,7 @@ Check off a milestone when its acceptance criteria are met. Record the date,
 commit, evidence and any rollout decision below. A tested prototype is not a
 production rollout.
 
-## Current engine target: v0.9 dependency-ready worldgen dispatch
+## Current engine target: Test I noise setup and height evaluation
 
 Replace the scheduling of real chunk work, not the callers that request it.
 Keep existing compatibility hooks independently switchable; do not count
@@ -61,6 +61,12 @@ terrain-matching jigsaw samples actually run off-thread. Use the same seed,
 route and terrain settings with only `FORGESCALE_PARALLEL_STRUCTURES`
 toggled. Compare structure positions, pieces, terrain and reload integrity
 before evaluating `structure_starts`, queue delay and loop latency.
+
+**Test I (mod 1.9.0):** Remove repeated density graph traversal and spline
+stream construction during noise setup. Bound repeated base-height queries
+by generation state. Test both together, with separate switches for
+isolation. Do not share interpolators or mutable noise columns across queries.
+See the [comparison procedure](README.md#forgescale-server-only).
 
 ## Milestones
 
@@ -234,3 +240,12 @@ before evaluating `structure_starts`, queue delay and loop latency.
   collision waits; host idle averaged 74.9% in the preceding minute.
   No structure worker activity was confirmed before the crash. Spark did
   not finish. Proceed to Test H without claiming placement equivalence.
+- **2026-12-22 02:36:04-02:41:05 UTC | `3027970d` | Test H:** Three
+  complete telemetry windows recorded 1,883 parallel dispatches, peak two,
+  no dispatcher failures or fallback. The original queue still reached
+  32.457 s. Of 254.12 sampled worker seconds in the mailbox, 235.00 s
+  included structure starts, 208.51 s included `NoiseChunk` construction
+  under structure attempts and 199.47 s included spline mapping there.
+  These are nested wall-time samples, not additive CPU times. The narrow
+  structure height hooks reported no offloads. No controlled speedup yet.
+  Source: `profile-2026-12-22_02.41.06.sparkprofile` on node004.
