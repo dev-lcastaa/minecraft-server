@@ -214,6 +214,13 @@ same-seed starts, pieces, carving, features, reload integrity and actual
 throughput before rollout. The synthetic test proves scheduler ownership,
 not compatibility with arbitrary mods or a live speedup.
 
+**Test X (mod 2.14.0):** Test W's flight windows peaked at one admitted
+callback until a later window reached three. Allow ready, disjoint region
+work to fill spare slots behind a waiting exclusive job, with a budget of
+three bypasses per barrier and no bypass once the lane drains. Compare
+matched isolated flights with `FORGESCALE_REGION_BACKFILL` off and on;
+check chunk throughput, collision stalls, and save/reload integrity.
+
 ## Milestones
 
 - [x] **1. Review historical Spark profiles.** Identify a measurable source of

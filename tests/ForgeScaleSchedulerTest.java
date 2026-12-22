@@ -29,6 +29,7 @@ public class ForgeScaleSchedulerTest {
         dependencyPriority();
         orderedStarts();
         generationLanes(args.length > 0);
+        regionBackfill();
         generationPressure();
         flightBursts(args.length > 0);
         reservedTurns();
@@ -302,7 +303,7 @@ public class ForgeScaleSchedulerTest {
             if (!spatialEntered.await(5, TimeUnit.SECONDS)) throw new AssertionError("Exclusive barrier stalled");
 
             var barrierEvents = new java.util.ArrayDeque<Runnable>();
-            var barrierLane = new GenerationLane(barrierEvents::add);
+            var barrierLane = new GenerationLane(barrierEvents::add, false);
             var barrierOrder = new ArrayList<String>();
             barrierLane.submit(() -> barrierOrder.add("running"), 0, null, 0, 0, 0);
             barrierLane.submit(() -> barrierOrder.add("exclusive"), 0, null);
@@ -386,6 +387,33 @@ public class ForgeScaleSchedulerTest {
             first.submit(() -> {}, 0, null);
             throw new AssertionError("Closed executor accepted a new batch");
         } catch (RejectedExecutionException expected) {}
+    }
+
+    private static void regionBackfill() {
+        var events = new java.util.ArrayDeque<Runnable>();
+        var lane = new GenerationLane(events::add, true);
+        var order = new ArrayList<String>();
+        lane.submit(() -> order.add("first"), 0, null, 0, 0, 1);
+        lane.submit(() -> order.add("exclusive"), 0, null);
+        lane.submit(() -> order.add("overlap"), 30, null, 2, 0, 1);
+        lane.submit(() -> order.add("disjoint-1"), 0, null, 10, 0, 1);
+        lane.submit(() -> order.add("disjoint-2"), 0, null, 20, 0, 1);
+        lane.submit(() -> order.add("disjoint-3"), 0, null, 30, 0, 1);
+        lane.submit(() -> order.add("disjoint-4"), 30, null, 40, 0, 1);
+        if (events.size() != 4) throw new AssertionError("Disjoint region work did not fill spare slots");
+        for (int i = 0; i < 4; i++) {
+            events.remove().run();
+            if (events.size() != Math.max(1, 3 - i))
+                throw new AssertionError("The lane replenished slots past the backfill budget");
+        }
+        if (!order.equals(List.of("first", "disjoint-1", "disjoint-2", "disjoint-3")))
+            throw new AssertionError("Overlapping work passed an active region");
+        events.remove().run();
+        if (!order.get(4).equals("exclusive"))
+            throw new AssertionError("Exclusive work did not run after the backfilled work drained");
+        while (!events.isEmpty()) events.remove().run();
+        if (order.size() != 7 || !order.containsAll(List.of("overlap", "disjoint-4")))
+            throw new AssertionError("Backfill lost deferred work");
     }
 
     private static void generationPressure() {

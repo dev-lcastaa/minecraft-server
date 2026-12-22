@@ -20,6 +20,7 @@ public final class GenerationLane {
         && Boolean.getBoolean("forgescale.generationLanes");
     static final boolean PRESSURE = ENABLED && Boolean.getBoolean("forgescale.generationPressure");
     static final boolean REGIONS = ENABLED && Boolean.getBoolean("forgescale.parallelRegions");
+    static final boolean BACKFILL = REGIONS && Boolean.getBoolean("forgescale.regionBackfill");
     static final int PARALLELISM = 4;
     private static final WeakHashMap<ServerLevel, GenerationLane> levels = new WeakHashMap<>();
     private static final AtomicInteger submitted = new AtomicInteger(), peak = new AtomicInteger();
@@ -34,17 +35,25 @@ public final class GenerationLane {
     }
 
     private final Executor executor;
+    private final boolean backfill;
     private final ArrayList<Job> pending = new ArrayList<>(512);
     private final ArrayDeque<Job> overflow = new ArrayDeque<>();
     private final ArrayList<Job> active = new ArrayList<>(PARALLELISM);
     private final ArrayDeque<Job> fallback = new ArrayDeque<>();
     private final ArrayDeque<Job> claimedFallback = new ArrayDeque<>();
     private long sequence;
+    private long backfillBarrier = Long.MAX_VALUE;
+    private int backfilled;
     private int turns, depth;
     private boolean fallbackMode, fallbackRunning;
 
     GenerationLane(Executor executor) {
+        this(executor, BACKFILL);
+    }
+
+    GenerationLane(Executor executor, boolean backfill) {
         this.executor = executor;
+        this.backfill = backfill;
     }
 
     public static Executor route(Executor vanilla, ServerLevel level, ChunkHolder holder, ChunkStatus status) {
@@ -70,8 +79,7 @@ public final class GenerationLane {
             + (finish ? 2 : 0);
         int radius = REGIONS ? spatialRadius(status) : -1;
         return task -> {
-            lane.submit(task, bonus, priority, pos.f_45578_, pos.f_45579_,
-                REGIONS ? spatialRadius(status) : -1, owner, fallbackExecutor);
+            lane.submit(task, bonus, priority, pos.f_45578_, pos.f_45579_, radius, owner, fallbackExecutor);
             stages.computeIfAbsent(status, ignored -> new AtomicInteger()).incrementAndGet();
         };
     }
@@ -164,13 +172,19 @@ public final class GenerationLane {
         while (active.size() < PARALLELISM) {
             long serialBarrier = Long.MAX_VALUE;
             for (var job : pending) if (!job.spatial()) serialBarrier = Math.min(serialBarrier, job.order);
+            if (serialBarrier != backfillBarrier) {
+                backfillBarrier = serialBarrier;
+                backfilled = 0;
+            }
+            // Fill spare slots while an exclusive job already has to wait, then let the lane drain.
+            boolean refill = backfill && !active.isEmpty() && backfilled < PARALLELISM - 1;
             int best = -1, urgent = -1, highest = 21;
             long rank = Long.MAX_VALUE;
             boolean reserved = WorldgenDispatcher.START_TURNS && (turns & 3) == 0;
             boolean blocked = false;
             for (int i = 0; i < pending.size(); i++) {
                 var job = pending.get(i);
-                if (job.order > serialBarrier && job.spatial()) continue;
+                if (!refill && job.order > serialBarrier && job.spatial()) continue;
                 if (!available(job)) {
                     blocked = true;
                     continue;
@@ -192,6 +206,7 @@ public final class GenerationLane {
             }
             if (WorldgenDispatcher.START_TURNS) turns++;
             var job = pending.remove(best);
+            if (job.spatial() && job.order > serialBarrier) backfilled++;
             if (!overflow.isEmpty()) pending.add(overflow.removeFirst());
             active.add(job);
             depth = pending.size() + overflow.size();

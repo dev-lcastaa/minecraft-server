@@ -57,6 +57,7 @@ services:
         -Dforgescale.flightReserve=${FORGESCALE_FLIGHT_RESERVE:-true}
         -Dforgescale.spatialProbes=${FORGESCALE_SPATIAL_PROBES:-true}
         -Dforgescale.parallelRegions=${FORGESCALE_PARALLEL_REGIONS:-true}
+        -Dforgescale.regionBackfill=${FORGESCALE_REGION_BACKFILL:-false}
         -Dforgescale.loadedQueries=${FORGESCALE_LOADED_QUERIES:-true}
         -Dforgescale.loadedPredicates=${FORGESCALE_LOADED_PREDICATES:-true}
         -Dforgescale.parallelSave=${FORGESCALE_PARALLEL_SAVE:-false}

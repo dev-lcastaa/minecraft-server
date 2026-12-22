@@ -930,6 +930,14 @@ same-level concurrent peak against Test V before considering broader rollout.
 `spatial`, `exclusive`, `conflictWaits` and `concurrentPeak` report scheduler
 admissions; they are not proof of a worldgen speedup.
 
+**Test X: bounded region backfill (ForgeScale 2.14.0).** On an isolated
+test world, set `FORGESCALE_REGION_BACKFILL=true` and confirm
+`regionBackfill=true` in the startup log. While an exclusive callback waits
+for active region work to finish, up to three later ready callbacks with
+non-overlapping footprints can fill spare slots. Once the lane drains, work
+behind that barrier cannot pass it. Region bounds and exclusive execution
+are unchanged. Set the flag to `false` for the Test W scheduling policy.
+
 **Predictive prefetch:** set `FORGESCALE_PREFETCH=true` with the
 scheduler enabled. Verify `ForgeScale predictive chunk tickets enabled` at startup.
 Every five ticks a worker can project horizontal movement from detached
