@@ -27,8 +27,10 @@ class ForgeScaleTest(unittest.TestCase):
                     self.assertEqual(jar.read(path), (build.SOURCE / path).read_bytes())
             args = ["benchmark"] if os.environ.get("FORGESCALE_BENCHMARK") else []
             lights, = (ROOT / "mods").glob("dynamiclights-*.jar")
+            valhelsia, = (ROOT / "mods").glob("valhelsia_structures-forge-*.jar")
+            moogs, = (ROOT / "mods").glob("MoogsStructureLib-forge-*.jar")
             runtime = os.pathsep.join([str(build.JAR), work, cp, str(ROOT / "mods/scp_ultimate-1.2.2-forge-1.20.1.jar"),
-                                       str(ROOT / "mods/unusualend-2.3.1.2.jar"), str(lights)])
+                                       str(ROOT / "mods/unusualend-2.3.1.2.jar"), str(lights), str(valhelsia), str(moogs)])
             java = [os.environ.get("FORGESCALE_JAVA", "java"), "-Dforgescale.loadedPredicates=true", "-cp", runtime]
             subprocess.run([*java, "serverfixes.forgescale.ForgeScaleSchedulerTest", *args],
                            cwd=work, check=True, timeout=30)

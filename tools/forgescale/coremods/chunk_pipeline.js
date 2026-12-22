@@ -33,8 +33,18 @@ function initializeCoreMod() {
         var wrapped = 0;
         var dependencies = -1;
         var routed = 0;
+        var direct = 0;
         for (var i = 0; i < nodes.length; i++) {
           var node = nodes[i];
+          if (stage === 'full' && node.getOpcode() === O.INVOKEVIRTUAL &&
+              node.owner === 'net/minecraft/world/level/chunk/ChunkStatus' && node.name === 'm_223244_') {
+            var load = new List();
+            load.add(new Var(O.ALOAD, 2));
+            load.add(new Call(O.INVOKESTATIC, 'serverfixes/forgescale/WorldgenDispatcher', 'directLoad',
+              '(' + status + ')V', false));
+            method.instructions.insert(node, load);
+            direct++;
+          }
           // Select parallel continuations separately from the captured level executor.
           if (lane === 'worker' && node.getOpcode() === O.INVOKEVIRTUAL &&
               node.owner === 'java/util/concurrent/CompletableFuture' && node.name === 'thenComposeAsync' &&
@@ -103,7 +113,7 @@ function initializeCoreMod() {
           observed++;
         }
         if ((stage && !observed) || (boundary && observed !== 1) || (lane && wrapped !== 1) ||
-            (lane === 'worker' && routed !== 1))
+            (lane === 'worker' && routed !== 1) || (stage === 'full' && direct !== 1))
           throw new Error('ForgeScale: unexpected chunk pipeline in ' + name);
         return method;
       }

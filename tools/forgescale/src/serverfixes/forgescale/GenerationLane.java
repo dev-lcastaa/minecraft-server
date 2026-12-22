@@ -112,7 +112,7 @@ public final class GenerationLane {
 
     private synchronized Runnable next() {
         if (queue.size() == 0) return null;
-        var task = queue.claim();
+        var task = queue.claim(ChunkPrefetch.RESERVE);
         depth = queue.size();
         return task;
     }

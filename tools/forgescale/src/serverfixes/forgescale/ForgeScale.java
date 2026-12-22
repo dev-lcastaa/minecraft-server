@@ -70,6 +70,7 @@ public final class ForgeScale {
         adaptive = AdaptiveWorkers.start(ChunkWorkers.start(), WorldgenDispatcher.start());
         LogUtils.getLogger().info("ForgeScale generation lanes={} pressure={}", GenerationLane.ENABLED, GenerationLane.PRESSURE);
         StructureHeights.start();
+        LogUtils.getLogger().info("ForgeScale flight reserve={} spatial probes={}", ChunkPrefetch.RESERVE, StructureHeights.SPATIAL);
         LogUtils.getLogger().info("ForgeScale shared level random={} column noise={} start columns={}",
             LevelRandom.ENABLED, ColumnNoise.ENABLED && AquiferSurface.ENABLED, StructureHeights.COLUMNS);
         LogUtils.getLogger().info("ForgeScale chunk trace={}", ChunkPipeline.ENABLED);

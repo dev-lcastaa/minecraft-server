@@ -4,12 +4,14 @@ import com.mojang.logging.LogUtils;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
+import java.util.Optional;
 import java.util.concurrent.CompletionException;
 import java.util.concurrent.ExecutionException;
 import java.util.concurrent.FutureTask;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.function.IntBinaryOperator;
 import java.util.function.BiFunction;
+import java.util.function.Supplier;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.LevelHeightAccessor;
 import net.minecraft.world.level.NoiseColumn;
@@ -26,12 +28,15 @@ import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemp
 
 public final class StructureHeights {
     static final boolean COLUMNS = Boolean.getBoolean("forgescale.startColumns");
+    static final boolean SPATIAL = Boolean.getBoolean("forgescale.spatialProbes")
+        && Boolean.getBoolean("forgescale.parallelStructures");
     public static final boolean DENSITY = Boolean.getBoolean("forgescale.structureDensity");
     static final boolean SPLIT = DENSITY && Boolean.getBoolean("forgescale.splitDensity");
     private final AtomicInteger upperSamples = new AtomicInteger(), upperHits = new AtomicInteger();
     private static final ThreadLocal<Slice> slice = new ThreadLocal<>();
     private final AtomicInteger launches = new AtomicInteger(), reused = new AtomicInteger();
     private final AtomicInteger columnBatches = new AtomicInteger();
+    private final AtomicInteger gridHits = new AtomicInteger(), spawnerColumns = new AtomicInteger();
     private static volatile StructureHeights current;
     private final ChunkWorkers workers;
     private final AtomicInteger corners = new AtomicInteger();
@@ -63,12 +68,14 @@ public final class StructureHeights {
         var active = current;
         if (active != null) LogUtils.getLogger().info(
             "ForgeScale structure heights: cornerBatches={} prepared={} used={} ready={} fallback={} "
-                + "offloaded={} claimed={} failed={} columnBatches={} densityBatches={} densityHits={} upperSamples={} upperHits={}",
+                + "offloaded={} claimed={} failed={} columnBatches={} densityBatches={} densityHits={} upperSamples={} upperHits={} "
+                + "gridHits={} spawnerColumns={}",
             active.corners.getAndSet(0), active.prepared.getAndSet(0), active.used.getAndSet(0),
             active.ready.getAndSet(0), active.fallback.getAndSet(0), active.offloaded.getAndSet(0),
             active.claimed.getAndSet(0), active.failed.getAndSet(0), active.columnBatches.getAndSet(0),
             active.launches.getAndSet(0), active.reused.getAndSet(0),
-            active.upperSamples.getAndSet(0), active.upperHits.getAndSet(0));
+            active.upperSamples.getAndSet(0), active.upperHits.getAndSet(0),
+            active.gridHits.getAndSet(0), active.spawnerColumns.getAndSet(0));
     }
 
     static void runStart(Runnable task) {
@@ -143,22 +150,44 @@ public final class StructureHeights {
             : state.lookup(active, noise, context.m_207115_(), context.m_207114_(), context.m_207113_());
     }
 
-    private static IntBinaryOperator sampler(ChunkGenerator generator, LevelHeightAccessor height, RandomState random) {
-        if (!(generator instanceof NoiseBasedChunkGenerator noise) || !(height instanceof ProtoChunk chunk)
+    private static LevelHeightAccessor detachedBounds(ChunkGenerator generator, LevelHeightAccessor height) {
+        if (!(generator instanceof NoiseBasedChunkGenerator) || !(height instanceof ProtoChunk chunk)
                 || chunk.getClass() != ProtoChunk.class || chunk.m_187675_() || chunk.m_183376_() != null) return null;
+        return LevelHeightAccessor.m_186487_(height.m_141937_(), height.m_141928_());
+    }
+
+    private static IntBinaryOperator sampler(ChunkGenerator generator, LevelHeightAccessor height, RandomState random) {
         // Vanilla noise columns need the dimension bounds, not the mutable protochunk or structure RNG.
-        var bounds = LevelHeightAccessor.m_186487_(height.m_141937_(), height.m_141928_());
-        return (x, z) -> noise.m_214096_(x, z, Heightmap.Types.WORLD_SURFACE_WG, bounds, random);
+        var bounds = detachedBounds(generator, height);
+        return bounds == null ? null : (x, z) -> generator.m_214096_(x, z, Heightmap.Types.WORLD_SURFACE_WG, bounds, random);
     }
 
     public static List<NoiseColumn> columns(List<BlockPos> positions, ChunkGenerator generator,
             LevelHeightAccessor height, RandomState random) {
         var active = current;
-        if (!COLUMNS || active == null || positions.size() != 4 || !(generator instanceof NoiseBasedChunkGenerator noise)
-                || !(height instanceof ProtoChunk chunk) || chunk.getClass() != ProtoChunk.class
-                || chunk.m_187675_() || chunk.m_183376_() != null) return null;
-        var bounds = LevelHeightAccessor.m_186487_(height.m_141937_(), height.m_141928_());
-        return active.sampleColumns(positions, (x, z) -> noise.m_214184_(x, z, bounds, random));
+        if (!COLUMNS || active == null || positions.size() != 4) return null;
+        var bounds = detachedBounds(generator, height);
+        return bounds == null ? null : active.sampleColumns(positions, (x, z) -> generator.m_214184_(x, z, bounds, random));
+    }
+
+    public static Supplier<NoiseColumn> spawnerColumn(ChunkGenerator generator, int x, int z,
+            LevelHeightAccessor height, RandomState random) {
+        var active = current;
+        var bounds = SPATIAL && active != null ? detachedBounds(generator, height) : null;
+        if (bounds != null) {
+            BiFunction<Integer, Integer, NoiseColumn> sample = (cx, cz) -> generator.m_214184_(cx, cz, bounds, random);
+            var task = active.submit(sample, x, z);
+            if (task != null) {
+                active.spawnerColumns.incrementAndGet();
+                return () -> resolve(task, sample, x, z);
+            }
+        }
+        var original = generator.m_214184_(x, z, height, random);
+        return () -> original;
+    }
+
+    public static int[] flatCorners(Structure.GenerationContext context, int x, int dx, int z, int dz) {
+        return SPATIAL ? corners(context, x, dx, z, dz) : null;
     }
 
     <T> List<T> sampleColumns(List<BlockPos> positions, BiFunction<Integer, Integer, T> sample) {
@@ -258,6 +287,36 @@ public final class StructureHeights {
             if (task.isDone()) ready.incrementAndGet();
             return resolve(task, sample, x, z);
         }
+
+        int scan(int x, int z, int lastZ) {
+            // Moogs walks a row in 16-block steps and may reject the structure at any point.
+            // Keep at most two independent probes ahead; never evaluate placement rules here.
+            var value = take(x, z);
+            if (value != null) gridHits.incrementAndGet();
+            for (int next = z + 16; next <= lastZ && next <= z + 32; next += 16)
+                if (!add(x, next)) break;
+            return value == null ? sample.apply(x, z) : value;
+        }
+    }
+
+    public record Grid(Batch batch, Heightmap.Types type, int lastZ) {}
+
+    public static Grid grid(Structure.GenerationContext context, int radius, Optional<Heightmap.Types> projection) {
+        var active = current;
+        if (!SPATIAL || active == null || radius <= 0) return null;
+        var generator = context.f_226622_();
+        var bounds = detachedBounds(generator, context.f_226629_());
+        if (bounds == null) return null;
+        var random = context.f_226624_();
+        var type = projection.orElse(Heightmap.Types.WORLD_SURFACE_WG);
+        var batch = active.new Batch((x, z) -> generator.m_214096_(x, z, type, bounds, random));
+        return new Grid(batch, type, ((context.f_226628_().f_45579_ + radius) << 4) + 7);
+    }
+
+    public static int gridHeight(ChunkGenerator generator, int x, int z, Heightmap.Types type,
+            LevelHeightAccessor height, RandomState random, Grid grid) {
+        if (grid == null || grid.type != type) return generator.m_214096_(x, z, type, height, random);
+        return grid.batch.scan(x, z, grid.lastZ);
     }
 
     public static Batch prepare(List<StructureTemplate.StructureBlockInfo> connectors, boolean rigid,

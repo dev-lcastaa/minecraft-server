@@ -513,8 +513,9 @@ volume mapping from `7e253d59`, set `FORGESCALE_PARALLEL_CHUNKS`,
 `FORGESCALE_STRUCTURE_DENSITY`, `FORGESCALE_FAST_WRAP`, `FORGESCALE_REGION_INDEX`,
 `FORGESCALE_ADAPTIVE_FLIGHT`, `FORGESCALE_ELASTIC_TICKETS`, `FORGESCALE_COLLISION_TURNS`,
 `FORGESCALE_SPLIT_DENSITY`, `FORGESCALE_START_TURNS`, `FORGESCALE_AQUIFER_SEARCH`,
-`FORGESCALE_FLUID_NOISE`, `FORGESCALE_START_NOISE`, `FORGESCALE_GENERATION_LANES`
-and `FORGESCALE_GENERATION_PRESSURE` to `false`, and
+`FORGESCALE_FLUID_NOISE`, `FORGESCALE_START_NOISE`, `FORGESCALE_GENERATION_LANES`,
+`FORGESCALE_GENERATION_PRESSURE`, `FORGESCALE_FLIGHT_RESERVE` and
+`FORGESCALE_SPATIAL_PROBES` to `false`, and
 redeploy. Confirm the original volume is mounted, the three experimental
 worker counts are zero and the experimental switches are off. Keep the
 shared RNG fix separate from performance experiments. Do not delete either volume.
@@ -883,6 +884,31 @@ Compare `workerQueue` and `workerRun` (now level writer jobs), `peakQueued`,
 throughput and actual collision waits. Disable pressure alone to isolate
 admission and scaling changes. Set both switches to `false` and recreate
 the container to restore Test T scheduling.
+
+**Test V: flight reserve and structure probes (ForgeScale 2.12.0).** Check
+for `ForgeScale flight reserve=true spatial probes=true`. To restore Test U
+scheduling, set both switches below to `false` and recreate the container.
+
+- `FORGESCALE_FLIGHT_RESERVE` requires adaptive flight and generation
+  pressure. Keep two imminent admissions per five ticks during congestion,
+  still capped at six active tickets. Extend the immediate path from eight
+  to fourteen ticks and include the ETA 14-15 priority bucket in the level
+  writer's existing one-in-four reservations. Distant prefetch still stops
+  under pressure. `reserved` counts new tickets beyond the old cutoff.
+- `FORGESCALE_SPATIAL_PROBES` requires parallel structures. Look ahead up to
+  two coordinates within each Moogs terrain-check row. Sample Valhelsia
+  flatness corners concurrently and overlap spawner-room column sampling
+  with height checks. Only detached terrain queries go to structure workers;
+  placement rules, RNG and writes remain on the original thread. Check
+  `gridHits`, `cornerBatches`, `spawnerColumns`, `fallback` and `failed`.
+- `directLoads` counts eligible statuses already satisfied when ChunkMap
+  schedules them, before the generation dispatcher. `readyLoads` counts
+  pass-through loads found after dependencies resolve; `parallelLoads`
+  counts those accepted by workers. Do not force an already-ready load
+  through another queue to increase the parallel count.
+
+Compare five-minute flights over matching fresh snapshots. Check collision
+waits, generated FULL/s, queue tails and saved structure integrity after reload.
 
 **Predictive prefetch:** set `FORGESCALE_PREFETCH=true` with the
 scheduler enabled. Verify `ForgeScale predictive chunk tickets enabled` at startup.

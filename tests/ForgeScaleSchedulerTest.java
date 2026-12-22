@@ -28,6 +28,7 @@ public class ForgeScaleSchedulerTest {
         orderedStarts();
         generationLanes(args.length > 0);
         generationPressure();
+        flightBursts(args.length > 0);
         reservedTurns();
         structureBursts(args.length > 0);
         adaptiveFlight();
@@ -37,6 +38,7 @@ public class ForgeScaleSchedulerTest {
         regionQueries();
         terrainWorkers();
         structureHeights();
+        spatialProbes();
         loopTiming();
         prediction();
         tickets();
@@ -64,6 +66,30 @@ public class ForgeScaleSchedulerTest {
             }
             if (slice.lookup(heights, noise, -32, 3, 8) != null || slice.lookup(heights, noise, -32, 328, 8) != null
                     || slice.lookup(heights, noise, -32, 0, 9) != null) throw new AssertionError("Wrong density reuse");
+        }
+    }
+
+    private static void spatialProbes() throws Exception {
+        try (var pool = new ChunkWorkers(2, 4, "structure")) {
+            var heights = new StructureHeights(pool);
+            var together = new CountDownLatch(3);
+            var seen = java.util.concurrent.ConcurrentHashMap.<String>newKeySet();
+            var grid = heights.new Batch((x, z) -> {
+                if (!seen.add(x + ":" + z) || z > 7) throw new AssertionError("Invalid grid sample");
+                together.countDown();
+                try {
+                    if (!together.await(5, TimeUnit.SECONDS)) throw new AssertionError("Serialized grid");
+                } catch (InterruptedException e) {
+                    throw new AssertionError(e);
+                }
+                return x * 100 + z;
+            });
+            for (int x : List.of(-9, 7, 23))
+                for (int z = -25; z <= 7; z += 16)
+                    if (grid.scan(x, z, 7) != x * 100 + z) throw new AssertionError("Wrong grid coordinate");
+            if (seen.size() != 9) throw new AssertionError("Lost grid sample");
+            pool.close();
+            if (grid.scan(39, -25, 7) != 3875) throw new AssertionError("Rejected probe fallback");
         }
     }
 
@@ -313,10 +339,34 @@ public class ForgeScaleSchedulerTest {
         for (int i = 0; i < 9; i++) {
             budget.pressure(6);
             budget.adjust(6, true, true);
-            if (budget.admissions() != 1 || budget.capacity != 6) throw new AssertionError("Premature recovery");
+            if (budget.admissions(false) != 1 || budget.capacity != 6) throw new AssertionError("Premature recovery");
         }
         budget.pressure(6);
-        if (budget.admissions() != 2) throw new AssertionError("Prediction did not resume");
+        if (budget.admissions(false) != 2) throw new AssertionError("Prediction did not resume");
+        var tickets = new ChunkPrefetch.Tickets();
+        var flight = tickets.budget;
+        flight.pressure(374);
+        var origin = new Position(UUID.randomUUID(), "overworld", 0, 8, true);
+        var corridor = ChunkPlanner.imminent(origin, 4, 0, flight.lead(true), 8);
+        if (flight.admissions(true) != 2 || corridor.stream().noneMatch(t -> t.arrival() == 12)
+                || flight.lead(false) >= 14) throw new AssertionError("Missing Test U collision lead");
+        var targets = List.of(new Target(new Key("overworld", 1, 0), origin, 3),
+            new Target(new Key("overworld", 2, 0), origin, 12),
+            new Target(new Key("overworld", 3, 0), origin, 14),
+            new Target(new Key("overworld", 4, 0), origin, 15));
+        var acquired = new ArrayList<Double>();
+        java.util.function.Function<Target, ChunkPrefetch.Request> acquire = target -> {
+            acquired.add(target.arrival());
+            return new ChunkPrefetch.Request(() -> false, () -> {}, () -> new CompletableFuture<>());
+        };
+        tickets.imminent(targets, 0, flight.admissions(true), true, acquire);
+        if (!acquired.equals(List.of(3.0, 12.0))) throw new AssertionError("Lost second admission");
+        tickets.imminent(targets, 5, flight.admissions(false), false, acquire);
+        if (acquired.size() != 2) throw new AssertionError("Legacy cutoff changed");
+        tickets.imminent(targets, 10, flight.admissions(true), true, acquire);
+        if (!acquired.equals(List.of(3.0, 12.0, 14.0)) || tickets.reserved != 2)
+            throw new AssertionError("Duplicate or distant congestion admission");
+        tickets.expire(Long.MAX_VALUE);
         try (var terrain = new ChunkWorkers(4, 8); var dispatch = new ChunkWorkers(2, 8, "worldgen")) {
             var policy = new AdaptiveWorkers(terrain, dispatch, null);
             for (int i = 0; i < 3; i++) policy.adjust(8, .3, 0, 0, 349);
@@ -632,6 +682,41 @@ public class ForgeScaleSchedulerTest {
         if (!results.subList(0, 5).equals(List.of(40, 0, 1, 2, 41))
                 || results.size() != 43 || results.stream().distinct().count() != 43)
             throw new AssertionError("Reservation bypass or fairness " + results);
+    }
+
+    private static void flightBursts(boolean report) {
+        // Test U's three high-pressure flight windows. The fourth window had no ray observations.
+        int[] depths = {60, 85, 63};
+        int[] serviceUs = {7228, 10146, 7522};
+        var key = new Key("overworld", -4, 8);
+        for (int eta : new int[] {3, 12, 14, 16}) {
+            long[] wait = new long[2];
+            ChunkPriority.flight(java.util.Map.of(key, eta));
+            for (int w = 0; w < depths.length; w++) for (int phase = 0; phase < 4; phase++) {
+                for (int mode = 0; mode < 2; mode++) {
+                    var queue = new WorldgenDispatcher.Turns(true);
+                    for (int i = 0; i < phase; i++) {
+                        queue.enqueue(() -> {}, 0, null);
+                        queue.claim(mode == 1).run();
+                    }
+                    var order = new ArrayList<Integer>();
+                    for (int i = 0; i < depths[w]; i++) {
+                        int id = i;
+                        queue.enqueue(() -> order.add(id), 0, i == depths[w] - 1 ? new ChunkPriority(key, 0) : null);
+                    }
+                    while (queue.size() > 0) queue.claim(mode == 1).run();
+                    int index = order.indexOf(depths[w] - 1);
+                    if (index < 0 || order.stream().distinct().count() != depths[w]
+                            || mode == 1 && eta <= 14 && index > 3) throw new AssertionError("Flight turn lost");
+                    wait[mode] += (long) index * serviceUs[w];
+                }
+            }
+            ChunkPriority.reset();
+            if (eta == 12 || eta == 14 ? wait[1] >= wait[0] : wait[1] != wait[0])
+                throw new AssertionError("Wrong flight reservation window");
+            if (report) System.out.printf("Test U modeled ETA %d queue wait: %.1f -> %.1f ms%n",
+                eta, wait[0] / 12000.0, wait[1] / 12000.0);
+        }
     }
 
     private static void structureBursts(boolean report) {

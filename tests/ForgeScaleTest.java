@@ -75,7 +75,7 @@ public class ForgeScaleTest {
         try (var script = ForgeScaleTest.class.getResourceAsStream("/coremods/chunk_pipeline.js")) {
             engine.eval(new String(script.readAllBytes(), StandardCharsets.UTF_8));
         }
-        checkHooks(engine, Map.of("full", List.of("begin", "full", "full", "full"),
+        checkHooks(engine, Map.of("full", List.of("begin", "full", "directLoad", "full", "full"),
                 "dependencies", List.of("begin", "observe", "route", "dispatch", "tag", "select"),
                 "lane_drain", List.of("busy"), "read", List.of("begin", "observe"),
                 "publish", List.of("dispatch"), "generate", List.of("begin", "generate")));
@@ -83,6 +83,8 @@ public class ForgeScaleTest {
             engine.eval(new String(script.readAllBytes(), StandardCharsets.UTF_8));
         }
         checkHooks(engine, Map.of("structure_corners", List.of("corners"),
+            "flat_corners", List.of("flatCorners"), "grid", List.of("grid", "gridHeight"),
+            "spawner", List.of("spawnerColumn"), "deep_spawner", List.of("spawnerColumn"),
             "portal_columns", List.of("columns"),
             "jigsaw_heights", List.of("prepare", "height", "height")));
         try (var script = ForgeScaleTest.class.getResourceAsStream("/coremods/noise.js")) {
@@ -146,6 +148,7 @@ public class ForgeScaleTest {
                 .map(c -> c.name).toList();
             if (!calls.equals(entry.getValue())) throw new AssertionError(name + calls);
             if (entry.getKey().equals("structure_corners") || entry.getKey().equals("jigsaw_heights")
+                    || Set.of("flat_corners", "grid", "spawner", "deep_spawner", "full").contains(entry.getKey())
                     || entry.getKey().equals("portal_columns")
                     || entry.getKey().equals("dependencies") || entry.getKey().equals("lane_drain") || entry.getKey().equals("base_height")
                     || entry.getKey().equals("noise_chunk") || entry.getKey().equals("router")
@@ -158,7 +161,17 @@ public class ForgeScaleTest {
                 owner.accept(writer);
                 byte[] bytes = writer.toByteArray();
                 new ClassLoader(ForgeScaleTest.class.getClassLoader()) {
-                    void verify() {
+                    void verify() throws IOException {
+                        // The provider codecs use protected access within the same runtime package.
+                        if (entry.getKey().endsWith("spawner")) {
+                            String pkg = target.substring(0, target.lastIndexOf('.') + 1);
+                            for (String base : List.of("UniformHeightProvider", "BelowSurfaceHeightProvider")) {
+                                try (var input = getResourceAsStream((pkg + base).replace('.', '/') + ".class")) {
+                                    byte[] parent = input.readAllBytes();
+                                    defineClass(pkg + base, parent, 0, parent.length);
+                                }
+                            }
+                        }
                         defineClass(null, bytes, 0, bytes.length).getDeclaredMethods();
                     }
                 }.verify();

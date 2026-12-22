@@ -33,6 +33,8 @@ public final class WorldgenDispatcher {
     private final AtomicInteger lighting = new AtomicInteger();
     private final AtomicInteger publication = new AtomicInteger();
     private final AtomicInteger loaded = new AtomicInteger();
+    private final AtomicInteger directLoads = new AtomicInteger();
+    private final AtomicInteger readyLoads = new AtomicInteger();
     private final ChunkWorkers workers;
     private final AtomicInteger serial = new AtomicInteger();
     private final AtomicInteger fallback = new AtomicInteger();
@@ -63,12 +65,12 @@ public final class WorldgenDispatcher {
         if (active != null) LogUtils.getLogger().info(
             "ForgeScale worldgen dispatched: biomes={} noise={} surface={} serial={} fallback={} "
                 + "references={} lighting={} publicationHandoffs={} orderedStarts={} collisionBypasses={} "
-                + "startBypasses={} peakPendingStarts={} parallelLoads={}",
+                + "startBypasses={} peakPendingStarts={} parallelLoads={} directLoads={} readyLoads={}",
             active.biomes.getAndSet(0), active.noise.getAndSet(0), active.surface.getAndSet(0),
             active.serial.getAndSet(0), active.fallback.getAndSet(0), active.references.getAndSet(0),
             active.lighting.getAndSet(0), active.publication.getAndSet(0), active.ordered.getAndSet(0),
             bypasses.getAndSet(0), active.startBypasses.getAndSet(0), active.peakStarts.getAndSet(0),
-            active.loaded.getAndSet(0));
+            active.loaded.getAndSet(0), active.directLoads.getAndSet(0), active.readyLoads.getAndSet(0));
     }
 
     public static Executor select(Executor mailbox, CompletableFuture<Either<List<ChunkAccess>,
@@ -108,16 +110,25 @@ public final class WorldgenDispatcher {
             : status == ChunkStatus.f_62316_ ? active.references
             : status == ChunkStatus.f_279614_ || status == ChunkStatus.f_62323_ ? active.lighting
             : status == ChunkStatus.f_62326_ ? active.publication : null;
-        // Only these statuses use vanilla's pass-through LoadingTask.
-        boolean passthrough = GenerationLane.ENABLED && (status == ChunkStatus.f_62317_
-            || status == ChunkStatus.f_62318_ || status == ChunkStatus.f_62319_
-            || EXPANDED && (status == ChunkStatus.f_62316_ || status == ChunkStatus.f_62320_
-                || status == ChunkStatus.f_62322_ || status == ChunkStatus.f_62324_));
+        boolean passthrough = passThrough(status);
         if ((counter == null && !passthrough) || !(generator instanceof NoiseBasedChunkGenerator)) {
             active.serial.incrementAndGet();
             return mailbox;
         }
         return active.ready(mailbox, dependencies, status.m_62482_(), urgent, counter, passthrough ? status : null);
+    }
+
+    private static boolean passThrough(ChunkStatus status) {
+        return GenerationLane.ENABLED && (status == ChunkStatus.f_62317_
+            || status == ChunkStatus.f_62318_ || status == ChunkStatus.f_62319_
+            || EXPANDED && (status == ChunkStatus.f_62316_ || status == ChunkStatus.f_62320_
+                || status == ChunkStatus.f_62322_ || status == ChunkStatus.f_62324_));
+    }
+
+    // ChunkMap can finish an already-generated status before building a dependency future.
+    public static void directLoad(ChunkStatus status) {
+        var active = current;
+        if (active != null && passThrough(status)) active.directLoads.incrementAndGet();
     }
 
     private Turns legacyStarts(ServerLevel level) {
@@ -193,11 +204,16 @@ public final class WorldgenDispatcher {
         }
 
         Runnable claim() {
+            return claim(false);
+        }
+
+        Runnable claim(boolean flightReserve) {
             int best = 0;
             long rank = Long.MAX_VALUE;
             // One in four turns can reach past the age cutoff. Never idle a worker.
             boolean reserved = reserve && (turns++ & 3) == 0;
-            int urgent = -1, highest = 21;
+            // Flight priority buckets cover two ticks each. Include ETA 14-15 on the level lane.
+            int urgent = -1, highest = flightReserve ? 19 : 21;
             for (int i = 0; i < pending.size(); i++) {
                 var entry = pending.get(i);
                 if (!reserved && entry.order - 32 >= rank) break;
@@ -237,6 +253,7 @@ public final class WorldgenDispatcher {
             var chunks = result == null ? null : result.left().orElse(null);
             boolean load = passthrough != null && chunks != null && !chunks.isEmpty()
                 && chunks.get(chunks.size() / 2).m_6415_().m_62427_(passthrough);
+            if (load) readyLoads.incrementAndGet();
             if (!load && (counter == null || chunks == null || chunks.isEmpty() || !eligible(chunks, parent))) {
                 serial.incrementAndGet();
             } else if (workers.submit(task, (urgent ? 8 : 0) + (load ? 1 : 0),

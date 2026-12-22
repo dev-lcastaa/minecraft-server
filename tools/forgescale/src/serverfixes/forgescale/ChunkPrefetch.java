@@ -25,6 +25,7 @@ final class ChunkPrefetch {
     static final boolean ASYNC = Boolean.getBoolean("forgescale.asyncReadiness");
     static final boolean ADAPTIVE = ASYNC && CORRIDOR && Boolean.getBoolean("forgescale.adaptiveFlight");
     static final boolean ELASTIC = ASYNC && CORRIDOR && Boolean.getBoolean("forgescale.elasticTickets");
+    static final boolean RESERVE = ADAPTIVE && GenerationLane.PRESSURE && Boolean.getBoolean("forgescale.flightReserve");
     static final int LIFETIME = 80;
     private static final TicketType<Long> TYPE = TicketType.m_9465_("forgescale_prefetch", Long::compare, LIFETIME);
     private final Map<UUID, Position> previous = new HashMap<>();
@@ -41,6 +42,7 @@ final class ChunkPrefetch {
     record Request(BooleanSupplier loaded, Runnable release, Supplier<CompletableFuture<Boolean>> start) {}
 
     static final class FlightBudget {
+        static final int RESERVED_LEAD = 14;
         private double latency = 8;
         private int demand, recovery;
         private boolean congested;
@@ -63,8 +65,12 @@ final class ChunkPrefetch {
             }
         }
 
-        int admissions() {
-            return congested ? 1 : capacity > 6 ? 3 : 2;
+        int admissions(boolean reserve) {
+            return congested && !reserve ? 1 : capacity > 6 ? 3 : 2;
+        }
+
+        int lead(boolean reserve) {
+            return reserve ? Math.max(RESERVED_LEAD, horizon()) : horizon();
         }
 
         void sample(int ticks) {
@@ -94,7 +100,7 @@ final class ChunkPrefetch {
         private final Map<Key, Lease> active = new java.util.LinkedHashMap<>();
         private final HashSet<Key> completed = new HashSet<>();
         private final Map<Key, CompletableFuture<Boolean>> futures = new HashMap<>();
-        int loaded, expired, hits, misses, readyTicks, started, recycled, unavailable, failed;
+        int loaded, expired, hits, misses, readyTicks, started, recycled, unavailable, failed, reserved;
 
         void pump() {
             int budget = 2;
@@ -142,6 +148,15 @@ final class ChunkPrefetch {
 
         int admit(List<Target> targets, long tick, Function<Target, Request> acquire) {
             return admit(targets, tick, 2, acquire);
+        }
+
+        int imminent(List<Target> targets, long tick, int limit, boolean reserve, Function<Target, Request> acquire) {
+            return admit(targets, tick, limit, target -> {
+                if (target.arrival() > (reserve ? FlightBudget.RESERVED_LEAD : 8)) return null;
+                var lease = acquire.apply(target);
+                if (lease != null && target.arrival() > 8) reserved++;
+                return lease;
+            });
         }
 
         int admit(List<Target> targets, long tick, int limit, Function<Target, Request> acquire) {
@@ -200,8 +215,8 @@ final class ChunkPrefetch {
     void beginTick(MinecraftServer server) {
         if (!ASYNC) return;
         if (GenerationLane.PRESSURE) tickets.budget.pressure(GenerationLane.backlog());
-        if (tick % ChunkPlanner.INTERVAL == 0) admissions = tickets.budget.admissions();
-        else if (tickets.budget.congested) admissions = Math.min(admissions, 1);
+        if (tick % ChunkPlanner.INTERVAL == 0) admissions = tickets.budget.admissions(RESERVE);
+        else if (tickets.budget.congested) admissions = Math.min(admissions, tickets.budget.admissions(RESERVE));
         tickets.pump();
         if (!CORRIDOR) return;
         var imminent = new ArrayList<Target>();
@@ -209,15 +224,14 @@ final class ChunkPrefetch {
             if (!player.m_21255_()) continue;
             var v = player.m_20184_();
             imminent.addAll(ADAPTIVE
-                ? ChunkPlanner.imminent(position(player), v.f_82479_, v.f_82481_, tickets.budget.horizon(),
+                ? ChunkPlanner.imminent(position(player), v.f_82479_, v.f_82481_, tickets.budget.lead(RESERVE),
                     server.m_6846_().m_11312_())
                 : ChunkPlanner.imminent(position(player), v.f_82479_, v.f_82481_));
         }
         imminent.sort(java.util.Comparator.comparingDouble(Target::arrival));
         if (ADAPTIVE) ahead = imminent;
         if (ChunkPriority.FLIGHT) prioritize(server, imminent, tick);
-        int added = tickets.admit(imminent, tick, admissions, target ->
-            target.arrival() <= 8 ? request(server, target) : null);
+        int added = tickets.imminent(imminent, tick, admissions, RESERVE, target -> request(server, target));
         immediate += added;
         if (added > 0) tickets.publish(tick);
         requested += added;
@@ -291,10 +305,12 @@ final class ChunkPrefetch {
         if (tick % 1200 == 0) {
             LogUtils.getLogger().info("ForgeScale prefetch 1200 ticks: requested={} active={} throttled={} "
                     + "ready={} readyTicksTotal={} expiredUnready={} rayHits={} rayMisses={} "
-                    + "futureRequests={} unavailable={} recycled={} immediate={} failed={} horizon={} capacity={} peakCapacity={} ahead={} limitedTicks={}",
+                    + "futureRequests={} unavailable={} recycled={} immediate={} failed={} horizon={} capacity={} peakCapacity={} ahead={} limitedTicks={} reserved={}",
                 requested, tickets.active.size(), throttled, tickets.loaded, tickets.readyTicks,
                 tickets.expired, tickets.hits, tickets.misses, tickets.started, tickets.unavailable, tickets.recycled, immediate, tickets.failed,
-                ADAPTIVE ? tickets.budget.horizon() : 8, tickets.budget.capacity, peakCapacity, extended, tickets.budget.limitedTicks);
+                ADAPTIVE ? tickets.budget.lead(RESERVE) : 8, tickets.budget.capacity, peakCapacity, extended,
+                tickets.budget.limitedTicks, tickets.reserved);
+            tickets.reserved = 0;
             tickets.budget.limitedTicks = 0;
             peakCapacity = tickets.budget.capacity;
             extended = 0;

@@ -9,7 +9,7 @@ Check off a milestone when its acceptance criteria are met. Record the date,
 commit, evidence and any rollout decision below. A tested prototype is not a
 production rollout.
 
-## Current engine target: Test U generation scheduling
+## Current engine target: Test V flight reserve and spatial structure probes
 
 Replace the scheduling of real chunk work, not the callers that request it.
 Keep existing compatibility hooks independently switchable; do not count
@@ -179,6 +179,24 @@ turns, not entire future chains: generator follow-ups may need that same
 executor to complete. This does not make arbitrary structure callbacks safe
 to run concurrently within a dimension. Verify queue tails, collision waits,
 completed route and saved structures on equivalent snapshots before rollout.
+
+Test U (`c329e964`, 2026-12-22 17:01 UTC) recorded 67 slow collision
+waits totaling 36.252 s. Of 28 without a ticket, 19 had an ETA of 11-14
+ticks and accounted for 9.192 s of wait. These forecasts do not establish
+that earlier tickets would have completed in time. Four complete telemetry
+windows averaged 9.763 generated FULL/s. Spark sampled about 100 s under
+structure starts, including 60.8 s under base height queries. Valhelsia
+and Moogs were active, while the vanilla corner hook recorded no batches.
+
+**Test V (mod 2.12.0):** Extend the imminent flight window and schedule
+independent terrain probes within modded structure checks. Keep the writer
+for unverified callbacks; distance alone cannot isolate mutable mod state.
+The offline queue test uses Test U's three active flight window peaks
+(60, 85, 63) and mean service times (7.228, 10.146, 7.522 ms). With one
+urgent dependency at the tail and all four reservation phases, modeled
+mean queue wait at ETA 12 fell from 415.7 to 12.4 ms. ETA 3 and 16 were
+unchanged. The log does not contain exact enqueue order, ticket availability
+or world state. Measure end-to-end stalls and throughput live before rollout.
 
 ## Milestones
 
