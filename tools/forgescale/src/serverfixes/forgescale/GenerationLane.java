@@ -1,32 +1,47 @@
 package serverfixes.forgescale;
 
 import com.mojang.logging.LogUtils;
+import java.util.ArrayDeque;
+import java.util.ArrayList;
 import java.util.WeakHashMap;
 import java.util.concurrent.Executor;
-import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.RejectedExecutionException;
 import java.util.concurrent.atomic.AtomicInteger;
+import java.util.concurrent.ConcurrentHashMap;
 import net.minecraft.Util;
 import net.minecraft.server.level.ChunkHolder;
 import net.minecraft.server.level.ChunkLevel;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.chunk.ChunkStatus;
 
-// One writer per level from initial spawn through shutdown, independent of the
-// lifetime of ForgeScale's optional worker pools. Idle lanes retain no level.
+// Spatial stages own disjoint WorldGenRegion footprints; all other stages remain exclusive.
 public final class GenerationLane {
     static final boolean ENABLED = Boolean.getBoolean("forgescale.worldgenDispatcher")
         && Boolean.getBoolean("forgescale.generationLanes");
     static final boolean PRESSURE = ENABLED && Boolean.getBoolean("forgescale.generationPressure");
+    static final boolean REGIONS = ENABLED && Boolean.getBoolean("forgescale.parallelRegions");
+    static final int PARALLELISM = 4;
     private static final WeakHashMap<ServerLevel, GenerationLane> levels = new WeakHashMap<>();
     private static final AtomicInteger submitted = new AtomicInteger(), peak = new AtomicInteger();
-    private static final AtomicInteger bypasses = new AtomicInteger();
+    private static final AtomicInteger bypasses = new AtomicInteger(), conflictWaits = new AtomicInteger();
+    private static final AtomicInteger spatial = new AtomicInteger(), exclusive = new AtomicInteger();
+    private static final AtomicInteger concurrentPeak = new AtomicInteger();
     private static final ConcurrentHashMap<ChunkStatus, AtomicInteger> stages = new ConcurrentHashMap<>();
+
+    private record Job(long order, Runnable task, int bonus, ChunkPriority priority,
+            int x, int z, int radius, Executor target, Executor fallback) {
+        boolean spatial() { return radius >= 0; }
+    }
+
     private final Executor executor;
-    private final WorldgenDispatcher.Turns queue = new WorldgenDispatcher.Turns(
-        WorldgenDispatcher.START_TURNS, bypasses, null);
-    private volatile int depth;
-    private volatile boolean running;
+    private final ArrayList<Job> pending = new ArrayList<>(512);
+    private final ArrayDeque<Job> overflow = new ArrayDeque<>();
+    private final ArrayList<Job> active = new ArrayList<>(PARALLELISM);
+    private final ArrayDeque<Job> fallback = new ArrayDeque<>();
+    private final ArrayDeque<Job> claimedFallback = new ArrayDeque<>();
+    private long sequence;
+    private int turns, depth;
+    private boolean fallbackMode, fallbackRunning;
 
     GenerationLane(Executor executor) {
         this.executor = executor;
@@ -34,10 +49,18 @@ public final class GenerationLane {
 
     public static Executor route(Executor vanilla, ServerLevel level, ChunkHolder holder, ChunkStatus status) {
         if (!ENABLED) return vanilla;
+        return routeTo(null, null, level, holder, status);
+    }
+
+    static Executor routeTo(Executor target, Executor fallback, ServerLevel level,
+            ChunkHolder holder, ChunkStatus status) {
+        if (!ENABLED) return target;
         GenerationLane lane;
         synchronized (levels) {
             lane = levels.computeIfAbsent(level, ignored -> new GenerationLane(Util.m_183991_()));
         }
+        var owner = target == null ? lane.executor : target;
+        var fallbackExecutor = fallback == null ? lane.executor : fallback;
         var pos = holder.m_140092_();
         var priority = ChunkPriority.ENABLED
             ? ChunkPriority.forStage(level, pos.f_45578_, pos.f_45579_, status) : null;
@@ -45,17 +68,31 @@ public final class GenerationLane {
             || status == ChunkStatus.f_62323_ || status == ChunkStatus.f_62326_;
         int bonus = (holder.m_140093_() <= ChunkLevel.m_287141_(ChunkStatus.f_62326_) ? 8 : 0)
             + (finish ? 2 : 0);
+        int radius = REGIONS ? spatialRadius(status) : -1;
         return task -> {
-            lane.submit(task, bonus, priority);
+            lane.submit(task, bonus, priority, pos.f_45578_, pos.f_45579_,
+                REGIONS ? spatialRadius(status) : -1, owner, fallbackExecutor);
             stages.computeIfAbsent(status, ignored -> new AtomicInteger()).incrementAndGet();
         };
+    }
+
+    static Executor background() {
+        return Util.m_183991_();
+    }
+
+    static int spatialRadius(ChunkStatus status) {
+        if (status == ChunkStatus.f_62317_ || status == ChunkStatus.f_62318_) return 0;
+        if (status != ChunkStatus.f_62319_ && status != ChunkStatus.f_62320_
+                && status != ChunkStatus.f_62322_) return -1;
+        int radius = status.m_62488_();
+        return radius >= 0 && radius <= 8 ? radius : -1;
     }
 
     public static boolean busy(boolean vanilla, ServerLevel level) {
         if (vanilla || !ENABLED) return vanilla;
         synchronized (levels) {
             var lane = levels.get(level);
-            return lane != null && lane.running;
+            return lane != null && lane.busy();
         }
     }
 
@@ -63,7 +100,7 @@ public final class GenerationLane {
         if (!PRESSURE) return 0;
         int max = 0;
         synchronized (levels) {
-            for (var lane : levels.values()) max = Math.max(max, lane.depth);
+            for (var lane : levels.values()) max = Math.max(max, lane.depth());
         }
         return max;
     }
@@ -72,79 +109,229 @@ public final class GenerationLane {
         if (!ENABLED) return;
         var counts = new java.util.TreeMap<String, Integer>();
         stages.forEach((status, count) -> counts.put(status.toString(), count.getAndSet(0)));
-        LogUtils.getLogger().info("ForgeScale generation lanes: submitted={} peakQueued={} bypasses={} stages={}",
-            submitted.getAndSet(0), peak.getAndSet(0), bypasses.getAndSet(0), counts);
+        LogUtils.getLogger().info("ForgeScale generation lanes: submitted={} peakQueued={} bypasses={} "
+                + "spatial={} exclusive={} conflictWaits={} concurrentPeak={} stages={}",
+            submitted.getAndSet(0), peak.getAndSet(0), bypasses.getAndSet(0), spatial.getAndSet(0),
+            exclusive.getAndSet(0), conflictWaits.getAndSet(0), concurrentPeak.getAndSet(0), counts);
     }
 
-    synchronized void submit(Runnable task, int bonus, ChunkPriority priority) {
-        queue.enqueue(task, bonus, priority);
-        depth = queue.size();
-        peak.accumulateAndGet(depth, Math::max);
-        if (!running) {
-            running = true;
-            try {
-                executor.execute(this::drain);
-            } catch (RejectedExecutionException failure) {
-                // No other producer can enqueue behind a rejected first launch.
-                if (running) {
-                    queue.claim();
-                    depth = 0;
-                    running = false;
+    void submit(Runnable task, int bonus, ChunkPriority priority) {
+        submit(task, bonus, priority, 0, 0, -1, executor, executor);
+    }
+
+    void submit(Runnable task, int bonus, ChunkPriority priority, int x, int z, int radius) {
+        submit(task, bonus, priority, x, z, radius, executor, executor);
+    }
+
+    private void submit(Runnable task, int bonus, ChunkPriority priority, int x, int z,
+            int radius, Executor target, Executor fallbackExecutor) {
+        var launches = new ArrayList<Job>();
+        boolean drainFallback;
+        synchronized (this) {
+            if (fallbackMode) throw new RejectedExecutionException("Generation lane executor has shut down");
+            var job = new Job(sequence++, task, bonus, priority, x, z, radius, target, fallbackExecutor);
+            enqueue(job);
+            depth = pending.size() + overflow.size();
+            peak.accumulateAndGet(depth, Math::max);
+            submitted.incrementAndGet();
+            prepare(launches);
+            drainFallback = beginFallback();
+        }
+        dispatch(launches);
+        if (drainFallback) drainFallback();
+    }
+
+    private void enqueue(Job job) {
+        if (pending.size() < 512) pending.add(job);
+        else overflow.addLast(job);
+    }
+
+    private boolean busy() {
+        synchronized (this) {
+            return !active.isEmpty() || !pending.isEmpty() || !overflow.isEmpty()
+                || !fallback.isEmpty() || !claimedFallback.isEmpty();
+        }
+    }
+
+    private int depth() {
+        synchronized (this) {
+            return pending.size() + overflow.size();
+        }
+    }
+
+    private void prepare(ArrayList<Job> launches) {
+        if (fallbackMode) return;
+        while (active.size() < PARALLELISM) {
+            long serialBarrier = Long.MAX_VALUE;
+            for (var job : pending) if (!job.spatial()) serialBarrier = Math.min(serialBarrier, job.order);
+            int best = -1, urgent = -1, highest = 21;
+            long rank = Long.MAX_VALUE;
+            boolean reserved = WorldgenDispatcher.START_TURNS && (turns & 3) == 0;
+            boolean blocked = false;
+            for (int i = 0; i < pending.size(); i++) {
+                var job = pending.get(i);
+                if (job.order > serialBarrier && job.spatial()) continue;
+                if (!available(job)) {
+                    blocked = true;
+                    continue;
                 }
-                throw failure;
+                int boost = job.priority == null ? job.bonus : job.priority.rankBonus(job.bonus);
+                if (reserved && boost > highest) {
+                    urgent = i;
+                    highest = boost;
+                }
+                if (job.order - boost < rank) {
+                    best = i;
+                    rank = job.order - boost;
+                }
             }
+            if (urgent >= 0 && urgent != best) best = urgent;
+            if (best < 0) {
+                if (blocked && !active.isEmpty()) conflictWaits.incrementAndGet();
+                return;
+            }
+            if (WorldgenDispatcher.START_TURNS) turns++;
+            var job = pending.remove(best);
+            if (!overflow.isEmpty()) pending.add(overflow.removeFirst());
+            active.add(job);
+            depth = pending.size() + overflow.size();
+            if (job.spatial()) spatial.incrementAndGet();
+            else exclusive.incrementAndGet();
+            concurrentPeak.accumulateAndGet(active.size(), Math::max);
+            launches.add(job);
+            if (!job.spatial()) return;
         }
-        submitted.incrementAndGet();
     }
 
-    private void drain() {
-        try {
-            // Yield the shared background pool between small batches.
-            for (int i = 0; i < 4; i++) {
-                var task = next();
-                if (task == null) break;
-                task.run();
+    private boolean available(Job job) {
+        if (active.isEmpty()) return true;
+        if (!job.spatial()) return false;
+        for (var running : active) {
+            if (!running.spatial() || Math.abs((long) job.x - running.x) <= job.radius + running.radius
+                    && Math.abs((long) job.z - running.z) <= job.radius + running.radius) return false;
+        }
+        return true;
+    }
+
+    private void dispatch(ArrayList<Job> launches) {
+        for (var job : launches) {
+            try {
+                job.target.execute(() -> run(job));
+            } catch (RejectedExecutionException stopped) {
+                if (job.target != job.fallback) {
+                    try {
+                        job.fallback.execute(() -> run(job));
+                    } catch (RejectedExecutionException fallbackStopped) {
+                        reject(job, fallbackStopped);
+                    }
+                } else {
+                    reject(job, stopped);
+                }
             }
+        }
+    }
+
+    private void run(Job job) {
+        try {
+            job.task.run();
         } finally {
-            if (!resume()) drainLocally();
+            finish(job);
         }
     }
 
-    private synchronized Runnable next() {
-        if (queue.size() == 0) return null;
-        var task = queue.claim(ChunkPrefetch.RESERVE);
-        depth = queue.size();
-        return task;
+    private void finish(Job job) {
+        var launches = new ArrayList<Job>();
+        boolean drainFallback;
+        synchronized (this) {
+            active.remove(job);
+            if (fallbackMode) {
+                while (!pending.isEmpty()) fallback.addLast(pending.remove(0));
+                while (!overflow.isEmpty()) fallback.addLast(overflow.removeFirst());
+            } else {
+                prepare(launches);
+            }
+            depth = pending.size() + overflow.size();
+            drainFallback = beginFallback();
+        }
+        dispatch(launches);
+        if (drainFallback) drainFallback();
     }
 
-    private synchronized boolean resume() {
-        if (queue.size() == 0) {
-            running = false;
-            return true;
+    private void reject(Job job, RejectedExecutionException failure) {
+        boolean drainFallback;
+        synchronized (this) {
+            active.remove(job);
+            fallbackMode = true;
+            claimedFallback.addLast(job);
+            while (!pending.isEmpty()) fallback.addLast(pending.remove(0));
+            while (!overflow.isEmpty()) fallback.addLast(overflow.removeFirst());
+            depth = 0;
+            LogUtils.getLogger().warn("ForgeScale draining accepted generation tasks locally after executor shutdown: {}",
+                failure.getMessage());
+            drainFallback = beginFallback();
         }
-        try {
-            executor.execute(this::drain);
-            return true;
-        } catch (RejectedExecutionException stopped) {
-            LogUtils.getLogger().warn("ForgeScale draining accepted generation tasks during shutdown: {}", stopped.getMessage());
-            return false;
-        }
+        if (drainFallback) drainFallback();
     }
 
-    private void drainLocally() {
+    private boolean beginFallback() {
+        if (!fallbackMode || !active.isEmpty() || fallbackRunning
+                || fallback.isEmpty() && claimedFallback.isEmpty()) return false;
+        fallbackRunning = true;
+        return true;
+    }
+
+    private Job claimFallback() {
+        int best = 0, urgent = -1, highest = 21;
+        long rank = Long.MAX_VALUE;
+        long serialBarrier = Long.MAX_VALUE;
+        for (var job : fallback) if (!job.spatial()) serialBarrier = Math.min(serialBarrier, job.order);
+        boolean reserved = WorldgenDispatcher.START_TURNS && (turns & 3) == 0;
+        int index = 0;
+        for (var job : fallback) {
+            if (job.order > serialBarrier && job.spatial()) {
+                index++;
+                continue;
+            }
+            int boost = job.priority == null ? job.bonus : job.priority.rankBonus(job.bonus);
+            if (reserved && boost > highest) {
+                urgent = index;
+                highest = boost;
+            }
+            if (job.order - boost < rank) {
+                best = index;
+                rank = job.order - boost;
+            }
+            index++;
+        }
+        if (urgent >= 0 && urgent != best) best = urgent;
+        if (WorldgenDispatcher.START_TURNS) turns++;
+        var iterator = fallback.iterator();
+        for (int i = 0; i < best; i++) iterator.next();
+        var job = iterator.next();
+        iterator.remove();
+        return job;
+    }
+
+    private void drainFallback() {
         while (true) {
-            Runnable job;
+            Job job;
             synchronized (this) {
-                job = next();
-                if (job == null) {
-                    running = false;
+                if (!active.isEmpty() || fallback.isEmpty() && claimedFallback.isEmpty()) {
+                    fallbackRunning = false;
                     return;
                 }
+                job = claimedFallback.isEmpty() ? claimFallback() : claimedFallback.removeFirst();
+                active.add(job);
+                concurrentPeak.accumulateAndGet(1, Math::max);
             }
             try {
-                job.run();
-            } catch (RuntimeException failure) {
+                job.task.run();
+            } catch (RuntimeException | Error failure) {
                 LogUtils.getLogger().error("ForgeScale generation task failed during shutdown", failure);
+            } finally {
+                synchronized (this) {
+                    active.remove(job);
+                }
             }
         }
     }

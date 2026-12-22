@@ -9,7 +9,7 @@ Check off a milestone when its acceptance criteria are met. Record the date,
 commit, evidence and any rollout decision below. A tested prototype is not a
 production rollout.
 
-## Current engine target: Test V flight reserve and spatial structure probes
+## Current engine target: Test W same-dimension region scheduling
 
 Replace the scheduling of real chunk work, not the callers that request it.
 Keep existing compatibility hooks independently switchable; do not count
@@ -197,6 +197,21 @@ urgent dependency at the tail and all four reservation phases, modeled
 mean queue wait at ETA 12 fell from 415.7 to 12.4 ms. ETA 3 and 16 were
 unchanged. The log does not contain exact enqueue order, ticket availability
 or world state. Measure end-to-end stalls and throughput live before rollout.
+
+**Test W (mod 2.13.0):** Replace the same-dimension single-writer barrier
+with four bounded callback slots. Biome/noise callbacks own one chunk;
+surface, carver and feature callbacks may overlap only when their vanilla
+`WorldGenRegion` footprints do not intersect. The lock radius comes from the
+corresponding `ChunkStatus` range. All unknown callbacks remain exclusive,
+and worker-dispatched stages acquire the same region ownership before they
+run. Exclusive tasks fence spatial work both before and after the callback.
+
+This protects reads and writes through the supplied bounded region only.
+Mod callbacks that mutate shared `ServerLevel` or static state outside that
+region can still race. Keep this experimental on the isolated world; compare
+same-seed starts, pieces, carving, features, reload integrity and actual
+throughput before rollout. The synthetic test proves scheduler ownership,
+not compatibility with arbitrary mods or a live speedup.
 
 ## Milestones
 

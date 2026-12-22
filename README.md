@@ -514,8 +514,8 @@ volume mapping from `7e253d59`, set `FORGESCALE_PARALLEL_CHUNKS`,
 `FORGESCALE_ADAPTIVE_FLIGHT`, `FORGESCALE_ELASTIC_TICKETS`, `FORGESCALE_COLLISION_TURNS`,
 `FORGESCALE_SPLIT_DENSITY`, `FORGESCALE_START_TURNS`, `FORGESCALE_AQUIFER_SEARCH`,
 `FORGESCALE_FLUID_NOISE`, `FORGESCALE_START_NOISE`, `FORGESCALE_GENERATION_LANES`,
-`FORGESCALE_GENERATION_PRESSURE`, `FORGESCALE_FLIGHT_RESERVE` and
-`FORGESCALE_SPATIAL_PROBES` to `false`, and
+`FORGESCALE_GENERATION_PRESSURE`, `FORGESCALE_FLIGHT_RESERVE`,
+`FORGESCALE_SPATIAL_PROBES` and `FORGESCALE_PARALLEL_REGIONS` to `false`, and
 redeploy. Confirm the original volume is mounted, the three experimental
 worker counts are zero and the experimental switches are off. Keep the
 shared RNG fix separate from performance experiments. Do not delete either volume.
@@ -909,6 +909,26 @@ scheduling, set both switches below to `false` and recreate the container.
 
 Compare five-minute flights over matching fresh snapshots. Check collision
 waits, generated FULL/s, queue tails and saved structure integrity after reload.
+
+**Test W: same-dimension region scheduling (ForgeScale 2.13.0).** Check
+`ForgeScale ... parallelRegions=true`. `FORGESCALE_PARALLEL_REGIONS=false`
+restores the Test V serialized lane without disabling other optimizations.
+Biome and noise callbacks own one chunk each. Surface, carver and feature
+tasks may overlap only when their Minecraft `WorldGenRegion` footprints do
+not intersect. Their conflict radius comes from the matching `ChunkStatus`
+dependency range. Stage callbacks with unknown footprints, including
+structure starts and spawning, remain exclusive. The per-level cap is four
+active callbacks. Every exclusive callback waits for active region work,
+and blocks spatial jobs submitted behind it.
+
+This protects writes/read visibility made through vanilla's bounded
+`WorldGenRegion` APIs. It cannot guard arbitrary mod code that reaches around
+the region into shared `ServerLevel` or static state. Treat it as an
+experimental opt-in for the isolated test world. Compare structure placement,
+carved terrain, feature placement, reload/save integrity, FULL throughput and
+same-level concurrent peak against Test V before considering broader rollout.
+`spatial`, `exclusive`, `conflictWaits` and `concurrentPeak` report scheduler
+admissions; they are not proof of a worldgen speedup.
 
 **Predictive prefetch:** set `FORGESCALE_PREFETCH=true` with the
 scheduler enabled. Verify `ForgeScale predictive chunk tickets enabled` at startup.

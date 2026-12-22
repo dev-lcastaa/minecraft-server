@@ -115,7 +115,8 @@ public final class WorldgenDispatcher {
             active.serial.incrementAndGet();
             return mailbox;
         }
-        return active.ready(mailbox, dependencies, status.m_62482_(), urgent, counter, passthrough ? status : null);
+        return active.ready(mailbox, dependencies, status.m_62482_(), urgent, counter,
+            passthrough ? status : null, level, holder, status);
     }
 
     private static boolean passThrough(ChunkStatus status) {
@@ -241,12 +242,13 @@ public final class WorldgenDispatcher {
 
     Executor ready(Executor mailbox, CompletableFuture<Either<List<ChunkAccess>,
             ChunkHolder.ChunkLoadingFailure>> dependencies, ChunkStatus parent, boolean urgent, AtomicInteger counter) {
-        return ready(mailbox, dependencies, parent, urgent, counter, null);
+        return ready(mailbox, dependencies, parent, urgent, counter, null, null, null, null);
     }
 
     private Executor ready(Executor mailbox, CompletableFuture<Either<List<ChunkAccess>,
             ChunkHolder.ChunkLoadingFailure>> dependencies, ChunkStatus parent, boolean urgent,
-            AtomicInteger counter, ChunkStatus passthrough) {
+            AtomicInteger counter, ChunkStatus passthrough, ServerLevel level,
+            ChunkHolder holder, ChunkStatus status) {
         // thenComposeAsync only submits after normal dependency completion. Never wait on a pool thread.
         return task -> {
             var result = dependencies.getNow(null);
@@ -256,11 +258,24 @@ public final class WorldgenDispatcher {
             if (load) readyLoads.incrementAndGet();
             if (!load && (counter == null || chunks == null || chunks.isEmpty() || !eligible(chunks, parent))) {
                 serial.incrementAndGet();
-            } else if (workers.submit(task, (urgent ? 8 : 0) + (load ? 1 : 0),
-                    mailbox instanceof ChunkWorkers.Source source ? source.priority() : null)) {
-                (load ? loaded : counter).incrementAndGet();
-                return;
             } else {
+                int bonus = (urgent ? 8 : 0) + (load ? 1 : 0);
+                var priority = mailbox instanceof ChunkWorkers.Source source ? source.priority() : null;
+                if (GenerationLane.REGIONS && level != null && holder != null) {
+                    Executor work = job -> {
+                        if (workers.submit(job, bonus, priority)) (load ? loaded : counter).incrementAndGet();
+                        else {
+                            fallback.incrementAndGet();
+                            GenerationLane.background().execute(job);
+                        }
+                    };
+                    GenerationLane.routeTo(work, GenerationLane.background(), level, holder, status).execute(task);
+                    return;
+                }
+                if (workers.submit(task, bonus, priority)) {
+                    (load ? loaded : counter).incrementAndGet();
+                    return;
+                }
                 fallback.incrementAndGet();
             }
 

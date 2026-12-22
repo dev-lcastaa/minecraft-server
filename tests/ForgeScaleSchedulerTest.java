@@ -17,11 +17,13 @@ import static serverfixes.forgescale.Scheduler.Priority.*;
 
 public class ForgeScaleSchedulerTest {
     public static void main(String[] args) throws Exception {
+        System.setProperty("forgescale.urgentDependencies", "true");
         System.setProperty("forgescale.deadlines", "true");
         System.setProperty("forgescale.expandedDispatch", "true");
         System.setProperty("forgescale.flightPriority", "true");
         System.setProperty("forgescale.startTurns", "true");
         System.setProperty("forgescale.regionIndex", "true");
+        System.setProperty("forgescale.parallelRegions", "true");
         priorityAndCapacity();
         ownershipAndShutdown();
         dependencyPriority();
@@ -149,7 +151,6 @@ public class ForgeScaleSchedulerTest {
     }
 
     private static void dependencyPriority() {
-        System.setProperty("forgescale.urgentDependencies", "true");
         var target = new Key("overworld", -5, 8);
         var edge = new ChunkPriority(new Key("overworld", -7, 10), 2);
         var outer = new ChunkPriority(new Key("overworld", -8, 10), 2);
@@ -260,6 +261,61 @@ public class ForgeScaleSchedulerTest {
     }
 
     private static void generationLanes(boolean benchmark) throws Exception {
+        var spatialPool = java.util.concurrent.Executors.newFixedThreadPool(3);
+        try {
+            var lane = new GenerationLane(spatialPool);
+            var entered = new CountDownLatch(2);
+            var adjacent = new CountDownLatch(1);
+            var release = new CompletableFuture<Void>();
+            var adjacentStarted = new AtomicInteger();
+            lane.submit(() -> {
+                entered.countDown();
+                release.join();
+            }, 0, null, 0, 0, 1);
+            lane.submit(() -> {
+                adjacentStarted.incrementAndGet();
+                adjacent.countDown();
+                release.join();
+            }, 0, null, 2, 0, 1);
+            lane.submit(() -> {
+                entered.countDown();
+                release.join();
+            }, 0, null, 3, 0, 1);
+            if (!entered.await(5, TimeUnit.SECONDS) || adjacent.getCount() == 0)
+                throw new AssertionError("Overlapping region writes ran concurrently or disjoint regions serialized");
+            release.complete(null);
+            if (!adjacent.await(5, TimeUnit.SECONDS)) throw new AssertionError("Conflicting region job was lost");
+            if (adjacentStarted.get() != 1) throw new AssertionError("Duplicated region job");
+
+            var exclusiveEntered = new CountDownLatch(1);
+            var releaseExclusive = new CompletableFuture<Void>();
+            var spatialEntered = new CountDownLatch(1);
+            lane.submit(() -> {
+                exclusiveEntered.countDown();
+                releaseExclusive.join();
+            }, 0, null);
+            if (!exclusiveEntered.await(5, TimeUnit.SECONDS)) throw new AssertionError("Exclusive stage stalled");
+            lane.submit(spatialEntered::countDown, 0, null, 100, 100, 1);
+            if (spatialEntered.await(100, TimeUnit.MILLISECONDS))
+                throw new AssertionError("Spatial stage crossed an exclusive stage");
+            releaseExclusive.complete(null);
+            if (!spatialEntered.await(5, TimeUnit.SECONDS)) throw new AssertionError("Exclusive barrier stalled");
+
+            var barrierEvents = new java.util.ArrayDeque<Runnable>();
+            var barrierLane = new GenerationLane(barrierEvents::add);
+            var barrierOrder = new ArrayList<String>();
+            barrierLane.submit(() -> barrierOrder.add("running"), 0, null, 0, 0, 0);
+            barrierLane.submit(() -> barrierOrder.add("exclusive"), 0, null);
+            barrierLane.submit(() -> barrierOrder.add("behind"), 30, null, 100, 100, 0);
+            barrierEvents.remove().run();
+            barrierEvents.remove().run();
+            barrierEvents.remove().run();
+            if (!barrierOrder.equals(List.of("running", "exclusive", "behind")))
+                throw new AssertionError("Priority work crossed an exclusive stage barrier");
+        } finally {
+            spatialPool.shutdownNow();
+            spatialPool.awaitTermination(5, TimeUnit.SECONDS);
+        }
         var pool = java.util.concurrent.Executors.newFixedThreadPool(3);
         var first = new GenerationLane(pool);
         var second = new GenerationLane(pool);
@@ -280,6 +336,9 @@ public class ForgeScaleSchedulerTest {
                 first.submit(() -> order.add(id), 0, i == 348 ? new ChunkPriority(key, 0) : null);
             }
             ChunkPriority.flight(java.util.Map.of(key, 5));
+            if (!WorldgenDispatcher.START_TURNS || new ChunkPriority(key, 0).rankBonus(0) <= 21)
+                throw new AssertionError("Expected enabled urgent reservation, startTurns="
+                    + WorldgenDispatcher.START_TURNS + " boost=" + new ChunkPriority(key, 0).rankBonus(0));
             if (!order.isEmpty()) throw new AssertionError("Concurrent level writers");
         } finally {
             pool.shutdown();
@@ -288,7 +347,8 @@ public class ForgeScaleSchedulerTest {
             ChunkPriority.reset();
         }
         if (order.size() != 600 || order.indexOf(348) != 3 || !order.subList(0, 3).equals(List.of(0, 1, 2)))
-            throw new AssertionError("Expected a late reservation after three ordinary claims");
+            throw new AssertionError("Expected a late reservation after three ordinary claims, got index "
+                + order.indexOf(348) + " and prefix " + order.subList(0, Math.min(6, order.size())));
         if (benchmark) System.out.printf("Test T depth 349, modeled queue delay at 9.489 ms/task: %.1f -> %.1f ms%n",
             348 * 9.489, order.indexOf(348) * 9.489);
         order.remove(Integer.valueOf(348));
