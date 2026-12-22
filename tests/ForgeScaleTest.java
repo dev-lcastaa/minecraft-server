@@ -12,6 +12,8 @@ import net.minecraft.nbt.NbtIo;
 import org.objectweb.asm.ClassReader;
 import org.objectweb.asm.tree.ClassNode;
 import org.objectweb.asm.tree.MethodInsnNode;
+import org.objectweb.asm.tree.analysis.Analyzer;
+import org.objectweb.asm.tree.analysis.BasicVerifier;
 import org.openjdk.nashorn.api.scripting.NashornScriptEngineFactory;
 
 public class ForgeScaleTest {
@@ -32,6 +34,26 @@ public class ForgeScaleTest {
         if (Arrays.stream(method.instructions.toArray()).noneMatch(i -> i instanceof MethodInsnNode call
                 && call.owner.equals("serverfixes/forgescale/LevelSave") && call.name.equals("write")))
             throw new AssertionError("Save hook missing");
+
+        try (var script = ForgeScaleTest.class.getResourceAsStream("/coremods/chunk_wait.js")) {
+            engine.eval(new String(script.readAllBytes(), StandardCharsets.UTF_8));
+        }
+        engine.eval("var waitHook = initializeCoreMod().forgescale_chunk_wait");
+        var cache = new ClassNode();
+        new ClassReader((String) engine.eval("waitHook.target.class")).accept(cache, 0);
+        String waitName = (String) engine.eval("waitHook.target.methodName");
+        String waitDesc = (String) engine.eval("waitHook.target.methodDesc");
+        var lookup = cache.methods.stream().filter(m -> m.name.equals(waitName) && m.desc.equals(waitDesc))
+            .findFirst().orElseThrow();
+        engine.put("lookup", lookup);
+        engine.eval("waitHook.transformer(lookup)");
+        new Analyzer<>(new BasicVerifier()).analyze(cache.name, lookup);
+        var calls = Arrays.stream(lookup.instructions.toArray())
+            .filter(MethodInsnNode.class::isInstance).map(MethodInsnNode.class::cast)
+            .map(call -> call.name).toList();
+        int wait = calls.indexOf("m_18701_");
+        if (wait <= 0 || !calls.get(wait - 1).equals("nanoTime") || !calls.get(wait + 1).equals("record")
+                || !calls.get(wait + 2).equals("join")) throw new AssertionError(calls);
 
         File file = Path.of(args[0], "level.dat").toFile();
         var tag = new CompoundTag();

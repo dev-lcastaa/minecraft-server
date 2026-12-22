@@ -440,9 +440,28 @@ Gaps of at least 250 ms produce a separate warning when the next tick starts.
 
 `FORGESCALE_SCHEDULER` defaults to `true`. The server admits up to 64 jobs,
 including undelivered results, with one worker per four JVM-visible processors
-(minimum one, maximum four). Only detached telemetry summaries use this pool
-so far. Set `FORGESCALE_SCHEDULER=false` and recreate the container to calculate
-summaries inline instead. The save worker is independent of this switch.
+(minimum one, maximum four). Set `FORGESCALE_SCHEDULER=false` and recreate
+the container to calculate summaries inline and disable predictive prefetch.
+The save worker is independent of this switch.
+
+ForgeScale 1.2.0 logs `ForgeScale chunk wait` when the synchronous server
+chunk lookup spends at least 250 ms in its managed wait. The message includes
+elapsed milliseconds, dimension, chunk coordinates and callers. This measures
+the wait (including tasks run by Minecraft while waiting), not generation
+CPU time or the entire lookup. Diagnostics work with prefetch off.
+
+**Experimental chunk prefetch is off by default.** On an isolated world copy,
+set `FORGESCALE_PREFETCH=true` with the scheduler enabled and recreate the
+container. Verify `ForgeScale predictive chunk tickets enabled` at startup.
+Every five ticks a worker can project horizontal movement from detached
+positions. Gliding gets a longer lookahead. The server rechecks the player,
+dimension, border and chunk availability before requesting up to two new
+non-forced FULL tickets per plan. At most six ForgeScale tickets are held for
+up to 80 ticks each. Minecraft may generate additional neighboring chunks to
+service a ticket; the limit is not a cap on total loaded chunks or disk use.
+New requests pause when tick time is tight. `ForgeScale prefetch 1200 ticks`
+reports tickets requested, currently active tickets and throttled batches,
+not completed loads. Unset `FORGESCALE_PREFETCH` and recreate to revert.
 
 The default uses vanilla saving. On a separate copy of the world and volume,
 set `FORGESCALE_PARALLEL_SAVE=true` in the Compose environment and recreate the
@@ -455,8 +474,8 @@ world data before rollout. Unset the variable and recreate to revert.
 
 Rebuild with `python3 tools/forgescale/build.py` using the same `MC_LIBRARIES`
 as the compatibility mods. Run `FORGESCALE_BENCHMARK=1 python3 -m unittest
-tests.test_forgescale` for worker CPU vs wall time, a synthetic NBT comparison
-and round-trip checks.
+tests.test_forgescale` for worker CPU vs wall time, chunk prediction and ticket
+checks, a synthetic NBT comparison and round-trip checks.
 `FORGESCALE_JAVA` optionally selects the Java 17 runtime for the test.
 
 The November 3 hardware check of `node004` reported an Intel Core i7-4790

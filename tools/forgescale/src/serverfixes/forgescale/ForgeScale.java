@@ -6,6 +6,7 @@ import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.event.server.ServerStartedEvent;
 import net.minecraftforge.event.server.ServerStoppedEvent;
+import net.minecraftforge.event.server.ServerStoppingEvent;
 import net.minecraftforge.eventbus.api.EventPriority;
 import net.minecraftforge.fml.common.Mod;
 
@@ -13,9 +14,13 @@ import net.minecraftforge.fml.common.Mod;
 public final class ForgeScale {
     private Scheduler scheduler;
     private TickWindow window;
+    private ChunkPrefetch prefetch;
+    private long tickStart;
+    private boolean onTime;
 
     public ForgeScale() {
         MinecraftForge.EVENT_BUS.addListener(this::started);
+        MinecraftForge.EVENT_BUS.addListener(this::stopping);
         MinecraftForge.EVENT_BUS.addListener(this::stopped);
         MinecraftForge.EVENT_BUS.addListener(EventPriority.HIGHEST, this::begin);
         MinecraftForge.EVENT_BUS.addListener(EventPriority.LOWEST, this::end);
@@ -28,17 +33,34 @@ public final class ForgeScale {
             scheduler = new Scheduler(threads, 64);
         }
         LogUtils.getLogger().info("ForgeScale scheduler workers={}", scheduler == null ? 0 : threads);
+        if (Boolean.getBoolean("forgescale.prefetch")) {
+            if (scheduler == null) {
+                LogUtils.getLogger().warn("ForgeScale prefetch disabled: scheduler required");
+            } else {
+                prefetch = new ChunkPrefetch();
+                LogUtils.getLogger().info("ForgeScale predictive chunk tickets enabled");
+            }
+        }
+    }
+
+    private void stopping(ServerStoppingEvent event) {
+        if (prefetch != null) prefetch.close();
+        prefetch = null;
     }
 
     private void stopped(ServerStoppedEvent event) {
         if (scheduler != null) scheduler.close();
         scheduler = null;
         window = null;
+        prefetch = null;
+        tickStart = 0;
     }
 
     private void begin(TickEvent.ServerTickEvent event) {
         if (event.phase != TickEvent.Phase.START || window == null) return;
         long now = System.nanoTime();
+        onTime = now - tickStart < 100_000_000L;
+        tickStart = now;
         if (scheduler != null) scheduler.drain(8);
         var players = event.getServer().m_6846_().m_11314_();
         int gliding = 0;
@@ -48,7 +70,12 @@ public final class ForgeScale {
     }
 
     private void end(TickEvent.ServerTickEvent event) {
-        if (event.phase == TickEvent.Phase.END && window != null) window.end(System.nanoTime());
+        if (event.phase != TickEvent.Phase.END || window == null) return;
+        if (prefetch != null) {
+            boolean spare = onTime && System.nanoTime() - tickStart < 40_000_000L && event.haveTime();
+            prefetch.endTick(event.getServer(), scheduler, spare);
+        }
+        window.end(System.nanoTime());
     }
 
     private void summarize(TickWindow.Snapshot snapshot) {

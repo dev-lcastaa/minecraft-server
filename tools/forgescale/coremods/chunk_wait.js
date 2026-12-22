@@ -1,0 +1,45 @@
+function initializeCoreMod() {
+  var O = Java.type('org.objectweb.asm.Opcodes');
+  var InsnList = Java.type('org.objectweb.asm.tree.InsnList');
+  var MethodInsnNode = Java.type('org.objectweb.asm.tree.MethodInsnNode');
+  var VarInsnNode = Java.type('org.objectweb.asm.tree.VarInsnNode');
+  return {
+    forgescale_chunk_wait: {
+      target: {
+        type: 'METHOD',
+        class: 'net.minecraft.server.level.ServerChunkCache',
+        methodName: 'm_7587_',
+        methodDesc: '(IILnet/minecraft/world/level/chunk/ChunkStatus;Z)Lnet/minecraft/world/level/chunk/ChunkAccess;'
+      },
+      transformer: function(method) {
+        var nodes = method.instructions.toArray();
+        var wait = null;
+        for (var i = 0; i < nodes.length; i++) {
+          var node = nodes[i];
+          if (node.getOpcode() !== O.INVOKEVIRTUAL ||
+              node.owner !== 'net/minecraft/server/level/ServerChunkCache$MainThreadExecutor' ||
+              node.name !== 'm_18701_' || node.desc !== '(Ljava/util/function/BooleanSupplier;)V') continue;
+          if (wait !== null) throw new Error('ForgeScale: ambiguous chunk wait');
+          wait = node;
+        }
+        if (wait === null) throw new Error('ForgeScale: missing chunk wait');
+        var time = method.maxLocals;
+        method.maxLocals += 2;
+        method.maxStack += 5;
+        var before = new InsnList();
+        before.add(new MethodInsnNode(O.INVOKESTATIC, 'java/lang/System', 'nanoTime', '()J', false));
+        before.add(new VarInsnNode(O.LSTORE, time));
+        method.instructions.insertBefore(wait, before);
+        var after = new InsnList();
+        after.add(new VarInsnNode(O.LLOAD, time));
+        after.add(new VarInsnNode(O.ALOAD, 0));
+        after.add(new VarInsnNode(O.ILOAD, 1));
+        after.add(new VarInsnNode(O.ILOAD, 2));
+        after.add(new MethodInsnNode(O.INVOKESTATIC, 'serverfixes/forgescale/ChunkWait', 'record',
+          '(JLnet/minecraft/server/level/ServerChunkCache;II)V', false));
+        method.instructions.insert(wait, after);
+        return method;
+      }
+    }
+  };
+}

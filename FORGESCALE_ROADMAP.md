@@ -27,13 +27,15 @@ production rollout.
 - [ ] **7. Prototype asynchronous pathfinding.** Use the scheduler from step 6.
   Compare supported mobs with vanilla, reject stale paths after block changes
   and retain synchronous navigation for unsupported mobs.
-- [ ] **8. Optimize chunk loading and storage.** Identify blocking loads in
-  exploration profiles. Measure stalls after changes and verify save durability.
-  Next engine workload: evaluate motion-based chunk preparation and request
-  prioritization. Use the waystone stall as a benchmark, not a mod-specific patch.
-  Reproduce the reported Elytra stall on matched world copies: glide toward
-  unloaded terrain without using items, then repeat with a firework boost.
-  Compare chunk waits and server-loop delays, not just Forge tick times.
+- [ ] **8. Optimize chunk loading and storage.** Measure stalls after changes
+  and verify save durability.
+  - [x] Identify synchronous chunk waits from Cold Sweat and Unusual End.
+  - [x] Build prediction, bounded ticket admission and chunk-wait diagnostics.
+  - [ ] Compare `FORGESCALE_PREFETCH=false` and `true` on fresh copies of the
+    same snapshot with scheduler on and parallel saves off. Fly the same
+    route into unexplored terrain with and without firework boosts. Compare
+    chunk waits by caller, `loopMax`, `gapMax`, CPU use and world growth.
+    Confirm ticket counts return to zero after stopping and verify restart.
 - [ ] **9. Optimize entity and block entity processing.** Profile AI, spatial
   queries and inventories. Test behavior, item counts and Forge event ordering.
 - [ ] **10. Prototype optional QUIC networking over UDP.** Test paired clients
@@ -90,3 +92,18 @@ production rollout.
   workload summarizes tick snapshots. Compare scheduler on/off with parallel
   saves held off before evaluating chunk workloads. Track `loopMax` and
   `gapMax` alongside tick percentiles.
+- **2026-12-21 23:41-23:56 UTC | `83f9e3f4` | Live Elytra test:** Two
+  scheduler workers, parallel saves off. The 41.292 s loop ending at 23:49:17
+  comprised an 18.301 s tick and a 22.991 s gap. Spark sampled 18.288 s in
+  synchronous chunk lookup from Cold Sweat's biome temperature calculation
+  and 22.988 s from Unusual End's waystone overlay between ticks. Host CPU
+  averaged 79% idle over eight five-second samples around the stall. Benchmark
+  both callers in step 8. The client crashed separately at 23:51:21; this was
+  not an uninterrupted baseline or an on/off comparison.
+  Source: `profile-2026-12-21_23.56.09.sparkprofile` on node004.
+- **2026-12-21 | Engine milestone v0.3 (mod 1.2.0) | Local Java 17 tests:**
+  Verified projected routes, stale input rejection, priority by arrival time,
+  duplicate suppression, ticket caps and expiry. ASM verified the timing hook
+  on Forge's chunk lookup. Prefetch uses temporary tickets rather than calling
+  `getChunkFuture`, which can block on the server thread. Live benefit is
+  unmeasured; leave prefetch opt-in.

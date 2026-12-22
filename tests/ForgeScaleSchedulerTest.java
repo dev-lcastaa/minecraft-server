@@ -3,6 +3,8 @@ package serverfixes.forgescale;
 import java.lang.management.ManagementFactory;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.UUID;
+import serverfixes.forgescale.ChunkPlanner.*;
 import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.RejectedExecutionException;
 import java.util.concurrent.TimeUnit;
@@ -14,6 +16,8 @@ public class ForgeScaleSchedulerTest {
         priorityAndCapacity();
         ownershipAndShutdown();
         loopTiming();
+        prediction();
+        tickets();
         if (args.length > 0) benchmark();
     }
 
@@ -131,6 +135,58 @@ public class ForgeScaleSchedulerTest {
         if (result.maxLoop() != 21_391_000_000L || result.maxGap() != 21_340_000_000L
                 || result.overBudget() != 1 || result.max() != 51_000_000 || result.slowestLoop() != flying)
             throw new AssertionError(result);
+    }
+
+    private static void prediction() {
+        UUID id = UUID.randomUUID();
+        Position start = new Position(id, "overworld", 10, -1, true);
+        Position west = new Position(id, "overworld", 0, -1, true);
+        var motions = new ArrayList<>(List.of(new Motion(start, west)));
+        var planner = new ChunkPlanner(motions, 8);
+        motions.clear();
+        var route = planner.compute();
+        if (route.size() != 11 || !route.get(0).key().equals(new Key("overworld", -1, -1))
+                || route.get(10).key().x() != -11) throw new AssertionError(route);
+        Position portal = new Position(id, "nether", 0, -1, true);
+        Position teleport = new Position(id, "overworld", 500, -1, true);
+        Position landed = new Position(id, "overworld", 0, -1, false);
+        Target first = route.get(0);
+        if (!first.valid(west) || first.valid(portal) || first.valid(teleport) || first.valid(landed))
+            throw new AssertionError("Stale result validation");
+        var skipped = new ChunkPlanner(List.of(new Motion(west, portal), new Motion(west, teleport),
+            new Motion(west, west)), 8);
+        if (!skipped.compute().isEmpty()) throw new AssertionError("Unusable motion produced work");
+        var slower = new Motion(new Position(id, "nether", 0, 0, false),
+            new Position(id, "nether", 5, 0, false));
+        var shared = new ChunkPlanner(List.of(slower, new Motion(start, west)), 8).compute();
+        if (!shared.get(0).equals(first) || shared.size() != 13) throw new AssertionError(shared);
+    }
+
+    private static void tickets() {
+        var tickets = new ChunkPrefetch.Tickets();
+        var origin = new Position(UUID.randomUUID(), "overworld", 0, 0, true);
+        var targets = new ArrayList<Target>();
+        for (int i = 0; i < 8; i++) targets.add(new Target(new Key("overworld", i, 0), origin, i));
+        targets.add(2, targets.get(1));
+        var acquired = new ArrayList<Key>();
+        var released = new ArrayList<Key>();
+        for (int tick : List.of(0, 5, 10, 15)) {
+            int added = tickets.admit(targets, tick, target -> {
+                if (target.key().x() == 0) return null;
+                if (acquired.contains(target.key())) throw new AssertionError("Duplicate request");
+                acquired.add(target.key());
+                return () -> released.add(target.key());
+            });
+            if (added != (tick == 15 ? 0 : 2)) throw new AssertionError("Admission limit");
+        }
+        tickets.expire(79);
+        if (!released.isEmpty()) throw new AssertionError("Early expiry");
+        tickets.expire(80);
+        if (released.size() != 2 || !released.containsAll(acquired.subList(0, 2)))
+            throw new AssertionError("Wrong expiry batch");
+        tickets.expire(Long.MAX_VALUE);
+        tickets.expire(Long.MAX_VALUE);
+        if (released.size() != 6 || !released.containsAll(acquired)) throw new AssertionError("Ticket leak");
     }
 
     private static void benchmark() throws Exception {

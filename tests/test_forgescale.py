@@ -20,7 +20,8 @@ class ForgeScaleTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as work:
             build.compile_to(work, ROOT / "tests/ForgeScaleTest.java", ROOT / "tests/ForgeScaleSchedulerTest.java")
             with ZipFile(build.JAR) as jar:
-                self.assertEqual(jar.read("coremods/save.js"), (build.SOURCE / "coremods/save.js").read_bytes())
+                for path in ("META-INF/coremods.json", "coremods/save.js", "coremods/chunk_wait.js"):
+                    self.assertEqual(jar.read(path), (build.SOURCE / path).read_bytes())
             args = ["benchmark"] if os.environ.get("FORGESCALE_BENCHMARK") else []
             runtime = os.pathsep.join([str(build.JAR), work, cp])
             java = [os.environ.get("FORGESCALE_JAVA", "java"), "-cp", runtime]
