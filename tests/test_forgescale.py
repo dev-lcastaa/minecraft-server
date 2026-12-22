@@ -20,10 +20,12 @@ class ForgeScaleTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as work:
             build.compile_to(work, ROOT / "tests/ForgeScaleTest.java", ROOT / "tests/ForgeScaleSchedulerTest.java")
             with ZipFile(build.JAR) as jar:
-                for path in ("META-INF/coremods.json", "coremods/save.js", "coremods/chunk_wait.js"):
+                for path in ("META-INF/coremods.json", "coremods/save.js", "coremods/chunk_wait.js",
+                             "coremods/loaded_queries.js"):
                     self.assertEqual(jar.read(path), (build.SOURCE / path).read_bytes())
             args = ["benchmark"] if os.environ.get("FORGESCALE_BENCHMARK") else []
-            runtime = os.pathsep.join([str(build.JAR), work, cp])
+            runtime = os.pathsep.join([str(build.JAR), work, cp, str(ROOT / "mods/scp_ultimate-1.2.2-forge-1.20.1.jar"),
+                                       str(ROOT / "mods/unusualend-2.3.1.2.jar")])
             java = [os.environ.get("FORGESCALE_JAVA", "java"), "-cp", runtime]
             subprocess.run([*java, "serverfixes.forgescale.ForgeScaleSchedulerTest", *args],
                            cwd=work, check=True, timeout=30)

@@ -31,6 +31,11 @@ production rollout.
   and verify save durability.
   - [x] Identify synchronous chunk waits from Cold Sweat and Unusual End.
   - [x] Build prediction, bounded ticket admission and chunk-wait diagnostics.
+  - [x] Add loaded-only look checks for SCP-151 and the waystone overlay,
+    plus readiness and lookup metrics for active prefetch tickets.
+  - [ ] Test C: keep prefetch and parallel saves off. Verify loaded SCP-151
+    and waystone interactions still work. Repeat Elytra exploration, compare
+    caller-specific waits and loop stalls, and record unavailable-ray counts.
   - [ ] Compare `FORGESCALE_PREFETCH=false` and `true` on fresh copies of the
     same snapshot with scheduler on and parallel saves off. Fly the same
     route into unexplored terrain with and without firework boosts. Compare
@@ -110,3 +115,16 @@ production rollout.
 - **2026-12-21 | Elytra comparison:** Test A with prefetch off recorded a
   20.724 s synchronous chunk wait from SCP Ultimate's SCP-151 check. Compose
   defaults prefetch on for Test B; parallel saves remain off.
+- **2026-12-22 00:17:18-00:22:18 UTC | `133c93e4` | Test B:** With prefetch
+  on, four complete telemetry windows reported 87 ticket requests and zero
+  active at the end. SCP-151 still blocked for 38.250 s in a 39.123 s loop.
+  Spark sampled 48.764 s across the SCP-151 procedure. Host CPU averaged
+  77.4% idle during seven samples inside the longest wait. These live runs
+  differed in duration and terrain, so they show a remaining stall, not a
+  measured regression. Track ticket readiness and misses by caller next.
+  Source: `profile-2026-12-22_00.22.22.sparkprofile` on node004.
+- **Engine milestone v0.4 (mod 1.3.0) | Local Java 17 checks:** Verified both
+  transformed mod classes, traversal across a missing chunk boundary, a loaded
+  target before unavailable terrain, and ticket readiness accounting. Only
+  optional look checks are changed. Cold Sweat and general world access still
+  use their original behavior. Live validation pending.

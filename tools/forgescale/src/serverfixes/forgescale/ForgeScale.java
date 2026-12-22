@@ -41,11 +41,14 @@ public final class ForgeScale {
                 LogUtils.getLogger().info("ForgeScale predictive chunk tickets enabled");
             }
         }
+        LoadedQueries.reset(prefetch);
+        LogUtils.getLogger().info("ForgeScale loaded-only look checks={}", LoadedQueries.ENABLED);
     }
 
     private void stopping(ServerStoppingEvent event) {
         if (prefetch != null) prefetch.close();
         prefetch = null;
+        LoadedQueries.reset(null);
     }
 
     private void stopped(ServerStoppedEvent event) {
@@ -54,6 +57,7 @@ public final class ForgeScale {
         window = null;
         prefetch = null;
         tickStart = 0;
+        LoadedQueries.reset(null);
     }
 
     private void begin(TickEvent.ServerTickEvent event) {
@@ -66,7 +70,10 @@ public final class ForgeScale {
         int gliding = 0;
         for (var player : players) if (player.m_21255_()) gliding++;
         var snapshot = window.begin(now, new TickWindow.WorldSnapshot(players.size(), gliding));
-        if (snapshot != null) summarize(snapshot);
+        if (snapshot != null) {
+            LoadedQueries.report();
+            summarize(snapshot);
+        }
     }
 
     private void end(TickEvent.ServerTickEvent event) {

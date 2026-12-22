@@ -7,9 +7,22 @@ import java.nio.charset.StandardCharsets;
 import java.nio.file.Path;
 import java.util.Arrays;
 import java.util.Random;
+import java.util.ArrayList;
+import java.util.List;
+import javax.script.ScriptEngine;
+import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.NbtIo;
+import net.minecraft.world.level.ClipContext;
+import net.minecraft.world.level.BlockGetter;
+import net.minecraft.world.level.EmptyBlockGetter;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.material.FluidState;
+import net.minecraft.world.phys.Vec3;
+import net.minecraft.world.phys.shapes.Shapes;
+import net.minecraft.world.phys.shapes.VoxelShape;
 import org.objectweb.asm.ClassReader;
+import org.objectweb.asm.ClassWriter;
 import org.objectweb.asm.tree.ClassNode;
 import org.objectweb.asm.tree.MethodInsnNode;
 import org.objectweb.asm.tree.analysis.Analyzer;
@@ -17,6 +30,72 @@ import org.objectweb.asm.tree.analysis.BasicVerifier;
 import org.openjdk.nashorn.api.scripting.NashornScriptEngineFactory;
 
 public class ForgeScaleTest {
+    private static void checkQuery(ScriptEngine engine, String key) throws Exception {
+        engine.eval("var q = initializeCoreMod()." + key);
+        var owner = new ClassNode();
+        new ClassReader((String) engine.eval("q.target.class")).accept(owner, 0);
+        String name = (String) engine.eval("q.target.methodName");
+        String desc = (String) engine.eval("q.target.methodDesc");
+        var method = owner.methods.stream().filter(m -> m.name.equals(name) && m.desc.equals(desc))
+            .findFirst().orElseThrow();
+        engine.put("method", method);
+        engine.eval("q.transformer(method)");
+        new Analyzer<>(new BasicVerifier()).analyze(owner.name, method);
+        var calls = Arrays.stream(method.instructions.toArray()).filter(MethodInsnNode.class::isInstance)
+            .map(MethodInsnNode.class::cast).filter(c -> c.owner.equals("serverfixes/forgescale/LoadedQueries"))
+            .map(c -> c.name).toList();
+        if (!calls.equals(List.of("clip", "repeat", "repeat", "repeat"))) throw new AssertionError(calls);
+        var writer = new ClassWriter(ClassWriter.COMPUTE_FRAMES);
+        owner.accept(writer);
+        byte[] bytes = writer.toByteArray();
+        new ClassLoader(ForgeScaleTest.class.getClassLoader()) {
+            void verify() {
+                defineClass(null, bytes, 0, bytes.length).getDeclaredMethods();
+            }
+        }.verify();
+    }
+
+    // ClipContext's constructor needs a live item registry. Supply only geometry for vanilla traversal.
+    private static final class TestRay extends ClipContext {
+        private TestRay() { super(null, null, null, null, null); }
+        @Override public Vec3 m_45702_() { return new Vec3(-1.5, 70.5, 0.5); }
+        @Override public Vec3 m_45693_() { return new Vec3(60.5, 70.5, 0.5); }
+        @Override public VoxelShape m_45694_(BlockState block, BlockGetter view, BlockPos pos) {
+            return Shapes.m_83040_();
+        }
+        @Override public VoxelShape m_45698_(FluidState fluid, BlockGetter view, BlockPos pos) {
+            return pos.m_123341_() == 2 ? Shapes.m_83144_() : Shapes.m_83040_();
+        }
+    }
+
+    private static void checkMissingChunk() throws Exception {
+        var field = sun.misc.Unsafe.class.getDeclaredField("theUnsafe");
+        field.setAccessible(true);
+        var ray = (TestRay) ((sun.misc.Unsafe) field.get(null)).allocateInstance(TestRay.class);
+        var loaded = new BlockGetter() {
+            public BlockState m_8055_(BlockPos pos) { return null; }
+            public FluidState m_6425_(BlockPos pos) { return null; }
+            public net.minecraft.world.level.block.entity.BlockEntity m_7702_(BlockPos pos) { return null; }
+            public int m_141928_() { return 384; }
+            public int m_141937_() { return -64; }
+        };
+        var visited = new ArrayList<Integer>();
+        var view = new LoadedQueries(EmptyBlockGetter.INSTANCE, (x, z) -> {
+            visited.add(x);
+            return x == -1 ? loaded : null;
+        });
+        if (view.trace(ray, true) != null || !visited.equals(List.of(-1, 0)))
+            throw new AssertionError("Ray traversed unknown terrain: " + visited);
+        visited.clear();
+        var available = new LoadedQueries(EmptyBlockGetter.INSTANCE, (x, z) -> {
+            visited.add(x);
+            return x <= 0 ? loaded : null;
+        });
+        var hit = available.trace(ray, false);
+        if (hit == null || hit.m_82425_().m_123341_() != 2 || !visited.equals(List.of(-1, 0)))
+            throw new AssertionError("Loaded hit lost or read beyond hit: " + visited);
+    }
+
     public static void main(String[] args) throws Exception {
         var engine = new NashornScriptEngineFactory().getScriptEngine();
         try (var script = ForgeScaleTest.class.getResourceAsStream("/coremods/save.js")) {
@@ -54,6 +133,13 @@ public class ForgeScaleTest {
         int wait = calls.indexOf("m_18701_");
         if (wait <= 0 || !calls.get(wait - 1).equals("nanoTime") || !calls.get(wait + 1).equals("record")
                 || !calls.get(wait + 2).equals("join")) throw new AssertionError(calls);
+
+        try (var script = ForgeScaleTest.class.getResourceAsStream("/coremods/loaded_queries.js")) {
+            engine.eval(new String(script.readAllBytes(), StandardCharsets.UTF_8));
+        }
+        checkQuery(engine, "forgescale_scp151");
+        checkQuery(engine, "forgescale_waystone");
+        checkMissingChunk();
 
         File file = Path.of(args[0], "level.dat").toFile();
         var tag = new CompoundTag();

@@ -444,15 +444,25 @@ including undelivered results, with one worker per four JVM-visible processors
 the container to calculate summaries inline and disable predictive prefetch.
 The save worker is independent of this switch.
 
-ForgeScale 1.2.0 logs `ForgeScale chunk wait` when the synchronous server
+ForgeScale logs `ForgeScale chunk wait` when the synchronous server
 chunk lookup spends at least 250 ms in its managed wait. The message includes
 elapsed milliseconds, dimension, chunk coordinates and callers. This measures
 the wait (including tasks run by Minecraft while waiting), not generation
 CPU time or the entire lookup. Diagnostics work with prefetch off.
 
-**Compose enables experimental chunk prefetch by default for Test B.**
-Keep the scheduler enabled and parallel saves off. Verify
-`ForgeScale predictive chunk tickets enabled` at startup.
+**Test C: loaded-only look checks.** Compose enables `FORGESCALE_LOADED_QUERIES`
+and disables predictive prefetch and parallel saves by default. Verify
+`ForgeScale loaded-only look checks=true` at startup. Only SCP Ultimate's
+SCP-151 look check and Unusual End's waystone overlay use this path. They
+reuse one ray result per invocation and stop at unavailable terrain instead
+of loading it or seeing through it. SCP-151 checks again on the next player
+tick; a waystone interaction may need another click. `ForgeScale unavailable
+rays` counts these skips per caller, not ordinary misses or time saved.
+Set `FORGESCALE_LOADED_QUERIES=false` and recreate the container to restore
+the original queries. No client update is required.
+
+**Optional predictive prefetch:** set `FORGESCALE_PREFETCH=true` with the
+scheduler enabled. Verify `ForgeScale predictive chunk tickets enabled` at startup.
 Every five ticks a worker can project horizontal movement from detached
 positions. Gliding gets a longer lookahead. The server rechecks the player,
 dimension, border and chunk availability before requesting up to two new
@@ -460,8 +470,11 @@ non-forced FULL tickets per plan. At most six ForgeScale tickets are held for
 up to 80 ticks each. Minecraft may generate additional neighboring chunks to
 service a ticket; the limit is not a cap on total loaded chunks or disk use.
 New requests pause when tick time is tight. `ForgeScale prefetch 1200 ticks`
-reports tickets requested, currently active tickets and throttled batches,
-not completed loads. Set `FORGESCALE_PREFETCH=false` and recreate to revert.
+reports requests, active tickets, throttled batches, first observed readiness
+(`ready`), summed ticks to readiness (`readyTicksTotal`) and expirations
+without observed readiness (`expiredUnready`). `rayHits` and `rayMisses`
+count available and unavailable lookups for active tickets by the two
+loaded-only checks. A hit does not establish that prefetch caused the load.
 
 The default uses vanilla saving. On a separate copy of the world and volume,
 set `FORGESCALE_PARALLEL_SAVE=true` in the Compose environment and recreate the

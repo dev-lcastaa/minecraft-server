@@ -175,13 +175,19 @@ public class ForgeScaleSchedulerTest {
                 if (target.key().x() == 0) return null;
                 if (acquired.contains(target.key())) throw new AssertionError("Duplicate request");
                 acquired.add(target.key());
-                return () -> released.add(target.key());
+                return new ChunkPrefetch.Request(() -> target.key().x() == 1, () -> released.add(target.key()));
             });
             if (added != (tick == 15 ? 0 : 2)) throw new AssertionError("Admission limit");
         }
+        tickets.expire(16);
+        tickets.observe(acquired.get(0), true);
+        tickets.observe(acquired.get(1), false);
+        tickets.observe(new Key("nether", 1, 0), false);
         tickets.expire(79);
         if (!released.isEmpty()) throw new AssertionError("Early expiry");
         tickets.expire(80);
+        if (tickets.loaded != 1 || tickets.readyTicks != 16 || tickets.expired != 1
+                || tickets.hits != 1 || tickets.misses != 1) throw new AssertionError("Incorrect ticket metrics");
         if (released.size() != 2 || !released.containsAll(acquired.subList(0, 2)))
             throw new AssertionError("Wrong expiry batch");
         tickets.expire(Long.MAX_VALUE);
