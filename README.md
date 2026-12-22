@@ -461,7 +461,7 @@ rays` counts these skips per caller, not ordinary misses or time saved.
 Set `FORGESCALE_LOADED_QUERIES=false` and recreate the container to restore
 the original queries. No client update is required.
 
-**Test D: Dynamic Lights placement.** Compose also enables
+**Dynamic Lights placement.** Compose also enables
 `FORGESCALE_LOADED_PREDICATES`. Verify `ForgeScale loaded-only light placement=true`
 at startup. When a command tests `dynamiclights:world/place_light/valid_pos`,
 ForgeScale checks that the target chunk and any chunks needed by the installed
@@ -471,6 +471,30 @@ original block, fluid and piston checks. Other named predicates, loot tables
 and advancements are unchanged. `ForgeScale light placement` logs checks and
 deferrals every 1,200 ticks. Set `FORGESCALE_LOADED_PREDICATES=false` and
 recreate the container to disable this guard independently.
+
+**Test E: chunk execution trace (ForgeScale 1.5.0).** Compose enables
+`FORGESCALE_CHUNK_TRACE`. Verify `ForgeScale chunk trace=true` on startup.
+Minecraft still schedules the work. Every 1,200 ticks, `ForgeScale pipeline`
+reports counts, mean and maximum elapsed microseconds, and current and peak
+in-flight counts across dimensions. `loopP99` includes time between ticks.
+
+- `full`: new FULL requests through future completion, including existing
+  terrain. `completed * 1000 / windowMs` gives successful completions per
+  second, not unique new chunks. Failed, cancelled and unloaded results
+  don't count as successful.
+- `read`: storage requests through read completion, before data upgrades.
+  `dependencies`: generation neighborhood requests through readiness.
+  `generate/<status>`: generation method entry through stage completion.
+- `workerQueue` and `workerRun`: time waiting for and executing work submitted
+  to the chunk generation executor. `publishQueue` and `publishRun` cover
+  the main-thread conversion to a full chunk. `workerTaskMs` in slow waits
+  sums the overlapping lifetimes of traced worker tasks during that wait.
+  It can exceed wall time and is not CPU time or a count of all JVM workers.
+
+Stage durations overlap; do not add them. Durations belong to the window in
+which work completes and include unsuccessful attempts. Compare exploration
+with travel through existing terrain. Set `FORGESCALE_CHUNK_TRACE=false` and
+recreate the container to remove the task wrappers and future observers.
 
 **Optional predictive prefetch:** set `FORGESCALE_PREFETCH=true` with the
 scheduler enabled. Verify `ForgeScale predictive chunk tickets enabled` at startup.

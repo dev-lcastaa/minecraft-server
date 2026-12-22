@@ -17,6 +17,9 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.Executor;
+import java.util.concurrent.RejectedExecutionException;
 import javax.script.ScriptEngine;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
@@ -39,6 +42,62 @@ import org.objectweb.asm.tree.analysis.BasicVerifier;
 import org.openjdk.nashorn.api.scripting.NashornScriptEngineFactory;
 
 public class ForgeScaleTest {
+    private static void checkPipeline(ScriptEngine engine) throws Exception {
+        try (var script = ForgeScaleTest.class.getResourceAsStream("/coremods/chunk_pipeline.js")) {
+            engine.eval(new String(script.readAllBytes(), StandardCharsets.UTF_8));
+        }
+        for (var entry : Map.of("full", List.of("begin", "full", "full", "full"),
+                "dependencies", List.of("begin", "observe", "dispatch"), "read", List.of("begin", "observe"),
+                "publish", List.of("dispatch"), "generate", List.of("begin", "generate")).entrySet()) {
+            engine.eval("var pipeline = initializeCoreMod().forgescale_" + entry.getKey());
+            var owner = new ClassNode();
+            new ClassReader((String) engine.eval("pipeline.target.class")).accept(owner, 0);
+            String name = (String) engine.eval("pipeline.target.methodName");
+            String desc = (String) engine.eval("pipeline.target.methodDesc");
+            var method = owner.methods.stream().filter(m -> m.name.equals(name) && m.desc.equals(desc))
+                .findFirst().orElseThrow();
+            engine.put("method", method);
+            engine.eval("pipeline.transformer(method)");
+            new Analyzer<>(new BasicVerifier()).analyze(owner.name, method);
+            var calls = Arrays.stream(method.instructions.toArray()).filter(MethodInsnNode.class::isInstance)
+                .map(MethodInsnNode.class::cast).filter(c -> c.owner.equals("serverfixes/forgescale/ChunkPipeline"))
+                .map(c -> c.name).toList();
+            if (!calls.equals(entry.getValue())) throw new AssertionError(name + calls);
+        }
+
+        System.setProperty("forgescale.chunkTrace", "true");
+        var trace = ChunkPipeline.start();
+        var work = new ArrayList<Runnable>();
+        Executor vanilla = work::add;
+        var worker = ChunkPipeline.dispatch(vanilla, "worker");
+        var result = CompletableFuture.supplyAsync(() -> 42, worker);
+        ChunkPipeline.observe(result, ChunkPipeline.begin(), "full");
+        if (result.isDone() || trace.timing("workerQueue").drain().active() != 1
+                || trace.timing("full").drain().active() != 1) throw new AssertionError("Bypassed vanilla queue");
+        long before = ChunkPipeline.workerTime();
+        work.remove(0).run();
+        if (result.join() != 42 || ChunkPipeline.workerTime() <= before
+                || trace.timing("workerQueue").drain().completed() != 1
+                || trace.timing("workerRun").drain().completed() != 1
+                || trace.timing("full").drain().completed() != 1) throw new AssertionError("Lost stage completion");
+        var cancelled = new CompletableFuture<>();
+        ChunkPipeline.observe(cancelled, ChunkPipeline.begin(), "full");
+        cancelled.cancel(false);
+        ChunkPipeline.observe(CompletableFuture.completedFuture(com.mojang.datafixers.util.Either.right("unloaded")),
+            ChunkPipeline.begin(), "full");
+        if (!cancelled.isCancelled() || trace.timing("full").drain().failed() != 2)
+            throw new AssertionError("Unloaded or cancelled chunk counted as ready");
+        try {
+            ChunkPipeline.dispatch(task -> { throw new RejectedExecutionException(); }, "worker").execute(() -> {});
+            throw new AssertionError("Rejection lost");
+        } catch (RejectedExecutionException expected) {
+            var sample = trace.timing("workerQueue").drain();
+            if (sample.active() != 0 || sample.failed() != 1) throw new AssertionError(sample);
+        }
+        ChunkPipeline.stop();
+        if (ChunkPipeline.dispatch(vanilla, "worker") != vanilla) throw new AssertionError("Inactive wrapper");
+    }
+
     private record Pair(int x, int z) {}
 
     private static void offsets(JsonElement node, Set<Pair> result) throws IOException {
@@ -218,6 +277,7 @@ public class ForgeScaleTest {
         checkQuery(engine, "forgescale_waystone");
         checkMissingChunk();
         checkPredicates(engine);
+        checkPipeline(engine);
 
         File file = Path.of(args[0], "level.dat").toFile();
         var tag = new CompoundTag();

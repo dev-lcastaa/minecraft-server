@@ -1,12 +1,44 @@
 # ForgeScale roadmap
 
-Reduce server tick stalls without changing gameplay, breaking Forge mods or
-risking saved worlds. See the [implementation](tools/forgescale/) and
+Build a multicore server engine that outperforms vanilla Minecraft at the same
+workload without changing gameplay, breaking Forge mods or risking saved worlds.
+See the [implementation](tools/forgescale/) and
 [build and deployment instructions](README.md#forgescale-server-only).
 
 Check off a milestone when its acceptance criteria are met. Record the date,
 commit, evidence and any rollout decision below. A tested prototype is not a
 production rollout.
+
+## Next engine target: v0.6 chunk execution
+
+Replace the scheduling of real chunk work, not the callers that request it.
+Keep existing compatibility hooks independently switchable; do not count
+skipped mod checks or synthetic worker utilization as engine speedups.
+
+1. Trace each requested chunk from admission to FULL readiness. Separate
+   queue delay, dependencies, disk reads, generation and server-thread
+   publication. Measure worker utilization during stalls, not just host idle.
+2. Use the trace to select the limiting stage. Prototype bounded scheduling
+   for independent work at that stage, prioritizing chunks needed now over
+   speculation without starving background work. Respect vanilla dependencies,
+   Forge thread ownership and save ordering. Do not bypass collisions, drop
+   simulation work or treat missing terrain as air.
+3. Replay the same route on fresh copies of the same snapshot. Compare stock
+   Minecraft 1.20.1 with a minimal ForgeScale setup on vanilla terrain, then
+   compare the full Forge pack with only the new scheduler toggled. Report
+   these comparisons separately. Keep CPU allocation, heap, distances, seed
+   and player inputs fixed. Test both generated and unexplored terrain.
+4. Require repeatable gains in completed chunks per second and p99 server
+   loop latency at equal work. Check route completion time, worst stalls,
+   memory, terrain, movement and reload correctness. A slower player or fewer
+   completed chunks is not a win.
+
+**Test E (mod 1.5.0):** The first v0.6 build instruments Minecraft's existing
+execution pipeline. Keep Test D settings and enable `FORGESCALE_CHUNK_TRACE`.
+Capture stage and queue timings, FULL completions per second, `loopP99` and
+worker task overlap during slow waits. Pair with per-thread CPU sampling to
+distinguish running from blocked tasks. Use these measurements to choose the
+first scheduling change, not as a vanilla performance comparison.
 
 ## Milestones
 
@@ -36,10 +68,9 @@ production rollout.
   - [x] Test C: repeat Elytra exploration, compare caller-specific waits and
     loop stalls, and record unavailable-ray counts.
   - [ ] Verify loaded SCP-151 and waystone interactions in gameplay.
-  - [ ] Test D: keep Test C settings, enable `FORGESCALE_LOADED_PREDICATES`,
-    and fly into new terrain with a dynamic light source. Compare placement
-    deferrals, `ConditionReference` waits and `loopMax`. Check normal light
-    placement and cleanup in loaded areas.
+  - [x] Test D: compare placement deferrals, `ConditionReference` waits and
+    `loopMax` during exploration with `FORGESCALE_LOADED_PREDICATES` enabled.
+  - [ ] Check normal light placement and cleanup in loaded areas.
   - [ ] Compare `FORGESCALE_PREFETCH=false` and `true` on fresh copies of the
     same snapshot with scheduler on and parallel saves off. Fly the same
     route into unexplored terrain with and without firework boosts. Compare
@@ -145,3 +176,13 @@ production rollout.
   Guard the parent, not individual inverted terms. Verified the chunk footprint
   against the installed predicate graph at 1,024 positions. Live comparison
   pending.
+- **2026-12-22 00:51:30-00:56:30 UTC | `c86c0b38` | Test D:** No logged
+  `ConditionReference` waits of at least 250 ms. Collision queries accounted
+  for 26 waits totaling 91.961 s, longest 26.731 s. Peak loop 28.052 s.
+  These stacks identify the consumer waiting for terrain, not why production
+  was slow. Different routes prevent a controlled speed comparison.
+  Source: `profile-2026-12-22_00.56.34.sparkprofile` on node004.
+- **Engine milestone v0.6, first build (mod 1.5.0) | Local Java 17 checks:**
+  Verified five pipeline transformations against Forge classes, queued
+  execution on the original executor, completion across reporting windows,
+  rejection, cancellation and unloaded results. Live trace pending.

@@ -28,6 +28,8 @@ public final class ForgeScale {
 
     private void started(ServerStartedEvent event) {
         window = new TickWindow();
+        ChunkPipeline.start();
+        LogUtils.getLogger().info("ForgeScale chunk trace={}", ChunkPipeline.ENABLED);
         int threads = Math.max(1, Math.min(4, Runtime.getRuntime().availableProcessors() / 4));
         if (Boolean.parseBoolean(System.getProperty("forgescale.scheduler", "true"))) {
             scheduler = new Scheduler(threads, 64);
@@ -47,6 +49,7 @@ public final class ForgeScale {
     }
 
     private void stopping(ServerStoppingEvent event) {
+        ChunkPipeline.stop();
         LoadedPredicates.report();
         if (prefetch != null) prefetch.close();
         prefetch = null;
@@ -73,6 +76,7 @@ public final class ForgeScale {
         for (var player : players) if (player.m_21255_()) gliding++;
         var snapshot = window.begin(now, new TickWindow.WorldSnapshot(players.size(), gliding));
         if (snapshot != null) {
+            ChunkPipeline.report();
             LoadedQueries.report();
             LoadedPredicates.report();
             summarize(snapshot);
@@ -103,9 +107,10 @@ public final class ForgeScale {
 
     private static void log(TickWindow.Report report) {
         LogUtils.getLogger().info("ForgeScale 1200 ticks (us): p50={} p95={} p99={} max={} over50ms={} parallelSave={} "
-                + "loopMax={} gapMax={} loopPlayers={} loopGliding={}",
+                + "loopMax={} gapMax={} loopPlayers={} loopGliding={} loopP99={}",
             report.median() / 1000, report.p95() / 1000, report.p99() / 1000, report.max() / 1000,
             report.overBudget(), Boolean.getBoolean("forgescale.parallelSave"), report.maxLoop() / 1000,
-            report.maxGap() / 1000, report.slowestLoop().players(), report.slowestLoop().gliding());
+            report.maxGap() / 1000, report.slowestLoop().players(), report.slowestLoop().gliding(),
+            report.loopP99() / 1000);
     }
 }

@@ -24,19 +24,22 @@ function initializeCoreMod() {
         }
         if (wait === null) throw new Error('ForgeScale: missing chunk wait');
         var time = method.maxLocals;
-        method.maxLocals += 2;
-        method.maxStack += 5;
+        method.maxLocals += 4;
+        method.maxStack += 7;
         var before = new InsnList();
+        before.add(new MethodInsnNode(O.INVOKESTATIC, 'serverfixes/forgescale/ChunkPipeline', 'workerTime', '()J', false));
+        before.add(new VarInsnNode(O.LSTORE, time + 2));
         before.add(new MethodInsnNode(O.INVOKESTATIC, 'java/lang/System', 'nanoTime', '()J', false));
         before.add(new VarInsnNode(O.LSTORE, time));
         method.instructions.insertBefore(wait, before);
         var after = new InsnList();
         after.add(new VarInsnNode(O.LLOAD, time));
+        after.add(new VarInsnNode(O.LLOAD, time + 2));
         after.add(new VarInsnNode(O.ALOAD, 0));
         after.add(new VarInsnNode(O.ILOAD, 1));
         after.add(new VarInsnNode(O.ILOAD, 2));
         after.add(new MethodInsnNode(O.INVOKESTATIC, 'serverfixes/forgescale/ChunkWait', 'record',
-          '(JLnet/minecraft/server/level/ServerChunkCache;II)V', false));
+          '(JJLnet/minecraft/server/level/ServerChunkCache;II)V', false));
         method.instructions.insert(wait, after);
         return method;
       }

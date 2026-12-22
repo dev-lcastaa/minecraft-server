@@ -130,7 +130,8 @@ public class ForgeScaleSchedulerTest {
             now += 3;
             next = window.begin(now, idle);
         }
-        if (next.compute().maxLoop() != 3) throw new AssertionError("Gap carried into next window");
+        if (next.compute().maxLoop() != 3 || next.compute().loopP99() != 3)
+            throw new AssertionError("Gap carried into next window");
         var result = snapshot.compute();
         if (result.maxLoop() != 21_391_000_000L || result.maxGap() != 21_340_000_000L
                 || result.overBudget() != 1 || result.max() != 51_000_000 || result.slowestLoop() != flying)
