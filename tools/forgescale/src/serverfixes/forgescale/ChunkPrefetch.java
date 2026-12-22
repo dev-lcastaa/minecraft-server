@@ -42,8 +42,30 @@ final class ChunkPrefetch {
 
     static final class FlightBudget {
         private double latency = 8;
-        private int demand;
+        private int demand, recovery;
+        private boolean congested;
+        int limitedTicks;
         int capacity = 6;
+
+        void pressure(int pending) {
+            // Test T averaged ~9.5 ms per owner task. Stop feeding the queue
+            // at about 150 ms of work and require sustained recovery.
+            if (pending >= 16) congested = true;
+            if (!congested) return;
+            recovery = pending <= 6 ? recovery + 1 : 0;
+            if (recovery >= 10) {
+                recovery = 0;
+                congested = false;
+            } else {
+                limitedTicks++;
+                demand = 0;
+                capacity = 6;
+            }
+        }
+
+        int admissions() {
+            return congested ? 1 : capacity > 6 ? 3 : 2;
+        }
 
         void sample(int ticks) {
             latency += (ticks - latency) / 8;
@@ -54,7 +76,7 @@ final class ChunkPrefetch {
         }
 
         void adjust(int active, boolean gliding, boolean spare) {
-            if (!gliding || !spare || latency < 10 || active < capacity - 1) {
+            if (congested || !gliding || !spare || latency < 10 || active < capacity - 1) {
                 demand = 0;
                 capacity = Math.max(6, capacity - 1);
             } else if (active >= capacity && latency >= 14) {
@@ -177,7 +199,9 @@ final class ChunkPrefetch {
 
     void beginTick(MinecraftServer server) {
         if (!ASYNC) return;
-        if (tick % ChunkPlanner.INTERVAL == 0) admissions = tickets.budget.capacity > 6 ? 3 : 2;
+        if (GenerationLane.PRESSURE) tickets.budget.pressure(GenerationLane.backlog());
+        if (tick % ChunkPlanner.INTERVAL == 0) admissions = tickets.budget.admissions();
+        else if (tickets.budget.congested) admissions = Math.min(admissions, 1);
         tickets.pump();
         if (!CORRIDOR) return;
         var imminent = new ArrayList<Target>();
@@ -218,6 +242,7 @@ final class ChunkPrefetch {
     void endTick(MinecraftServer server, Scheduler scheduler, boolean spareTime) {
         tick++;
         tickets.expire(tick);
+        if (tickets.budget.congested) spareTime = false;
         if (spareTime && !ahead.isEmpty() && admissions > 0) {
             int added = tickets.admit(ahead, tick, admissions, target -> request(server, target));
             extended += added;
@@ -266,10 +291,11 @@ final class ChunkPrefetch {
         if (tick % 1200 == 0) {
             LogUtils.getLogger().info("ForgeScale prefetch 1200 ticks: requested={} active={} throttled={} "
                     + "ready={} readyTicksTotal={} expiredUnready={} rayHits={} rayMisses={} "
-                    + "futureRequests={} unavailable={} recycled={} immediate={} failed={} horizon={} capacity={} peakCapacity={} ahead={}",
+                    + "futureRequests={} unavailable={} recycled={} immediate={} failed={} horizon={} capacity={} peakCapacity={} ahead={} limitedTicks={}",
                 requested, tickets.active.size(), throttled, tickets.loaded, tickets.readyTicks,
                 tickets.expired, tickets.hits, tickets.misses, tickets.started, tickets.unavailable, tickets.recycled, immediate, tickets.failed,
-                ADAPTIVE ? tickets.budget.horizon() : 8, tickets.budget.capacity, peakCapacity, extended);
+                ADAPTIVE ? tickets.budget.horizon() : 8, tickets.budget.capacity, peakCapacity, extended, tickets.budget.limitedTicks);
+            tickets.budget.limitedTicks = 0;
             peakCapacity = tickets.budget.capacity;
             extended = 0;
             immediate = tickets.failed = 0;

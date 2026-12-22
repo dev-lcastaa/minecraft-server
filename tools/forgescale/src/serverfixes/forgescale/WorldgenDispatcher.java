@@ -4,6 +4,7 @@ import com.mojang.datafixers.util.Either;
 import com.mojang.logging.LogUtils;
 import java.util.List;
 import java.util.ArrayList;
+import java.util.ArrayDeque;
 import java.util.WeakHashMap;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.Executor;
@@ -31,6 +32,7 @@ public final class WorldgenDispatcher {
     private final AtomicInteger references = new AtomicInteger();
     private final AtomicInteger lighting = new AtomicInteger();
     private final AtomicInteger publication = new AtomicInteger();
+    private final AtomicInteger loaded = new AtomicInteger();
     private final ChunkWorkers workers;
     private final AtomicInteger serial = new AtomicInteger();
     private final AtomicInteger fallback = new AtomicInteger();
@@ -61,11 +63,12 @@ public final class WorldgenDispatcher {
         if (active != null) LogUtils.getLogger().info(
             "ForgeScale worldgen dispatched: biomes={} noise={} surface={} serial={} fallback={} "
                 + "references={} lighting={} publicationHandoffs={} orderedStarts={} collisionBypasses={} "
-                + "startBypasses={} peakPendingStarts={}",
+                + "startBypasses={} peakPendingStarts={} parallelLoads={}",
             active.biomes.getAndSet(0), active.noise.getAndSet(0), active.surface.getAndSet(0),
             active.serial.getAndSet(0), active.fallback.getAndSet(0), active.references.getAndSet(0),
             active.lighting.getAndSet(0), active.publication.getAndSet(0), active.ordered.getAndSet(0),
-            bypasses.getAndSet(0), active.startBypasses.getAndSet(0), active.peakStarts.getAndSet(0));
+            bypasses.getAndSet(0), active.startBypasses.getAndSet(0), active.peakStarts.getAndSet(0),
+            active.loaded.getAndSet(0));
     }
 
     public static Executor select(Executor mailbox, CompletableFuture<Either<List<ChunkAccess>,
@@ -75,10 +78,7 @@ public final class WorldgenDispatcher {
         if (active == null) return mailbox;
         boolean urgent = holder.m_140093_() <= ChunkLevel.m_287141_(ChunkStatus.f_62326_);
         if (EXPANDED && status == ChunkStatus.f_62315_ && generator instanceof NoiseBasedChunkGenerator) {
-            Turns queue;
-            synchronized (active.starts) {
-                queue = active.starts.computeIfAbsent(level, ignored -> active.startQueue());
-            }
+            Turns queue = GenerationLane.ENABLED ? null : active.legacyStarts(level);
             return task -> {
                 var result = dependencies.getNow(null);
                 var chunks = result == null ? null : result.left().orElse(null);
@@ -87,6 +87,11 @@ public final class WorldgenDispatcher {
                         ? source.priority() : null;
                     Runnable work = ColumnNoise.START ? () -> ColumnNoise.runStart(task) : task;
                     Runnable start = StructureHeights.DENSITY ? () -> StructureHeights.runStart(work) : work;
+                    if (queue == null) {
+                        mailbox.execute(start);
+                        active.ordered.incrementAndGet();
+                        return;
+                    }
                     if (queue.submit(mailbox, start, priority == null ? bonus(mailbox, urgent) : urgent ? 8 : 0, priority)) {
                         active.ordered.incrementAndGet();
                         return;
@@ -103,11 +108,22 @@ public final class WorldgenDispatcher {
             : status == ChunkStatus.f_62316_ ? active.references
             : status == ChunkStatus.f_279614_ || status == ChunkStatus.f_62323_ ? active.lighting
             : status == ChunkStatus.f_62326_ ? active.publication : null;
-        if (counter == null || !(generator instanceof NoiseBasedChunkGenerator)) {
+        // Only these statuses use vanilla's pass-through LoadingTask.
+        boolean passthrough = GenerationLane.ENABLED && (status == ChunkStatus.f_62317_
+            || status == ChunkStatus.f_62318_ || status == ChunkStatus.f_62319_
+            || EXPANDED && (status == ChunkStatus.f_62316_ || status == ChunkStatus.f_62320_
+                || status == ChunkStatus.f_62322_ || status == ChunkStatus.f_62324_));
+        if ((counter == null && !passthrough) || !(generator instanceof NoiseBasedChunkGenerator)) {
             active.serial.incrementAndGet();
             return mailbox;
         }
-        return active.ready(mailbox, dependencies, status.m_62482_(), urgent, counter);
+        return active.ready(mailbox, dependencies, status.m_62482_(), urgent, counter, passthrough ? status : null);
+    }
+
+    private Turns legacyStarts(ServerLevel level) {
+        synchronized (starts) {
+            return starts.computeIfAbsent(level, ignored -> startQueue());
+        }
     }
 
     Turns startQueue() {
@@ -118,6 +134,7 @@ public final class WorldgenDispatcher {
     static final class Turns {
         private record Start(long order, int bonus, ChunkPriority priority, Runnable task) {}
         private final ArrayList<Start> pending = new ArrayList<>();
+        private final ArrayDeque<Start> overflow = new ArrayDeque<>();
         private long sequence;
         private final boolean reserve;
         private final AtomicInteger promotions, peak;
@@ -131,7 +148,7 @@ public final class WorldgenDispatcher {
             this(reserve, bypasses, null);
         }
 
-        private Turns(boolean reserve, AtomicInteger promotions, AtomicInteger peak) {
+        Turns(boolean reserve, AtomicInteger promotions, AtomicInteger peak) {
             this.reserve = reserve;
             this.promotions = promotions;
             this.peak = peak;
@@ -156,51 +173,75 @@ public final class WorldgenDispatcher {
             return true;
         }
 
+        // Mandatory continuations must never spill onto a second, conflicting owner.
+        void enqueue(Runnable task, int bonus, ChunkPriority priority) {
+            var entry = new Start(sequence++, bonus, priority, task);
+            if (pending.size() < 512) pending.add(entry);
+            else overflow.addLast(entry);
+        }
+
+        int size() {
+            return pending.size() + overflow.size();
+        }
+
         private void runNext() {
-            Start next;
+            Runnable next;
             synchronized (this) {
-                // Re-rank when a worker becomes free. The largest bonus bounds overtaking.
-                int best = 0;
-                long rank = Long.MAX_VALUE;
-                // One in four worker turns can reach past the age cutoff. Never idle a worker.
-                boolean reserved = reserve && (turns++ & 3) == 0;
-                int urgent = -1, highest = 21;
-                for (int i = 0; i < pending.size(); i++) {
-                    var entry = pending.get(i);
-                    if (!reserved && entry.order - 32 >= rank) break;
-                    int boost = entry.priority == null ? entry.bonus : entry.priority.rankBonus(entry.bonus);
-                    if (reserved && boost > highest) {
-                        urgent = i;
-                        highest = boost;
-                    }
-                    if (entry.order - boost < rank) {
-                        best = i;
-                        rank = entry.order - boost;
-                    }
-                    if (urgent >= 0 && urgent != best) {
-                        best = urgent;
-                        rank = pending.get(best).order - highest;
-                        promotions.incrementAndGet();
-                    }
-                }
-                next = pending.remove(best);
-                if (next.priority != null) ChunkPriority.recordPromotion((int) (next.order - rank));
+                next = claim();
             }
-            next.task.run();
+            next.run();
+        }
+
+        Runnable claim() {
+            int best = 0;
+            long rank = Long.MAX_VALUE;
+            // One in four turns can reach past the age cutoff. Never idle a worker.
+            boolean reserved = reserve && (turns++ & 3) == 0;
+            int urgent = -1, highest = 21;
+            for (int i = 0; i < pending.size(); i++) {
+                var entry = pending.get(i);
+                if (!reserved && entry.order - 32 >= rank) break;
+                int boost = entry.priority == null ? entry.bonus : entry.priority.rankBonus(entry.bonus);
+                if (reserved && boost > highest) {
+                    urgent = i;
+                    highest = boost;
+                }
+                if (entry.order - boost < rank) {
+                    best = i;
+                    rank = entry.order - boost;
+                }
+            }
+            if (urgent >= 0 && urgent != best) {
+                best = urgent;
+                rank = pending.get(best).order - highest;
+                promotions.incrementAndGet();
+            }
+            var next = pending.remove(best);
+            if (!overflow.isEmpty()) pending.add(overflow.removeFirst());
+            if (next.priority != null) ChunkPriority.recordPromotion((int) (next.order - rank));
+            return next.task;
         }
     }
 
     Executor ready(Executor mailbox, CompletableFuture<Either<List<ChunkAccess>,
             ChunkHolder.ChunkLoadingFailure>> dependencies, ChunkStatus parent, boolean urgent, AtomicInteger counter) {
+        return ready(mailbox, dependencies, parent, urgent, counter, null);
+    }
+
+    private Executor ready(Executor mailbox, CompletableFuture<Either<List<ChunkAccess>,
+            ChunkHolder.ChunkLoadingFailure>> dependencies, ChunkStatus parent, boolean urgent,
+            AtomicInteger counter, ChunkStatus passthrough) {
         // thenComposeAsync only submits after normal dependency completion. Never wait on a pool thread.
         return task -> {
             var result = dependencies.getNow(null);
             var chunks = result == null ? null : result.left().orElse(null);
-            if (chunks == null || chunks.isEmpty() || !eligible(chunks, parent)) {
+            boolean load = passthrough != null && chunks != null && !chunks.isEmpty()
+                && chunks.get(chunks.size() / 2).m_6415_().m_62427_(passthrough);
+            if (!load && (counter == null || chunks == null || chunks.isEmpty() || !eligible(chunks, parent))) {
                 serial.incrementAndGet();
-            } else if (workers.submit(task, urgent ? 8 : 0,
+            } else if (workers.submit(task, (urgent ? 8 : 0) + (load ? 1 : 0),
                     mailbox instanceof ChunkWorkers.Source source ? source.priority() : null)) {
-                counter.incrementAndGet();
+                (load ? loaded : counter).incrementAndGet();
                 return;
             } else {
                 fallback.incrementAndGet();

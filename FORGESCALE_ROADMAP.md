@@ -9,7 +9,7 @@ Check off a milestone when its acceptance criteria are met. Record the date,
 commit, evidence and any rollout decision below. A tested prototype is not a
 production rollout.
 
-## Current engine target: Test T fluid and structure noise reuse
+## Current engine target: Test U generation scheduling
 
 Replace the scheduling of real chunk work, not the callers that request it.
 Keep existing compatibility hooks independently switchable; do not count
@@ -165,6 +165,20 @@ columns, and 10.114 vs 10.244 ms for unique columns (direct vs cached).
 These are synthetic sampling workloads, not full generation. Verify actual
 reuse and low-reuse bypass counts, compare structure queue tails and profile
 the complete fluid path. The structure mailbox itself remains serialized.
+
+Test T's flight recorded 63 slow collision waits totaling 31.114 s versus
+17 totaling 8.922 s in Test O. Generated FULL fell from 11.243/s to
+10.807/s. The old queue peaked at 349 tasks and 22.130 s of delay despite
+41.65% host idle. These were different routes, not a controlled comparison.
+
+**Test U (mod 2.11.0):** Replace the generation mailbox at executor capture.
+Use per-level ownership, bounded deadline scans, pass-through load dispatch,
+completion bonuses and backlog feedback. Keep the original futures, section
+locks, lighting and main-thread publication. The new owner serializes runnable
+turns, not entire future chains: generator follow-ups may need that same
+executor to complete. This does not make arbitrary structure callbacks safe
+to run concurrently within a dimension. Verify queue tails, collision waits,
+completed route and saved structures on equivalent snapshots before rollout.
 
 ## Milestones
 

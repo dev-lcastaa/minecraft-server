@@ -68,6 +68,7 @@ public final class ForgeScale {
         LogUtils.getLogger().info("ForgeScale fluid noise={} start noise={}", ColumnNoise.FLUID, ColumnNoise.START);
         HeightCache.start();
         adaptive = AdaptiveWorkers.start(ChunkWorkers.start(), WorldgenDispatcher.start());
+        LogUtils.getLogger().info("ForgeScale generation lanes={} pressure={}", GenerationLane.ENABLED, GenerationLane.PRESSURE);
         StructureHeights.start();
         LogUtils.getLogger().info("ForgeScale shared level random={} column noise={} start columns={}",
             LevelRandom.ENABLED, ColumnNoise.ENABLED && AquiferSurface.ENABLED, StructureHeights.COLUMNS);
@@ -173,6 +174,7 @@ public final class ForgeScale {
             HeightCache.report();
             ChunkWorkers.report();
             WorldgenDispatcher.report();
+            GenerationLane.report();
             StructureHeights.report();
             ColumnNoise.report();
             LoadedQueries.report();

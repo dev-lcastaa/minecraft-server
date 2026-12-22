@@ -9,7 +9,7 @@ final class AdaptiveWorkers {
     private final ChunkWorkers terrain, worldgen;
     private final OperatingSystemMXBean cpu;
     private int ticks, idle, pressure, cooldown, overloaded;
-    private int terrainDepth, worldgenDepth;
+    private int terrainDepth, worldgenDepth, ownerDepth;
     private double average = -1;
     private boolean unavailable;
 
@@ -36,13 +36,19 @@ final class AdaptiveWorkers {
     void tick() {
         terrainDepth += terrain.pressure();
         worldgenDepth += worldgen.pressure();
+        ownerDepth += GenerationLane.backlog();
         if (++ticks < 20) return;
         // Round up so even short bursts prevent the idle timer from expiring.
-        adjust(cpu.getAvailableProcessors(), cpu.getCpuLoad(), (terrainDepth + 19) / 20, (worldgenDepth + 19) / 20);
-        ticks = terrainDepth = worldgenDepth = 0;
+        adjust(cpu.getAvailableProcessors(), cpu.getCpuLoad(), (terrainDepth + 19) / 20,
+            (worldgenDepth + 19) / 20, ownerDepth / 20);
+        ticks = terrainDepth = worldgenDepth = ownerDepth = 0;
     }
 
     void adjust(int processors, double load, int tq, int wq) {
+        adjust(processors, load, tq, wq, 0);
+    }
+
+    void adjust(int processors, double load, int tq, int wq, int pending) {
         int t = terrain.threads(), w = worldgen.threads();
         int budget = Math.max(2, processors - 1);
         int floor = budget >= 4 ? 2 : 1;
@@ -54,7 +60,10 @@ final class AdaptiveWorkers {
         overloaded = load >= .90 ? Math.min(3, overloaded + 1) : 0;
         idle = tq == 0 && wq == 0 ? Math.min(10, idle + 1) : 0;
         if (cooldown > 0) cooldown--;
-        int demand = unavailable || load >= .90 || average >= .72 || (tq < t && wq < w) ? 0
+        // Let ready dependencies use spare cores sooner when the owner is backed up.
+        // Owner depth alone cannot justify adding parallel workers.
+        int threshold = pending >= 16 ? 2 : 1;
+        int demand = unavailable || load >= .90 || average >= .72 || (tq * threshold < t && wq * threshold < w) ? 0
             : tq * w >= wq * t ? 1 : -1;
         pressure = demand == 0 || Integer.signum(pressure) != demand ? demand
             : demand * Math.min(3, Math.abs(pressure) + 1);

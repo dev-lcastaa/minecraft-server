@@ -26,6 +26,8 @@ public class ForgeScaleSchedulerTest {
         ownershipAndShutdown();
         dependencyPriority();
         orderedStarts();
+        generationLanes(args.length > 0);
+        generationPressure();
         reservedTurns();
         structureBursts(args.length > 0);
         adaptiveFlight();
@@ -229,6 +231,99 @@ public class ForgeScaleSchedulerTest {
         ChunkPriority.flight(java.util.Map.of());
         if (!results.equals(List.of(2, 1)) || dependency.bonus(0) != 0)
             throw new AssertionError("Missed late flight priority or expired target");
+    }
+
+    private static void generationLanes(boolean benchmark) throws Exception {
+        var pool = java.util.concurrent.Executors.newFixedThreadPool(3);
+        var first = new GenerationLane(pool);
+        var second = new GenerationLane(pool);
+        var entered = new CountDownLatch(2);
+        var release = new CompletableFuture<Void>();
+        Runnable block = () -> {
+            entered.countDown();
+            release.join();
+        };
+        var order = new ArrayList<Integer>();
+        var key = new Key("overworld", -22, 136);
+        try {
+            first.submit(block, 0, null);
+            second.submit(block, 0, null);
+            if (!entered.await(5, TimeUnit.SECONDS)) throw new AssertionError("Levels serialized");
+            for (int i = 0; i < 600; i++) {
+                int id = i;
+                first.submit(() -> order.add(id), 0, i == 348 ? new ChunkPriority(key, 0) : null);
+            }
+            ChunkPriority.flight(java.util.Map.of(key, 5));
+            if (!order.isEmpty()) throw new AssertionError("Concurrent level writers");
+        } finally {
+            pool.shutdown();
+            release.complete(null);
+            if (!pool.awaitTermination(5, TimeUnit.SECONDS)) throw new AssertionError("Owner drain stalled");
+            ChunkPriority.reset();
+        }
+        if (order.size() != 600 || order.indexOf(348) != 3 || !order.subList(0, 3).equals(List.of(0, 1, 2)))
+            throw new AssertionError("Expected a late reservation after three ordinary claims");
+        if (benchmark) System.out.printf("Test T depth 349, modeled queue delay at 9.489 ms/task: %.1f -> %.1f ms%n",
+            348 * 9.489, order.indexOf(348) * 9.489);
+        order.remove(Integer.valueOf(348));
+        for (int i = 0; i < order.size(); i++)
+            if (order.get(i) != (i < 348 ? i : i + 1)) throw new AssertionError("Lost or duplicated owner job");
+
+        var events = new java.util.ArrayDeque<Runnable>();
+        var owner = new GenerationLane(events::add);
+        Executor route = task -> owner.submit(task, 0, null);
+        var dependency = new CompletableFuture<Integer>();
+        var result = dependency.thenComposeAsync(n -> CompletableFuture.completedFuture(n + 1), route);
+        if (!events.isEmpty()) throw new AssertionError("Premature admission");
+        dependency.complete(41);
+        for (int i = 0; i < 8; i++) route.execute(() -> {});
+        var failure = CompletableFuture.runAsync(() -> { throw new IllegalStateException(); }, route);
+        var last = CompletableFuture.runAsync(() -> {}, route);
+        events.remove().run();
+        if (result.join() != 42 || events.size() != 1 || last.isDone()) throw new AssertionError("Owner batch");
+        while (!events.isEmpty()) events.remove().run();
+        if (!failure.isCompletedExceptionally() || !last.isDone()) throw new AssertionError("Owner propagation");
+        var nested = CompletableFuture.completedFuture(1).thenComposeAsync(
+            n -> CompletableFuture.supplyAsync(() -> n + 1, route), route);
+        while (!events.isEmpty()) events.remove().run();
+        if (nested.get(1, TimeUnit.SECONDS) != 2) throw new AssertionError("Captured executor stalled");
+
+        var promotions = new AtomicInteger();
+        var ranked = new WorldgenDispatcher.Turns(true, promotions, null);
+        for (int i = 0; i < 40; i++) ranked.enqueue(() -> {}, 0, null);
+        ranked.enqueue(() -> {}, 22, null);
+        ranked.enqueue(() -> {}, 25, null);
+        ranked.enqueue(() -> {}, 30, null);
+        ranked.claim();
+        if (promotions.get() != 1) throw new AssertionError("Counted intermediate winners");
+        try {
+            first.submit(() -> {}, 0, null);
+            throw new AssertionError("Closed executor accepted a new batch");
+        } catch (RejectedExecutionException expected) {}
+    }
+
+    private static void generationPressure() {
+        var budget = new ChunkPrefetch.FlightBudget();
+        budget.sample(80);
+        for (int i = 0; i < 6; i++) budget.adjust(budget.capacity, true, true);
+        if (budget.capacity != 8) throw new AssertionError("Initial elastic capacity");
+        budget.pressure(16);
+        for (int i = 0; i < 9; i++) budget.pressure(0);
+        budget.pressure(7);
+        for (int i = 0; i < 9; i++) {
+            budget.pressure(6);
+            budget.adjust(6, true, true);
+            if (budget.admissions() != 1 || budget.capacity != 6) throw new AssertionError("Premature recovery");
+        }
+        budget.pressure(6);
+        if (budget.admissions() != 2) throw new AssertionError("Prediction did not resume");
+        try (var terrain = new ChunkWorkers(4, 8); var dispatch = new ChunkWorkers(2, 8, "worldgen")) {
+            var policy = new AdaptiveWorkers(terrain, dispatch, null);
+            for (int i = 0; i < 3; i++) policy.adjust(8, .3, 0, 0, 349);
+            if (dispatch.threads() != 2) throw new AssertionError("Idle pool grew");
+            for (int i = 0; i < 3; i++) policy.adjust(8, .3, 0, 1, 16);
+            if (dispatch.threads() != 3 || terrain.threads() != 4) throw new AssertionError("Ready demand ignored");
+        }
     }
 
     private static void scaling() throws Exception {

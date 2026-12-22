@@ -513,7 +513,8 @@ volume mapping from `7e253d59`, set `FORGESCALE_PARALLEL_CHUNKS`,
 `FORGESCALE_STRUCTURE_DENSITY`, `FORGESCALE_FAST_WRAP`, `FORGESCALE_REGION_INDEX`,
 `FORGESCALE_ADAPTIVE_FLIGHT`, `FORGESCALE_ELASTIC_TICKETS`, `FORGESCALE_COLLISION_TURNS`,
 `FORGESCALE_SPLIT_DENSITY`, `FORGESCALE_START_TURNS`, `FORGESCALE_AQUIFER_SEARCH`,
-`FORGESCALE_FLUID_NOISE` and `FORGESCALE_START_NOISE` to `false`, and
+`FORGESCALE_FLUID_NOISE`, `FORGESCALE_START_NOISE`, `FORGESCALE_GENERATION_LANES`
+and `FORGESCALE_GENERATION_PRESSURE` to `false`, and
 redeploy. Confirm the original volume is mounted, the three experimental
 worker counts are zero and the experimental switches are off. Keep the
 shared RNG fix separate from performance experiments. Do not delete either volume.
@@ -854,6 +855,34 @@ Check `fluidHits`, `fluidComputed`, `startHits`, `startComputed` and
 `startsBypassed` against structure times and fluid profiles. Set either
 switch to `false` and recreate the container to disable that path. Check
 saved structures, terrain and water/lava boundaries on matching snapshots.
+
+**Test U: generation scheduling (ForgeScale 2.11.0).** Check for
+`ForgeScale generation lanes=true pressure=true`. With the dispatcher enabled,
+`FORGESCALE_GENERATION_LANES` replaces the ChunkMap worldgen mailbox for both
+the dependency continuation and generator follow-ups, including startup and
+shutdown. The light engine and main-thread publication keep their own queues.
+
+- Different levels can run concurrently on Minecraft's background pool.
+  Within a level, structure starts, carvers, features, spawning and unsupported
+  jobs share one writer. Existing parallel stages and seven pass-through
+  loading paths use the bounded dispatcher. A full pool returns work to
+  the same level writer, never to a competing vanilla mailbox.
+- The writer yields after four tasks, ranks the first 512 pending jobs and
+  admits additional required work in FIFO order as slots open. This limits
+  scanning, not total pending work. `FORGESCALE_START_TURNS` now reserves
+  every fourth owner turn for imminent dependencies across stages.
+- `FORGESCALE_GENERATION_PRESSURE` uses the busiest writer's pending count,
+  even with tracing off. At 16 queued jobs, async prefetch stops distant
+  admissions, returns to six slots without revoking leases and budgets one
+  imminent admission per new five-tick interval. Ten consecutive ticks at
+  six or fewer restore normal admission. With CPU headroom, sustained
+  backlog halves the ready-work threshold for adaptive pool growth.
+
+Compare `workerQueue` and `workerRun` (now level writer jobs), `peakQueued`,
+`bypasses`, owner `stages`, `parallelLoads` and `limitedTicks` against FULL
+throughput and actual collision waits. Disable pressure alone to isolate
+admission and scaling changes. Set both switches to `false` and recreate
+the container to restore Test T scheduling.
 
 **Predictive prefetch:** set `FORGESCALE_PREFETCH=true` with the
 scheduler enabled. Verify `ForgeScale predictive chunk tickets enabled` at startup.

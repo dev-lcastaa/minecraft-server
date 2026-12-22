@@ -7,6 +7,8 @@ function initializeCoreMod() {
   var Field = Java.type('org.objectweb.asm.tree.FieldInsnNode');
   var Const = Java.type('org.objectweb.asm.tree.LdcInsnNode');
   var helper = 'serverfixes/forgescale/ChunkPipeline';
+  var lanes = 'serverfixes/forgescale/GenerationLane';
+  var level = 'Lnet/minecraft/server/level/ServerLevel;';
   var map = 'net.minecraft.server.level.ChunkMap';
   var status = 'Lnet/minecraft/world/level/chunk/ChunkStatus;';
   var holder = 'Lnet/minecraft/server/level/ChunkHolder;';
@@ -33,7 +35,7 @@ function initializeCoreMod() {
         var routed = 0;
         for (var i = 0; i < nodes.length; i++) {
           var node = nodes[i];
-          // Replace only the continuation executor, not the one captured by the generator.
+          // Select parallel continuations separately from the captured level executor.
           if (lane === 'worker' && node.getOpcode() === O.INVOKEVIRTUAL &&
               node.owner === 'java/util/concurrent/CompletableFuture' && node.name === 'thenComposeAsync' &&
               node.desc === '(Ljava/util/function/Function;' + executor + ')' + future) {
@@ -56,6 +58,14 @@ function initializeCoreMod() {
           if (lane && node.getOpcode() === O.INVOKEDYNAMIC && node.name === 'execute' &&
               node.desc === '(Lnet/minecraft/server/level/ChunkMap;' + holder + ')' + executor) {
             var wrap = new List();
+            if (lane === 'worker') {
+              wrap.add(new Var(O.ALOAD, 0));
+              wrap.add(new Field(O.GETFIELD, 'net/minecraft/server/level/ChunkMap', 'f_140133_', level));
+              wrap.add(new Var(O.ALOAD, 1));
+              wrap.add(new Var(O.ALOAD, 2));
+              wrap.add(new Call(O.INVOKESTATIC, lanes, 'route',
+                '(' + executor + level + holder + status + ')' + executor, false));
+            }
             wrap.add(new Const(lane));
             wrap.add(new Call(O.INVOKESTATIC, helper, 'dispatch',
               '(' + executor + 'Ljava/lang/String;)' + executor, false));
@@ -101,6 +111,24 @@ function initializeCoreMod() {
   }
 
   return {
+    forgescale_lane_drain: {
+      target: {type: 'METHOD', class: map, methodName: 'm_201907_', methodDesc: '()Z'},
+      transformer: function(method) {
+        var nodes = method.instructions.toArray(), found = 0;
+        for (var i = 0; i < nodes.length; i++) {
+          if (nodes[i].getOpcode() !== O.IRETURN) continue;
+          var code = new List();
+          code.add(new Var(O.ALOAD, 0));
+          code.add(new Field(O.GETFIELD, 'net/minecraft/server/level/ChunkMap', 'f_140133_', level));
+          code.add(new Call(O.INVOKESTATIC, lanes, 'busy', '(Z' + level + ')Z', false));
+          method.instructions.insertBefore(nodes[i], code);
+          found++;
+        }
+        if (found !== 1) throw new Error('ForgeScale: unexpected generation drain predicate');
+        method.maxStack++;
+        return method;
+      }
+    },
     forgescale_full: hook(map, 'm_140292_', '(' + holder + status + ')', 'full'),
     forgescale_read: hook(map, 'm_214963_', '(Lnet/minecraft/world/level/ChunkPos;)', 'read', 'm_223454_'),
     forgescale_dependencies: hook(map, 'm_140360_', '(' + holder + status + ')',

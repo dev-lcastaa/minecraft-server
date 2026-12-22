@@ -76,7 +76,8 @@ public class ForgeScaleTest {
             engine.eval(new String(script.readAllBytes(), StandardCharsets.UTF_8));
         }
         checkHooks(engine, Map.of("full", List.of("begin", "full", "full", "full"),
-                "dependencies", List.of("begin", "observe", "dispatch", "tag", "select"), "read", List.of("begin", "observe"),
+                "dependencies", List.of("begin", "observe", "route", "dispatch", "tag", "select"),
+                "lane_drain", List.of("busy"), "read", List.of("begin", "observe"),
                 "publish", List.of("dispatch"), "generate", List.of("begin", "generate")));
         try (var script = ForgeScaleTest.class.getResourceAsStream("/coremods/structure_heights.js")) {
             engine.eval(new String(script.readAllBytes(), StandardCharsets.UTF_8));
@@ -146,7 +147,7 @@ public class ForgeScaleTest {
             if (!calls.equals(entry.getValue())) throw new AssertionError(name + calls);
             if (entry.getKey().equals("structure_corners") || entry.getKey().equals("jigsaw_heights")
                     || entry.getKey().equals("portal_columns")
-                    || entry.getKey().equals("dependencies") || entry.getKey().equals("base_height")
+                    || entry.getKey().equals("dependencies") || entry.getKey().equals("lane_drain") || entry.getKey().equals("base_height")
                     || entry.getKey().equals("noise_chunk") || entry.getKey().equals("router")
                     || entry.getKey().equals("biome_graph") || entry.getKey().equals("aquifer")
                     || entry.getKey().equals("interval") || entry.getKey().equals("level_random")
@@ -801,6 +802,8 @@ public class ForgeScaleTest {
     private static void checkWorldgenDispatch() throws Exception {
         var mailbox = new ArrayList<Runnable>();
         Executor vanilla = mailbox::add;
+        if (GenerationLane.route(vanilla, null, null, null) != vanilla || GenerationLane.busy(false, null))
+            throw new AssertionError("Disabled lanes changed generation or drain state");
         if (WorldgenDispatcher.select(vanilla, null, null, null, null, null) != vanilla)
             throw new AssertionError("Disabled dispatcher changed executor");
         var trace = ChunkPipeline.start();

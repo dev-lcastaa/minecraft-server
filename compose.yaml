@@ -52,6 +52,8 @@ services:
         -Dforgescale.aquiferSearch=${FORGESCALE_AQUIFER_SEARCH:-true}
         -Dforgescale.fluidNoise=${FORGESCALE_FLUID_NOISE:-true}
         -Dforgescale.startNoise=${FORGESCALE_START_NOISE:-true}
+        -Dforgescale.generationLanes=${FORGESCALE_GENERATION_LANES:-true}
+        -Dforgescale.generationPressure=${FORGESCALE_GENERATION_PRESSURE:-true}
         -Dforgescale.loadedQueries=${FORGESCALE_LOADED_QUERIES:-true}
         -Dforgescale.loadedPredicates=${FORGESCALE_LOADED_PREDICATES:-true}
         -Dforgescale.parallelSave=${FORGESCALE_PARALLEL_SAVE:-false}
