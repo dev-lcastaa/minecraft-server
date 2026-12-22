@@ -496,14 +496,15 @@ which work completes and include unsuccessful attempts. Compare exploration
 with travel through existing terrain. Set `FORGESCALE_CHUNK_TRACE=false` and
 recreate the container to remove the task wrappers and future observers.
 
-**Test F: experimental terrain workers (ForgeScale 1.6.0).** This temporary
-deployment enables two workers and requires the existing external volume
+**Tests F/G: experimental workers.** This temporary deployment enables two
+terrain and two structure height workers and requires the existing external volume
 `minecraft-forge-test-f`. The original `minecraft-forge-data` is not mounted.
-To restore it after testing, stop the test server, revert the temporary
-deployment commit and redeploy. Confirm the original volume is mounted and
-`ForgeScale terrain workers=0`. Do not delete either volume.
+To restore it after testing, stop the test server, restore the production
+volume mapping from `7e253d59`, set both parallel chunk and structure flags
+to `false`, and redeploy. Confirm the original volume is mounted and both
+worker counts are zero. Do not delete either volume.
 
-Run the same route twice from fresh copies of one snapshot, first with
+**Test F:** Run the same route twice from fresh copies of one snapshot, first with
 `FORGESCALE_PARALLEL_CHUNKS=false`, then `true`. Keep chunk tracing on and
 all other settings identical. Verify `ForgeScale terrain workers=2` after
 startup on the enabled run (`0` on the baseline). The pool is independent
@@ -526,6 +527,23 @@ noise latency and `loopP99`. `workerTaskMs` still covers only the original
 dispatcher. Verify terrain, biomes, structures, save/reload and clean shutdown
 before considering rollout. Stop normally and recreate with the flag off to
 restore vanilla routing. Reverting the flag does not undo generated terrain.
+
+**Test G: parallel structure heights (ForgeScale 1.7.0).** Compare
+`FORGESCALE_PARALLEL_STRUCTURES=false` and `true` on fresh copies of the
+same test snapshot, keeping terrain workers enabled. Verify `ForgeScale
+structure height workers=2` on the enabled run. For the noise-based generator
+and ordinary protochunks, workers sample independent corners and up to eight
+connector heights per non-rigid jigsaw piece. They receive coordinates,
+height bounds and noise inputs, not a live chunk or the structure RNG.
+Structure selection, layout, and publication stay on their original thread.
+
+Check `structureQueue` and `structureRun` alongside `ForgeScale structure
+heights`. `cornerBatches` counts four-corner probes. For jigsaws, compare
+`prepared`, `used` and `ready` at lookup. Some speculative columns may
+never be used. `offloaded` counts actual worker samples, `claimed` counts
+queued samples taken over by the caller, and `fallback` counts rejected
+submissions. A reported `failed` sample requires investigation. Compare
+structure starts, placements and terrain after reload as well as latency.
 
 **Optional predictive prefetch:** set `FORGESCALE_PREFETCH=true` with the
 scheduler enabled. Verify `ForgeScale predictive chunk tickets enabled` at startup.

@@ -9,7 +9,7 @@ Check off a milestone when its acceptance criteria are met. Record the date,
 commit, evidence and any rollout decision below. A tested prototype is not a
 production rollout.
 
-## Current engine target: v0.7 parallel terrain scheduling
+## Current engine target: v0.8 parallel structure preparation
 
 Replace the scheduling of real chunk work, not the callers that request it.
 Keep existing compatibility hooks independently switchable; do not count
@@ -48,6 +48,13 @@ serial worldgen mailbox. It may lose throughput versus vanilla's shared
 pool. Do not move structure creation or arbitrary Forge callbacks onto
 these workers. The original dispatcher may still report `peak=1`; check
 `terrainRun` for the new workers.
+
+**Test G (mod 1.7.0):** Parallelize independent structure height probes,
+not arbitrary structure callbacks. Check how often vanilla corner and
+terrain-matching jigsaw samples actually run off-thread. Use the same seed,
+route and terrain settings with only `FORGESCALE_PARALLEL_STRUCTURES`
+toggled. Compare structure positions, pieces, terrain and reload integrity
+before evaluating `structure_starts`, queue delay and loop latency.
 
 ## Milestones
 
@@ -210,3 +217,9 @@ these workers. The original dispatcher may still report `peak=1`; check
   generator transformations, two concurrent test tasks, bounded admission,
   priority, exceptional completion, shutdown drain and vanilla fallback.
   No world-generation speedup or terrain equivalence established yet.
+- **2026-12-22 01:53:37-01:58:40 UTC | `efab1d82` | Test F:** Terrain
+  dispatch peaked at two concurrent tasks, original mailbox at one. In
+  the 154.616 s window ending 01:59:11 (partly outside the capture), 1,797
+  structure starts averaged 79.731 ms. This stage includes more than height
+  sampling. Different worlds prevent a speed comparison with Test E.
+  Source: `profile-2026-12-22_01.58.43.sparkprofile` on node004.

@@ -18,6 +18,7 @@ import net.minecraft.world.level.chunk.ProtoChunk;
 public final class ChunkWorkers implements AutoCloseable {
     private static volatile ChunkWorkers current;
     private final ThreadPoolExecutor pool;
+    private final String lane;
     private final Semaphore slots;
     private final AtomicLong sequence = new AtomicLong();
     private final AtomicInteger fallback = new AtomicInteger();
@@ -41,11 +42,16 @@ public final class ChunkWorkers implements AutoCloseable {
     }
 
     ChunkWorkers(int threads, int capacity) {
+        this(threads, capacity, "terrain");
+    }
+
+    ChunkWorkers(int threads, int capacity, String lane) {
+        this.lane = lane;
         slots = new Semaphore(capacity);
         var ids = new AtomicInteger();
         pool = new ThreadPoolExecutor(threads, threads, 30, TimeUnit.SECONDS,
             new PriorityBlockingQueue<>(), job -> {
-                var thread = new Thread(job, "ForgeScale terrain " + ids.incrementAndGet());
+                var thread = new Thread(job, "ForgeScale " + lane + " " + ids.incrementAndGet());
                 thread.setDaemon(true);
                 return thread;
             });
@@ -85,29 +91,34 @@ public final class ChunkWorkers implements AutoCloseable {
     Executor executor(Executor original, boolean urgent, boolean release) {
         // Bound overtaking: unlock sections first, then FULL requests, without starving older work.
         int bonus = release ? 16 : urgent ? 8 : 0;
-        Executor traced = ChunkPipeline.dispatch(task -> {
+        return task -> {
+            if (!submit(task, bonus)) {
+                fallback.incrementAndGet();
+                original.execute(task);
+            }
+        };
+    }
+
+    boolean submit(Runnable task, int bonus) {
+        if (!slots.tryAcquire()) return false;
+        Executor traced = ChunkPipeline.dispatch(job -> {
             long order = sequence.getAndIncrement();
             pool.execute(new Job(order - bonus, order, () -> {
                 try {
-                    task.run();
+                    job.run();
                 } finally {
                     slots.release();
                 }
             }));
-        }, "terrain");
-        return task -> {
-            if (slots.tryAcquire()) {
-                try {
-                    traced.execute(task);
-                    return;
-                } catch (RejectedExecutionException stopped) {
-                    slots.release();
-                    if (!pool.isShutdown()) throw stopped;
-                }
-            }
-            fallback.incrementAndGet();
-            original.execute(task);
-        };
+        }, lane);
+        try {
+            traced.execute(task);
+            return true;
+        } catch (RejectedExecutionException stopped) {
+            slots.release();
+            if (!pool.isShutdown()) throw stopped;
+            return false;
+        }
     }
 
     @Override public void close() {

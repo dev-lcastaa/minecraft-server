@@ -48,9 +48,22 @@ public class ForgeScaleTest {
         try (var script = ForgeScaleTest.class.getResourceAsStream("/coremods/chunk_pipeline.js")) {
             engine.eval(new String(script.readAllBytes(), StandardCharsets.UTF_8));
         }
-        for (var entry : Map.of("full", List.of("begin", "full", "full", "full"),
+        checkHooks(engine, Map.of("full", List.of("begin", "full", "full", "full"),
                 "dependencies", List.of("begin", "observe", "dispatch", "tag"), "read", List.of("begin", "observe"),
-                "publish", List.of("dispatch"), "generate", List.of("begin", "generate")).entrySet()) {
+                "publish", List.of("dispatch"), "generate", List.of("begin", "generate")));
+        try (var script = ForgeScaleTest.class.getResourceAsStream("/coremods/structure_heights.js")) {
+            engine.eval(new String(script.readAllBytes(), StandardCharsets.UTF_8));
+        }
+        checkHooks(engine, Map.of("structure_corners", List.of("corners"),
+            "jigsaw_heights", List.of("prepare", "height", "height")));
+        if (StructureHeights.corners(null, 0, 1, 0, 1) != null
+                || StructureHeights.prepare(null, false, null, null, null) != null)
+            throw new AssertionError("Disabled structure hook changed vanilla path");
+        checkPipelineTiming();
+    }
+
+    private static void checkHooks(ScriptEngine engine, Map<String, List<String>> expected) throws Exception {
+        for (var entry : expected.entrySet()) {
             engine.eval("var pipeline = initializeCoreMod().forgescale_" + entry.getKey());
             var owner = new ClassNode();
             new ClassReader((String) engine.eval("pipeline.target.class")).accept(owner, 0);
@@ -65,8 +78,20 @@ public class ForgeScaleTest {
                 .map(MethodInsnNode.class::cast).filter(c -> c.owner.startsWith("serverfixes/forgescale/"))
                 .map(c -> c.name).toList();
             if (!calls.equals(entry.getValue())) throw new AssertionError(name + calls);
+            if (entry.getKey().equals("structure_corners") || entry.getKey().equals("jigsaw_heights")) {
+                var writer = new ClassWriter(ClassWriter.COMPUTE_FRAMES);
+                owner.accept(writer);
+                byte[] bytes = writer.toByteArray();
+                new ClassLoader(ForgeScaleTest.class.getClassLoader()) {
+                    void verify() {
+                        defineClass(null, bytes, 0, bytes.length).getDeclaredMethods();
+                    }
+                }.verify();
+            }
         }
+    }
 
+    private static void checkPipelineTiming() {
         System.setProperty("forgescale.chunkTrace", "true");
         var trace = ChunkPipeline.start();
         var work = new ArrayList<Runnable>();

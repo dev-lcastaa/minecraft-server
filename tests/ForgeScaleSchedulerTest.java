@@ -11,6 +11,7 @@ import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.Executor;
 import java.util.concurrent.RejectedExecutionException;
 import java.util.concurrent.TimeUnit;
+import java.util.concurrent.atomic.AtomicInteger;
 import java.util.function.BooleanSupplier;
 import static serverfixes.forgescale.Scheduler.Priority.*;
 
@@ -19,10 +20,48 @@ public class ForgeScaleSchedulerTest {
         priorityAndCapacity();
         ownershipAndShutdown();
         terrainWorkers();
+        structureHeights();
         loopTiming();
         prediction();
         tickets();
         if (args.length > 0) benchmark();
+    }
+
+    private static void structureHeights() throws Exception {
+        try (var pool = new ChunkWorkers(2, 4, "structure")) {
+            var heights = new StructureHeights(pool);
+            var concurrent = new CountDownLatch(3);
+            var samples = new AtomicInteger();
+            var result = heights.sampleCorners((x, z) -> {
+                samples.incrementAndGet();
+                concurrent.countDown();
+                try {
+                    if (!concurrent.await(5, TimeUnit.SECONDS)) throw new AssertionError("Serialized heights");
+                } catch (InterruptedException e) {
+                    throw new AssertionError(e);
+                }
+                return 100 * x + z;
+            }, -16, -5, 15, 5);
+            if (!java.util.Arrays.equals(result, new int[] {-1586, -1581, -2086, -2081}) || samples.get() != 4)
+                throw new AssertionError(java.util.Arrays.toString(result));
+            var batch = heights.new Batch((x, z) -> {
+                samples.incrementAndGet();
+                return x - z;
+            });
+            if (!batch.add(-3, 9) || !batch.add(-3, 9) || batch.take(9, -3) != null
+                    || batch.take(-3, 9) != -12 || batch.take(-3, 9) != null || samples.get() != 5)
+                throw new AssertionError("Jigsaw samples reused across columns or duplicated");
+        }
+        var gate = new CompletableFuture<Void>();
+        try (var pool = new ChunkWorkers(1, 1, "structure")) {
+            pool.submit(gate::join, 0);
+            var heights = new StructureHeights(pool);
+            var result = heights.sampleCorners((x, z) -> x + z, 1, 2, 3, 4);
+            if (!java.util.Arrays.equals(result, new int[] {3, 7, 5, 9}))
+                throw new AssertionError("Saturated height fallback changed output");
+        } finally {
+            gate.complete(null);
+        }
     }
 
     private static void terrainWorkers() throws Exception {

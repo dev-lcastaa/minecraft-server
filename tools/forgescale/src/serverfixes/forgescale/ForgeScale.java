@@ -30,6 +30,7 @@ public final class ForgeScale {
         window = new TickWindow();
         ChunkPipeline.start();
         ChunkWorkers.start();
+        StructureHeights.start();
         LogUtils.getLogger().info("ForgeScale chunk trace={}", ChunkPipeline.ENABLED);
         int threads = Math.max(1, Math.min(4, Runtime.getRuntime().availableProcessors() / 4));
         if (Boolean.parseBoolean(System.getProperty("forgescale.scheduler", "true"))) {
@@ -50,6 +51,7 @@ public final class ForgeScale {
     }
 
     private void stopping(ServerStoppingEvent event) {
+        StructureHeights.stop();
         ChunkWorkers.stop();
         ChunkPipeline.stop();
         LoadedPredicates.report();
@@ -59,6 +61,7 @@ public final class ForgeScale {
     }
 
     private void stopped(ServerStoppedEvent event) {
+        StructureHeights.stop();
         ChunkWorkers.stop();
         if (scheduler != null) scheduler.close();
         scheduler = null;
@@ -81,6 +84,7 @@ public final class ForgeScale {
         if (snapshot != null) {
             ChunkPipeline.report();
             ChunkWorkers.report();
+            StructureHeights.report();
             LoadedQueries.report();
             LoadedPredicates.report();
             summarize(snapshot);
