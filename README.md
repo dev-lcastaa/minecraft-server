@@ -496,7 +496,7 @@ which work completes and include unsuccessful attempts. Compare exploration
 with travel through existing terrain. Set `FORGESCALE_CHUNK_TRACE=false` and
 recreate the container to remove the task wrappers and future observers.
 
-**Tests F through P: experimental world.** Test P starts from Test K's four
+**Tests F through Q: experimental world.** Test Q starts from Test K's four
 terrain workers and two each for structure heights and worldgen dispatch,
 then adjusts terrain and dispatch capacity. It requires the existing external volume
 `minecraft-forge-test-f`. The original `minecraft-forge-data` is not mounted.
@@ -512,7 +512,7 @@ volume mapping from `7e253d59`, set `FORGESCALE_PARALLEL_CHUNKS`,
 `FORGESCALE_REGION_QUERIES`, `FORGESCALE_ASYNC_READINESS`, `FORGESCALE_DEADLINES`,
 `FORGESCALE_STRUCTURE_DENSITY`, `FORGESCALE_FAST_WRAP`, `FORGESCALE_REGION_INDEX`,
 `FORGESCALE_ADAPTIVE_FLIGHT`, `FORGESCALE_ELASTIC_TICKETS`, `FORGESCALE_COLLISION_TURNS`
-and `FORGESCALE_SPLIT_DENSITY` to `false`, and
+`FORGESCALE_SPLIT_DENSITY` and `FORGESCALE_START_TURNS` to `false`, and
 redeploy. Confirm the original volume is mounted, the three experimental
 worker counts are zero and the experimental switches are off. Keep the
 shared RNG fix separate from performance experiments. Do not delete either volume.
@@ -800,6 +800,21 @@ Use the original build and settings for an exact Test O baseline.
   prepare up to 32 more samples above the first 16, bounded by the top
   interpolation cell. Compare `upperHits` with `upperSamples` and structure
   latency; unfinished samples fall back to the original calculation.
+
+**Test Q: serialized structure deadlines (ForgeScale 2.7.0).**
+`FORGESCALE_START_TURNS` extends the one-in-four reservation to each
+level's ordered structure starts. It requires expanded dispatch, flight
+priority and deadlines. Only the next callback changes; the vanilla mailbox
+still supplies every turn. No active callback is interrupted. Check
+`peakPendingStarts` (largest per-level queue at submission) and `startBypasses`
+(reserved turns that changed the selection) separately from worker queue
+depth and `collisionBypasses`. Set the switch to `false` and recreate the
+container to restore Test P ordering.
+
+`FORGESCALE_BENCHMARK=1 python3 -m unittest tests.test_forgescale` compares
+both policies on synthetic bursts. It models delay using Test O mean service
+times, not recorded task arrivals or live tick times. Monitor ordinary work
+as well as collision waits: each bypass delays other starts.
 
 **Predictive prefetch:** set `FORGESCALE_PREFETCH=true` with the
 scheduler enabled. Verify `ForgeScale predictive chunk tickets enabled` at startup.

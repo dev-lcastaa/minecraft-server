@@ -18,12 +18,16 @@ import static serverfixes.forgescale.Scheduler.Priority.*;
 public class ForgeScaleSchedulerTest {
     public static void main(String[] args) throws Exception {
         System.setProperty("forgescale.deadlines", "true");
+        System.setProperty("forgescale.expandedDispatch", "true");
+        System.setProperty("forgescale.flightPriority", "true");
+        System.setProperty("forgescale.startTurns", "true");
         System.setProperty("forgescale.regionIndex", "true");
         priorityAndCapacity();
         ownershipAndShutdown();
         dependencyPriority();
         orderedStarts();
         reservedTurns();
+        structureBursts(args.length > 0);
         adaptiveFlight();
         scaling();
         entityMotion();
@@ -533,6 +537,55 @@ public class ForgeScaleSchedulerTest {
         if (!results.subList(0, 5).equals(List.of(40, 0, 1, 2, 41))
                 || results.size() != 43 || results.stream().distinct().count() != 43)
             throw new AssertionError("Reservation bypass or fairness " + results);
+    }
+
+    private static void structureBursts(boolean report) {
+        // Test O mailbox peaks and mean structure service times. The mix and arrival order are synthetic.
+        int[] depths = {56, 128, 59, 58};
+        int[] serviceUs = {16827, 11149, 11669, 11420};
+        try (var pool = new ChunkWorkers(1, 1)) {
+            var dispatcher = new WorldgenDispatcher(pool);
+            var target = new Key("overworld", 1, 2);
+            for (int eta : new int[]{4, 20}) {
+                for (int count : new int[]{1, 4, 8}) {
+                    long[] wait = new long[2];
+                    int delay = 0;
+                    for (int w = 0; w < depths.length; w++) for (int phase = 0; phase < 4; phase++) {
+                        int depth = depths[w];
+                        int[] baseline = new int[depth];
+                        for (int mode = 0; mode < 2; mode++) {
+                            var queue = mode == 0 ? new WorldgenDispatcher.Turns() : dispatcher.startQueue();
+                            for (int i = 0; i < phase; i++) queue.submit(Runnable::run, () -> {}, 0);
+                            var turns = new ArrayList<Runnable>();
+                            var order = new ArrayList<Integer>();
+                            for (int i = 0; i < depth; i++) {
+                                int id = i;
+                                var key = i < depth - count ? new Key("overworld", 100 + i, 2) : target;
+                                if (!queue.submit(turns::add, () -> order.add(id), 0, new ChunkPriority(key, 0)))
+                                    throw new AssertionError("Lost structure admission");
+                            }
+                            ChunkPriority.flight(java.util.Map.of(target, eta));
+                            turns.forEach(Runnable::run);
+                            ChunkPriority.reset();
+                            if (order.size() != depth || order.stream().distinct().count() != depth)
+                                throw new AssertionError("Missing or duplicate structure callback");
+                            for (int i = 0; i < depth; i++) {
+                                int id = order.get(i);
+                                if (mode == 0) baseline[id] = i;
+                                if (id >= depth - count) wait[mode] += (long) i * serviceUs[w];
+                                else delay = Math.max(delay, i - baseline[id]);
+                            }
+                        }
+                    }
+                    if (eta == 4 ? wait[1] >= wait[0] : wait[1] != wait[0])
+                        throw new AssertionError("Incorrect structure urgency at ETA " + eta);
+                    if (delay > count) throw new AssertionError("Unrelated starts reordered");
+                    if (report) System.out.printf("Synthetic starts ETA=%d count=%d mean wait %.1f -> %.1f ms, "
+                        + "max extra ordinary turns=%d%n", eta, count, wait[0] / (16000.0 * count),
+                        wait[1] / (16000.0 * count), delay);
+                }
+            }
+        }
     }
 
     private static void adaptiveFlight() {

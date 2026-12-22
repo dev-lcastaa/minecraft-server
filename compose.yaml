@@ -48,6 +48,7 @@ services:
         -Dforgescale.elasticTickets=${FORGESCALE_ELASTIC_TICKETS:-true}
         -Dforgescale.collisionTurns=${FORGESCALE_COLLISION_TURNS:-true}
         -Dforgescale.splitDensity=${FORGESCALE_SPLIT_DENSITY:-true}
+        -Dforgescale.startTurns=${FORGESCALE_START_TURNS:-true}
         -Dforgescale.loadedQueries=${FORGESCALE_LOADED_QUERIES:-true}
         -Dforgescale.loadedPredicates=${FORGESCALE_LOADED_PREDICATES:-true}
         -Dforgescale.parallelSave=${FORGESCALE_PARALLEL_SAVE:-false}

@@ -9,7 +9,7 @@ Check off a milestone when its acceptance criteria are met. Record the date,
 commit, evidence and any rollout decision below. A tested prototype is not a
 production rollout.
 
-## Current engine target: Test P adaptive flight and generation capacity
+## Current engine target: Test Q serialized structure deadlines
 
 Replace the scheduling of real chunk work, not the callers that request it.
 Keep existing compatibility hooks independently switchable; do not count
@@ -129,6 +129,17 @@ ticket ages, sustained generation throughput, tail waits and terrain
 equivalence on identical snapshot copies before expanding ownership.
 Mandatory reads still wait; structure callbacks and world mutations stay
 on their original execution paths.
+
+**Test Q (mod 2.7.0):** Test O's 184.72 ms average mailbox queue delay
+includes work other than structure starts. Measure pending starts separately
+and allow imminent dependencies past the age cutoff on one in four turns.
+The offline stress test uses four mailbox peak depths (capped at 128),
+each window's mean structure service time and four reservation phases.
+With four urgent jobs at the tail of each burst, modeled mean wait fell
+from 610.9 to 95.7 ms at ETA four ticks, at a cost of up to four extra
+turns for ordinary starts. ETA 20 was unchanged. This tests ordering, not
+throughput or actual flight latency. Check live bypass counts and compare
+saved structures on matching snapshots before production use.
 
 ## Milestones
 

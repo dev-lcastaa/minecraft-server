@@ -20,7 +20,11 @@ import net.minecraft.world.level.levelgen.NoiseBasedChunkGenerator;
 public final class WorldgenDispatcher {
     static final boolean EXPANDED = Boolean.getBoolean("forgescale.expandedDispatch");
     static final boolean COLLISION_TURNS = ChunkPriority.DEADLINES && Boolean.getBoolean("forgescale.collisionTurns");
+    static final boolean START_TURNS = EXPANDED && ChunkPriority.DEADLINES && ChunkPriority.FLIGHT
+        && Boolean.getBoolean("forgescale.startTurns");
     private static final AtomicInteger bypasses = new AtomicInteger();
+    private final AtomicInteger startBypasses = new AtomicInteger();
+    private final AtomicInteger peakStarts = new AtomicInteger();
     private static volatile WorldgenDispatcher current;
     private final WeakHashMap<ServerLevel, Turns> starts = new WeakHashMap<>();
     private final AtomicInteger ordered = new AtomicInteger();
@@ -41,7 +45,8 @@ public final class WorldgenDispatcher {
     static ChunkWorkers start() {
         if (Boolean.getBoolean("forgescale.worldgenDispatcher"))
             current = new WorldgenDispatcher(new ChunkWorkers(2, 64, "worldgen"));
-        LogUtils.getLogger().info("ForgeScale worldgen dispatcher workers={} expanded={}", current == null ? 0 : 2, EXPANDED);
+        LogUtils.getLogger().info("ForgeScale worldgen dispatcher workers={} expanded={} startTurns={}",
+            current == null ? 0 : 2, EXPANDED, START_TURNS);
         return current == null ? null : current.workers;
     }
 
@@ -55,11 +60,12 @@ public final class WorldgenDispatcher {
         var active = current;
         if (active != null) LogUtils.getLogger().info(
             "ForgeScale worldgen dispatched: biomes={} noise={} surface={} serial={} fallback={} "
-                + "references={} lighting={} publicationHandoffs={} orderedStarts={} collisionBypasses={}",
+                + "references={} lighting={} publicationHandoffs={} orderedStarts={} collisionBypasses={} "
+                + "startBypasses={} peakPendingStarts={}",
             active.biomes.getAndSet(0), active.noise.getAndSet(0), active.surface.getAndSet(0),
             active.serial.getAndSet(0), active.fallback.getAndSet(0), active.references.getAndSet(0),
             active.lighting.getAndSet(0), active.publication.getAndSet(0), active.ordered.getAndSet(0),
-            bypasses.getAndSet(0));
+            bypasses.getAndSet(0), active.startBypasses.getAndSet(0), active.peakStarts.getAndSet(0));
     }
 
     public static Executor select(Executor mailbox, CompletableFuture<Either<List<ChunkAccess>,
@@ -71,7 +77,7 @@ public final class WorldgenDispatcher {
         if (EXPANDED && status == ChunkStatus.f_62315_ && generator instanceof NoiseBasedChunkGenerator) {
             Turns queue;
             synchronized (active.starts) {
-                queue = active.starts.computeIfAbsent(level, ignored -> new Turns());
+                queue = active.starts.computeIfAbsent(level, ignored -> active.startQueue());
             }
             return task -> {
                 var result = dependencies.getNow(null);
@@ -103,12 +109,17 @@ public final class WorldgenDispatcher {
         return active.ready(mailbox, dependencies, status.m_62482_(), urgent, counter);
     }
 
+    Turns startQueue() {
+        return new Turns(START_TURNS, startBypasses, peakStarts);
+    }
+
     // A separate queue per executor: a turn can only claim work belonging to that same owner.
     static final class Turns {
         private record Start(long order, int bonus, ChunkPriority priority, Runnable task) {}
         private final ArrayList<Start> pending = new ArrayList<>();
         private long sequence;
         private final boolean reserve;
+        private final AtomicInteger promotions, peak;
         private int turns;
 
         Turns() {
@@ -116,7 +127,13 @@ public final class WorldgenDispatcher {
         }
 
         Turns(boolean reserve) {
+            this(reserve, bypasses, null);
+        }
+
+        private Turns(boolean reserve, AtomicInteger promotions, AtomicInteger peak) {
             this.reserve = reserve;
+            this.promotions = promotions;
+            this.peak = peak;
         }
 
         boolean submit(Executor owner, Runnable task, int bonus) {
@@ -128,6 +145,7 @@ public final class WorldgenDispatcher {
             long order = sequence++;
             var entry = new Start(order, bonus, priority, task);
             pending.add(entry);
+            if (peak != null) peak.accumulateAndGet(pending.size(), Math::max);
             try {
                 owner.execute(this::runNext);
             } catch (RuntimeException | Error failure) {
@@ -161,7 +179,7 @@ public final class WorldgenDispatcher {
                     if (urgent >= 0 && urgent != best) {
                         best = urgent;
                         rank = pending.get(best).order - highest;
-                        bypasses.incrementAndGet();
+                        promotions.incrementAndGet();
                     }
                 }
                 next = pending.remove(best);
