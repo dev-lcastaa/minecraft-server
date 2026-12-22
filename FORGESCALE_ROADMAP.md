@@ -9,7 +9,7 @@ Check off a milestone when its acceptance criteria are met. Record the date,
 commit, evidence and any rollout decision below. A tested prototype is not a
 production rollout.
 
-## Current engine target: Test S warm aquifer search
+## Current engine target: Test T fluid and structure noise reuse
 
 Replace the scheduling of real chunk work, not the callers that request it.
 Keep existing compatibility hooks independently switchable; do not count
@@ -156,6 +156,15 @@ original loop and 17.680/14.813/15.650 ms with layer ranking (medians
 of eleven timed rounds). The benchmark excludes cold initialization and
 fluid logic. Measure those separately during exploration before drawing
 conclusions about server performance.
+
+**Test T (mod 2.10.0):** Reduce repeated numerical work in aquifer spread,
+lava checks, preliminary surface scans and serialized structure starts.
+Three Java 17 runs yielded median-of-medians of 7.205 vs 2.057 ms for
+repeated coarse fluid inputs, 18.937 vs 13.015 ms for repeated structure
+columns, and 10.114 vs 10.244 ms for unique columns (direct vs cached).
+These are synthetic sampling workloads, not full generation. Verify actual
+reuse and low-reuse bypass counts, compare structure queue tails and profile
+the complete fluid path. The structure mailbox itself remains serialized.
 
 ## Milestones
 

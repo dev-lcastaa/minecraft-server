@@ -50,6 +50,8 @@ services:
         -Dforgescale.splitDensity=${FORGESCALE_SPLIT_DENSITY:-true}
         -Dforgescale.startTurns=${FORGESCALE_START_TURNS:-true}
         -Dforgescale.aquiferSearch=${FORGESCALE_AQUIFER_SEARCH:-true}
+        -Dforgescale.fluidNoise=${FORGESCALE_FLUID_NOISE:-true}
+        -Dforgescale.startNoise=${FORGESCALE_START_NOISE:-true}
         -Dforgescale.loadedQueries=${FORGESCALE_LOADED_QUERIES:-true}
         -Dforgescale.loadedPredicates=${FORGESCALE_LOADED_PREDICATES:-true}
         -Dforgescale.parallelSave=${FORGESCALE_PARALLEL_SAVE:-false}

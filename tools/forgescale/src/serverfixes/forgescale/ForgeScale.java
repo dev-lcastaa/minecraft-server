@@ -65,6 +65,7 @@ public final class ForgeScale {
         LogUtils.getLogger().info("ForgeScale aquifer surface={}", AquiferSurface.ENABLED);
         LogUtils.getLogger().info("ForgeScale terrain math={}", TerrainMath.ENABLED);
         LogUtils.getLogger().info("ForgeScale aquifer search={}", TerrainMath.AQUIFER_SEARCH);
+        LogUtils.getLogger().info("ForgeScale fluid noise={} start noise={}", ColumnNoise.FLUID, ColumnNoise.START);
         HeightCache.start();
         adaptive = AdaptiveWorkers.start(ChunkWorkers.start(), WorldgenDispatcher.start());
         StructureHeights.start();

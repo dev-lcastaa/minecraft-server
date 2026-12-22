@@ -95,6 +95,7 @@ public class ForgeScaleTest {
             "holder", List.of("map"), "base_height", List.of("key", "lookup", "store")));
         noise.putAll(checkHooks(engine, Map.of("spline_children", List.of("children"))));
         noise.putAll(checkHooks(engine, Map.of("column_noise", List.of("sample"))));
+        checkHooks(engine, Map.of("spread", List.of("fluid"), "lava", List.of("fluid")));
         noise.putAll(checkHooks(engine, Map.of("blend", List.of("blend"))));
         checkHooks(engine, Map.of("slice", List.of("beginSlice")));
         try (var script = ForgeScaleTest.class.getResourceAsStream("/coremods/terrain_math.js")) {
@@ -113,7 +114,7 @@ public class ForgeScaleTest {
         checkTerrainMath(math.get(ImprovedNoise.class.getName()),
             math.get("net.minecraft.world.level.levelgen.synth.PerlinNoise"), benchmark);
         checkHeightCache();
-        checkNoiseGraph(noise);
+        checkNoiseGraph(noise, benchmark);
         if (StructureHeights.corners(null, 0, 1, 0, 1) != null
                 || StructureHeights.prepare(null, false, null, null, null) != null)
             throw new AssertionError("Disabled structure hook changed vanilla path");
@@ -150,7 +151,8 @@ public class ForgeScaleTest {
                     || entry.getKey().equals("biome_graph") || entry.getKey().equals("aquifer")
                     || entry.getKey().equals("interval") || entry.getKey().equals("level_random")
                     || entry.getKey().equals("column_noise") || entry.getKey().equals("slice")
-                    || entry.getKey().equals("blend")) {
+                    || entry.getKey().equals("blend") || entry.getKey().equals("spread")
+                    || entry.getKey().equals("lava")) {
                 var writer = new ClassWriter(ClassWriter.COMPUTE_FRAMES);
                 owner.accept(writer);
                 byte[] bytes = writer.toByteArray();
@@ -303,8 +305,10 @@ public class ForgeScaleTest {
     }
 
     public static class ColumnFixture {
-        public static void run() {
+        public static void run(boolean benchmark) {
             System.setProperty("forgescale.columnNoise", "true");
+            System.setProperty("forgescale.fluidNoise", "true");
+            System.setProperty("forgescale.startNoise", "true");
             var source = NormalNoise.m_230504_(new LegacyRandomSource(28), -4, 1, .5);
             var holder = new DensityFunction.NoiseHolder(null, source);
             for (int pass = 0; pass < 2; pass++) {
@@ -331,6 +335,135 @@ public class ForgeScaleTest {
             }
             ColumnNoise.scan(0, key -> (int) holder.m_224006_(1, 0, 1));
             if (ColumnNoise.drainHits() != 0) throw new AssertionError("Failed scan leaked its cache");
+            var other = NormalNoise.m_230504_(new LegacyRandomSource(29), -4, 1, .5);
+            var second = new DensityFunction.NoiseHolder(null, other);
+            var point = new DensityFunction.SinglePointContext(-2, -3, 4);
+            var calls = new AtomicInteger();
+            var function = new Probe(holder, calls);
+            for (int i = 0; i < 3; i++) {
+                double actual = ColumnNoise.fluid(function, point);
+                if (Double.doubleToRawLongBits(actual) != Double.doubleToRawLongBits(source.m_75380_(-2, -3, 4)))
+                    throw new AssertionError("Fluid noise changed");
+            }
+            if (calls.get() != 3 || ColumnNoise.drainFluidHits() != 2)
+                throw new AssertionError("Skipped density callbacks or missed fluid samples");
+            try {
+                ColumnNoise.fluid(new Probe(holder, null) {
+                    @Override public double m_207386_(DensityFunction.FunctionContext p) {
+                        throw new IllegalStateException("fluid");
+                    }
+                }, point);
+                throw new AssertionError("Suppressed fluid failure");
+            } catch (IllegalStateException expected) {
+                if (!"fluid".equals(expected.getMessage())) throw expected;
+            }
+            function.m_207386_(point);
+            if (ColumnNoise.drainFluidHits() != 0) throw new AssertionError("Leaked fluid scope");
+            try {
+                ColumnNoise.runStart(() -> {
+                    holder.m_224006_(-2, -3, 4);
+                    ColumnNoise.runStart(() -> holder.m_224006_(-2, -3, 4));
+                    if (second.m_224006_(-2, -3, 4) != other.m_75380_(-2, -3, 4))
+                        throw new AssertionError("Crossed sampler identity");
+                    holder.m_224006_(-2, -3, Math.nextUp(4.0));
+                    throw new IllegalStateException("start");
+                });
+                throw new AssertionError("Suppressed start failure");
+            } catch (IllegalStateException expected) {
+                if (!"start".equals(expected.getMessage())) throw expected;
+            }
+            ColumnNoise.runStart(() -> holder.m_224006_(-2, -3, 4));
+            if (ColumnNoise.drainStartHits() != 1) throw new AssertionError("Start cache isolation");
+            ColumnNoise.runStart(() -> {
+                for (int i = 0; i < 2048; i++) holder.m_224006_(i, 3, -4);
+            });
+            Runnable repeat = () -> {
+                holder.m_224006_(1, 3, -4);
+                holder.m_224006_(1, 3, -4);
+            };
+            for (int i = 0; i < 128; i++) ColumnNoise.runStart(repeat);
+            if (ColumnNoise.drainBypassed() != 128 || ColumnNoise.drainStartHits() != 0)
+                throw new AssertionError("Low-reuse structure cache did not pause");
+            ColumnNoise.runStart(repeat);
+            if (ColumnNoise.drainStartHits() != 1) throw new AssertionError("Did not resume probing");
+
+            // Force a collision in the original direct-mapped horizontal table.
+            var buckets = new DensityFunction.NoiseHolder[32];
+            for (int i = 0; i <= 32; i++) {
+                var noise = NormalNoise.m_230504_(new LegacyRandomSource(i), -4, 1, .5);
+                int slot = System.identityHashCode(noise) & 31;
+                var previous = buckets[slot];
+                var current = new DensityFunction.NoiseHolder(null, noise);
+                if (previous == null) {
+                    buckets[slot] = current;
+                    continue;
+                }
+                ColumnNoise.scan(0, key -> {
+                    for (int step = 0; step < 49; step++) {
+                        previous.m_224006_(4, 0, -8);
+                        current.m_224006_(4, 0, -8);
+                    }
+                    return 0;
+                });
+                if (ColumnNoise.drainHits() != 96) throw new AssertionError("Horizontal sampler collision");
+                break;
+            }
+            if (benchmark) {
+                benchmarkSamples(holder, true, 1);
+                benchmarkSamples(holder, false, 1);
+                benchmarkSamples(holder, false, 2);
+            }
+        }
+
+        private static class Probe implements DensityFunction.SimpleFunction {
+            private final DensityFunction.NoiseHolder holder;
+            private final AtomicInteger calls;
+
+            Probe(DensityFunction.NoiseHolder holder, AtomicInteger calls) {
+                this.holder = holder;
+                this.calls = calls;
+            }
+
+            public double m_207386_(DensityFunction.FunctionContext p) {
+                if (calls != null) calls.incrementAndGet();
+                return holder.m_224006_(p.m_207115_(), p.m_207114_(), p.m_207113_());
+            }
+            public double m_207402_() { return -10; }
+            public double m_207401_() { return 10; }
+            public net.minecraft.util.KeyDispatchDataCodec<? extends DensityFunction> m_214023_() {
+                throw new UnsupportedOperationException();
+            }
+        }
+
+        private static void benchmarkSamples(DensityFunction.NoiseHolder holder, boolean fluid, int passes) {
+            var f = new Probe(holder, null);
+            var points = new ArrayList<DensityFunction.FunctionContext>();
+            for (int x = -2; x < 2; x++) for (int y = -64; y < 320; y += fluid ? 12 : 8)
+                points.add(new DensityFunction.SinglePointContext(x, fluid ? Math.floorDiv(y, 40) : y, 3));
+            long[][] times = new long[2][11];
+            for (int r = -5; r < 11; r++) {
+                double expected = 0;
+                for (int k = 0; k < 2; k++) {
+                    int mode = (r + k) & 1;
+                    double[] sum = {0};
+                    Runnable run = () -> {
+                        for (int pass = 0; pass < passes; pass++)
+                            for (var p : points) sum[0] += fluid && mode == 1 ? ColumnNoise.fluid(f, p) : f.m_207386_(p);
+                    };
+                    long begin = System.nanoTime();
+                    for (int i = 0; i < 300; i++) {
+                        if (!fluid && mode == 1) ColumnNoise.runStart(run);
+                        else run.run();
+                    }
+                    if (r >= 0) times[mode][r] = System.nanoTime() - begin;
+                    if (k == 1 && sum[0] != expected) throw new AssertionError("Scoped noise checksum");
+                    expected = sum[0];
+                }
+            }
+            for (var row : times) Arrays.sort(row);
+            System.out.printf("Synthetic %s median: direct %.3f ms, cached %.3f ms%n",
+                fluid ? "fluid cells" : passes == 1 ? "unique structure columns" : "repeated structure columns",
+                times[0][5] / 1e6, times[1][5] / 1e6);
         }
     }
 
@@ -567,7 +700,7 @@ public class ForgeScaleTest {
         }
     }
 
-    private static void checkNoiseGraph(Map<String, ClassNode> transformed) throws Exception {
+    private static void checkNoiseGraph(Map<String, ClassNode> transformed, boolean benchmark) throws Exception {
         System.setProperty("forgescale.structureDensity", "true");
         // Vanilla codec registration needs a live Forge registry. Isolate the arithmetic and mapping methods.
         var loader = new ClassLoader(ForgeScaleTest.class.getClassLoader()) {
@@ -604,7 +737,7 @@ public class ForgeScaleTest {
             }
         };
         loader.loadClass(NoiseFixture.class.getName()).getMethod("run").invoke(null);
-        loader.loadClass(ColumnFixture.class.getName()).getMethod("run").invoke(null);
+        loader.loadClass(ColumnFixture.class.getName()).getMethod("run", boolean.class).invoke(null, benchmark);
         loader.loadClass(ForgeScaleSchedulerTest.class.getName()).getMethod("densitySlice").invoke(null);
     }
 

@@ -6,7 +6,7 @@ from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
 
 SOURCE = Path(__file__).resolve().parent
 ROOT = SOURCE.parents[1]
-JAR = ROOT / "mods/forgescale-1.20.1-2.9.0.jar"
+JAR = ROOT / "mods/forgescale-1.20.1-2.10.0.jar"
 
 
 def classpath():

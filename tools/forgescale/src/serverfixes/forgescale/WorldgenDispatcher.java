@@ -85,7 +85,8 @@ public final class WorldgenDispatcher {
                 if (chunks != null && !chunks.isEmpty() && eligible(chunks, status.m_62482_())) {
                     var priority = ChunkPriority.FLIGHT && mailbox instanceof ChunkWorkers.Source source
                         ? source.priority() : null;
-                    Runnable start = StructureHeights.DENSITY ? () -> StructureHeights.runStart(task) : task;
+                    Runnable work = ColumnNoise.START ? () -> ColumnNoise.runStart(task) : task;
+                    Runnable start = StructureHeights.DENSITY ? () -> StructureHeights.runStart(work) : work;
                     if (queue.submit(mailbox, start, priority == null ? bonus(mailbox, urgent) : urgent ? 8 : 0, priority)) {
                         active.ordered.incrementAndGet();
                         return;

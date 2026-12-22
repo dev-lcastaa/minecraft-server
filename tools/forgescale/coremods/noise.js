@@ -18,6 +18,26 @@ function initializeCoreMod() {
   var key = 'L' + cache + '$Key;';
   var inputs = 'IIL' + level + 'Heightmap$Types;Lnet/minecraft/world/level/LevelHeightAccessor;L' + level + 'RandomState;';
 
+  function fluid(name, desc) {
+    return {
+      target: target('Aquifer$NoiseBasedAquifer', name, desc),
+      transformer: function(method) {
+        var context = 'L' + level + 'DensityFunction$FunctionContext;';
+        var nodes = method.instructions.toArray(), found = 0;
+        for (var i = 0; i < nodes.length; i++) {
+          var call = nodes[i];
+          if (call.getOpcode() !== O.INVOKEINTERFACE || call.owner !== level + 'DensityFunction' ||
+              call.name !== 'm_207386_' || call.desc !== '(' + context + ')D') continue;
+          method.instructions.set(call, new Call(O.INVOKESTATIC, 'serverfixes/forgescale/ColumnNoise',
+            'fluid', '(' + density + context + ')D', false));
+          found++;
+        }
+        if (found !== 1) throw new Error('ForgeScale: unexpected fluid density lookup in ' + name);
+        return method;
+      }
+    };
+  }
+
   function target(owner, name, desc) {
     return {type: 'METHOD', class: 'net.minecraft.world.level.levelgen.' + owner, methodName: name, methodDesc: desc};
   }
@@ -115,6 +135,8 @@ function initializeCoreMod() {
         return method;
       }
     },
+    forgescale_spread: fluid('m_223898_', '(IIII)I'),
+    forgescale_lava: fluid('m_223903_', '(IIIL' + level + 'Aquifer$FluidStatus;I)Lnet/minecraft/world/level/block/state/BlockState;'),
     forgescale_column_noise: {
       target: target('DensityFunction$NoiseHolder', 'm_224006_', '(DDD)D'),
       transformer: function(method) {
