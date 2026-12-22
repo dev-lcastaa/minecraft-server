@@ -496,7 +496,7 @@ which work completes and include unsuccessful attempts. Compare exploration
 with travel through existing terrain. Set `FORGESCALE_CHUNK_TRACE=false` and
 recreate the container to remove the task wrappers and future observers.
 
-**Tests F through Q: experimental world.** Test Q starts from Test K's four
+**Tests F through R: experimental world.** Test R starts from Test K's four
 terrain workers and two each for structure heights and worldgen dispatch,
 then adjusts terrain and dispatch capacity. It requires the existing external volume
 `minecraft-forge-test-f`. The original `minecraft-forge-data` is not mounted.
@@ -815,6 +815,14 @@ container to restore Test P ordering.
 both policies on synthetic bursts. It models delay using Test O mean service
 times, not recorded task arrivals or live tick times. Monitor ordinary work
 as well as collision waits: each bypass delays other starts.
+
+**Test R: Perlin gradients (ForgeScale 2.8.0).** Under the existing
+`FORGESCALE_TERRAIN_MATH` switch, the JVM initializes the flat gradient
+table once on first use instead of reading a volatile reference at each
+corner. No new worker or cache per dimension is required. The offline
+benchmark now checks sparse multi-octave noise with coordinate wrapping
+as well as individual samples. Disable terrain math for vanilla gradients
+or use the Test Q build to compare only the gradient change.
 
 **Predictive prefetch:** set `FORGESCALE_PREFETCH=true` with the
 scheduler enabled. Verify `ForgeScale predictive chunk tickets enabled` at startup.

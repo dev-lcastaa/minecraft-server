@@ -9,7 +9,7 @@ Check off a milestone when its acceptance criteria are met. Record the date,
 commit, evidence and any rollout decision below. A tested prototype is not a
 production rollout.
 
-## Current engine target: Test Q serialized structure deadlines
+## Current engine target: Test R Perlin gradient sampling
 
 Replace the scheduling of real chunk work, not the callers that request it.
 Keep existing compatibility hooks independently switchable; do not count
@@ -140,6 +140,13 @@ from 610.9 to 95.7 ms at ETA four ticks, at a cost of up to four extra
 turns for ordinary starts. ETA 20 was unchanged. This tests ordering, not
 throughput or actual flight latency. Check live bypass counts and compare
 saved structures on matching snapshots before production use.
+
+**Test R (mod 2.8.0):** Publish the flat gradient table through class
+initialization. Verify exact floating-point output at 12,288 individual
+samples and 2,048 sparse multi-octave inputs including wrap boundaries
+and both Y modes. Compare the Java 17 benchmark with Test Q separately
+from vanilla: vanilla also lacks ForgeScale's coordinate wrap fast path.
+These arithmetic timings do not predict live generation throughput.
 
 ## Milestones
 

@@ -107,7 +107,8 @@ public class ForgeScaleTest {
         System.setProperty("forgescale.aquiferIndices", "true");
         checkAquifer(math.get("net.minecraft.world.level.levelgen.Aquifer$NoiseBasedAquifer"));
         checkSurfaces(benchmark);
-        checkTerrainMath(math.get(ImprovedNoise.class.getName()), benchmark);
+        checkTerrainMath(math.get(ImprovedNoise.class.getName()),
+            math.get("net.minecraft.world.level.levelgen.synth.PerlinNoise"), benchmark);
         checkHeightCache();
         checkNoiseGraph(noise);
         if (StructureHeights.corners(null, 0, 1, 0, 1) != null
@@ -362,7 +363,7 @@ public class ForgeScaleTest {
         }
     }
 
-    private static void checkTerrainMath(ClassNode perlin, boolean benchmark) throws Exception {
+    private static void checkTerrainMath(ClassNode perlin, ClassNode octaves, boolean benchmark) throws Exception {
         for (int size : new int[]{12, 16}) {
             for (int i = -4096; i <= 4096; i++)
                 if (TerrainMath.cell(i, size) != Math.floorDiv(i, size)) throw new AssertionError("Aquifer cell " + i);
@@ -389,6 +390,23 @@ public class ForgeScaleTest {
         new ClassReader(SimplexNoise.class.getName()).accept(simplex, 0);
         type.define(simplex);
         var fast = type.define(perlin);
+        var fastOctaves = type.define(octaves);
+        var create = fastOctaves.getMethod("m_230520_", net.minecraft.util.RandomSource.class,
+            int.class, double.class, double[].class);
+        var octaveSample = fastOctaves.getMethod("m_75417_", double.class, double.class, double.class,
+            double.class, double.class, boolean.class);
+        double[] weights = {1, 0, 0.5, 1, 0.25, 1};
+        var vanillaOctaves = net.minecraft.world.level.levelgen.synth.PerlinNoise.m_230520_(
+            new LegacyRandomSource(42), -5, 1, weights);
+        var optimizedOctaves = create.invoke(null, new LegacyRandomSource(42), -5, 1.0, weights);
+        for (int i = -1024; i < 1024; i++) {
+            double x = i * 32768.0, y = i * -0.125, z = Math.nextDown(-x);
+            boolean fixedY = (i & 1) == 0;
+            double expected = vanillaOctaves.m_75417_(x, y, z, 0.125, 0.5, fixedY);
+            double actual = (double) octaveSample.invoke(optimizedOctaves, x, y, z, 0.125, 0.5, fixedY);
+            if (Double.doubleToRawLongBits(expected) != Double.doubleToRawLongBits(actual))
+                throw new AssertionError("Changed sparse octave sample " + i);
+        }
         var constructor = fast.getConstructor(net.minecraft.util.RandomSource.class);
         var sample = fast.getMethod("m_75327_", double.class, double.class, double.class, double.class, double.class);
         var rng = new Random(407);
@@ -413,29 +431,38 @@ public class ForgeScaleTest {
                     .bindTo(new ImprovedNoise(new LegacyRandomSource(42))),
                 lookup.unreflect(fast.getMethod("m_164308_", double.class, double.class, double.class))
                     .bindTo(constructor.newInstance(new LegacyRandomSource(42))));
-            long[][] times = new long[2][11];
-            try {
-                for (int r = -6; r < 11; r++) {
-                    double expected = 0;
-                    for (int i = 0; i < 2; i++) {
-                        int mode = (r + i) & 1;
-                        var method = methods.get(mode);
-                        double sum = 0;
-                        long start = System.nanoTime();
-                        for (int j = 0; j < 500000; j++)
-                            sum += (double) method.invokeExact(j * 0.07, j * -0.023, j * 0.16);
-                        if (r >= 0) times[mode][r] = System.nanoTime() - start;
-                        if (i == 1 && sum != expected) throw new AssertionError("Perlin checksum");
-                        expected = sum;
-                    }
-                }
-            } catch (Throwable failure) {
-                throw new AssertionError(failure);
-            }
-            for (var row : times) Arrays.sort(row);
-            System.out.printf("500k Perlin median: vanilla %.2f ms, optimized %.2f ms%n",
-                times[0][5] / 1e6, times[1][5] / 1e6);
+            benchmarkNoise("500k Perlin", methods, 500000);
+            benchmarkNoise("100k sparse octave", List.of(
+                lookup.unreflect(vanillaOctaves.getClass().getMethod("m_75408_", double.class, double.class, double.class))
+                    .bindTo(vanillaOctaves),
+                lookup.unreflect(fastOctaves.getMethod("m_75408_", double.class, double.class, double.class))
+                    .bindTo(optimizedOctaves)), 100000);
         }
+    }
+
+    private static void benchmarkNoise(String label, List<java.lang.invoke.MethodHandle> methods, int samples) {
+        long[][] times = new long[2][11];
+        try {
+            for (int r = -6; r < 11; r++) {
+                double expected = 0;
+                for (int i = 0; i < 2; i++) {
+                    int mode = (r + i) & 1;
+                    var method = methods.get(mode);
+                    double sum = 0;
+                    long start = System.nanoTime();
+                    for (int j = 0; j < samples; j++)
+                        sum += (double) method.invokeExact(j * 0.07, j * -0.023, j * 0.16);
+                    if (r >= 0) times[mode][r] = System.nanoTime() - start;
+                    if (i == 1 && sum != expected) throw new AssertionError("Perlin checksum");
+                    expected = sum;
+                }
+            }
+        } catch (Throwable failure) {
+            throw new AssertionError(failure);
+        }
+        for (var row : times) Arrays.sort(row);
+        System.out.printf("%s median: vanilla %.2f ms, optimized %.2f ms%n",
+            label, times[0][5] / 1e6, times[1][5] / 1e6);
     }
 
     private static void checkHeightCache() throws Exception {

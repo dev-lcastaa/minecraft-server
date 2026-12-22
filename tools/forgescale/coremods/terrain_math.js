@@ -104,12 +104,11 @@ function initializeCoreMod() {
         code.add(new Field(O.GETSTATIC, helper, 'ENABLED', 'Z'));
         code.add(new Jump(O.IFEQ, original));
         if (perlin) {
-          code.add(new Field(O.GETSTATIC, 'net/minecraft/world/level/levelgen/synth/SimplexNoise', 'f_75453_', '[[I'));
           code.add(new Var(O.ILOAD, 0));
           code.add(new Var(O.DLOAD, 1));
           code.add(new Var(O.DLOAD, 3));
           code.add(new Var(O.DLOAD, 5));
-          code.add(new Call(O.INVOKESTATIC, helper, 'dot', '([[IIDDD)D', false));
+          code.add(new Call(O.INVOKESTATIC, helper, 'dot', desc, false));
           code.add(new Insn(O.DRETURN));
           method.maxStack = Math.max(method.maxStack, 8);
         } else {
