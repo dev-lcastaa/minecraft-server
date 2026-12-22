@@ -63,6 +63,13 @@ public final class StructureHeights {
         return (x, z) -> noise.m_214096_(x, z, Heightmap.Types.WORLD_SURFACE_WG, bounds, random);
     }
 
+    static FutureTask<Integer> warm(NoiseBasedChunkGenerator generator, RandomState random,
+            LevelHeightAccessor bounds, Heightmap.Types type, int x, int z) {
+        var active = current;
+        if (active == null || !HeightCache.active()) return null;
+        return active.submit((cx, cz) -> generator.m_214096_(cx, cz, type, bounds, random), x, z);
+    }
+
     private FutureTask<Integer> submit(IntBinaryOperator sample, int x, int z) {
         Thread owner = Thread.currentThread();
         var task = new FutureTask<Integer>(() -> {

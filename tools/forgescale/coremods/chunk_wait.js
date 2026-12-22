@@ -4,6 +4,31 @@ function initializeCoreMod() {
   var MethodInsnNode = Java.type('org.objectweb.asm.tree.MethodInsnNode');
   var VarInsnNode = Java.type('org.objectweb.asm.tree.VarInsnNode');
   return {
+    forgescale_level_random: {
+      target: {
+        type: 'METHOD', class: 'net.minecraft.world.level.Level', methodName: '<init>',
+        methodDesc: '(Lnet/minecraft/world/level/storage/WritableLevelData;Lnet/minecraft/resources/ResourceKey;' +
+          'Lnet/minecraft/core/RegistryAccess;Lnet/minecraft/core/Holder;Ljava/util/function/Supplier;ZZJI)V'
+      },
+      transformer: function(method) {
+        var nodes = method.instructions.toArray();
+        var found = 0;
+        for (var i = 1; i < nodes.length; i++) {
+          var field = nodes[i], factory = nodes[i - 1];
+          if (field.getOpcode() !== O.PUTFIELD || field.name !== 'f_46441_' ||
+              field.owner !== 'net/minecraft/world/level/Level') continue;
+          if (factory.getOpcode() !== O.INVOKESTATIC || factory.owner !== 'net/minecraft/util/RandomSource' ||
+              factory.name !== 'm_216327_' || factory.desc !== '()Lnet/minecraft/util/RandomSource;')
+            throw new Error('ForgeScale: unexpected shared level random source');
+          method.instructions.insertBefore(factory, new VarInsnNode(O.ILOAD, 6));
+          method.instructions.set(factory, new MethodInsnNode(O.INVOKESTATIC,
+            'serverfixes/forgescale/LevelRandom', 'create', '(Z)Lnet/minecraft/util/RandomSource;', false));
+          found++;
+        }
+        if (found !== 1) throw new Error('ForgeScale: missing shared level random source');
+        return method;
+      }
+    },
     forgescale_chunk_wait: {
       target: {
         type: 'METHOD',

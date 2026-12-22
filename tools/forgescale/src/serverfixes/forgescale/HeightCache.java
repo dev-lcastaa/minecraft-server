@@ -35,9 +35,12 @@ public final class HeightCache {
         }
     }
 
+    static boolean active() { return current != null; }
+
     public static Key key(NoiseBasedChunkGenerator generator, int x, int z, Heightmap.Types type,
             LevelHeightAccessor bounds, RandomState random) {
         var cache = current;
+        if (cache != null && StartColumns.ENABLED) StartColumns.observe(x, z, type);
         return cache == null ? null : new Key(cache, generator, random, type,
             bounds.m_141937_(), bounds.m_141928_(), x, z);
     }

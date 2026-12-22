@@ -74,6 +74,24 @@ function initializeCoreMod() {
   }
 
   return {
+    forgescale_column_noise: {
+      target: target('DensityFunction$NoiseHolder', 'm_224006_', '(DDD)D'),
+      transformer: function(method) {
+        var nodes = method.instructions.toArray();
+        var found = 0;
+        var noise = level + 'synth/NormalNoise';
+        for (var i = 0; i < nodes.length; i++) {
+          var call = nodes[i];
+          if (call.getOpcode() !== O.INVOKEVIRTUAL || call.owner !== noise ||
+              call.name !== 'm_75380_' || call.desc !== '(DDD)D') continue;
+          method.instructions.set(call, new Call(O.INVOKESTATIC, 'serverfixes/forgescale/ColumnNoise',
+            'sample', '(L' + noise + ';DDD)D', false));
+          found++;
+        }
+        if (found !== 1) throw new Error('ForgeScale: unexpected density noise lookup');
+        return method;
+      }
+    },
     forgescale_biome_graph: {
       target: target('NoiseChunk', 'm_224359_', '(L' + level + 'NoiseRouter;Ljava/util/List;)' +
         'Lnet/minecraft/world/level/biome/Climate$Sampler;'),

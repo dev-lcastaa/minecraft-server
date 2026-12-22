@@ -9,7 +9,7 @@ Check off a milestone when its acceptance criteria are met. Record the date,
 commit, evidence and any rollout decision below. A tested prototype is not a
 production rollout.
 
-## Current engine target: Test L expanded dispatch and entity movement preparation
+## Current engine target: Test M shared randomness and shadow pathfinding
 
 Replace the scheduling of real chunk work, not the callers that request it.
 Keep existing compatibility hooks independently switchable; do not count
@@ -91,6 +91,16 @@ and accelerate repeated preliminary surface queries. Begin entity work with
 detached movement projections and owner-validated scheduling hints only.
 Measure actual promotions and CPU overhead before extending to navigation.
 These are experiments, not evidence of a controlled speedup.
+
+**Test M (mod 2.3.0):** During Test L, Minecraft detected concurrent
+`LegacyRandomSource` access while More Mob Variants loaded a structure sheep
+on the vanilla mailbox. Protect shared server-level draws without disabling
+the detector. Keep the concurrency ceiling, damp worker oscillations (22
+changes in Test L), prepare recurring start heights and reuse horizontal
+noise during vertical surface scans. Begin pathfinding in shadow mode:
+measure validated short routes and overhead before changing any mob's AI.
+Check the RNG startup count, repeat structure generation, inspect thread
+dumps and compare saved entities and terrain before any rollout.
 
 ## Milestones
 

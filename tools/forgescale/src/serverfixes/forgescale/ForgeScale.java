@@ -18,6 +18,7 @@ public final class ForgeScale {
     private ChunkPrefetch prefetch;
     private AdaptiveWorkers adaptive;
     private EntityMotion motion;
+    private PathProbe paths;
     private long tickStart;
     private boolean onTime;
 
@@ -27,16 +28,27 @@ public final class ForgeScale {
         MinecraftForge.EVENT_BUS.addListener(this::stopped);
         MinecraftForge.EVENT_BUS.addListener(EventPriority.HIGHEST, this::begin);
         MinecraftForge.EVENT_BUS.addListener(EventPriority.LOWEST, this::end);
-        if (Boolean.getBoolean("forgescale.entityMotion"))
+        if (Boolean.getBoolean("forgescale.entityMotion") || Boolean.getBoolean("forgescale.shadowPaths"))
             MinecraftForge.EVENT_BUS.addListener(EventPriority.LOWEST, this::living);
     }
 
     private void living(LivingEvent.LivingTickEvent event) {
         var active = motion;
         if (active != null) active.capture(event, scheduler);
+        var probe = paths;
+        if (probe != null) probe.capture(event, scheduler);
     }
 
     private void started(ServerStartedEvent event) {
+        if (LevelRandom.ENABLED) {
+            int verified = 0;
+            for (var level : event.getServer().m_129785_()) {
+                if (!(level.m_213780_() instanceof LevelRandom))
+                    throw new IllegalStateException("ForgeScale shared RNG missing in " + level.m_46472_().m_135782_());
+                verified++;
+            }
+            LogUtils.getLogger().info("ForgeScale shared RNG verified in {} levels", verified);
+        }
         window = new TickWindow();
         ChunkPipeline.start();
         ChunkPriority.reset();
@@ -48,6 +60,8 @@ public final class ForgeScale {
         HeightCache.start();
         adaptive = AdaptiveWorkers.start(ChunkWorkers.start(), WorldgenDispatcher.start());
         StructureHeights.start();
+        LogUtils.getLogger().info("ForgeScale shared level random={} column noise={} start columns={}",
+            LevelRandom.ENABLED, ColumnNoise.ENABLED && AquiferSurface.ENABLED, StartColumns.ENABLED);
         LogUtils.getLogger().info("ForgeScale chunk trace={}", ChunkPipeline.ENABLED);
         int threads = Math.max(1, Math.min(4, Runtime.getRuntime().availableProcessors() / 4));
         if (Boolean.parseBoolean(System.getProperty("forgescale.scheduler", "true"))) {
@@ -59,6 +73,11 @@ public final class ForgeScale {
             else LogUtils.getLogger().warn("ForgeScale entity motion requires scheduler and urgent dependencies");
         }
         LogUtils.getLogger().info("ForgeScale entity motion={}", motion != null);
+        if (Boolean.getBoolean("forgescale.shadowPaths")) {
+            if (scheduler != null) paths = new PathProbe();
+            else LogUtils.getLogger().warn("ForgeScale shadow paths require scheduler");
+        }
+        LogUtils.getLogger().info("ForgeScale shadow paths={}", paths != null);
         if (Boolean.getBoolean("forgescale.prefetch")) {
             if (scheduler == null) {
                 LogUtils.getLogger().warn("ForgeScale prefetch disabled: scheduler required");
@@ -74,6 +93,8 @@ public final class ForgeScale {
     }
 
     private void stopping(ServerStoppingEvent event) {
+        if (paths != null) paths.cancel();
+        paths = null;
         if (motion != null) motion.cancel();
         motion = null;
         adaptive = null;
@@ -91,6 +112,7 @@ public final class ForgeScale {
     }
 
     private void stopped(ServerStoppedEvent event) {
+        paths = null;
         motion = null;
         adaptive = null;
         ChunkPriority.reset();
@@ -114,6 +136,7 @@ public final class ForgeScale {
         tickStart = now;
         if (scheduler != null) scheduler.drain(8);
         if (motion != null) motion.advance();
+        if (paths != null) paths.advance();
         if (adaptive != null) adaptive.tick();
         var players = event.getServer().m_6846_().m_11314_();
         int gliding = 0;
@@ -127,6 +150,8 @@ public final class ForgeScale {
             ChunkWorkers.report();
             WorldgenDispatcher.report();
             StructureHeights.report();
+            StartColumns.report();
+            ColumnNoise.report();
             LoadedQueries.report();
             LoadedPredicates.report();
             summarize(snapshot);

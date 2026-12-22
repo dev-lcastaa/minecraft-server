@@ -23,6 +23,7 @@ public class ForgeScaleSchedulerTest {
         orderedStarts();
         scaling();
         entityMotion();
+        shadowPaths();
         terrainWorkers();
         structureHeights();
         loopTiming();
@@ -93,7 +94,28 @@ public class ForgeScaleSchedulerTest {
         if (edge.bonus(0) != 0) throw new AssertionError("Stale flight");
     }
 
+    private static void shadowPaths() {
+        var detour = new PathProbe.Grid(-1L ^ (1L << 41), -1L, 42);
+        int[] path = detour.compute();
+        if (path.length != 4 || path[3] != 42) throw new AssertionError("Did not detour");
+        int prior = 40;
+        for (int cell : path) {
+            if (!detour.open(cell) || Math.abs(prior % 9 - cell % 9) + Math.abs(prior / 9 - cell / 9) != 1)
+                throw new AssertionError("Invalid step");
+            prior = cell;
+        }
+        if (new PathProbe.Grid(31L << 40 | 1L << 45, 0, 45).compute().length != 0
+                || new PathProbe.Grid(-1L, -1L, 80).compute().length != 8)
+            throw new AssertionError("Row wrap or high mask failure");
+    }
+
     private static void orderedStarts() {
+        var columns = new StartColumns();
+        var offset = new StartColumns.Offset(8, 8, net.minecraft.world.level.levelgen.Heightmap.Types.WORLD_SURFACE_WG);
+        for (int i = 0; i < 64; i++) columns.learn(i < 33 ? offset : null);
+        if (!offset.equals(columns.prediction())) throw new AssertionError("Missing repeated height");
+        for (int i = 0; i < 64; i++) columns.learn(i < 32 ? offset : null);
+        if (columns.prediction() != null) throw new AssertionError("Stale height prediction");
         var queue = new WorldgenDispatcher.StartQueue();
         var turns = new ArrayList<Runnable>();
         var results = new ArrayList<Integer>();
@@ -119,6 +141,8 @@ public class ForgeScaleSchedulerTest {
             var policy = new AdaptiveWorkers(terrain, dispatch,
                 (com.sun.management.OperatingSystemMXBean) java.lang.management.ManagementFactory.getOperatingSystemMXBean());
             policy.adjust(8, .33, 8, 0);
+            if (terrain.threads() != 4) throw new AssertionError("One sample triggered growth");
+            policy.adjust(8, .33, 8, 0);
             var entered = new CountDownLatch(5);
             var gate = new CompletableFuture<Void>();
             try {
@@ -128,6 +152,9 @@ public class ForgeScaleSchedulerTest {
                 if (terrain.threads() != 5) throw new AssertionError("CPU reserve exceeded");
                 policy.adjust(8, .97, 8, 0);
                 if (terrain.threads() != 4) throw new AssertionError("Failed to shed load");
+                policy.adjust(8, .25, 0, 6);
+                policy.adjust(8, .25, 0, 6);
+                if (dispatch.threads() != 2) throw new AssertionError("Overload rebound");
                 policy.adjust(8, .25, 0, 6);
                 if (dispatch.threads() != 3) throw new AssertionError("Dispatcher did not grow");
                 for (int i = 0; i < 8; i++) policy.adjust(8, .2, 0, 0);

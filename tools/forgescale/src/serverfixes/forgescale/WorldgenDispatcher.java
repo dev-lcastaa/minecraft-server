@@ -65,21 +65,25 @@ public final class WorldgenDispatcher {
         var active = current;
         if (active == null) return mailbox;
         boolean urgent = holder.m_140093_() <= ChunkLevel.m_287141_(ChunkStatus.f_62326_);
-        if (EXPANDED && status == ChunkStatus.f_62315_ && generator instanceof NoiseBasedChunkGenerator) {
+        if (EXPANDED && status == ChunkStatus.f_62315_ && generator instanceof NoiseBasedChunkGenerator noise) {
             StartQueue queue;
             synchronized (active.starts) {
                 queue = active.starts.computeIfAbsent(level, ignored -> new StartQueue());
             }
+            var random = StartColumns.ENABLED ? level.m_7726_().m_214994_() : null;
             return task -> {
                 var result = dependencies.getNow(null);
                 var chunks = result == null ? null : result.left().orElse(null);
-                if (chunks != null && !chunks.isEmpty() && eligible(chunks, status.m_62482_())
-                        && queue.submit(mailbox, task, bonus(mailbox, urgent))) {
-                    active.ordered.incrementAndGet();
-                } else {
-                    active.serial.incrementAndGet();
-                    mailbox.execute(task);
+                if (chunks != null && !chunks.isEmpty() && eligible(chunks, status.m_62482_())) {
+                    var start = random == null ? task
+                        : queue.columns.prepare(task, chunks.get(chunks.size() / 2), noise, random);
+                    if (queue.submit(mailbox, start, bonus(mailbox, urgent))) {
+                        active.ordered.incrementAndGet();
+                        return;
+                    }
                 }
+                active.serial.incrementAndGet();
+                mailbox.execute(task);
             };
         }
         AtomicInteger counter = status == ChunkStatus.f_62317_ ? active.biomes
@@ -98,6 +102,7 @@ public final class WorldgenDispatcher {
 
     // One vanilla mailbox turn per admitted start. Never run placement on a second owner.
     static final class StartQueue {
+        private final StartColumns columns = new StartColumns();
         private final PriorityQueue<ChunkWorkers.Job> pending = new PriorityQueue<>();
         private long sequence;
 

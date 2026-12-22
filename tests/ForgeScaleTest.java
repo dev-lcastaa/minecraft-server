@@ -46,6 +46,7 @@ import net.minecraft.world.level.levelgen.LegacyRandomSource;
 import net.minecraft.world.level.levelgen.NoiseRouter;
 import net.minecraft.world.level.levelgen.RandomState;
 import net.minecraft.world.level.levelgen.synth.ImprovedNoise;
+import net.minecraft.world.level.levelgen.synth.NormalNoise;
 import net.minecraft.world.level.levelgen.synth.SimplexNoise;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.ProtoChunk;
@@ -90,6 +91,7 @@ public class ForgeScaleTest {
             "binary", List.of("map", "map"), "marker", List.of("map"), "clamp", List.of("map"),
             "holder", List.of("map"), "base_height", List.of("key", "lookup", "store")));
         noise.putAll(checkHooks(engine, Map.of("spline_children", List.of("children"))));
+        noise.putAll(checkHooks(engine, Map.of("column_noise", List.of("sample"))));
         try (var script = ForgeScaleTest.class.getResourceAsStream("/coremods/terrain_math.js")) {
             engine.eval(new String(script.readAllBytes(), StandardCharsets.UTF_8));
         }
@@ -136,7 +138,8 @@ public class ForgeScaleTest {
                     || entry.getKey().equals("dependencies") || entry.getKey().equals("base_height")
                     || entry.getKey().equals("noise_chunk") || entry.getKey().equals("router")
                     || entry.getKey().equals("biome_graph") || entry.getKey().equals("aquifer")
-                    || entry.getKey().equals("interval")) {
+                    || entry.getKey().equals("interval") || entry.getKey().equals("level_random")
+                    || entry.getKey().equals("column_noise")) {
                 var writer = new ClassWriter(ClassWriter.COMPUTE_FRAMES);
                 owner.accept(writer);
                 byte[] bytes = writer.toByteArray();
@@ -217,6 +220,73 @@ public class ForgeScaleTest {
             for (int x = -16; x <= 16; x++) for (int z = -16; z <= 16; z++)
                 sample.invoke(aquifer, new DensityFunction.SinglePointContext(x, random.nextInt(32) - 16, z), -1.0);
         }
+    }
+
+    public static class ColumnFixture {
+        public static void run() {
+            System.setProperty("forgescale.columnNoise", "true");
+            var source = NormalNoise.m_230504_(new LegacyRandomSource(28), -4, 1, .5);
+            var holder = new DensityFunction.NoiseHolder(null, source);
+            for (int pass = 0; pass < 2; pass++) {
+                ColumnNoise.scan(0, key -> {
+                    for (double x : new double[]{-22, 0, 3.25}) {
+                        for (double y : new double[]{0, 0, 1, -0.0, -0.0}) {
+                            double expected = source.m_75380_(x, y, -9);
+                            if (Double.doubleToRawLongBits(holder.m_224006_(x, y, -9))
+                                    != Double.doubleToRawLongBits(expected)) throw new AssertionError("Column noise changed");
+                        }
+                    }
+                    return 0;
+                });
+                if (ColumnNoise.drainHits() != 6) throw new AssertionError("Wrong horizontal noise reuse");
+            }
+            try {
+                ColumnNoise.scan(0, key -> {
+                    holder.m_224006_(1, 0, 1);
+                    throw new IllegalStateException("scan");
+                });
+                throw new AssertionError("Suppressed failure");
+            } catch (IllegalStateException expected) {
+                if (!"scan".equals(expected.getMessage())) throw expected;
+            }
+            ColumnNoise.scan(0, key -> (int) holder.m_224006_(1, 0, 1));
+            if (ColumnNoise.drainHits() != 0) throw new AssertionError("Failed scan leaked its cache");
+        }
+    }
+
+    private static void checkLevelRandom() throws Exception {
+        System.setProperty("forgescale.levelRandom", "true");
+        if (LevelRandom.create(true) instanceof LevelRandom || !(LevelRandom.create(false) instanceof LevelRandom))
+            throw new AssertionError("Incorrect RNG side");
+        var shared = new LevelRandom(92);
+        var reference = new LegacyRandomSource(92);
+        for (int i = 0; i < 1024; i++) {
+            if (reference.m_188503_(37) != shared.m_188503_(37) || reference.m_188500_() != shared.m_188500_()
+                    || reference.m_188583_() != shared.m_188583_()) throw new AssertionError("RNG sequence changed");
+        }
+        long[] expected = new long[80000], actual = new long[expected.length];
+        for (int i = 0; i < expected.length; i++) expected[i] = reference.m_188505_();
+        var start = new CountDownLatch(1);
+        var pool = java.util.concurrent.Executors.newFixedThreadPool(8);
+        try {
+            var tasks = new ArrayList<java.util.concurrent.Future<?>>();
+            for (int n = 0; n < 8; n++) {
+                int offset = n * 10000;
+                tasks.add(pool.submit(() -> {
+                    start.await();
+                    for (int i = offset; i < offset + 10000; i++) actual[i] = shared.m_188505_();
+                    return null;
+                }));
+            }
+            start.countDown();
+            for (var task : tasks) task.get(10, TimeUnit.SECONDS);
+        } finally {
+            pool.shutdownNow();
+        }
+        Arrays.sort(actual);
+        Arrays.sort(expected);
+        if (!Arrays.equals(actual, expected) || shared.m_188505_() != reference.m_188505_())
+            throw new AssertionError("Interleaved or dropped random draws");
     }
 
     private static void checkSurfaces(boolean benchmark) throws Exception {
@@ -377,6 +447,9 @@ public class ForgeScaleTest {
         var loader = new ClassLoader(ForgeScaleTest.class.getClassLoader()) {
             @Override protected Class<?> loadClass(String name, boolean resolve) throws ClassNotFoundException {
                 if (!name.startsWith("net.minecraft.world.level.levelgen.DensityFunction")
+                        && !name.startsWith(NormalNoise.class.getName()) && !name.equals(ColumnNoise.class.getName())
+                        && !name.equals("net.minecraft.world.level.levelgen.synth.PerlinNoise")
+                        && !name.equals(ColumnFixture.class.getName())
                         && !name.startsWith("net.minecraft.util.CubicSpline")
                         && !name.equals(NoiseRouter.class.getName()) && !name.startsWith(NoiseGraph.class.getName())
                         && !name.equals(NoiseFixture.class.getName()) && !name.equals(Axis.class.getName()))
@@ -392,7 +465,9 @@ public class ForgeScaleTest {
                         throw new ClassNotFoundException(name, error);
                     }
                 }
-                if (name.startsWith("net.minecraft.world.level.levelgen.")) node.methods.removeIf(m -> m.name.equals("<clinit>"));
+                if (name.startsWith("net.minecraft.world.level.levelgen.DensityFunction") ||
+                        name.equals(NoiseRouter.class.getName()) || name.endsWith("NormalNoise$NoiseParameters"))
+                    node.methods.removeIf(m -> m.name.equals("<clinit>"));
                 var writer = new ClassWriter(ClassWriter.COMPUTE_FRAMES);
                 node.accept(writer);
                 var bytes = writer.toByteArray();
@@ -402,6 +477,7 @@ public class ForgeScaleTest {
             }
         };
         loader.loadClass(NoiseFixture.class.getName()).getMethod("run").invoke(null);
+        loader.loadClass(ColumnFixture.class.getName()).getMethod("run").invoke(null);
     }
 
     public record Axis(int offset) implements DensityFunction.SimpleFunction {
@@ -773,6 +849,8 @@ public class ForgeScaleTest {
         try (var script = ForgeScaleTest.class.getResourceAsStream("/coremods/chunk_wait.js")) {
             engine.eval(new String(script.readAllBytes(), StandardCharsets.UTF_8));
         }
+        checkHooks(engine, Map.of("level_random", List.of("create")));
+        checkLevelRandom();
         engine.eval("var waitHook = initializeCoreMod().forgescale_chunk_wait");
         var cache = new ClassNode();
         new ClassReader((String) engine.eval("waitHook.target.class")).accept(cache, 0);

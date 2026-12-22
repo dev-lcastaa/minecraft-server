@@ -496,7 +496,7 @@ which work completes and include unsuccessful attempts. Compare exploration
 with travel through existing terrain. Set `FORGESCALE_CHUNK_TRACE=false` and
 recreate the container to remove the task wrappers and future observers.
 
-**Tests F through L: experimental world.** Test L starts from Test K's four
+**Tests F through M: experimental world.** Test M starts from Test K's four
 terrain workers and two each for structure heights and worldgen dispatch,
 then adjusts terrain and dispatch capacity. It requires the existing external volume
 `minecraft-forge-test-f`. The original `minecraft-forge-data` is not mounted.
@@ -507,9 +507,11 @@ volume mapping from `7e253d59`, set `FORGESCALE_PARALLEL_CHUNKS`,
 `FORGESCALE_TERRAIN_MATH`, `FORGESCALE_URGENT_DEPENDENCIES`,
 `FORGESCALE_AQUIFER_INDICES`, `FORGESCALE_COLLISION_READINESS`,
 `FORGESCALE_PREFETCH`, `FORGESCALE_EXPANDED_DISPATCH`, `FORGESCALE_ADAPTIVE_WORKERS`,
-`FORGESCALE_AQUIFER_SURFACE` and `FORGESCALE_ENTITY_MOTION` to `false`, and
+`FORGESCALE_AQUIFER_SURFACE`, `FORGESCALE_ENTITY_MOTION`, `FORGESCALE_START_COLUMNS`,
+`FORGESCALE_COLUMN_NOISE` and `FORGESCALE_SHADOW_PATHS` to `false`, and
 redeploy. Confirm the original volume is mounted, the three experimental
-worker counts are zero and the Test I/J/K/L switches are off. Do not delete either volume.
+worker counts are zero and the experimental switches are off. Keep the
+shared RNG fix separate from performance experiments. Do not delete either volume.
 
 **Test F:** Run the same route twice from fresh copies of one snapshot, first with
 `FORGESCALE_PARALLEL_CHUNKS=false`, then `true`. Keep chunk tracing on and
@@ -676,6 +678,38 @@ Set all four to `false` and recreate the container for the Test K settings.
 Profile the same fresh-copy flight and a mob-heavy route with the watchdog on.
 Compare saved structure references, lighting, fluids, mob behavior and reloads
 as well as collision waits, generated FULL stages, CPU and tick percentiles.
+
+**Test M: shared randomness and asynchronous path comparison (ForgeScale 2.3.0).**
+Keep the watchdog and worker ceilings unchanged. Compose enables:
+
+- `FORGESCALE_LEVEL_RANDOM`: serialize draws, reseeding and Gaussian state on
+  each server level's shared legacy random source. Client and independently
+  seeded generation RNGs stay vanilla. Check `ForgeScale shared RNG verified`
+  at startup; a missing hook fails startup rather than running unprotected.
+  This protects individual draws, not the order in which threads request them.
+  Disabling it restores the original shared-source race seen in Test L.
+- `FORGESCALE_START_COLUMNS`: with expanded dispatch, structure workers and
+  height caching enabled, learn the first in-chunk surface or ocean-floor
+  height probe per structure start. If one offset/type wins a majority of
+  64 starts in one level, warm that exact column on the next batch using
+  detached bounds. No waiting, RNG replay or off-thread structure placement.
+  Compare `scheduled`, `matched` and `finishedBeforeStart` with mailbox time.
+- `FORGESCALE_COLUMN_NOISE`: within a preliminary surface scan, reuse
+  horizontal noise only for identical sampler and bit-exact coordinates.
+  Requires the Test L aquifer surface map. Compare `reused` and `computed`
+  with the time spent on actual surface sampling and verify saved fluids.
+- `FORGESCALE_SHADOW_PATHS`: the scheduler searches immutable 9x9 loaded
+  grids for up to two nearby ground navigation endpoints per tick. Only
+  four-direction movement through two air blocks above stone, grass block
+  or dirt is modeled. Recheck the mob, path and grid before counting results.
+  `equalLength` compares steps to remaining vanilla nodes, not path identity.
+  Vanilla still controls navigation and unsupported cases. Test near moving
+  mobs as well as during flight; inspect `delivered`, `stale` and `unreachable`.
+
+Adaptive growth now needs two consecutive demand samples and a three-sample
+cooldown after resizing. Overload and quota cuts remain immediate. For a
+conservative rollback disable the three performance probes and adaptive
+workers, leaving shared RNG protection enabled. Recreate the container.
 
 **Predictive prefetch:** set `FORGESCALE_PREFETCH=true` with the
 scheduler enabled. Verify `ForgeScale predictive chunk tickets enabled` at startup.
