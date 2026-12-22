@@ -30,6 +30,7 @@ public class ForgeScaleSchedulerTest {
         orderedStarts();
         generationLanes(args.length > 0);
         regionBackfill();
+        concurrentPipeline();
         generationPressure();
         flightBursts(args.length > 0);
         reservedTurns();
@@ -414,6 +415,31 @@ public class ForgeScaleSchedulerTest {
         while (!events.isEmpty()) events.remove().run();
         if (order.size() != 7 || !order.containsAll(List.of("overlap", "disjoint-4")))
             throw new AssertionError("Backfill lost deferred work");
+    }
+
+    private static void concurrentPipeline() {
+        var center = new GenerationLane.Footprint(0, 0, 0);
+        var features = new GenerationLane.Footprint(1, 2, 0);
+        var spawn = new GenerationLane.Footprint(0, 0, GenerationLane.SPAWN_GROUP);
+        var events = new java.util.ArrayDeque<Runnable>();
+        var lane = new GenerationLane(events::add, false, 6);
+        var order = new ArrayList<String>();
+        lane.submit(() -> order.add("features"), 0, null, 0, 0, features);
+        lane.submit(() -> order.add("read-margin"), 0, null, 2, 0, center);
+        lane.submit(() -> order.add("outside"), 0, null, 3, 0, center);
+        lane.submit(() -> order.add("adjacent"), 0, null, 4, 0, center);
+        lane.submit(() -> order.add("features-close"), 0, null, -3, 0, features);
+        lane.submit(() -> order.add("features-far"), 0, null, -4, 0, features);
+        lane.submit(() -> order.add("spawn-1"), 0, null, 50, 0, spawn);
+        lane.submit(() -> order.add("spawn-2"), 0, null, 90, 0, spawn);
+        lane.submit(() -> order.add("cap"), 0, null, 200, 0, center);
+        if (events.size() != 6) throw new AssertionError("Expected six admissions, got " + events.size());
+        for (int i = 0; i < 5; i++) events.remove().run();
+        if (!order.equals(List.of("features", "outside", "adjacent", "features-far", "spawn-1")))
+            throw new AssertionError("Footprint admission order was " + order);
+        while (!events.isEmpty()) events.remove().run();
+        if (order.size() != 9 || order.indexOf("spawn-2") < order.indexOf("spawn-1"))
+            throw new AssertionError("Pipeline lost or reordered grouped work: " + order);
     }
 
     private static void generationPressure() {

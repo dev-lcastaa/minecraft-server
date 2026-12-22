@@ -58,6 +58,9 @@ services:
         -Dforgescale.spatialProbes=${FORGESCALE_SPATIAL_PROBES:-true}
         -Dforgescale.parallelRegions=${FORGESCALE_PARALLEL_REGIONS:-true}
         -Dforgescale.regionBackfill=${FORGESCALE_REGION_BACKFILL:-false}
+        -Dforgescale.concurrentPipeline=${FORGESCALE_CONCURRENT_PIPELINE:-false}
+        -Dforgescale.parallelStarts=${FORGESCALE_PARALLEL_STARTS:-true}
+        -Dforgescale.generationParallelism=${FORGESCALE_GENERATION_PARALLELISM:-6}
         -Dforgescale.loadedQueries=${FORGESCALE_LOADED_QUERIES:-true}
         -Dforgescale.loadedPredicates=${FORGESCALE_LOADED_PREDICATES:-true}
         -Dforgescale.parallelSave=${FORGESCALE_PARALLEL_SAVE:-false}

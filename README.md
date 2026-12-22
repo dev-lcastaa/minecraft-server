@@ -938,6 +938,37 @@ non-overlapping footprints can fill spare slots. Once the lane drains, work
 behind that barrier cannot pass it. Region bounds and exclusive execution
 are unchanged. Set the flag to `false` for the Test W scheduling policy.
 
+**Test Y: concurrent chunk pipeline (ForgeScale 2.15.0).** On an isolated
+test world, set `FORGESCALE_CONCURRENT_PIPELINE=true` (requires
+`FORGESCALE_PARALLEL_REGIONS=true`) and confirm `concurrentPipeline=true` in
+the startup log. Each stage callback owns the chunks it writes, so separate
+chunks in one dimension generate at the same time. Every routed stage except
+`features` writes only its own chunk. The neighbor data it reads was finished
+by an earlier status that Minecraft requires first. `features` writes its
+3x3 square and keeps a read margin of 2. Structure starts run in parallel.
+Set `FORGESCALE_PARALLEL_STARTS=false` to run them one at a time beside other
+stages. Spawn stays one at a time because mod spawn events run there. Unknown
+or modded statuses remain exclusive. `FORGESCALE_GENERATION_PARALLELISM`
+(default 6 in Compose) caps admitted callbacks per dimension.
+`executingPeak` and `avgExecuting` report callbacks actually running;
+`avgExecuting` is callback time divided by the report window. Minecraft and
+mod terrain code still compute every chunk; only scheduling and ownership
+changed. Unset the flag to restore the Test W/X policy.
+
+Verify that a seed still produces the same world before rollout. Use three
+fresh copies of the same fixed-seed world. Pregenerate the same Chunky area
+with no players: once serial, once again serial and once with the pipeline.
+Then run:
+
+```bash
+python3 tools/forgescale/compare_worlds.py serial-1/region serial-2/region
+python3 tools/forgescale/compare_worlds.py serial-1/region pipeline/region --block-tolerance <serial baseline>
+```
+
+Structure starts, references and biomes must match exactly. Serial vanilla
+can already vary where features overlap at chunk borders, so the block
+tolerance is the fraction measured between the two serial copies.
+
 **Predictive prefetch:** set `FORGESCALE_PREFETCH=true` with the
 scheduler enabled. Verify `ForgeScale predictive chunk tickets enabled` at startup.
 Every five ticks a worker can project horizontal movement from detached

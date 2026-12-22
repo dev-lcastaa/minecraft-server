@@ -6,6 +6,8 @@ import java.lang.management.ManagementFactory;
 
 final class AdaptiveWorkers {
     static final boolean ENABLED = Boolean.getBoolean("forgescale.adaptiveWorkers");
+    // The concurrent pipeline admits more same-level jobs; let ready worldgen work use them.
+    static final int WORLDGEN_MAX = GenerationLane.PIPELINE ? Math.max(4, GenerationLane.PARALLELISM) : 4;
     private final ChunkWorkers terrain, worldgen;
     private final OperatingSystemMXBean cpu;
     private int ticks, idle, pressure, cooldown, overloaded;
@@ -78,7 +80,7 @@ final class AdaptiveWorkers {
             if (favorTerrain && t < 6 && (t + w < budget || (w > floor && wq == 0))) {
                 if (t + w >= budget) w--;
                 t++;
-            } else if (!favorTerrain && w < 4 && (t + w < budget || (t > floor && tq == 0))) {
+            } else if (!favorTerrain && w < WORLDGEN_MAX && (t + w < budget || (t > floor && tq == 0))) {
                 if (t + w >= budget) t--;
                 w++;
             }

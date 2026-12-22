@@ -221,6 +221,17 @@ three bypasses per barrier and no bypass once the lane drains. Compare
 matched isolated flights with `FORGESCALE_REGION_BACKFILL` off and on;
 check chunk throughput, collision stalls, and save/reload integrity.
 
+**Test Y (mod 2.15.0):** Test W's reports were 56-58% exclusive admissions,
+and full dependency squares kept `concurrentPeak` at 1. Replace that with
+per-stage write and read ownership from vanilla `WorldGenRegion` write
+cutoffs. Every routed stage except `features` is center-only (`features` is
+write 1, read 2). Structure starts are parallel and spawn is a serial group.
+Up to `FORGESCALE_GENERATION_PARALLELISM` jobs run per dimension. Prove
+determinism with Chunky on fresh fixed-seed copies:
+`compare_worlds.py` must show zero structure and biome mismatches, and block
+differences no larger than a serial-vs-serial baseline. Then compare
+`avgExecuting`, FULL chunks/sec and collision stalls against Test W.
+
 ## Milestones
 
 - [x] **1. Review historical Spark profiles.** Identify a measurable source of

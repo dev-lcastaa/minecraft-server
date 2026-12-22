@@ -1,9 +1,11 @@
 import importlib.util
 import os
+import struct
 from pathlib import Path
 import subprocess
 import tempfile
 import unittest
+import zlib
 from zipfile import ZipFile
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -36,3 +38,77 @@ class ForgeScaleTest(unittest.TestCase):
                            cwd=work, check=True, timeout=30)
             subprocess.run([*java, "serverfixes.forgescale.ForgeScaleTest", work, *args],
                            cwd=work, check=True, timeout=90)
+
+
+compare_spec = importlib.util.spec_from_file_location("compare_worlds", ROOT / "tools/forgescale/compare_worlds.py")
+compare_worlds = importlib.util.module_from_spec(compare_spec)
+compare_spec.loader.exec_module(compare_worlds)
+
+
+def _name(value):
+    data = value.encode()
+    return struct.pack(">H", len(data)) + data
+
+
+def _payload(value):
+    if isinstance(value, str):
+        return 8, _name(value)
+    if isinstance(value, int):
+        return 3, struct.pack(">i", value)
+    if isinstance(value, tuple):
+        return 12, struct.pack(f">i{len(value)}q", len(value), *value)
+    if isinstance(value, list):
+        tags = [_payload(item) for item in value]
+        kind = tags[0][0] if tags else 0
+        return 9, struct.pack(">bi", kind, len(tags)) + b"".join(body for _, body in tags)
+    body = b""
+    for key, item in value.items():
+        kind, data = _payload(item)
+        body += struct.pack(">b", kind) + _name(key) + data
+    return 10, body + b"\0"
+
+
+def _region(path, chunks):
+    header, body = bytearray(8192), bytearray()
+    for index, nbt in enumerate(chunks):
+        data = zlib.compress(b"\x0a" + _name("") + _payload(nbt)[1])
+        record = struct.pack(">ib", len(data) + 1, 2) + data
+        record += b"\0" * (-len(record) % 4096)
+        sector = 2 + len(body) // 4096
+        header[index * 4:index * 4 + 4] = struct.pack(">I", sector << 8 | len(record) // 4096)
+        body += record
+    path.write_bytes(header + body)
+
+
+def _chunk(x, stone_first, structure="minecraft:village", biome="minecraft:plains"):
+    # Two-entry block palette, 4 bits each: slot 0 alternates, everything else is the first entry.
+    palette = [{"Name": "minecraft:stone"}, {"Name": "minecraft:dirt"}]
+    if not stone_first:
+        palette.reverse()
+    data = (0 if stone_first else 0x1111111111111111,) * 256
+    return {"xPos": x, "zPos": 0, "Status": "minecraft:full",
+            "structures": {"starts": {structure: {"id": structure, "ChunkX": x}}, "References": {}},
+            "sections": [{"Y": 0, "block_states": {"palette": palette, "data": data},
+                          "biomes": {"palette": [biome]}}]}
+
+
+class CompareWorldsTest(unittest.TestCase):
+    def test_semantic_chunk_comparison(self):
+        with tempfile.TemporaryDirectory() as work:
+            first, second = Path(work, "a"), Path(work, "b")
+            first.mkdir()
+            second.mkdir()
+            _region(first / "r.0.0.mca", [_chunk(0, True), _chunk(1, True)])
+            _region(second / "r.0.0.mca", [_chunk(0, False), _chunk(1, True, biome="minecraft:desert")])
+            report = compare_worlds.compare(compare_worlds.load(first), compare_worlds.load(second))
+            self.assertEqual(report["chunks"], 2)
+            self.assertEqual(report["different_blocks"], 0, "palette order alone is not a block difference")
+            self.assertEqual(report["biome_chunks"], [(1, 0)])
+            _region(second / "r.0.0.mca", [_chunk(0, True, structure="minecraft:igloo"), _chunk(1, True)])
+            self.assertEqual(compare_worlds.main([str(first), str(second)]), 1)
+            changed = _chunk(1, True)
+            changed["sections"][0]["block_states"]["data"] = (1,) + (0,) * 255
+            _region(second / "r.0.0.mca", [_chunk(0, True), changed])
+            report = compare_worlds.compare(compare_worlds.load(first), compare_worlds.load(second))
+            self.assertEqual((report["structure_chunks"], report["different_blocks"]), ([], 1))
+            self.assertEqual(compare_worlds.main([str(first), str(second), "--block-tolerance", "0.001"]), 0)
