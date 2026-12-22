@@ -43,9 +43,11 @@ public final class ForgeScale {
         }
         LoadedQueries.reset(prefetch);
         LogUtils.getLogger().info("ForgeScale loaded-only look checks={}", LoadedQueries.ENABLED);
+        LogUtils.getLogger().info("ForgeScale loaded-only light placement={}", LoadedPredicates.ENABLED);
     }
 
     private void stopping(ServerStoppingEvent event) {
+        LoadedPredicates.report();
         if (prefetch != null) prefetch.close();
         prefetch = null;
         LoadedQueries.reset(null);
@@ -72,6 +74,7 @@ public final class ForgeScale {
         var snapshot = window.begin(now, new TickWindow.WorldSnapshot(players.size(), gliding));
         if (snapshot != null) {
             LoadedQueries.report();
+            LoadedPredicates.report();
             summarize(snapshot);
         }
     }

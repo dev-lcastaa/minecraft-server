@@ -1,5 +1,6 @@
 {
   "forgescale_save": "coremods/save.js",
   "forgescale_chunk_wait": "coremods/chunk_wait.js",
-  "forgescale_loaded_queries": "coremods/loaded_queries.js"
+  "forgescale_loaded_queries": "coremods/loaded_queries.js",
+  "forgescale_loaded_predicates": "coremods/loaded_predicates.js"
 }

@@ -21,12 +21,13 @@ class ForgeScaleTest(unittest.TestCase):
             build.compile_to(work, ROOT / "tests/ForgeScaleTest.java", ROOT / "tests/ForgeScaleSchedulerTest.java")
             with ZipFile(build.JAR) as jar:
                 for path in ("META-INF/coremods.json", "coremods/save.js", "coremods/chunk_wait.js",
-                             "coremods/loaded_queries.js"):
+                             "coremods/loaded_queries.js", "coremods/loaded_predicates.js"):
                     self.assertEqual(jar.read(path), (build.SOURCE / path).read_bytes())
             args = ["benchmark"] if os.environ.get("FORGESCALE_BENCHMARK") else []
+            lights, = (ROOT / "mods").glob("dynamiclights-*.jar")
             runtime = os.pathsep.join([str(build.JAR), work, cp, str(ROOT / "mods/scp_ultimate-1.2.2-forge-1.20.1.jar"),
-                                       str(ROOT / "mods/unusualend-2.3.1.2.jar")])
-            java = [os.environ.get("FORGESCALE_JAVA", "java"), "-cp", runtime]
+                                       str(ROOT / "mods/unusualend-2.3.1.2.jar"), str(lights)])
+            java = [os.environ.get("FORGESCALE_JAVA", "java"), "-Dforgescale.loadedPredicates=true", "-cp", runtime]
             subprocess.run([*java, "serverfixes.forgescale.ForgeScaleSchedulerTest", *args],
                            cwd=work, check=True, timeout=30)
             subprocess.run([*java, "serverfixes.forgescale.ForgeScaleTest", work, *args],

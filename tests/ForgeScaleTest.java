@@ -1,5 +1,10 @@
 package serverfixes.forgescale;
 
+import com.google.gson.JsonElement;
+import com.google.gson.JsonParser;
+import com.mojang.brigadier.context.CommandContext;
+import com.mojang.brigadier.context.ParsedArgument;
+import com.mojang.brigadier.context.StringRange;
 import java.io.File;
 import java.io.IOException;
 import java.io.OutputStream;
@@ -8,11 +13,15 @@ import java.nio.file.Path;
 import java.util.Arrays;
 import java.util.Random;
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Map;
+import java.util.Set;
 import javax.script.ScriptEngine;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.NbtIo;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.EmptyBlockGetter;
@@ -30,6 +39,74 @@ import org.objectweb.asm.tree.analysis.BasicVerifier;
 import org.openjdk.nashorn.api.scripting.NashornScriptEngineFactory;
 
 public class ForgeScaleTest {
+    private record Pair(int x, int z) {}
+
+    private static void offsets(JsonElement node, Set<Pair> result) throws IOException {
+        if (node.isJsonArray()) {
+            for (var child : node.getAsJsonArray()) offsets(child, result);
+            return;
+        }
+        if (!node.isJsonObject()) return;
+        var obj = node.getAsJsonObject();
+        if (obj.has("condition")) {
+            switch (obj.get("condition").getAsString()) {
+                case "minecraft:reference" -> {
+                    String[] id = obj.get("name").getAsString().split(":");
+                    String path = "/data/" + id[0] + "/predicates/" + id[1] + ".json";
+                    try (var input = ForgeScaleTest.class.getResourceAsStream(path)) {
+                        if (input == null) throw new AssertionError("Missing " + path);
+                        offsets(JsonParser.parseString(new String(input.readAllBytes(), StandardCharsets.UTF_8)), result);
+                    }
+                }
+                case "minecraft:location_check" -> result.add(new Pair(
+                    obj.has("offsetX") ? obj.get("offsetX").getAsInt() : 0,
+                    obj.has("offsetZ") ? obj.get("offsetZ").getAsInt() : 0));
+            }
+        }
+        for (var child : obj.entrySet()) offsets(child.getValue(), result);
+    }
+
+    private static void checkPredicates(ScriptEngine engine) throws Exception {
+        try (var script = ForgeScaleTest.class.getResourceAsStream("/coremods/loaded_predicates.js")) {
+            engine.eval(new String(script.readAllBytes(), StandardCharsets.UTF_8));
+        }
+        engine.eval("var guard = initializeCoreMod().forgescale_loaded_predicates");
+        var owner = new ClassNode();
+        new ClassReader((String) engine.eval("guard.target.class")).accept(owner, 0);
+        String name = (String) engine.eval("guard.target.methodName");
+        String desc = (String) engine.eval("guard.target.methodDesc");
+        var method = owner.methods.stream().filter(m -> m.name.equals(name) && m.desc.equals(desc))
+            .findFirst().orElseThrow();
+        engine.put("method", method);
+        engine.eval("guard.transformer(method)");
+        new Analyzer<>(new BasicVerifier()).analyze(owner.name, method);
+        var calls = Arrays.stream(method.instructions.toArray()).filter(MethodInsnNode.class::isInstance)
+            .map(MethodInsnNode.class::cast).map(c -> c.name).toList();
+        if (!calls.equals(List.of("getSource", "m_107001_", "allow", "m_137104_"))) throw new AssertionError(calls);
+        var other = ResourceLocation.parse("dynamiclights:world/place_light/pos_blocked");
+        if (!LoadedPredicates.allow(new CommandContext<>(null, "", Map.of("predicate", new ParsedArgument<>(0, 0, other)),
+                null, null, List.of(), StringRange.at(0), null, null, false)))
+            throw new AssertionError("Unrelated predicate intercepted");
+
+        var reads = new HashSet<Pair>();
+        var root = new com.google.gson.JsonObject();
+        root.addProperty("condition", "minecraft:reference");
+        root.addProperty("name", LoadedPredicates.LIGHT_PLACEMENT.toString());
+        offsets(root, reads);
+        for (int x = -16; x < 16; x++) {
+            for (int z = -16; z < 16; z++) {
+                var required = new HashSet<Pair>();
+                for (var offset : reads) required.add(new Pair((x + offset.x()) >> 4, (z + offset.z()) >> 4));
+                var visited = new HashSet<Pair>();
+                if (!LoadedPredicates.ready(x + 0.5, z + 0.5, (cx, cz) -> visited.add(new Pair(cx, cz)))
+                        || !visited.equals(required)) throw new AssertionError("Incorrect footprint at " + x + "," + z);
+                for (var missing : required)
+                    if (LoadedPredicates.ready(x + 0.5, z + 0.5, (cx, cz) -> cx != missing.x() || cz != missing.z()))
+                        throw new AssertionError("Placement allowed with missing chunk " + missing);
+            }
+        }
+    }
+
     private static void checkQuery(ScriptEngine engine, String key) throws Exception {
         engine.eval("var q = initializeCoreMod()." + key);
         var owner = new ClassNode();
@@ -140,6 +217,7 @@ public class ForgeScaleTest {
         checkQuery(engine, "forgescale_scp151");
         checkQuery(engine, "forgescale_waystone");
         checkMissingChunk();
+        checkPredicates(engine);
 
         File file = Path.of(args[0], "level.dat").toFile();
         var tag = new CompoundTag();

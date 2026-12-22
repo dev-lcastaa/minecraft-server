@@ -450,7 +450,7 @@ elapsed milliseconds, dimension, chunk coordinates and callers. This measures
 the wait (including tasks run by Minecraft while waiting), not generation
 CPU time or the entire lookup. Diagnostics work with prefetch off.
 
-**Test C: loaded-only look checks.** Compose enables `FORGESCALE_LOADED_QUERIES`
+**Loaded-only look checks.** Compose enables `FORGESCALE_LOADED_QUERIES`
 and disables predictive prefetch and parallel saves by default. Verify
 `ForgeScale loaded-only look checks=true` at startup. Only SCP Ultimate's
 SCP-151 look check and Unusual End's waystone overlay use this path. They
@@ -460,6 +460,17 @@ tick; a waystone interaction may need another click. `ForgeScale unavailable
 rays` counts these skips per caller, not ordinary misses or time saved.
 Set `FORGESCALE_LOADED_QUERIES=false` and recreate the container to restore
 the original queries. No client update is required.
+
+**Test D: Dynamic Lights placement.** Compose also enables
+`FORGESCALE_LOADED_PREDICATES`. Verify `ForgeScale loaded-only light placement=true`
+at startup. When a command tests `dynamiclights:world/place_light/valid_pos`,
+ForgeScale checks that the target chunk and any chunks needed by the installed
+placement predicates are ready. If not, the whole candidate fails this attempt;
+light may appear later or in another position. Loaded positions still run the
+original block, fluid and piston checks. Other named predicates, loot tables
+and advancements are unchanged. `ForgeScale light placement` logs checks and
+deferrals every 1,200 ticks. Set `FORGESCALE_LOADED_PREDICATES=false` and
+recreate the container to disable this guard independently.
 
 **Optional predictive prefetch:** set `FORGESCALE_PREFETCH=true` with the
 scheduler enabled. Verify `ForgeScale predictive chunk tickets enabled` at startup.

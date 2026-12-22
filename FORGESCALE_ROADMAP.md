@@ -33,9 +33,13 @@ production rollout.
   - [x] Build prediction, bounded ticket admission and chunk-wait diagnostics.
   - [x] Add loaded-only look checks for SCP-151 and the waystone overlay,
     plus readiness and lookup metrics for active prefetch tickets.
-  - [ ] Test C: keep prefetch and parallel saves off. Verify loaded SCP-151
-    and waystone interactions still work. Repeat Elytra exploration, compare
-    caller-specific waits and loop stalls, and record unavailable-ray counts.
+  - [x] Test C: repeat Elytra exploration, compare caller-specific waits and
+    loop stalls, and record unavailable-ray counts.
+  - [ ] Verify loaded SCP-151 and waystone interactions in gameplay.
+  - [ ] Test D: keep Test C settings, enable `FORGESCALE_LOADED_PREDICATES`,
+    and fly into new terrain with a dynamic light source. Compare placement
+    deferrals, `ConditionReference` waits and `loopMax`. Check normal light
+    placement and cleanup in loaded areas.
   - [ ] Compare `FORGESCALE_PREFETCH=false` and `true` on fresh copies of the
     same snapshot with scheduler on and parallel saves off. Fly the same
     route into unexplored terrain with and without firework boosts. Compare
@@ -127,4 +131,17 @@ production rollout.
   transformed mod classes, traversal across a missing chunk boundary, a loaded
   target before unavailable terrain, and ticket readiness accounting. Only
   optional look checks are changed. Cold Sweat and general world access still
-  use their original behavior. Live validation pending.
+  use their original behavior. Loaded-target gameplay validation is pending.
+- **2026-12-22 00:36:25-00:41:25 UTC | `499a8241` | Test C:** With prefetch
+  off, four complete windows recorded 601 unavailable SCP-151 checks and
+  four waystone checks. Neither caller appeared in the 26 logged chunk waits
+  of at least 250 ms. Nineteen waits included `ConditionReference.test`
+  (57.834 s summed), with a 33.908 s block lookup inside a location predicate
+  during a 33.982 s loop. Source: `profile-2026-12-22_00.41.29.sparkprofile`
+  on node004.
+- **Engine milestone v0.5 (mod 1.4.0) | Local Java 17 checks:** Test C's
+  nested command, reference and inversion stack matches Dynamic Lights'
+  `world/place_light/valid_pos` graph. Spark does not record the resource ID.
+  Guard the parent, not individual inverted terms. Verified the chunk footprint
+  against the installed predicate graph at 1,024 positions. Live comparison
+  pending.
