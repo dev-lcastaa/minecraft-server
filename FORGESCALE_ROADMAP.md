@@ -299,6 +299,10 @@ mutable `postProcess` state could be entered concurrently. Not observed.
     world. The shadow probe only recomputes paths vanilla already found, so
     using its routes would save nothing. Move the real search off-thread only
     if this measurement shows a cost worth the compatibility risk.
+  - [x] 2026-12-22 horde test on node004 (spawn eggs, one player): vanilla
+    path search cost 0.16-0.18 ms per tick while quiet and at most 1.56 ms
+    with the horde. No search returned no path or ran off-thread. **Deferred:**
+    off-thread search is not worth its compatibility risk on this evidence.
 - [ ] **8. Optimize chunk loading and storage.** Measure stalls after changes
   and verify save durability.
   - [x] Identify synchronous chunk waits from Cold Sweat and Unusual End.
@@ -322,6 +326,23 @@ mutable `postProcess` state could be entered concurrently. Not observed.
     Confirm ticket counts return to zero after stopping and verify restart.
 - [ ] **9. Optimize entity and block entity processing.** Profile AI, spatial
   queries and inventories. Test behavior, item counts and Forge event ordering.
+  - [x] 2026-12-22 horde profile on node004
+    (https://spark.lucko.me/sVLEgRB6bx, 120 s, median 46 ms per tick).
+    Shares of server thread time: entity ticking 48.9% (movement and collision
+    13.2%, Forge event handlers 7.4%, AI goals 6.9%, base tick 3.9%),
+    datapack functions 33.4%. These overlap the next figures: entity selectors
+    16.0%, `getBlockState` 8.6% and `SynchedEntityData` reads 5.75%.
+  - [ ] **Lock-free `SynchedEntityData` reads.** About 5.4 of that 5.75%
+    is the read lock and its thread-local bookkeeping; the map lookup is 0.27%.
+    `LivingEntity.isAlive` inside entity selectors is the largest caller seen
+    (2.2%). No Lithium-style mod in the pack changes this. Keep reads safe
+    while `define` adds entries and while mods read from other threads. Compare
+    values and client sync with vanilla, then profile again.
+    - [x] 2026-12-22: built behind `FORGESCALE_LOCK_FREE_ENTITY_DATA`. Local
+      test runs the patched class with the switch on and off, including reads
+      while entries are added. Not yet run live.
+    - [ ] Deploy, check startup and entity behavior, then profile a similar
+      horde and compare the `SynchedEntityData` share.
 - [ ] **10. Prototype optional QUIC networking over UDP.** Test paired clients
   and server under packet loss. Verify Forge login, packet dependencies and
   TCP fallback. Measure network responsiveness separately from tick time.

@@ -69,6 +69,7 @@ public final class ForgeScale {
         HeightCache.start();
         PathTrace.start();
         LogUtils.getLogger().info("ForgeScale path trace={}", PathTrace.ENABLED);
+        LogUtils.getLogger().info("ForgeScale lock-free entity data={}", EntityDataMap.ENABLED);
         adaptive = AdaptiveWorkers.start(ChunkWorkers.start(), WorldgenDispatcher.start());
         LogUtils.getLogger().info("ForgeScale generation lanes={} pressure={} parallelRegions={} regionBackfill={} "
                 + "concurrentPipeline={} parallelStarts={} generationParallelism={}",

@@ -480,6 +480,16 @@ searches off the server thread and the five costliest mob types. Mods with
 their own path finder are not counted. It changes no paths. Set
 `FORGESCALE_PATH_TRACE=false` and recreate the container to turn it off.
 
+**Lock-free entity data reads.** Compose enables
+`FORGESCALE_LOCK_FREE_ENTITY_DATA`. Verify `ForgeScale lock-free entity
+data=true` at startup. Vanilla takes a read lock on every `SynchedEntityData`
+read (health, pose, flags and mod values). With the switch on, reads use a
+copy-on-write array instead; writes, client sync and saved data are unchanged.
+In the horde profile that motivated it, the locking was about 5% of server
+thread time; the speedup itself has not been measured. Set
+`FORGESCALE_LOCK_FREE_ENTITY_DATA=false` and recreate the container to turn it
+off.
+
 **Chunk execution trace (ForgeScale 1.5.0+).** Compose enables
 `FORGESCALE_CHUNK_TRACE`. Verify `ForgeScale chunk trace=true` on startup.
 Minecraft still schedules the work. Every 1,200 ticks, `ForgeScale pipeline`

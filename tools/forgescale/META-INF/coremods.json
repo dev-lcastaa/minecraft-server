@@ -1,5 +1,6 @@
 {
   "forgescale_save": "coremods/save.js",
+  "forgescale_entity_data": "coremods/entity_data.js",
   "forgescale_path_trace": "coremods/path_trace.js",
   "forgescale_chunk_wait": "coremods/chunk_wait.js",
   "forgescale_chunk_pipeline": "coremods/chunk_pipeline.js",

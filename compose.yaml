@@ -18,6 +18,7 @@ services:
         -Dforgescale.scheduler=${FORGESCALE_SCHEDULER:-true}
         -Dforgescale.chunkTrace=${FORGESCALE_CHUNK_TRACE:-true}
         -Dforgescale.pathTrace=${FORGESCALE_PATH_TRACE:-true}
+        -Dforgescale.lockFreeEntityData=${FORGESCALE_LOCK_FREE_ENTITY_DATA:-true}
         -Dforgescale.parallelChunks=${FORGESCALE_PARALLEL_CHUNKS:-true}
         -Dforgescale.parallelStructures=${FORGESCALE_PARALLEL_STRUCTURES:-true}
         -Dforgescale.worldgenDispatcher=${FORGESCALE_WORLDGEN_DISPATCHER:-true}

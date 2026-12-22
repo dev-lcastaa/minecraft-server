@@ -20,12 +20,14 @@ class ForgeScaleTest(unittest.TestCase):
         if not cp:
             self.skipTest("Set MC_LIBRARIES to Forge 1.20.1 SRG libraries")
         with tempfile.TemporaryDirectory() as work:
-            build.compile_to(work, ROOT / "tests/ForgeScaleTest.java", ROOT / "tests/ForgeScaleSchedulerTest.java")
+            build.compile_to(work, ROOT / "tests/ForgeScaleTest.java", ROOT / "tests/ForgeScaleSchedulerTest.java",
+                             ROOT / "tests/ForgeScaleEntityDataTest.java")
             with ZipFile(build.JAR) as jar:
                 for path in ("META-INF/coremods.json", "coremods/save.js", "coremods/chunk_wait.js",
                              "coremods/loaded_queries.js", "coremods/loaded_predicates.js", "coremods/chunk_pipeline.js",
                              "coremods/chunk_workers.js", "coremods/structure_heights.js", "coremods/noise.js",
-                             "coremods/terrain_math.js", "coremods/path_trace.js"):
+                             "coremods/terrain_math.js", "coremods/path_trace.js",
+                             "coremods/entity_data.js"):
                     self.assertEqual(jar.read(path), (build.SOURCE / path).read_bytes())
             args = ["benchmark"] if os.environ.get("FORGESCALE_BENCHMARK") else []
             lights, = (ROOT / "mods").glob("dynamiclights-*.jar")
@@ -38,6 +40,9 @@ class ForgeScaleTest(unittest.TestCase):
                            cwd=work, check=True, timeout=30)
             subprocess.run([*java, "serverfixes.forgescale.ForgeScaleTest", work, *args],
                            cwd=work, check=True, timeout=90)
+            for enabled in ("true", "false"):
+                subprocess.run([java[0], f"-Dforgescale.lockFreeEntityData={enabled}", "-cp", runtime,
+                                "serverfixes.forgescale.ForgeScaleEntityDataTest"], cwd=work, check=True, timeout=90)
 
 
 compare_spec = importlib.util.spec_from_file_location("compare_worlds", ROOT / "tools/forgescale/compare_worlds.py")
