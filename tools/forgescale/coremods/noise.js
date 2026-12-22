@@ -86,14 +86,28 @@ function initializeCoreMod() {
       transformer: function(method) {
         var nodes = method.instructions.toArray();
         var found = 0;
+        var surface = 0;
         for (var i = 0; i < nodes.length; i++) {
           var node = nodes[i];
+          if (node.getOpcode() === O.PUTFIELD && node.owner === level + 'NoiseChunk' && node.name === 'f_198238_') {
+            var map = 'it/unimi/dsi/fastutil/longs/Long2IntOpenHashMap';
+            if (nodes[i - 3].getOpcode() !== O.NEW || nodes[i - 3].desc !== map ||
+                nodes[i - 2].getOpcode() !== O.DUP || nodes[i - 1].getOpcode() !== O.INVOKESPECIAL ||
+                nodes[i - 1].owner !== map || nodes[i - 1].desc !== '()V' ||
+                node.desc !== 'Lit/unimi/dsi/fastutil/longs/Long2IntMap;')
+              throw new Error('ForgeScale: unexpected preliminary surface map');
+            method.instructions.remove(nodes[i - 3]);
+            method.instructions.remove(nodes[i - 2]);
+            method.instructions.set(nodes[i - 1], new Call(O.INVOKESTATIC,
+              'serverfixes/forgescale/AquiferSurface', 'create', '()' + node.desc, false));
+            surface++;
+          }
           if (node.getOpcode() !== O.INVOKEDYNAMIC || node.name !== 'm_214017_' ||
               node.desc !== '(L' + level + 'NoiseChunk;)' + visitor) continue;
           method.instructions.insert(node, new Call(O.INVOKESTATIC, graph, 'wrap', '(' + visitor + ')' + visitor, false));
           found++;
         }
-        if (found !== 2) throw new Error('ForgeScale: unexpected NoiseChunk visitors');
+        if (found !== 2 || surface !== 1) throw new Error('ForgeScale: unexpected NoiseChunk layout');
         return method;
       }
     },

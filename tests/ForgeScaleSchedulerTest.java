@@ -20,6 +20,9 @@ public class ForgeScaleSchedulerTest {
         priorityAndCapacity();
         ownershipAndShutdown();
         dependencyPriority();
+        orderedStarts();
+        scaling();
+        entityMotion();
         terrainWorkers();
         structureHeights();
         loopTiming();
@@ -88,6 +91,72 @@ public class ForgeScaleSchedulerTest {
         if (edge.bonus(0) != prediction) throw new AssertionError("Stale wait");
         ChunkPriority.reset();
         if (edge.bonus(0) != 0) throw new AssertionError("Stale flight");
+    }
+
+    private static void orderedStarts() {
+        var queue = new WorldgenDispatcher.StartQueue();
+        var turns = new ArrayList<Runnable>();
+        var results = new ArrayList<Integer>();
+        try {
+            queue.submit(job -> { throw new RejectedExecutionException(); }, () -> results.add(-1), 14);
+            throw new AssertionError("Owner rejection lost");
+        } catch (RejectedExecutionException expected) {
+            // A rejected turn must not steal a later admission.
+        }
+        for (int i = 0; i < 128; i++) {
+            int id = i;
+            if (!queue.submit(turns::add, () -> results.add(id), i == 2 || i >= 15 ? 14 : 0))
+                throw new AssertionError("Early start rejection");
+        }
+        if (queue.submit(turns::add, () -> {}, 0) || !results.isEmpty()) throw new AssertionError("Owner bypass");
+        turns.forEach(Runnable::run);
+        if (!results.subList(0, 3).equals(List.of(2, 0, 1)) || results.stream().distinct().count() != 128)
+            throw new AssertionError("Start ordering " + results);
+    }
+
+    private static void scaling() throws Exception {
+        try (var terrain = new ChunkWorkers(4, 8); var dispatch = new ChunkWorkers(2, 8, "worldgen")) {
+            var policy = new AdaptiveWorkers(terrain, dispatch,
+                (com.sun.management.OperatingSystemMXBean) java.lang.management.ManagementFactory.getOperatingSystemMXBean());
+            policy.adjust(8, .33, 8, 0);
+            var entered = new CountDownLatch(5);
+            var gate = new CompletableFuture<Void>();
+            try {
+                for (int i = 0; i < 5; i++) terrain.submit(() -> { entered.countDown(); gate.join(); }, 0);
+                if (!entered.await(5, TimeUnit.SECONDS)) throw new AssertionError("Fifth worker did not start");
+                policy.adjust(8, .35, 8, 4);
+                if (terrain.threads() != 5) throw new AssertionError("CPU reserve exceeded");
+                policy.adjust(8, .97, 8, 0);
+                if (terrain.threads() != 4) throw new AssertionError("Failed to shed load");
+                policy.adjust(8, .25, 0, 6);
+                if (dispatch.threads() != 3) throw new AssertionError("Dispatcher did not grow");
+                for (int i = 0; i < 8; i++) policy.adjust(8, .2, 0, 0);
+                if (terrain.threads() != 2 || dispatch.threads() != 2) throw new AssertionError("Idle shrink");
+                policy.adjust(8, -1, 10, 0);
+                if (terrain.threads() != 2) throw new AssertionError("Scaled up without CPU metrics");
+                policy.adjust(2, .2, 10, 0);
+                if (terrain.threads() != 1 || dispatch.threads() != 1) throw new AssertionError("CPU quota shrink");
+            } finally {
+                gate.complete(null);
+            }
+        }
+    }
+
+    private static void entityMotion() {
+        var moving = new EntityMotion.Body(UUID.randomUUID(), .5, 15.5, -1, 1, 1);
+        var bodies = new ArrayList<>(List.of(moving));
+        var batch = new EntityMotion.Batch(bodies);
+        bodies.clear();
+        var result = batch.compute();
+        if (result.size() != 3 || !result.contains(new EntityMotion.Crossing(moving, -1, 1))
+                || !moving.valid(-.5, 16.5, -1, 1) || moving.valid(50, 16, -1, 1)
+                || moving.valid(1, 15, 1, -1)) throw new AssertionError("Stale or incomplete sweep");
+        var key = new Key("overworld", -1, 1);
+        var stage = new ChunkPriority(key, 1);
+        ChunkPriority.entities(java.util.Set.of(key));
+        if (stage.bonus(0) <= 0 || stage.bonus(8) != 8) throw new AssertionError("Entity displaced FULL");
+        ChunkPriority.entities(java.util.Set.of());
+        if (stage.bonus(0) != 0) throw new AssertionError("Expired entity hint");
     }
 
     private static void terrainWorkers() throws Exception {

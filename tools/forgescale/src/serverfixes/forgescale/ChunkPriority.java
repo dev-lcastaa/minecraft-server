@@ -13,12 +13,18 @@ public final class ChunkPriority {
     static final boolean ENABLED = Boolean.getBoolean("forgescale.urgentDependencies");
     private static final LongAdder promoted = new LongAdder();
     private static volatile Set<Key> predicted = Set.of();
+    private static volatile Set<Key> entities = Set.of();
+    private static final LongAdder entityPromotions = new LongAdder();
     private static volatile Wait waiting;
 
     private record Wait(Key key, CompletableFuture<?> future, Wait previous) {}
 
     static void predict(Set<Key> keys) {
         if (ENABLED) predicted = Set.copyOf(keys);
+    }
+
+    static void entities(Set<Key> keys) {
+        entities = keys;
     }
 
     public static void await(ServerChunkCache cache, int x, int z, CompletableFuture<?> future) {
@@ -39,11 +45,14 @@ public final class ChunkPriority {
     static void reset() {
         waiting = null;
         predicted = Set.of();
+        entities = Set.of();
+        entityPromotions.reset();
         promoted.reset();
     }
 
     static void report() {
-        if (ENABLED) LogUtils.getLogger().info("ForgeScale dependency promotions={}", promoted.sumThenReset());
+        if (ENABLED) LogUtils.getLogger().info("ForgeScale dependency promotions={} entityPromotions={}",
+            promoted.sumThenReset(), entityPromotions.sumThenReset());
     }
 
     static ChunkPriority forStage(ServerLevel level, int x, int z, ChunkStatus status) {
@@ -76,6 +85,10 @@ public final class ChunkPriority {
                 promoted.increment();
                 return 11;
             }
+        }
+        if (normal < 6 && entities.contains(center)) {
+            entityPromotions.increment();
+            return 6;
         }
         return normal;
     }

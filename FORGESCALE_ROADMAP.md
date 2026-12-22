@@ -9,7 +9,7 @@ Check off a milestone when its acceptance criteria are met. Record the date,
 commit, evidence and any rollout decision below. A tested prototype is not a
 production rollout.
 
-## Current engine target: Test K flight readiness and aquifer lookups
+## Current engine target: Test L expanded dispatch and entity movement preparation
 
 Replace the scheduling of real chunk work, not the callers that request it.
 Keep existing compatibility hooks independently switchable; do not count
@@ -82,6 +82,15 @@ ForgeScale queues, swept flight corridor tickets and reuse of the nearest
 aquifer cell indices. Keep the serialized mailbox and publication ownership
 unchanged. Measure collision stalls and actual new terrain work separately
 from FULL responses; the Test I and J flights had different workloads.
+
+**Test L (mod 2.2.0):** Test K reached four terrain workers with 39 slow
+collision waits totaling 31 seconds. Mean vanilla mailbox delay was 195 ms.
+Expand eligible dispatch from three to seven stages, order structure starts
+on their existing owner, scale terrain and dispatcher workers with load,
+and accelerate repeated preliminary surface queries. Begin entity work with
+detached movement projections and owner-validated scheduling hints only.
+Measure actual promotions and CPU overhead before extending to navigation.
+These are experiments, not evidence of a controlled speedup.
 
 ## Milestones
 

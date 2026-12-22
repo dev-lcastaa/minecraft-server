@@ -496,18 +496,20 @@ which work completes and include unsuccessful attempts. Compare exploration
 with travel through existing terrain. Set `FORGESCALE_CHUNK_TRACE=false` and
 recreate the container to remove the task wrappers and future observers.
 
-**Tests F through K: experimental world.** Test K enables four terrain workers
-and two each for structure heights and worldgen dispatch. It requires the existing external volume
+**Tests F through L: experimental world.** Test L starts from Test K's four
+terrain workers and two each for structure heights and worldgen dispatch,
+then adjusts terrain and dispatch capacity. It requires the existing external volume
 `minecraft-forge-test-f`. The original `minecraft-forge-data` is not mounted.
 To restore it after testing, stop the test server, restore the production
 volume mapping from `7e253d59`, set `FORGESCALE_PARALLEL_CHUNKS`,
 `FORGESCALE_PARALLEL_STRUCTURES`, `FORGESCALE_WORLDGEN_DISPATCHER`,
 `FORGESCALE_NOISE_GRAPH`, `FORGESCALE_HEIGHT_CACHE`, `FORGESCALE_BIOME_GRAPH`,
 `FORGESCALE_TERRAIN_MATH`, `FORGESCALE_URGENT_DEPENDENCIES`,
-`FORGESCALE_AQUIFER_INDICES`, `FORGESCALE_COLLISION_READINESS` and
-`FORGESCALE_PREFETCH` to `false`, and
+`FORGESCALE_AQUIFER_INDICES`, `FORGESCALE_COLLISION_READINESS`,
+`FORGESCALE_PREFETCH`, `FORGESCALE_EXPANDED_DISPATCH`, `FORGESCALE_ADAPTIVE_WORKERS`,
+`FORGESCALE_AQUIFER_SURFACE` and `FORGESCALE_ENTITY_MOTION` to `false`, and
 redeploy. Confirm the original volume is mounted, the three experimental
-worker counts are zero and the Test I/J/K switches are off. Do not delete either volume.
+worker counts are zero and the Test I/J/K/L switches are off. Do not delete either volume.
 
 **Test F:** Run the same route twice from fresh copies of one snapshot, first with
 `FORGESCALE_PARALLEL_CHUNKS=false`, then `true`. Keep chunk tracing on and
@@ -641,6 +643,39 @@ promotions, terrain queue depth and peak concurrency, ticket readiness,
 collision wait totals, loop p99 and newly generated terrain on identical
 routes from fresh snapshot copies. Keep the watchdog enabled and repeat
 Test J's saved terrain checks before any rollout.
+
+**Test L: expanded dispatch and entity movement preparation (ForgeScale 2.2.0).**
+All four switches below default on in the experimental Compose deployment.
+Set all four to `false` and recreate the container for the Test K settings.
+
+- `FORGESCALE_EXPANDED_DISPATCH` adds structure references, light initialization,
+  light and FULL handoffs to the three existing parallel stages. The lighting
+  engine and main thread still own lighting and publication. Eligible structure
+  starts use a bounded priority queue per level with one vanilla mailbox turn
+  per start. Placement, carvers, features and spawning remain serialized.
+  Compare `references`, `lighting`, `publicationHandoffs`, `orderedStarts`,
+  `serial` and `fallback` with actual queue delays, not just task counts.
+- `FORGESCALE_ADAPTIVE_WORKERS` samples JVM-visible CPU load and recent queue
+  depths every 20 ticks. Below 72% load it can grow a backlogged pool; at
+  90% or higher, unavailable readings or sustained idle it shrinks toward
+  minimum capacity. The terrain and dispatcher pools together target at most
+  visible CPUs minus one (minimum two), not a reservation or total JVM limit.
+  On eight logical CPUs, expect up to five terrain plus two dispatcher workers
+  or three terrain plus four dispatcher workers. Monitor `ForgeScale scale`.
+- `FORGESCALE_AQUIFER_SURFACE` adds a lazy 32 by 32 quart-column lookup table
+  to each busy noise sampler. It checks the complete packed column key and
+  keeps vanilla surface sampling and fluid decisions on misses. The optional
+  warmed stencil benchmark measures lookups, not terrain throughput.
+- `FORGESCALE_ENTITY_MOTION` requires the scheduler and urgent dependencies.
+  Workers project detached mob movement envelopes up to eight ticks or one
+  chunk ahead. The server validates results before issuing short-lived,
+  low-priority hints for existing generation jobs. No extra tickets, async AI,
+  entity mutation or collision bypass. Check `sampled`, `delivered`, `crossings`
+  and `entityPromotions`; forecasts alone are not proof of useful work.
+
+Profile the same fresh-copy flight and a mob-heavy route with the watchdog on.
+Compare saved structure references, lighting, fluids, mob behavior and reloads
+as well as collision waits, generated FULL stages, CPU and tick percentiles.
 
 **Predictive prefetch:** set `FORGESCALE_PREFETCH=true` with the
 scheduler enabled. Verify `ForgeScale predictive chunk tickets enabled` at startup.

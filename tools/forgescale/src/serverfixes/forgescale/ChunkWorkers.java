@@ -23,6 +23,7 @@ public final class ChunkWorkers implements AutoCloseable {
     private final Semaphore slots;
     private final AtomicLong sequence = new AtomicLong();
     private final AtomicInteger fallback = new AtomicInteger();
+    private final AtomicInteger backlog = new AtomicInteger();
 
     // Only tag executors originating in the server's dependency-gated ChunkMap path.
     record Source(ChunkWorkers owner, Executor original, boolean urgent, ChunkPriority priority) implements Executor {
@@ -31,7 +32,7 @@ public final class ChunkWorkers implements AutoCloseable {
         }
     }
 
-    private record Job(long rank, long order, Runnable task) implements Runnable, Comparable<Job> {
+    record Job(long rank, long order, Runnable task) implements Runnable, Comparable<Job> {
         @Override public int compareTo(Job other) {
             int priority = Long.compare(rank, other.rank);
             return priority == 0 ? Long.compare(order, other.order) : priority;
@@ -82,8 +83,11 @@ public final class ChunkWorkers implements AutoCloseable {
 
     public static Executor tag(Executor vanilla, ChunkHolder holder, ChunkStatus status, ServerLevel level) {
         var workers = current;
-        if (workers == null || (status != ChunkStatus.f_62317_ && status != ChunkStatus.f_62318_
-                && !(ChunkPriority.ENABLED && status == ChunkStatus.f_62319_))) return vanilla;
+        if (workers == null) return vanilla;
+        boolean supplier = status == ChunkStatus.f_62317_ || status == ChunkStatus.f_62318_;
+        boolean extra = WorldgenDispatcher.EXPANDED && (status == ChunkStatus.f_62315_ || status == ChunkStatus.f_62316_
+            || status == ChunkStatus.f_279614_ || status == ChunkStatus.f_62323_ || status == ChunkStatus.f_62326_);
+        if (!supplier && !(ChunkPriority.ENABLED && (status == ChunkStatus.f_62319_ || extra))) return vanilla;
         var pos = holder.m_140092_();
         var priority = ChunkPriority.ENABLED
             ? ChunkPriority.forStage(level, pos.f_45578_, pos.f_45579_, status) : null;
@@ -116,6 +120,7 @@ public final class ChunkWorkers implements AutoCloseable {
         if (!slots.tryAcquire()) return false;
         Executor traced = ChunkPipeline.dispatch(job -> {
             long order = sequence.getAndIncrement();
+            if (AdaptiveWorkers.ENABLED) backlog.accumulateAndGet(pool.getQueue().size(), Math::max);
             pool.execute(new Job(order - bonus, order, () -> {
                 try {
                     job.run();
@@ -132,6 +137,20 @@ public final class ChunkWorkers implements AutoCloseable {
             if (!pool.isShutdown()) throw stopped;
             return false;
         }
+    }
+
+    int threads() {
+        return pool.getCorePoolSize();
+    }
+
+    int pressure() {
+        return Math.max(backlog.getAndSet(0), pool.getQueue().size());
+    }
+
+    void resize(int size) {
+        if (size > threads()) pool.setMaximumPoolSize(size);
+        pool.setCorePoolSize(size);
+        pool.setMaximumPoolSize(size);
     }
 
     @Override public void close() {

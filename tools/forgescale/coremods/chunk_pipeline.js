@@ -26,7 +26,7 @@ function initializeCoreMod() {
           start.add(new Var(O.LSTORE, time));
           method.instructions.insert(start);
         }
-        method.maxStack += 4;
+        method.maxStack += 5;
         var observed = 0;
         var wrapped = 0;
         var dependencies = -1;
@@ -45,8 +45,11 @@ function initializeCoreMod() {
             route.add(new Var(O.ALOAD, 2));
             route.add(new Var(O.ALOAD, 0));
             route.add(new Field(O.GETFIELD, 'net/minecraft/server/level/ChunkMap', 'f_140136_', generator));
+            route.add(new Var(O.ALOAD, 0));
+            route.add(new Field(O.GETFIELD, 'net/minecraft/server/level/ChunkMap', 'f_140133_',
+              'Lnet/minecraft/server/level/ServerLevel;'));
             route.add(new Call(O.INVOKESTATIC, 'serverfixes/forgescale/WorldgenDispatcher', 'select',
-              '(' + executor + future + holder + status + generator + ')' + executor, false));
+              '(' + executor + future + holder + status + generator + 'Lnet/minecraft/server/level/ServerLevel;)' + executor, false));
             method.instructions.insertBefore(node, route);
             routed++;
           }

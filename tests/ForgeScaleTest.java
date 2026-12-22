@@ -6,6 +6,8 @@ import com.mojang.datafixers.util.Either;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.context.ParsedArgument;
 import com.mojang.brigadier.context.StringRange;
+import it.unimi.dsi.fastutil.longs.Long2IntFunction;
+import it.unimi.dsi.fastutil.longs.Long2IntOpenHashMap;
 import java.io.File;
 import java.io.IOException;
 import java.io.OutputStream;
@@ -81,7 +83,7 @@ public class ForgeScaleTest {
         try (var script = ForgeScaleTest.class.getResourceAsStream("/coremods/noise.js")) {
             engine.eval(new String(script.readAllBytes(), StandardCharsets.UTF_8));
         }
-        var noise = checkHooks(engine, Map.of("noise_chunk", List.of("wrap", "wrap"),
+        var noise = checkHooks(engine, Map.of("noise_chunk", List.of("create", "wrap", "wrap"),
             "biome_graph", List.of("biome", "map", "map", "map", "map", "map", "map"),
             "router", java.util.Collections.nCopies(15, "map"), "spline_coordinate", List.of("map"),
             "spline", List.of("coordinates"),
@@ -97,6 +99,7 @@ public class ForgeScaleTest {
         System.setProperty("forgescale.terrainMath", "true");
         System.setProperty("forgescale.aquiferIndices", "true");
         checkAquifer(math.get("net.minecraft.world.level.levelgen.Aquifer$NoiseBasedAquifer"));
+        checkSurfaces(benchmark);
         checkTerrainMath(math.get(ImprovedNoise.class.getName()), benchmark);
         checkHeightCache();
         checkNoiseGraph(noise);
@@ -214,6 +217,53 @@ public class ForgeScaleTest {
             for (int x = -16; x <= 16; x++) for (int z = -16; z <= 16; z++)
                 sample.invoke(aquifer, new DensityFunction.SinglePointContext(x, random.nextInt(32) - 16, z), -1.0);
         }
+    }
+
+    private static void checkSurfaces(boolean benchmark) throws Exception {
+        System.setProperty("forgescale.aquiferSurface", "true");
+        var cache = AquiferSurface.create();
+        var calls = new AtomicInteger();
+        Long2IntFunction sample = key -> {
+            calls.incrementAndGet();
+            return (int) key ^ (int) (key >>> 32);
+        };
+        for (int pass = 0; pass < 2; pass++) for (int x = -256; x <= 256; x += 4) {
+            long key = (x & 0xffffffffL) | (-12L << 32);
+            if (cache.computeIfAbsent(key, sample) != (x ^ -12)) throw new AssertionError("Surface alias");
+        }
+        if (calls.get() != 129 || AquiferSurface.create().computeIfAbsent(-12L << 32,
+                (Long2IntFunction) key -> 99) != 99) throw new AssertionError("Shared surface state");
+        if (!benchmark) return;
+        var field = Class.forName("net.minecraft.world.level.levelgen.Aquifer$NoiseBasedAquifer")
+            .getDeclaredField("f_188412_");
+        field.setAccessible(true);
+        var offsets = (int[][]) field.get(null);
+        var random = new Random(42);
+        long[] keys = new long[offsets.length * 512];
+        int i = 0;
+        for (int n = 0; n < 512; n++) {
+            int x = random.nextInt(12) * 4 - 16, z = random.nextInt(12) * 4 - 16;
+            for (int[] offset : offsets)
+                keys[i++] = ((x + 16 * offset[0]) & 0xffffffffL) | ((long) (z + 16 * offset[1]) << 32);
+        }
+        var maps = List.of(new Long2IntOpenHashMap(), AquiferSurface.create());
+        long[][] times = new long[2][11];
+        for (int r = -8; r < 11; r++) {
+            long expected = 0;
+            for (int j = 0; j < 2; j++) {
+                int mode = (r + j) & 1;
+                var map = maps.get(mode);
+                long sum = 0, start = System.nanoTime();
+                for (int repeat = 0; repeat < 100; repeat++)
+                    for (long key : keys) sum += map.computeIfAbsent(key, sample);
+                if (r >= 0) times[mode][r] = System.nanoTime() - start;
+                if (j != 0 && sum != expected) throw new AssertionError("Surface checksum");
+                expected = sum;
+            }
+        }
+        for (var row : times) Arrays.sort(row);
+        System.out.printf("Warm aquifer stencil median: vanilla %.3f ms, optimized %.3f ms%n",
+            times[0][5] / 1e6, times[1][5] / 1e6);
     }
 
     private static void checkTerrainMath(ClassNode perlin, boolean benchmark) throws Exception {
@@ -414,7 +464,7 @@ public class ForgeScaleTest {
     private static void checkWorldgenDispatch() throws Exception {
         var mailbox = new ArrayList<Runnable>();
         Executor vanilla = mailbox::add;
-        if (WorldgenDispatcher.select(vanilla, null, null, null, null) != vanilla)
+        if (WorldgenDispatcher.select(vanilla, null, null, null, null, null) != vanilla)
             throw new AssertionError("Disabled dispatcher changed executor");
         var trace = ChunkPipeline.start();
         var started = new CountDownLatch(2);

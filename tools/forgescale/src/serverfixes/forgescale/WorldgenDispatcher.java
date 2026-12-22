@@ -3,11 +3,14 @@ package serverfixes.forgescale;
 import com.mojang.datafixers.util.Either;
 import com.mojang.logging.LogUtils;
 import java.util.List;
+import java.util.PriorityQueue;
+import java.util.WeakHashMap;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.Executor;
 import java.util.concurrent.atomic.AtomicInteger;
 import net.minecraft.server.level.ChunkHolder;
 import net.minecraft.server.level.ChunkLevel;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.chunk.ChunkAccess;
 import net.minecraft.world.level.chunk.ChunkGenerator;
 import net.minecraft.world.level.chunk.ChunkStatus;
@@ -15,7 +18,13 @@ import net.minecraft.world.level.chunk.ProtoChunk;
 import net.minecraft.world.level.levelgen.NoiseBasedChunkGenerator;
 
 public final class WorldgenDispatcher {
+    static final boolean EXPANDED = Boolean.getBoolean("forgescale.expandedDispatch");
     private static volatile WorldgenDispatcher current;
+    private final WeakHashMap<ServerLevel, StartQueue> starts = new WeakHashMap<>();
+    private final AtomicInteger ordered = new AtomicInteger();
+    private final AtomicInteger references = new AtomicInteger();
+    private final AtomicInteger lighting = new AtomicInteger();
+    private final AtomicInteger publication = new AtomicInteger();
     private final ChunkWorkers workers;
     private final AtomicInteger serial = new AtomicInteger();
     private final AtomicInteger fallback = new AtomicInteger();
@@ -27,10 +36,11 @@ public final class WorldgenDispatcher {
         this.workers = workers;
     }
 
-    static void start() {
+    static ChunkWorkers start() {
         if (Boolean.getBoolean("forgescale.worldgenDispatcher"))
             current = new WorldgenDispatcher(new ChunkWorkers(2, 64, "worldgen"));
-        LogUtils.getLogger().info("ForgeScale worldgen dispatcher workers={}", current == null ? 0 : 2);
+        LogUtils.getLogger().info("ForgeScale worldgen dispatcher workers={} expanded={}", current == null ? 0 : 2, EXPANDED);
+        return current == null ? null : current.workers;
     }
 
     static void stop() {
@@ -42,25 +52,76 @@ public final class WorldgenDispatcher {
     static void report() {
         var active = current;
         if (active != null) LogUtils.getLogger().info(
-            "ForgeScale worldgen dispatched: biomes={} noise={} surface={} serial={} fallback={}",
+            "ForgeScale worldgen dispatched: biomes={} noise={} surface={} serial={} fallback={} "
+                + "references={} lighting={} publicationHandoffs={} orderedStarts={}",
             active.biomes.getAndSet(0), active.noise.getAndSet(0), active.surface.getAndSet(0),
-            active.serial.getAndSet(0), active.fallback.getAndSet(0));
+            active.serial.getAndSet(0), active.fallback.getAndSet(0), active.references.getAndSet(0),
+            active.lighting.getAndSet(0), active.publication.getAndSet(0), active.ordered.getAndSet(0));
     }
 
     public static Executor select(Executor mailbox, CompletableFuture<Either<List<ChunkAccess>,
             ChunkHolder.ChunkLoadingFailure>> dependencies, ChunkHolder holder, ChunkStatus status,
-            ChunkGenerator generator) {
+            ChunkGenerator generator, ServerLevel level) {
         var active = current;
         if (active == null) return mailbox;
+        boolean urgent = holder.m_140093_() <= ChunkLevel.m_287141_(ChunkStatus.f_62326_);
+        if (EXPANDED && status == ChunkStatus.f_62315_ && generator instanceof NoiseBasedChunkGenerator) {
+            StartQueue queue;
+            synchronized (active.starts) {
+                queue = active.starts.computeIfAbsent(level, ignored -> new StartQueue());
+            }
+            return task -> {
+                var result = dependencies.getNow(null);
+                var chunks = result == null ? null : result.left().orElse(null);
+                if (chunks != null && !chunks.isEmpty() && eligible(chunks, status.m_62482_())
+                        && queue.submit(mailbox, task, bonus(mailbox, urgent))) {
+                    active.ordered.incrementAndGet();
+                } else {
+                    active.serial.incrementAndGet();
+                    mailbox.execute(task);
+                }
+            };
+        }
         AtomicInteger counter = status == ChunkStatus.f_62317_ ? active.biomes
             : status == ChunkStatus.f_62318_ ? active.noise
-            : status == ChunkStatus.f_62319_ ? active.surface : null;
+            : status == ChunkStatus.f_62319_ ? active.surface
+            : !EXPANDED ? null
+            : status == ChunkStatus.f_62316_ ? active.references
+            : status == ChunkStatus.f_279614_ || status == ChunkStatus.f_62323_ ? active.lighting
+            : status == ChunkStatus.f_62326_ ? active.publication : null;
         if (counter == null || !(generator instanceof NoiseBasedChunkGenerator)) {
             active.serial.incrementAndGet();
             return mailbox;
         }
-        boolean urgent = holder.m_140093_() <= ChunkLevel.m_287141_(ChunkStatus.f_62326_);
         return active.ready(mailbox, dependencies, status.m_62482_(), urgent, counter);
+    }
+
+    // One vanilla mailbox turn per admitted start. Never run placement on a second owner.
+    static final class StartQueue {
+        private final PriorityQueue<ChunkWorkers.Job> pending = new PriorityQueue<>();
+        private long sequence;
+
+        synchronized boolean submit(Executor owner, Runnable task, int bonus) {
+            if (pending.size() >= 128) return false;
+            long order = sequence++;
+            var entry = new ChunkWorkers.Job(order - bonus, order, task);
+            pending.add(entry);
+            try {
+                owner.execute(this::runNext);
+            } catch (RuntimeException | Error failure) {
+                pending.remove(entry);
+                throw failure;
+            }
+            return true;
+        }
+
+        private void runNext() {
+            ChunkWorkers.Job next;
+            synchronized (this) {
+                next = pending.remove();
+            }
+            next.run();
+        }
     }
 
     Executor ready(Executor mailbox, CompletableFuture<Either<List<ChunkAccess>,

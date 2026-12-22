@@ -4,6 +4,7 @@ import com.mojang.logging.LogUtils;
 import java.util.concurrent.RejectedExecutionException;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.event.TickEvent;
+import net.minecraftforge.event.entity.living.LivingEvent;
 import net.minecraftforge.event.server.ServerStartedEvent;
 import net.minecraftforge.event.server.ServerStoppedEvent;
 import net.minecraftforge.event.server.ServerStoppingEvent;
@@ -15,6 +16,8 @@ public final class ForgeScale {
     private Scheduler scheduler;
     private TickWindow window;
     private ChunkPrefetch prefetch;
+    private AdaptiveWorkers adaptive;
+    private EntityMotion motion;
     private long tickStart;
     private boolean onTime;
 
@@ -24,6 +27,13 @@ public final class ForgeScale {
         MinecraftForge.EVENT_BUS.addListener(this::stopped);
         MinecraftForge.EVENT_BUS.addListener(EventPriority.HIGHEST, this::begin);
         MinecraftForge.EVENT_BUS.addListener(EventPriority.LOWEST, this::end);
+        if (Boolean.getBoolean("forgescale.entityMotion"))
+            MinecraftForge.EVENT_BUS.addListener(EventPriority.LOWEST, this::living);
+    }
+
+    private void living(LivingEvent.LivingTickEvent event) {
+        var active = motion;
+        if (active != null) active.capture(event, scheduler);
     }
 
     private void started(ServerStartedEvent event) {
@@ -33,10 +43,10 @@ public final class ForgeScale {
         LogUtils.getLogger().info("ForgeScale urgent dependencies={} aquifer indices={}",
             ChunkPriority.ENABLED, TerrainMath.AQUIFER_INDICES);
         NoiseGraph.start();
+        LogUtils.getLogger().info("ForgeScale aquifer surface={}", AquiferSurface.ENABLED);
         LogUtils.getLogger().info("ForgeScale terrain math={}", TerrainMath.ENABLED);
         HeightCache.start();
-        ChunkWorkers.start();
-        WorldgenDispatcher.start();
+        adaptive = AdaptiveWorkers.start(ChunkWorkers.start(), WorldgenDispatcher.start());
         StructureHeights.start();
         LogUtils.getLogger().info("ForgeScale chunk trace={}", ChunkPipeline.ENABLED);
         int threads = Math.max(1, Math.min(4, Runtime.getRuntime().availableProcessors() / 4));
@@ -44,6 +54,11 @@ public final class ForgeScale {
             scheduler = new Scheduler(threads, 64);
         }
         LogUtils.getLogger().info("ForgeScale scheduler workers={}", scheduler == null ? 0 : threads);
+        if (Boolean.getBoolean("forgescale.entityMotion")) {
+            if (scheduler != null && ChunkPriority.ENABLED) motion = new EntityMotion();
+            else LogUtils.getLogger().warn("ForgeScale entity motion requires scheduler and urgent dependencies");
+        }
+        LogUtils.getLogger().info("ForgeScale entity motion={}", motion != null);
         if (Boolean.getBoolean("forgescale.prefetch")) {
             if (scheduler == null) {
                 LogUtils.getLogger().warn("ForgeScale prefetch disabled: scheduler required");
@@ -59,6 +74,9 @@ public final class ForgeScale {
     }
 
     private void stopping(ServerStoppingEvent event) {
+        if (motion != null) motion.cancel();
+        motion = null;
+        adaptive = null;
         ChunkPriority.reset();
         HeightCache.stop();
         NoiseGraph.stop();
@@ -73,6 +91,8 @@ public final class ForgeScale {
     }
 
     private void stopped(ServerStoppedEvent event) {
+        motion = null;
+        adaptive = null;
         ChunkPriority.reset();
         HeightCache.stop();
         NoiseGraph.stop();
@@ -93,6 +113,8 @@ public final class ForgeScale {
         onTime = now - tickStart < 100_000_000L;
         tickStart = now;
         if (scheduler != null) scheduler.drain(8);
+        if (motion != null) motion.advance();
+        if (adaptive != null) adaptive.tick();
         var players = event.getServer().m_6846_().m_11314_();
         int gliding = 0;
         for (var player : players) if (player.m_21255_()) gliding++;
@@ -113,6 +135,7 @@ public final class ForgeScale {
 
     private void end(TickEvent.ServerTickEvent event) {
         if (event.phase != TickEvent.Phase.END || window == null) return;
+        if (motion != null) motion.flush(scheduler);
         if (prefetch != null) {
             boolean spare = onTime && System.nanoTime() - tickStart < 40_000_000L && event.haveTime();
             prefetch.endTick(event.getServer(), scheduler, spare);
