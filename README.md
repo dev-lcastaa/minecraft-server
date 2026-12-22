@@ -472,6 +472,14 @@ and advancements are unchanged. `ForgeScale light placement` logs checks and
 deferrals every 1,200 ticks. Set `FORGESCALE_LOADED_PREDICATES=false` and
 recreate the container to disable this guard independently.
 
+**Path search trace.** Compose enables `FORGESCALE_PATH_TRACE`. Verify
+`ForgeScale path trace=true` at startup. Every 1,200 ticks, `ForgeScale
+pathfinding` reports vanilla `PathFinder` calls, average milliseconds per
+tick (of a 50 ms budget), the slowest search, searches that returned no path,
+searches off the server thread and the five costliest mob types. Mods with
+their own path finder are not counted. It changes no paths. Set
+`FORGESCALE_PATH_TRACE=false` and recreate the container to turn it off.
+
 **Chunk execution trace (ForgeScale 1.5.0+).** Compose enables
 `FORGESCALE_CHUNK_TRACE`. Verify `ForgeScale chunk trace=true` on startup.
 Minecraft still schedules the work. Every 1,200 ticks, `ForgeScale pipeline`
@@ -973,6 +981,18 @@ A vanilla-only run of this check (seed 8675309, radius 768) matched every
 structure and biome. Block variation was 0.156-0.158% between serial copies
 and 0.165-0.168% against the pipeline. Repeat it with the full modpack
 before rollout.
+
+The full-modpack check did not pass (Forge 47.4.32, 278 mods, seed 8675309,
+radius 768, 9409 FULL chunks per copy). Two pipeline-off copies differed in
+four structure starts and 0.5775% of blocks. Two copies with the same pipeline
+settings differed in nine structure starts and 0.6432% of blocks. Biomes
+matched in all copies. The differing start data was in Alex's Caves underground
+cabins and Better Mineshafts overgrown mineshafts; disabling parallel structure
+starts did not remove the variation. Since the serial baseline itself varies,
+the pipeline-vs-serial difference is not a clean attribution, but the repeated
+pipeline copies confirm that the full modpack is not deterministic yet. Keep
+the pipeline experimental and do not roll it out until these mod interactions
+are understood.
 
 **Predictive prefetch:** set `FORGESCALE_PREFETCH=true` with the
 scheduler enabled. Verify `ForgeScale predictive chunk tickets enabled` at startup.

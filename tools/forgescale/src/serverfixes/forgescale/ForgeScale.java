@@ -67,6 +67,8 @@ public final class ForgeScale {
         LogUtils.getLogger().info("ForgeScale aquifer search={}", TerrainMath.AQUIFER_SEARCH);
         LogUtils.getLogger().info("ForgeScale fluid noise={} start noise={}", ColumnNoise.FLUID, ColumnNoise.START);
         HeightCache.start();
+        PathTrace.start();
+        LogUtils.getLogger().info("ForgeScale path trace={}", PathTrace.ENABLED);
         adaptive = AdaptiveWorkers.start(ChunkWorkers.start(), WorldgenDispatcher.start());
         LogUtils.getLogger().info("ForgeScale generation lanes={} pressure={} parallelRegions={} regionBackfill={} "
                 + "concurrentPipeline={} parallelStarts={} generationParallelism={}",
@@ -183,6 +185,7 @@ public final class ForgeScale {
             ColumnNoise.report();
             LoadedQueries.report();
             LoadedPredicates.report();
+            PathTrace.report(1200);
             summarize(snapshot);
         }
     }

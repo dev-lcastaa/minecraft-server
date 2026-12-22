@@ -25,7 +25,7 @@ class ForgeScaleTest(unittest.TestCase):
                 for path in ("META-INF/coremods.json", "coremods/save.js", "coremods/chunk_wait.js",
                              "coremods/loaded_queries.js", "coremods/loaded_predicates.js", "coremods/chunk_pipeline.js",
                              "coremods/chunk_workers.js", "coremods/structure_heights.js", "coremods/noise.js",
-                             "coremods/terrain_math.js"):
+                             "coremods/terrain_math.js", "coremods/path_trace.js"):
                     self.assertEqual(jar.read(path), (build.SOURCE / path).read_bytes())
             args = ["benchmark"] if os.environ.get("FORGESCALE_BENCHMARK") else []
             lights, = (ROOT / "mods").glob("dynamiclights-*.jar")
@@ -50,7 +50,13 @@ def _name(value):
     return struct.pack(">H", len(data)) + data
 
 
+class Ints(tuple):
+    pass
+
+
 def _payload(value):
+    if isinstance(value, Ints):
+        return 11, struct.pack(f">i{len(value)}i", len(value), *value)
     if isinstance(value, str):
         return 8, _name(value)
     if isinstance(value, int):
@@ -129,3 +135,33 @@ class CompareWorldsTest(unittest.TestCase):
             _region(second / "r.0.0.mca", [moved])
             report = compare_worlds.compare(compare_worlds.load(first), compare_worlds.load(second))
             self.assertEqual(report["structure_chunks"], [(0, 0)])
+
+    def test_late_bound_fields_are_named_and_optionally_skipped(self):
+        def chunk(piece):
+            result = _chunk(0, True)
+            result["structures"]["starts"] = {"test:structure": {"Children": [piece]}}
+            return result
+
+        cabin = {"id": "alexscaves:underground_cabin", "TPX": 1, "TPY": 20, "PlacedInCave": 0,
+                 "BB": Ints((0, 20, 0, 8, 28, 8))}
+        entrance = {"id": "bettermineshafts:bmsverticalentrance", "tunnelDir": 1, "yAxisLen": 30}
+        with tempfile.TemporaryDirectory() as work:
+            first, second = Path(work, "a"), Path(work, "b")
+            first.mkdir()
+            second.mkdir()
+
+            def run(left, right, ignore):
+                _region(first / "r.0.0.mca", [chunk(left)])
+                _region(second / "r.0.0.mca", [chunk(right)])
+                return compare_worlds.compare(compare_worlds.load(first), compare_worlds.load(second), ignore)
+
+            sunk = dict(cabin, TPY=-5, PlacedInCave=1, BB=Ints((0, -5, 0, 8, 3, 8)))
+            self.assertEqual(set(run(cabin, sunk, False)["structure_diffs"]), {
+                f"test:structure/alexscaves:underground_cabin.{key}" for key in ("TPY", "PlacedInCave", "BB")})
+            self.assertEqual(run(cabin, sunk, True)["structure_chunks"], [])
+            self.assertEqual(run(entrance, dict(entrance, tunnelDir=2, yAxisLen=40), True)["structure_chunks"], [])
+            # A horizontal move or a different piece is a real mismatch.
+            shifted = dict(sunk, BB=Ints((1, -5, 0, 9, 3, 8)))
+            self.assertEqual(list(run(cabin, shifted, True)["structure_diffs"]),
+                             ["test:structure/alexscaves:underground_cabin.BB"])
+            self.assertEqual(run(cabin, entrance, True)["structure_chunks"], [(0, 0)])

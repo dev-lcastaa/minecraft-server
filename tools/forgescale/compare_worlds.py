@@ -1,13 +1,19 @@
 """Compare generated chunks between two copies of the same seed.
 
 Usage: python3 tools/forgescale/compare_worlds.py <regionA> <regionB> [--block-tolerance FRACTION]
+       [--ignore-late-bound]
 
 Only chunks saved at minecraft:full in both folders are compared. Structure starts, structure
 references and biomes must match exactly. Block states are decoded and reported as a fraction of
 differing blocks; FEATURES can vary at chunk borders even in serial vanilla generation, so compare
 against a serial-vs-serial baseline before setting a tolerance.
+
+Each structure mismatch is listed as structure/piece.field. Some mod pieces only choose part of their
+saved data while a chunk is being decorated, so it depends on decoration order even in serial
+generation. --ignore-late-bound skips exactly the fields listed in LATE_BOUND; anything else still fails.
 """
 import argparse
+from collections import Counter
 from pathlib import Path
 import struct
 import sys
@@ -137,19 +143,66 @@ def structures(nbt):
     return value.get("starts", {}), references
 
 
+# piece id -> fields written during decoration (postProcess), read from the mod bytecode.
+# BB is handled separately: only its Y bounds are skipped, and only where listed.
+LATE_BOUND = {
+    # Alex's Caves 2.0.2: picks its cave height when the first overlapping chunk is decorated.
+    "alexscaves:underground_cabin": {"TPY", "PlacedInCave", "BB.y"},
+    # YUNG's Better Mineshafts 4.0.4: aims the surface tunnel from the terrain present at decoration.
+    "bettermineshafts:bmsverticalentrance": {"yAxisLen", "tunnelLen", "floorAltitude", "tunnelDir", "hasTunnel"},
+}
+
+
+def without_late_bound(piece):
+    skip = LATE_BOUND.get(piece.get("id"), ())
+    result = {key: value for key, value in piece.items() if key not in skip}
+    box = result.get("BB")
+    if "BB.y" in skip and isinstance(box, tuple):
+        values = struct.unpack(">6i", box[1])
+        result["BB"] = tuple(values[i] for i in (0, 2, 3, 5))
+    return result
+
+
+def structure_differences(a, b, ignore_late_bound=False):
+    """Describe how two chunks' structure data differ; an empty list means they match."""
+    starts_a, references_a = structures(a)
+    starts_b, references_b = structures(b)
+    found = [f"{name} references" for name in sorted(references_a.keys() | references_b.keys())
+             if references_a.get(name) != references_b.get(name)]
+    for name in sorted(starts_a.keys() | starts_b.keys()):
+        left, right = starts_a.get(name), starts_b.get(name)
+        if left is None or right is None:
+            found.append(f"{name} start only in {'B' if left is None else 'A'}")
+            continue
+        found += [f"{name}.{key}" for key in sorted(left.keys() | right.keys())
+                  if key != "Children" and left.get(key) != right.get(key)]
+        pieces_a, pieces_b = left.get("Children", []), right.get("Children", [])
+        if len(pieces_a) != len(pieces_b):
+            found.append(f"{name} piece count {len(pieces_a)} != {len(pieces_b)}")
+            continue
+        for one, two in zip(pieces_a, pieces_b):
+            if ignore_late_bound:
+                one, two = without_late_bound(one), without_late_bound(two)
+            found += [f"{name}/{one.get('id', '?')}.{key}" for key in sorted(one.keys() | two.keys())
+                      if one.get(key) != two.get(key)]
+    return found
+
+
 def sections(nbt):
     return {section["Y"]: section for section in nbt.get("sections", [])}
 
 
-def compare(first, second):
+def compare(first, second, ignore_late_bound=False):
     shared = sorted(first.keys() & second.keys())
     report = {"chunks": len(shared), "only_a": len(first.keys() - second.keys()),
               "only_b": len(second.keys() - first.keys()), "structure_chunks": [], "biome_chunks": [],
-              "block_chunks": 0, "blocks": 0, "different_blocks": 0}
+              "block_chunks": 0, "blocks": 0, "different_blocks": 0, "structure_diffs": Counter()}
     for pos in shared:
         a, b = first[pos], second[pos]
-        if structures(a) != structures(b):
+        changed = structure_differences(a, b, ignore_late_bound)
+        if changed:
             report["structure_chunks"].append(pos)
+            report["structure_diffs"].update(changed)
         biomes = blocks = 0
         sa, sb = sections(a), sections(b)
         for y in sorted(sa.keys() | sb.keys()):
@@ -171,11 +224,15 @@ def main(argv=None):
     parser.add_argument("second")
     parser.add_argument("--block-tolerance", type=float, default=0.0,
                         help="maximum fraction of differing blocks among shared chunks")
+    parser.add_argument("--ignore-late-bound", action="store_true",
+                        help="skip piece fields that depend on decoration order (see LATE_BOUND)")
     args = parser.parse_args(argv)
-    report = compare(load(args.first), load(args.second))
+    report = compare(load(args.first), load(args.second), args.ignore_late_bound)
     fraction = report["different_blocks"] / report["blocks"] if report["blocks"] else 0.0
     print(f"shared full chunks={report['chunks']} onlyA={report['only_a']} onlyB={report['only_b']}")
     print(f"structure mismatches={len(report['structure_chunks'])} {report['structure_chunks'][:10]}")
+    for difference, count in report["structure_diffs"].most_common(20):
+        print(f"  {count}x {difference}")
     print(f"biome mismatches={len(report['biome_chunks'])} {report['biome_chunks'][:10]}")
     print(f"block chunks differing={report['block_chunks']} blocks differing={report['different_blocks']} "
           f"fraction={fraction:.8f}")

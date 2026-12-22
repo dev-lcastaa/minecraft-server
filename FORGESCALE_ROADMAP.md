@@ -240,8 +240,39 @@ placements at chunk borders: 0.156-0.158% between serial runs (vanilla
 included) and 0.165-0.168% against the pipeline. No new block type differs,
 but the pipeline adds roughly 7% more border variation. Pregeneration took
 5:22 vanilla, 4:12/4:18 pipeline-off and 4:02 pipeline, with zero exceptions.
-The 3-CPU cap limits `avgExecuting` here. The full modpack's structure mods
-still need the same three-copy check.
+The 3-CPU cap limits `avgExecuting` here.
+
+Full-modpack check (Forge 47.4.32, 278 mods, seed 8675309, radius 768, 9409
+FULL chunks per copy): two pipeline-off copies differed in four structure
+starts and 0.5775% of blocks; two copies with identical Test Y settings
+differed in nine structure starts and 0.6432% of blocks. Biomes matched.
+Differences were in `alexscaves:underground_cabin` and
+`bettermineshafts:mineshaft_overgrown` `Children` data. A pipeline run with
+`parallelStarts=false` still differed from the serial baseline in six or seven
+starts. Pipeline pregeneration took 5:04-5:13 versus 8:30-8:59 serial, but the
+serial baseline is itself nondeterministic, so this is not a correctness pass.
+**Blocked:** audit these mod interactions and restore same-seed determinism
+before considering wider rollout. Leave the pipeline experimental.
+
+**Test Y audit (2026-12-22, bytecode reading only, no new world runs):** Both
+structures save data that is chosen during decoration, so it can follow chunk
+order even without ForgeScale.
+`alexscaves:underground_cabin` (Alex's Caves 2.0.2) picks its height from the
+current terrain and that chunk's random stream the first time `postProcess`
+runs, then saves `TPY`, `BB` and `PlacedInCave`. Better Mineshafts 4.0.4
+`VerticalEntrance.determineDirection` reads surface heights during decoration
+and saves `yAxisLen`, `tunnelLen`, `floorAltitude`, `tunnelDir` and
+`hasTunnel`. This would explain the serial-vs-serial differences; it is not
+yet confirmed that these are the only fields that differed. Rerun
+`compare_worlds.py` on the saved Test Y worlds: it now names each differing
+field, and `--ignore-late-bound` skips only the ones above. Mismatches that
+remain are unexplained. The pipeline still differed in more starts (nine vs
+four in one pair each), so repeat the serial and pipeline pairs several times
+before calling that noise. These fields also decide where blocks are placed;
+ignoring them in the comparison does not make the worlds identical.
+Also open: piece objects are shared between chunks, and FEATURES jobs more
+than three chunks apart may run together. A piece wider than that with
+mutable `postProcess` state could be entered concurrently. Not observed.
 
 ## Milestones
 
@@ -262,6 +293,12 @@ still need the same three-copy check.
 - [ ] **7. Prototype asynchronous pathfinding.** Use the scheduler from step 6.
   Compare supported mobs with vanilla, reject stale paths after block changes
   and retain synchronous navigation for unsupported mobs.
+  - [x] 2026-12-22: add `FORGESCALE_PATH_TRACE` around vanilla
+    `PathFinder.findPath`. Local build and tests only; not yet run live.
+  - [ ] Record `msPerTick` with normal play near a mob-heavy base on the test
+    world. The shadow probe only recomputes paths vanilla already found, so
+    using its routes would save nothing. Move the real search off-thread only
+    if this measurement shows a cost worth the compatibility risk.
 - [ ] **8. Optimize chunk loading and storage.** Measure stalls after changes
   and verify save durability.
   - [x] Identify synchronous chunk waits from Cold Sweat and Unusual End.

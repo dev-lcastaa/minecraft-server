@@ -1105,7 +1105,58 @@ public class ForgeScaleTest {
             throw new AssertionError("Loaded hit lost or read beyond hit: " + visited);
     }
 
+    private static void pathTrace() throws Exception {
+        var engine = new NashornScriptEngineFactory().getScriptEngine();
+        try (var script = ForgeScaleTest.class.getResourceAsStream("/coremods/path_trace.js")) {
+            engine.eval(new String(script.readAllBytes(), StandardCharsets.UTF_8));
+        }
+        engine.eval("var trace = initializeCoreMod().forgescale_path_trace");
+        var owner = new ClassNode();
+        new ClassReader((String) engine.eval("trace.target.class")).accept(owner, 0);
+        String name = (String) engine.eval("trace.target.methodName");
+        String desc = (String) engine.eval("trace.target.methodDesc");
+        var method = owner.methods.stream().filter(m -> m.name.equals(name) && m.desc.equals(desc))
+            .findFirst().orElseThrow();
+        long returns = Arrays.stream(method.instructions.toArray())
+            .filter(i -> i.getOpcode() == org.objectweb.asm.Opcodes.ARETURN).count();
+        engine.put("method", method);
+        engine.eval("trace.transformer(method)");
+        new Analyzer<>(new BasicVerifier()).analyze(owner.name, method);
+        var hooks = Arrays.stream(method.instructions.toArray()).filter(MethodInsnNode.class::isInstance)
+            .map(MethodInsnNode.class::cast).filter(c -> c.owner.equals("serverfixes/forgescale/PathTrace")).toList();
+        if (hooks.stream().filter(c -> c.name.equals("begin")).count() != 1
+                || hooks.stream().filter(c -> c.name.equals("end")).count() != returns || returns == 0)
+            throw new AssertionError("Path trace hooks missing");
+        for (var hook : hooks) {
+            if (Arrays.stream(Class.forName("serverfixes.forgescale.PathTrace").getMethods())
+                    .noneMatch(m -> m.getName().equals(hook.name)
+                        && org.objectweb.asm.Type.getMethodDescriptor(m).equals(hook.desc)))
+                throw new AssertionError("Hook signature mismatch: " + hook.name + hook.desc);
+        }
+        // Link the patched class so the JVM's own verifier checks types and stack frames.
+        var writer = new org.objectweb.asm.ClassWriter(org.objectweb.asm.ClassWriter.COMPUTE_FRAMES);
+        owner.accept(writer);
+        byte[] patched = writer.toByteArray();
+        String binary = owner.name.replace('/', '.');
+        var loader = new ClassLoader(ForgeScaleTest.class.getClassLoader()) {
+            @Override protected Class<?> loadClass(String wanted, boolean resolve) throws ClassNotFoundException {
+                if (!wanted.equals(binary)) return super.loadClass(wanted, resolve);
+                var loaded = findLoadedClass(wanted);
+                return loaded != null ? loaded : defineClass(wanted, patched, 0, patched.length);
+            }
+        };
+        Class.forName(binary, true, loader);
+        PathTrace.drain();
+        PathTrace.record(null, 5, true, false);
+        PathTrace.record(null, 9, false, true);
+        var window = PathTrace.drain();
+        if (window.calls() != 2 || window.nanos() != 14 || window.maxNanos() != 9 || window.noPath() != 1
+                || window.offThread() != 1 || window.types().get(null)[0] != 2 || PathTrace.drain().calls() != 0)
+            throw new AssertionError("Path trace counters: " + window);
+    }
+
     public static void main(String[] args) throws Exception {
+        pathTrace();
         var engine = new NashornScriptEngineFactory().getScriptEngine();
         try (var script = ForgeScaleTest.class.getResourceAsStream("/coremods/save.js")) {
             engine.eval(new String(script.readAllBytes(), StandardCharsets.UTF_8));
