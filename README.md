@@ -965,9 +965,14 @@ python3 tools/forgescale/compare_worlds.py serial-1/region serial-2/region
 python3 tools/forgescale/compare_worlds.py serial-1/region pipeline/region --block-tolerance <serial baseline>
 ```
 
-Structure starts, references and biomes must match exactly. Serial vanilla
-can already vary where features overlap at chunk borders, so the block
-tolerance is the fraction measured between the two serial copies.
+Structure starts, references and biomes must match exactly; references are
+compared as position sets because Minecraft saves them in hash order.
+Serial vanilla can already vary where features overlap at chunk borders, so
+the block tolerance is the fraction measured between the two serial copies.
+A vanilla-only run of this check (seed 8675309, radius 768) matched every
+structure and biome. Block variation was 0.156-0.158% between serial copies
+and 0.165-0.168% against the pipeline. Repeat it with the full modpack
+before rollout.
 
 **Predictive prefetch:** set `FORGESCALE_PREFETCH=true` with the
 scheduler enabled. Verify `ForgeScale predictive chunk tickets enabled` at startup.

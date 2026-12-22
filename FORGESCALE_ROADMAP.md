@@ -232,6 +232,17 @@ determinism with Chunky on fresh fixed-seed copies:
 differences no larger than a serial-vs-serial baseline. Then compare
 `avgExecuting`, FULL chunks/sec and collision stalls against Test W.
 
+Vanilla-only same-seed result (Forge 47.4.32 with only ForgeScale and Chunky,
+seed 8675309, Chunky radius 768 = 9409 FULL chunks, 3 CPUs each): vanilla,
+two pipeline-off copies and one pipeline copy had zero structure and biome
+mismatches in every pair. Block differences were ore, tree and moss/clay
+placements at chunk borders: 0.156-0.158% between serial runs (vanilla
+included) and 0.165-0.168% against the pipeline. No new block type differs,
+but the pipeline adds roughly 7% more border variation. Pregeneration took
+5:22 vanilla, 4:12/4:18 pipeline-off and 4:02 pipeline, with zero exceptions.
+The 3-CPU cap limits `avgExecuting` here. The full modpack's structure mods
+still need the same three-copy check.
+
 ## Milestones
 
 - [x] **1. Review historical Spark profiles.** Identify a measurable source of

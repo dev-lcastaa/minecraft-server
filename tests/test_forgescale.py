@@ -112,3 +112,20 @@ class CompareWorldsTest(unittest.TestCase):
             report = compare_worlds.compare(compare_worlds.load(first), compare_worlds.load(second))
             self.assertEqual((report["structure_chunks"], report["different_blocks"]), ([], 1))
             self.assertEqual(compare_worlds.main([str(first), str(second), "--block-tolerance", "0.001"]), 0)
+
+    def test_structure_references_compare_as_sets(self):
+        with tempfile.TemporaryDirectory() as work:
+            first, second = Path(work, "a"), Path(work, "b")
+            first.mkdir()
+            second.mkdir()
+            left, right, moved = _chunk(0, True), _chunk(0, True), _chunk(0, True)
+            left["structures"]["References"] = {"minecraft:mineshaft": (-35, -36)}
+            right["structures"]["References"] = {"minecraft:mineshaft": (-36, -35)}
+            moved["structures"]["References"] = {"minecraft:mineshaft": (-35, -37)}
+            _region(first / "r.0.0.mca", [left])
+            _region(second / "r.0.0.mca", [right])
+            report = compare_worlds.compare(compare_worlds.load(first), compare_worlds.load(second))
+            self.assertEqual(report["structure_chunks"], [])
+            _region(second / "r.0.0.mca", [moved])
+            report = compare_worlds.compare(compare_worlds.load(first), compare_worlds.load(second))
+            self.assertEqual(report["structure_chunks"], [(0, 0)])

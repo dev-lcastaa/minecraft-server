@@ -127,6 +127,16 @@ def differences(a, b, size):
     return sum(names_a[x] != names_b[y] for x, y in zip(first, second))
 
 
+def structures(nbt):
+    # References are saved from a hash set, so the same positions can be written in any order.
+    value = nbt.get("structures", {})
+    references = {}
+    for name, packed in value.get("References", {}).items():
+        raw = packed[1] if isinstance(packed, tuple) else b""
+        references[name] = sorted(struct.unpack(f">{len(raw) // 8}q", raw))
+    return value.get("starts", {}), references
+
+
 def sections(nbt):
     return {section["Y"]: section for section in nbt.get("sections", [])}
 
@@ -138,7 +148,7 @@ def compare(first, second):
               "block_chunks": 0, "blocks": 0, "different_blocks": 0}
     for pos in shared:
         a, b = first[pos], second[pos]
-        if a.get("structures") != b.get("structures"):
+        if structures(a) != structures(b):
             report["structure_chunks"].append(pos)
         biomes = blocks = 0
         sa, sb = sections(a), sections(b)
