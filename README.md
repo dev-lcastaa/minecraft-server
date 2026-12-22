@@ -496,7 +496,7 @@ which work completes and include unsuccessful attempts. Compare exploration
 with travel through existing terrain. Set `FORGESCALE_CHUNK_TRACE=false` and
 recreate the container to remove the task wrappers and future observers.
 
-**Tests F through M: experimental world.** Test M starts from Test K's four
+**Tests F through N: experimental world.** Test N starts from Test K's four
 terrain workers and two each for structure heights and worldgen dispatch,
 then adjusts terrain and dispatch capacity. It requires the existing external volume
 `minecraft-forge-test-f`. The original `minecraft-forge-data` is not mounted.
@@ -508,7 +508,8 @@ volume mapping from `7e253d59`, set `FORGESCALE_PARALLEL_CHUNKS`,
 `FORGESCALE_AQUIFER_INDICES`, `FORGESCALE_COLLISION_READINESS`,
 `FORGESCALE_PREFETCH`, `FORGESCALE_EXPANDED_DISPATCH`, `FORGESCALE_ADAPTIVE_WORKERS`,
 `FORGESCALE_AQUIFER_SURFACE`, `FORGESCALE_ENTITY_MOTION`, `FORGESCALE_START_COLUMNS`,
-`FORGESCALE_COLUMN_NOISE` and `FORGESCALE_SHADOW_PATHS` to `false`, and
+`FORGESCALE_COLUMN_NOISE`, `FORGESCALE_SHADOW_PATHS`, `FORGESCALE_FLIGHT_PRIORITY`
+and `FORGESCALE_REGION_QUERIES` to `false`, and
 redeploy. Confirm the original volume is mounted, the three experimental
 worker counts are zero and the experimental switches are off. Keep the
 shared RNG fix separate from performance experiments. Do not delete either volume.
@@ -688,17 +689,14 @@ Keep the watchdog and worker ceilings unchanged. Compose enables:
   at startup; a missing hook fails startup rather than running unprotected.
   This protects individual draws, not the order in which threads request them.
   Disabling it restores the original shared-source race seen in Test L.
-- `FORGESCALE_START_COLUMNS`: with expanded dispatch, structure workers and
-  height caching enabled, learn the first in-chunk surface or ocean-floor
-  height probe per structure start. If one offset/type wins a majority of
-  64 starts in one level, warm that exact column on the next batch using
-  detached bounds. No waiting, RNG replay or off-thread structure placement.
-  Compare `scheduled`, `matched` and `finishedBeforeStart` with mailbox time.
+- `FORGESCALE_START_COLUMNS`: Test M tried predicting recurring height
+  offsets but never scheduled a column during the flight. Test N replaces
+  this predictor with required batches under the same switch.
 - `FORGESCALE_COLUMN_NOISE`: within a preliminary surface scan, reuse
   horizontal noise only for identical sampler and bit-exact coordinates.
   Requires the Test L aquifer surface map. Compare `reused` and `computed`
   with the time spent on actual surface sampling and verify saved fluids.
-- `FORGESCALE_SHADOW_PATHS`: the scheduler searches immutable 9x9 loaded
+- `FORGESCALE_SHADOW_PATHS`: in Test M the scheduler searched immutable 9x9 loaded
   grids for up to two nearby ground navigation endpoints per tick. Only
   four-direction movement through two air blocks above stone, grass block
   or dirt is modeled. Recheck the mob, path and grid before counting results.
@@ -706,10 +704,38 @@ Keep the watchdog and worker ceilings unchanged. Compose enables:
   Vanilla still controls navigation and unsupported cases. Test near moving
   mobs as well as during flight; inspect `delivered`, `stale` and `unreachable`.
 
-Adaptive growth now needs two consecutive demand samples and a three-sample
-cooldown after resizing. Overload and quota cuts remain immediate. For a
-conservative rollback disable the three performance probes and adaptive
-workers, leaving shared RNG protection enabled. Recreate the container.
+**Test N: collision priorities and detached mob queries (ForgeScale 2.4.0).**
+
+- `FORGESCALE_FLIGHT_PRIORITY` uses the prefetch corridor and urgent
+  dependencies. Up to eight missing targets within 30 predicted ticks can
+  promote eligible generation work even when ticket admission is throttled.
+  Queued structure starts refresh their priority on each mailbox turn.
+  No new tickets, skipped collision checks or changes to publication ownership.
+  Compare `flightPromotions` with actual collision waits, not just throughput.
+- `FORGESCALE_START_COLUMNS` requires parallel structure workers. Ruined
+  portals request four independent noise columns together. Workers sample
+  detached bounds while the caller computes the first column and can claim
+  queued work. Preserve list order and vanilla fallback. Check `columnBatches`
+  and `offloaded` while generating portals. Single-height jigsaw calls remain
+  synchronous; this does not parallelize arbitrary structure placement.
+- `FORGESCALE_ADAPTIVE_WORKERS` now averages queue depths over 20 ticks,
+  smooths CPU load and requires three consecutive pressure samples before
+  growth, with ten samples between growth decisions. Three overload readings
+  or ten idle readings allow shrinking. Quota cuts remain immediate.
+- `FORGESCALE_SHADOW_PATHS` now compares weighted routes on the loaded 9x9
+  grid. Allow flat diagonals without cutting corners, one-block elevation
+  changes, and one- or two-block clearance for mobs up to one block wide.
+  Gravel and elevation penalties are experimental, not vanilla path costs.
+  Exclude a current-position node from remaining vanilla steps.
+- `FORGESCALE_REGION_QUERIES` samples up to 128 ticking mobs every ten
+  ticks. Two scheduler jobs count nearby pairs within 16 blocks across
+  horizontal region boundaries, without crossing dimensions. Monitor
+  `sampled`, `submitted`, `delivered`, `comparisons`, `nearby` and `rejected`.
+  Both mob experiments are observational; neither changes AI or movement.
+
+To disable Test N experiments, set these five switches to `false` and
+recreate the container. Leave shared RNG protection and the watchdog on.
+For an exact Test M comparison use its original build and configuration.
 
 **Predictive prefetch:** set `FORGESCALE_PREFETCH=true` with the
 scheduler enabled. Verify `ForgeScale predictive chunk tickets enabled` at startup.

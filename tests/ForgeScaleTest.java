@@ -80,6 +80,7 @@ public class ForgeScaleTest {
             engine.eval(new String(script.readAllBytes(), StandardCharsets.UTF_8));
         }
         checkHooks(engine, Map.of("structure_corners", List.of("corners"),
+            "portal_columns", List.of("columns"),
             "jigsaw_heights", List.of("prepare", "height", "height")));
         try (var script = ForgeScaleTest.class.getResourceAsStream("/coremods/noise.js")) {
             engine.eval(new String(script.readAllBytes(), StandardCharsets.UTF_8));
@@ -135,6 +136,7 @@ public class ForgeScaleTest {
                 .map(c -> c.name).toList();
             if (!calls.equals(entry.getValue())) throw new AssertionError(name + calls);
             if (entry.getKey().equals("structure_corners") || entry.getKey().equals("jigsaw_heights")
+                    || entry.getKey().equals("portal_columns")
                     || entry.getKey().equals("dependencies") || entry.getKey().equals("base_height")
                     || entry.getKey().equals("noise_chunk") || entry.getKey().equals("router")
                     || entry.getKey().equals("biome_graph") || entry.getKey().equals("aquifer")

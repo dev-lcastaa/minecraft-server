@@ -3,7 +3,7 @@ package serverfixes.forgescale;
 import com.mojang.datafixers.util.Either;
 import com.mojang.logging.LogUtils;
 import java.util.List;
-import java.util.PriorityQueue;
+import java.util.ArrayList;
 import java.util.WeakHashMap;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.Executor;
@@ -65,19 +65,18 @@ public final class WorldgenDispatcher {
         var active = current;
         if (active == null) return mailbox;
         boolean urgent = holder.m_140093_() <= ChunkLevel.m_287141_(ChunkStatus.f_62326_);
-        if (EXPANDED && status == ChunkStatus.f_62315_ && generator instanceof NoiseBasedChunkGenerator noise) {
+        if (EXPANDED && status == ChunkStatus.f_62315_ && generator instanceof NoiseBasedChunkGenerator) {
             StartQueue queue;
             synchronized (active.starts) {
                 queue = active.starts.computeIfAbsent(level, ignored -> new StartQueue());
             }
-            var random = StartColumns.ENABLED ? level.m_7726_().m_214994_() : null;
             return task -> {
                 var result = dependencies.getNow(null);
                 var chunks = result == null ? null : result.left().orElse(null);
                 if (chunks != null && !chunks.isEmpty() && eligible(chunks, status.m_62482_())) {
-                    var start = random == null ? task
-                        : queue.columns.prepare(task, chunks.get(chunks.size() / 2), noise, random);
-                    if (queue.submit(mailbox, start, bonus(mailbox, urgent))) {
+                    var priority = ChunkPriority.FLIGHT && mailbox instanceof ChunkWorkers.Source source
+                        ? source.priority() : null;
+                    if (queue.submit(mailbox, task, priority == null ? bonus(mailbox, urgent) : urgent ? 8 : 0, priority)) {
                         active.ordered.incrementAndGet();
                         return;
                     }
@@ -102,14 +101,18 @@ public final class WorldgenDispatcher {
 
     // One vanilla mailbox turn per admitted start. Never run placement on a second owner.
     static final class StartQueue {
-        private final StartColumns columns = new StartColumns();
-        private final PriorityQueue<ChunkWorkers.Job> pending = new PriorityQueue<>();
+        private record Start(long order, int bonus, ChunkPriority priority, Runnable task) {}
+        private final ArrayList<Start> pending = new ArrayList<>();
         private long sequence;
 
-        synchronized boolean submit(Executor owner, Runnable task, int bonus) {
+        boolean submit(Executor owner, Runnable task, int bonus) {
+            return submit(owner, task, bonus, null);
+        }
+
+        synchronized boolean submit(Executor owner, Runnable task, int bonus, ChunkPriority priority) {
             if (pending.size() >= 128) return false;
             long order = sequence++;
-            var entry = new ChunkWorkers.Job(order - bonus, order, task);
+            var entry = new Start(order, bonus, priority, task);
             pending.add(entry);
             try {
                 owner.execute(this::runNext);
@@ -121,11 +124,24 @@ public final class WorldgenDispatcher {
         }
 
         private void runNext() {
-            ChunkWorkers.Job next;
+            Start next;
             synchronized (this) {
-                next = pending.remove();
+                // Refresh dependencies after turns and synchronous waits. No bonus can overtake 14 older starts.
+                int best = 0;
+                long rank = Long.MAX_VALUE;
+                for (int i = 0; i < pending.size(); i++) {
+                    var entry = pending.get(i);
+                    if (entry.order - 14 >= rank) break;
+                    int boost = entry.priority == null ? entry.bonus : entry.priority.rankBonus(entry.bonus);
+                    if (entry.order - boost < rank) {
+                        best = i;
+                        rank = entry.order - boost;
+                    }
+                }
+                next = pending.remove(best);
+                if (next.priority != null) ChunkPriority.recordPromotion((int) (next.order - rank));
             }
-            next.run();
+            next.task.run();
         }
     }
 

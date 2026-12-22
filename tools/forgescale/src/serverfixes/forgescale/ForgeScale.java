@@ -19,6 +19,7 @@ public final class ForgeScale {
     private AdaptiveWorkers adaptive;
     private EntityMotion motion;
     private PathProbe paths;
+    private RegionQueries regions;
     private long tickStart;
     private boolean onTime;
 
@@ -28,7 +29,8 @@ public final class ForgeScale {
         MinecraftForge.EVENT_BUS.addListener(this::stopped);
         MinecraftForge.EVENT_BUS.addListener(EventPriority.HIGHEST, this::begin);
         MinecraftForge.EVENT_BUS.addListener(EventPriority.LOWEST, this::end);
-        if (Boolean.getBoolean("forgescale.entityMotion") || Boolean.getBoolean("forgescale.shadowPaths"))
+        if (Boolean.getBoolean("forgescale.entityMotion") || Boolean.getBoolean("forgescale.shadowPaths")
+                || Boolean.getBoolean("forgescale.regionQueries"))
             MinecraftForge.EVENT_BUS.addListener(EventPriority.LOWEST, this::living);
     }
 
@@ -37,6 +39,8 @@ public final class ForgeScale {
         if (active != null) active.capture(event, scheduler);
         var probe = paths;
         if (probe != null) probe.capture(event, scheduler);
+        var nearby = regions;
+        if (nearby != null) nearby.capture(event);
     }
 
     private void started(ServerStartedEvent event) {
@@ -61,7 +65,7 @@ public final class ForgeScale {
         adaptive = AdaptiveWorkers.start(ChunkWorkers.start(), WorldgenDispatcher.start());
         StructureHeights.start();
         LogUtils.getLogger().info("ForgeScale shared level random={} column noise={} start columns={}",
-            LevelRandom.ENABLED, ColumnNoise.ENABLED && AquiferSurface.ENABLED, StartColumns.ENABLED);
+            LevelRandom.ENABLED, ColumnNoise.ENABLED && AquiferSurface.ENABLED, StructureHeights.COLUMNS);
         LogUtils.getLogger().info("ForgeScale chunk trace={}", ChunkPipeline.ENABLED);
         int threads = Math.max(1, Math.min(4, Runtime.getRuntime().availableProcessors() / 4));
         if (Boolean.parseBoolean(System.getProperty("forgescale.scheduler", "true"))) {
@@ -78,13 +82,18 @@ public final class ForgeScale {
             else LogUtils.getLogger().warn("ForgeScale shadow paths require scheduler");
         }
         LogUtils.getLogger().info("ForgeScale shadow paths={}", paths != null);
+        if (Boolean.getBoolean("forgescale.regionQueries")) {
+            if (scheduler != null) regions = new RegionQueries();
+            else LogUtils.getLogger().warn("ForgeScale region queries require scheduler");
+        }
+        LogUtils.getLogger().info("ForgeScale region queries={}", regions != null);
         if (Boolean.getBoolean("forgescale.prefetch")) {
             if (scheduler == null) {
                 LogUtils.getLogger().warn("ForgeScale prefetch disabled: scheduler required");
             } else {
                 prefetch = new ChunkPrefetch();
-                LogUtils.getLogger().info("ForgeScale predictive chunk tickets enabled, collision corridor={}",
-                    ChunkPrefetch.CORRIDOR);
+                LogUtils.getLogger().info("ForgeScale predictive chunk tickets enabled, collision corridor={} flight priority={}",
+                    ChunkPrefetch.CORRIDOR, ChunkPrefetch.CORRIDOR && ChunkPriority.FLIGHT);
             }
         }
         LoadedQueries.reset(prefetch);
@@ -93,6 +102,8 @@ public final class ForgeScale {
     }
 
     private void stopping(ServerStoppingEvent event) {
+        if (regions != null) regions.cancel();
+        regions = null;
         if (paths != null) paths.cancel();
         paths = null;
         if (motion != null) motion.cancel();
@@ -112,6 +123,7 @@ public final class ForgeScale {
     }
 
     private void stopped(ServerStoppedEvent event) {
+        regions = null;
         paths = null;
         motion = null;
         adaptive = null;
@@ -137,6 +149,7 @@ public final class ForgeScale {
         if (scheduler != null) scheduler.drain(8);
         if (motion != null) motion.advance();
         if (paths != null) paths.advance();
+        if (regions != null) regions.advance();
         if (adaptive != null) adaptive.tick();
         var players = event.getServer().m_6846_().m_11314_();
         int gliding = 0;
@@ -150,7 +163,6 @@ public final class ForgeScale {
             ChunkWorkers.report();
             WorldgenDispatcher.report();
             StructureHeights.report();
-            StartColumns.report();
             ColumnNoise.report();
             LoadedQueries.report();
             LoadedPredicates.report();
@@ -161,6 +173,7 @@ public final class ForgeScale {
     private void end(TickEvent.ServerTickEvent event) {
         if (event.phase != TickEvent.Phase.END || window == null) return;
         if (motion != null) motion.flush(scheduler);
+        if (regions != null) regions.flush(scheduler);
         if (prefetch != null) {
             boolean spare = onTime && System.nanoTime() - tickStart < 40_000_000L && event.haveTime();
             prefetch.endTick(event.getServer(), scheduler, spare);

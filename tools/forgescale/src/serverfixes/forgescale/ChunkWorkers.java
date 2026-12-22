@@ -23,7 +23,6 @@ public final class ChunkWorkers implements AutoCloseable {
     private final Semaphore slots;
     private final AtomicLong sequence = new AtomicLong();
     private final AtomicInteger fallback = new AtomicInteger();
-    private final AtomicInteger backlog = new AtomicInteger();
 
     // Only tag executors originating in the server's dependency-gated ChunkMap path.
     record Source(ChunkWorkers owner, Executor original, boolean urgent, ChunkPriority priority) implements Executor {
@@ -120,7 +119,6 @@ public final class ChunkWorkers implements AutoCloseable {
         if (!slots.tryAcquire()) return false;
         Executor traced = ChunkPipeline.dispatch(job -> {
             long order = sequence.getAndIncrement();
-            if (AdaptiveWorkers.ENABLED) backlog.accumulateAndGet(pool.getQueue().size(), Math::max);
             pool.execute(new Job(order - bonus, order, () -> {
                 try {
                     job.run();
@@ -144,7 +142,7 @@ public final class ChunkWorkers implements AutoCloseable {
     }
 
     int pressure() {
-        return Math.max(backlog.getAndSet(0), pool.getQueue().size());
+        return pool.getQueue().size();
     }
 
     void resize(int size) {

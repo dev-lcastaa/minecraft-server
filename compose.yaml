@@ -37,6 +37,8 @@ services:
         -Dforgescale.startColumns=${FORGESCALE_START_COLUMNS:-true}
         -Dforgescale.columnNoise=${FORGESCALE_COLUMN_NOISE:-true}
         -Dforgescale.shadowPaths=${FORGESCALE_SHADOW_PATHS:-true}
+        -Dforgescale.flightPriority=${FORGESCALE_FLIGHT_PRIORITY:-true}
+        -Dforgescale.regionQueries=${FORGESCALE_REGION_QUERIES:-true}
         -Dforgescale.loadedQueries=${FORGESCALE_LOADED_QUERIES:-true}
         -Dforgescale.loadedPredicates=${FORGESCALE_LOADED_PREDICATES:-true}
         -Dforgescale.parallelSave=${FORGESCALE_PARALLEL_SAVE:-false}

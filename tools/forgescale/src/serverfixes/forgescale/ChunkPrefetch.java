@@ -24,6 +24,8 @@ final class ChunkPrefetch {
     private final Map<UUID, Position> previous = new HashMap<>();
     private final Tickets tickets = new Tickets();
     private List<Target> ready = List.of();
+    private List<Target> corridor = List.of();
+    private long expires;
     private Scheduler.Ticket planning;
     private long tick;
     private int requested, throttled;
@@ -79,6 +81,15 @@ final class ChunkPrefetch {
     void endTick(MinecraftServer server, Scheduler scheduler, boolean spareTime) {
         tick++;
         tickets.expire(tick);
+        if (ChunkPriority.FLIGHT && CORRIDOR) {
+            if (tick >= expires) corridor = List.of();
+            var urgent = new HashSet<Key>();
+            for (Target target : corridor) {
+                if (urgent.size() == 8 || target.arrival() > 30) break;
+                if (missing(server, target) != null) urgent.add(target.key());
+            }
+            ChunkPriority.flight(urgent);
+        }
         if (!ready.isEmpty()) {
             if (spareTime) requested += tickets.admit(ready, tick, target -> request(server, target));
             else throttled++;
@@ -115,7 +126,7 @@ final class ChunkPrefetch {
             tickets.loaded = tickets.readyTicks = tickets.expired = tickets.hits = tickets.misses = 0;
         }
         if (motions.isEmpty()) return;
-        if (!spareTime) {
+        if (!spareTime && !(ChunkPriority.FLIGHT && CORRIDOR)) {
             throttled++;
             return;
         }
@@ -124,7 +135,13 @@ final class ChunkPrefetch {
             ? Scheduler.Priority.URGENT : Scheduler.Priority.NORMAL;
         try {
             planning = scheduler.submit(priority, new ChunkPlanner(motions, players.m_11312_(), CORRIDOR),
-                () -> tick - sampled < ChunkPlanner.INTERVAL, plan -> ready = plan);
+                () -> tick - sampled < ChunkPlanner.INTERVAL, plan -> {
+                    ready = plan;
+                    if (ChunkPriority.FLIGHT && CORRIDOR) {
+                        corridor = plan;
+                        expires = sampled + ChunkPlanner.INTERVAL + 1;
+                    }
+                });
         } catch (RejectedExecutionException full) {
             throttled++;
         }
@@ -135,7 +152,7 @@ final class ChunkPrefetch {
             player.m_20185_(), player.m_20189_(), player.m_21255_());
     }
 
-    private static Request request(MinecraftServer server, Target target) {
+    private static ServerLevel missing(MinecraftServer server, Target target) {
         Key key = target.key();
         ServerPlayer player = server.m_6846_().m_11259_(target.origin().player());
         if (player == null || !target.valid(position(player))) return null;
@@ -144,6 +161,15 @@ final class ChunkPrefetch {
         if (!level.m_6857_().m_61927_(pos)) return null;
         var chunks = level.m_7726_();
         if (chunks.m_7131_(key.x(), key.z()) != null) return null;
+        return level;
+    }
+
+    private static Request request(MinecraftServer server, Target target) {
+        var level = missing(server, target);
+        if (level == null) return null;
+        var key = target.key();
+        var pos = new ChunkPos(key.x(), key.z());
+        var chunks = level.m_7726_();
         // getChunkFuture can managedBlock on this thread. Let Minecraft service a FULL ticket instead.
         chunks.m_8387_(TYPE, pos, 0, pos.m_45588_());
         return new Request(() -> chunks.m_7131_(key.x(), key.z()) != null,

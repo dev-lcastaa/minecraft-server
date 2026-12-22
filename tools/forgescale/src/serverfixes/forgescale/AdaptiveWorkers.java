@@ -8,7 +8,9 @@ final class AdaptiveWorkers {
     static final boolean ENABLED = Boolean.getBoolean("forgescale.adaptiveWorkers");
     private final ChunkWorkers terrain, worldgen;
     private final OperatingSystemMXBean cpu;
-    private int ticks, idle, pressure, cooldown;
+    private int ticks, idle, pressure, cooldown, overloaded;
+    private int terrainDepth, worldgenDepth;
+    private double average = -1;
     private boolean unavailable;
 
     AdaptiveWorkers(ChunkWorkers terrain, ChunkWorkers worldgen, OperatingSystemMXBean cpu) {
@@ -27,13 +29,17 @@ final class AdaptiveWorkers {
         int processors = cpu.getAvailableProcessors();
         LogUtils.getLogger().info("ForgeScale adaptive workers enabled, processors={}", processors);
         var policy = new AdaptiveWorkers(terrain, worldgen, cpu);
-        policy.adjust(processors, 0, 0, 0);
+        policy.adjust(processors, cpu.getCpuLoad(), 0, 0);
         return policy;
     }
 
     void tick() {
-        if (++ticks % 20 != 0) return;
-        adjust(cpu.getAvailableProcessors(), cpu.getCpuLoad(), terrain.pressure(), worldgen.pressure());
+        terrainDepth += terrain.pressure();
+        worldgenDepth += worldgen.pressure();
+        if (++ticks < 20) return;
+        // Round up so even short bursts prevent the idle timer from expiring.
+        adjust(cpu.getAvailableProcessors(), cpu.getCpuLoad(), (terrainDepth + 19) / 20, (worldgenDepth + 19) / 20);
+        ticks = terrainDepth = worldgenDepth = 0;
     }
 
     void adjust(int processors, double load, int tq, int wq) {
@@ -44,19 +50,22 @@ final class AdaptiveWorkers {
             if (!unavailable) LogUtils.getLogger().warn("ForgeScale CPU load unavailable; suspending scale-up");
             unavailable = true;
         } else unavailable = false;
-        idle = tq == 0 && wq == 0 ? Math.min(5, idle + 1) : 0;
+        average = unavailable ? -1 : average < 0 ? load : (average * 3 + load) / 4;
+        overloaded = load >= .90 ? Math.min(3, overloaded + 1) : 0;
+        idle = tq == 0 && wq == 0 ? Math.min(10, idle + 1) : 0;
         if (cooldown > 0) cooldown--;
-        int demand = unavailable || load >= 0.72 || Math.max(tq, wq) < 2 ? 0 : tq >= wq ? 1 : -1;
+        int demand = unavailable || load >= .90 || average >= .72 || (tq < t && wq < w) ? 0
+            : tq * w >= wq * t ? 1 : -1;
         pressure = demand == 0 || Integer.signum(pressure) != demand ? demand
-            : demand * Math.min(2, Math.abs(pressure) + 1);
+            : demand * Math.min(3, Math.abs(pressure) + 1);
         if (t + w > budget) {
             w = Math.min(w, budget - floor);
             t = Math.min(t, budget - w);
-        } else if (load >= 0.90 || idle >= 5 || unavailable) {
+        } else if (overloaded >= 3 || idle >= 10 || unavailable) {
             if (w > floor && (t <= floor || wq <= tq)) w--;
             else if (t > floor) t--;
-        } else if (cooldown == 0 && Math.abs(pressure) == 2) {
-            boolean favorTerrain = tq >= wq;
+        } else if (cooldown == 0 && Math.abs(pressure) == 3) {
+            boolean favorTerrain = pressure > 0;
             if (favorTerrain && t < 6 && (t + w < budget || (w > floor && wq == 0))) {
                 if (t + w >= budget) w--;
                 t++;
@@ -66,13 +75,12 @@ final class AdaptiveWorkers {
             }
         }
         if (t == terrain.threads() && w == worldgen.threads()) return;
-        // Never delay quota or overload reductions, but avoid reversing them on one quiet sample.
-        cooldown = 3;
+        cooldown = 10;
         pressure = 0;
         if (w < worldgen.threads()) worldgen.resize(w);
         if (t != terrain.threads()) terrain.resize(t);
         if (w != worldgen.threads()) worldgen.resize(w);
-        LogUtils.getLogger().info("ForgeScale scale terrain={} worldgen={} cpu={} budget={} terrainQueue={} worldgenQueue={}",
-            t, w, load, budget, tq, wq);
+        LogUtils.getLogger().info("ForgeScale scale terrain={} worldgen={} cpu={} budget={} terrainQueue={} worldgenQueue={} smoothedCpu={}",
+            t, w, load, budget, tq, wq, average);
     }
 }

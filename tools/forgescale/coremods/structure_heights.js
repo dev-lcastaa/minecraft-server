@@ -16,6 +16,45 @@ function initializeCoreMod() {
   var inputs = 'Lnet/minecraft/world/level/LevelHeightAccessor;Lnet/minecraft/world/level/levelgen/RandomState;';
   var sample = 'IILnet/minecraft/world/level/levelgen/Heightmap$Types;' + inputs;
   return {
+    forgescale_portal_columns: {
+      target: {type: 'METHOD', class: 'net.minecraft.world.level.levelgen.structure.structures.RuinedPortalStructure',
+        methodName: 'm_229266_', methodDesc: '(Lnet/minecraft/util/RandomSource;L' + generator + ';L' +
+          structure + 'structures/RuinedPortalPiece$VerticalPlacement;ZIIL' + structure + 'BoundingBox;' + inputs + ')I'},
+      transformer: function(method) {
+        var nodes = method.instructions.toArray();
+        var start = null, finish = null;
+        for (var i = 0; i < nodes.length; i++) {
+          var node = nodes[i];
+          if (node.getOpcode() !== O.INVOKEINTERFACE || node.owner !== 'java/util/List' || node.name !== 'stream') continue;
+          var lambda = nodes[i + 4];
+          if (lambda.getOpcode() !== O.INVOKEDYNAMIC || lambda.bsmArgs[1].getName() !== 'm_229276_' ||
+              nodes[i + 5].name !== 'map' || nodes[i + 7].name !== 'collect' ||
+              nodes[i + 8].getOpcode() !== O.CHECKCAST || nodes[i + 8].desc !== 'java/util/List' || start)
+            throw new Error('ForgeScale: unexpected portal column stream');
+          start = node;
+          finish = nodes[i + 8];
+        }
+        if (!start) throw new Error('ForgeScale: missing portal column stream');
+        var code = new List(), vanilla = new Label(), done = new Label();
+        code.add(new Insn(O.DUP));
+        code.add(new Var(O.ALOAD, 1));
+        code.add(new Var(O.ALOAD, 7));
+        code.add(new Var(O.ALOAD, 8));
+        code.add(new Call(O.INVOKESTATIC, helper, 'columns',
+          '(Ljava/util/List;L' + generator + ';' + inputs + ')Ljava/util/List;', false));
+        code.add(new Insn(O.DUP));
+        code.add(new Jump(O.IFNULL, vanilla));
+        code.add(new Insn(O.SWAP));
+        code.add(new Insn(O.POP));
+        code.add(new Jump(O.GOTO, done));
+        code.add(vanilla);
+        code.add(new Insn(O.POP));
+        method.instructions.insertBefore(start, code);
+        method.instructions.insert(finish, done);
+        method.maxStack = Math.max(5, method.maxStack);
+        return method;
+      }
+    },
     forgescale_structure_corners: {
       target: {type: 'METHOD', class: 'net.minecraft.world.level.levelgen.structure.Structure',
         methodName: 'm_226613_', methodDesc: corners},

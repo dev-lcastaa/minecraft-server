@@ -24,6 +24,7 @@ public class ForgeScaleSchedulerTest {
         scaling();
         entityMotion();
         shadowPaths();
+        regionQueries();
         terrainWorkers();
         structureHeights();
         loopTiming();
@@ -33,6 +34,22 @@ public class ForgeScaleSchedulerTest {
     }
 
     private static void structureHeights() throws Exception {
+        var points = List.of(new net.minecraft.core.BlockPos(-2, 0, 1), new net.minecraft.core.BlockPos(5, 0, 2),
+            new net.minecraft.core.BlockPos(5, 0, 1), new net.minecraft.core.BlockPos(-2, 0, 2));
+        try (var pool = new ChunkWorkers(2, 4, "structure")) {
+            var heights = new StructureHeights(pool);
+            var together = new CountDownLatch(3);
+            var columns = heights.sampleColumns(points, (x, z) -> {
+                together.countDown();
+                try {
+                    if (!together.await(5, TimeUnit.SECONDS)) throw new AssertionError("Serialized columns");
+                } catch (InterruptedException e) {
+                    throw new AssertionError(e);
+                }
+                return x + ":" + z;
+            });
+            if (!columns.equals(List.of("-2:1", "5:2", "5:1", "-2:2"))) throw new AssertionError(columns);
+        }
         try (var pool = new ChunkWorkers(2, 4, "structure")) {
             var heights = new StructureHeights(pool);
             var concurrent = new CountDownLatch(3);
@@ -61,6 +78,8 @@ public class ForgeScaleSchedulerTest {
         try (var pool = new ChunkWorkers(1, 1, "structure")) {
             pool.submit(gate::join, 0);
             var heights = new StructureHeights(pool);
+            if (!heights.sampleColumns(points, Integer::sum).equals(List.of(-1, 7, 6, 0)))
+                throw new AssertionError("Saturated column fallback");
             var result = heights.sampleCorners((x, z) -> x + z, 1, 2, 3, 4);
             if (!java.util.Arrays.equals(result, new int[] {3, 7, 5, 9}))
                 throw new AssertionError("Saturated height fallback changed output");
@@ -95,27 +114,47 @@ public class ForgeScaleSchedulerTest {
     }
 
     private static void shadowPaths() {
-        var detour = new PathProbe.Grid(-1L ^ (1L << 41), -1L, 42);
+        var flat = new PathProbe.Cell(0, 0, true);
+        var cells = new ArrayList<>(java.util.Collections.nCopies(81, flat));
+        if (new PathProbe.Grid(cells, 80, 2).compute().length != 4) throw new AssertionError("No diagonals");
+        cells.set(41, PathProbe.Cell.BLOCKED);
+        var detour = new PathProbe.Grid(cells, 42, 2);
+        cells.set(41, flat);
         int[] path = detour.compute();
         if (path.length != 4 || path[3] != 42) throw new AssertionError("Did not detour");
         int prior = 40;
         for (int cell : path) {
-            if (!detour.open(cell) || Math.abs(prior % 9 - cell % 9) + Math.abs(prior / 9 - cell / 9) != 1)
+            if (cell == 41 || Math.abs(prior % 9 - cell % 9) + Math.abs(prior / 9 - cell / 9) != 1)
                 throw new AssertionError("Invalid step");
             prior = cell;
         }
-        if (new PathProbe.Grid(31L << 40 | 1L << 45, 0, 45).compute().length != 0
-                || new PathProbe.Grid(-1L, -1L, 80).compute().length != 8)
-            throw new AssertionError("Row wrap or high mask failure");
+        cells.set(41, new PathProbe.Cell(0, 20, true));
+        if (new PathProbe.Grid(cells, 42, 2).compute().length != 2
+                || new PathProbe.Grid(cells, 42, 2).compute()[0] == 41) throw new AssertionError("Ignored terrain cost");
+        java.util.Collections.fill(cells, PathProbe.Cell.BLOCKED);
+        for (int i = 40; i <= 45; i++) cells.set(i, flat);
+        if (new PathProbe.Grid(cells, 45, 2).compute().length != 0) throw new AssertionError("Row wrap");
+        cells.set(41, new PathProbe.Cell(1, 0, true));
+        if (new PathProbe.Grid(cells, 42, 2).compute().length != 2) throw new AssertionError("Step rejected");
+        cells.set(40, new PathProbe.Cell(0, 0, false));
+        if (new PathProbe.Grid(cells, 42, 2).compute().length != 0) throw new AssertionError("Low ceiling");
+    }
+
+    private static void regionQueries() {
+        var points = new ArrayList<>(List.of(new RegionQueries.Point("a", -16, 0, 0),
+            new RegionQueries.Point("a", 0, 0, 0), new RegionQueries.Point("a", 0, 17, 0),
+            new RegionQueries.Point("b", 0, 0, 0), new RegionQueries.Point("a", -1, 0, 1),
+            new RegionQueries.Point("a", 320, 0, 0)));
+        var even = new RegionQueries.Search(points, 0);
+        var odd = new RegionQueries.Search(points, 1);
+        points.clear();
+        var a = even.compute();
+        var b = odd.compute();
+        if (a.nearby() != 1 || b.nearby() != 2 || a.comparisons() + b.comparisons() != 6)
+            throw new AssertionError("Missing or duplicate cross-region pairs");
     }
 
     private static void orderedStarts() {
-        var columns = new StartColumns();
-        var offset = new StartColumns.Offset(8, 8, net.minecraft.world.level.levelgen.Heightmap.Types.WORLD_SURFACE_WG);
-        for (int i = 0; i < 64; i++) columns.learn(i < 33 ? offset : null);
-        if (!offset.equals(columns.prediction())) throw new AssertionError("Missing repeated height");
-        for (int i = 0; i < 64; i++) columns.learn(i < 32 ? offset : null);
-        if (columns.prediction() != null) throw new AssertionError("Stale height prediction");
         var queue = new WorldgenDispatcher.StartQueue();
         var turns = new ArrayList<Runnable>();
         var results = new ArrayList<Integer>();
@@ -134,12 +173,28 @@ public class ForgeScaleSchedulerTest {
         turns.forEach(Runnable::run);
         if (!results.subList(0, 3).equals(List.of(2, 0, 1)) || results.stream().distinct().count() != 128)
             throw new AssertionError("Start ordering " + results);
+        var target = new Key("overworld", -4, 0);
+        var dependency = new ChunkPriority(new Key("overworld", -6, 2), 2);
+        turns.clear();
+        results.clear();
+        queue.submit(turns::add, () -> results.add(1), 8);
+        queue.submit(turns::add, () -> results.add(2), 0, dependency);
+        ChunkPriority.flight(java.util.Set.of(target));
+        turns.forEach(Runnable::run);
+        ChunkPriority.flight(java.util.Set.of());
+        if (!results.equals(List.of(2, 1)) || dependency.bonus(0) != 0)
+            throw new AssertionError("Missed late flight priority or expired target");
     }
 
     private static void scaling() throws Exception {
         try (var terrain = new ChunkWorkers(4, 8); var dispatch = new ChunkWorkers(2, 8, "worldgen")) {
             var policy = new AdaptiveWorkers(terrain, dispatch,
                 (com.sun.management.OperatingSystemMXBean) java.lang.management.ManagementFactory.getOperatingSystemMXBean());
+            for (int i = 0; i < 20; i++) {
+                policy.adjust(8, i % 2 == 0 ? .55 : .97, 8, 0);
+                if (terrain.threads() != 4) throw new AssertionError("Oscillating CPU triggered resize");
+            }
+            policy.adjust(8, .33, 8, 0);
             policy.adjust(8, .33, 8, 0);
             if (terrain.threads() != 4) throw new AssertionError("One sample triggered growth");
             policy.adjust(8, .33, 8, 0);
@@ -151,13 +206,15 @@ public class ForgeScaleSchedulerTest {
                 policy.adjust(8, .35, 8, 4);
                 if (terrain.threads() != 5) throw new AssertionError("CPU reserve exceeded");
                 policy.adjust(8, .97, 8, 0);
+                if (terrain.threads() != 5) throw new AssertionError("Transient overload");
+                policy.adjust(8, .97, 8, 0);
+                policy.adjust(8, .97, 8, 0);
                 if (terrain.threads() != 4) throw new AssertionError("Failed to shed load");
-                policy.adjust(8, .25, 0, 6);
-                policy.adjust(8, .25, 0, 6);
+                for (int i = 0; i < 9; i++) policy.adjust(8, .25, 0, 6);
                 if (dispatch.threads() != 2) throw new AssertionError("Overload rebound");
                 policy.adjust(8, .25, 0, 6);
                 if (dispatch.threads() != 3) throw new AssertionError("Dispatcher did not grow");
-                for (int i = 0; i < 8; i++) policy.adjust(8, .2, 0, 0);
+                for (int i = 0; i < 12; i++) policy.adjust(8, .2, 0, 0);
                 if (terrain.threads() != 2 || dispatch.threads() != 2) throw new AssertionError("Idle shrink");
                 policy.adjust(8, -1, 10, 0);
                 if (terrain.threads() != 2) throw new AssertionError("Scaled up without CPU metrics");

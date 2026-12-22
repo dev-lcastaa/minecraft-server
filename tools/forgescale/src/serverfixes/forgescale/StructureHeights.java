@@ -1,6 +1,7 @@
 package serverfixes.forgescale;
 
 import com.mojang.logging.LogUtils;
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.concurrent.CompletionException;
@@ -8,7 +9,10 @@ import java.util.concurrent.ExecutionException;
 import java.util.concurrent.FutureTask;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.function.IntBinaryOperator;
+import java.util.function.BiFunction;
+import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.LevelHeightAccessor;
+import net.minecraft.world.level.NoiseColumn;
 import net.minecraft.world.level.chunk.ChunkGenerator;
 import net.minecraft.world.level.chunk.ProtoChunk;
 import net.minecraft.world.level.levelgen.Heightmap;
@@ -18,6 +22,8 @@ import net.minecraft.world.level.levelgen.structure.Structure;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate;
 
 public final class StructureHeights {
+    static final boolean COLUMNS = Boolean.getBoolean("forgescale.startColumns");
+    private final AtomicInteger columnBatches = new AtomicInteger();
     private static volatile StructureHeights current;
     private final ChunkWorkers workers;
     private final AtomicInteger corners = new AtomicInteger();
@@ -49,10 +55,10 @@ public final class StructureHeights {
         var active = current;
         if (active != null) LogUtils.getLogger().info(
             "ForgeScale structure heights: cornerBatches={} prepared={} used={} ready={} fallback={} "
-                + "offloaded={} claimed={} failed={}",
+                + "offloaded={} claimed={} failed={} columnBatches={}",
             active.corners.getAndSet(0), active.prepared.getAndSet(0), active.used.getAndSet(0),
             active.ready.getAndSet(0), active.fallback.getAndSet(0), active.offloaded.getAndSet(0),
-            active.claimed.getAndSet(0), active.failed.getAndSet(0));
+            active.claimed.getAndSet(0), active.failed.getAndSet(0), active.columnBatches.getAndSet(0));
     }
 
     private static IntBinaryOperator sampler(ChunkGenerator generator, LevelHeightAccessor height, RandomState random) {
@@ -63,19 +69,38 @@ public final class StructureHeights {
         return (x, z) -> noise.m_214096_(x, z, Heightmap.Types.WORLD_SURFACE_WG, bounds, random);
     }
 
-    static FutureTask<Integer> warm(NoiseBasedChunkGenerator generator, RandomState random,
-            LevelHeightAccessor bounds, Heightmap.Types type, int x, int z) {
+    public static List<NoiseColumn> columns(List<BlockPos> positions, ChunkGenerator generator,
+            LevelHeightAccessor height, RandomState random) {
         var active = current;
-        if (active == null || !HeightCache.active()) return null;
-        return active.submit((cx, cz) -> generator.m_214096_(cx, cz, type, bounds, random), x, z);
+        if (!COLUMNS || active == null || positions.size() != 4 || !(generator instanceof NoiseBasedChunkGenerator noise)
+                || !(height instanceof ProtoChunk chunk) || chunk.getClass() != ProtoChunk.class
+                || chunk.m_187675_() || chunk.m_183376_() != null) return null;
+        var bounds = LevelHeightAccessor.m_186487_(height.m_141937_(), height.m_141928_());
+        return active.sampleColumns(positions, (x, z) -> noise.m_214184_(x, z, bounds, random));
     }
 
-    private FutureTask<Integer> submit(IntBinaryOperator sample, int x, int z) {
+    <T> List<T> sampleColumns(List<BlockPos> positions, BiFunction<Integer, Integer, T> sample) {
+        columnBatches.incrementAndGet();
+        var tasks = new ArrayList<FutureTask<T>>(positions.size());
+        tasks.add(null);
+        for (int i = 1; i < positions.size(); i++) {
+            var pos = positions.get(i);
+            tasks.add(submit(sample, pos.m_123341_(), pos.m_123343_()));
+        }
+        var result = new ArrayList<T>(positions.size());
+        for (int i = 0; i < positions.size(); i++) {
+            var pos = positions.get(i);
+            result.add(resolve(tasks.get(i), sample, pos.m_123341_(), pos.m_123343_()));
+        }
+        return result;
+    }
+
+    private <T> FutureTask<T> submit(BiFunction<Integer, Integer, T> sample, int x, int z) {
         Thread owner = Thread.currentThread();
-        var task = new FutureTask<Integer>(() -> {
+        var task = new FutureTask<T>(() -> {
             if (Thread.currentThread() == owner) claimed.incrementAndGet();
             else offloaded.incrementAndGet();
-            return sample.applyAsInt(x, z);
+            return sample.apply(x, z);
         }) {
             @Override protected void setException(Throwable error) {
                 super.setException(error);
@@ -88,8 +113,8 @@ public final class StructureHeights {
         return null;
     }
 
-    private static int resolve(FutureTask<Integer> task, IntBinaryOperator sample, int x, int z) {
-        if (task == null) return sample.applyAsInt(x, z);
+    private static <T> T resolve(FutureTask<T> task, BiFunction<Integer, Integer, T> sample, int x, int z) {
+        if (task == null) return sample.apply(x, z);
         // Claim queued work on demand rather than waiting behind other structure batches.
         task.run();
         try {
@@ -111,22 +136,23 @@ public final class StructureHeights {
 
     int[] sampleCorners(IntBinaryOperator sample, int x, int dx, int z, int dz) {
         corners.incrementAndGet();
-        var second = submit(sample, x, z + dz);
-        var third = submit(sample, x + dx, z);
-        var fourth = submit(sample, x + dx, z + dz);
+        BiFunction<Integer, Integer, Integer> height = sample::applyAsInt;
+        var second = submit(height, x, z + dz);
+        var third = submit(height, x + dx, z);
+        var fourth = submit(height, x + dx, z + dz);
         // First occupied height is one below first free height. Preserve vanilla corner order.
-        return new int[] {sample.applyAsInt(x, z) - 1, resolve(second, sample, x, z + dz) - 1,
-            resolve(third, sample, x + dx, z) - 1, resolve(fourth, sample, x + dx, z + dz) - 1};
+        return new int[] {sample.applyAsInt(x, z) - 1, resolve(second, height, x, z + dz) - 1,
+            resolve(third, height, x + dx, z) - 1, resolve(fourth, height, x + dx, z + dz) - 1};
     }
 
     private record Column(int x, int z) {}
 
     public final class Batch {
         private final HashMap<Column, FutureTask<Integer>> columns = new HashMap<>();
-        private final IntBinaryOperator sample;
+        private final BiFunction<Integer, Integer, Integer> sample;
 
         Batch(IntBinaryOperator sample) {
-            this.sample = sample;
+            this.sample = sample::applyAsInt;
         }
 
         boolean add(int x, int z) {

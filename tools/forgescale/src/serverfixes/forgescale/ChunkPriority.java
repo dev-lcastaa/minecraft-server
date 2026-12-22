@@ -11,6 +11,9 @@ import serverfixes.forgescale.ChunkPlanner.Key;
 
 public final class ChunkPriority {
     static final boolean ENABLED = Boolean.getBoolean("forgescale.urgentDependencies");
+    static final boolean FLIGHT = ENABLED && Boolean.getBoolean("forgescale.flightPriority");
+    private static volatile Set<Key> flight = Set.of();
+    private static final LongAdder flightPromotions = new LongAdder();
     private static final LongAdder promoted = new LongAdder();
     private static volatile Set<Key> predicted = Set.of();
     private static volatile Set<Key> entities = Set.of();
@@ -21,6 +24,10 @@ public final class ChunkPriority {
 
     static void predict(Set<Key> keys) {
         if (ENABLED) predicted = Set.copyOf(keys);
+    }
+
+    static void flight(Set<Key> keys) {
+        flight = Set.copyOf(keys);
     }
 
     static void entities(Set<Key> keys) {
@@ -45,14 +52,16 @@ public final class ChunkPriority {
     static void reset() {
         waiting = null;
         predicted = Set.of();
+        flight = Set.of();
+        flightPromotions.reset();
         entities = Set.of();
         entityPromotions.reset();
         promoted.reset();
     }
 
     static void report() {
-        if (ENABLED) LogUtils.getLogger().info("ForgeScale dependency promotions={} entityPromotions={}",
-            promoted.sumThenReset(), entityPromotions.sumThenReset());
+        if (ENABLED) LogUtils.getLogger().info("ForgeScale dependency promotions={} entityPromotions={} flightPromotions={}",
+            promoted.sumThenReset(), entityPromotions.sumThenReset(), flightPromotions.sumThenReset());
     }
 
     static ChunkPriority forStage(ServerLevel level, int x, int z, ChunkStatus status) {
@@ -73,23 +82,26 @@ public final class ChunkPriority {
             && Math.abs(center.z() - key.z()) <= radius;
     }
 
-    int bonus(int normal) {
+    int rankBonus(int normal) {
         for (var w = waiting; w != null; w = w.previous) {
-            if (!w.future.isDone() && covers(w.key)) {
-                promoted.increment();
-                return 14;
-            }
+            if (!w.future.isDone() && covers(w.key)) return 14;
         }
+        for (var key : flight) if (covers(key)) return 13;
         for (var key : predicted) {
-            if (covers(key)) {
-                promoted.increment();
-                return 11;
-            }
+            if (covers(key)) return 11;
         }
-        if (normal < 6 && entities.contains(center)) {
-            entityPromotions.increment();
-            return 6;
-        }
-        return normal;
+        return normal < 6 && entities.contains(center) ? 6 : normal;
+    }
+
+    int bonus(int normal) {
+        int result = rankBonus(normal);
+        recordPromotion(result);
+        return result;
+    }
+
+    static void recordPromotion(int result) {
+        if (result >= 11) promoted.increment();
+        if (result == 13) flightPromotions.increment();
+        if (result == 6) entityPromotions.increment();
     }
 }

@@ -9,7 +9,7 @@ Check off a milestone when its acceptance criteria are met. Record the date,
 commit, evidence and any rollout decision below. A tested prototype is not a
 production rollout.
 
-## Current engine target: Test M shared randomness and shadow pathfinding
+## Current engine target: Test N collision priorities and region queries
 
 Replace the scheduling of real chunk work, not the callers that request it.
 Keep existing compatibility hooks independently switchable; do not count
@@ -101,6 +101,16 @@ noise during vertical surface scans. Begin pathfinding in shadow mode:
 measure validated short routes and overhead before changing any mob's AI.
 Check the RNG startup count, repeat structure generation, inspect thread
 dumps and compare saved entities and terrain before any rollout.
+
+**Test N (mod 2.4.0):** Test M logged 60 collision waits totaling 34.327 s,
+33 worker allocation changes and no predicted start columns. Compare flight
+priority and sustained-load scaling against those observations. Replace the
+predictor with an actual four-column portal batch; the larger single-height
+jigsaw workload remains serial. Compare weighted ground routes and count
+nearby mobs across region borders on detached snapshots. Check overhead on
+a mob-heavy route, verify saved portals, and compare fresh identical copies
+before drawing performance conclusions. Region queries do not transfer
+ownership of entity ticks.
 
 ## Milestones
 
