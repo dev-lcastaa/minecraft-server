@@ -472,7 +472,7 @@ and advancements are unchanged. `ForgeScale light placement` logs checks and
 deferrals every 1,200 ticks. Set `FORGESCALE_LOADED_PREDICATES=false` and
 recreate the container to disable this guard independently.
 
-**Test E: chunk execution trace (ForgeScale 1.5.0).** Compose enables
+**Chunk execution trace (ForgeScale 1.5.0+).** Compose enables
 `FORGESCALE_CHUNK_TRACE`. Verify `ForgeScale chunk trace=true` on startup.
 Minecraft still schedules the work. Every 1,200 ticks, `ForgeScale pipeline`
 reports counts, mean and maximum elapsed microseconds, and current and peak
@@ -495,6 +495,35 @@ Stage durations overlap; do not add them. Durations belong to the window in
 which work completes and include unsuccessful attempts. Compare exploration
 with travel through existing terrain. Set `FORGESCALE_CHUNK_TRACE=false` and
 recreate the container to remove the task wrappers and future observers.
+
+**Test F: experimental terrain workers (ForgeScale 1.6.0).** Disabled by
+default. Use an isolated copy of the world with its own data volume and ports.
+The Compose volume has a fixed name: changing only the project name does not
+isolate it. Never mount the live data volume in the test server.
+
+Run the same route twice from fresh copies of one snapshot, first with
+`FORGESCALE_PARALLEL_CHUNKS=false`, then `true`. Keep chunk tracing on and
+all other settings identical. Verify `ForgeScale terrain workers=2` after
+startup on the enabled run (`0` on the baseline). The pool is independent
+of the tick snapshot scheduler.
+
+Minecraft still gates work on its chunk dependencies. For ordinary server
+protochunks in the noise-based generator, ForgeScale schedules the existing
+biome and noise calculations and noise section release on two dedicated
+workers. The calculations were already asynchronous; release no longer has
+to wait behind unrelated structure work on the worldgen mailbox. Section
+release and FULL-ticket work get bounded priority. At 32 outstanding tasks
+additional submissions use their original executors. Old chunks with
+blending data, below-zero regeneration and unmarked callers stay on vanilla.
+Structure starts, features, lighting, collisions and publication are not
+parallelized by this switch.
+
+Compare `terrainQueue` and `terrainRun` (new pool), `workerQueue` and
+`workerRun` (original mailbox), `ForgeScale terrain fallback`, FULL throughput,
+noise latency and `loopP99`. `workerTaskMs` still covers only the original
+dispatcher. Verify terrain, biomes, structures, save/reload and clean shutdown
+before considering rollout. Stop normally and recreate with the flag off to
+restore vanilla routing. Reverting the flag does not undo generated terrain.
 
 **Optional predictive prefetch:** set `FORGESCALE_PREFETCH=true` with the
 scheduler enabled. Verify `ForgeScale predictive chunk tickets enabled` at startup.

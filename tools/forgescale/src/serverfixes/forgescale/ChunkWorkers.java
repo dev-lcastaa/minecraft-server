@@ -1,0 +1,117 @@
+package serverfixes.forgescale;
+
+import com.mojang.logging.LogUtils;
+import java.util.concurrent.Executor;
+import java.util.concurrent.PriorityBlockingQueue;
+import java.util.concurrent.RejectedExecutionException;
+import java.util.concurrent.Semaphore;
+import java.util.concurrent.ThreadPoolExecutor;
+import java.util.concurrent.TimeUnit;
+import java.util.concurrent.atomic.AtomicInteger;
+import java.util.concurrent.atomic.AtomicLong;
+import net.minecraft.server.level.ChunkHolder;
+import net.minecraft.server.level.ChunkLevel;
+import net.minecraft.world.level.chunk.ChunkAccess;
+import net.minecraft.world.level.chunk.ChunkStatus;
+import net.minecraft.world.level.chunk.ProtoChunk;
+
+public final class ChunkWorkers implements AutoCloseable {
+    private static volatile ChunkWorkers current;
+    private final ThreadPoolExecutor pool;
+    private final Semaphore slots;
+    private final AtomicLong sequence = new AtomicLong();
+    private final AtomicInteger fallback = new AtomicInteger();
+
+    // Only tag executors originating in the server's dependency-gated ChunkMap path.
+    record Source(ChunkWorkers owner, Executor original, boolean urgent) implements Executor {
+        @Override public void execute(Runnable task) {
+            original.execute(task);
+        }
+    }
+
+    private record Job(long rank, long order, Runnable task) implements Runnable, Comparable<Job> {
+        @Override public int compareTo(Job other) {
+            int priority = Long.compare(rank, other.rank);
+            return priority == 0 ? Long.compare(order, other.order) : priority;
+        }
+
+        @Override public void run() {
+            task.run();
+        }
+    }
+
+    ChunkWorkers(int threads, int capacity) {
+        slots = new Semaphore(capacity);
+        var ids = new AtomicInteger();
+        pool = new ThreadPoolExecutor(threads, threads, 30, TimeUnit.SECONDS,
+            new PriorityBlockingQueue<>(), job -> {
+                var thread = new Thread(job, "ForgeScale terrain " + ids.incrementAndGet());
+                thread.setDaemon(true);
+                return thread;
+            });
+        pool.allowCoreThreadTimeOut(true);
+    }
+
+    static ChunkWorkers start() {
+        if (Boolean.getBoolean("forgescale.parallelChunks")) current = new ChunkWorkers(2, 32);
+        LogUtils.getLogger().info("ForgeScale terrain workers={}", current == null ? 0 : current.pool.getMaximumPoolSize());
+        return current;
+    }
+
+    static void stop() {
+        var workers = current;
+        current = null;
+        if (workers != null) workers.close();
+    }
+
+    static void report() {
+        var workers = current;
+        if (workers != null) LogUtils.getLogger().info("ForgeScale terrain fallback={}", workers.fallback.getAndSet(0));
+    }
+
+    public static Executor tag(Executor vanilla, ChunkHolder holder, ChunkStatus status) {
+        var workers = current;
+        if (workers == null || (status != ChunkStatus.f_62317_ && status != ChunkStatus.f_62318_)) return vanilla;
+        return new Source(workers, vanilla, holder.m_140093_() <= ChunkLevel.m_287141_(ChunkStatus.f_62326_));
+    }
+
+    public static Executor route(Executor original, Executor dispatcher, ChunkAccess chunk, boolean release) {
+        if (!(dispatcher instanceof Source source) || source.owner != current ||
+                chunk.getClass() != ProtoChunk.class || chunk.m_187675_() || chunk.m_183376_() != null)
+            return original;
+        return source.owner.executor(original, source.urgent, release);
+    }
+
+    Executor executor(Executor original, boolean urgent, boolean release) {
+        // Bound overtaking: unlock sections first, then FULL requests, without starving older work.
+        int bonus = release ? 16 : urgent ? 8 : 0;
+        Executor traced = ChunkPipeline.dispatch(task -> {
+            long order = sequence.getAndIncrement();
+            pool.execute(new Job(order - bonus, order, () -> {
+                try {
+                    task.run();
+                } finally {
+                    slots.release();
+                }
+            }));
+        }, "terrain");
+        return task -> {
+            if (slots.tryAcquire()) {
+                try {
+                    traced.execute(task);
+                    return;
+                } catch (RejectedExecutionException stopped) {
+                    slots.release();
+                    if (!pool.isShutdown()) throw stopped;
+                }
+            }
+            fallback.incrementAndGet();
+            original.execute(task);
+        };
+    }
+
+    @Override public void close() {
+        // Accepted tasks own vanilla futures and potentially locked sections. Never cancel them.
+        pool.shutdown();
+    }
+}

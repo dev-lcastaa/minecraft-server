@@ -20,6 +20,7 @@ import java.util.Set;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.Executor;
 import java.util.concurrent.RejectedExecutionException;
+import java.util.concurrent.TimeUnit;
 import javax.script.ScriptEngine;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
@@ -29,6 +30,7 @@ import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.EmptyBlockGetter;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.chunk.ProtoChunk;
 import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.Shapes;
@@ -47,7 +49,7 @@ public class ForgeScaleTest {
             engine.eval(new String(script.readAllBytes(), StandardCharsets.UTF_8));
         }
         for (var entry : Map.of("full", List.of("begin", "full", "full", "full"),
-                "dependencies", List.of("begin", "observe", "dispatch"), "read", List.of("begin", "observe"),
+                "dependencies", List.of("begin", "observe", "dispatch", "tag"), "read", List.of("begin", "observe"),
                 "publish", List.of("dispatch"), "generate", List.of("begin", "generate")).entrySet()) {
             engine.eval("var pipeline = initializeCoreMod().forgescale_" + entry.getKey());
             var owner = new ClassNode();
@@ -60,7 +62,7 @@ public class ForgeScaleTest {
             engine.eval("pipeline.transformer(method)");
             new Analyzer<>(new BasicVerifier()).analyze(owner.name, method);
             var calls = Arrays.stream(method.instructions.toArray()).filter(MethodInsnNode.class::isInstance)
-                .map(MethodInsnNode.class::cast).filter(c -> c.owner.equals("serverfixes/forgescale/ChunkPipeline"))
+                .map(MethodInsnNode.class::cast).filter(c -> c.owner.startsWith("serverfixes/forgescale/"))
                 .map(c -> c.name).toList();
             if (!calls.equals(entry.getValue())) throw new AssertionError(name + calls);
         }
@@ -96,6 +98,68 @@ public class ForgeScaleTest {
         }
         ChunkPipeline.stop();
         if (ChunkPipeline.dispatch(vanilla, "worker") != vanilla) throw new AssertionError("Inactive wrapper");
+    }
+
+    private static void checkTerrainHooks(ScriptEngine engine) throws Exception {
+        try (var script = ForgeScaleTest.class.getResourceAsStream("/coremods/chunk_workers.js")) {
+            engine.eval(new String(script.readAllBytes(), StandardCharsets.UTF_8));
+        }
+        var owner = new ClassNode();
+        new ClassReader("net.minecraft.world.level.levelgen.NoiseBasedChunkGenerator").accept(owner, 0);
+        for (String key : List.of("biomes", "noise")) {
+            engine.eval("var terrain = initializeCoreMod().forgescale_" + key);
+            String name = (String) engine.eval("terrain.target.methodName");
+            String desc = (String) engine.eval("terrain.target.methodDesc");
+            var method = owner.methods.stream().filter(m -> m.name.equals(name) && m.desc.equals(desc))
+                .findFirst().orElseThrow();
+            engine.put("method", method);
+            engine.eval("terrain.transformer(method)");
+            new Analyzer<>(new BasicVerifier()).analyze(owner.name, method);
+            var calls = Arrays.stream(method.instructions.toArray()).filter(MethodInsnNode.class::isInstance)
+                .map(MethodInsnNode.class::cast).filter(c -> c.owner.equals("serverfixes/forgescale/ChunkWorkers")
+                    || c.owner.equals("java/util/concurrent/CompletableFuture") || c.name.equals("m_62981_"))
+                .map(c -> c.name).toList();
+            var expected = key.equals("noise")
+                ? List.of("completedFuture", "m_62981_", "route", "supplyAsync", "route", "whenCompleteAsync")
+                : List.of("route", "supplyAsync");
+            if (!calls.equals(expected)) throw new AssertionError(calls);
+        }
+        var writer = new ClassWriter(ClassWriter.COMPUTE_FRAMES);
+        owner.accept(writer);
+        byte[] bytes = writer.toByteArray();
+        new ClassLoader(ForgeScaleTest.class.getClassLoader()) {
+            void verify() {
+                defineClass(null, bytes, 0, bytes.length).getDeclaredMethods();
+            }
+        }.verify();
+        Executor vanilla = Runnable::run;
+        if (ChunkWorkers.tag(vanilla, null, null) != vanilla || ChunkWorkers.route(vanilla, vanilla, null, false) != vanilla)
+            throw new AssertionError("Unmarked or disabled executor was rerouted");
+        var chunk = allocate(ProtoChunk.class);
+        System.setProperty("forgescale.parallelChunks", "true");
+        var trace = ChunkPipeline.start();
+        var source = new ChunkWorkers.Source(ChunkWorkers.start(), vanilla, true);
+        try {
+            Executor supplier = ChunkWorkers.route(vanilla, source, chunk, false);
+            Executor release = ChunkWorkers.route(source, source, chunk, true);
+            Thread caller = Thread.currentThread();
+            var result = CompletableFuture.supplyAsync(() -> {
+                if (Thread.currentThread() == caller) throw new AssertionError("Supplier ran inline");
+                return chunk;
+            }, supplier).whenCompleteAsync((value, error) -> {
+                if (Thread.currentThread() == caller) throw new AssertionError("Release ran inline");
+            }, release);
+            if (result.get(5, TimeUnit.SECONDS) != chunk || trace.timing("terrainQueue").drain().completed() != 2)
+                throw new AssertionError("Incomplete terrain dispatch");
+            if (ChunkWorkers.route(vanilla, vanilla, chunk, false) != vanilla)
+                throw new AssertionError("External generator invocation rerouted");
+        } finally {
+            ChunkWorkers.stop();
+            ChunkPipeline.stop();
+            System.clearProperty("forgescale.parallelChunks");
+        }
+        if (ChunkWorkers.route(vanilla, source, chunk, false) != vanilla)
+            throw new AssertionError("Stale generator source accepted");
     }
 
     private record Pair(int x, int z) {}
@@ -204,10 +268,14 @@ public class ForgeScaleTest {
         }
     }
 
-    private static void checkMissingChunk() throws Exception {
+    private static <T> T allocate(Class<T> type) throws Exception {
         var field = sun.misc.Unsafe.class.getDeclaredField("theUnsafe");
         field.setAccessible(true);
-        var ray = (TestRay) ((sun.misc.Unsafe) field.get(null)).allocateInstance(TestRay.class);
+        return type.cast(((sun.misc.Unsafe) field.get(null)).allocateInstance(type));
+    }
+
+    private static void checkMissingChunk() throws Exception {
+        var ray = allocate(TestRay.class);
         var loaded = new BlockGetter() {
             public BlockState m_8055_(BlockPos pos) { return null; }
             public FluidState m_6425_(BlockPos pos) { return null; }
@@ -278,6 +346,7 @@ public class ForgeScaleTest {
         checkMissingChunk();
         checkPredicates(engine);
         checkPipeline(engine);
+        checkTerrainHooks(engine);
 
         File file = Path.of(args[0], "level.dat").toFile();
         var tag = new CompoundTag();

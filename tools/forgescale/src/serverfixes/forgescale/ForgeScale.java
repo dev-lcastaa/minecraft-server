@@ -29,6 +29,7 @@ public final class ForgeScale {
     private void started(ServerStartedEvent event) {
         window = new TickWindow();
         ChunkPipeline.start();
+        ChunkWorkers.start();
         LogUtils.getLogger().info("ForgeScale chunk trace={}", ChunkPipeline.ENABLED);
         int threads = Math.max(1, Math.min(4, Runtime.getRuntime().availableProcessors() / 4));
         if (Boolean.parseBoolean(System.getProperty("forgescale.scheduler", "true"))) {
@@ -49,6 +50,7 @@ public final class ForgeScale {
     }
 
     private void stopping(ServerStoppingEvent event) {
+        ChunkWorkers.stop();
         ChunkPipeline.stop();
         LoadedPredicates.report();
         if (prefetch != null) prefetch.close();
@@ -57,6 +59,7 @@ public final class ForgeScale {
     }
 
     private void stopped(ServerStoppedEvent event) {
+        ChunkWorkers.stop();
         if (scheduler != null) scheduler.close();
         scheduler = null;
         window = null;
@@ -77,6 +80,7 @@ public final class ForgeScale {
         var snapshot = window.begin(now, new TickWindow.WorldSnapshot(players.size(), gliding));
         if (snapshot != null) {
             ChunkPipeline.report();
+            ChunkWorkers.report();
             LoadedQueries.report();
             LoadedPredicates.report();
             summarize(snapshot);

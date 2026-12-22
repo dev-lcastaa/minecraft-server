@@ -5,7 +5,10 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
 import serverfixes.forgescale.ChunkPlanner.*;
+import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.CompletionException;
 import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.Executor;
 import java.util.concurrent.RejectedExecutionException;
 import java.util.concurrent.TimeUnit;
 import java.util.function.BooleanSupplier;
@@ -15,10 +18,67 @@ public class ForgeScaleSchedulerTest {
     public static void main(String[] args) throws Exception {
         priorityAndCapacity();
         ownershipAndShutdown();
+        terrainWorkers();
         loopTiming();
         prediction();
         tickets();
         if (args.length > 0) benchmark();
+    }
+
+    private static void terrainWorkers() throws Exception {
+        var entered = new CountDownLatch(2);
+        var release = new CompletableFuture<Void>();
+        var fallback = new ArrayList<Runnable>();
+        try (var workers = new ChunkWorkers(2, 2)) {
+            Executor terrain = workers.executor(fallback::add, false, false);
+            var tasks = new ArrayList<CompletableFuture<Thread>>();
+            for (int i = 0; i < 2; i++) tasks.add(CompletableFuture.supplyAsync(() -> {
+                entered.countDown();
+                release.join();
+                return Thread.currentThread();
+            }, terrain));
+            if (!entered.await(5, TimeUnit.SECONDS)) throw new AssertionError("Terrain tasks serialized");
+            var overflow = CompletableFuture.supplyAsync(() -> 42, terrain);
+            if (overflow.isDone() || fallback.size() != 1) throw new AssertionError("Missing vanilla backpressure");
+            fallback.remove(0).run();
+            release.complete(null);
+            if (overflow.join() != 42 || tasks.get(0).get(5, TimeUnit.SECONDS) == tasks.get(1).get(5, TimeUnit.SECONDS))
+                throw new AssertionError("Incorrect terrain results");
+        } finally {
+            release.complete(null);
+        }
+
+        var gate = new CompletableFuture<Void>();
+        var order = new ArrayList<String>();
+        var workers = new ChunkWorkers(1, 6);
+        try {
+            Executor normal = workers.executor(fallback::add, false, false);
+            Executor urgent = workers.executor(fallback::add, true, false);
+            Executor cleanup = workers.executor(fallback::add, false, true);
+            normal.execute(gate::join);
+            var last = CompletableFuture.runAsync(() -> order.add("normal"), normal);
+            urgent.execute(() -> order.add("urgent"));
+            var failure = new IllegalStateException("terrain failure");
+            var failed = CompletableFuture.failedFuture(failure).whenCompleteAsync((result, error) -> {
+                if (error == failure) order.add("release");
+            }, cleanup);
+            workers.close();
+            normal.execute(() -> order.add("after shutdown"));
+            gate.complete(null);
+            last.get(5, TimeUnit.SECONDS);
+            if (!order.equals(List.of("release", "urgent", "normal")) || fallback.size() != 1)
+                throw new AssertionError(order);
+            fallback.remove(0).run();
+            try {
+                failed.join();
+                throw new AssertionError("Noise failure lost");
+            } catch (CompletionException expected) {
+                if (expected.getCause() != failure) throw expected;
+            }
+        } finally {
+            gate.complete(null);
+            workers.close();
+        }
     }
 
     private static void await(BooleanSupplier ready) throws InterruptedException {

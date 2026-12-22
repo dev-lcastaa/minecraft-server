@@ -9,7 +9,7 @@ Check off a milestone when its acceptance criteria are met. Record the date,
 commit, evidence and any rollout decision below. A tested prototype is not a
 production rollout.
 
-## Next engine target: v0.6 chunk execution
+## Current engine target: v0.7 parallel terrain scheduling
 
 Replace the scheduling of real chunk work, not the callers that request it.
 Keep existing compatibility hooks independently switchable; do not count
@@ -39,6 +39,15 @@ Capture stage and queue timings, FULL completions per second, `loopP99` and
 worker task overlap during slow waits. Pair with per-thread CPU sampling to
 distinguish running from blocked tasks. Use these measurements to choose the
 first scheduling change, not as a vanilla performance comparison.
+
+**Test F (mod 1.6.0):** Compare the new two-worker terrain scheduler off/on
+only on isolated snapshot copies. [Run procedure](README.md#forgescale-server-only).
+Vanilla already runs the biome and noise suppliers asynchronously. The
+experiment isolates their CPU work and routes noise completion around the
+serial worldgen mailbox. It may lose throughput versus vanilla's shared
+pool. Do not move structure creation or arbitrary Forge callbacks onto
+these workers. The original dispatcher may still report `peak=1`; check
+`terrainRun` for the new workers.
 
 ## Milestones
 
@@ -71,6 +80,10 @@ first scheduling change, not as a vanilla performance comparison.
   - [x] Test D: compare placement deferrals, `ConditionReference` waits and
     `loopMax` during exploration with `FORGESCALE_LOADED_PREDICATES` enabled.
   - [ ] Check normal light placement and cleanup in loaded areas.
+  - [x] Trace vanilla stage timings and queue pressure in Test E.
+  - [x] Implement opt-in bounded terrain scheduling with vanilla overflow.
+  - [ ] Test F: compare throughput, stalls, terrain and save integrity on
+    isolated copies. Reject rollout on corruption, deadlocks or regression.
   - [ ] Compare `FORGESCALE_PREFETCH=false` and `true` on fresh copies of the
     same snapshot with scheduler on and parallel saves off. Fly the same
     route into unexplored terrain with and without firework boosts. Compare
@@ -186,3 +199,14 @@ first scheduling change, not as a vanilla performance comparison.
   Verified five pipeline transformations against Forge classes, queued
   execution on the original executor, completion across reporting windows,
   rejection, cancellation and unloaded results. Live trace pending.
+- **2026-12-22 01:09:16-01:14:16 UTC | `c3a65851` | Test E:** Traced
+  worldgen dispatch peaked at one concurrent task with up to 158 queued.
+  Two full exploration windows saw maximum worker queue delays of 16.299 s
+  and 15.383 s, structure starts up to 7.377 s and reads up to 82 ms.
+  Seven Worker-Main threads were present; host idle averaged 77.29%.
+  The mailbox peak does not measure concurrency inside async generation.
+  Source: `profile-2026-12-22_01.14.19.sparkprofile` on node004.
+- **Engine milestone v0.7 (mod 1.6.0) | Local Java 17 checks:** Verified
+  generator transformations, two concurrent test tasks, bounded admission,
+  priority, exceptional completion, shutdown drain and vanilla fallback.
+  No world-generation speedup or terrain equivalence established yet.

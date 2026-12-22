@@ -36,6 +36,12 @@ function initializeCoreMod() {
             wrap.add(new Const(lane));
             wrap.add(new Call(O.INVOKESTATIC, helper, 'dispatch',
               '(' + executor + 'Ljava/lang/String;)' + executor, false));
+            if (lane === 'worker') {
+              wrap.add(new Var(O.ALOAD, 1));
+              wrap.add(new Var(O.ALOAD, 2));
+              wrap.add(new Call(O.INVOKESTATIC, 'serverfixes/forgescale/ChunkWorkers', 'tag',
+                '(' + executor + holder + status + ')' + executor, false));
+            }
             method.instructions.insert(node, wrap);
             wrapped++;
           }
