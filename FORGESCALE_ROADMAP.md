@@ -9,7 +9,7 @@ Check off a milestone when its acceptance criteria are met. Record the date,
 commit, evidence and any rollout decision below. A tested prototype is not a
 production rollout.
 
-## Current engine target: v0.8 parallel structure preparation
+## Current engine target: v0.9 dependency-ready worldgen dispatch
 
 Replace the scheduling of real chunk work, not the callers that request it.
 Keep existing compatibility hooks independently switchable; do not count
@@ -48,6 +48,12 @@ serial worldgen mailbox. It may lose throughput versus vanilla's shared
 pool. Do not move structure creation or arbitrary Forge callbacks onto
 these workers. The original dispatcher may still report `peak=1`; check
 `terrainRun` for the new workers.
+
+**Test H (mod 1.8.0):** Replace serialized dispatch for dependency-ready
+biome, noise and surface continuations. Exercise all three on new terrain,
+check parallel occupancy and mailbox fallback during synchronous waits,
+and compare identical snapshot runs with only `FORGESCALE_WORLDGEN_DISPATCHER`
+toggled. Keep the watchdog enabled. Structure starts remain serialized.
 
 **Test G (mod 1.7.0):** Parallelize independent structure height probes,
 not arbitrary structure callbacks. Check how often vanilla corner and
@@ -223,3 +229,8 @@ before evaluating `structure_starts`, queue delay and loop latency.
   structure starts averaged 79.731 ms. This stage includes more than height
   sampling. Different worlds prevent a speed comparison with Test E.
   Source: `profile-2026-12-22_01.58.43.sparkprofile` on node004.
+- **2026-12-22 02:16 UTC | `f70f7d9d` | Test G interrupted:** The 60 s
+  watchdog fired during a player collision chunk wait. Logs recorded 21
+  collision waits; host idle averaged 74.9% in the preceding minute.
+  No structure worker activity was confirmed before the crash. Spark did
+  not finish. Proceed to Test H without claiming placement equivalence.

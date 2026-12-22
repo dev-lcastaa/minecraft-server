@@ -496,13 +496,14 @@ which work completes and include unsuccessful attempts. Compare exploration
 with travel through existing terrain. Set `FORGESCALE_CHUNK_TRACE=false` and
 recreate the container to remove the task wrappers and future observers.
 
-**Tests F/G: experimental workers.** This temporary deployment enables two
-terrain and two structure height workers and requires the existing external volume
+**Tests F/G/H: experimental workers.** This temporary deployment enables two
+workers each for terrain, structure heights and worldgen dispatch. It requires the existing external volume
 `minecraft-forge-test-f`. The original `minecraft-forge-data` is not mounted.
 To restore it after testing, stop the test server, restore the production
-volume mapping from `7e253d59`, set both parallel chunk and structure flags
-to `false`, and redeploy. Confirm the original volume is mounted and both
-worker counts are zero. Do not delete either volume.
+volume mapping from `7e253d59`, set `FORGESCALE_PARALLEL_CHUNKS`,
+`FORGESCALE_PARALLEL_STRUCTURES` and `FORGESCALE_WORLDGEN_DISPATCHER` to
+`false`, and redeploy. Confirm the original volume is mounted and all three
+experimental worker counts are zero. Do not delete either volume.
 
 **Test F:** Run the same route twice from fresh copies of one snapshot, first with
 `FORGESCALE_PARALLEL_CHUNKS=false`, then `true`. Keep chunk tracing on and
@@ -544,6 +545,26 @@ never be used. `offloaded` counts actual worker samples, `claimed` counts
 queued samples taken over by the caller, and `fallback` counts rejected
 submissions. A reported `failed` sample requires investigation. Compare
 structure starts, placements and terrain after reload as well as latency.
+
+**Test H: worldgen dispatcher (ForgeScale 1.8.0).** Verify `ForgeScale
+worldgen dispatcher workers=2`. After Minecraft resolves the neighborhood,
+the new queue bypasses the single worldgen mailbox for biome, noise and
+surface continuations on ordinary noise-generator protochunks at the exact
+parent status. The generator's own executor and main-thread publication
+are unchanged. Unloaded results, blending, retrogen, custom generators and
+other stages (including structure starts and features) retain the mailbox.
+FULL tickets get bounded priority. At 64 outstanding tasks or shutdown,
+new work falls back to the mailbox; accepted tasks drain.
+
+Fly through new terrain, then revisit it after save and reload. Check all
+three `ForgeScale worldgen dispatched` stage counts, serial routing and
+fallback. Compare `worldgenQueue` and `worldgenRun` (look for peak 2)
+with `workerQueue` and `workerRun` (mailbox). Slow waits now report
+`worldgenTaskMs` separately from `workerTaskMs`; both measure overlapping
+task lifetimes, not CPU. Keep the 60-second watchdog. For a baseline,
+recreate with `FORGESCALE_WORLDGEN_DISPATCHER=false` and use a fresh
+copy of the same snapshot. Check terrain and structure equivalence,
+FULL throughput and loop p99 before interpreting any speedup.
 
 **Optional predictive prefetch:** set `FORGESCALE_PREFETCH=true` with the
 scheduler enabled. Verify `ForgeScale predictive chunk tickets enabled` at startup.

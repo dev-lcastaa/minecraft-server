@@ -4,6 +4,7 @@ function initializeCoreMod() {
   var Insn = Java.type('org.objectweb.asm.tree.InsnNode');
   var Var = Java.type('org.objectweb.asm.tree.VarInsnNode');
   var Call = Java.type('org.objectweb.asm.tree.MethodInsnNode');
+  var Field = Java.type('org.objectweb.asm.tree.FieldInsnNode');
   var Const = Java.type('org.objectweb.asm.tree.LdcInsnNode');
   var helper = 'serverfixes/forgescale/ChunkPipeline';
   var map = 'net.minecraft.server.level.ChunkMap';
@@ -28,8 +29,27 @@ function initializeCoreMod() {
         method.maxStack += 4;
         var observed = 0;
         var wrapped = 0;
+        var dependencies = -1;
+        var routed = 0;
         for (var i = 0; i < nodes.length; i++) {
           var node = nodes[i];
+          // Replace only the continuation executor, not the one captured by the generator.
+          if (lane === 'worker' && node.getOpcode() === O.INVOKEVIRTUAL &&
+              node.owner === 'java/util/concurrent/CompletableFuture' && node.name === 'thenComposeAsync' &&
+              node.desc === '(Ljava/util/function/Function;' + executor + ')' + future) {
+            if (dependencies < 0) throw new Error('ForgeScale: missing generation dependencies');
+            var route = new List();
+            var generator = 'Lnet/minecraft/world/level/chunk/ChunkGenerator;';
+            route.add(new Var(O.ALOAD, dependencies));
+            route.add(new Var(O.ALOAD, 1));
+            route.add(new Var(O.ALOAD, 2));
+            route.add(new Var(O.ALOAD, 0));
+            route.add(new Field(O.GETFIELD, 'net/minecraft/server/level/ChunkMap', 'f_140136_', generator));
+            route.add(new Call(O.INVOKESTATIC, 'serverfixes/forgescale/WorldgenDispatcher', 'select',
+              '(' + executor + future + holder + status + generator + ')' + executor, false));
+            method.instructions.insertBefore(node, route);
+            routed++;
+          }
           if (lane && node.getOpcode() === O.INVOKEDYNAMIC && node.name === 'execute' &&
               node.desc === '(Lnet/minecraft/server/level/ChunkMap;' + holder + ')' + executor) {
             var wrap = new List();
@@ -49,6 +69,8 @@ function initializeCoreMod() {
           if (boundary) {
             if (node.getOpcode() !== O.INVOKEVIRTUAL || node.name !== boundary ||
                 node.owner !== 'net/minecraft/server/level/ChunkMap' || !node.desc.endsWith(')' + future)) continue;
+            if (lane === 'worker' && nodes[i + 1].getOpcode() === O.ASTORE)
+              dependencies = nodes[i + 1].var;
           } else if (node.getOpcode() !== O.ARETURN) continue;
           var observe = new List();
           observe.add(new Insn(O.DUP));
@@ -64,7 +86,8 @@ function initializeCoreMod() {
           }
           observed++;
         }
-        if ((stage && !observed) || (boundary && observed !== 1) || (lane && wrapped !== 1))
+        if ((stage && !observed) || (boundary && observed !== 1) || (lane && wrapped !== 1) ||
+            (lane === 'worker' && routed !== 1))
           throw new Error('ForgeScale: unexpected chunk pipeline in ' + name);
         return method;
       }

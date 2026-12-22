@@ -13,6 +13,7 @@ public final class ChunkPipeline {
     private static volatile ChunkPipeline current;
     private final ConcurrentHashMap<String, Timing> stages = new ConcurrentHashMap<>();
     private final Timing workers = timing("workerRun");
+    private final Timing worldgen = timing("worldgenRun");
     private long start = System.nanoTime();
 
     static ChunkPipeline start() {
@@ -72,6 +73,11 @@ public final class ChunkPipeline {
     public static long workerTime() {
         var pipeline = current;
         return pipeline == null ? 0 : pipeline.workers.occupancy();
+    }
+
+    public static long worldgenTime() {
+        var pipeline = current;
+        return pipeline == null ? 0 : pipeline.worldgen.occupancy();
     }
 
     public static void full(CompletableFuture<?> future, long started, ChunkStatus status) {

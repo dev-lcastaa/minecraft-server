@@ -2,6 +2,7 @@ package serverfixes.forgescale;
 
 import com.google.gson.JsonElement;
 import com.google.gson.JsonParser;
+import com.mojang.datafixers.util.Either;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.context.ParsedArgument;
 import com.mojang.brigadier.context.StringRange;
@@ -18,6 +19,8 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.atomic.AtomicInteger;
 import java.util.concurrent.Executor;
 import java.util.concurrent.RejectedExecutionException;
 import java.util.concurrent.TimeUnit;
@@ -26,11 +29,13 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.NbtIo;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ChunkHolder;
 import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.EmptyBlockGetter;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.ProtoChunk;
+import net.minecraft.world.level.chunk.ChunkAccess;
 import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.Shapes;
@@ -49,7 +54,7 @@ public class ForgeScaleTest {
             engine.eval(new String(script.readAllBytes(), StandardCharsets.UTF_8));
         }
         checkHooks(engine, Map.of("full", List.of("begin", "full", "full", "full"),
-                "dependencies", List.of("begin", "observe", "dispatch", "tag"), "read", List.of("begin", "observe"),
+                "dependencies", List.of("begin", "observe", "dispatch", "tag", "select"), "read", List.of("begin", "observe"),
                 "publish", List.of("dispatch"), "generate", List.of("begin", "generate")));
         try (var script = ForgeScaleTest.class.getResourceAsStream("/coremods/structure_heights.js")) {
             engine.eval(new String(script.readAllBytes(), StandardCharsets.UTF_8));
@@ -60,6 +65,7 @@ public class ForgeScaleTest {
                 || StructureHeights.prepare(null, false, null, null, null) != null)
             throw new AssertionError("Disabled structure hook changed vanilla path");
         checkPipelineTiming();
+        checkWorldgenDispatch();
     }
 
     private static void checkHooks(ScriptEngine engine, Map<String, List<String>> expected) throws Exception {
@@ -78,7 +84,8 @@ public class ForgeScaleTest {
                 .map(MethodInsnNode.class::cast).filter(c -> c.owner.startsWith("serverfixes/forgescale/"))
                 .map(c -> c.name).toList();
             if (!calls.equals(entry.getValue())) throw new AssertionError(name + calls);
-            if (entry.getKey().equals("structure_corners") || entry.getKey().equals("jigsaw_heights")) {
+            if (entry.getKey().equals("structure_corners") || entry.getKey().equals("jigsaw_heights")
+                    || entry.getKey().equals("dependencies")) {
                 var writer = new ClassWriter(ClassWriter.COMPUTE_FRAMES);
                 owner.accept(writer);
                 byte[] bytes = writer.toByteArray();
@@ -88,6 +95,61 @@ public class ForgeScaleTest {
                     }
                 }.verify();
             }
+        }
+    }
+
+    private static void checkWorldgenDispatch() throws Exception {
+        var mailbox = new ArrayList<Runnable>();
+        Executor vanilla = mailbox::add;
+        if (WorldgenDispatcher.select(vanilla, null, null, null, null) != vanilla)
+            throw new AssertionError("Disabled dispatcher changed executor");
+        var trace = ChunkPipeline.start();
+        var started = new CountDownLatch(2);
+        var release = new CompletableFuture<Void>();
+        var admitted = new AtomicInteger();
+        try (var pool = new ChunkWorkers(2, 2, "worldgen")) {
+            var dispatcher = new WorldgenDispatcher(pool);
+            var unloaded = new CompletableFuture<Either<List<ChunkAccess>, ChunkHolder.ChunkLoadingFailure>>();
+            var unavailable = unloaded.thenComposeAsync(CompletableFuture::completedFuture,
+                dispatcher.ready(vanilla, unloaded, null, false, admitted));
+            unloaded.complete(Either.right(ChunkHolder.ChunkLoadingFailure.f_140101_));
+            if (mailbox.size() != 1 || unavailable.isDone()) throw new AssertionError("Unloaded chunk rerouted");
+            mailbox.remove(0).run();
+            if (unavailable.join() != unloaded.join()) throw new AssertionError("Changed unloaded result");
+            long before = ChunkPipeline.worldgenTime();
+            var tasks = new ArrayList<CompletableFuture<Integer>>();
+            for (int i = 0; i < 3; i++) {
+                var dependencies = new CompletableFuture<Either<List<ChunkAccess>, ChunkHolder.ChunkLoadingFailure>>();
+                // The uninitialized fixture has null parent status outside Forge registry bootstrap.
+                var executor = dispatcher.ready(vanilla, dependencies, null, false, admitted);
+                int index = i;
+                var task = dependencies.thenComposeAsync(result -> {
+                    started.countDown();
+                    release.join();
+                    return CompletableFuture.completedFuture(index);
+                }, executor);
+                if (task.isDone() || admitted.get() != i) throw new AssertionError("Ran before dependencies");
+                dependencies.complete(Either.left(List.of(allocate(ProtoChunk.class))));
+                tasks.add(task);
+            }
+            if (!started.await(5, TimeUnit.SECONDS) || mailbox.size() != 1 || admitted.get() != 2
+                    || trace.timing("worldgenRun").drain().peak() != 2 || ChunkPipeline.worldgenTime() <= before
+                    || ChunkPipeline.workerTime() != 0)
+                throw new AssertionError("Expected two concurrent stages and one vanilla overflow");
+            pool.close();
+            release.complete(null);
+            mailbox.remove(0).run();
+            for (int i = 0; i < 3; i++)
+                if (tasks.get(i).get(5, TimeUnit.SECONDS) != i) throw new AssertionError("Lost stage result");
+            var failed = new CompletableFuture<Either<List<ChunkAccess>, ChunkHolder.ChunkLoadingFailure>>();
+            var chained = failed.thenComposeAsync(CompletableFuture::completedFuture,
+                dispatcher.ready(vanilla, failed, null, false, admitted));
+            failed.completeExceptionally(new IllegalStateException("dependency failed"));
+            if (!chained.isCompletedExceptionally() || !mailbox.isEmpty() || admitted.get() != 2)
+                throw new AssertionError("Failed dependencies dispatched");
+        } finally {
+            release.complete(null);
+            ChunkPipeline.stop();
         }
     }
 
