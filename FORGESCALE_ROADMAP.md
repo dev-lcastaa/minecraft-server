@@ -9,7 +9,7 @@ Check off a milestone when its acceptance criteria are met. Record the date,
 commit, evidence and any rollout decision below. A tested prototype is not a
 production rollout.
 
-## Current engine target: Test R Perlin gradient sampling
+## Current engine target: Test S warm aquifer search
 
 Replace the scheduling of real chunk work, not the callers that request it.
 Keep existing compatibility hooks independently switchable; do not count
@@ -147,6 +147,15 @@ samples and 2,048 sparse multi-octave inputs including wrap boundaries
 and both Y modes. Compare the Java 17 benchmark with Test Q separately
 from vanilla: vanilla also lacks ForgeScale's coordinate wrap fast path.
 These arithmetic timings do not predict live generation throughput.
+
+**Test S (mod 2.9.0):** Compare the three selected cell indices, positions
+and squared distances against the original transformed loop. The fixture
+uses 2,178 individual inputs plus an 8,192-block sweep. In three Java 17
+processes, 245,760 warm searches took 19.360/16.278/16.278 ms with the
+original loop and 17.680/14.813/15.650 ms with layer ranking (medians
+of eleven timed rounds). The benchmark excludes cold initialization and
+fluid logic. Measure those separately during exploration before drawing
+conclusions about server performance.
 
 ## Milestones
 

@@ -11,6 +11,57 @@ function initializeCoreMod() {
   var level = 'net.minecraft.world.level.levelgen.';
   var helper = 'serverfixes/forgescale/TerrainMath';
 
+  function search(method, nodes, owner, base, receiver) {
+    var start = Java.from(nodes).filter(function(n) { return n.getOpcode() === O.ISTORE && n.var === 10; });
+    if (start.length !== 1) throw new Error('ForgeScale: unknown aquifer grid origin');
+    var code = new List(), original = new Label(), done = new Label();
+    var packed = method.maxLocals;
+    method.maxLocals += 2;
+    method.maxStack = Math.max(8, method.maxStack);
+    code.add(new Field(O.GETSTATIC, helper, 'AQUIFER_SEARCH', 'Z'));
+    code.add(new Jump(O.IFEQ, original));
+    code.add(new Var(O.ALOAD, 0));
+    code.add(new Field(O.GETFIELD, owner, 'f_157999_', '[J'));
+    code.add(new Var(O.ALOAD, 0));
+    for (var i = 8; i <= 10; i++) code.add(new Var(O.ILOAD, i));
+    code.add(new Call(O.INVOKEVIRTUAL, owner, 'm_158027_', '(III)I', false));
+    code.add(new Var(O.ALOAD, 0));
+    code.add(new Field(O.GETFIELD, owner, 'f_158005_', 'I'));
+    code.add(new Var(O.ALOAD, 0));
+    code.add(new Field(O.GETFIELD, owner, 'f_158006_', 'I'));
+    for (var j = 4; j <= 6; j++) code.add(new Var(O.ILOAD, j));
+    code.add(new Call(O.INVOKESTATIC, helper, 'nearest', '([JIIIIII)J', false));
+    code.add(new Var(O.LSTORE, packed));
+    code.add(new Var(O.LLOAD, packed));
+    code.add(new Insn(O.LCONST_0));
+    code.add(new Insn(O.LCMP));
+    code.add(new Jump(O.IFLT, original));
+    for (var rank = 0; rank < 3; rank++) {
+      code.add(new Var(O.LLOAD, packed));
+      code.add(new IntInsn(O.BIPUSH, rank * 21));
+      code.add(new Insn(O.LUSHR));
+      code.add(new Insn(O.L2I));
+      code.add(new Insn(O.DUP));
+      code.add(new IntInsn(O.BIPUSH, 10));
+      code.add(new Insn(O.IUSHR));
+      code.add(new IntInsn(O.SIPUSH, 2047));
+      code.add(new Insn(O.IAND));
+      code.add(new Var(O.ISTORE, 11 + rank));
+      code.add(new IntInsn(O.SIPUSH, 1023));
+      code.add(new Insn(O.IAND));
+      code.add(new Var(O.ISTORE, base + rank));
+      code.add(new Var(O.ALOAD, 0));
+      code.add(new Field(O.GETFIELD, owner, 'f_157999_', '[J'));
+      code.add(new Var(O.ILOAD, base + rank));
+      code.add(new Insn(O.LALOAD));
+      code.add(new Var(O.LSTORE, 14 + 2 * rank));
+    }
+    code.add(new Jump(O.GOTO, done));
+    code.add(original);
+    method.instructions.insert(start[0], code);
+    method.instructions.insertBefore(receiver, done);
+  }
+
   // Mirror vanilla's three nearest-position moves with their existing grid indices.
   // A miss still calls the original fluid computation, including all cache writes.
   function indices(method, nodes) {
@@ -46,6 +97,7 @@ function initializeCoreMod() {
           prev.var !== 14 + 2 * hits || node.desc !== '(J)' + fluid)
         throw new Error('ForgeScale: unknown aquifer fluid lookup');
       var miss = new Label(), done = new Label();
+      if (hits === 0) search(method, nodes, owner, base, receiver);
       var code = new List();
       code.add(new Field(O.GETSTATIC, helper, 'AQUIFER_INDICES', 'Z'));
       code.add(new Jump(O.IFEQ, miss));

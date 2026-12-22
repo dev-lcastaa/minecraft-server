@@ -62,7 +62,9 @@ import org.objectweb.asm.tree.ClassNode;
 import org.objectweb.asm.tree.FieldInsnNode;
 import org.objectweb.asm.tree.InsnList;
 import org.objectweb.asm.tree.InsnNode;
+import org.objectweb.asm.tree.IntInsnNode;
 import org.objectweb.asm.tree.MethodInsnNode;
+import org.objectweb.asm.tree.MethodNode;
 import org.objectweb.asm.tree.VarInsnNode;
 import org.objectweb.asm.tree.analysis.Analyzer;
 import org.objectweb.asm.tree.analysis.BasicVerifier;
@@ -99,13 +101,14 @@ public class ForgeScaleTest {
             engine.eval(new String(script.readAllBytes(), StandardCharsets.UTF_8));
         }
         var math = checkHooks(engine, Map.of("perlin", List.of("dot"), "interval", List.of("interval"), "wrap", List.of(),
-            "aquifer", List.of("cell", "cell", "cell"), "grid_x", List.of("cell"),
+            "aquifer", List.of("cell", "cell", "cell", "nearest"), "grid_x", List.of("cell"),
             "grid_y", List.of("cell"), "grid_z", List.of("cell")));
         System.setProperty("forgescale.terrainMath", "true");
+        System.setProperty("forgescale.aquiferSearch", "true");
         System.setProperty("forgescale.fastWrap", "true");
-        checkWrap(math.get("net.minecraft.world.level.levelgen.synth.PerlinNoise"));
         System.setProperty("forgescale.aquiferIndices", "true");
-        checkAquifer(math.get("net.minecraft.world.level.levelgen.Aquifer$NoiseBasedAquifer"));
+        checkWrap(math.get("net.minecraft.world.level.levelgen.synth.PerlinNoise"));
+        checkAquifer(math.get("net.minecraft.world.level.levelgen.Aquifer$NoiseBasedAquifer"), benchmark);
         checkSurfaces(benchmark);
         checkTerrainMath(math.get(ImprovedNoise.class.getName()),
             math.get("net.minecraft.world.level.levelgen.synth.PerlinNoise"), benchmark);
@@ -165,7 +168,7 @@ public class ForgeScaleTest {
         if (locations[index] != position) throw new AssertionError("Wrong fluid cache slot " + index);
     }
 
-    private static void checkAquifer(ClassNode owner) throws Exception {
+    private static void checkAquifer(ClassNode owner, boolean benchmark) throws Exception {
         // Run the real transformed nearest-three loop without bootstrapping the Forge block registry.
         var method = owner.methods.stream().filter(m -> m.name.equals("m_207104_")).findFirst().orElseThrow();
         var code = method.instructions;
@@ -178,6 +181,7 @@ public class ForgeScaleTest {
         }
         code.remove(end);
         var checks = new InsnList();
+        checks.add(new InsnNode(Opcodes.LCONST_0));
         int rank = 0;
         FieldInsnNode first = null;
         for (var node : code.toArray()) {
@@ -189,15 +193,32 @@ public class ForgeScaleTest {
             checks.add(new VarInsnNode(Opcodes.ALOAD, 0));
             checks.add(new FieldInsnNode(Opcodes.GETFIELD, owner.name, "f_157999_", "[J"));
             checks.add(new VarInsnNode(Opcodes.ILOAD, index.var));
-            checks.add(new VarInsnNode(Opcodes.LLOAD, 14 + 2 * rank++));
+            checks.add(new VarInsnNode(Opcodes.LLOAD, 14 + 2 * rank));
             checks.add(new MethodInsnNode(Opcodes.INVOKESTATIC, "serverfixes/forgescale/ForgeScaleTest",
                 "verifyCell", "([JIJ)V", false));
+            checks.add(new VarInsnNode(Opcodes.ILOAD, 11 + rank));
+            checks.add(new IntInsnNode(Opcodes.BIPUSH, 10));
+            checks.add(new InsnNode(Opcodes.ISHL));
+            checks.add(new VarInsnNode(Opcodes.ILOAD, index.var));
+            checks.add(new InsnNode(Opcodes.IOR));
+            checks.add(new InsnNode(Opcodes.I2L));
+            checks.add(new IntInsnNode(Opcodes.BIPUSH, 21 * rank++));
+            checks.add(new InsnNode(Opcodes.LSHL));
+            checks.add(new InsnNode(Opcodes.LOR));
         }
         if (rank != 3) throw new AssertionError("Missing aquifer lookup");
-        checks.add(new InsnNode(Opcodes.ACONST_NULL));
-        checks.add(new InsnNode(Opcodes.ARETURN));
+        checks.add(new InsnNode(Opcodes.LRETURN));
         code.insertBefore(first, checks);
+        while (code.getLast() != first) code.remove(code.getLast());
+        code.remove(first);
+        method.desc = method.desc.substring(0, method.desc.indexOf(')') + 1) + "J";
         method.localVariables = null;
+        var reference = new MethodNode(method.access, "reference", method.desc, null, null);
+        method.accept(reference);
+        for (var node : reference.instructions.toArray())
+            if (node instanceof FieldInsnNode f && f.name.equals("AQUIFER_SEARCH"))
+                reference.instructions.set(f, new InsnNode(Opcodes.ICONST_0));
+        owner.methods.add(reference);
         var writer = new ClassWriter(ClassWriter.COMPUTE_FRAMES);
         owner.accept(writer);
         var type = new ClassLoader(ForgeScaleTest.class.getClassLoader()) {
@@ -219,14 +240,65 @@ public class ForgeScaleTest {
         }
         var sample = type.getDeclaredMethod("m_207104_", DensityFunction.FunctionContext.class, double.class);
         sample.setAccessible(true);
+        var baseline = type.getDeclaredMethod("reference", DensityFunction.FunctionContext.class, double.class);
+        baseline.setAccessible(true);
+        var points = new ArrayList<DensityFunction.FunctionContext>();
+        Arrays.fill(locations, Long.MAX_VALUE);
+        if (TerrainMath.nearest(locations, 129, 6, 6, 0, 0, 0) != -1 ||
+                TerrainMath.nearest(new long[1025], 129, 6, 6, 0, 0, 0) != -1)
+            throw new AssertionError("Cold or oversized grid did not fall back");
+        // Every candidate tied: the last three X/Y/Z visits must win, even on a rectangular grid.
+        long[] tied = new long[1024];
+        long result = TerrainMath.nearest(tied, 998, 4, 5, 0, 0, 0);
+        if (result != (1023L | 1019L << 21 | 1003L << 42))
+            throw new AssertionError("Tie ordering or packed slot width");
+        tied[1023] = Long.MAX_VALUE;
+        if (TerrainMath.nearest(tied, 998, 4, 5, 0, 0, 0) != -1)
+            throw new AssertionError("Cold final cell did not return to vanilla");
         var random = new Random(42);
         for (int pass = 0; pass < 2; pass++) {
             int i = 0;
             for (int y = -3; y < 3; y++) for (int z = -3; z < 3; z++) for (int x = -3; x < 3; x++)
                 locations[i++] = BlockPos.m_121882_(x * 16 + random.nextInt(pass == 0 ? 1 : 10),
                     y * 12 + random.nextInt(pass == 0 ? 1 : 9), z * 16 + random.nextInt(pass == 0 ? 1 : 10));
-            for (int x = -16; x <= 16; x++) for (int z = -16; z <= 16; z++)
-                sample.invoke(aquifer, new DensityFunction.SinglePointContext(x, random.nextInt(32) - 16, z), -1.0);
+            for (int x = -16; x <= 16; x++) for (int z = -16; z <= 16; z++) {
+                var point = new DensityFunction.SinglePointContext(x, random.nextInt(32) - 16, z);
+                if (!sample.invoke(aquifer, point, -1.0).equals(baseline.invoke(aquifer, point, -1.0)))
+                    throw new AssertionError("Nearest cell or distance changed at " + point);
+            }
+        }
+        for (int y = 15; y >= -16; y--) for (int x = -8; x < 8; x++) for (int z = -8; z < 8; z++) {
+            var point = new DensityFunction.SinglePointContext(x, y, z);
+            points.add(point);
+            if (!sample.invoke(aquifer, point, -1.0).equals(baseline.invoke(aquifer, point, -1.0)))
+                throw new AssertionError("Changed nearest cells during sweep at " + point);
+        }
+        if (!TerrainMath.AQUIFER_SEARCH || TerrainMath.nearest(locations, 129, 6, 6, 0, 0, 0) < 0)
+            throw new AssertionError("Warm aquifer search was not exercised");
+        if (benchmark) {
+            var methods = List.of(MethodHandles.lookup().unreflect(baseline).bindTo(aquifer),
+                MethodHandles.lookup().unreflect(sample).bindTo(aquifer));
+            long[][] times = new long[2][11];
+            for (int r = -8; r < 11; r++) {
+                long expected = 0;
+                for (int k = 0; k < 2; k++) {
+                    int mode = (r + k) & 1;
+                    var handle = methods.get(mode);
+                    long sum = 0, begin = System.nanoTime();
+                    try {
+                        for (int repeat = 0; repeat < 30; repeat++)
+                            for (var point : points) sum += (long) handle.invokeExact(point, -1.0);
+                    } catch (Throwable failure) {
+                        throw new AssertionError(failure);
+                    }
+                    if (r >= 0) times[mode][r] = System.nanoTime() - begin;
+                    if (k == 1 && sum != expected) throw new AssertionError("Aquifer checksum");
+                    expected = sum;
+                }
+            }
+            for (var row : times) Arrays.sort(row);
+            System.out.printf("Warm aquifer search median: original %.3f ms, optimized %.3f ms%n",
+                times[0][5] / 1e6, times[1][5] / 1e6);
         }
     }
 

@@ -496,7 +496,7 @@ which work completes and include unsuccessful attempts. Compare exploration
 with travel through existing terrain. Set `FORGESCALE_CHUNK_TRACE=false` and
 recreate the container to remove the task wrappers and future observers.
 
-**Tests F through R: experimental world.** Test R starts from Test K's four
+**Tests F through S: experimental world.** Test S starts from Test K's four
 terrain workers and two each for structure heights and worldgen dispatch,
 then adjusts terrain and dispatch capacity. It requires the existing external volume
 `minecraft-forge-test-f`. The original `minecraft-forge-data` is not mounted.
@@ -511,8 +511,8 @@ volume mapping from `7e253d59`, set `FORGESCALE_PARALLEL_CHUNKS`,
 `FORGESCALE_COLUMN_NOISE`, `FORGESCALE_SHADOW_PATHS`, `FORGESCALE_FLIGHT_PRIORITY`,
 `FORGESCALE_REGION_QUERIES`, `FORGESCALE_ASYNC_READINESS`, `FORGESCALE_DEADLINES`,
 `FORGESCALE_STRUCTURE_DENSITY`, `FORGESCALE_FAST_WRAP`, `FORGESCALE_REGION_INDEX`,
-`FORGESCALE_ADAPTIVE_FLIGHT`, `FORGESCALE_ELASTIC_TICKETS`, `FORGESCALE_COLLISION_TURNS`
-`FORGESCALE_SPLIT_DENSITY` and `FORGESCALE_START_TURNS` to `false`, and
+`FORGESCALE_ADAPTIVE_FLIGHT`, `FORGESCALE_ELASTIC_TICKETS`, `FORGESCALE_COLLISION_TURNS`,
+`FORGESCALE_SPLIT_DENSITY`, `FORGESCALE_START_TURNS` and `FORGESCALE_AQUIFER_SEARCH` to `false`, and
 redeploy. Confirm the original volume is mounted, the three experimental
 worker counts are zero and the experimental switches are off. Keep the
 shared RNG fix separate from performance experiments. Do not delete either volume.
@@ -823,6 +823,16 @@ corner. No new worker or cache per dimension is required. The offline
 benchmark now checks sparse multi-octave noise with coordinate wrapping
 as well as individual samples. Disable terrain math for vanilla gradients
 or use the Test Q build to compare only the gradient change.
+
+**Test S: warm aquifer search (ForgeScale 2.9.0).** Check `ForgeScale
+aquifer search=true` at startup. If all twelve candidate positions are
+cached, ForgeScale ranks four cells per horizontal layer and merges the
+three nearest results, preserving vanilla tie order. Cold cells, grids
+larger than 1,024 slots and unsupported coordinates use the original
+search. Fluid selection and cache population stay on the original path.
+Set `FORGESCALE_AQUIFER_SEARCH=false` and recreate the container to disable
+only this search. Compare saved water and lava boundaries on identical
+snapshots; the offline benchmark measures warm searches, not fluid generation.
 
 **Predictive prefetch:** set `FORGESCALE_PREFETCH=true` with the
 scheduler enabled. Verify `ForgeScale predictive chunk tickets enabled` at startup.
