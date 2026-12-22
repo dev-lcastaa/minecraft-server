@@ -72,6 +72,14 @@ public final class ForgeScaleEntityDataTest {
         }
         for (var reader : readers) reader.join(10_000);
         if (failure.get() != null) throw new AssertionError("Concurrent read failed", failure.get());
+        // Every item added by define must be on the unlocked path, not the synchronized fallback.
+        if (ours) {
+            var itemsField = EntityDataMap.class.getDeclaredField("items");
+            itemsField.setAccessible(true);
+            var items = (Object[]) itemsField.get(mapField.get(data));
+            for (int id = 0; id <= 253; id++)
+                if (id >= items.length || items[id] == null) throw new AssertionError("Unpublished item " + id);
+        }
 
         if ((boolean) type.getMethod("m_135352_").invoke(data)) throw new AssertionError("New data is dirty");
         set.invoke(data, keys.get(7), 5);

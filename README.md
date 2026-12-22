@@ -480,6 +480,15 @@ searches off the server thread and the five costliest mob types. Mods with
 their own path finder are not counted. It changes no paths. Set
 `FORGESCALE_PATH_TRACE=false` and recreate the container to turn it off.
 
+**Path refresh budget.** Compose sets `FORGESCALE_PATH_BUDGET_US=3000`.
+Verify `ForgeScale path budget us=3000` at startup. Once path searches have
+used 3 ms in a tick, a mob chasing an entity keeps the unfinished path it is
+walking, provided it leads within 8 blocks of the target, and tries again the
+next time its AI asks. Mobs without a usable path still search, so one tick can
+exceed 3 ms. Under load, chasing mobs may react a little later to a moving
+target. `ForgeScale path budget: deferred=` counts kept paths every 1,200
+ticks. Set the value to `0` and recreate the container to turn it off.
+
 **Lock-free entity data reads.** Compose enables
 `FORGESCALE_LOCK_FREE_ENTITY_DATA`. Verify `ForgeScale lock-free entity
 data=true` at startup. Vanilla takes a read lock on every `SynchedEntityData`

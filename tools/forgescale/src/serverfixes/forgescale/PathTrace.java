@@ -32,11 +32,14 @@ public final class PathTrace {
 
     // Called from the PathFinder hook, possibly by mods that search on their own threads.
     public static long begin() {
-        return ENABLED ? System.nanoTime() : 0;
+        return ENABLED || PathBudget.NANOS > 0 ? System.nanoTime() : 0;
     }
 
     public static void end(Path path, Mob mob, long started) {
-        if (ENABLED) record(mob.m_6095_(), System.nanoTime() - started, path == null, Thread.currentThread() != owner);
+        if (started == 0) return;
+        long elapsed = System.nanoTime() - started;
+        PathBudget.spend(elapsed);
+        if (ENABLED) record(mob.m_6095_(), elapsed, path == null, Thread.currentThread() != owner);
     }
 
     static synchronized void record(EntityType<?> type, long elapsed, boolean failed, boolean foreign) {

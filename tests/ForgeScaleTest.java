@@ -1155,8 +1155,61 @@ public class ForgeScaleTest {
             throw new AssertionError("Path trace counters: " + window);
     }
 
+    private static void pathBudget() throws Exception {
+        var engine = new NashornScriptEngineFactory().getScriptEngine();
+        try (var script = ForgeScaleTest.class.getResourceAsStream("/coremods/path_budget.js")) {
+            engine.eval(new String(script.readAllBytes(), StandardCharsets.UTF_8));
+        }
+        engine.eval("var budget = initializeCoreMod().forgescale_path_budget");
+        var owner = new ClassNode();
+        new ClassReader((String) engine.eval("budget.target.class")).accept(owner, 0);
+        String name = (String) engine.eval("budget.target.methodName");
+        String desc = (String) engine.eval("budget.target.methodDesc");
+        var method = owner.methods.stream().filter(m -> m.name.equals(name) && m.desc.equals(desc))
+            .findFirst().orElseThrow();
+        engine.put("method", method);
+        engine.eval("budget.transformer(method)");
+        new Analyzer<>(new BasicVerifier()).analyze(owner.name, method);
+        // Link the patched class so the JVM's own verifier checks types and stack frames.
+        var writer = new ClassWriter(ClassWriter.COMPUTE_FRAMES);
+        owner.accept(writer);
+        byte[] patched = writer.toByteArray();
+        String binary = owner.name.replace('/', '.');
+        var loader = new ClassLoader(ForgeScaleTest.class.getClassLoader()) {
+            @Override protected Class<?> loadClass(String wanted, boolean resolve) throws ClassNotFoundException {
+                if (!wanted.equals(binary)) return super.loadClass(wanted, resolve);
+                var loaded = findLoadedClass(wanted);
+                return loaded != null ? loaded : defineClass(wanted, patched, 0, patched.length);
+            }
+        };
+        Class.forName(binary, true, loader);
+
+        var goal = new BlockPos(10, 64, 10);
+        var walking = new net.minecraft.world.level.pathfinder.Path(
+            new ArrayList<>(List.of(new net.minecraft.world.level.pathfinder.Node(1, 64, 1))), goal, false);
+        var finished = new net.minecraft.world.level.pathfinder.Path(new ArrayList<>(), goal, false);
+        var near = Set.of(new BlockPos(14, 66, 12));
+        var far = Set.of(new BlockPos(19, 64, 10));
+        PathBudget.start();
+        if (PathBudget.keep(walking, near, true)) throw new AssertionError("Deferred within budget");
+        PathBudget.spend(PathBudget.NANOS);
+        if (!PathBudget.keep(walking, near, true)) throw new AssertionError("Refresh not deferred");
+        if (PathBudget.keep(null, near, true) || PathBudget.keep(finished, near, true)
+                || PathBudget.keep(walking, far, true) || PathBudget.keep(walking, near, false))
+            throw new AssertionError("Deferred a search that was needed");
+        var foreign = new boolean[1];
+        var thread = new Thread(() -> foreign[0] = PathBudget.keep(walking, near, true));
+        thread.start();
+        thread.join();
+        if (foreign[0]) throw new AssertionError("Deferred off the server thread");
+        PathBudget.tick();
+        if (PathBudget.keep(walking, near, true)) throw new AssertionError("Budget not reset");
+        if (PathBudget.drain() != 1 || PathBudget.drain() != 0) throw new AssertionError("Deferral count");
+    }
+
     public static void main(String[] args) throws Exception {
         pathTrace();
+        pathBudget();
         var engine = new NashornScriptEngineFactory().getScriptEngine();
         try (var script = ForgeScaleTest.class.getResourceAsStream("/coremods/save.js")) {
             engine.eval(new String(script.readAllBytes(), StandardCharsets.UTF_8));

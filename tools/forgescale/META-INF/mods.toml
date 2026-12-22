@@ -6,7 +6,7 @@ modId="forgescale"
 version="2.15.0"
 displayName="ForgeScale"
 displayTest="IGNORE_SERVER_VERSION"
-description="Bounded worldgen dispatch, noise and biome graph reuse, terrain math, height caching, parallel terrain and structure height workers, chunk pipeline tracing, loaded-only queries, predictive prefetch and pipelined metadata saves pathfinding cost tracing and lock-free entity data reads."
+description="Bounded worldgen dispatch, noise and biome graph reuse, terrain math, height caching, parallel terrain and structure height workers, chunk pipeline tracing, loaded-only queries, predictive prefetch and pipelined metadata saves pathfinding cost tracing lock-free entity data reads and a path refresh budget."
 [[dependencies.forgescale]]
 modId="minecraft"
 mandatory=true

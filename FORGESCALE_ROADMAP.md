@@ -303,6 +303,20 @@ mutable `postProcess` state could be entered concurrently. Not observed.
     path search cost 0.16-0.18 ms per tick while quiet and at most 1.56 ms
     with the horde. No search returned no path or ran off-thread. **Deferred:**
     off-thread search is not worth its compatibility risk on this evidence.
+  - [ ] **Reopened 2026-12-22:** a horde with many crossbow pillagers put
+    path search at 9.8 ms per tick (13.7% of server thread time; 10.5% under
+    `RangedCrossbowAttackGoal`, about 3.6 ms per pillager search). Find why
+    the goal repaths so often and why each search is costly before deciding
+    between throttling and off-thread search.
+    - [x] 2026-12-22 investigation: `RangedCrossbowAttackGoal` asks again every
+      20-40 ticks, which with about 90 pillagers (assumed from the later kill
+      count) accounts for the call rate. The cost is per search: 3.5 ms, mostly
+      `WalkNodeEvaluator` block classification. Zombie villagers cost about
+      3.9 ms per search, so it is not specific to pillagers.
+    - [x] Built `FORGESCALE_PATH_BUDGET_US` (default 3000 in Compose): over
+      budget, entity chasers keep a usable unfinished path. Local tests only.
+    - [ ] Profile a similar horde live. Check `deferred=`, `msPerTick` and that
+      chasers still close in and attack. New searches are not capped.
 - [ ] **8. Optimize chunk loading and storage.** Measure stalls after changes
   and verify save durability.
   - [x] Identify synchronous chunk waits from Cold Sweat and Unusual End.
@@ -341,8 +355,13 @@ mutable `postProcess` state could be entered concurrently. Not observed.
     - [x] 2026-12-22: built behind `FORGESCALE_LOCK_FREE_ENTITY_DATA`. Local
       test runs the patched class with the switch on and off, including reads
       while entries are added. Not yet run live.
-    - [ ] Deploy, check startup and entity behavior, then profile a similar
-      horde and compare the `SynchedEntityData` share.
+    - [x] 2026-12-22 live on node004 (build 107): startup clean. Horde
+      profile (https://spark.lucko.me/nWFyv8OcU5, 120 s):
+      `SynchedEntityData` reads fell from 5.75% to 2.40% of server thread time
+      and the read lock from 1.82% to 0.01%. The horde was larger, so tick
+      times are not comparable. 2.28% remains in the new read itself, almost
+      all from `isAlive` in selectors; cause not identified.
+    - [ ] Confirm damage, death and animation behave normally in play.
 - [ ] **10. Prototype optional QUIC networking over UDP.** Test paired clients
   and server under packet loss. Verify Forge login, packet dependencies and
   TCP fallback. Measure network responsiveness separately from tick time.

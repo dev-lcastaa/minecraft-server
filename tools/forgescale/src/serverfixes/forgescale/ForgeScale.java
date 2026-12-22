@@ -68,6 +68,8 @@ public final class ForgeScale {
         LogUtils.getLogger().info("ForgeScale fluid noise={} start noise={}", ColumnNoise.FLUID, ColumnNoise.START);
         HeightCache.start();
         PathTrace.start();
+        PathBudget.start();
+        LogUtils.getLogger().info("ForgeScale path budget us={}", PathBudget.NANOS / 1000);
         LogUtils.getLogger().info("ForgeScale path trace={}", PathTrace.ENABLED);
         LogUtils.getLogger().info("ForgeScale lock-free entity data={}", EntityDataMap.ENABLED);
         adaptive = AdaptiveWorkers.start(ChunkWorkers.start(), WorldgenDispatcher.start());
@@ -164,6 +166,7 @@ public final class ForgeScale {
         long now = System.nanoTime();
         onTime = now - tickStart < 100_000_000L;
         tickStart = now;
+        PathBudget.tick();
         if (scheduler != null) scheduler.drain(8);
         if (prefetch != null) prefetch.beginTick(event.getServer());
         if (motion != null) motion.advance();
@@ -187,6 +190,7 @@ public final class ForgeScale {
             LoadedQueries.report();
             LoadedPredicates.report();
             PathTrace.report(1200);
+            PathBudget.report();
             summarize(snapshot);
         }
     }
