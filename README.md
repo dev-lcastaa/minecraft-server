@@ -913,13 +913,13 @@ waits, generated FULL/s, queue tails and saved structure integrity after reload.
 **Test W: same-dimension region scheduling (ForgeScale 2.13.0).** Check
 `ForgeScale ... parallelRegions=true`. `FORGESCALE_PARALLEL_REGIONS=false`
 restores the Test V serialized lane without disabling other optimizations.
-Biome and noise callbacks own one chunk each. Surface, carver and feature
-tasks may overlap only when their Minecraft `WorldGenRegion` footprints do
-not intersect. Their conflict radius comes from the matching `ChunkStatus`
-dependency range. Stage callbacks with unknown footprints, including
-structure starts and spawning, remain exclusive. The per-level cap is four
-active callbacks. Every exclusive callback waits for active region work,
-and blocks spatial jobs submitted behind it.
+Biome, noise, surface, carver and feature tasks may overlap only when their
+full Minecraft `WorldGenRegion` dependency bounds do not intersect. The lock
+uses the complete `ChunkStatus` range, conservatively covering neighboring
+chunks callbacks may read as well as write. Stage callbacks with unknown
+footprints, including structure starts and spawning, remain exclusive. The
+per-level cap is four active callbacks. Every exclusive callback waits for
+active region work and blocks spatial jobs submitted behind it.
 
 This protects writes/read visibility made through vanilla's bounded
 `WorldGenRegion` APIs. It cannot guard arbitrary mod code that reaches around

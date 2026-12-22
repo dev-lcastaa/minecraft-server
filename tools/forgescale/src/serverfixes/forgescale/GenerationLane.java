@@ -81,8 +81,8 @@ public final class GenerationLane {
     }
 
     static int spatialRadius(ChunkStatus status) {
-        if (status == ChunkStatus.f_62317_ || status == ChunkStatus.f_62318_) return 0;
-        if (status != ChunkStatus.f_62319_ && status != ChunkStatus.f_62320_
+        if (status != ChunkStatus.f_62317_ && status != ChunkStatus.f_62318_
+                && status != ChunkStatus.f_62319_ && status != ChunkStatus.f_62320_
                 && status != ChunkStatus.f_62322_) return -1;
         int radius = status.m_62488_();
         return radius >= 0 && radius <= 8 ? radius : -1;

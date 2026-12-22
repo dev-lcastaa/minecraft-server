@@ -199,12 +199,13 @@ unchanged. The log does not contain exact enqueue order, ticket availability
 or world state. Measure end-to-end stalls and throughput live before rollout.
 
 **Test W (mod 2.13.0):** Replace the same-dimension single-writer barrier
-with four bounded callback slots. Biome/noise callbacks own one chunk;
-surface, carver and feature callbacks may overlap only when their vanilla
-`WorldGenRegion` footprints do not intersect. The lock radius comes from the
-corresponding `ChunkStatus` range. All unknown callbacks remain exclusive,
-and worker-dispatched stages acquire the same region ownership before they
-run. Exclusive tasks fence spatial work both before and after the callback.
+with four bounded callback slots. Biome, noise, surface, carver and feature
+callbacks may overlap only when their full vanilla dependency-region bounds
+do not intersect. The lock radius comes from the corresponding `ChunkStatus`
+range, deliberately covering neighbor chunks that callbacks may read as well
+as write. All unknown callbacks remain exclusive, and worker-dispatched
+stages acquire the same region ownership before they run. Exclusive tasks
+fence spatial work both before and after the callback.
 
 This protects reads and writes through the supplied bounded region only.
 Mod callbacks that mutate shared `ServerLevel` or static state outside that
