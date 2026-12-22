@@ -450,9 +450,9 @@ elapsed milliseconds, dimension, chunk coordinates and callers. This measures
 the wait (including tasks run by Minecraft while waiting), not generation
 CPU time or the entire lookup. Diagnostics work with prefetch off.
 
-**Experimental chunk prefetch is off by default.** On an isolated world copy,
-set `FORGESCALE_PREFETCH=true` with the scheduler enabled and recreate the
-container. Verify `ForgeScale predictive chunk tickets enabled` at startup.
+**Compose enables experimental chunk prefetch by default for Test B.**
+Keep the scheduler enabled and parallel saves off. Verify
+`ForgeScale predictive chunk tickets enabled` at startup.
 Every five ticks a worker can project horizontal movement from detached
 positions. Gliding gets a longer lookahead. The server rechecks the player,
 dimension, border and chunk availability before requesting up to two new
@@ -461,7 +461,7 @@ up to 80 ticks each. Minecraft may generate additional neighboring chunks to
 service a ticket; the limit is not a cap on total loaded chunks or disk use.
 New requests pause when tick time is tight. `ForgeScale prefetch 1200 ticks`
 reports tickets requested, currently active tickets and throttled batches,
-not completed loads. Unset `FORGESCALE_PREFETCH` and recreate to revert.
+not completed loads. Set `FORGESCALE_PREFETCH=false` and recreate to revert.
 
 The default uses vanilla saving. On a separate copy of the world and volume,
 set `FORGESCALE_PARALLEL_SAVE=true` in the Compose environment and recreate the

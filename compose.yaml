@@ -14,7 +14,7 @@ services:
       USE_AIKAR_FLAGS: "TRUE"
       JVM_DD_OPTS: "chunky.maxWorkingCount=64"
       JVM_XX_OPTS: "-XX:+UseTransparentHugePages"
-      JAVA_TOOL_OPTIONS: "-Dforgescale.scheduler=${FORGESCALE_SCHEDULER:-true} -Dforgescale.prefetch=${FORGESCALE_PREFETCH:-false} -Dforgescale.parallelSave=${FORGESCALE_PARALLEL_SAVE:-false} -Xlog:gc*,safepoint:file=/data/logs/gc.log:time,uptime,level,tags:filecount=5,filesize=20M"
+      JAVA_TOOL_OPTIONS: "-Dforgescale.scheduler=${FORGESCALE_SCHEDULER:-true} -Dforgescale.prefetch=${FORGESCALE_PREFETCH:-true} -Dforgescale.parallelSave=${FORGESCALE_PARALLEL_SAVE:-false} -Xlog:gc*,safepoint:file=/data/logs/gc.log:time,uptime,level,tags:filecount=5,filesize=20M"
       ENABLE_RCON: "TRUE"
       RCON_PASSWORD: ${RCON_PASSWORD:?Set a strong RCON_PASSWORD outside source control}
       CFG_RCON_PASSWORD: ${RCON_PASSWORD:?Set a strong RCON_PASSWORD outside source control}

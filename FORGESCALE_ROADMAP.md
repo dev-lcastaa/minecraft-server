@@ -106,4 +106,7 @@ production rollout.
   duplicate suppression, ticket caps and expiry. ASM verified the timing hook
   on Forge's chunk lookup. Prefetch uses temporary tickets rather than calling
   `getChunkFuture`, which can block on the server thread. Live benefit is
-  unmeasured; leave prefetch opt-in.
+  unmeasured at this stage.
+- **2026-12-21 | Elytra comparison:** Test A with prefetch off recorded a
+  20.724 s synchronous chunk wait from SCP Ultimate's SCP-151 check. Compose
+  defaults prefetch on for Test B; parallel saves remain off.
