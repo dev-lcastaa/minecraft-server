@@ -938,9 +938,9 @@ non-overlapping footprints can fill spare slots. Once the lane drains, work
 behind that barrier cannot pass it. Region bounds and exclusive execution
 are unchanged. Set the flag to `false` for the Test W scheduling policy.
 
-**Test Y: concurrent chunk pipeline (ForgeScale 2.15.0).** On an isolated
-test world, set `FORGESCALE_CONCURRENT_PIPELINE=true` (requires
-`FORGESCALE_PARALLEL_REGIONS=true`) and confirm `concurrentPipeline=true` in
+**Test Y: concurrent chunk pipeline (ForgeScale 2.15.0).** Compose enables
+`FORGESCALE_CONCURRENT_PIPELINE=true` by default for the isolated test world
+(requires `FORGESCALE_PARALLEL_REGIONS=true`); confirm `concurrentPipeline=true` in
 the startup log. Each stage callback owns the chunks it writes, so separate
 chunks in one dimension generate at the same time. Every routed stage except
 `features` writes only its own chunk. The neighbor data it reads was finished
@@ -953,7 +953,7 @@ or modded statuses remain exclusive. `FORGESCALE_GENERATION_PARALLELISM`
 `executingPeak` and `avgExecuting` report callbacks actually running;
 `avgExecuting` is callback time divided by the report window. Minecraft and
 mod terrain code still compute every chunk; only scheduling and ownership
-changed. Unset the flag to restore the Test W/X policy.
+changed. Set the flag to `false` to restore the Test W/X policy.
 
 Verify that a seed still produces the same world before rollout. Use three
 fresh copies of the same fixed-seed world. Pregenerate the same Chunky area
