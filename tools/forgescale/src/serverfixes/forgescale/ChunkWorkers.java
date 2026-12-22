@@ -11,6 +11,7 @@ import java.util.concurrent.atomic.AtomicInteger;
 import java.util.concurrent.atomic.AtomicLong;
 import net.minecraft.server.level.ChunkHolder;
 import net.minecraft.server.level.ChunkLevel;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.chunk.ChunkAccess;
 import net.minecraft.world.level.chunk.ChunkStatus;
 import net.minecraft.world.level.chunk.ProtoChunk;
@@ -24,7 +25,7 @@ public final class ChunkWorkers implements AutoCloseable {
     private final AtomicInteger fallback = new AtomicInteger();
 
     // Only tag executors originating in the server's dependency-gated ChunkMap path.
-    record Source(ChunkWorkers owner, Executor original, boolean urgent) implements Executor {
+    record Source(ChunkWorkers owner, Executor original, boolean urgent, ChunkPriority priority) implements Executor {
         @Override public void execute(Runnable task) {
             original.execute(task);
         }
@@ -59,7 +60,11 @@ public final class ChunkWorkers implements AutoCloseable {
     }
 
     static ChunkWorkers start() {
-        if (Boolean.getBoolean("forgescale.parallelChunks")) current = new ChunkWorkers(2, 32);
+        if (Boolean.getBoolean("forgescale.parallelChunks")) {
+            int threads = Integer.parseInt(System.getProperty("forgescale.terrainWorkers", "2"));
+            if (threads < 1 || threads > 4) throw new IllegalArgumentException("terrainWorkers must be 1..4");
+            current = new ChunkWorkers(threads, 32);
+        }
         LogUtils.getLogger().info("ForgeScale terrain workers={}", current == null ? 0 : current.pool.getMaximumPoolSize());
         return current;
     }
@@ -75,24 +80,32 @@ public final class ChunkWorkers implements AutoCloseable {
         if (workers != null) LogUtils.getLogger().info("ForgeScale terrain fallback={}", workers.fallback.getAndSet(0));
     }
 
-    public static Executor tag(Executor vanilla, ChunkHolder holder, ChunkStatus status) {
+    public static Executor tag(Executor vanilla, ChunkHolder holder, ChunkStatus status, ServerLevel level) {
         var workers = current;
-        if (workers == null || (status != ChunkStatus.f_62317_ && status != ChunkStatus.f_62318_)) return vanilla;
-        return new Source(workers, vanilla, holder.m_140093_() <= ChunkLevel.m_287141_(ChunkStatus.f_62326_));
+        if (workers == null || (status != ChunkStatus.f_62317_ && status != ChunkStatus.f_62318_
+                && !(ChunkPriority.ENABLED && status == ChunkStatus.f_62319_))) return vanilla;
+        var pos = holder.m_140092_();
+        var priority = ChunkPriority.ENABLED
+            ? ChunkPriority.forStage(level, pos.f_45578_, pos.f_45579_, status) : null;
+        return new Source(workers, vanilla, holder.m_140093_() <= ChunkLevel.m_287141_(ChunkStatus.f_62326_), priority);
     }
 
     public static Executor route(Executor original, Executor dispatcher, ChunkAccess chunk, boolean release) {
         if (!(dispatcher instanceof Source source) || source.owner != current ||
                 chunk.getClass() != ProtoChunk.class || chunk.m_187675_() || chunk.m_183376_() != null)
             return original;
-        return source.owner.executor(original, source.urgent, release);
+        return source.owner.executor(original, source.urgent, release, source.priority);
     }
 
     Executor executor(Executor original, boolean urgent, boolean release) {
+        return executor(original, urgent, release, null);
+    }
+
+    private Executor executor(Executor original, boolean urgent, boolean release, ChunkPriority priority) {
         // Bound overtaking: unlock sections first, then FULL requests, without starving older work.
         int bonus = release ? 16 : urgent ? 8 : 0;
         return task -> {
-            if (!submit(task, bonus)) {
+            if (!submit(task, release || priority == null ? bonus : priority.bonus(bonus))) {
                 fallback.incrementAndGet();
                 original.execute(task);
             }

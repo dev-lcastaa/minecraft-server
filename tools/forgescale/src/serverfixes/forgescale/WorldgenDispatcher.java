@@ -71,14 +71,21 @@ public final class WorldgenDispatcher {
             var chunks = result == null ? null : result.left().orElse(null);
             if (chunks == null || chunks.isEmpty() || !eligible(chunks, parent)) {
                 serial.incrementAndGet();
-            } else if (workers.submit(task, urgent ? 8 : 0)) {
+            } else if (workers.submit(task, bonus(mailbox, urgent))) {
                 counter.incrementAndGet();
                 return;
             } else {
                 fallback.incrementAndGet();
             }
+
             mailbox.execute(task);
         };
+    }
+
+    private static int bonus(Executor mailbox, boolean urgent) {
+        int normal = urgent ? 8 : 0;
+        return mailbox instanceof ChunkWorkers.Source source && source.priority() != null
+            ? source.priority().bonus(normal) : normal;
     }
 
     private static boolean eligible(List<ChunkAccess> chunks, ChunkStatus parent) {

@@ -54,8 +54,13 @@ import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import org.objectweb.asm.ClassReader;
 import org.objectweb.asm.ClassWriter;
+import org.objectweb.asm.Opcodes;
 import org.objectweb.asm.tree.ClassNode;
+import org.objectweb.asm.tree.FieldInsnNode;
+import org.objectweb.asm.tree.InsnList;
+import org.objectweb.asm.tree.InsnNode;
 import org.objectweb.asm.tree.MethodInsnNode;
+import org.objectweb.asm.tree.VarInsnNode;
 import org.objectweb.asm.tree.analysis.Analyzer;
 import org.objectweb.asm.tree.analysis.BasicVerifier;
 import org.openjdk.nashorn.api.scripting.NashornScriptEngineFactory;
@@ -90,6 +95,8 @@ public class ForgeScaleTest {
             "aquifer", List.of("cell", "cell", "cell"), "grid_x", List.of("cell"),
             "grid_y", List.of("cell"), "grid_z", List.of("cell")));
         System.setProperty("forgescale.terrainMath", "true");
+        System.setProperty("forgescale.aquiferIndices", "true");
+        checkAquifer(math.get("net.minecraft.world.level.levelgen.Aquifer$NoiseBasedAquifer"));
         checkTerrainMath(math.get(ImprovedNoise.class.getName()), benchmark);
         checkHeightCache();
         checkNoiseGraph(noise);
@@ -138,6 +145,75 @@ public class ForgeScaleTest {
             }
         }
         return transformed;
+    }
+
+    public static void verifyCell(long[] locations, int index, long position) {
+        if (locations[index] != position) throw new AssertionError("Wrong fluid cache slot " + index);
+    }
+
+    private static void checkAquifer(ClassNode owner) throws Exception {
+        // Run the real transformed nearest-three loop without bootstrapping the Forge block registry.
+        var method = owner.methods.stream().filter(m -> m.name.equals("m_207104_")).findFirst().orElseThrow();
+        var code = method.instructions;
+        var start = Arrays.stream(code.toArray()).filter(n -> n.getOpcode() == Opcodes.DLOAD).findFirst().orElseThrow();
+        var end = Arrays.stream(code.toArray()).filter(n -> n.getOpcode() == Opcodes.ARETURN).skip(1).findFirst().orElseThrow();
+        while (start != end) {
+            var next = start.getNext();
+            code.remove(start);
+            start = next;
+        }
+        code.remove(end);
+        var checks = new InsnList();
+        int rank = 0;
+        FieldInsnNode first = null;
+        for (var node : code.toArray()) {
+            if (!(node instanceof FieldInsnNode field) || !field.name.equals("AQUIFER_INDICES")) continue;
+            if (first == null) first = field;
+            var cache = node.getNext();
+            while (cache.getOpcode() != Opcodes.GETFIELD) cache = cache.getNext();
+            var index = (VarInsnNode) cache.getNext();
+            checks.add(new VarInsnNode(Opcodes.ALOAD, 0));
+            checks.add(new FieldInsnNode(Opcodes.GETFIELD, owner.name, "f_157999_", "[J"));
+            checks.add(new VarInsnNode(Opcodes.ILOAD, index.var));
+            checks.add(new VarInsnNode(Opcodes.LLOAD, 14 + 2 * rank++));
+            checks.add(new MethodInsnNode(Opcodes.INVOKESTATIC, "serverfixes/forgescale/ForgeScaleTest",
+                "verifyCell", "([JIJ)V", false));
+        }
+        if (rank != 3) throw new AssertionError("Missing aquifer lookup");
+        checks.add(new InsnNode(Opcodes.ACONST_NULL));
+        checks.add(new InsnNode(Opcodes.ARETURN));
+        code.insertBefore(first, checks);
+        method.localVariables = null;
+        var writer = new ClassWriter(ClassWriter.COMPUTE_FRAMES);
+        owner.accept(writer);
+        var type = new ClassLoader(ForgeScaleTest.class.getClassLoader()) {
+            Class<?> load() {
+                var bytes = writer.toByteArray();
+                return defineClass(null, bytes, 0, bytes.length);
+            }
+        }.load();
+        var aquifer = allocate(type);
+        long[] locations = new long[6 * 6 * 6];
+        for (var field : type.getDeclaredFields()) {
+            if (field.getName().equals("f_157999_")) {
+                field.setAccessible(true);
+                field.set(aquifer, locations);
+            } else if (field.getName().matches("f_15800[2-6]_")) {
+                field.setAccessible(true);
+                field.setInt(aquifer, field.getName().matches("f_15800[56]_") ? 6 : -3);
+            }
+        }
+        var sample = type.getDeclaredMethod("m_207104_", DensityFunction.FunctionContext.class, double.class);
+        sample.setAccessible(true);
+        var random = new Random(42);
+        for (int pass = 0; pass < 2; pass++) {
+            int i = 0;
+            for (int y = -3; y < 3; y++) for (int z = -3; z < 3; z++) for (int x = -3; x < 3; x++)
+                locations[i++] = BlockPos.m_121882_(x * 16 + random.nextInt(pass == 0 ? 1 : 10),
+                    y * 12 + random.nextInt(pass == 0 ? 1 : 9), z * 16 + random.nextInt(pass == 0 ? 1 : 10));
+            for (int x = -16; x <= 16; x++) for (int z = -16; z <= 16; z++)
+                sample.invoke(aquifer, new DensityFunction.SinglePointContext(x, random.nextInt(32) - 16, z), -1.0);
+        }
     }
 
     private static void checkTerrainMath(ClassNode perlin, boolean benchmark) throws Exception {
@@ -457,12 +533,13 @@ public class ForgeScaleTest {
             }
         }.verify();
         Executor vanilla = Runnable::run;
-        if (ChunkWorkers.tag(vanilla, null, null) != vanilla || ChunkWorkers.route(vanilla, vanilla, null, false) != vanilla)
+        if (ChunkWorkers.tag(vanilla, null, null, null) != vanilla || ChunkWorkers.route(vanilla, vanilla, null, false) != vanilla)
             throw new AssertionError("Unmarked or disabled executor was rerouted");
         var chunk = allocate(ProtoChunk.class);
         System.setProperty("forgescale.parallelChunks", "true");
+        System.setProperty("forgescale.terrainWorkers", "4");
         var trace = ChunkPipeline.start();
-        var source = new ChunkWorkers.Source(ChunkWorkers.start(), vanilla, true);
+        var source = new ChunkWorkers.Source(ChunkWorkers.start(), vanilla, true, null);
         try {
             Executor supplier = ChunkWorkers.route(vanilla, source, chunk, false);
             Executor release = ChunkWorkers.route(source, source, chunk, true);
@@ -481,6 +558,7 @@ public class ForgeScaleTest {
             ChunkWorkers.stop();
             ChunkPipeline.stop();
             System.clearProperty("forgescale.parallelChunks");
+            System.clearProperty("forgescale.terrainWorkers");
         }
         if (ChunkWorkers.route(vanilla, source, chunk, false) != vanilla)
             throw new AssertionError("Stale generator source accepted");
@@ -659,7 +737,7 @@ public class ForgeScaleTest {
             .filter(MethodInsnNode.class::isInstance).map(MethodInsnNode.class::cast)
             .map(call -> call.name).toList();
         int wait = calls.indexOf("m_18701_");
-        if (wait <= 0 || !calls.get(wait - 1).equals("nanoTime") || !calls.get(wait + 1).equals("record")
+        if (wait <= 0 || !calls.contains("await") || !calls.get(wait - 1).equals("nanoTime") || !calls.get(wait + 1).equals("record")
                 || !calls.get(wait + 2).equals("join")) throw new AssertionError(calls);
 
         try (var script = ForgeScaleTest.class.getResourceAsStream("/coremods/loaded_queries.js")) {

@@ -29,6 +29,9 @@ public final class ForgeScale {
     private void started(ServerStartedEvent event) {
         window = new TickWindow();
         ChunkPipeline.start();
+        ChunkPriority.reset();
+        LogUtils.getLogger().info("ForgeScale urgent dependencies={} aquifer indices={}",
+            ChunkPriority.ENABLED, TerrainMath.AQUIFER_INDICES);
         NoiseGraph.start();
         LogUtils.getLogger().info("ForgeScale terrain math={}", TerrainMath.ENABLED);
         HeightCache.start();
@@ -46,7 +49,8 @@ public final class ForgeScale {
                 LogUtils.getLogger().warn("ForgeScale prefetch disabled: scheduler required");
             } else {
                 prefetch = new ChunkPrefetch();
-                LogUtils.getLogger().info("ForgeScale predictive chunk tickets enabled");
+                LogUtils.getLogger().info("ForgeScale predictive chunk tickets enabled, collision corridor={}",
+                    ChunkPrefetch.CORRIDOR);
             }
         }
         LoadedQueries.reset(prefetch);
@@ -55,6 +59,7 @@ public final class ForgeScale {
     }
 
     private void stopping(ServerStoppingEvent event) {
+        ChunkPriority.reset();
         HeightCache.stop();
         NoiseGraph.stop();
         WorldgenDispatcher.stop();
@@ -68,6 +73,7 @@ public final class ForgeScale {
     }
 
     private void stopped(ServerStoppedEvent event) {
+        ChunkPriority.reset();
         HeightCache.stop();
         NoiseGraph.stop();
         WorldgenDispatcher.stop();
@@ -93,6 +99,7 @@ public final class ForgeScale {
         var snapshot = window.begin(now, new TickWindow.WorldSnapshot(players.size(), gliding));
         if (snapshot != null) {
             ChunkPipeline.report();
+            ChunkPriority.report();
             NoiseGraph.report();
             HeightCache.report();
             ChunkWorkers.report();

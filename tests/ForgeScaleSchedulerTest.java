@@ -19,6 +19,7 @@ public class ForgeScaleSchedulerTest {
     public static void main(String[] args) throws Exception {
         priorityAndCapacity();
         ownershipAndShutdown();
+        dependencyPriority();
         terrainWorkers();
         structureHeights();
         loopTiming();
@@ -64,14 +65,39 @@ public class ForgeScaleSchedulerTest {
         }
     }
 
+    private static void dependencyPriority() {
+        System.setProperty("forgescale.urgentDependencies", "true");
+        var target = new Key("overworld", -5, 8);
+        var edge = new ChunkPriority(new Key("overworld", -7, 10), 2);
+        var outer = new ChunkPriority(new Key("overworld", -8, 10), 2);
+        var other = new ChunkPriority(new Key("nether", -5, 8), 2);
+        ChunkPriority.predict(java.util.Set.of(target));
+        int prediction = edge.bonus(0);
+        if (prediction <= 8 || outer.bonus(0) != 0 || other.bonus(8) != 8)
+            throw new AssertionError("Dependency footprint or dimension");
+        var first = new CompletableFuture<Void>();
+        var nested = new CompletableFuture<Void>();
+        ChunkPriority.await(target, first);
+        ChunkPriority.await(new Key("nether", -5, 8), nested);
+        nested.complete(null);
+        ChunkPriority.resume();
+        if (edge.bonus(0) <= prediction || other.bonus(0) != 0)
+            throw new AssertionError("Nested chunk wait");
+        first.completeExceptionally(new IllegalStateException());
+        ChunkPriority.resume();
+        if (edge.bonus(0) != prediction) throw new AssertionError("Stale wait");
+        ChunkPriority.reset();
+        if (edge.bonus(0) != 0) throw new AssertionError("Stale flight");
+    }
+
     private static void terrainWorkers() throws Exception {
-        var entered = new CountDownLatch(2);
+        var entered = new CountDownLatch(4);
         var release = new CompletableFuture<Void>();
         var fallback = new ArrayList<Runnable>();
-        try (var workers = new ChunkWorkers(2, 2)) {
+        try (var workers = new ChunkWorkers(4, 4)) {
             Executor terrain = workers.executor(fallback::add, false, false);
             var tasks = new ArrayList<CompletableFuture<Thread>>();
-            for (int i = 0; i < 2; i++) tasks.add(CompletableFuture.supplyAsync(() -> {
+            for (int i = 0; i < 4; i++) tasks.add(CompletableFuture.supplyAsync(() -> {
                 entered.countDown();
                 release.join();
                 return Thread.currentThread();
@@ -81,7 +107,7 @@ public class ForgeScaleSchedulerTest {
             if (overflow.isDone() || fallback.size() != 1) throw new AssertionError("Missing vanilla backpressure");
             fallback.remove(0).run();
             release.complete(null);
-            if (overflow.join() != 42 || tasks.get(0).get(5, TimeUnit.SECONDS) == tasks.get(1).get(5, TimeUnit.SECONDS))
+            if (overflow.join() != 42 || tasks.stream().map(CompletableFuture::join).distinct().count() != 4)
                 throw new AssertionError("Incorrect terrain results");
         } finally {
             release.complete(null);
@@ -242,7 +268,7 @@ public class ForgeScaleSchedulerTest {
         Position start = new Position(id, "overworld", 10, -1, true);
         Position west = new Position(id, "overworld", 0, -1, true);
         var motions = new ArrayList<>(List.of(new Motion(start, west)));
-        var planner = new ChunkPlanner(motions, 8);
+        var planner = new ChunkPlanner(motions, 8, false);
         motions.clear();
         var route = planner.compute();
         if (route.size() != 11 || !route.get(0).key().equals(new Key("overworld", -1, -1))
@@ -254,12 +280,19 @@ public class ForgeScaleSchedulerTest {
         if (!first.valid(west) || first.valid(portal) || first.valid(teleport) || first.valid(landed))
             throw new AssertionError("Stale result validation");
         var skipped = new ChunkPlanner(List.of(new Motion(west, portal), new Motion(west, teleport),
-            new Motion(west, west)), 8);
+            new Motion(west, west)), 8, true);
         if (!skipped.compute().isEmpty()) throw new AssertionError("Unusable motion produced work");
         var slower = new Motion(new Position(id, "nether", 0, 0, false),
             new Position(id, "nether", 5, 0, false));
-        var shared = new ChunkPlanner(List.of(slower, new Motion(start, west)), 8).compute();
+        var shared = new ChunkPlanner(List.of(slower, new Motion(start, west)), 8, false).compute();
         if (!shared.get(0).equals(first) || shared.size() != 13) throw new AssertionError(shared);
+        var diagonal = new Motion(new Position(id, "overworld", 9, 9, true),
+            new Position(id, "overworld", 15, 15, true));
+        var keys = new ChunkPlanner(List.of(diagonal), 8, true).compute().stream().map(Target::key).toList();
+        if (!keys.subList(0, 3).containsAll(List.of(new Key("overworld", 1, 1),
+                new Key("overworld", 1, 0), new Key("overworld", 0, 1)))
+                || keys.stream().distinct().count() != keys.size())
+            throw new AssertionError("Incomplete collision corridor " + keys);
     }
 
     private static void tickets() {

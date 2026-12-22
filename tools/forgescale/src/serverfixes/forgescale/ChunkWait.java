@@ -6,6 +6,7 @@ import net.minecraft.server.level.ServerChunkCache;
 
 public final class ChunkWait {
     public static void record(long start, long workerStart, long worldgenStart, ServerChunkCache cache, int x, int z) {
+        if (ChunkPriority.ENABLED) ChunkPriority.resume();
         long elapsed = System.nanoTime() - start;
         if (elapsed < 250_000_000L) return;
         long workerTime = ChunkPipeline.workerTime() - workerStart;

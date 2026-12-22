@@ -9,7 +9,7 @@ Check off a milestone when its acceptance criteria are met. Record the date,
 commit, evidence and any rollout decision below. A tested prototype is not a
 production rollout.
 
-## Current engine target: Test J biome setup and terrain math
+## Current engine target: Test K flight readiness and aquifer lookups
 
 Replace the scheduling of real chunk work, not the callers that request it.
 Keep existing compatibility hooks independently switchable; do not count
@@ -74,6 +74,14 @@ grid coordinates. Compare with Test I on fresh snapshot copies. Verify
 numerical and saved terrain equivalence before considering production.
 Keep entity ticks on the owner thread: Test I showed movement, collision,
 AI and Forge events inside entity ticks, not independent worker jobs.
+
+**Test K (mod 2.1.0):** Test J logged 97 collision-related waits out of
+104 slow chunk waits while the host averaged 59.48% idle. Test four terrain
+workers, bounded priority for predicted and blocking chunk dependencies on
+ForgeScale queues, swept flight corridor tickets and reuse of the nearest
+aquifer cell indices. Keep the serialized mailbox and publication ownership
+unchanged. Measure collision stalls and actual new terrain work separately
+from FULL responses; the Test I and J flights had different workloads.
 
 ## Milestones
 

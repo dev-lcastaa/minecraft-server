@@ -14,19 +14,28 @@ function initializeCoreMod() {
       transformer: function(method) {
         var nodes = method.instructions.toArray();
         var wait = null;
+        var future = -1;
         for (var i = 0; i < nodes.length; i++) {
           var node = nodes[i];
+          if (node.getOpcode() === O.INVOKEVIRTUAL && node.name === 'm_8456_' &&
+              nodes[i + 1].getOpcode() === O.ASTORE) future = nodes[i + 1].var;
           if (node.getOpcode() !== O.INVOKEVIRTUAL ||
               node.owner !== 'net/minecraft/server/level/ServerChunkCache$MainThreadExecutor' ||
               node.name !== 'm_18701_' || node.desc !== '(Ljava/util/function/BooleanSupplier;)V') continue;
           if (wait !== null) throw new Error('ForgeScale: ambiguous chunk wait');
           wait = node;
         }
-        if (wait === null) throw new Error('ForgeScale: missing chunk wait');
+        if (wait === null || future < 0) throw new Error('ForgeScale: missing chunk wait');
         var time = method.maxLocals;
         method.maxLocals += 6;
         method.maxStack += 9;
         var before = new InsnList();
+        before.add(new VarInsnNode(O.ALOAD, 0));
+        before.add(new VarInsnNode(O.ILOAD, 1));
+        before.add(new VarInsnNode(O.ILOAD, 2));
+        before.add(new VarInsnNode(O.ALOAD, future));
+        before.add(new MethodInsnNode(O.INVOKESTATIC, 'serverfixes/forgescale/ChunkPriority', 'await',
+          '(Lnet/minecraft/server/level/ServerChunkCache;IILjava/util/concurrent/CompletableFuture;)V', false));
         before.add(new MethodInsnNode(O.INVOKESTATIC, 'serverfixes/forgescale/ChunkPipeline', 'workerTime', '()J', false));
         before.add(new VarInsnNode(O.LSTORE, time + 2));
         before.add(new MethodInsnNode(O.INVOKESTATIC, 'serverfixes/forgescale/ChunkPipeline', 'worldgenTime', '()J', false));

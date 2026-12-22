@@ -18,6 +18,7 @@ import net.minecraft.world.level.ChunkPos;
 import serverfixes.forgescale.ChunkPlanner.*;
 
 final class ChunkPrefetch {
+    static final boolean CORRIDOR = Boolean.getBoolean("forgescale.collisionReadiness");
     static final int LIFETIME = 80;
     private static final TicketType<Long> TYPE = TicketType.m_9465_("forgescale_prefetch", Long::compare, LIFETIME);
     private final Map<UUID, Position> previous = new HashMap<>();
@@ -83,6 +84,11 @@ final class ChunkPrefetch {
             else throttled++;
             ready = List.of();
         }
+        if (ChunkPriority.ENABLED) {
+            var pending = new HashSet<>(tickets.active.keySet());
+            pending.removeAll(tickets.completed);
+            ChunkPriority.predict(pending);
+        }
         if (tick % ChunkPlanner.INTERVAL != 0) return;
         if (planning != null) {
             planning.cancel();
@@ -117,7 +123,7 @@ final class ChunkPrefetch {
         var priority = motions.stream().anyMatch(m -> m.to().gliding())
             ? Scheduler.Priority.URGENT : Scheduler.Priority.NORMAL;
         try {
-            planning = scheduler.submit(priority, new ChunkPlanner(motions, players.m_11312_()),
+            planning = scheduler.submit(priority, new ChunkPlanner(motions, players.m_11312_(), CORRIDOR),
                 () -> tick - sampled < ChunkPlanner.INTERVAL, plan -> ready = plan);
         } catch (RejectedExecutionException full) {
             throttled++;

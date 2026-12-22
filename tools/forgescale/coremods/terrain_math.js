@@ -2,6 +2,7 @@ function initializeCoreMod() {
   var O = Java.type('org.objectweb.asm.Opcodes');
   var List = Java.type('org.objectweb.asm.tree.InsnList');
   var Insn = Java.type('org.objectweb.asm.tree.InsnNode');
+  var IntInsn = Java.type('org.objectweb.asm.tree.IntInsnNode');
   var Var = Java.type('org.objectweb.asm.tree.VarInsnNode');
   var Field = Java.type('org.objectweb.asm.tree.FieldInsnNode');
   var Call = Java.type('org.objectweb.asm.tree.MethodInsnNode');
@@ -9,6 +10,66 @@ function initializeCoreMod() {
   var Jump = Java.type('org.objectweb.asm.tree.JumpInsnNode');
   var level = 'net.minecraft.world.level.levelgen.';
   var helper = 'serverfixes/forgescale/TerrainMath';
+
+  // Mirror vanilla's three nearest-position moves with their existing grid indices.
+  // A miss still calls the original fluid computation, including all cache writes.
+  function indices(method, nodes) {
+    var owner = 'net/minecraft/world/level/levelgen/Aquifer$NoiseBasedAquifer';
+    var fluid = 'Lnet/minecraft/world/level/levelgen/Aquifer$FluidStatus;';
+    var base = method.maxLocals;
+    method.maxLocals += 3;
+    method.maxStack += 3;
+    var moves = [];
+    var hits = 0;
+    var grid = false;
+    for (var i = 0; i < nodes.length; i++) {
+      var node = nodes[i];
+      var prev = nodes[i - 1];
+      if (node.getOpcode() === O.INVOKEVIRTUAL && node.owner === owner && node.name === 'm_158027_')
+        grid = nodes[i + 1].getOpcode() === O.ISTORE && nodes[i + 1].var === 26;
+      if (node.getOpcode() === O.LSTORE && (node.var === 14 || node.var === 16 || node.var === 18)) {
+        var copy = new List();
+        if (prev.getOpcode() === O.LCONST_0) {
+          copy.add(new Insn(O.ICONST_0));
+          moves.push(0);
+        } else if (prev.getOpcode() === O.LLOAD) {
+          copy.add(new Var(O.ILOAD, prev.var === 27 ? 26 : base + (prev.var - 14) / 2));
+          moves.push(prev.var);
+        } else throw new Error('ForgeScale: unknown aquifer candidate');
+        moves.push(node.var);
+        copy.add(new Var(O.ISTORE, base + (node.var - 14) / 2));
+        method.instructions.insert(node, copy);
+      }
+      if (node.getOpcode() !== O.INVOKEVIRTUAL || node.owner !== owner || node.name !== 'm_188445_') continue;
+      var receiver = nodes[i - 2];
+      if (receiver.getOpcode() !== O.ALOAD || receiver.var !== 0 || prev.getOpcode() !== O.LLOAD ||
+          prev.var !== 14 + 2 * hits || node.desc !== '(J)' + fluid)
+        throw new Error('ForgeScale: unknown aquifer fluid lookup');
+      var miss = new Label(), done = new Label();
+      var code = new List();
+      code.add(new Field(O.GETSTATIC, helper, 'AQUIFER_INDICES', 'Z'));
+      code.add(new Jump(O.IFEQ, miss));
+      // At extreme build heights a neighboring cell can wrap BlockPos's signed 12-bit Y.
+      code.add(new Var(O.ILOAD, 9));
+      code.add(new IntInsn(O.SIPUSH, -169));
+      code.add(new Jump(O.IF_ICMPLT, miss));
+      code.add(new Var(O.ILOAD, 9));
+      code.add(new IntInsn(O.SIPUSH, 168));
+      code.add(new Jump(O.IF_ICMPGT, miss));
+      code.add(new Var(O.ALOAD, 0));
+      code.add(new Field(O.GETFIELD, owner, 'f_157998_', '[' + fluid));
+      code.add(new Var(O.ILOAD, base + hits++));
+      code.add(new Insn(O.AALOAD));
+      code.add(new Insn(O.DUP));
+      code.add(new Jump(O.IFNONNULL, done));
+      code.add(new Insn(O.POP));
+      code.add(miss);
+      method.instructions.insertBefore(receiver, code);
+      method.instructions.insert(node, done);
+    }
+    if (!grid || hits !== 3 || moves.join(',') !== '0,14,0,16,0,18,16,18,14,16,27,14,16,18,27,16,27,18')
+      throw new Error('ForgeScale: unexpected aquifer nearest-cell layout');
+  }
 
   function fastPath(owner, name, desc, perlin) {
     return {
@@ -55,6 +116,7 @@ function initializeCoreMod() {
           method.instructions.set(node, new Call(O.INVOKESTATIC, helper, 'cell', '(II)I', false));
         }
         if (found !== sizes.length) throw new Error('ForgeScale: unexpected aquifer grid in ' + name);
+        if (sizes.length === 3) indices(method, nodes);
         return method;
       }
     };

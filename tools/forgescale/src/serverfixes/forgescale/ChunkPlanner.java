@@ -2,10 +2,11 @@ package serverfixes.forgescale;
 
 import java.util.ArrayList;
 import java.util.Comparator;
+import java.util.HashSet;
 import java.util.List;
 import java.util.UUID;
 
-record ChunkPlanner(List<Motion> motions, int viewDistance) implements Scheduler.Snapshot<List<ChunkPlanner.Target>> {
+record ChunkPlanner(List<Motion> motions, int viewDistance, boolean corridor) implements Scheduler.Snapshot<List<ChunkPlanner.Target>> {
     static final int INTERVAL = 5;
 
     record Position(UUID player, String dimension, double x, double z, boolean gliding) {}
@@ -35,12 +36,22 @@ record ChunkPlanner(List<Motion> motions, int viewDistance) implements Scheduler
             if (!(speed >= 0.5 && speed <= 8)) continue;
             double horizon = speed * (to.gliding() ? 60 : 30) + (to.gliding() ? 64 : 0);
             double reach = Math.min(horizon, 16 * Math.min(viewDistance + 3, 16));
-            int lastX = chunk(to.x()), lastZ = chunk(to.z());
+            var seen = new HashSet<Key>();
+            double lastX = to.x(), lastZ = to.z();
+            seen.add(new Key(to.dimension(), chunk(lastX), chunk(lastZ)));
             for (double offset = 4; offset <= reach; offset += 4) {
-                int x = chunk(to.x() + offset * dx / distance);
-                int z = chunk(to.z() + offset * dz / distance);
-                if (lastX == x && lastZ == z) continue;
-                targets.add(new Target(new Key(to.dimension(), x, z), to, offset / speed));
+                double x = to.x() + offset * dx / distance, z = to.z() + offset * dz / distance;
+                var center = new Key(to.dimension(), chunk(x), chunk(z));
+                if (seen.add(center)) targets.add(new Target(center, to, offset / speed));
+                if (corridor) {
+                    // Sweep the whole segment, including both sides of diagonal chunk crossings.
+                    for (int cx = chunk(Math.min(lastX, x) - 2); cx <= chunk(Math.max(lastX, x) + 2); cx++) {
+                        for (int cz = chunk(Math.min(lastZ, z) - 2); cz <= chunk(Math.max(lastZ, z) + 2); cz++) {
+                            var key = new Key(to.dimension(), cx, cz);
+                            if (seen.add(key)) targets.add(new Target(key, to, offset / speed));
+                        }
+                    }
+                }
                 lastX = x;
                 lastZ = z;
             }

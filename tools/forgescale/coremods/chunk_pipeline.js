@@ -59,8 +59,11 @@ function initializeCoreMod() {
             if (lane === 'worker') {
               wrap.add(new Var(O.ALOAD, 1));
               wrap.add(new Var(O.ALOAD, 2));
+              wrap.add(new Var(O.ALOAD, 0));
+              wrap.add(new Field(O.GETFIELD, 'net/minecraft/server/level/ChunkMap', 'f_140133_',
+                'Lnet/minecraft/server/level/ServerLevel;'));
               wrap.add(new Call(O.INVOKESTATIC, 'serverfixes/forgescale/ChunkWorkers', 'tag',
-                '(' + executor + holder + status + ')' + executor, false));
+                '(' + executor + holder + status + 'Lnet/minecraft/server/level/ServerLevel;)' + executor, false));
             }
             method.instructions.insert(node, wrap);
             wrapped++;

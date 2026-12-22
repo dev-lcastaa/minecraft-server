@@ -2,6 +2,7 @@ package serverfixes.forgescale;
 
 public final class TerrainMath {
     public static final boolean ENABLED = Boolean.getBoolean("forgescale.terrainMath");
+    public static final boolean AQUIFER_INDICES = Boolean.getBoolean("forgescale.aquiferIndices");
     private static volatile double[] gradients;
 
     public static int cell(int coordinate, int size) {

@@ -451,7 +451,7 @@ the wait (including tasks run by Minecraft while waiting), not generation
 CPU time or the entire lookup. Diagnostics work with prefetch off.
 
 **Loaded-only look checks.** Compose enables `FORGESCALE_LOADED_QUERIES`
-and disables predictive prefetch and parallel saves by default. Verify
+and disables parallel saves by default. Verify
 `ForgeScale loaded-only look checks=true` at startup. Only SCP Ultimate's
 SCP-151 look check and Unusual End's waystone overlay use this path. They
 reuse one ray result per invocation and stop at unavailable terrain instead
@@ -496,16 +496,18 @@ which work completes and include unsuccessful attempts. Compare exploration
 with travel through existing terrain. Set `FORGESCALE_CHUNK_TRACE=false` and
 recreate the container to remove the task wrappers and future observers.
 
-**Tests F through J: experimental world.** This temporary deployment enables two
-workers each for terrain, structure heights and worldgen dispatch. It requires the existing external volume
+**Tests F through K: experimental world.** Test K enables four terrain workers
+and two each for structure heights and worldgen dispatch. It requires the existing external volume
 `minecraft-forge-test-f`. The original `minecraft-forge-data` is not mounted.
 To restore it after testing, stop the test server, restore the production
 volume mapping from `7e253d59`, set `FORGESCALE_PARALLEL_CHUNKS`,
 `FORGESCALE_PARALLEL_STRUCTURES`, `FORGESCALE_WORLDGEN_DISPATCHER`,
-`FORGESCALE_NOISE_GRAPH`, `FORGESCALE_HEIGHT_CACHE`, `FORGESCALE_BIOME_GRAPH`
-and `FORGESCALE_TERRAIN_MATH` to `false`, and
+`FORGESCALE_NOISE_GRAPH`, `FORGESCALE_HEIGHT_CACHE`, `FORGESCALE_BIOME_GRAPH`,
+`FORGESCALE_TERRAIN_MATH`, `FORGESCALE_URGENT_DEPENDENCIES`,
+`FORGESCALE_AQUIFER_INDICES`, `FORGESCALE_COLLISION_READINESS` and
+`FORGESCALE_PREFETCH` to `false`, and
 redeploy. Confirm the original volume is mounted, the three experimental
-worker counts are zero and the Test I/J switches are off. Do not delete either volume.
+worker counts are zero and the Test I/J/K switches are off. Do not delete either volume.
 
 **Test F:** Run the same route twice from fresh copies of one snapshot, first with
 `FORGESCALE_PARALLEL_CHUNKS=false`, then `true`. Keep chunk tracing on and
@@ -614,7 +616,33 @@ biome and noise latency, FULL completions per second and loop p99.
 Use `FORGESCALE_BENCHMARK=1` with the engine tests for the optional
 synthetic Perlin comparison; this is not a server throughput measurement.
 
-**Optional predictive prefetch:** set `FORGESCALE_PREFETCH=true` with the
+**Test K: flight readiness and aquifer lookups (ForgeScale 2.1.0).**
+For the Test J baseline (also before replaying older tests), set
+`FORGESCALE_TERRAIN_WORKERS=2`, turn all four switches below off and recreate
+the container. Test K defaults to four terrain workers (valid range 1–4),
+with the same 32 outstanding tasks and two dispatcher workers.
+
+- `FORGESCALE_PREFETCH` and `FORGESCALE_COLLISION_READINESS` enable the
+  bounded tickets below and expand each projected segment by two blocks
+  on either side, including diagonal crossings. Disabling just the corridor
+  restores centerline prediction. Movement and collision checks stay vanilla.
+- `FORGESCALE_URGENT_DEPENDENCIES` uses Minecraft's status distance to
+  prioritize newly submitted biome, noise and surface work near synchronous
+  waits and pending ticket targets in the same dimension. Section release
+  has the largest priority bonus, then waits, predictions and FULL tickets.
+  It does not reorder the vanilla mailbox or bypass dependency futures.
+- `FORGESCALE_AQUIFER_INDICES` carries the three nearest cell indices alongside
+  vanilla positions to read the aquifer's own fluid cache directly. Misses
+  and extreme vertical cells use vanilla lookup. No cross-chunk cache.
+
+Verify `ForgeScale terrain workers=4`, `urgent dependencies=true`,
+`aquifer indices=true` and `collision corridor=true`. Compare dependency
+promotions, terrain queue depth and peak concurrency, ticket readiness,
+collision wait totals, loop p99 and newly generated terrain on identical
+routes from fresh snapshot copies. Keep the watchdog enabled and repeat
+Test J's saved terrain checks before any rollout.
+
+**Predictive prefetch:** set `FORGESCALE_PREFETCH=true` with the
 scheduler enabled. Verify `ForgeScale predictive chunk tickets enabled` at startup.
 Every five ticks a worker can project horizontal movement from detached
 positions. Gliding gets a longer lookahead. The server rechecks the player,
