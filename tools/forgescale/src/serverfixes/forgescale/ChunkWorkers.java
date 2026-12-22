@@ -2,13 +2,12 @@ package serverfixes.forgescale;
 
 import com.mojang.logging.LogUtils;
 import java.util.concurrent.Executor;
-import java.util.concurrent.PriorityBlockingQueue;
+import java.util.concurrent.LinkedBlockingQueue;
 import java.util.concurrent.RejectedExecutionException;
 import java.util.concurrent.Semaphore;
 import java.util.concurrent.ThreadPoolExecutor;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicInteger;
-import java.util.concurrent.atomic.AtomicLong;
 import net.minecraft.server.level.ChunkHolder;
 import net.minecraft.server.level.ChunkLevel;
 import net.minecraft.server.level.ServerLevel;
@@ -21,24 +20,13 @@ public final class ChunkWorkers implements AutoCloseable {
     private final ThreadPoolExecutor pool;
     private final String lane;
     private final Semaphore slots;
-    private final AtomicLong sequence = new AtomicLong();
+    private final WorldgenDispatcher.Turns turns = new WorldgenDispatcher.Turns();
     private final AtomicInteger fallback = new AtomicInteger();
 
     // Only tag executors originating in the server's dependency-gated ChunkMap path.
     record Source(ChunkWorkers owner, Executor original, boolean urgent, ChunkPriority priority) implements Executor {
         @Override public void execute(Runnable task) {
             original.execute(task);
-        }
-    }
-
-    record Job(long rank, long order, Runnable task) implements Runnable, Comparable<Job> {
-        @Override public int compareTo(Job other) {
-            int priority = Long.compare(rank, other.rank);
-            return priority == 0 ? Long.compare(order, other.order) : priority;
-        }
-
-        @Override public void run() {
-            task.run();
         }
     }
 
@@ -51,7 +39,7 @@ public final class ChunkWorkers implements AutoCloseable {
         slots = new Semaphore(capacity);
         var ids = new AtomicInteger();
         pool = new ThreadPoolExecutor(threads, threads, 30, TimeUnit.SECONDS,
-            new PriorityBlockingQueue<>(), job -> {
+            new LinkedBlockingQueue<>(), job -> {
                 var thread = new Thread(job, "ForgeScale " + lane + " " + ids.incrementAndGet());
                 thread.setDaemon(true);
                 return thread;
@@ -106,9 +94,9 @@ public final class ChunkWorkers implements AutoCloseable {
 
     private Executor executor(Executor original, boolean urgent, boolean release, ChunkPriority priority) {
         // Bound overtaking: unlock sections first, then FULL requests, without starving older work.
-        int bonus = release ? 16 : urgent ? 8 : 0;
+        int bonus = release ? (ChunkPriority.DEADLINES ? 32 : 16) : urgent ? 8 : 0;
         return task -> {
-            if (!submit(task, release || priority == null ? bonus : priority.bonus(bonus))) {
+            if (!submit(task, bonus, release ? null : priority)) {
                 fallback.incrementAndGet();
                 original.execute(task);
             }
@@ -116,16 +104,21 @@ public final class ChunkWorkers implements AutoCloseable {
     }
 
     boolean submit(Runnable task, int bonus) {
+        return submit(task, bonus, null);
+    }
+
+    boolean submit(Runnable task, int bonus, ChunkPriority priority) {
         if (!slots.tryAcquire()) return false;
+        int initial = !ChunkPriority.DEADLINES && priority != null ? priority.bonus(bonus) : bonus;
         Executor traced = ChunkPipeline.dispatch(job -> {
-            long order = sequence.getAndIncrement();
-            pool.execute(new Job(order - bonus, order, () -> {
+            boolean accepted = turns.submit(pool, () -> {
                 try {
                     job.run();
                 } finally {
                     slots.release();
                 }
-            }));
+            }, initial, ChunkPriority.DEADLINES ? priority : null);
+            if (!accepted) throw new IllegalStateException("ForgeScale pool admission exceeded turn capacity");
         }, lane);
         try {
             traced.execute(task);

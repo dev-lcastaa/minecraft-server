@@ -114,7 +114,7 @@ final class PathProbe {
         return new Grid(cells, goal, height);
     }
 
-    void capture(LivingEvent.LivingTickEvent event, Scheduler scheduler) {
+    void capture(LivingEvent.LivingTickEvent event, Scheduler scheduler, RegionQueries regions) {
         if (Thread.currentThread() != owner || attempts >= 2 || !(event.getEntity() instanceof Mob mob)
                 || (mob.m_19879_() & 15) != (tick & 15) || !(mob.m_9236_() instanceof ServerLevel level)
                 || !(mob.m_21573_() instanceof GroundPathNavigation nav) || nav.m_26571_()
@@ -135,7 +135,9 @@ final class PathProbe {
         if (grid == null || !grid.level(CENTER, 0) || !grid.level(grid.goal, dy)) return;
         UUID id = mob.m_20148_();
         try {
-            pending.add(scheduler.submit(Scheduler.Priority.BACKGROUND, grid, () -> true,
+            var priority = regions != null && regions.nearby(level, mob)
+                ? Scheduler.Priority.NORMAL : Scheduler.Priority.BACKGROUND;
+            pending.add(scheduler.submit(priority, grid, () -> true,
                 route -> compare(level, id, origin, goal, path, index, length, grid, route)));
             submitted++;
         } catch (RejectedExecutionException full) {

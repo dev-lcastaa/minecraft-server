@@ -39,6 +39,11 @@ services:
         -Dforgescale.shadowPaths=${FORGESCALE_SHADOW_PATHS:-true}
         -Dforgescale.flightPriority=${FORGESCALE_FLIGHT_PRIORITY:-true}
         -Dforgescale.regionQueries=${FORGESCALE_REGION_QUERIES:-true}
+        -Dforgescale.asyncReadiness=${FORGESCALE_ASYNC_READINESS:-true}
+        -Dforgescale.deadlines=${FORGESCALE_DEADLINES:-true}
+        -Dforgescale.structureDensity=${FORGESCALE_STRUCTURE_DENSITY:-true}
+        -Dforgescale.fastWrap=${FORGESCALE_FAST_WRAP:-true}
+        -Dforgescale.regionIndex=${FORGESCALE_REGION_INDEX:-true}
         -Dforgescale.loadedQueries=${FORGESCALE_LOADED_QUERIES:-true}
         -Dforgescale.loadedPredicates=${FORGESCALE_LOADED_PREDICATES:-true}
         -Dforgescale.parallelSave=${FORGESCALE_PARALLEL_SAVE:-false}

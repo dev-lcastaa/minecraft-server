@@ -17,6 +17,8 @@ import static serverfixes.forgescale.Scheduler.Priority.*;
 
 public class ForgeScaleSchedulerTest {
     public static void main(String[] args) throws Exception {
+        System.setProperty("forgescale.deadlines", "true");
+        System.setProperty("forgescale.regionIndex", "true");
         priorityAndCapacity();
         ownershipAndShutdown();
         dependencyPriority();
@@ -30,7 +32,28 @@ public class ForgeScaleSchedulerTest {
         loopTiming();
         prediction();
         tickets();
+        readiness();
         if (args.length > 0) benchmark();
+    }
+
+    public static void densitySlice() throws Exception {
+        var noise = new net.minecraft.world.level.levelgen.synth.BlendedNoise(
+            new net.minecraft.world.level.levelgen.LegacyRandomSource(132), .25, .125, 80, 160, 8);
+        try (var pool = new ChunkWorkers(2, 8, "structure")) {
+            var heights = new StructureHeights(pool);
+            var slice = new StructureHeights.Slice();
+            slice.stride = 8;
+            if (slice.lookup(heights, noise, -32, -64, 8) != null) throw new AssertionError("First sample not vanilla");
+            slice.values.get(5, TimeUnit.SECONDS);
+            for (int y = -56; y <= 64; y += 8) {
+                var point = new net.minecraft.world.level.levelgen.DensityFunction.SinglePointContext(-32, y, 8);
+                double actual = slice.lookup(heights, noise, -32, y, 8);
+                if (Double.doubleToRawLongBits(actual) != Double.doubleToRawLongBits(noise.m_207386_(point)))
+                    throw new AssertionError("Changed density at " + y);
+            }
+            if (slice.lookup(heights, noise, -32, 3, 8) != null || slice.lookup(heights, noise, -32, 72, 8) != null
+                    || slice.lookup(heights, noise, -32, 0, 9) != null) throw new AssertionError("Wrong density reuse");
+        }
     }
 
     private static void structureHeights() throws Exception {
@@ -111,6 +134,13 @@ public class ForgeScaleSchedulerTest {
         if (edge.bonus(0) != prediction) throw new AssertionError("Stale wait");
         ChunkPriority.reset();
         if (edge.bonus(0) != 0) throw new AssertionError("Stale flight");
+        var imminent = new Key("overworld", 12, 9);
+        var near = new ChunkPriority(imminent, 0);
+        ChunkPriority.flight(java.util.Map.of(target, 26, imminent, 2));
+        if (edge.rankBonus(0) >= near.rankBonus(0) || other.rankBonus(0) != 0
+                || new ChunkPriority(new Key("overworld", 13, 9), 0).rankBonus(0) <= 8)
+            throw new AssertionError("Deadline or neighbor footprint");
+        ChunkPriority.reset();
     }
 
     private static void shadowPaths() {
@@ -141,10 +171,11 @@ public class ForgeScaleSchedulerTest {
     }
 
     private static void regionQueries() {
-        var points = new ArrayList<>(List.of(new RegionQueries.Point("a", -16, 0, 0),
-            new RegionQueries.Point("a", 0, 0, 0), new RegionQueries.Point("a", 0, 17, 0),
-            new RegionQueries.Point("b", 0, 0, 0), new RegionQueries.Point("a", -1, 0, 1),
-            new RegionQueries.Point("a", 320, 0, 0)));
+        var points = new ArrayList<>(List.of(new RegionQueries.Point("a", -16, 0, 0, UUID.randomUUID()),
+            new RegionQueries.Point("a", 0, 0, 0, UUID.randomUUID()), new RegionQueries.Point("a", 0, 17, 0, UUID.randomUUID()),
+            new RegionQueries.Point("b", 0, 0, 0, UUID.randomUUID()), new RegionQueries.Point("a", -1, 0, 1, UUID.randomUUID()),
+            new RegionQueries.Point("a", 320, 0, 0, UUID.randomUUID())));
+        var first = points.get(0);
         var even = new RegionQueries.Search(points, 0);
         var odd = new RegionQueries.Search(points, 1);
         points.clear();
@@ -152,10 +183,14 @@ public class ForgeScaleSchedulerTest {
         var b = odd.compute();
         if (a.nearby() != 1 || b.nearby() != 2 || a.comparisons() + b.comparisons() != 6)
             throw new AssertionError("Missing or duplicate cross-region pairs");
+        var key = new RegionQueries.Region("a", -1, 0);
+        if (!b.index().get(key).contains(first) || a.index().containsKey(key)
+                || a.index().get(new RegionQueries.Region("b", 0, 0)).size() != 1)
+            throw new AssertionError("Incorrect region index ownership");
     }
 
     private static void orderedStarts() {
-        var queue = new WorldgenDispatcher.StartQueue();
+        var queue = new WorldgenDispatcher.Turns();
         var turns = new ArrayList<Runnable>();
         var results = new ArrayList<Integer>();
         try {
@@ -179,9 +214,9 @@ public class ForgeScaleSchedulerTest {
         results.clear();
         queue.submit(turns::add, () -> results.add(1), 8);
         queue.submit(turns::add, () -> results.add(2), 0, dependency);
-        ChunkPriority.flight(java.util.Set.of(target));
+        ChunkPriority.flight(java.util.Map.of(target, 4));
         turns.forEach(Runnable::run);
-        ChunkPriority.flight(java.util.Set.of());
+        ChunkPriority.flight(java.util.Map.of());
         if (!results.equals(List.of(2, 1)) || dependency.bonus(0) != 0)
             throw new AssertionError("Missed late flight priority or expired target");
     }
@@ -244,6 +279,26 @@ public class ForgeScaleSchedulerTest {
     }
 
     private static void terrainWorkers() throws Exception {
+        var busy = new CompletableFuture<Void>();
+        var started = new CountDownLatch(1);
+        var drained = new CountDownLatch(3);
+        var observed = new ArrayList<Integer>();
+        try (var pool = new ChunkWorkers(1, 4)) {
+            pool.submit(() -> { started.countDown(); busy.join(); }, 0);
+            if (!started.await(5, TimeUnit.SECONDS)) throw new AssertionError("No worker");
+            var far = new Key("a", 3, 4);
+            var close = new Key("a", 4, 5);
+            pool.submit(() -> { observed.add(1); drained.countDown(); }, 0, new ChunkPriority(far, 0));
+            pool.submit(() -> { observed.add(2); drained.countDown(); }, 0, new ChunkPriority(close, 0));
+            pool.executor(Runnable::run, false, true).execute(() -> { observed.add(3); drained.countDown(); });
+            ChunkPriority.flight(java.util.Map.of(far, 25, close, 1));
+            busy.complete(null);
+            if (!drained.await(5, TimeUnit.SECONDS) || !observed.equals(List.of(3, 2, 1)))
+                throw new AssertionError("Queued deadline refresh displaced cleanup " + observed);
+        } finally {
+            busy.complete(null);
+            ChunkPriority.reset();
+        }
         var entered = new CountDownLatch(4);
         var release = new CompletableFuture<Void>();
         var fallback = new ArrayList<Runnable>();
@@ -429,6 +484,11 @@ public class ForgeScaleSchedulerTest {
         Position portal = new Position(id, "nether", 0, -1, true);
         Position teleport = new Position(id, "overworld", 500, -1, true);
         Position landed = new Position(id, "overworld", 0, -1, false);
+        var imminent = ChunkPlanner.imminent(west, -3, 0);
+        if (imminent.isEmpty() || imminent.stream().anyMatch(t -> t.arrival() > 8)
+                || !ChunkPlanner.imminent(landed, -3, 0).isEmpty()
+                || !ChunkPlanner.imminent(west, Double.NaN, 1).isEmpty())
+            throw new AssertionError("Unbounded immediate trajectory");
         Target first = route.get(0);
         if (!first.valid(west) || first.valid(portal) || first.valid(teleport) || first.valid(landed))
             throw new AssertionError("Stale result validation");
@@ -461,7 +521,8 @@ public class ForgeScaleSchedulerTest {
                 if (target.key().x() == 0) return null;
                 if (acquired.contains(target.key())) throw new AssertionError("Duplicate request");
                 acquired.add(target.key());
-                return new ChunkPrefetch.Request(() -> target.key().x() == 1, () -> released.add(target.key()));
+                return new ChunkPrefetch.Request(() -> target.key().x() == 1, () -> released.add(target.key()),
+                    () -> { throw new AssertionError("Unexpected request"); });
             });
             if (added != (tick == 15 ? 0 : 2)) throw new AssertionError("Admission limit");
         }
@@ -479,6 +540,39 @@ public class ForgeScaleSchedulerTest {
         tickets.expire(Long.MAX_VALUE);
         tickets.expire(Long.MAX_VALUE);
         if (released.size() != 6 || !released.containsAll(acquired)) throw new AssertionError("Ticket leak");
+    }
+
+    private static void readiness() {
+        var tickets = new ChunkPrefetch.Tickets();
+        var origin = new Position(UUID.randomUUID(), "overworld", 0, 0, true);
+        var key = new Key("overworld", 1, 1);
+        var future = new CompletableFuture<Boolean>();
+        var released = new AtomicInteger();
+        var loaded = new java.util.concurrent.atomic.AtomicBoolean();
+        tickets.admit(List.of(new Target(key, origin, 8)), 0, target ->
+            new ChunkPrefetch.Request(loaded::get, released::incrementAndGet, () -> future));
+        tickets.pump();
+        tickets.pump();
+        if (tickets.started != 1 || future.isDone()) throw new AssertionError("Duplicate or blocked request");
+        future.complete(true);
+        tickets.expire(10);
+        tickets.recycle(java.util.Set.of(), 10);
+        if (released.get() != 0) throw new AssertionError("Released before publication");
+        loaded.set(true);
+        tickets.expire(11);
+        tickets.recycle(java.util.Set.of(key), 11);
+        if (released.get() != 0) throw new AssertionError("Dropped corridor ticket");
+        tickets.recycle(java.util.Set.of(), 12);
+        tickets.expire(Long.MAX_VALUE);
+        if (released.get() != 1 || tickets.recycled != 1) throw new AssertionError("Ticket not recycled once");
+        var attempts = new AtomicInteger();
+        tickets.admit(List.of(new Target(key, origin, 8)), 14, target ->
+            new ChunkPrefetch.Request(() -> false, released::incrementAndGet,
+                () -> CompletableFuture.completedFuture(attempts.incrementAndGet() > 1)));
+        for (int i = 0; i < 5; i++) tickets.pump();
+        tickets.expire(Long.MAX_VALUE);
+        if (attempts.get() != 2 || tickets.unavailable != 1 || released.get() != 2)
+            throw new AssertionError("Missing holder not retried or successful request repeated");
     }
 
     private static void benchmark() throws Exception {

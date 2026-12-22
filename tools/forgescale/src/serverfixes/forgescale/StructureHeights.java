@@ -16,6 +16,9 @@ import net.minecraft.world.level.NoiseColumn;
 import net.minecraft.world.level.chunk.ChunkGenerator;
 import net.minecraft.world.level.chunk.ProtoChunk;
 import net.minecraft.world.level.levelgen.Heightmap;
+import net.minecraft.world.level.levelgen.DensityFunction;
+import net.minecraft.world.level.levelgen.NoiseChunk;
+import net.minecraft.world.level.levelgen.synth.BlendedNoise;
 import net.minecraft.world.level.levelgen.NoiseBasedChunkGenerator;
 import net.minecraft.world.level.levelgen.RandomState;
 import net.minecraft.world.level.levelgen.structure.Structure;
@@ -23,6 +26,9 @@ import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemp
 
 public final class StructureHeights {
     static final boolean COLUMNS = Boolean.getBoolean("forgescale.startColumns");
+    public static final boolean DENSITY = Boolean.getBoolean("forgescale.structureDensity");
+    private static final ThreadLocal<Slice> slice = new ThreadLocal<>();
+    private final AtomicInteger launches = new AtomicInteger(), reused = new AtomicInteger();
     private final AtomicInteger columnBatches = new AtomicInteger();
     private static volatile StructureHeights current;
     private final ChunkWorkers workers;
@@ -55,10 +61,69 @@ public final class StructureHeights {
         var active = current;
         if (active != null) LogUtils.getLogger().info(
             "ForgeScale structure heights: cornerBatches={} prepared={} used={} ready={} fallback={} "
-                + "offloaded={} claimed={} failed={} columnBatches={}",
+                + "offloaded={} claimed={} failed={} columnBatches={} densityBatches={} densityHits={}",
             active.corners.getAndSet(0), active.prepared.getAndSet(0), active.used.getAndSet(0),
             active.ready.getAndSet(0), active.fallback.getAndSet(0), active.offloaded.getAndSet(0),
-            active.claimed.getAndSet(0), active.failed.getAndSet(0), active.columnBatches.getAndSet(0));
+            active.claimed.getAndSet(0), active.failed.getAndSet(0), active.columnBatches.getAndSet(0),
+            active.launches.getAndSet(0), active.reused.getAndSet(0));
+    }
+
+    static void runStart(Runnable task) {
+        var previous = slice.get();
+        slice.set(new Slice());
+        try {
+            task.run();
+        } finally {
+            if (previous == null) slice.remove();
+            else slice.set(previous);
+        }
+    }
+
+    static final class Slice {
+        int stride, x, z, first;
+        BlendedNoise source;
+        FutureTask<double[]> values;
+
+        Double lookup(StructureHeights pool, BlendedNoise noise, int cx, int y, int cz) {
+            if (source != noise || x != cx || z != cz) {
+                x = cx;
+                z = cz;
+                source = noise;
+                first = y;
+                int step = stride;
+                // Only immutable vanilla noise and primitive coordinates cross the thread boundary.
+                values = pool.submit((px, pz) -> {
+                    double[] result = new double[16];
+                    for (int i = 0; i < result.length; i++)
+                        result[i] = noise.m_207386_(new DensityFunction.SinglePointContext(px, y + (i + 1) * step, pz));
+                    return result;
+                }, cx, cz);
+                if (values != null) pool.launches.incrementAndGet();
+                return null;
+            }
+            int delta = y - first;
+            if (values == null || delta <= 0 || delta % stride != 0 || delta / stride > 16 || !values.isDone())
+                return null;
+            double[] data = completed(values);
+            pool.reused.incrementAndGet();
+            return data[delta / stride - 1];
+        }
+    }
+
+    public static void beginSlice(int stride) {
+        var state = slice.get();
+        if (state != null) {
+            state.stride = stride;
+            state.source = null;
+        }
+    }
+
+    public static Double blend(BlendedNoise noise, DensityFunction.FunctionContext context) {
+        var active = current;
+        if (active == null || noise.getClass() != BlendedNoise.class || !(context instanceof NoiseChunk)) return null;
+        var state = slice.get();
+        return state == null || state.stride <= 0 ? null
+            : state.lookup(active, noise, context.m_207115_(), context.m_207114_(), context.m_207113_());
     }
 
     private static IntBinaryOperator sampler(ChunkGenerator generator, LevelHeightAccessor height, RandomState random) {
@@ -117,6 +182,10 @@ public final class StructureHeights {
         if (task == null) return sample.apply(x, z);
         // Claim queued work on demand rather than waiting behind other structure batches.
         task.run();
+        return completed(task);
+    }
+
+    private static <T> T completed(FutureTask<T> task) {
         try {
             return task.get();
         } catch (ExecutionException failure) {

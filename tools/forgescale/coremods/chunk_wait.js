@@ -4,6 +4,38 @@ function initializeCoreMod() {
   var MethodInsnNode = Java.type('org.objectweb.asm.tree.MethodInsnNode');
   var VarInsnNode = Java.type('org.objectweb.asm.tree.VarInsnNode');
   return {
+    forgescale_readiness: {
+      target: {type: 'CLASS', name: 'net.minecraft.server.level.ServerChunkCache'},
+      transformer: function(owner) {
+        var Method = Java.type('org.objectweb.asm.tree.MethodNode');
+        var Insn = Java.type('org.objectweb.asm.tree.InsnNode');
+        var Field = Java.type('org.objectweb.asm.tree.FieldInsnNode');
+        var status = 'net/minecraft/world/level/chunk/ChunkStatus';
+        var future = 'Ljava/util/concurrent/CompletableFuture;';
+        var desc = '(IIL' + status + ';Z)' + future;
+        var found = false;
+        for (var i = 0; i < owner.methods.size(); i++) {
+          var m = owner.methods.get(i);
+          if (m.name === 'm_8456_' && m.desc === desc) found = true;
+        }
+        if (!found) throw new Error('ForgeScale: missing nonblocking chunk request');
+        var method = new Method(O.ACC_PUBLIC | O.ACC_SYNTHETIC, 'forgescale$requestFull', '(II)' + future, null, null);
+        var code = method.instructions;
+        code.add(new VarInsnNode(O.ALOAD, 0));
+        code.add(new VarInsnNode(O.ILOAD, 1));
+        code.add(new VarInsnNode(O.ILOAD, 2));
+        code.add(new Field(O.GETSTATIC, status, 'f_62326_', 'L' + status + ';'));
+        // false: never force a distance-manager update or create an UNKNOWN ticket.
+        code.add(new Insn(O.ICONST_0));
+        code.add(new MethodInsnNode(O.INVOKEVIRTUAL, owner.name, 'm_8456_', desc, false));
+        code.add(new Insn(O.ARETURN));
+        method.maxStack = 5;
+        method.maxLocals = 3;
+        owner.interfaces.add('serverfixes/forgescale/ChunkReadiness');
+        owner.methods.add(method);
+        return owner;
+      }
+    },
     forgescale_level_random: {
       target: {
         type: 'METHOD', class: 'net.minecraft.world.level.Level', methodName: '<init>',

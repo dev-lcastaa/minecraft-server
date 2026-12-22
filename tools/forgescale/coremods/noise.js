@@ -4,6 +4,8 @@ function initializeCoreMod() {
   var Insn = Java.type('org.objectweb.asm.tree.InsnNode');
   var Var = Java.type('org.objectweb.asm.tree.VarInsnNode');
   var Call = Java.type('org.objectweb.asm.tree.MethodInsnNode');
+  var Field = Java.type('org.objectweb.asm.tree.FieldInsnNode');
+  var heights = 'serverfixes/forgescale/StructureHeights';
   var Label = Java.type('org.objectweb.asm.tree.LabelNode');
   var Jump = Java.type('org.objectweb.asm.tree.JumpInsnNode');
   var level = 'net/minecraft/world/level/levelgen/';
@@ -74,6 +76,41 @@ function initializeCoreMod() {
   }
 
   return {
+    forgescale_slice: {
+      target: target('NoiseChunk', 'm_209220_', '(ZI)V'),
+      transformer: function(method) {
+        var code = new List(), original = new Label();
+        code.add(new Field(O.GETSTATIC, heights, 'DENSITY', 'Z'));
+        code.add(new Jump(O.IFEQ, original));
+        code.add(new Var(O.ALOAD, 0));
+        code.add(new Field(O.GETFIELD, level + 'NoiseChunk', 'f_209171_', 'I'));
+        code.add(new Call(O.INVOKESTATIC, heights, 'beginSlice', '(I)V', false));
+        code.add(original);
+        method.instructions.insert(code);
+        return method;
+      }
+    },
+    forgescale_blend: {
+      target: target('synth.BlendedNoise', 'm_207386_', '(L' + level + 'DensityFunction$FunctionContext;)D'),
+      transformer: function(method) {
+        var code = new List(), miss = new Label(), original = new Label();
+        code.add(new Field(O.GETSTATIC, heights, 'DENSITY', 'Z'));
+        code.add(new Jump(O.IFEQ, original));
+        code.add(new Var(O.ALOAD, 0));
+        code.add(new Var(O.ALOAD, 1));
+        code.add(new Call(O.INVOKESTATIC, heights, 'blend',
+          '(L' + level + 'synth/BlendedNoise;L' + level + 'DensityFunction$FunctionContext;)Ljava/lang/Double;', false));
+        code.add(new Insn(O.DUP));
+        code.add(new Jump(O.IFNULL, miss));
+        code.add(new Call(O.INVOKEVIRTUAL, 'java/lang/Double', 'doubleValue', '()D', false));
+        code.add(new Insn(O.DRETURN));
+        code.add(miss);
+        code.add(new Insn(O.POP));
+        code.add(original);
+        method.instructions.insert(code);
+        return method;
+      }
+    },
     forgescale_column_noise: {
       target: target('DensityFunction$NoiseHolder', 'm_224006_', '(DDD)D'),
       transformer: function(method) {

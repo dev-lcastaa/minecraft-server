@@ -496,7 +496,7 @@ which work completes and include unsuccessful attempts. Compare exploration
 with travel through existing terrain. Set `FORGESCALE_CHUNK_TRACE=false` and
 recreate the container to remove the task wrappers and future observers.
 
-**Tests F through N: experimental world.** Test N starts from Test K's four
+**Tests F through O: experimental world.** Test O starts from Test K's four
 terrain workers and two each for structure heights and worldgen dispatch,
 then adjusts terrain and dispatch capacity. It requires the existing external volume
 `minecraft-forge-test-f`. The original `minecraft-forge-data` is not mounted.
@@ -509,7 +509,8 @@ volume mapping from `7e253d59`, set `FORGESCALE_PARALLEL_CHUNKS`,
 `FORGESCALE_PREFETCH`, `FORGESCALE_EXPANDED_DISPATCH`, `FORGESCALE_ADAPTIVE_WORKERS`,
 `FORGESCALE_AQUIFER_SURFACE`, `FORGESCALE_ENTITY_MOTION`, `FORGESCALE_START_COLUMNS`,
 `FORGESCALE_COLUMN_NOISE`, `FORGESCALE_SHADOW_PATHS`, `FORGESCALE_FLIGHT_PRIORITY`
-and `FORGESCALE_REGION_QUERIES` to `false`, and
+`FORGESCALE_REGION_QUERIES`, `FORGESCALE_ASYNC_READINESS`, `FORGESCALE_DEADLINES`,
+`FORGESCALE_STRUCTURE_DENSITY`, `FORGESCALE_FAST_WRAP` and `FORGESCALE_REGION_INDEX` to `false`, and
 redeploy. Confirm the original volume is mounted, the three experimental
 worker counts are zero and the experimental switches are off. Keep the
 shared RNG fix separate from performance experiments. Do not delete either volume.
@@ -737,6 +738,44 @@ To disable Test N experiments, set these five switches to `false` and
 recreate the container. Leave shared RNG protection and the watchdog on.
 For an exact Test M comparison use its original build and configuration.
 
+**Test O: early FULL requests and arrival deadlines (ForgeScale 2.5.0).**
+The following switches default on in the test container. Set all five to
+`false` and recreate it to disable these experiments. Keep RNG protection
+and the watchdog on. Compare against Test N on identical snapshot copies.
+
+- `FORGESCALE_ASYNC_READINESS` requires prefetch. Check `FULL bridge verified`
+  at startup. After ticket admission the server can schedule or reuse the
+  real FULL future for an eligible holder without forcing a distance update,
+  joining it or calling the blocking public wrapper. An unavailable holder can
+  retry while leased. Only observed publication counts as ready. A completed
+  lease outside the latest plan can be recycled after ten ticks. With collision
+  readiness enabled, each tick also checks eight ticks of gliding velocity
+  before movement. Both predictors share two admissions per five ticks and
+  six active tickets. Monitor `immediate`, `futureRequests`, `unavailable`,
+  `failed`, `recycled` and `expiredUnready`.
+- `FORGESCALE_DEADLINES` with urgent dependencies rechecks pending terrain,
+  dispatcher and ordered structure jobs when a worker becomes free. Nearer
+  arrivals take precedence, with a smaller bonus for adjacent dependencies
+  near imminent flight or blocked requests. Release work and actual waits
+  rank highest. Compare `incompleteWaits`, `anticipatedWaits`, `neighborPromotions`
+  and slow waits' `forecast` (ETA in ticks or outside prediction; `+ticket`
+  means a pending prefetch hint). Required reads still wait if not ready:
+  no placeholder chunks, skipped collisions or deferred mutations.
+- `FORGESCALE_STRUCTURE_DENSITY` uses the existing bounded structure pool
+  during ordered starts. On the first vanilla blended-noise sample of a
+  column, compute up to 16 further Y samples on detached coordinates. Use
+  only finished results matching the exact sampler, X/Z and Y step; otherwise
+  evaluate normally. Compare `densityHits` to `16 * densityBatches`, worker
+  occupancy and structure latency. The work is speculative.
+- `FORGESCALE_FAST_WRAP` skips Perlin coordinate wrapping only where the
+  original calculation subtracts zero. Boundary and nonfinite inputs retain
+  vanilla arithmetic. Compare terrain time and saved blocks and fluids.
+- `FORGESCALE_REGION_INDEX` retains the latest sampled region buckets for
+  at most ten ticks. A live, same-level mob validated within 16 blocks can
+  raise a shadow path probe from background to normal priority. Check
+  `indexQueries` and `validatedHits`. The partial index cannot establish
+  absence and never replaces authoritative entity searches.
+
 **Predictive prefetch:** set `FORGESCALE_PREFETCH=true` with the
 scheduler enabled. Verify `ForgeScale predictive chunk tickets enabled` at startup.
 Every five ticks a worker can project horizontal movement from detached
@@ -745,7 +784,7 @@ dimension, border and chunk availability before requesting up to two new
 non-forced FULL tickets per plan. At most six ForgeScale tickets are held for
 up to 80 ticks each. Minecraft may generate additional neighboring chunks to
 service a ticket; the limit is not a cap on total loaded chunks or disk use.
-New requests pause when tick time is tight. `ForgeScale prefetch 1200 ticks`
+Long-range admissions pause when tick time is tight. `ForgeScale prefetch 1200 ticks`
 reports requests, active tickets, throttled batches, first observed readiness
 (`ready`), summed ticks to readiness (`readyTicksTotal`) and expirations
 without observed readiness (`expiredUnready`). `rayHits` and `rayMisses`

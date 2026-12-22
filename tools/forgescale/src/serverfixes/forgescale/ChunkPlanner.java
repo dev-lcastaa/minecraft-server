@@ -24,7 +24,17 @@ record ChunkPlanner(List<Motion> motions, int viewDistance, boolean corridor) im
         motions = List.copyOf(motions);
     }
 
+    static List<Target> imminent(Position pos, double vx, double vz) {
+        if (!pos.gliding() || !Double.isFinite(vx) || !Double.isFinite(vz)) return List.of();
+        var from = new Position(pos.player(), pos.dimension(), pos.x() - vx * INTERVAL, pos.z() - vz * INTERVAL, true);
+        return new ChunkPlanner(List.of(new Motion(from, pos)), 1, true).project(8);
+    }
+
     @Override public List<Target> compute() {
+        return project(Double.POSITIVE_INFINITY);
+    }
+
+    private List<Target> project(double ticks) {
         var targets = new ArrayList<Target>();
         for (Motion motion : motions) {
             Position from = motion.from(), to = motion.to();
@@ -35,7 +45,7 @@ record ChunkPlanner(List<Motion> motions, int viewDistance, boolean corridor) im
             // Ignore walking, jitter and large jumps such as teleports.
             if (!(speed >= 0.5 && speed <= 8)) continue;
             double horizon = speed * (to.gliding() ? 60 : 30) + (to.gliding() ? 64 : 0);
-            double reach = Math.min(horizon, 16 * Math.min(viewDistance + 3, 16));
+            double reach = Math.min(ticks * speed, Math.min(horizon, 16 * Math.min(viewDistance + 3, 16)));
             var seen = new HashSet<Key>();
             double lastX = to.x(), lastZ = to.z();
             seen.add(new Key(to.dimension(), chunk(lastX), chunk(lastZ)));

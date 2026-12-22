@@ -7,9 +7,12 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
+import java.util.Set;
+import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.RejectedExecutionException;
 import java.util.function.BooleanSupplier;
 import java.util.function.Function;
+import java.util.function.Supplier;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -19,29 +22,79 @@ import serverfixes.forgescale.ChunkPlanner.*;
 
 final class ChunkPrefetch {
     static final boolean CORRIDOR = Boolean.getBoolean("forgescale.collisionReadiness");
+    static final boolean ASYNC = Boolean.getBoolean("forgescale.asyncReadiness");
     static final int LIFETIME = 80;
     private static final TicketType<Long> TYPE = TicketType.m_9465_("forgescale_prefetch", Long::compare, LIFETIME);
     private final Map<UUID, Position> previous = new HashMap<>();
     private final Tickets tickets = new Tickets();
     private List<Target> ready = List.of();
     private List<Target> corridor = List.of();
-    private long expires;
+    private long expires, plannedAt;
     private Scheduler.Ticket planning;
     private long tick;
-    private int requested, throttled;
+    private int requested, throttled, immediate, admissions;
 
-    record Request(BooleanSupplier loaded, Runnable release) {}
+    record Request(BooleanSupplier loaded, Runnable release, Supplier<CompletableFuture<Boolean>> start) {}
 
     static final class Tickets {
         private record Lease(long expires, Request request) {}
-        private final Map<Key, Lease> active = new HashMap<>();
+        private final Map<Key, Lease> active = new java.util.LinkedHashMap<>();
         private final HashSet<Key> completed = new HashSet<>();
-        int loaded, expired, hits, misses, readyTicks;
+        private final Map<Key, CompletableFuture<Boolean>> futures = new HashMap<>();
+        int loaded, expired, hits, misses, readyTicks, started, recycled, unavailable, failed;
+
+        void pump() {
+            int budget = 2;
+            var retry = new ArrayList<Key>();
+            for (var entry : active.entrySet()) {
+                var key = entry.getKey();
+                if (completed.contains(key)) continue;
+                var future = futures.get(key);
+                if (future != null) {
+                    if (!future.isDone() || future.isCompletedExceptionally() || future.getNow(false)) continue;
+                    futures.remove(key);
+                    unavailable++;
+                    retry.add(key);
+                    continue;
+                }
+                if (budget == 0) continue;
+                var request = entry.getValue().request.start.get();
+                futures.put(key, request);
+                request.whenComplete((result, failure) -> {
+                    if (failure != null) LogUtils.getLogger().error("ForgeScale FULL request failed for {}", key, failure);
+                });
+                started++;
+                budget--;
+            }
+            for (var key : retry) {
+                var lease = active.remove(key);
+                active.put(key, lease);
+            }
+        }
+
+        void recycle(Set<Key> needed, long tick) {
+            active.entrySet().removeIf(entry -> {
+                var key = entry.getKey();
+                var lease = entry.getValue();
+                if (!completed.contains(key) || needed.contains(key) || tick < lease.expires - LIFETIME + 10)
+                    return false;
+                completed.remove(key);
+                var future = futures.remove(key);
+                if (future != null && future.isCompletedExceptionally()) failed++;
+                lease.request.release.run();
+                recycled++;
+                return true;
+            });
+        }
 
         int admit(List<Target> targets, long tick, Function<Target, Request> acquire) {
+            return admit(targets, tick, 2, acquire);
+        }
+
+        int admit(List<Target> targets, long tick, int limit, Function<Target, Request> acquire) {
             int added = 0;
             for (Target target : targets) {
-                if (added == 2 || active.size() >= 6) break;
+                if (added >= limit || active.size() >= 6) break;
                 if (active.containsKey(target.key())) continue;
                 Request request = acquire.apply(target);
                 if (request == null) continue;
@@ -68,6 +121,8 @@ final class ChunkPrefetch {
                 }
                 if (tick < lease.expires()) return false;
                 if (!completed.remove(key)) expired++;
+                var future = futures.remove(key);
+                if (future != null && future.isCompletedExceptionally()) failed++;
                 lease.request().release().run();
                 return true;
             });
@@ -78,22 +133,59 @@ final class ChunkPrefetch {
         tickets.observe(new Key(level.m_46472_().m_135782_().toString(), x, z), available);
     }
 
+    void beginTick(MinecraftServer server) {
+        if (!ASYNC) return;
+        if (tick % ChunkPlanner.INTERVAL == 0) admissions = 2;
+        tickets.pump();
+        if (!CORRIDOR) return;
+        var imminent = new ArrayList<Target>();
+        for (var player : server.m_6846_().m_11314_()) {
+            if (!player.m_21255_()) continue;
+            var v = player.m_20184_();
+            imminent.addAll(ChunkPlanner.imminent(position(player), v.f_82479_, v.f_82481_));
+        }
+        imminent.sort(java.util.Comparator.comparingDouble(Target::arrival));
+        if (ChunkPriority.FLIGHT) prioritize(server, imminent, tick);
+        int added = tickets.admit(imminent, tick, admissions, target -> request(server, target));
+        immediate += added;
+        requested += added;
+        admissions -= added;
+    }
+
+    private void prioritize(MinecraftServer server, List<Target> imminent, long now) {
+        var urgent = new HashMap<Key, Integer>();
+        addMissing(server, urgent, imminent, 0);
+        if (now < expires) addMissing(server, urgent, corridor, ChunkPriority.DEADLINES ? (int) (now - plannedAt) : 0);
+        ChunkPriority.flight(urgent);
+    }
+
+    private static void addMissing(MinecraftServer server, Map<Key, Integer> urgent, List<Target> targets, int age) {
+        for (Target target : targets) {
+            int eta = (int) Math.ceil(target.arrival()) - age;
+            if (urgent.size() == 8 || eta > 30) break;
+            if (missing(server, target) != null) urgent.merge(target.key(), eta, Math::min);
+        }
+    }
+
     void endTick(MinecraftServer server, Scheduler scheduler, boolean spareTime) {
         tick++;
         tickets.expire(tick);
-        if (ChunkPriority.FLIGHT && CORRIDOR) {
-            if (tick >= expires) corridor = List.of();
-            var urgent = new HashSet<Key>();
-            for (Target target : corridor) {
-                if (urgent.size() == 8 || target.arrival() > 30) break;
-                if (missing(server, target) != null) urgent.add(target.key());
-            }
-            ChunkPriority.flight(urgent);
-        }
+        if (ChunkPriority.FLIGHT && CORRIDOR && !ASYNC) prioritize(server, List.of(), tick);
         if (!ready.isEmpty()) {
-            if (spareTime) requested += tickets.admit(ready, tick, target -> request(server, target));
-            else throttled++;
-            ready = List.of();
+            if (ASYNC) {
+                var needed = new HashSet<Key>();
+                for (var target : ready) needed.add(target.key());
+                tickets.recycle(needed, tick);
+            }
+            if (spareTime) {
+                int added = tickets.admit(ready, tick, ASYNC ? admissions : 2, target -> request(server, target));
+                if (ASYNC) admissions -= added;
+                requested += added;
+                ready = List.of();
+            } else {
+                throttled++;
+                if (!ASYNC || tick - plannedAt >= ChunkPlanner.INTERVAL) ready = List.of();
+            }
         }
         if (ChunkPriority.ENABLED) {
             var pending = new HashSet<>(tickets.active.keySet());
@@ -119,9 +211,12 @@ final class ChunkPrefetch {
         previous.putAll(current);
         if (tick % 1200 == 0) {
             LogUtils.getLogger().info("ForgeScale prefetch 1200 ticks: requested={} active={} throttled={} "
-                    + "ready={} readyTicksTotal={} expiredUnready={} rayHits={} rayMisses={}",
+                    + "ready={} readyTicksTotal={} expiredUnready={} rayHits={} rayMisses={} "
+                    + "futureRequests={} unavailable={} recycled={} immediate={} failed={}",
                 requested, tickets.active.size(), throttled, tickets.loaded, tickets.readyTicks,
-                tickets.expired, tickets.hits, tickets.misses);
+                tickets.expired, tickets.hits, tickets.misses, tickets.started, tickets.unavailable, tickets.recycled, immediate, tickets.failed);
+            immediate = tickets.failed = 0;
+            tickets.started = tickets.unavailable = tickets.recycled = 0;
             requested = throttled = 0;
             tickets.loaded = tickets.readyTicks = tickets.expired = tickets.hits = tickets.misses = 0;
         }
@@ -137,6 +232,7 @@ final class ChunkPrefetch {
             planning = scheduler.submit(priority, new ChunkPlanner(motions, players.m_11312_(), CORRIDOR),
                 () -> tick - sampled < ChunkPlanner.INTERVAL, plan -> {
                     ready = plan;
+                    plannedAt = sampled;
                     if (ChunkPriority.FLIGHT && CORRIDOR) {
                         corridor = plan;
                         expires = sampled + ChunkPlanner.INTERVAL + 1;
@@ -170,10 +266,11 @@ final class ChunkPrefetch {
         var key = target.key();
         var pos = new ChunkPos(key.x(), key.z());
         var chunks = level.m_7726_();
-        // getChunkFuture can managedBlock on this thread. Let Minecraft service a FULL ticket instead.
         chunks.m_8387_(TYPE, pos, 0, pos.m_45588_());
         return new Request(() -> chunks.m_7131_(key.x(), key.z()) != null,
-            () -> chunks.m_8438_(TYPE, pos, 0, pos.m_45588_()));
+            () -> chunks.m_8438_(TYPE, pos, 0, pos.m_45588_()),
+            () -> ((ChunkReadiness) chunks).forgescale$requestFull(key.x(), key.z())
+                .thenApply(result -> result.left().isPresent()));
     }
 
     void close() {

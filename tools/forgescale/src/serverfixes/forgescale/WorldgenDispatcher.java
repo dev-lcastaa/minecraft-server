@@ -20,7 +20,7 @@ import net.minecraft.world.level.levelgen.NoiseBasedChunkGenerator;
 public final class WorldgenDispatcher {
     static final boolean EXPANDED = Boolean.getBoolean("forgescale.expandedDispatch");
     private static volatile WorldgenDispatcher current;
-    private final WeakHashMap<ServerLevel, StartQueue> starts = new WeakHashMap<>();
+    private final WeakHashMap<ServerLevel, Turns> starts = new WeakHashMap<>();
     private final AtomicInteger ordered = new AtomicInteger();
     private final AtomicInteger references = new AtomicInteger();
     private final AtomicInteger lighting = new AtomicInteger();
@@ -66,9 +66,9 @@ public final class WorldgenDispatcher {
         if (active == null) return mailbox;
         boolean urgent = holder.m_140093_() <= ChunkLevel.m_287141_(ChunkStatus.f_62326_);
         if (EXPANDED && status == ChunkStatus.f_62315_ && generator instanceof NoiseBasedChunkGenerator) {
-            StartQueue queue;
+            Turns queue;
             synchronized (active.starts) {
-                queue = active.starts.computeIfAbsent(level, ignored -> new StartQueue());
+                queue = active.starts.computeIfAbsent(level, ignored -> new Turns());
             }
             return task -> {
                 var result = dependencies.getNow(null);
@@ -76,7 +76,8 @@ public final class WorldgenDispatcher {
                 if (chunks != null && !chunks.isEmpty() && eligible(chunks, status.m_62482_())) {
                     var priority = ChunkPriority.FLIGHT && mailbox instanceof ChunkWorkers.Source source
                         ? source.priority() : null;
-                    if (queue.submit(mailbox, task, priority == null ? bonus(mailbox, urgent) : urgent ? 8 : 0, priority)) {
+                    Runnable start = StructureHeights.DENSITY ? () -> StructureHeights.runStart(task) : task;
+                    if (queue.submit(mailbox, start, priority == null ? bonus(mailbox, urgent) : urgent ? 8 : 0, priority)) {
                         active.ordered.incrementAndGet();
                         return;
                     }
@@ -99,8 +100,8 @@ public final class WorldgenDispatcher {
         return active.ready(mailbox, dependencies, status.m_62482_(), urgent, counter);
     }
 
-    // One vanilla mailbox turn per admitted start. Never run placement on a second owner.
-    static final class StartQueue {
+    // A separate queue per executor: a turn can only claim work belonging to that same owner.
+    static final class Turns {
         private record Start(long order, int bonus, ChunkPriority priority, Runnable task) {}
         private final ArrayList<Start> pending = new ArrayList<>();
         private long sequence;
@@ -126,12 +127,12 @@ public final class WorldgenDispatcher {
         private void runNext() {
             Start next;
             synchronized (this) {
-                // Refresh dependencies after turns and synchronous waits. No bonus can overtake 14 older starts.
+                // Re-rank when a worker becomes free. The largest bonus bounds overtaking.
                 int best = 0;
                 long rank = Long.MAX_VALUE;
                 for (int i = 0; i < pending.size(); i++) {
                     var entry = pending.get(i);
-                    if (entry.order - 14 >= rank) break;
+                    if (entry.order - 32 >= rank) break;
                     int boost = entry.priority == null ? entry.bonus : entry.priority.rankBonus(entry.bonus);
                     if (entry.order - boost < rank) {
                         best = i;
@@ -153,7 +154,8 @@ public final class WorldgenDispatcher {
             var chunks = result == null ? null : result.left().orElse(null);
             if (chunks == null || chunks.isEmpty() || !eligible(chunks, parent)) {
                 serial.incrementAndGet();
-            } else if (workers.submit(task, bonus(mailbox, urgent))) {
+            } else if (workers.submit(task, urgent ? 8 : 0,
+                    mailbox instanceof ChunkWorkers.Source source ? source.priority() : null)) {
                 counter.incrementAndGet();
                 return;
             } else {

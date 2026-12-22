@@ -9,7 +9,7 @@ Check off a milestone when its acceptance criteria are met. Record the date,
 commit, evidence and any rollout decision below. A tested prototype is not a
 production rollout.
 
-## Current engine target: Test N collision priorities and region queries
+## Current engine target: Test O early FULL requests and arrival deadlines
 
 Replace the scheduling of real chunk work, not the callers that request it.
 Keep existing compatibility hooks independently switchable; do not count
@@ -111,6 +111,15 @@ nearby mobs across region borders on detached snapshots. Check overhead on
 a mob-heavy route, verify saved portals, and compare fresh identical copies
 before drawing performance conclusions. Region queries do not transfer
 ownership of entity ticks.
+
+**Test O (mod 2.5.0):** Test N logged 45 slow collision waits totaling
+26.609 s, with a 2.094 s maximum. Start eligible FULL futures ahead of
+movement, recycle completed tickets and refresh queued priorities using
+arrival time and adjacent dependencies. Measure predicted versus unpredicted
+waits; an overdue required read still has to wait for real terrain. Test
+exact vertical blended-noise lookahead and coordinate wrapping against saved
+terrain. Use validated regional candidates for shadow navigation scheduling,
+not gameplay decisions. Keep worker ceilings unchanged.
 
 ## Milestones
 

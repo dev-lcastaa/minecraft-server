@@ -71,6 +71,30 @@ function initializeCoreMod() {
       throw new Error('ForgeScale: unexpected aquifer nearest-cell layout');
   }
 
+  function wrap() {
+    return {
+      target: {type: 'METHOD', class: level + 'synth.PerlinNoise', methodName: 'm_75406_', methodDesc: '(D)D'},
+      transformer: function(method) {
+        var Ldc = Java.type('org.objectweb.asm.tree.LdcInsnNode');
+        var code = new List(), original = new Label();
+        code.add(new Field(O.GETSTATIC, helper, 'FAST_WRAP', 'Z'));
+        code.add(new Jump(O.IFEQ, original));
+        // Inside this interval the vanilla 2^25 wrap subtracts zero. Leave rounding edges and NaN alone.
+        code.add(new Var(O.DLOAD, 0));
+        code.add(new Call(O.INVOKESTATIC, 'java/lang/Math', 'abs', '(D)D', false));
+        code.add(new Ldc(16777215.5));
+        code.add(new Insn(O.DCMPG));
+        code.add(new Jump(O.IFGE, original));
+        code.add(new Var(O.DLOAD, 0));
+        code.add(new Insn(O.DRETURN));
+        code.add(original);
+        method.instructions.insert(code);
+        method.maxStack = Math.max(4, method.maxStack);
+        return method;
+      }
+    };
+  }
+
   function fastPath(owner, name, desc, perlin) {
     return {
       target: {type: 'METHOD', class: owner, methodName: name, methodDesc: desc},
@@ -123,6 +147,7 @@ function initializeCoreMod() {
   }
 
   return {
+    forgescale_wrap: wrap(),
     forgescale_perlin: fastPath(level + 'synth.ImprovedNoise', 'm_75335_', '(IDDD)D', true),
     forgescale_interval: fastPath('net.minecraft.util.CubicSpline$Multipoint', 'm_216148_', '([FF)I', false),
     forgescale_aquifer: cells('m_207104_', '(Lnet/minecraft/world/level/levelgen/DensityFunction$FunctionContext;D)' +

@@ -93,13 +93,17 @@ public class ForgeScaleTest {
             "holder", List.of("map"), "base_height", List.of("key", "lookup", "store")));
         noise.putAll(checkHooks(engine, Map.of("spline_children", List.of("children"))));
         noise.putAll(checkHooks(engine, Map.of("column_noise", List.of("sample"))));
+        noise.putAll(checkHooks(engine, Map.of("blend", List.of("blend"))));
+        checkHooks(engine, Map.of("slice", List.of("beginSlice")));
         try (var script = ForgeScaleTest.class.getResourceAsStream("/coremods/terrain_math.js")) {
             engine.eval(new String(script.readAllBytes(), StandardCharsets.UTF_8));
         }
-        var math = checkHooks(engine, Map.of("perlin", List.of("dot"), "interval", List.of("interval"),
+        var math = checkHooks(engine, Map.of("perlin", List.of("dot"), "interval", List.of("interval"), "wrap", List.of(),
             "aquifer", List.of("cell", "cell", "cell"), "grid_x", List.of("cell"),
             "grid_y", List.of("cell"), "grid_z", List.of("cell")));
         System.setProperty("forgescale.terrainMath", "true");
+        System.setProperty("forgescale.fastWrap", "true");
+        checkWrap(math.get("net.minecraft.world.level.levelgen.synth.PerlinNoise"));
         System.setProperty("forgescale.aquiferIndices", "true");
         checkAquifer(math.get("net.minecraft.world.level.levelgen.Aquifer$NoiseBasedAquifer"));
         checkSurfaces(benchmark);
@@ -141,7 +145,8 @@ public class ForgeScaleTest {
                     || entry.getKey().equals("noise_chunk") || entry.getKey().equals("router")
                     || entry.getKey().equals("biome_graph") || entry.getKey().equals("aquifer")
                     || entry.getKey().equals("interval") || entry.getKey().equals("level_random")
-                    || entry.getKey().equals("column_noise")) {
+                    || entry.getKey().equals("column_noise") || entry.getKey().equals("slice")
+                    || entry.getKey().equals("blend")) {
                 var writer = new ClassWriter(ClassWriter.COMPUTE_FRAMES);
                 owner.accept(writer);
                 byte[] bytes = writer.toByteArray();
@@ -338,6 +343,25 @@ public class ForgeScaleTest {
             times[0][5] / 1e6, times[1][5] / 1e6);
     }
 
+    private static void checkWrap(ClassNode node) throws Exception {
+        var writer = new ClassWriter(ClassWriter.COMPUTE_FRAMES);
+        node.accept(writer);
+        var bytes = writer.toByteArray();
+        var type = new ClassLoader(ForgeScaleTest.class.getClassLoader()) {
+            Class<?> load() { return defineClass(null, bytes, 0, bytes.length); }
+        }.load();
+        var wrap = type.getMethod("m_75406_", double.class);
+        for (double limit : new double[]{0, -0.0, 16777215.5, -16777215.5, 16777216, -16777216,
+                33554432, -33554432, Double.POSITIVE_INFINITY, Double.NaN}) {
+            for (double input : new double[]{Math.nextDown(limit), limit, Math.nextUp(limit)}) {
+                double actual = (double) wrap.invoke(null, input);
+                double expected = net.minecraft.world.level.levelgen.synth.PerlinNoise.m_75406_(input);
+                if (Double.doubleToRawLongBits(actual) != Double.doubleToRawLongBits(expected))
+                    throw new AssertionError("Coordinate wrap " + input);
+            }
+        }
+    }
+
     private static void checkTerrainMath(ClassNode perlin, boolean benchmark) throws Exception {
         for (int size : new int[]{12, 16}) {
             for (int i = -4096; i <= 4096; i++)
@@ -445,16 +469,17 @@ public class ForgeScaleTest {
     }
 
     private static void checkNoiseGraph(Map<String, ClassNode> transformed) throws Exception {
+        System.setProperty("forgescale.structureDensity", "true");
         // Vanilla codec registration needs a live Forge registry. Isolate the arithmetic and mapping methods.
         var loader = new ClassLoader(ForgeScaleTest.class.getClassLoader()) {
             @Override protected Class<?> loadClass(String name, boolean resolve) throws ClassNotFoundException {
                 if (!name.startsWith("net.minecraft.world.level.levelgen.DensityFunction")
-                        && !name.startsWith(NormalNoise.class.getName()) && !name.equals(ColumnNoise.class.getName())
+                        && !name.equals("net.minecraft.world.level.levelgen.synth.BlendedNoise")
+                        && !name.startsWith("serverfixes.forgescale.")
+                        && !name.startsWith(NormalNoise.class.getName())
                         && !name.equals("net.minecraft.world.level.levelgen.synth.PerlinNoise")
-                        && !name.equals(ColumnFixture.class.getName())
                         && !name.startsWith("net.minecraft.util.CubicSpline")
-                        && !name.equals(NoiseRouter.class.getName()) && !name.startsWith(NoiseGraph.class.getName())
-                        && !name.equals(NoiseFixture.class.getName()) && !name.equals(Axis.class.getName()))
+                        && !name.equals(NoiseRouter.class.getName()))
                     return super.loadClass(name, resolve);
                 var loaded = findLoadedClass(name);
                 if (loaded != null) return loaded;
@@ -468,7 +493,8 @@ public class ForgeScaleTest {
                     }
                 }
                 if (name.startsWith("net.minecraft.world.level.levelgen.DensityFunction") ||
-                        name.equals(NoiseRouter.class.getName()) || name.endsWith("NormalNoise$NoiseParameters"))
+                        name.equals(NoiseRouter.class.getName()) || name.endsWith("NormalNoise$NoiseParameters")
+                        || name.endsWith("synth.BlendedNoise"))
                     node.methods.removeIf(m -> m.name.equals("<clinit>"));
                 var writer = new ClassWriter(ClassWriter.COMPUTE_FRAMES);
                 node.accept(writer);
@@ -480,6 +506,7 @@ public class ForgeScaleTest {
         };
         loader.loadClass(NoiseFixture.class.getName()).getMethod("run").invoke(null);
         loader.loadClass(ColumnFixture.class.getName()).getMethod("run").invoke(null);
+        loader.loadClass(ForgeScaleSchedulerTest.class.getName()).getMethod("densitySlice").invoke(null);
     }
 
     public record Axis(int offset) implements DensityFunction.SimpleFunction {
@@ -856,6 +883,16 @@ public class ForgeScaleTest {
         engine.eval("var waitHook = initializeCoreMod().forgescale_chunk_wait");
         var cache = new ClassNode();
         new ClassReader((String) engine.eval("waitHook.target.class")).accept(cache, 0);
+        engine.put("cacheClass", cache);
+        engine.eval("initializeCoreMod().forgescale_readiness.transformer(cacheClass)");
+        var async = cache.methods.stream().filter(m -> m.name.equals("forgescale$requestFull")).findFirst().orElseThrow();
+        new Analyzer<>(new BasicVerifier()).analyze(cache.name, async);
+        var requests = Arrays.stream(async.instructions.toArray()).filter(MethodInsnNode.class::isInstance)
+            .map(MethodInsnNode.class::cast).toList();
+        if (requests.size() != 1 || !requests.get(0).name.equals("m_8456_")
+                || requests.get(0).getPrevious().getOpcode() != org.objectweb.asm.Opcodes.ICONST_0
+                || cache.methods.stream().noneMatch(m -> m.name.equals("m_8456_") && m.desc.equals(requests.get(0).desc)))
+            throw new AssertionError("FULL bridge forced loading or waited");
         String waitName = (String) engine.eval("waitHook.target.methodName");
         String waitDesc = (String) engine.eval("waitHook.target.methodDesc");
         var lookup = cache.methods.stream().filter(m -> m.name.equals(waitName) && m.desc.equals(waitDesc))
@@ -863,6 +900,17 @@ public class ForgeScaleTest {
         engine.put("lookup", lookup);
         engine.eval("waitHook.transformer(lookup)");
         new Analyzer<>(new BasicVerifier()).analyze(cache.name, lookup);
+        var transformedCache = new ClassWriter(ClassWriter.COMPUTE_FRAMES);
+        cache.accept(transformedCache);
+        byte[] cacheBytes = transformedCache.toByteArray();
+        new ClassLoader(ForgeScaleTest.class.getClassLoader()) {
+            void verifyBridge() throws Exception {
+                var type = defineClass(null, cacheBytes, 0, cacheBytes.length);
+                if (!ChunkReadiness.class.isAssignableFrom(type)
+                        || type.getMethod("forgescale$requestFull", int.class, int.class).getReturnType() != CompletableFuture.class)
+                    throw new AssertionError("Nonblocking request interface not installed");
+            }
+        }.verifyBridge();
         var calls = Arrays.stream(lookup.instructions.toArray())
             .filter(MethodInsnNode.class::isInstance).map(MethodInsnNode.class::cast)
             .map(call -> call.name).toList();

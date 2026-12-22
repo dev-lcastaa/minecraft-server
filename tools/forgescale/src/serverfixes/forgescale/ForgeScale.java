@@ -38,20 +38,23 @@ public final class ForgeScale {
         var active = motion;
         if (active != null) active.capture(event, scheduler);
         var probe = paths;
-        if (probe != null) probe.capture(event, scheduler);
+        if (probe != null) probe.capture(event, scheduler, regions);
         var nearby = regions;
         if (nearby != null) nearby.capture(event);
     }
 
     private void started(ServerStartedEvent event) {
-        if (LevelRandom.ENABLED) {
+        if (LevelRandom.ENABLED || ChunkPrefetch.ASYNC) {
             int verified = 0;
             for (var level : event.getServer().m_129785_()) {
-                if (!(level.m_213780_() instanceof LevelRandom))
+                if (LevelRandom.ENABLED && !(level.m_213780_() instanceof LevelRandom))
                     throw new IllegalStateException("ForgeScale shared RNG missing in " + level.m_46472_().m_135782_());
+                if (ChunkPrefetch.ASYNC && !(level.m_7726_() instanceof ChunkReadiness))
+                    throw new IllegalStateException("ForgeScale FULL bridge missing in " + level.m_46472_().m_135782_());
                 verified++;
             }
-            LogUtils.getLogger().info("ForgeScale shared RNG verified in {} levels", verified);
+            if (LevelRandom.ENABLED) LogUtils.getLogger().info("ForgeScale shared RNG verified in {} levels", verified);
+            if (ChunkPrefetch.ASYNC) LogUtils.getLogger().info("ForgeScale FULL bridge verified in {} levels", verified);
         }
         window = new TickWindow();
         ChunkPipeline.start();
@@ -87,6 +90,9 @@ public final class ForgeScale {
             else LogUtils.getLogger().warn("ForgeScale region queries require scheduler");
         }
         LogUtils.getLogger().info("ForgeScale region queries={}", regions != null);
+        LogUtils.getLogger().info("ForgeScale deadlines={} async readiness={} structure density={} fast wrap={} region index={}",
+            ChunkPriority.DEADLINES, ChunkPrefetch.ASYNC, StructureHeights.DENSITY, TerrainMath.FAST_WRAP,
+            regions != null && RegionQueries.INDEX);
         if (Boolean.getBoolean("forgescale.prefetch")) {
             if (scheduler == null) {
                 LogUtils.getLogger().warn("ForgeScale prefetch disabled: scheduler required");
@@ -147,6 +153,7 @@ public final class ForgeScale {
         onTime = now - tickStart < 100_000_000L;
         tickStart = now;
         if (scheduler != null) scheduler.drain(8);
+        if (prefetch != null) prefetch.beginTick(event.getServer());
         if (motion != null) motion.advance();
         if (paths != null) paths.advance();
         if (regions != null) regions.advance();
