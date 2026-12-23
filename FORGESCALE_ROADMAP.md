@@ -380,10 +380,21 @@ mutable `postProcess` state could be entered concurrently. Not observed.
     cheaper.
     - [x] 2026-12-22: built behind `FORGESCALE_PREDICATE_REFS`. Local tests
       run the patched classes with the switch on and off. Not yet run live.
-    - [ ] Deploy, confirm startup and `/reload`, then profile and compare the
-      `ConditionReference` overhead.
+    - [x] 2026-12-22 live on build 109 (https://spark.lucko.me/wgH4eczuHC,
+      similar horde): `/reload` logged no errors. Reference lookup fell from
+      1.66% to 0.00% and `ConditionReference` from 6.77% to 5.70% of server
+      thread time. Recursion tracking did not improve (0.37% to 0.85%, set
+      operations; cause not identified). Datapack functions overall did not
+      fall (28.7% to 29.1%), so no tick-time gain is established.
   - [ ] Stage 2, selectors: measure how much of `@e` lookup is scanning
     entities of the wrong type, then index by type, keeping result order.
+    - [x] 2026-12-22 measurement (https://spark.lucko.me/wgH4eczuHC): the
+      full-level scan took 9.07% of server thread time, but skipping other
+      types was only about 2% of thread time. Entity data reads inside the
+      scan (2.54%) come mostly from `isAlive`, checked before other filters.
+    - [x] Built both behind `FORGESCALE_FAST_SELECTORS`: per-type index and
+      alive check last. Local tests only; the parser is only verified, not run.
+    - [ ] Deploy, check datapack behavior, then profile a similar horde.
   - [ ] Stage 3, compiled functions: turn parsed commands into direct calls
     for common `execute`, scoreboard and tag chains, with vanilla dispatch as
     the fallback.

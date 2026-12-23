@@ -489,6 +489,14 @@ exceed 3 ms. Under load, chasing mobs may react a little later to a moving
 target. `ForgeScale path budget: deferred=` counts kept paths every 1,200
 ticks. Set the value to `0` and recreate the container to turn it off.
 
+**Entity selectors.** Compose enables `FORGESCALE_FAST_SELECTORS`. Verify
+`ForgeScale fast selectors=true` at startup. An unbounded `@e[type=...]`
+visits only that type, in the same order as a full scan, and `@e` applies its
+alive check (a health read) after the other filters instead of before. The
+matched entities are the same. One difference: a filter with a random chance
+can now be evaluated for a dying mob before it is rejected. Set
+`FORGESCALE_FAST_SELECTORS=false` and recreate the container to turn it off.
+
 **Predicate references.** Compose enables `FORGESCALE_PREDICATE_REFS`.
 Verify `ForgeScale predicate references=true` at startup. A predicate that
 names another one (`minecraft:reference`) looks it up once per data reload
