@@ -382,7 +382,14 @@ mutable `postProcess` state could be entered concurrently. Not observed.
       found on either method (Icy's Better Horses, `canCollideWith`) only
       removes collisions. Local tests check class detection, overlap and the
       patched query; the empty answer has not run against a live level.
-    - [ ] Deploy, check boats and shulkers in play, then profile a horde.
+    - [x] 2026-12-22 live on build 112 (https://spark.lucko.me/7tQtUn7P89):
+      a boat stayed solid. The collision search under `Entity.move` fell from
+      6.58% to 1.14% of server thread time, 1.05% of it the new check itself.
+      Median tick 37 ms against 49 ms and 21% of the thread idle, but this
+      horde was lighter (611 entities against 691, and pushing also fell), so
+      not all of that is this change.
+    - [ ] Check a shulker in play.
+    - [ ] Find why the new check costs 1.05%; it may be the part entity walk.
 
 - [ ] **9b. Faster datapack function execution.** Datapack functions took
   28.7% of server thread time (https://spark.lucko.me/CMML6Gt4xP). Within
