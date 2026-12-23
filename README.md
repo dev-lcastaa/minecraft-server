@@ -489,6 +489,16 @@ exceed 3 ms. Under load, chasing mobs may react a little later to a moving
 target. `ForgeScale path budget: deferred=` counts kept paths every 1,200
 ticks. Set the value to `0` and recreate the container to turn it off.
 
+**Solid entity lookup.** Compose enables `FORGESCALE_SOLID_LOOKUP`. Verify
+`ForgeScale solid entity lookup=true` at startup. Vanilla searches every entity
+near a moving one for those that are solid. The server now keeps the entities
+whose class can be solid (boats, shulkers and modded equivalents) and, when
+none overlaps the movement, answers without searching. Movers with their own
+collision rules, such as boats and minecarts, and any overlap use vanilla. To
+check in play: stand on a boat, have a mob walk into one, and stand on a
+shulker. Set `FORGESCALE_SOLID_LOOKUP=false` and recreate the container to turn
+it off.
+
 **Function lines.** Compose enables `FORGESCALE_COMPILED_FUNCTIONS`. Verify
 `ForgeScale compiled functions=true` at startup; `false` with the switch on
 means Brigadier could not be reached and vanilla is running. Vanilla copies and

@@ -20,13 +20,16 @@ public final class TypedEntityMap<V> extends Int2ObjectLinkedOpenHashMap<V> {
 
     // Replaces "new Int2ObjectLinkedOpenHashMap" in the EntityLookup constructor.
     public static <V> Int2ObjectMap<V> create() {
-        return ENABLED ? new TypedEntityMap<V>() : new Int2ObjectLinkedOpenHashMap<V>();
+        if (SolidEntities.ENABLED) SolidEntities.tracking();
+        return ENABLED || SolidEntities.ENABLED ? new TypedEntityMap<V>() : new Int2ObjectLinkedOpenHashMap<V>();
     }
 
     // EntityLookup only changes its map through put and remove.
     @Override
     public V put(int id, V value) {
         V old = super.put(id, value);
+        if (old != null) SolidEntities.removed(old);
+        SolidEntities.added(value);
         Object type = typeKey(value);
         Object previous = type == null ? typeOf.remove(id) : typeOf.put(id, type);
         if (previous != null && previous != type) types.get(previous).remove(id);
@@ -38,7 +41,9 @@ public final class TypedEntityMap<V> extends Int2ObjectLinkedOpenHashMap<V> {
     public V remove(int id) {
         Object type = typeOf.remove(id);
         if (type != null) types.get(type).remove(id);
-        return super.remove(id);
+        V old = super.remove(id);
+        if (old != null) SolidEntities.removed(old);
+        return old;
     }
 
     Object typeKey(V value) {
@@ -60,7 +65,7 @@ public final class TypedEntityMap<V> extends Int2ObjectLinkedOpenHashMap<V> {
     public static <T extends EntityAccess, U extends T> boolean visit(
             Object map, EntityTypeTest<T, U> test, AbortableIterationConsumer<U> consumer) {
         // A subclass of EntityType may match more than its own type, so only the class itself qualifies.
-        if (!(map instanceof TypedEntityMap<?> typed) || test.getClass() != EntityType.class) return false;
+        if (!ENABLED || !(map instanceof TypedEntityMap<?> typed) || test.getClass() != EntityType.class) return false;
         for (Object value : typed.of(test)) {
             U match = test.m_141992_((T) value);
             if (match != null && consumer.m_260972_(match).m_261146_()) break;

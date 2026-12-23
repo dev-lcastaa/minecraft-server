@@ -69,6 +69,8 @@ public final class ForgeScale {
         HeightCache.start();
         PathTrace.start();
         PathBudget.start();
+        SolidEntities.start();
+        LogUtils.getLogger().info("ForgeScale solid entity lookup={}", SolidEntities.ENABLED);
         LogUtils.getLogger().info("ForgeScale path budget us={}", PathBudget.NANOS / 1000);
         LogUtils.getLogger().info("ForgeScale path trace={}", PathTrace.ENABLED);
         LogUtils.getLogger().info("ForgeScale lock-free entity data={}", EntityDataMap.ENABLED);
@@ -159,6 +161,7 @@ public final class ForgeScale {
         if (scheduler != null) scheduler.close();
         scheduler = null;
         window = null;
+        SolidEntities.stop();
         prefetch = null;
         tickStart = 0;
         LoadedQueries.reset(null);

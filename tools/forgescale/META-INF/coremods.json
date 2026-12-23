@@ -1,5 +1,6 @@
 {
   "forgescale_save": "coremods/save.js",
+  "forgescale_solid_entities": "coremods/solid_entities.js",
   "forgescale_functions": "coremods/functions.js",
   "forgescale_selectors": "coremods/selectors.js",
   "forgescale_predicate_refs": "coremods/predicate_refs.js",

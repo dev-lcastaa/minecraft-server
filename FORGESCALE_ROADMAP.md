@@ -368,6 +368,22 @@ mutable `postProcess` state could be entered concurrently. Not observed.
       times are not comparable. 2.28% remains in the new read itself, almost
       all from `isAlive` in selectors; cause not identified.
     - [ ] Confirm damage, death and animation behave normally in play.
+  - [x] 2026-12-22 entity tick breakdown (https://spark.lucko.me/NqtOpYqk2h,
+    58.9% of server thread time): movement and collision 17.3%, mod tick
+    events 8.4%, pushing nearby entities 6.1%, path search 5.3%, AI goals
+    4.9%, base tick 3.3%, brain 1.6%, other 10.8%.
+  - [ ] **Next: entity collision lookup.** `Entity.move` asks for every entity
+    near each mover to find the few that are solid (boats, shulkers and modded
+    equivalents); in a horde that was 6.5% of server thread time. Keep a
+    per-section list of entities that can be solid and use it when the mover
+    does not override `canCollideWith`. Check classes that override either
+    method, multipart entities and mixins, and compare results with vanilla.
+    - [x] 2026-12-22: built behind `FORGESCALE_SOLID_LOOKUP`. The only mixin
+      found on either method (Icy's Better Horses, `canCollideWith`) only
+      removes collisions. Local tests check class detection, overlap and the
+      patched query; the empty answer has not run against a live level.
+    - [ ] Deploy, check boats and shulkers in play, then profile a horde.
+
 - [ ] **9b. Faster datapack function execution.** Datapack functions took
   28.7% of server thread time (https://spark.lucko.me/CMML6Gt4xP). Within
   that: predicates 7.3%, command dispatch 7.2%, selector lookup 5.9%,
@@ -411,7 +427,13 @@ mutable `postProcess` state could be entered concurrently. Not observed.
       each command are not worth their compatibility risk.
     - [x] Built `FORGESCALE_COMPILED_FUNCTIONS`: reuse each line's built
       chain. Local tests compare it with Brigadier. Not yet run live.
-    - [ ] Deploy, check datapack behavior and profile a similar horde.
+    - [x] 2026-12-22 live on build 111 (https://spark.lucko.me/NqtOpYqk2h,
+      691 entities): the reused chain ran and context building fell from 1.81%
+      to 0. Datapack functions were 27.9% of server thread time (28.2% with
+      825 entities). **Result for 9b:** stages 1-3 removed real overhead but
+      did not materially lower the function share from 28.7%. The rest is the
+      work the datapacks ask for. Entity ticking (58.9%) is the larger target.
+    - [ ] Confirm datapack effects behave normally in play.
 
 - [ ] **10. Prototype optional QUIC networking over UDP.** Test paired clients
   and server under packet loss. Verify Forge login, packet dependencies and

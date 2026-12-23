@@ -57,7 +57,7 @@ public final class ForgeScaleSelectorTest {
         var mapField = type.getDeclaredField("f_156807_");
         mapField.setAccessible(true);
         var map = mapField.get(lookup);
-        if (map instanceof TypedEntityMap<?> != TypedEntityMap.ENABLED)
+        if (map instanceof TypedEntityMap<?> != (TypedEntityMap.ENABLED || SolidEntities.ENABLED))
             throw new AssertionError("Wrong map: " + map.getClass());
 
         var keys = new Object[] {new Object(), new Object(), new Object()};
