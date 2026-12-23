@@ -9,9 +9,13 @@ public final class AliveLast<T> implements Predicate<T> {
     private final Predicate<T> filters;
     private final Predicate<T> alive;
 
-    private AliveLast(Predicate<T> filters, Predicate<T> alive) {
+    // True while every filter is one ParallelSelect may run on worker threads.
+    final boolean parallel;
+
+    private AliveLast(Predicate<T> filters, Predicate<T> alive, boolean parallel) {
         this.filters = filters;
         this.alive = alive;
+        this.parallel = parallel;
     }
 
     // Replaces "Entity::isAlive" in EntitySelectorParser.
@@ -20,14 +24,15 @@ public final class AliveLast<T> implements Predicate<T> {
     }
 
     static <T> Predicate<T> of(Predicate<T> alive) {
-        return TypedEntityMap.ENABLED ? new AliveLast<>(null, alive) : alive;
+        return TypedEntityMap.ENABLED ? new AliveLast<>(null, alive, true) : alive;
     }
 
     @Override
     @SuppressWarnings("unchecked")
     public Predicate<T> and(Predicate<? super T> other) {
         Predicate<T> next = (Predicate<T>) other;
-        return new AliveLast<>(filters == null ? next : filters.and(next), alive);
+        return new AliveLast<>(filters == null ? next : filters.and(next), alive,
+            parallel && ParallelSelect.readOnly(other.getClass()));
     }
 
     @Override

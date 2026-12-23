@@ -1,5 +1,7 @@
 {
   "forgescale_save": "coremods/save.js",
+  "forgescale_release_noise": "coremods/release_noise.js",
+  "forgescale_parallel_select": "coremods/parallel_select.js",
   "forgescale_structure_lock": "coremods/structure_lock.js",
   "forgescale_solid_entities": "coremods/solid_entities.js",
   "forgescale_functions": "coremods/functions.js",

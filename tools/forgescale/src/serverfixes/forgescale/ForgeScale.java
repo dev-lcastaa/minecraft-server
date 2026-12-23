@@ -70,6 +70,9 @@ public final class ForgeScale {
         PathTrace.start();
         PathBudget.start();
         SolidEntities.start();
+        ParallelSelect.start();
+        LogUtils.getLogger().info("ForgeScale release noise={}", NoiseRelease.ENABLED);
+        LogUtils.getLogger().info("ForgeScale parallel selectors={}", ParallelSelect.ENABLED);
         LogUtils.getLogger().info("ForgeScale solid entity lookup={}", SolidEntities.ENABLED);
         LogUtils.getLogger().info("ForgeScale path budget us={}", PathBudget.NANOS / 1000);
         LogUtils.getLogger().info("ForgeScale path trace={}", PathTrace.ENABLED);
@@ -162,6 +165,7 @@ public final class ForgeScale {
         scheduler = null;
         window = null;
         SolidEntities.stop();
+        ParallelSelect.stop();
         prefetch = null;
         tickStart = 0;
         LoadedQueries.reset(null);
@@ -197,6 +201,7 @@ public final class ForgeScale {
             LoadedPredicates.report();
             PathTrace.report(1200);
             PathBudget.report();
+            ParallelSelect.report();
             summarize(snapshot);
         }
     }

@@ -1225,7 +1225,37 @@ public class ForgeScaleTest {
             throw new AssertionError("Structure placement not locked: " + method.access);
     }
 
+    private static void releaseNoise() throws Exception {
+        var engine = new NashornScriptEngineFactory().getScriptEngine();
+        try (var script = ForgeScaleTest.class.getResourceAsStream("/coremods/release_noise.js")) {
+            engine.eval(new String(script.readAllBytes(), StandardCharsets.UTF_8));
+        }
+        engine.eval("var release = initializeCoreMod().forgescale_release_noise");
+        var owner = new ClassNode();
+        new ClassReader((String) engine.eval("release.target.class")).accept(owner, 0);
+        String name = (String) engine.eval("release.target.methodName");
+        String desc = (String) engine.eval("release.target.methodDesc");
+        var method = owner.methods.stream().filter(m -> m.name.equals(name) && m.desc.equals(desc))
+            .findFirst().orElseThrow();
+        engine.put("method", method);
+        engine.eval("release.transformer(method)");
+        new Analyzer<>(new BasicVerifier()).analyze(owner.name, method);
+        var writer = new ClassWriter(ClassWriter.COMPUTE_FRAMES);
+        owner.accept(writer);
+        byte[] patched = writer.toByteArray();
+        String binary = owner.name.replace('/', '.');
+        var loader = new ClassLoader(ForgeScaleTest.class.getClassLoader()) {
+            @Override protected Class<?> loadClass(String wanted, boolean resolve) throws ClassNotFoundException {
+                if (!wanted.equals(binary)) return super.loadClass(wanted, resolve);
+                var loaded = findLoadedClass(wanted);
+                return loaded != null ? loaded : defineClass(wanted, patched, 0, patched.length);
+            }
+        };
+        Class.forName(binary, false, loader).getDeclaredMethods();
+    }
+
     public static void main(String[] args) throws Exception {
+        releaseNoise();
         structureLock();
         pathTrace();
         pathBudget();

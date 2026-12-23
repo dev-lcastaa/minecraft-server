@@ -14,6 +14,10 @@ production rollout.
 The chunk pipeline is complete; see Test Y. Now: milestone 8 (freezes), with
 milestone 11 (parallel region ticking) assessed alongside it.
 
+**2026-12-22, owner direction:** make the engine use multiple cores, redesigning
+components as needed, without per-mod patches. The design and phase order are
+in [FORGESCALE_ENGINE.md](FORGESCALE_ENGINE.md).
+
 ## Earlier engine target: Test W same-dimension region scheduling
 
 Replace the scheduling of real chunk work, not the callers that request it.
@@ -357,6 +361,13 @@ leaf differences remain unexplained.
       **Do not parallelise path refreshes on this evidence.**
     - [ ] Measure again if a horde sustains path search above 3 ms per tick,
       and confirm chasers still close in and attack. New searches are not capped.
+  - [x] 2026-12-22 chaos moon check before building parallel refreshes: path
+    search was 6.5% of server thread time, 4-11 ms per tick over roughly
+    8,500-11,000 searches per minute-window, yet only 164-370 refreshes per
+    window were deferred by the budget. Refreshes are a few percent of
+    searches, so running them off-thread would gain well under 1% of a tick.
+    **Not built.** Moving first-time searches off-thread changes what callers
+    get back and needs a separate design.
 - [ ] **8. Optimize chunk loading and storage.** Measure stalls after changes
   and verify save durability.
   - [x] Identify synchronous chunk waits from Cold Sweat and Unusual End.
@@ -396,6 +407,15 @@ leaf differences remain unexplained.
     at the edge of unready terrain.
   - [ ] Spread post-generation fluid processing across ticks.
   - [ ] Find why the ModernFix map insert is slow.
+  - [x] 2026-12-23 pregeneration ran out of the 12 GB heap after about 30
+    minutes. A heap dump mid-run held 25,663 `ProtoChunk`s, about 25,000 of
+    them keys of Structurify's per-thread `ChunkGeneratorHeightCache` (16,384
+    entries a thread). Their `NoiseChunk`s were about 40% of reachable heap.
+    A dump 16 idle minutes after pausing held none.
+  - [x] Built `FORGESCALE_RELEASE_NOISE`: drop the `NoiseChunk` once features
+    are placed. Local link test only.
+  - [ ] Resume Chunky under `tools/node004/heap_guard.sh` and confirm the heap
+    levels off.
 - [ ] **9. Optimize entity and block entity processing.** Profile AI, spatial
   queries and inventories. Test behavior, item counts and Forge event ordering.
   - [x] 2026-12-22 horde profile on node004

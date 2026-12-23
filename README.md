@@ -489,6 +489,21 @@ exceed 3 ms. Under load, chasing mobs may react a little later to a moving
 target. `ForgeScale path budget: deferred=` counts kept paths every 1,200
 ticks. Set the value to `0` and recreate the container to turn it off.
 
+**Parallel selector filtering.** `FORGESCALE_PARALLEL_SELECTORS` is off in
+Compose until the load test shows a gain. When on, an `@e` selector with 256 or
+more candidates tests them on up to six worker threads while the server thread
+waits, and adds matches in the usual order. Selectors using `nbt=`,
+`predicate=`, a mod's own option, or a result limit run as before, and players
+are always tested on the server thread. `ForgeScale parallel selectors:` counts
+parallel and serial queries every 1,200 ticks.
+
+**Release terrain scratch data.** Compose enables `FORGESCALE_RELEASE_NOISE`.
+Verify `ForgeScale release noise=true` at startup. A half-generated chunk drops
+its terrain-shaping data once features are placed, instead of keeping it until
+the chunk is collected. Long pregeneration ran out of memory because
+Structurify's per-thread height cache holds such chunks. Terrain is unchanged.
+Set `FORGESCALE_RELEASE_NOISE=false` and recreate the container to turn it off.
+
 **Solid entity lookup.** Compose enables `FORGESCALE_SOLID_LOOKUP`. Verify
 `ForgeScale solid entity lookup=true` at startup. Vanilla searches every entity
 near a moving one for those that are solid. The server now keeps the entities

@@ -25,7 +25,8 @@ class ForgeScaleTest(unittest.TestCase):
                              ROOT / "tests/ForgeScalePredicateRefsTest.java",
                              ROOT / "tests/ForgeScaleSelectorTest.java",
                              ROOT / "tests/ForgeScaleFunctionRunnerTest.java",
-                             ROOT / "tests/ForgeScaleSolidEntitiesTest.java")
+                             ROOT / "tests/ForgeScaleSolidEntitiesTest.java",
+                             ROOT / "tests/ForgeScaleParallelSelectTest.java")
             stubs = Path(work, "stubs")
             subprocess.run(["java", "-m", "jdk.compiler/com.sun.tools.javac.Main", "-source", "17", "-target", "17",
                             "-nowarn", "-proc:none", "-cp", cp, "-d", stubs,
@@ -38,7 +39,8 @@ class ForgeScaleTest(unittest.TestCase):
                              "coremods/entity_data.js", "coremods/path_budget.js",
                              "coremods/predicate_refs.js", "coremods/selectors.js",
                              "coremods/functions.js", "coremods/solid_entities.js",
-                             "coremods/structure_lock.js"):
+                             "coremods/structure_lock.js",
+                             "coremods/parallel_select.js", "coremods/release_noise.js"):
                     self.assertEqual(jar.read(path), (build.SOURCE / path).read_bytes())
             args = ["benchmark"] if os.environ.get("FORGESCALE_BENCHMARK") else []
             lights, = (ROOT / "mods").glob("dynamiclights-*.jar")
@@ -67,6 +69,8 @@ class ForgeScaleTest(unittest.TestCase):
                                 "serverfixes.forgescale.ForgeScaleFunctionRunnerTest"], cwd=work, check=True, timeout=90)
             subprocess.run([java[0], "-Dforgescale.solidLookup=true", "-cp", runtime,
                             "serverfixes.forgescale.ForgeScaleSolidEntitiesTest"], cwd=work, check=True, timeout=90)
+            subprocess.run([java[0], "-cp", runtime, "serverfixes.forgescale.ForgeScaleParallelSelectTest"],
+                           cwd=work, check=True, timeout=90)
 
 
 compare_spec = importlib.util.spec_from_file_location("compare_worlds", ROOT / "tools/forgescale/compare_worlds.py")
