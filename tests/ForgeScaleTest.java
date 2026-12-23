@@ -1207,7 +1207,26 @@ public class ForgeScaleTest {
         if (PathBudget.drain() != 1 || PathBudget.drain() != 0) throw new AssertionError("Deferral count");
     }
 
+    private static void structureLock() throws Exception {
+        var engine = new NashornScriptEngineFactory().getScriptEngine();
+        try (var script = ForgeScaleTest.class.getResourceAsStream("/coremods/structure_lock.js")) {
+            engine.eval(new String(script.readAllBytes(), StandardCharsets.UTF_8));
+        }
+        engine.eval("var lock = initializeCoreMod().forgescale_structure_lock");
+        var owner = new ClassNode();
+        new ClassReader((String) engine.eval("lock.target.class")).accept(owner, 0);
+        String name = (String) engine.eval("lock.target.methodName");
+        String desc = (String) engine.eval("lock.target.methodDesc");
+        var method = owner.methods.stream().filter(m -> m.name.equals(name) && m.desc.equals(desc))
+            .findFirst().orElseThrow();
+        engine.put("method", method);
+        engine.eval("lock.transformer(method)");
+        if ((method.access & Opcodes.ACC_SYNCHRONIZED) == 0 || (method.access & Opcodes.ACC_PUBLIC) == 0)
+            throw new AssertionError("Structure placement not locked: " + method.access);
+    }
+
     public static void main(String[] args) throws Exception {
+        structureLock();
         pathTrace();
         pathBudget();
         var engine = new NashornScriptEngineFactory().getScriptEngine();

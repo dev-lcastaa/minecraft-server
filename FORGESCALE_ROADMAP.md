@@ -273,6 +273,31 @@ ignoring them in the comparison does not make the worlds identical.
 Also open: piece objects are shared between chunks, and FEATURES jobs more
 than three chunks apart may run together. A piece wider than that with
 mutable `postProcess` state could be entered concurrently. Not observed.
+**Closed 2026-12-22:** `StructureStart.placeInChunk` is now synchronized per
+structure. Local test only.
+
+**Completion criteria (2026-12-22):** the old Test Y worlds are gone, so
+generate them again. The pipeline is complete when, on fresh fixed-seed full
+modpack copies: (1) at least three serial and three pipeline runs finish with
+no exceptions; (2) with `--ignore-late-bound`, pipeline-vs-serial structure and
+biome mismatches and block differences stay within the serial-vs-serial range;
+(3) every remaining mismatch is named; (4) a saved pipeline world restarts and
+reloads cleanly.
+
+**Completion run (2026-12-22, node004, `tools/node004/determinism.sh`, structure
+lock jar, seed 8675309, radius 768, three serial and three pipeline copies):**
+- (1) Met: all six generated 9409 FULL chunks with no pipeline-only errors.
+  Serial took 8:35-8:45, pipeline 5:15-5:16.
+- (2) Structures and biomes met: biomes identical; at most one structure
+  mismatch in any pair, also between serial copies. **Blocks not met:** serial
+  pairs differed in 0.576-0.583% of blocks, pipeline-vs-serial in
+  0.636-0.643% and pipeline pairs in 0.652-0.653%. Differences are in
+  decoration (ores, stone blobs, moss, sculk, water plants, trees). Of 264
+  common block types, 46 had every pipeline count outside the serial range
+  (dark oak Dynamic Trees leaves -3.0%, birch leaves +2.6%); cause unknown.
+- (3) Met: the remaining structure mismatch is
+  `alexscaves:underground_cabin.references`.
+- (4) Met: a pipeline world reloaded and saved again without errors.
 
 ## Milestones
 

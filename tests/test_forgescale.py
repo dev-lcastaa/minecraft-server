@@ -37,7 +37,8 @@ class ForgeScaleTest(unittest.TestCase):
                              "coremods/terrain_math.js", "coremods/path_trace.js",
                              "coremods/entity_data.js", "coremods/path_budget.js",
                              "coremods/predicate_refs.js", "coremods/selectors.js",
-                             "coremods/functions.js", "coremods/solid_entities.js"):
+                             "coremods/functions.js", "coremods/solid_entities.js",
+                             "coremods/structure_lock.js"):
                     self.assertEqual(jar.read(path), (build.SOURCE / path).read_bytes())
             args = ["benchmark"] if os.environ.get("FORGESCALE_BENCHMARK") else []
             lights, = (ROOT / "mods").glob("dynamiclights-*.jar")
