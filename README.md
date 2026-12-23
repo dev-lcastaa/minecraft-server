@@ -559,6 +559,12 @@ which work completes and include unsuccessful attempts. Compare exploration
 with travel through existing terrain. Set `FORGESCALE_CHUNK_TRACE=false` and
 recreate the container to remove the task wrappers and future observers.
 
+**Current world.** Since 2026-12-22 Compose mounts the original
+`minecraft-forge-data` volume with the ForgeScale switches on, at the owner's
+request. `minecraft-forge-test-f` holds the test world and is not mounted. To
+go back to the test world, restore its volume mapping in `compose.yaml` and
+redeploy. The paragraph below describes the earlier test setup.
+
 **Tests F through T: experimental world.** Test T starts from Test K's four
 terrain workers and two each for structure heights and worldgen dispatch,
 then adjusts terrain and dispatch capacity. It requires the existing external volume

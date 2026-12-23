@@ -80,7 +80,7 @@ services:
       - "24454:24454/udp"
       - "${RCON_BIND_IP:-192.168.1.208}:25575:25575"
     volumes:
-      - test-f-data:/data
+      - minecraft-data:/data
     restart: unless-stopped
     mem_limit: 16g
     memswap_limit: 18g # Total RAM + swap: allows up to 2 GiB of swap.
@@ -93,6 +93,6 @@ services:
       retries: 10
 
 volumes:
-  test-f-data:
+  minecraft-data:
     external: true
-    name: minecraft-forge-test-f
+    name: minecraft-forge-data

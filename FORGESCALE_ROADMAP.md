@@ -384,8 +384,18 @@ leaf differences remain unexplained.
     about 41 s, mostly in one hour). The captured stacks ended inside movement
     wrappers, so what was moving is unknown.
   - [x] Capture 40 frames per wait instead of 12.
-  - [ ] Fly into new terrain on the current build and read the new waits before
-    changing behavior.
+  - [x] 2026-12-22 flight on build 115 (https://spark.lucko.me/m71XYgeEGs,
+    ticks over 150 ms only, 32 s sampled): 8.7 s of chunk waits were the flying
+    player's own movement packet running collision in a chunk not ready yet
+    (server froze up to 5.7 s). Another 5.2 s came from neighbor updates, fluid
+    interactions and mod code reading unready chunks. Shares of slow-tick time,
+    overlapping: fluid processing in newly ready chunks
+    (`LevelChunk.postProcessGeneration`) 42%; ModernFix
+    `markForSuspensionCheck` map inserts 14% (cause unknown).
+  - [ ] Stop player movement from loading chunks synchronously: hold the player
+    at the edge of unready terrain.
+  - [ ] Spread post-generation fluid processing across ticks.
+  - [ ] Find why the ModernFix map insert is slow.
 - [ ] **9. Optimize entity and block entity processing.** Profile AI, spatial
   queries and inventories. Test behavior, item counts and Forge event ordering.
   - [x] 2026-12-22 horde profile on node004
