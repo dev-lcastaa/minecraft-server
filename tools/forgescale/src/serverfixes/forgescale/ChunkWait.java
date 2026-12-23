@@ -14,7 +14,8 @@ public final class ChunkWait {
         long worldgenTime = ChunkPipeline.worldgenTime() - worldgenStart;
         String callers = StackWalker.getInstance().walk(frames -> frames.skip(2)
             .filter(frame -> !frame.getClassName().contains("$$Lambda"))
-            .limit(12).map(frame -> frame.getClassName() + "." + frame.getMethodName())
+            // Deep enough to reach who moved the entity through mod movement wrappers.
+            .limit(40).map(frame -> frame.getClassName() + "." + frame.getMethodName())
             .collect(Collectors.joining(" <- ")));
         LogUtils.getLogger().warn("ForgeScale chunk wait (ms): {} dimension={} chunk={},{} workerTaskMs={} worldgenTaskMs={} forecast={} callers={}",
             elapsed / 1_000_000, cache.f_8329_.m_46472_().m_135782_(), x, z,

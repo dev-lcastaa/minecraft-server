@@ -9,7 +9,12 @@ Check off a milestone when its acceptance criteria are met. Record the date,
 commit, evidence and any rollout decision below. A tested prototype is not a
 production rollout.
 
-## Current engine target: Test W same-dimension region scheduling
+## Current engine targets (2026-12-22): freezes, then parallel region ticking
+
+The chunk pipeline is complete; see Test Y. Now: milestone 8 (freezes), with
+milestone 11 (parallel region ticking) assessed alongside it.
+
+## Earlier engine target: Test W same-dimension region scheduling
 
 Replace the scheduling of real chunk work, not the callers that request it.
 Keep existing compatibility hooks independently switchable; do not count
@@ -299,6 +304,10 @@ lock jar, seed 8675309, radius 768, three serial and three pipeline copies):**
   `alexscaves:underground_cabin.references`.
 - (4) Met: a pipeline world reloaded and saved again without errors.
 
+**Marked complete 2026-12-22 by the server owner**, accepting the block
+difference above criterion 2. The concurrent pipeline stays enabled. The tree
+leaf differences remain unexplained.
+
 ## Milestones
 
 - [x] **1. Review historical Spark profiles.** Identify a measurable source of
@@ -369,6 +378,14 @@ lock jar, seed 8675309, radius 768, three serial and three pipeline copies):**
     route into unexplored terrain with and without firework boosts. Compare
     chunk waits by caller, `loopMax`, `gapMax`, CPU use and world growth.
     Confirm ticket counts return to zero after stopping and verify restart.
+  - [x] 2026-12-22 review of 872 chunk waits of 250 ms or more (node004 logs,
+    nearly all from earlier builds): movement collision checks account for most
+    of the time, then natural spawning (`NaturalSpawner` structure lookup,
+    about 41 s, mostly in one hour). The captured stacks ended inside movement
+    wrappers, so what was moving is unknown.
+  - [x] Capture 40 frames per wait instead of 12.
+  - [ ] Fly into new terrain on the current build and read the new waits before
+    changing behavior.
 - [ ] **9. Optimize entity and block entity processing.** Profile AI, spatial
   queries and inventories. Test behavior, item counts and Forge event ordering.
   - [x] 2026-12-22 horde profile on node004
@@ -470,7 +487,13 @@ lock jar, seed 8675309, radius 768, three serial and three pipeline copies):**
 - [ ] **10. Prototype optional QUIC networking over UDP.** Test paired clients
   and server under packet loss. Verify Forge login, packet dependencies and
   TCP fallback. Measure network responsiveness separately from tick time.
-- [ ] **11. Research parallel region ticking.** Using the scheduler from step 6,
+- [ ] **11. Research parallel region ticking.** Assessment 2026-12-22: the
+  server allows 2 players, so there are at most two separate active areas, and
+  one player or two together gain nothing. Scoreboard, datapack functions
+  (about 20-28% of horde profiles) and mod static state would stay serial.
+  Expected risk with 278 mods is high. Next step before any code: measure how
+  often the two players are far enough apart to tick separately.
+  Earlier note: Using the scheduler from step 6,
   test ownership, cross-region transfers, mod compatibility and save consistency
   on isolated worlds before deciding whether to proceed.
 
