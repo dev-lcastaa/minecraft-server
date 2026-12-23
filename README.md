@@ -489,6 +489,16 @@ exceed 3 ms. Under load, chasing mobs may react a little later to a moving
 target. `ForgeScale path budget: deferred=` counts kept paths every 1,200
 ticks. Set the value to `0` and recreate the container to turn it off.
 
+**Function lines.** Compose enables `FORGESCALE_COMPILED_FUNCTIONS`. Verify
+`ForgeScale compiled functions=true` at startup; `false` with the switch on
+means Brigadier could not be reached and vanilla is running. Vanilla copies and
+rebuilds each parsed function line's command chain on every run. With the
+switch on, the chain is built once and reused until a reload. Command results,
+order and error handling follow Brigadier 1.1.8. It does not make the commands'
+own work cheaper, so expect a few percent of function time at most. Set
+`FORGESCALE_COMPILED_FUNCTIONS=false` and recreate the container to turn it
+off.
+
 **Entity selectors.** Compose enables `FORGESCALE_FAST_SELECTORS`. Verify
 `ForgeScale fast selectors=true` at startup. An unbounded `@e[type=...]`
 visits only that type, in the same order as a full scan, and `@e` applies its

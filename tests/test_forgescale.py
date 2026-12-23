@@ -23,7 +23,8 @@ class ForgeScaleTest(unittest.TestCase):
             build.compile_to(work, ROOT / "tests/ForgeScaleTest.java", ROOT / "tests/ForgeScaleSchedulerTest.java",
                              ROOT / "tests/ForgeScaleEntityDataTest.java",
                              ROOT / "tests/ForgeScalePredicateRefsTest.java",
-                             ROOT / "tests/ForgeScaleSelectorTest.java")
+                             ROOT / "tests/ForgeScaleSelectorTest.java",
+                             ROOT / "tests/ForgeScaleFunctionRunnerTest.java")
             stubs = Path(work, "stubs")
             subprocess.run(["java", "-m", "jdk.compiler/com.sun.tools.javac.Main", "-source", "17", "-target", "17",
                             "-nowarn", "-proc:none", "-cp", cp, "-d", stubs,
@@ -34,7 +35,8 @@ class ForgeScaleTest(unittest.TestCase):
                              "coremods/chunk_workers.js", "coremods/structure_heights.js", "coremods/noise.js",
                              "coremods/terrain_math.js", "coremods/path_trace.js",
                              "coremods/entity_data.js", "coremods/path_budget.js",
-                             "coremods/predicate_refs.js", "coremods/selectors.js"):
+                             "coremods/predicate_refs.js", "coremods/selectors.js",
+                             "coremods/functions.js"):
                     self.assertEqual(jar.read(path), (build.SOURCE / path).read_bytes())
             args = ["benchmark"] if os.environ.get("FORGESCALE_BENCHMARK") else []
             lights, = (ROOT / "mods").glob("dynamiclights-*.jar")
@@ -58,6 +60,9 @@ class ForgeScaleTest(unittest.TestCase):
             for enabled in ("true", "false"):
                 subprocess.run([java[0], f"-Dforgescale.fastSelectors={enabled}", "-cp", runtime,
                                 "serverfixes.forgescale.ForgeScaleSelectorTest"], cwd=work, check=True, timeout=90)
+            for enabled in ("true", "false"):
+                subprocess.run([java[0], f"-Dforgescale.compiledFunctions={enabled}", "-cp", runtime,
+                                "serverfixes.forgescale.ForgeScaleFunctionRunnerTest"], cwd=work, check=True, timeout=90)
 
 
 compare_spec = importlib.util.spec_from_file_location("compare_worlds", ROOT / "tools/forgescale/compare_worlds.py")

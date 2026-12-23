@@ -394,10 +394,24 @@ mutable `postProcess` state could be entered concurrently. Not observed.
       scan (2.54%) come mostly from `isAlive`, checked before other filters.
     - [x] Built both behind `FORGESCALE_FAST_SELECTORS`: per-type index and
       alive check last. Local tests only; the parser is only verified, not run.
-    - [ ] Deploy, check datapack behavior, then profile a similar horde.
+    - [x] 2026-12-22 live on build 110 (https://spark.lucko.me/XtJIoBxcr6,
+      825 entities against 667 before): indexed and full-scan villager counts
+      agreed. Selectors fell from 14.15% to 11.46% of server thread time, the
+      full-level scan from 9.07% to 5.75% and entity data reads inside
+      selectors from 2.56% to 0.39%. Datapack functions overall fell only
+      from 29.1% to 28.2%. Median tick 74 ms with the larger horde.
+    - [ ] Confirm datapack effects behave normally in play.
   - [ ] Stage 3, compiled functions: turn parsed commands into direct calls
     for common `execute`, scoreboard and tag chains, with vanilla dispatch as
     the fallback.
+    - [x] 2026-12-22 measurement (https://spark.lucko.me/XtJIoBxcr6): of
+      27.1% in `CommandDispatcher.execute`, rebuilding the context chain was
+      1.8% and other dispatch bookkeeping about 1%. The rest is redirect
+      modifiers and commands doing their work, so direct reimplementations of
+      each command are not worth their compatibility risk.
+    - [x] Built `FORGESCALE_COMPILED_FUNCTIONS`: reuse each line's built
+      chain. Local tests compare it with Brigadier. Not yet run live.
+    - [ ] Deploy, check datapack behavior and profile a similar horde.
 
 - [ ] **10. Prototype optional QUIC networking over UDP.** Test paired clients
   and server under packet loss. Verify Forge login, packet dependencies and

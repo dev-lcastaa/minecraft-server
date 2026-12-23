@@ -19,6 +19,7 @@ services:
         -Dforgescale.chunkTrace=${FORGESCALE_CHUNK_TRACE:-true}
         -Dforgescale.pathTrace=${FORGESCALE_PATH_TRACE:-true}
         -Dforgescale.pathBudgetMicros=${FORGESCALE_PATH_BUDGET_US:-3000}
+        -Dforgescale.compiledFunctions=${FORGESCALE_COMPILED_FUNCTIONS:-true}
         -Dforgescale.fastSelectors=${FORGESCALE_FAST_SELECTORS:-true}
         -Dforgescale.predicateRefs=${FORGESCALE_PREDICATE_REFS:-true}
         -Dforgescale.lockFreeEntityData=${FORGESCALE_LOCK_FREE_ENTITY_DATA:-true}

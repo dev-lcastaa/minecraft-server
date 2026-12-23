@@ -74,6 +74,7 @@ public final class ForgeScale {
         LogUtils.getLogger().info("ForgeScale lock-free entity data={}", EntityDataMap.ENABLED);
         LogUtils.getLogger().info("ForgeScale predicate references={}", PredicateRefs.ENABLED);
         LogUtils.getLogger().info("ForgeScale fast selectors={}", TypedEntityMap.ENABLED);
+        LogUtils.getLogger().info("ForgeScale compiled functions={}", FunctionRunner.ENABLED);
         adaptive = AdaptiveWorkers.start(ChunkWorkers.start(), WorldgenDispatcher.start());
         LogUtils.getLogger().info("ForgeScale generation lanes={} pressure={} parallelRegions={} regionBackfill={} "
                 + "concurrentPipeline={} parallelStarts={} generationParallelism={}",
