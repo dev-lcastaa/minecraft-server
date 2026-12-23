@@ -315,8 +315,14 @@ mutable `postProcess` state could be entered concurrently. Not observed.
       3.9 ms per search, so it is not specific to pillagers.
     - [x] Built `FORGESCALE_PATH_BUDGET_US` (default 3000 in Compose): over
       budget, entity chasers keep a usable unfinished path. Local tests only.
-    - [ ] Profile a similar horde live. Check `deferred=`, `msPerTick` and that
-      chasers still close in and attack. New searches are not capped.
+    - [x] 2026-12-22 live on build 108 (about 100 pillagers,
+      https://spark.lucko.me/CMML6Gt4xP): path search was 2.3 ms per tick
+      (4.8% of server thread time), under the budget, with 0 and 9 deferrals
+      per 1,200 ticks. Pillagers searched far less than in the earlier horde,
+      so the budget's saving is still unmeasured. Median tick 55 ms.
+      **Do not parallelise path refreshes on this evidence.**
+    - [ ] Measure again if a horde sustains path search above 3 ms per tick,
+      and confirm chasers still close in and attack. New searches are not capped.
 - [ ] **8. Optimize chunk loading and storage.** Measure stalls after changes
   and verify save durability.
   - [x] Identify synchronous chunk waits from Cold Sweat and Unusual End.
@@ -362,6 +368,26 @@ mutable `postProcess` state could be entered concurrently. Not observed.
       times are not comparable. 2.28% remains in the new read itself, almost
       all from `isAlive` in selectors; cause not identified.
     - [ ] Confirm damage, death and animation behave normally in play.
+- [ ] **9b. Faster datapack function execution.** Datapack functions took
+  28.7% of server thread time (https://spark.lucko.me/CMML6Gt4xP). Within
+  that: predicates 7.3%, command dispatch 7.2%, selector lookup 5.9%,
+  scoreboard 2.9%, particles and packets 2.9%, selector filters 1.7%. Much of
+  this is the work itself; only the machinery around it can be removed. Keep
+  command results, order and `/reload` behavior identical.
+  - [ ] Stage 1, predicate references: `ConditionReference` looks its target up
+    by a `LootDataId` record (1.7%) and tracks visited entries in a set on
+    every evaluation. Resolve once per reload and make the recursion check
+    cheaper.
+    - [x] 2026-12-22: built behind `FORGESCALE_PREDICATE_REFS`. Local tests
+      run the patched classes with the switch on and off. Not yet run live.
+    - [ ] Deploy, confirm startup and `/reload`, then profile and compare the
+      `ConditionReference` overhead.
+  - [ ] Stage 2, selectors: measure how much of `@e` lookup is scanning
+    entities of the wrong type, then index by type, keeping result order.
+  - [ ] Stage 3, compiled functions: turn parsed commands into direct calls
+    for common `execute`, scoreboard and tag chains, with vanilla dispatch as
+    the fallback.
+
 - [ ] **10. Prototype optional QUIC networking over UDP.** Test paired clients
   and server under packet loss. Verify Forge login, packet dependencies and
   TCP fallback. Measure network responsiveness separately from tick time.

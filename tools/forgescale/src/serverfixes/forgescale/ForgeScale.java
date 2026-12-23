@@ -72,6 +72,7 @@ public final class ForgeScale {
         LogUtils.getLogger().info("ForgeScale path budget us={}", PathBudget.NANOS / 1000);
         LogUtils.getLogger().info("ForgeScale path trace={}", PathTrace.ENABLED);
         LogUtils.getLogger().info("ForgeScale lock-free entity data={}", EntityDataMap.ENABLED);
+        LogUtils.getLogger().info("ForgeScale predicate references={}", PredicateRefs.ENABLED);
         adaptive = AdaptiveWorkers.start(ChunkWorkers.start(), WorldgenDispatcher.start());
         LogUtils.getLogger().info("ForgeScale generation lanes={} pressure={} parallelRegions={} regionBackfill={} "
                 + "concurrentPipeline={} parallelStarts={} generationParallelism={}",

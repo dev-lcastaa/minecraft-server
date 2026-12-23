@@ -489,6 +489,14 @@ exceed 3 ms. Under load, chasing mobs may react a little later to a moving
 target. `ForgeScale path budget: deferred=` counts kept paths every 1,200
 ticks. Set the value to `0` and recreate the container to turn it off.
 
+**Predicate references.** Compose enables `FORGESCALE_PREDICATE_REFS`.
+Verify `ForgeScale predicate references=true` at startup. A predicate that
+names another one (`minecraft:reference`) looks it up once per data reload
+instead of on every test, and recursion tracking compares instances instead
+of hashing them. Results and `/reload` behavior are unchanged. It helps any
+datapack that uses predicates; the speedup has not been measured. Set
+`FORGESCALE_PREDICATE_REFS=false` and recreate the container to turn it off.
+
 **Lock-free entity data reads.** Compose enables
 `FORGESCALE_LOCK_FREE_ENTITY_DATA`. Verify `ForgeScale lock-free entity
 data=true` at startup. Vanilla takes a read lock on every `SynchedEntityData`
