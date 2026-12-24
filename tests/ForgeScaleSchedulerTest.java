@@ -440,6 +440,9 @@ public class ForgeScaleSchedulerTest {
         while (!events.isEmpty()) events.remove().run();
         if (order.size() != 9 || order.indexOf("spawn-2") < order.indexOf("spawn-1"))
             throw new AssertionError("Pipeline lost or reordered grouped work: " + order);
+        if (!GenerationLane.concurrentSafe(net.minecraft.world.level.levelgen.NoiseBasedChunkGenerator.class)
+                || GenerationLane.concurrentSafe(net.minecraft.world.level.chunk.ChunkGenerator.class))
+            throw new AssertionError("Only vanilla generators may generate concurrently");
     }
 
     private static void generationPressure() {

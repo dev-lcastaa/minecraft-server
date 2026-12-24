@@ -14,6 +14,8 @@ import net.minecraft.server.level.ChunkHolder;
 import net.minecraft.server.level.ChunkLevel;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.chunk.ChunkStatus;
+import net.minecraft.world.level.levelgen.FlatLevelSource;
+import net.minecraft.world.level.levelgen.NoiseBasedChunkGenerator;
 
 // Spatial jobs own chunk footprints: a job may run beside another only if neither writes what the
 // other reads or writes. Anything without a known footprint remains exclusive.
@@ -56,6 +58,7 @@ public final class GenerationLane {
 
     private final Executor executor;
     private final boolean backfill;
+    private boolean concurrent = true;
     private final int parallelism;
     private final ArrayList<Job> pending = new ArrayList<>(512);
     private final ArrayDeque<Job> overflow = new ArrayDeque<>();
@@ -99,7 +102,7 @@ public final class GenerationLane {
         if (!ENABLED) return target;
         GenerationLane lane;
         synchronized (levels) {
-            lane = levels.computeIfAbsent(level, ignored -> new GenerationLane(Util.m_183991_()));
+            lane = levels.computeIfAbsent(level, GenerationLane::open);
         }
         var owner = target == null ? lane.executor : target;
         var fallbackExecutor = fallback == null ? lane.executor : fallback;
@@ -110,11 +113,27 @@ public final class GenerationLane {
             || status == ChunkStatus.f_62323_ || status == ChunkStatus.f_62326_;
         int bonus = (holder.m_140093_() <= ChunkLevel.m_287141_(ChunkStatus.f_62326_) ? 8 : 0)
             + (finish ? 2 : 0);
-        var footprint = PIPELINE ? footprint(status) : REGIONS ? Footprint.square(spatialRadius(status)) : null;
+        var footprint = !lane.concurrent ? null
+            : PIPELINE ? footprint(status) : REGIONS ? Footprint.square(spatialRadius(status)) : null;
         return task -> {
             lane.submit(task, bonus, priority, pos.f_45578_, pos.f_45579_, footprint, owner, fallbackExecutor);
             stages.computeIfAbsent(status, ignored -> new AtomicInteger()).incrementAndGet();
         };
+    }
+
+    private static GenerationLane open(ServerLevel level) {
+        var lane = new GenerationLane(Util.m_183991_());
+        var generator = level.m_7726_().m_8481_().getClass();
+        lane.concurrent = concurrentSafe(generator);
+        LogUtils.getLogger().info("ForgeScale generation in {} concurrent={} generator={}",
+            level.m_46472_().m_135782_(), lane.concurrent, generator.getName());
+        return lane;
+    }
+
+    // Vanilla runs one generation step at a time per dimension, so a custom generator may keep
+    // unsynchronized state. Only the exact vanilla classes are known to tolerate overlap.
+    static boolean concurrentSafe(Class<?> generator) {
+        return generator == NoiseBasedChunkGenerator.class || generator == FlatLevelSource.class;
     }
 
     static Executor background() {

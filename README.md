@@ -1039,6 +1039,11 @@ or modded statuses remain exclusive. `FORGESCALE_GENERATION_PARALLELISM`
 mod terrain code still compute every chunk; only scheduling and ownership
 changed. Set the flag to `false` to restore the Test W/X policy.
 
+Dimensions with a custom chunk generator run one generation step at a time, as
+vanilla does. Only dimensions using the vanilla noise or flat generator generate
+concurrently. The startup log names each dimension's choice:
+`ForgeScale generation in <dimension> concurrent=<true|false> generator=<class>`.
+
 Verify that a seed still produces the same world before rollout. Use three
 fresh copies of the same fixed-seed world. Pregenerate the same Chunky area
 with no players: once serial, once again serial and once with the pipeline.
