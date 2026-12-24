@@ -414,8 +414,11 @@ leaf differences remain unexplained.
     A dump 16 idle minutes after pausing held none.
   - [x] Built `FORGESCALE_RELEASE_NOISE`: drop the `NoiseChunk` once features
     are placed. Local link test only.
-  - [ ] Resume Chunky under `tools/node004/heap_guard.sh` and confirm the heap
-    levels off.
+  - [x] 2026-12-23 build 118: resumed under `tools/node004/heap_guard.sh`. Heap
+    after collection rose to about 6.1 GB in 20 minutes and then stayed at
+    6.0-6.5 GB for 20 more, across about 95,000 chunks; before the change it
+    crashed at 12 GB after about 30 minutes. A slow creep in the last samples
+    is not ruled out, so the guard stays on until the job ends.
 - [ ] **9. Optimize entity and block entity processing.** Profile AI, spatial
   queries and inventories. Test behavior, item counts and Forge event ordering.
   - [x] 2026-12-22 horde profile on node004
