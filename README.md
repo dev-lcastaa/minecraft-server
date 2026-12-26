@@ -2231,6 +2231,28 @@ Bountiful's paths (30 pool files in total; the world datapack wins on the
 server). The build fails if any pool empties or a decree keeps fewer than three
 non-food objectives. Re-run `build.py` after changing food mods.
 
+#### December 26, 2026 gameplay fixes
+
+- Spiced and Sweetened drinks hand back their glass bottle (`cooking-compat`).
+- Kettle brews take 2-6 seconds (stage 2, base drink 4, long or spiced 5,
+  strong 6). Skillet recipes take 3-8 seconds by food tier.
+- The skillet grid screen dims the background and shows item tooltips.
+- Carry On can pick up another player's Doggy Talents dog
+  (`carryOtherPlayersDogs` in `pack_overhaul_compat-common.toml`).
+- Suffocating to death in a wall sends the player to Level 0; suffocation damage
+  alone no longer teleports.
+- Raising `backroomsGeneration` resets all Backrooms levels at the next start.
+  The old levels move to `<world>/backrooms-backups/` (delete them by hand once
+  you no longer want them) and the new ones get different layouts. It is set to
+  `1`, so **the first deploy resets the Backrooms**; chests and builds there go
+  with the old levels.
+- Zombification has a description, and its tipped arrows last 3 minutes.
+- Chameleons can shed every 10 minutes instead of every 30.
+- Butchering striders and hoglins gives My Nether's Delight meat and hide.
+- Hostile moons spawn roughly half as many monsters. Those that spawn have
+  double health, +35% damage and more armour; 8% are glowing elites with much
+  more health and damage. Mutants are about five times as likely.
+
 #### Validation and rollout
 
 Run `PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tests -v`.

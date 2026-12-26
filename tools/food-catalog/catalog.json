@@ -11899,6 +11899,16 @@
       "placeable": false,
       "recipes": [
         {
+          "conditions": [],
+          "cook_time": null,
+          "experience": 0.35,
+          "id": "cooking_compat:copper_pot/delightful/integration/dungeonsdelight/monster_cooking/rock_candy",
+          "ingredient_count": 3,
+          "recipe_type": "farmersdelight:cooking",
+          "source": "datapacks/cooking-compat/data/cooking_compat/recipes/copper_pot/delightful/integration/dungeonsdelight/monster_cooking/rock_candy.json",
+          "station": "cooking_pot"
+        },
+        {
           "conditions": [
             {
               "type": "delightful:enabled",
@@ -19851,6 +19861,16 @@
           "conditions": [],
           "cook_time": null,
           "experience": 0.35,
+          "id": "cooking_compat:copper_pot/dungeonsdelight/monster_cooking/misc/amethyst_rock_candy",
+          "ingredient_count": 3,
+          "recipe_type": "farmersdelight:cooking",
+          "source": "datapacks/cooking-compat/data/cooking_compat/recipes/copper_pot/dungeonsdelight/monster_cooking/misc/amethyst_rock_candy.json",
+          "station": "cooking_pot"
+        },
+        {
+          "conditions": [],
+          "cook_time": null,
+          "experience": 0.35,
           "id": "dungeonsdelight:monster_cooking/misc/amethyst_rock_candy",
           "ingredient_count": 3,
           "recipe_type": "dungeonsdelight:monster_cooking",
@@ -19879,6 +19899,16 @@
           "conditions": [],
           "cook_time": null,
           "experience": 1.0,
+          "id": "cooking_compat:copper_pot/dungeonsdelight/integration/twilightforest/monster_cooking/meals/arcane_chili",
+          "ingredient_count": 5,
+          "recipe_type": "farmersdelight:cooking",
+          "source": "datapacks/cooking-compat/data/cooking_compat/recipes/copper_pot/dungeonsdelight/integration/twilightforest/monster_cooking/meals/arcane_chili.json",
+          "station": "cooking_pot"
+        },
+        {
+          "conditions": [],
+          "cook_time": null,
+          "experience": 1.0,
           "id": "dungeonsdelight:integration/twilightforest/monster_cooking/meals/arcane_chili",
           "ingredient_count": 5,
           "recipe_type": "dungeonsdelight:monster_cooking",
@@ -19903,6 +19933,16 @@
       "nutrition": 6,
       "placeable": false,
       "recipes": [
+        {
+          "conditions": [],
+          "cook_time": null,
+          "experience": 1.0,
+          "id": "cooking_compat:copper_pot/dungeonsdelight/monster_cooking/meals/au_rotten_potatoes",
+          "ingredient_count": 5,
+          "recipe_type": "farmersdelight:cooking",
+          "source": "datapacks/cooking-compat/data/cooking_compat/recipes/copper_pot/dungeonsdelight/monster_cooking/meals/au_rotten_potatoes.json",
+          "station": "cooking_pot"
+        },
         {
           "conditions": [],
           "cook_time": null,
@@ -19963,6 +20003,16 @@
           "conditions": [],
           "cook_time": null,
           "experience": 1.0,
+          "id": "cooking_compat:copper_pot/dungeonsdelight/integration/twilightforest/monster_cooking/meals/blazing_blood_sausage",
+          "ingredient_count": 5,
+          "recipe_type": "farmersdelight:cooking",
+          "source": "datapacks/cooking-compat/data/cooking_compat/recipes/copper_pot/dungeonsdelight/integration/twilightforest/monster_cooking/meals/blazing_blood_sausage.json",
+          "station": "cooking_pot"
+        },
+        {
+          "conditions": [],
+          "cook_time": null,
+          "experience": 1.0,
           "id": "dungeonsdelight:integration/twilightforest/monster_cooking/meals/blazing_blood_sausage",
           "ingredient_count": 5,
           "recipe_type": "dungeonsdelight:monster_cooking",
@@ -19991,6 +20041,16 @@
           "conditions": [],
           "cook_time": null,
           "experience": 1.0,
+          "id": "cooking_compat:copper_pot/dungeonsdelight/monster_cooking/misc/bloated_baked_potato",
+          "ingredient_count": 5,
+          "recipe_type": "farmersdelight:cooking",
+          "source": "datapacks/cooking-compat/data/cooking_compat/recipes/copper_pot/dungeonsdelight/monster_cooking/misc/bloated_baked_potato.json",
+          "station": "cooking_pot"
+        },
+        {
+          "conditions": [],
+          "cook_time": null,
+          "experience": 1.0,
           "id": "dungeonsdelight:monster_cooking/misc/bloated_baked_potato",
           "ingredient_count": 5,
           "recipe_type": "dungeonsdelight:monster_cooking",
@@ -20015,6 +20075,16 @@
       "nutrition": 0,
       "placeable": false,
       "recipes": [
+        {
+          "conditions": [],
+          "cook_time": null,
+          "experience": 1.0,
+          "id": "cooking_compat:copper_pot/dungeonsdelight/monster_cooking/drinks/bloody_mary",
+          "ingredient_count": 4,
+          "recipe_type": "farmersdelight:cooking",
+          "source": "datapacks/cooking-compat/data/cooking_compat/recipes/copper_pot/dungeonsdelight/monster_cooking/drinks/bloody_mary.json",
+          "station": "cooking_pot"
+        },
         {
           "conditions": [],
           "cook_time": null,
@@ -20146,6 +20216,16 @@
           "conditions": [],
           "cook_time": null,
           "experience": 1.0,
+          "id": "cooking_compat:copper_pot/dungeonsdelight/monster_cooking/meals/chicken_jockey_sandwich",
+          "ingredient_count": 5,
+          "recipe_type": "farmersdelight:cooking",
+          "source": "datapacks/cooking-compat/data/cooking_compat/recipes/copper_pot/dungeonsdelight/monster_cooking/meals/chicken_jockey_sandwich.json",
+          "station": "cooking_pot"
+        },
+        {
+          "conditions": [],
+          "cook_time": null,
+          "experience": 1.0,
           "id": "dungeonsdelight:monster_cooking/meals/chicken_jockey_sandwich",
           "ingredient_count": 5,
           "recipe_type": "dungeonsdelight:monster_cooking",
@@ -20170,6 +20250,16 @@
       "nutrition": 12,
       "placeable": false,
       "recipes": [
+        {
+          "conditions": [],
+          "cook_time": null,
+          "experience": 1.0,
+          "id": "cooking_compat:copper_pot/dungeonsdelight/monster_cooking/meals/chloropasta",
+          "ingredient_count": 6,
+          "recipe_type": "farmersdelight:cooking",
+          "source": "datapacks/cooking-compat/data/cooking_compat/recipes/copper_pot/dungeonsdelight/monster_cooking/meals/chloropasta.json",
+          "station": "cooking_pot"
+        },
         {
           "conditions": [],
           "cook_time": null,
@@ -20226,6 +20316,26 @@
       "nutrition": 4,
       "placeable": false,
       "recipes": [
+        {
+          "conditions": [],
+          "cook_time": null,
+          "experience": 0.35,
+          "id": "cooking_compat:copper_pot/dungeonsdelight/monster_cooking/misc/cob_n_candy_from_cobweb",
+          "ingredient_count": 2,
+          "recipe_type": "farmersdelight:cooking",
+          "source": "datapacks/cooking-compat/data/cooking_compat/recipes/copper_pot/dungeonsdelight/monster_cooking/misc/cob_n_candy_from_cobweb.json",
+          "station": "cooking_pot"
+        },
+        {
+          "conditions": [],
+          "cook_time": null,
+          "experience": 0.35,
+          "id": "cooking_compat:copper_pot/dungeonsdelight/monster_cooking/misc/cob_n_candy_from_string",
+          "ingredient_count": 6,
+          "recipe_type": "farmersdelight:cooking",
+          "source": "datapacks/cooking-compat/data/cooking_compat/recipes/copper_pot/dungeonsdelight/monster_cooking/misc/cob_n_candy_from_string.json",
+          "station": "cooking_pot"
+        },
         {
           "conditions": [],
           "cook_time": null,
@@ -20409,6 +20519,16 @@
           "conditions": [],
           "cook_time": null,
           "experience": 1.0,
+          "id": "cooking_compat:copper_pot/dungeonsdelight/monster_cooking/misc/devilish_eggs",
+          "ingredient_count": 3,
+          "recipe_type": "farmersdelight:cooking",
+          "source": "datapacks/cooking-compat/data/cooking_compat/recipes/copper_pot/dungeonsdelight/monster_cooking/misc/devilish_eggs.json",
+          "station": "cooking_pot"
+        },
+        {
+          "conditions": [],
+          "cook_time": null,
+          "experience": 1.0,
           "id": "dungeonsdelight:monster_cooking/misc/devilish_eggs",
           "ingredient_count": 3,
           "recipe_type": "dungeonsdelight:monster_cooking",
@@ -20493,6 +20613,16 @@
           "conditions": [],
           "cook_time": null,
           "experience": 1.0,
+          "id": "cooking_compat:copper_pot/dungeonsdelight/monster_cooking/meals/gelled_salad",
+          "ingredient_count": 5,
+          "recipe_type": "farmersdelight:cooking",
+          "source": "datapacks/cooking-compat/data/cooking_compat/recipes/copper_pot/dungeonsdelight/monster_cooking/meals/gelled_salad.json",
+          "station": "cooking_pot"
+        },
+        {
+          "conditions": [],
+          "cook_time": null,
+          "experience": 1.0,
           "id": "dungeonsdelight:monster_cooking/meals/gelled_salad",
           "ingredient_count": 5,
           "recipe_type": "dungeonsdelight:monster_cooking",
@@ -20549,6 +20679,16 @@
           "conditions": [],
           "cook_time": null,
           "experience": 1.0,
+          "id": "cooking_compat:copper_pot/dungeonsdelight/monster_cooking/misc/ghast_roll",
+          "ingredient_count": 5,
+          "recipe_type": "farmersdelight:cooking",
+          "source": "datapacks/cooking-compat/data/cooking_compat/recipes/copper_pot/dungeonsdelight/monster_cooking/misc/ghast_roll.json",
+          "station": "cooking_pot"
+        },
+        {
+          "conditions": [],
+          "cook_time": null,
+          "experience": 1.0,
           "id": "dungeonsdelight:monster_cooking/misc/ghast_roll",
           "ingredient_count": 5,
           "recipe_type": "dungeonsdelight:monster_cooking",
@@ -20594,6 +20734,16 @@
           "conditions": [],
           "cook_time": null,
           "experience": 1.0,
+          "id": "cooking_compat:copper_pot/dungeonsdelight/monster_cooking/misc/ghastly_spirits",
+          "ingredient_count": 6,
+          "recipe_type": "farmersdelight:cooking",
+          "source": "datapacks/cooking-compat/data/cooking_compat/recipes/copper_pot/dungeonsdelight/monster_cooking/misc/ghastly_spirits.json",
+          "station": "cooking_pot"
+        },
+        {
+          "conditions": [],
+          "cook_time": null,
+          "experience": 1.0,
           "id": "dungeonsdelight:monster_cooking/misc/ghastly_spirits",
           "ingredient_count": 6,
           "recipe_type": "dungeonsdelight:monster_cooking",
@@ -20621,6 +20771,16 @@
       "nutrition": 8,
       "placeable": false,
       "recipes": [
+        {
+          "conditions": [],
+          "cook_time": null,
+          "experience": 1.0,
+          "id": "cooking_compat:copper_pot/dungeonsdelight/monster_cooking/meals/ghoulash",
+          "ingredient_count": 3,
+          "recipe_type": "farmersdelight:cooking",
+          "source": "datapacks/cooking-compat/data/cooking_compat/recipes/copper_pot/dungeonsdelight/monster_cooking/meals/ghoulash.json",
+          "station": "cooking_pot"
+        },
         {
           "conditions": [],
           "cook_time": null,
@@ -20666,6 +20826,16 @@
       "nutrition": null,
       "placeable": true,
       "recipes": [
+        {
+          "conditions": [],
+          "cook_time": null,
+          "experience": 2.0,
+          "id": "cooking_compat:copper_pot/dungeonsdelight/monster_cooking/meals/glow_berry_gelatin_block",
+          "ingredient_count": 6,
+          "recipe_type": "farmersdelight:cooking",
+          "source": "datapacks/cooking-compat/data/cooking_compat/recipes/copper_pot/dungeonsdelight/monster_cooking/meals/glow_berry_gelatin_block.json",
+          "station": "cooking_pot"
+        },
         {
           "conditions": [],
           "cook_time": null,
@@ -20732,6 +20902,16 @@
           "conditions": [],
           "cook_time": null,
           "experience": 2.0,
+          "id": "cooking_compat:copper_pot/dungeonsdelight/monster_cooking/meals/guardian_angel_block",
+          "ingredient_count": 6,
+          "recipe_type": "farmersdelight:cooking",
+          "source": "datapacks/cooking-compat/data/cooking_compat/recipes/copper_pot/dungeonsdelight/monster_cooking/meals/guardian_angel_block.json",
+          "station": "cooking_pot"
+        },
+        {
+          "conditions": [],
+          "cook_time": null,
+          "experience": 2.0,
           "id": "dungeonsdelight:monster_cooking/meals/guardian_angel_block",
           "ingredient_count": 6,
           "recipe_type": "dungeonsdelight:monster_cooking",
@@ -20760,6 +20940,16 @@
           "conditions": [],
           "cook_time": null,
           "experience": 1.0,
+          "id": "cooking_compat:copper_pot/dungeonsdelight/monster_cooking/meals/gyudon",
+          "ingredient_count": 5,
+          "recipe_type": "farmersdelight:cooking",
+          "source": "datapacks/cooking-compat/data/cooking_compat/recipes/copper_pot/dungeonsdelight/monster_cooking/meals/gyudon.json",
+          "station": "cooking_pot"
+        },
+        {
+          "conditions": [],
+          "cook_time": null,
+          "experience": 1.0,
           "id": "dungeonsdelight:monster_cooking/meals/gyudon",
           "ingredient_count": 5,
           "recipe_type": "dungeonsdelight:monster_cooking",
@@ -20784,6 +20974,16 @@
       "nutrition": 10,
       "placeable": false,
       "recipes": [
+        {
+          "conditions": [],
+          "cook_time": null,
+          "experience": 1.0,
+          "id": "cooking_compat:copper_pot/dungeonsdelight/integration/twilightforest/monster_cooking/meals/hydra_fricassee",
+          "ingredient_count": 6,
+          "recipe_type": "farmersdelight:cooking",
+          "source": "datapacks/cooking-compat/data/cooking_compat/recipes/copper_pot/dungeonsdelight/integration/twilightforest/monster_cooking/meals/hydra_fricassee.json",
+          "station": "cooking_pot"
+        },
         {
           "conditions": [],
           "cook_time": null,
@@ -20860,6 +21060,16 @@
       "nutrition": 9,
       "placeable": false,
       "recipes": [
+        {
+          "conditions": [],
+          "cook_time": null,
+          "experience": 1.0,
+          "id": "cooking_compat:copper_pot/dungeonsdelight/monster_cooking/meals/malicious_sandwich",
+          "ingredient_count": 5,
+          "recipe_type": "farmersdelight:cooking",
+          "source": "datapacks/cooking-compat/data/cooking_compat/recipes/copper_pot/dungeonsdelight/monster_cooking/meals/malicious_sandwich.json",
+          "station": "cooking_pot"
+        },
         {
           "conditions": [],
           "cook_time": null,
@@ -20944,6 +21154,16 @@
       "nutrition": 20,
       "placeable": false,
       "recipes": [
+        {
+          "conditions": [],
+          "cook_time": null,
+          "experience": 2.0,
+          "id": "cooking_compat:copper_pot/dungeonsdelight/monster_cooking/meals/monster_burger",
+          "ingredient_count": 6,
+          "recipe_type": "farmersdelight:cooking",
+          "source": "datapacks/cooking-compat/data/cooking_compat/recipes/copper_pot/dungeonsdelight/monster_cooking/meals/monster_burger.json",
+          "station": "cooking_pot"
+        },
         {
           "conditions": [],
           "cook_time": null,
@@ -21042,6 +21262,16 @@
           "conditions": [],
           "cook_time": null,
           "experience": 1.0,
+          "id": "cooking_compat:copper_pot/dungeonsdelight/monster_cooking/misc/monster_muffin",
+          "ingredient_count": 3,
+          "recipe_type": "farmersdelight:cooking",
+          "source": "datapacks/cooking-compat/data/cooking_compat/recipes/copper_pot/dungeonsdelight/monster_cooking/misc/monster_muffin.json",
+          "station": "cooking_pot"
+        },
+        {
+          "conditions": [],
+          "cook_time": null,
+          "experience": 1.0,
           "id": "dungeonsdelight:monster_cooking/misc/monster_muffin",
           "ingredient_count": 3,
           "recipe_type": "dungeonsdelight:monster_cooking",
@@ -21087,6 +21317,16 @@
           "conditions": [],
           "cook_time": null,
           "experience": 2.0,
+          "id": "cooking_compat:copper_pot/dungeonsdelight/monster_cooking/meals/ossobuco_block",
+          "ingredient_count": 6,
+          "recipe_type": "farmersdelight:cooking",
+          "source": "datapacks/cooking-compat/data/cooking_compat/recipes/copper_pot/dungeonsdelight/monster_cooking/meals/ossobuco_block.json",
+          "station": "cooking_pot"
+        },
+        {
+          "conditions": [],
+          "cook_time": null,
+          "experience": 2.0,
           "id": "dungeonsdelight:monster_cooking/meals/ossobuco_block",
           "ingredient_count": 6,
           "recipe_type": "dungeonsdelight:monster_cooking",
@@ -21111,6 +21351,16 @@
       "nutrition": 6,
       "placeable": false,
       "recipes": [
+        {
+          "conditions": [],
+          "cook_time": null,
+          "experience": 1.0,
+          "id": "cooking_compat:copper_pot/dungeonsdelight/monster_cooking/misc/poi",
+          "ingredient_count": 3,
+          "recipe_type": "farmersdelight:cooking",
+          "source": "datapacks/cooking-compat/data/cooking_compat/recipes/copper_pot/dungeonsdelight/monster_cooking/misc/poi.json",
+          "station": "cooking_pot"
+        },
         {
           "conditions": [],
           "cook_time": null,
@@ -21149,6 +21399,16 @@
       "nutrition": 8,
       "placeable": false,
       "recipes": [
+        {
+          "conditions": [],
+          "cook_time": null,
+          "experience": 1.0,
+          "id": "cooking_compat:copper_pot/dungeonsdelight/monster_cooking/meals/poisonous_poutine",
+          "ingredient_count": 5,
+          "recipe_type": "farmersdelight:cooking",
+          "source": "datapacks/cooking-compat/data/cooking_compat/recipes/copper_pot/dungeonsdelight/monster_cooking/meals/poisonous_poutine.json",
+          "station": "cooking_pot"
+        },
         {
           "conditions": [],
           "cook_time": null,
@@ -21229,6 +21489,56 @@
           "conditions": [],
           "cook_time": null,
           "experience": 1.0,
+          "id": "cooking_compat:copper_pot/dungeonsdelight/monster_cooking/misc/rubaboo_from_glow_berries",
+          "ingredient_count": 3,
+          "recipe_type": "farmersdelight:cooking",
+          "source": "datapacks/cooking-compat/data/cooking_compat/recipes/copper_pot/dungeonsdelight/monster_cooking/misc/rubaboo_from_glow_berries.json",
+          "station": "cooking_pot"
+        },
+        {
+          "conditions": [],
+          "cook_time": null,
+          "experience": 1.0,
+          "id": "cooking_compat:copper_pot/dungeonsdelight/monster_cooking/misc/rubaboo_from_honey_bottle",
+          "ingredient_count": 2,
+          "recipe_type": "farmersdelight:cooking",
+          "source": "datapacks/cooking-compat/data/cooking_compat/recipes/copper_pot/dungeonsdelight/monster_cooking/misc/rubaboo_from_honey_bottle.json",
+          "station": "cooking_pot"
+        },
+        {
+          "conditions": [],
+          "cook_time": null,
+          "experience": 1.0,
+          "id": "cooking_compat:copper_pot/dungeonsdelight/monster_cooking/misc/rubaboo_from_melon_slice",
+          "ingredient_count": 3,
+          "recipe_type": "farmersdelight:cooking",
+          "source": "datapacks/cooking-compat/data/cooking_compat/recipes/copper_pot/dungeonsdelight/monster_cooking/misc/rubaboo_from_melon_slice.json",
+          "station": "cooking_pot"
+        },
+        {
+          "conditions": [],
+          "cook_time": null,
+          "experience": 1.0,
+          "id": "cooking_compat:copper_pot/dungeonsdelight/monster_cooking/misc/rubaboo_from_sugar",
+          "ingredient_count": 3,
+          "recipe_type": "farmersdelight:cooking",
+          "source": "datapacks/cooking-compat/data/cooking_compat/recipes/copper_pot/dungeonsdelight/monster_cooking/misc/rubaboo_from_sugar.json",
+          "station": "cooking_pot"
+        },
+        {
+          "conditions": [],
+          "cook_time": null,
+          "experience": 1.0,
+          "id": "cooking_compat:copper_pot/dungeonsdelight/monster_cooking/misc/rubaboo_from_sweet_berries",
+          "ingredient_count": 3,
+          "recipe_type": "farmersdelight:cooking",
+          "source": "datapacks/cooking-compat/data/cooking_compat/recipes/copper_pot/dungeonsdelight/monster_cooking/misc/rubaboo_from_sweet_berries.json",
+          "station": "cooking_pot"
+        },
+        {
+          "conditions": [],
+          "cook_time": null,
+          "experience": 1.0,
           "id": "dungeonsdelight:monster_cooking/misc/rubaboo_from_glow_berries",
           "ingredient_count": 3,
           "recipe_type": "dungeonsdelight:monster_cooking",
@@ -21297,6 +21607,16 @@
           "conditions": [],
           "cook_time": null,
           "experience": 1.0,
+          "id": "cooking_compat:copper_pot/dungeonsdelight/monster_cooking/meals/salt_soaked_stew",
+          "ingredient_count": 4,
+          "recipe_type": "farmersdelight:cooking",
+          "source": "datapacks/cooking-compat/data/cooking_compat/recipes/copper_pot/dungeonsdelight/monster_cooking/meals/salt_soaked_stew.json",
+          "station": "cooking_pot"
+        },
+        {
+          "conditions": [],
+          "cook_time": null,
+          "experience": 1.0,
           "id": "dungeonsdelight:monster_cooking/meals/salt_soaked_stew",
           "ingredient_count": 4,
           "recipe_type": "dungeonsdelight:monster_cooking",
@@ -21321,6 +21641,16 @@
       "nutrition": 8,
       "placeable": false,
       "recipes": [
+        {
+          "conditions": [],
+          "cook_time": null,
+          "experience": 1.0,
+          "id": "cooking_compat:copper_pot/dungeonsdelight/integration/twilightforest/monster_cooking/meals/scaly_fiddlehead_risotto",
+          "ingredient_count": 5,
+          "recipe_type": "farmersdelight:cooking",
+          "source": "datapacks/cooking-compat/data/cooking_compat/recipes/copper_pot/dungeonsdelight/integration/twilightforest/monster_cooking/meals/scaly_fiddlehead_risotto.json",
+          "station": "cooking_pot"
+        },
         {
           "conditions": [],
           "cook_time": null,
@@ -21436,6 +21766,16 @@
           "conditions": [],
           "cook_time": null,
           "experience": 1.0,
+          "id": "cooking_compat:copper_pot/dungeonsdelight/monster_cooking/misc/sculk_mayo_from_spider_extract",
+          "ingredient_count": 4,
+          "recipe_type": "farmersdelight:cooking",
+          "source": "datapacks/cooking-compat/data/cooking_compat/recipes/copper_pot/dungeonsdelight/monster_cooking/misc/sculk_mayo_from_spider_extract.json",
+          "station": "cooking_pot"
+        },
+        {
+          "conditions": [],
+          "cook_time": null,
+          "experience": 1.0,
           "id": "dungeonsdelight:monster_cooking/misc/sculk_mayo_from_spider_extract",
           "ingredient_count": 4,
           "recipe_type": "dungeonsdelight:monster_cooking",
@@ -21530,6 +21870,16 @@
           "conditions": [],
           "cook_time": null,
           "experience": 1.0,
+          "id": "cooking_compat:copper_pot/dungeonsdelight/monster_cooking/meals/shiokara",
+          "ingredient_count": 5,
+          "recipe_type": "farmersdelight:cooking",
+          "source": "datapacks/cooking-compat/data/cooking_compat/recipes/copper_pot/dungeonsdelight/monster_cooking/meals/shiokara.json",
+          "station": "cooking_pot"
+        },
+        {
+          "conditions": [],
+          "cook_time": null,
+          "experience": 1.0,
           "id": "dungeonsdelight:monster_cooking/meals/shiokara",
           "ingredient_count": 5,
           "recipe_type": "dungeonsdelight:monster_cooking",
@@ -21592,6 +21942,16 @@
           "conditions": [],
           "cook_time": null,
           "experience": 2.0,
+          "id": "cooking_compat:copper_pot/dungeonsdelight/monster_cooking/meals/silverfish_and_chips_block",
+          "ingredient_count": 6,
+          "recipe_type": "farmersdelight:cooking",
+          "source": "datapacks/cooking-compat/data/cooking_compat/recipes/copper_pot/dungeonsdelight/monster_cooking/meals/silverfish_and_chips_block.json",
+          "station": "cooking_pot"
+        },
+        {
+          "conditions": [],
+          "cook_time": null,
+          "experience": 2.0,
           "id": "dungeonsdelight:monster_cooking/meals/silverfish_and_chips_block",
           "ingredient_count": 6,
           "recipe_type": "dungeonsdelight:monster_cooking",
@@ -21620,6 +21980,16 @@
           "conditions": [],
           "cook_time": null,
           "experience": 1.0,
+          "id": "cooking_compat:copper_pot/dungeonsdelight/monster_cooking/meals/silverfish_fried_rice",
+          "ingredient_count": 5,
+          "recipe_type": "farmersdelight:cooking",
+          "source": "datapacks/cooking-compat/data/cooking_compat/recipes/copper_pot/dungeonsdelight/monster_cooking/meals/silverfish_fried_rice.json",
+          "station": "cooking_pot"
+        },
+        {
+          "conditions": [],
+          "cook_time": null,
+          "experience": 1.0,
           "id": "dungeonsdelight:monster_cooking/meals/silverfish_fried_rice",
           "ingredient_count": 5,
           "recipe_type": "dungeonsdelight:monster_cooking",
@@ -21644,6 +22014,16 @@
       "nutrition": 6,
       "placeable": false,
       "recipes": [
+        {
+          "conditions": [],
+          "cook_time": null,
+          "experience": 1.0,
+          "id": "cooking_compat:copper_pot/dungeonsdelight/monster_cooking/meals/sinigang",
+          "ingredient_count": 5,
+          "recipe_type": "farmersdelight:cooking",
+          "source": "datapacks/cooking-compat/data/cooking_compat/recipes/copper_pot/dungeonsdelight/monster_cooking/meals/sinigang.json",
+          "station": "cooking_pot"
+        },
         {
           "conditions": [],
           "cook_time": null,
@@ -21805,6 +22185,16 @@
           "conditions": [],
           "cook_time": null,
           "experience": 1.0,
+          "id": "cooking_compat:copper_pot/dungeonsdelight/monster_cooking/misc/snifferwurst",
+          "ingredient_count": 4,
+          "recipe_type": "farmersdelight:cooking",
+          "source": "datapacks/cooking-compat/data/cooking_compat/recipes/copper_pot/dungeonsdelight/monster_cooking/misc/snifferwurst.json",
+          "station": "cooking_pot"
+        },
+        {
+          "conditions": [],
+          "cook_time": null,
+          "experience": 1.0,
           "id": "dungeonsdelight:monster_cooking/misc/snifferwurst",
           "ingredient_count": 4,
           "recipe_type": "dungeonsdelight:monster_cooking",
@@ -21833,6 +22223,16 @@
           "conditions": [],
           "cook_time": null,
           "experience": 1.0,
+          "id": "cooking_compat:copper_pot/dungeonsdelight/monster_cooking/meals/snuffledog",
+          "ingredient_count": 5,
+          "recipe_type": "farmersdelight:cooking",
+          "source": "datapacks/cooking-compat/data/cooking_compat/recipes/copper_pot/dungeonsdelight/monster_cooking/meals/snuffledog.json",
+          "station": "cooking_pot"
+        },
+        {
+          "conditions": [],
+          "cook_time": null,
+          "experience": 1.0,
           "id": "dungeonsdelight:monster_cooking/meals/snuffledog",
           "ingredient_count": 5,
           "recipe_type": "dungeonsdelight:monster_cooking",
@@ -21857,6 +22257,16 @@
       "nutrition": 7,
       "placeable": false,
       "recipes": [
+        {
+          "conditions": [],
+          "cook_time": null,
+          "experience": 1.0,
+          "id": "cooking_compat:copper_pot/dungeonsdelight/monster_cooking/misc/soaked_skewer",
+          "ingredient_count": 3,
+          "recipe_type": "farmersdelight:cooking",
+          "source": "datapacks/cooking-compat/data/cooking_compat/recipes/copper_pot/dungeonsdelight/monster_cooking/misc/soaked_skewer.json",
+          "station": "cooking_pot"
+        },
         {
           "conditions": [],
           "cook_time": null,
@@ -21954,6 +22364,16 @@
       "nutrition": 0,
       "placeable": false,
       "recipes": [
+        {
+          "conditions": [],
+          "cook_time": null,
+          "experience": 0.35,
+          "id": "cooking_compat:copper_pot/dungeonsdelight/monster_cooking/misc/spider_extract",
+          "ingredient_count": 2,
+          "recipe_type": "farmersdelight:cooking",
+          "source": "datapacks/cooking-compat/data/cooking_compat/recipes/copper_pot/dungeonsdelight/monster_cooking/misc/spider_extract.json",
+          "station": "cooking_pot"
+        },
         {
           "conditions": [],
           "cook_time": null,
@@ -22072,6 +22492,16 @@
           "conditions": [],
           "cook_time": null,
           "experience": 1.0,
+          "id": "cooking_compat:copper_pot/dungeonsdelight/monster_cooking/meals/spider_salmagundi",
+          "ingredient_count": 4,
+          "recipe_type": "farmersdelight:cooking",
+          "source": "datapacks/cooking-compat/data/cooking_compat/recipes/copper_pot/dungeonsdelight/monster_cooking/meals/spider_salmagundi.json",
+          "station": "cooking_pot"
+        },
+        {
+          "conditions": [],
+          "cook_time": null,
+          "experience": 1.0,
           "id": "dungeonsdelight:monster_cooking/meals/spider_salmagundi",
           "ingredient_count": 4,
           "recipe_type": "dungeonsdelight:monster_cooking",
@@ -22100,6 +22530,16 @@
           "conditions": [],
           "cook_time": null,
           "experience": 1.0,
+          "id": "cooking_compat:copper_pot/dungeonsdelight/monster_cooking/misc/spider_tanghulu",
+          "ingredient_count": 5,
+          "recipe_type": "farmersdelight:cooking",
+          "source": "datapacks/cooking-compat/data/cooking_compat/recipes/copper_pot/dungeonsdelight/monster_cooking/misc/spider_tanghulu.json",
+          "station": "cooking_pot"
+        },
+        {
+          "conditions": [],
+          "cook_time": null,
+          "experience": 1.0,
           "id": "dungeonsdelight:monster_cooking/misc/spider_tanghulu",
           "ingredient_count": 5,
           "recipe_type": "dungeonsdelight:monster_cooking",
@@ -22124,6 +22564,16 @@
       "nutrition": 6,
       "placeable": false,
       "recipes": [
+        {
+          "conditions": [],
+          "cook_time": null,
+          "experience": 0.35,
+          "id": "cooking_compat:copper_pot/dungeonsdelight/integration/twilightforest/monster_cooking/misc/sweetbread",
+          "ingredient_count": 4,
+          "recipe_type": "farmersdelight:cooking",
+          "source": "datapacks/cooking-compat/data/cooking_compat/recipes/copper_pot/dungeonsdelight/integration/twilightforest/monster_cooking/misc/sweetbread.json",
+          "station": "cooking_pot"
+        },
         {
           "conditions": [],
           "cook_time": null,
@@ -22197,6 +22647,16 @@
           "conditions": [],
           "cook_time": null,
           "experience": 1.0,
+          "id": "cooking_compat:copper_pot/dungeonsdelight/monster_cooking/meals/terrine_loaf",
+          "ingredient_count": 5,
+          "recipe_type": "farmersdelight:cooking",
+          "source": "datapacks/cooking-compat/data/cooking_compat/recipes/copper_pot/dungeonsdelight/monster_cooking/meals/terrine_loaf.json",
+          "station": "cooking_pot"
+        },
+        {
+          "conditions": [],
+          "cook_time": null,
+          "experience": 1.0,
           "id": "dungeonsdelight:monster_cooking/meals/terrine_loaf",
           "ingredient_count": 5,
           "recipe_type": "dungeonsdelight:monster_cooking",
@@ -22221,6 +22681,16 @@
       "nutrition": 9,
       "placeable": false,
       "recipes": [
+        {
+          "conditions": [],
+          "cook_time": null,
+          "experience": 1.0,
+          "id": "cooking_compat:copper_pot/dungeonsdelight/monster_cooking/meals/tokayaki",
+          "ingredient_count": 4,
+          "recipe_type": "farmersdelight:cooking",
+          "source": "datapacks/cooking-compat/data/cooking_compat/recipes/copper_pot/dungeonsdelight/monster_cooking/meals/tokayaki.json",
+          "station": "cooking_pot"
+        },
         {
           "conditions": [],
           "cook_time": null,
@@ -22281,6 +22751,16 @@
           "conditions": [],
           "cook_time": null,
           "experience": 1.0,
+          "id": "cooking_compat:copper_pot/dungeonsdelight/integration/twilightforest/monster_cooking/meals/tower_boreito",
+          "ingredient_count": 5,
+          "recipe_type": "farmersdelight:cooking",
+          "source": "datapacks/cooking-compat/data/cooking_compat/recipes/copper_pot/dungeonsdelight/integration/twilightforest/monster_cooking/meals/tower_boreito.json",
+          "station": "cooking_pot"
+        },
+        {
+          "conditions": [],
+          "cook_time": null,
+          "experience": 1.0,
           "id": "dungeonsdelight:integration/twilightforest/monster_cooking/meals/tower_boreito",
           "ingredient_count": 5,
           "recipe_type": "dungeonsdelight:monster_cooking",
@@ -22333,6 +22813,16 @@
       "nutrition": 4,
       "placeable": false,
       "recipes": [
+        {
+          "conditions": [],
+          "cook_time": null,
+          "experience": 0.35,
+          "id": "cooking_compat:copper_pot/dungeonsdelight/monster_cooking/misc/wardenzola",
+          "ingredient_count": 3,
+          "recipe_type": "farmersdelight:cooking",
+          "source": "datapacks/cooking-compat/data/cooking_compat/recipes/copper_pot/dungeonsdelight/monster_cooking/misc/wardenzola.json",
+          "station": "cooking_pot"
+        },
         {
           "conditions": [],
           "cook_time": null,
@@ -22654,6 +23144,16 @@
           "conditions": [],
           "cook_time": null,
           "experience": 1.0,
+          "id": "cooking_compat:copper_pot/endersdelight/cooking/amberveil_stew",
+          "ingredient_count": 4,
+          "recipe_type": "farmersdelight:cooking",
+          "source": "datapacks/cooking-compat/data/cooking_compat/recipes/copper_pot/endersdelight/cooking/amberveil_stew.json",
+          "station": "cooking_pot"
+        },
+        {
+          "conditions": [],
+          "cook_time": null,
+          "experience": 1.0,
           "id": "endersdelight:cooking/amberveil_stew",
           "ingredient_count": 4,
           "recipe_type": "dungeonsdelight:monster_cooking",
@@ -22692,6 +23192,16 @@
           "conditions": [],
           "cook_time": null,
           "experience": 1.0,
+          "id": "cooking_compat:copper_pot/endersdelight/cooking/amberveiled_curry",
+          "ingredient_count": 3,
+          "recipe_type": "farmersdelight:cooking",
+          "source": "datapacks/cooking-compat/data/cooking_compat/recipes/copper_pot/endersdelight/cooking/amberveiled_curry.json",
+          "station": "cooking_pot"
+        },
+        {
+          "conditions": [],
+          "cook_time": null,
+          "experience": 1.0,
           "id": "endersdelight:cooking/amberveiled_curry",
           "ingredient_count": 3,
           "recipe_type": "dungeonsdelight:monster_cooking",
@@ -22726,6 +23236,16 @@
       "nutrition": 9,
       "placeable": false,
       "recipes": [
+        {
+          "conditions": [],
+          "cook_time": null,
+          "experience": 1.0,
+          "id": "cooking_compat:copper_pot/endersdelight/cooking/chicken_curry",
+          "ingredient_count": 6,
+          "recipe_type": "farmersdelight:cooking",
+          "source": "datapacks/cooking-compat/data/cooking_compat/recipes/copper_pot/endersdelight/cooking/chicken_curry.json",
+          "station": "cooking_pot"
+        },
         {
           "conditions": [],
           "cook_time": null,
@@ -22809,6 +23329,16 @@
           "conditions": [],
           "cook_time": null,
           "experience": 1.0,
+          "id": "cooking_compat:copper_pot/endersdelight/chorus_pie",
+          "ingredient_count": 4,
+          "recipe_type": "farmersdelight:cooking",
+          "source": "datapacks/cooking-compat/data/cooking_compat/recipes/copper_pot/endersdelight/chorus_pie.json",
+          "station": "cooking_pot"
+        },
+        {
+          "conditions": [],
+          "cook_time": null,
+          "experience": 1.0,
           "id": "endersdelight:chorus_pie",
           "ingredient_count": 4,
           "recipe_type": "dungeonsdelight:monster_cooking",
@@ -22875,6 +23405,16 @@
           "conditions": [],
           "cook_time": null,
           "experience": 1.0,
+          "id": "cooking_compat:copper_pot/endersdelight/cooking/chorus_stew",
+          "ingredient_count": 2,
+          "recipe_type": "farmersdelight:cooking",
+          "source": "datapacks/cooking-compat/data/cooking_compat/recipes/copper_pot/endersdelight/cooking/chorus_stew.json",
+          "station": "cooking_pot"
+        },
+        {
+          "conditions": [],
+          "cook_time": null,
+          "experience": 1.0,
           "id": "endersdelight:cooking/chorus_stew",
           "ingredient_count": 2,
           "recipe_type": "dungeonsdelight:monster_cooking",
@@ -22909,6 +23449,16 @@
       "nutrition": 5,
       "placeable": false,
       "recipes": [
+        {
+          "conditions": [],
+          "cook_time": null,
+          "experience": 1.0,
+          "id": "cooking_compat:copper_pot/endersdelight/crawling_sandwich",
+          "ingredient_count": 4,
+          "recipe_type": "farmersdelight:cooking",
+          "source": "datapacks/cooking-compat/data/cooking_compat/recipes/copper_pot/endersdelight/crawling_sandwich.json",
+          "station": "cooking_pot"
+        },
         {
           "conditions": [],
           "cook_time": null,
@@ -22951,6 +23501,16 @@
           "conditions": [],
           "cook_time": null,
           "experience": 1.0,
+          "id": "cooking_compat:copper_pot/endersdelight/crispy_skewer",
+          "ingredient_count": 4,
+          "recipe_type": "farmersdelight:cooking",
+          "source": "datapacks/cooking-compat/data/cooking_compat/recipes/copper_pot/endersdelight/crispy_skewer.json",
+          "station": "cooking_pot"
+        },
+        {
+          "conditions": [],
+          "cook_time": null,
+          "experience": 1.0,
           "id": "endersdelight:crispy_skewer",
           "ingredient_count": 4,
           "recipe_type": "dungeonsdelight:monster_cooking",
@@ -22989,6 +23549,16 @@
           "conditions": [],
           "cook_time": null,
           "experience": 1.0,
+          "id": "cooking_compat:copper_pot/endersdelight/cooking/ender_paella",
+          "ingredient_count": 4,
+          "recipe_type": "farmersdelight:cooking",
+          "source": "datapacks/cooking-compat/data/cooking_compat/recipes/copper_pot/endersdelight/cooking/ender_paella.json",
+          "station": "cooking_pot"
+        },
+        {
+          "conditions": [],
+          "cook_time": null,
+          "experience": 1.0,
           "id": "endersdelight:cooking/ender_paella",
           "ingredient_count": 4,
           "recipe_type": "dungeonsdelight:monster_cooking",
@@ -23023,6 +23593,16 @@
       "nutrition": 6,
       "placeable": false,
       "recipes": [
+        {
+          "conditions": [],
+          "cook_time": null,
+          "experience": 1.0,
+          "id": "cooking_compat:copper_pot/endersdelight/cooking/endermite_stew",
+          "ingredient_count": 2,
+          "recipe_type": "farmersdelight:cooking",
+          "source": "datapacks/cooking-compat/data/cooking_compat/recipes/copper_pot/endersdelight/cooking/endermite_stew.json",
+          "station": "cooking_pot"
+        },
         {
           "conditions": [],
           "cook_time": null,
@@ -23089,6 +23669,16 @@
       "nutrition": 6,
       "placeable": false,
       "recipes": [
+        {
+          "conditions": [],
+          "cook_time": null,
+          "experience": 1.0,
+          "id": "cooking_compat:copper_pot/endersdelight/cooking/pearl_pasta",
+          "ingredient_count": 3,
+          "recipe_type": "farmersdelight:cooking",
+          "source": "datapacks/cooking-compat/data/cooking_compat/recipes/copper_pot/endersdelight/cooking/pearl_pasta.json",
+          "station": "cooking_pot"
+        },
         {
           "conditions": [],
           "cook_time": null,
@@ -23176,6 +23766,16 @@
           "conditions": [],
           "cook_time": null,
           "experience": 1.0,
+          "id": "cooking_compat:copper_pot/endersdelight/cooking/steak_fries",
+          "ingredient_count": 4,
+          "recipe_type": "farmersdelight:cooking",
+          "source": "datapacks/cooking-compat/data/cooking_compat/recipes/copper_pot/endersdelight/cooking/steak_fries.json",
+          "station": "cooking_pot"
+        },
+        {
+          "conditions": [],
+          "cook_time": null,
+          "experience": 1.0,
           "id": "endersdelight:cooking/steak_fries",
           "ingredient_count": 4,
           "recipe_type": "dungeonsdelight:monster_cooking",
@@ -23210,6 +23810,16 @@
       "nutrition": 7,
       "placeable": false,
       "recipes": [
+        {
+          "conditions": [],
+          "cook_time": null,
+          "experience": 1.0,
+          "id": "cooking_compat:copper_pot/endersdelight/strange_eclair",
+          "ingredient_count": 4,
+          "recipe_type": "farmersdelight:cooking",
+          "source": "datapacks/cooking-compat/data/cooking_compat/recipes/copper_pot/endersdelight/strange_eclair.json",
+          "station": "cooking_pot"
+        },
         {
           "conditions": [],
           "cook_time": null,
@@ -23269,6 +23879,16 @@
           "conditions": [],
           "cook_time": null,
           "experience": 1.0,
+          "id": "cooking_compat:copper_pot/endersdelight/twisted_cereal",
+          "ingredient_count": 4,
+          "recipe_type": "farmersdelight:cooking",
+          "source": "datapacks/cooking-compat/data/cooking_compat/recipes/copper_pot/endersdelight/twisted_cereal.json",
+          "station": "cooking_pot"
+        },
+        {
+          "conditions": [],
+          "cook_time": null,
+          "experience": 1.0,
           "id": "endersdelight:twisted_cereal",
           "ingredient_count": 4,
           "recipe_type": "dungeonsdelight:monster_cooking",
@@ -23307,6 +23927,16 @@
           "conditions": [],
           "cook_time": null,
           "experience": 1.0,
+          "id": "cooking_compat:copper_pot/endersdelight/uncanny_cookies",
+          "ingredient_count": 4,
+          "recipe_type": "farmersdelight:cooking",
+          "source": "datapacks/cooking-compat/data/cooking_compat/recipes/copper_pot/endersdelight/uncanny_cookies.json",
+          "station": "cooking_pot"
+        },
+        {
+          "conditions": [],
+          "cook_time": null,
+          "experience": 1.0,
           "id": "endersdelight:uncanny_cookies",
           "ingredient_count": 4,
           "recipe_type": "dungeonsdelight:monster_cooking",
@@ -23341,6 +23971,16 @@
       "nutrition": 9,
       "placeable": false,
       "recipes": [
+        {
+          "conditions": [],
+          "cook_time": null,
+          "experience": 1.0,
+          "id": "cooking_compat:copper_pot/endersdelight/cooking/veil_of_flames_risotto",
+          "ingredient_count": 3,
+          "recipe_type": "farmersdelight:cooking",
+          "source": "datapacks/cooking-compat/data/cooking_compat/recipes/copper_pot/endersdelight/cooking/veil_of_flames_risotto.json",
+          "station": "cooking_pot"
+        },
         {
           "conditions": [],
           "cook_time": null,
@@ -24732,6 +25372,16 @@
           "recipe_type": "dungeonsdelight:monster_cooking",
           "source": "datapacks/bounty-backport-compat/data/bounty_backport_compat/recipes/egg_in_monster_pot.json",
           "station": "monster_pot"
+        },
+        {
+          "conditions": [],
+          "cook_time": null,
+          "experience": 0.1,
+          "id": "cooking_compat:copper_pot/bounty_backport_compat/egg_in_monster_pot",
+          "ingredient_count": 1,
+          "recipe_type": "farmersdelight:cooking",
+          "source": "datapacks/cooking-compat/data/cooking_compat/recipes/copper_pot/bounty_backport_compat/egg_in_monster_pot.json",
+          "station": "cooking_pot"
         },
         {
           "conditions": [],
@@ -39409,8 +40059,8 @@
   "schema_version": 1,
   "source": {
     "capture_method": "KubeJS Item registry; see export_registry.js",
-    "mod_jar_count": 268,
-    "mods_sha256": "0acbac7333f14d5711db22b6465b551e4d71b46558c993311b72d577336a2b54",
+    "mod_jar_count": 269,
+    "mods_sha256": "af02bcc5c62627b741dc7ccd23b867bd2a3df29748787f5c143b9ff67b8da1ee",
     "nutrition_units": "vanilla food points; saturation is effective saturation points",
     "recipe_scope": "Declared vanilla, mod and pack recipes with skillet routes applied; conditional variants are retained.",
     "registry_capture": "2026-11-30T20:40:43-06:00",
@@ -39424,7 +40074,7 @@
     "items": 1286,
     "items_with_recipes": 713,
     "placeable_foods": 381,
-    "recipe_records": 1350,
+    "recipe_records": 1415,
     "tiers": {
       "excluded": 8,
       "tier_1": 414,

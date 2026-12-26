@@ -24,6 +24,19 @@ public final class Rules {
     /** Hostile mobs go for a nearby player this often; otherwise they fight other mobs. */
     public static final float CHAOS_PLAYER_CHANCE = 0.35F;
 
+    /** Fewer monsters spawn on hostile moons, so each one is stronger and a few are far stronger. */
+    public static final Set<String> HOSTILE = Set.of(HORDE, BABY_HORDE, ENDER, CHAOS, NS + "super_horde_moon",
+        NS + "spider_moon", "enhancedcelestials2defaultlunarevents:blood_moon",
+        "enhancedcelestials2defaultlunarevents:super_blood_moon");
+    public static final double ELITE_CHANCE = 0.08;
+
+    public static boolean strengthens(String moon, boolean hostile, String type, String spawnType) {
+        // Mutants and bosses are strong enough already.
+        return moon != null && HOSTILE.contains(moon) && hostile && !type.startsWith("mutant")
+            && (spawnType.equals("NATURAL") || spawnType.equals("REINFORCEMENT") || spawnType.equals("EVENT")
+                || spawnType.equals("PATROL"));
+    }
+
     private Rules() { }
 
     public static boolean blocksPeacefulSpawn(String moon, boolean hostile, String spawnType) {

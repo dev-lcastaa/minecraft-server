@@ -43,6 +43,7 @@ HORDE_ZOMBIES = [
     ("rottencreatures:frostbitten", 15, 1, 2), ("rottencreatures:swampy", 15, 1, 2),
     ("rottencreatures:undead_miner", 15, 1, 2), ("rottencreatures:mummy", 10, 1, 1),
     ("rottencreatures:zap", 10, 1, 2), ("graveyard:ghoul", 20, 1, 2),
+    ("mutantmonsters:mutant_zombie", 8, 1, 1), ("mutantmore:mutant_husk", 6, 1, 1),
 ]
 BABY_ZOMBIES = [
     ("minecraft:zombie", 300, 2, 4), ("minecraft:husk", 60, 1, 3),
@@ -72,15 +73,16 @@ SUPER_HORDE = [
     ("takesapillage:skirmisher", 5, 1, 1),
     ("friendsandfoes:iceologer", 3, 1, 1), ("friendsandfoes:illusioner", 3, 1, 1),
     ("quark:forgotten", 4, 1, 1),
-    ("mutantmonsters:mutant_zombie", 1, 1, 1), ("mutantmonsters:mutant_skeleton", 1, 1, 1),
-    ("mutantmonsters:mutant_creeper", 1, 1, 1),
+    ("mutantmonsters:mutant_zombie", 4, 1, 1), ("mutantmonsters:mutant_skeleton", 4, 1, 1),
+    ("mutantmonsters:mutant_creeper", 4, 1, 1), ("mutantmore:mutant_husk", 2, 1, 1),
+    ("mutantmore:mutant_frozen_zombie", 2, 1, 1), ("mutantmore:mutant_jungle_zombie", 2, 1, 1),
 ]
 ENDER = [
     ("minecraft:enderman", 400, 1, 4), ("minecraft:endermite", 60, 1, 3),
     ("minecraft:shulker", 2, 1, 1),
     ("unusualend:undead_enderling", 20, 1, 2), ("unusualend:ender_blob", 10, 1, 2),
     ("endergetic:charger_eetle", 10, 1, 2), ("endergetic:glider_eetle", 6, 1, 1),
-    ("alexsmobs:enderiophage", 10, 1, 3), ("mutantmonsters:mutant_enderman", 1, 1, 1),
+    ("alexsmobs:enderiophage", 10, 1, 3), ("mutantmonsters:mutant_enderman", 6, 1, 1),
 ]
 SPIDERS = [
     ("minecraft:spider", 400, 2, 4), ("minecraft:cave_spider", 150, 2, 4),
@@ -122,7 +124,7 @@ EVENTS = {
         "sky": "7a9e5a", "moon": "4f7a2a", "size": 25.0, "name": "00aa00", "style": "dark_green",
         "sound": "blood_moon", "weight": 5, "min_nights": 12, "phases": ALL_PHASES,
         "modifiers": {
-            "spawn_category_multiplier": {"multipliers": {"monster": 3.0}},
+            "spawn_category_multiplier": {"multipliers": {"monster": 1.75}},
             "disable_biome_spawn_settings": {},
             "mob_spawn_settings": spawn_settings(HORDE_ZOMBIES),
             "mob_effects": {"effects": [
@@ -142,7 +144,7 @@ EVENTS = {
         "sky": "a33a3a", "moon": "7a1f1f", "size": 40.0, "name": "aa0000", "style": "dark_red",
         "sound": "blood_moon", "weight": 4, "min_nights": 20, "phases": [0],
         "modifiers": {
-            "spawn_category_multiplier": {"multipliers": {"monster": 5.0}},
+            "spawn_category_multiplier": {"multipliers": {"monster": 2.0}},
             "mob_spawn_settings": spawn_settings(SUPER_HORDE),
             "force_surface_spawning": {},
             "block_sleeping": NO_SLEEP,
@@ -157,7 +159,7 @@ EVENTS = {
         "sky": "ffb3d9", "moon": "ff99cc", "size": 12.0, "name": "ff55ff", "style": "light_purple",
         "sound": "blood_moon", "weight": 4, "min_nights": 12, "phases": ALL_PHASES,
         "modifiers": {
-            "spawn_category_multiplier": {"multipliers": {"monster": 2.5}},
+            "spawn_category_multiplier": {"multipliers": {"monster": 1.5}},
             "mob_spawn_settings": spawn_settings(BABY_ZOMBIES),
             "force_surface_spawning": {},
             "block_sleeping": NO_SLEEP,
@@ -170,7 +172,7 @@ EVENTS = {
         "sky": "c9a66b", "moon": "b87333", "size": 22.0, "name": "ffaa00", "style": "gold",
         "sound": "harvest_moon", "weight": 5, "min_nights": 10, "phases": ALL_PHASES,
         "modifiers": {
-            "spawn_category_multiplier": {"multipliers": {"monster": 1.5}},
+            "spawn_category_multiplier": {"multipliers": {"monster": 1.2}},
             "mob_effects": {"effects": [
                 effect(PLAYER, "minecraft:haste", 1, 100),
                 effect(PLAYER, "minecraft:night_vision", 0, 300),
@@ -201,7 +203,7 @@ EVENTS = {
         "sky": "b366ff", "moon": "cc66ff", "size": 28.0, "name": "aa00aa", "style": "dark_purple",
         "sound": "blue_moon", "weight": 4, "min_nights": 12, "phases": ALL_PHASES,
         "modifiers": {
-            "spawn_category_multiplier": {"multipliers": {"monster": 2.5}},
+            "spawn_category_multiplier": {"multipliers": {"monster": 1.5}},
             "mob_spawn_settings": spawn_settings(ENDER),
             "block_sleeping": NO_SLEEP,
         },
@@ -213,7 +215,7 @@ EVENTS = {
         "sky": "a0522d", "moon": "5c3317", "size": 25.0, "name": "ff5555", "style": "red",
         "sound": "blood_moon", "weight": 4, "min_nights": 12, "phases": ALL_PHASES,
         "modifiers": {
-            "spawn_category_multiplier": {"multipliers": {"monster": 3.0}},
+            "spawn_category_multiplier": {"multipliers": {"monster": 1.75}},
             "mob_spawn_settings": spawn_settings(SPIDERS),
             "force_surface_spawning": {},
             "block_sleeping": NO_SLEEP,
@@ -227,7 +229,7 @@ EVENTS = {
         "sound": "blood_moon", "weight": 3, "min_nights": 16, "phases": ALL_PHASES,
         # A crowded, mixed population so the lunar_events_compat mod has plenty of mobs to set on each other.
         "modifiers": {
-            "spawn_category_multiplier": {"multipliers": {"monster": 4.0, "creature": 2.0}},
+            "spawn_category_multiplier": {"multipliers": {"monster": 2.0, "creature": 1.0}},
             "mob_spawn_settings": spawn_settings(SUPER_HORDE),
             "force_surface_spawning": {},
             "block_sleeping": NO_SLEEP,
@@ -238,6 +240,11 @@ EVENTS = {
         "set": "The \"Chaos Moon\" sets... An uneasy peace returns.",
     },
 }
+
+# The Default Blood Moons keep their other modifiers but spawn fewer monsters (was 2.25x and 4.5x). The extra
+# danger comes from tougher mobs (lunar_events_compat mod) and these mutants added to the biome's own list.
+BLOOD_MOONS = {"blood_moon": (1.25, 3), "super_blood_moon": (2.0, 6)}
+BLOOD_MUTANTS = ("mutantmonsters:mutant_zombie", "mutantmonsters:mutant_skeleton", "mutantmonsters:mutant_creeper")
 
 DEFAULT_RISE = {
     "blue_moon": "The \"Blue Moon\" rises... You feel lucky!",
@@ -335,6 +342,14 @@ def resources():
                 f"{NS}:peaceful_moon_spawn_category_multiplier",
                 f"{NS}:peaceful_moon_village_siege_probability",
             ]})
+    for name, (multiplier, weight) in BLOOD_MOONS.items():
+        files[f"data/{DEFAULTS}/{CORE}/lunar/event_modifier/{name}_spawn_category_multiplier.json"] = encoded(
+            {"type": f"{CORE}:spawn_category_multiplier", "settings": {"multipliers": {"monster": multiplier}}})
+        files[f"{lunar}/event_modifier/{name}_mutants.json"] = encoded({
+            "type": f"{CORE}:mob_spawn_settings",
+            "settings": spawn_settings([(mutant, weight, 1, 1) for mutant in BLOOD_MUTANTS])})
+        files[f"data/{DEFAULTS}/{CORE}/lunar/event/{name}.json"] = encoded(
+            {"modifiers": default_event_modifiers(name) + [f"{NS}:{name}_mutants"]})
     client = {
         f"{NS}/lang/en_us.json": encoded(dict(sorted(lang.items()))),
         f"{DEFAULTS}/lang/en_us.json": encoded({

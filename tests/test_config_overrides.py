@@ -86,7 +86,8 @@ class ConfigOverridesTest(unittest.TestCase):
                 continue
             name = path.relative_to(SERVER)
             with self.subTest(path=name):
-                if str(name) == "chunky/config.json":
+                # Chunky and the Backrooms reset number are server administration only.
+                if str(name) in ("chunky/config.json", "pack_overhaul_compat-common.toml"):
                     self.assertFalse((CLIENT / name).exists())
                     continue
                 server = load(SERVER, name)

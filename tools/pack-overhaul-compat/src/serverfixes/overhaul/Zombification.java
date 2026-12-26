@@ -1,6 +1,7 @@
 package serverfixes.overhaul;
 
 import com.mojang.logging.LogUtils;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.NbtOps;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.effect.MobEffect;
@@ -18,15 +19,18 @@ import net.minecraft.world.entity.monster.ZombieVillager;
 import net.minecraft.world.entity.monster.hoglin.Hoglin;
 import net.minecraft.world.entity.monster.piglin.AbstractPiglin;
 import net.minecraft.world.entity.npc.Villager;
+import net.minecraft.world.entity.projectile.Arrow;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.PotionItem;
 import net.minecraft.world.item.alchemy.Potion;
 import net.minecraft.world.item.alchemy.PotionUtils;
 import net.minecraft.world.item.alchemy.Potions;
+import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.common.brewing.BrewingRecipeRegistry;
 import net.minecraftforge.common.brewing.IBrewingRecipe;
 import net.minecraftforge.event.ForgeEventFactory;
+import net.minecraftforge.event.entity.living.LivingHurtEvent;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.minecraftforge.registries.DeferredRegister;
@@ -34,6 +38,7 @@ import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
 
 public final class Zombification extends MobEffect {
+    private static final int POTION_TICKS = 1200;
     private static final String TIMER = "pack_overhaul_compat.zombification_ticks";
     private static final DeferredRegister<MobEffect> EFFECTS =
         DeferredRegister.create(ForgeRegistries.MOB_EFFECTS, "pack_overhaul_compat");
@@ -41,7 +46,7 @@ public final class Zombification extends MobEffect {
         DeferredRegister.create(ForgeRegistries.POTIONS, "pack_overhaul_compat");
     public static final RegistryObject<MobEffect> EFFECT = EFFECTS.register("zombification", Zombification::new);
     public static final RegistryObject<Potion> POTION = POTIONS.register("zombification",
-        () -> new Potion(new MobEffectInstance(EFFECT.get(), 1200)));
+        () -> new Potion(new MobEffectInstance(EFFECT.get(), POTION_TICKS)));
 
     public Zombification() {
         super(MobEffectCategory.HARMFUL, 0x567D38);
@@ -53,6 +58,7 @@ public final class Zombification extends MobEffect {
         EFFECTS.register(bus);
         POTIONS.register(bus);
         bus.addListener(Zombification::setup);
+        MinecraftForge.EVENT_BUS.addListener(Zombification::onArrowHit);
     }
 
     private static void setup(FMLCommonSetupEvent event) {
@@ -61,6 +67,21 @@ public final class Zombification extends MobEffect {
 
     public static boolean hasGlint(ItemStack stack) {
         return stack.m_41720_() instanceof PotionItem && PotionUtils.m_43579_(stack) == POTION.get();
+    }
+
+    /** Tipped arrows normally give an eighth of the potion's time (7 seconds); these give 3 minutes. */
+    private static final int ARROW_TICKS = 3600;
+
+    public static float arrowTooltipScale(ItemStack stack) {
+        return PotionUtils.m_43579_(stack) == POTION.get() ? (float) ARROW_TICKS / POTION_TICKS : 0.125F;
+    }
+
+    private static void onArrowHit(LivingHurtEvent event) {
+        if (!(event.getSource().m_7640_() instanceof Arrow arrow)) return;
+        String potion = arrow.m_20240_(new CompoundTag()).m_128461_("Potion");
+        if (!potion.equals(POTION.getId().toString())) return;
+        // The arrow adds its own shorter instance afterwards, which never shortens this one.
+        event.getEntity().m_147207_(new MobEffectInstance(EFFECT.get(), ARROW_TICKS), event.getSource().m_7639_());
     }
 
     @Override

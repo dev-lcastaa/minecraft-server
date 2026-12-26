@@ -222,19 +222,37 @@
           },
           {
             "type": "mutantmonsters:mutant_zombie",
-            "weight": 1,
+            "weight": 4,
             "minCount": 1,
             "maxCount": 1
           },
           {
             "type": "mutantmonsters:mutant_skeleton",
-            "weight": 1,
+            "weight": 4,
             "minCount": 1,
             "maxCount": 1
           },
           {
             "type": "mutantmonsters:mutant_creeper",
-            "weight": 1,
+            "weight": 4,
+            "minCount": 1,
+            "maxCount": 1
+          },
+          {
+            "type": "mutantmore:mutant_husk",
+            "weight": 2,
+            "minCount": 1,
+            "maxCount": 1
+          },
+          {
+            "type": "mutantmore:mutant_frozen_zombie",
+            "weight": 2,
+            "minCount": 1,
+            "maxCount": 1
+          },
+          {
+            "type": "mutantmore:mutant_jungle_zombie",
+            "weight": 2,
             "minCount": 1,
             "maxCount": 1
           }

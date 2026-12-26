@@ -446,10 +446,27 @@ let recipes = new Map(), removed = [], registrations = {}, callback, missing = n
 let builder = {displayName(){return this},thinTexture(){return this},noBucket(){return this},noBlock(){return this},
   texture(){return this},maxStackSize(){return this},parentModel(){return this},glow(){return this},
   food(){return this},useAnimation(){return this}}
-vm.runInNewContext(fs.readFileSync(process.argv[1], 'utf8'), {
+let finishDrink
+class Player {}
+const drinkContext = {
   StartupEvents:{registry(type, cb){ cb({create(id){ registrations[id] = type; return builder }}) }},
-  Java:{loadClass(name){if(name !== 'net.minecraft.world.item.UseAnim') throw Error('Unexpected Java class ' + name); return {DRINK:'DRINK'}}}
-})
+  Java:{loadClass(name){if(name === 'net.minecraft.world.entity.player.Player') return Player;
+    if(name !== 'net.minecraft.world.item.UseAnim') throw Error('Unexpected Java class ' + name); return {DRINK:'DRINK'}}},
+  ForgeEvents:{onEvent(name, cb){ finishDrink = cb }},
+  Item:{of(id){ return id }}
+}
+vm.runInNewContext(fs.readFileSync(process.argv[1], 'utf8'), drinkContext)
+function drink(creative, lastInStack) {
+  let given = [], result = null
+  const player = Object.assign(new Player(), {isCreative:() => creative, level:{isClientSide:() => false},
+    give:item => given.push(item)})
+  finishDrink({getItem:() => ({id:'kubejs:thirst_nourished_farmersrespite_black_tea'}), getEntity:() => player,
+    getResultStack:() => ({isEmpty:() => lastInStack}), setResultStack:item => { result = item }})
+  return JSON.stringify([result, given])
+}
+if (drink(false, true) !== '["minecraft:glass_bottle",[]]') throw Error('last drink keeps no bottle')
+if (drink(false, false) !== '[null,["minecraft:glass_bottle"]]') throw Error('stacked drink returns no bottle')
+if (drink(true, true) !== '[null,[]]') throw Error('creative drink should return nothing')
 vm.runInNewContext(fs.readFileSync(process.argv[2], 'utf8'), {
   ServerEvents:{recipes(cb){callback = cb}},
   Item:{of(id){return {isEmpty(){return missing.has(id)}}}},

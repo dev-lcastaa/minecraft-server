@@ -2,5 +2,6 @@
   "effect.pack_overhaul_compat.zombification": "Zombification",
   "item.minecraft.potion.effect.zombification": "Potion of Zombification",
   "item.minecraft.splash_potion.effect.zombification": "Splash Potion of Zombification",
-  "item.minecraft.lingering_potion.effect.zombification": "Lingering Potion of Zombification"
+  "item.minecraft.lingering_potion.effect.zombification": "Lingering Potion of Zombification",
+  "effect.pack_overhaul_compat.zombification.description": "Drains hunger like Hunger V and slows movement. After 10 seconds, villagers become zombie villagers, piglins become zombified piglins and hoglins become zoglins."
 }

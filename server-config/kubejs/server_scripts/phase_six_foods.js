@@ -58,7 +58,7 @@ ServerEvents.recipes(event => {
     event.custom({
       type: 'skillet_compat:skillet_crafting',
       recipe: { type: 'minecraft:crafting_shapeless', ingredients: ingredients, result: { item: result } },
-      cook_time: 300,
+      cook_time: 120,
       experience: 0
     }).id(id)
   }

@@ -40,12 +40,22 @@ public final class SkilletRecipe implements Recipe<CraftingContainer> {
     public float experience() { return experience; }
     public Recipe<CraftingContainer> wrappedRecipe() { return recipe; }
 
+    /**
+     * Cook time by food tier, which the route's XP identifies (0.25 / 0.75 / 1.25 / 1.75 for Tiers 1-4):
+     * 3, 4, 6 and 8 seconds. Small recipes keep their shorter ingredient-count time.
+     */
+    private static int cookTicks(long inputs, float experience) {
+        int byTier = experience <= 0.25F ? 60 : experience <= 0.75F ? 80 : experience <= 1.25F ? 120 : 160;
+        int byInputs = inputs <= 2 ? 60 : inputs <= 4 ? 100 : inputs <= 6 ? 140 : 180;
+        return Math.min(byTier, byInputs);
+    }
+
     static SkilletRecipe fromCrafting(CraftingRecipe recipe, float experience) {
         ResourceLocation original = recipe.m_6423_();
         ResourceLocation id = new ResourceLocation("skillet_compat",
             original.m_135827_() + "/" + original.m_135815_() + "__skillet_01");
         long inputs = recipe.m_7527_().stream().filter(ingredient -> ingredient != Ingredient.f_43901_).count();
-        int ticks = inputs <= 2 ? 100 : inputs <= 4 ? 200 : inputs <= 6 ? 300 : 400;
+        int ticks = cookTicks(inputs, experience);
         RecipeSerializer<?> serializer = recipe.m_7707_();
         return new SkilletRecipe(id, recipe, serializer, ForgeRegistries.RECIPE_SERIALIZERS.getKey(serializer),
                                  ticks, experience);

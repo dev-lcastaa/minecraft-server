@@ -489,6 +489,7 @@ def build():
             "hydration": thirst_drinks[item][0],
             "quenching": thirst_drinks[item][1],
             "source_fluids": sorted({source["fluid"] for source in sources}),
+            "container": sources[0]["container"]["item"],
             **variant_models[item],
         })
         items[variant_id] = display
@@ -682,6 +683,18 @@ def build():
             + ".useAnimation(drinkAnimation)"
             for variant in variants
         ) + "\n"
+        "})\n"
+        # Food items hand nothing back on their own, so return the serving container here.
+        "const COOKING_COMPAT_CONTAINERS = "
+        + json.dumps({variant["id"]: variant["container"] for variant in variants}, sort_keys=True) + "\n"
+        "ForgeEvents.onEvent('net.minecraftforge.event.entity.living.LivingEntityUseItemEvent$Finish', event => {\n"
+        "  var container = COOKING_COMPAT_CONTAINERS[String(event.getItem().id)]\n"
+        "  if (!container) return\n"
+        "  var entity = event.getEntity()\n"
+        "  if (!(entity instanceof Java.loadClass('net.minecraft.world.entity.player.Player'))) return\n"
+        "  if (entity.isCreative()) return\n"
+        "  if (event.getResultStack().isEmpty()) event.setResultStack(Item.of(container))\n"
+        "  else if (!entity.level.isClientSide()) entity.give(Item.of(container))\n"
         "})\n"
     )
     tooltip = (

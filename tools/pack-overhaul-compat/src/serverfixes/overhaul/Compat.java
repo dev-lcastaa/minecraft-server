@@ -21,9 +21,15 @@ import net.minecraftforge.registries.ForgeRegistries;
 public final class Compat {
     public Compat() {
         Zombification.register(FMLJavaModLoadingContext.get().getModEventBus());
+        PackConfig.register();
         MinecraftForge.EVENT_BUS.addListener(LocatorBarSync::onPlayerTick);
         MinecraftForge.EVENT_BUS.addListener(EventPriority.LOWEST, VillagerRestock::onVillagerTrades);
         MinecraftForge.EVENT_BUS.addListener(VillagerRestock::onEntityJoin);
+        if (ModList.get().isLoaded("mbackrooms")) {
+            MinecraftForge.EVENT_BUS.addListener(EventPriority.LOWEST, BackroomsSuffocation::onDeath);
+            MinecraftForge.EVENT_BUS.addListener(BackroomsReset::onServerAboutToStart);
+            MinecraftForge.EVENT_BUS.addListener(BackroomsReset::onLevelLoad);
+        }
         if (ModList.get().isLoaded("doggytalents")) {
             FMLJavaModLoadingContext.get().getModEventBus().addListener(DogFood::onCommonSetup);
             MinecraftForge.EVENT_BUS.addListener(DogFood::onLivingTick);

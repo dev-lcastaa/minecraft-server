@@ -1,0 +1,3 @@
+# See PackConfig in tools/pack-overhaul-compat.
+carryOtherPlayersDogs = true
+backroomsGeneration = 1

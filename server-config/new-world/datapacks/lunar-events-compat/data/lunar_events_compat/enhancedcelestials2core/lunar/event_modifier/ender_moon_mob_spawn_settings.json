@@ -54,7 +54,7 @@
           },
           {
             "type": "mutantmonsters:mutant_enderman",
-            "weight": 1,
+            "weight": 6,
             "minCount": 1,
             "maxCount": 1
           }

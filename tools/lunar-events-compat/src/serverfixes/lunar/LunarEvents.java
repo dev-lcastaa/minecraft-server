@@ -11,6 +11,8 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.AgeableMob;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
@@ -59,6 +61,11 @@ public final class LunarEvents {
     static final UUID HEALTH_ID = UUID.fromString("5d1c7a52-5f0e-4a8e-9a43-6f2b0c1e7a01");
     static final UUID ARMOR_ID = UUID.fromString("5d1c7a52-5f0e-4a8e-9a43-6f2b0c1e7a02");
     static final UUID TOUGHNESS_ID = UUID.fromString("5d1c7a52-5f0e-4a8e-9a43-6f2b0c1e7a03");
+    static final UUID DAMAGE_ID = UUID.fromString("5d1c7a52-5f0e-4a8e-9a43-6f2b0c1e7a04");
+    static final UUID ELITE_HEALTH_ID = UUID.fromString("5d1c7a52-5f0e-4a8e-9a43-6f2b0c1e7a05");
+    static final UUID ELITE_SPEED_ID = UUID.fromString("5d1c7a52-5f0e-4a8e-9a43-6f2b0c1e7a06");
+    static final UUID ELITE_KNOCKBACK_ID = UUID.fromString("5d1c7a52-5f0e-4a8e-9a43-6f2b0c1e7a07");
+    private static final float MAX_STRENGTHENED_HEALTH = 100.0F;
     static final Map<Level, String> MOONS = new WeakHashMap<>();
     static final Map<Level, EnderState> ENDER_STATES = new WeakHashMap<>();
 
@@ -158,6 +165,11 @@ public final class LunarEvents {
             event.setSpawnCancelled(true);
             return;
         }
+        // Horde zombies get their own health buff below; elites still stack on top of it.
+        if (Rules.strengthens(moon, mob instanceof Enemy, typeId(mob), spawnType)
+                && mob.m_21233_() <= MAX_STRENGTHENED_HEALTH) {
+            strengthen(mob, moon, mob.m_217043_().m_188500_() < Rules.ELITE_CHANCE);
+        }
         if (Rules.buffsHorde(moon, mob instanceof Zombie || Rules.HORDE_ZOMBIES.contains(typeId(mob)), spawnType)) {
             buffHordeZombie(mob);
         } else if (Rules.makesBaby(moon, mob instanceof Enemy || mob instanceof AgeableMob, spawnType,
@@ -166,6 +178,25 @@ public final class LunarEvents {
         } else if (mob instanceof Shulker && Rules.blocksEnderShulker(moon, spawnType, level.m_46803_(mob.m_20183_()))) {
             event.setSpawnCancelled(true);
         }
+    }
+
+    static void strengthen(Mob mob, String moon, boolean elite) {
+        AttributeModifier.Operation base = AttributeModifier.Operation.MULTIPLY_BASE;
+        boolean horde = Rules.HORDE.equals(moon) && mob instanceof Zombie;
+        if (!horde) {
+            addModifier(mob, Attributes.f_22276_, HEALTH_ID, "Moon health", Rules.BABY_HORDE.equals(moon) ? 0.5 : 1.0, base);
+            addModifier(mob, Attributes.f_22284_, ARMOR_ID, "Moon armor", 4.0, AttributeModifier.Operation.ADDITION);
+        }
+        addModifier(mob, Attributes.f_22281_, DAMAGE_ID, "Moon damage", elite ? 1.0 : 0.35, base);
+        if (elite) {
+            addModifier(mob, Attributes.f_22276_, ELITE_HEALTH_ID, "Elite health", 2.0, base);
+            addModifier(mob, Attributes.f_22279_, ELITE_SPEED_ID, "Elite speed", 0.15, base);
+            addModifier(mob, Attributes.f_22278_, ELITE_KNOCKBACK_ID, "Elite knockback resistance", 0.6,
+                AttributeModifier.Operation.ADDITION);
+            // The glow marks an elite without naming it, which would stop it despawning and brawling.
+            mob.m_7292_(new MobEffectInstance(MobEffects.f_19619_, -1, 0, false, false));
+        }
+        mob.m_21153_(mob.m_21233_());
     }
 
     static void buffHordeZombie(Mob mob) {

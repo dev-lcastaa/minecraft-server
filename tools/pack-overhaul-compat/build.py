@@ -49,7 +49,8 @@ def compile_to(classes, *extra):
     # Doggy Talents Next and EMI are SRG-mapped, so they compile alongside Forge for the dog food handler
     # and the effect column's EMI exclusion area.
     cp = os.pathsep.join([cp, *map(str, sorted((ROOT / "mods").glob("DoggyTalentsNext-*.jar"))),
-                          str(ROOT / "mods/emi-1.1.24+1.20.1+forge.jar")])
+                          str(ROOT / "mods/emi-1.1.24+1.20.1+forge.jar"),
+                          str(ROOT / "mods/mbackrooms-1.4.0.jar")])
     subprocess.run(["java", "-m", "jdk.compiler/com.sun.tools.javac.Main", "-source", "17", "-target", "17",
                     "-proc:none", "-nowarn", "-cp", cp, "-d", str(classes),
                     *map(str, (SOURCE / "src").rglob("*.java")), *map(str, extra)], check=True, cwd=ROOT)

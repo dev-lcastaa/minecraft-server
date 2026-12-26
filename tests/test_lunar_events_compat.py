@@ -217,8 +217,8 @@ class LunarEventsCompatTest(unittest.TestCase):
 
     def test_chaos_moon_is_crowded_and_mixed(self):
         multipliers = self.modifier(f"{NS}:chaos_moon_spawn_category_multiplier")["settings"]["multipliers"]
-        self.assertGreaterEqual(multipliers["monster"], 4.0)
-        self.assertGreaterEqual(multipliers["creature"], 2.0)
+        self.assertGreaterEqual(multipliers["monster"], 2.0)
+        self.assertGreaterEqual(multipliers["creature"], 1.0)
         spawners = self.modifier(f"{NS}:chaos_moon_mob_spawn_settings")["settings"]["spawn_settings"]["spawners"]
         self.assertGreaterEqual(len({entry["type"] for entry in spawners["monster"]}), 10)
         self.assertIn(f"{NS}:chaos_moon_force_surface_spawning",

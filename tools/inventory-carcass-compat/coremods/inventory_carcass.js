@@ -278,6 +278,35 @@ function initializeCoreMod() {
       return method;
     }
   };
+  // Butcher's Delight only gives hoglin and strider cuts when Nether's Delight is installed. This pack uses
+  // My Nether's Delight, so point each mod check and summon command at its items.
+  function useMyNethersDelight(method, drops) {
+    var checks = 0, commands = 0;
+    for (var node = method.instructions.getFirst(); node !== null; node = node.getNext()) {
+      if (!(node instanceof LdcInsnNode)) continue;
+      var text = String(node.cst);
+      if (text === 'nethersdelight') {
+        node.cst = 'mynethersdelight';
+        checks++;
+      } else if (text.indexOf('{id:"nethersdelight:') >= 0) {
+        var command = text.replace('{id:"nethersdelight:', '{id:"mynethersdelight:');
+        // One slice for a whole carcass would be less than killing the strider outright.
+        node.cst = command.replace('strider_slice",Count:1b', 'strider_slice",Count:4b');
+        commands++;
+      }
+    }
+    if (checks !== drops || commands !== drops) {
+      throw new Error('Butchers Delight Nether drops changed in ' + method.name + ': ' + checks + '/' + commands);
+    }
+  }
+  result.strider_slice = {
+    target: {type: 'METHOD', class: 'net.mcreator.butchersdelight.procedures.ProhookedstriderProcedure',
+      methodName: 'execute', methodDesc: executeDesc},
+    transformer: function(method) {
+      useMyNethersDelight(method, 1);
+      return method;
+    }
+  };
   result.hoglin_hide = {
     target: {type: 'METHOD', class: 'net.mcreator.butchersdelight.procedures.ProhookedhoglinProcedure',
       methodName: 'execute', methodDesc: executeDesc},
@@ -300,6 +329,7 @@ function initializeCoreMod() {
       anchors.forEach(function(anchor) {
         method.instructions.insertBefore(anchor, coldSweatDrop('cold_sweat:hoglin_hide', O.DSUB));
       });
+      useMyNethersDelight(method, 4);
       method.maxStack = Math.max(method.maxStack, 8);
       return method;
     }

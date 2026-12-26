@@ -1,0 +1,30 @@
+{
+  "type": "enhancedcelestials2core:mob_spawn_settings",
+  "settings": {
+    "spawn_settings": {
+      "spawners": {
+        "monster": [
+          {
+            "type": "mutantmonsters:mutant_zombie",
+            "weight": 3,
+            "minCount": 1,
+            "maxCount": 1
+          },
+          {
+            "type": "mutantmonsters:mutant_skeleton",
+            "weight": 3,
+            "minCount": 1,
+            "maxCount": 1
+          },
+          {
+            "type": "mutantmonsters:mutant_creeper",
+            "weight": 3,
+            "minCount": 1,
+            "maxCount": 1
+          }
+        ]
+      },
+      "spawn_costs": {}
+    }
+  }
+}

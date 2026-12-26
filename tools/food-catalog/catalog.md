@@ -4,7 +4,7 @@ Snapshot date: 2026-11-30.
 
 1,286 registered items; 883 edible, 381 placeable-food items, and 119 drink-class items. These categories may overlap.
 
-1,350 declared recipe records are summarized by station and ingredient count. Recipe IDs, sources and conditions are in `catalog.json`.
+1,415 declared recipe records are summarized by station and ingredient count. Recipe IDs, sources and conditions are in `catalog.json`.
 
 Tier assignments and rebalance targets are now active. Foods in `reviewed_tiers.json` use their hand-reviewed tier; other foods use the automatic rules. Values use vanilla hunger points and effective saturation points (saturation actually restored). Tier 2 hunger keeps each item's current value clamped to 3–4; Tier 4 keeps current hunger and adds 4 saturation. Tiered foods stack to 32, 16, 8 and 4 for Tiers 1–4. Drinks are unchanged in Phase 3. Without a reviewed tier, copper carrots, golden apples (including enchanted), Butcher's Delight meats and cake slices are Tier 1. Rock candy is Tier 2, pies are Tier 3, and whole cakes are Tier 4. Items without direct food properties use their serving item's or block's food values.
 
@@ -300,7 +300,7 @@ Tier assignments and rebalance targets are now active. Foods in `reviewed_tiers.
 | Cooked Mutton Chops (`farmersdelight:cooked_mutton_chops`) | 3 hunger / 4.8 saturation | 2 hunger / 1.5 saturation | 0.25 | No | Campfire: 1 input; Cutting Board: 1 input; Furnace: 1 input; Smoker: 1 input |
 | Cooked Rice (`farmersdelight:cooked_rice`) | 6 hunger / 12 saturation | 2 hunger / 1.5 saturation | 0.25 | No | Cooking Pot: 1 input |
 | Cooked Salmon Slice (`farmersdelight:cooked_salmon_slice`) | 3 hunger / 4.8 saturation | 2 hunger / 1.5 saturation | 0.25 | No | Campfire: 1 input; Cutting Board: 1 input; Furnace: 1 input; Smoker: 1 input |
-| Fried Egg (`farmersdelight:fried_egg`) | 4 hunger / 3.2 saturation | 2 hunger / 1.5 saturation | 0.25 | No | Campfire: 1 input ×5; Cooking Pot: 1 input ×2; Furnace: 1 input ×5; Monster Pot: 1 input ×2; Smoker: 1 input ×5 |
+| Fried Egg (`farmersdelight:fried_egg`) | 4 hunger / 3.2 saturation | 2 hunger / 1.5 saturation | 0.25 | No | Campfire: 1 input ×5; Cooking Pot: 1 input ×3; Furnace: 1 input ×5; Monster Pot: 1 input ×2; Smoker: 1 input ×5 |
 | Honey Cookie (`farmersdelight:honey_cookie`) | 2 hunger / 0.4 saturation | 2 hunger / 1.5 saturation | 0.25 | No | Skillet: 3 inputs |
 | Minced Beef (`farmersdelight:minced_beef`) | 2 hunger / 1.2 saturation | 2 hunger / 1.5 saturation | 0.25 | No | Cutting Board: 1 input |
 | Mutton Chops (`farmersdelight:mutton_chops`) | 1 hunger / 0.6 saturation | 2 hunger / 1.5 saturation | 0.25 | No | Cutting Board: 1 input |
@@ -468,7 +468,7 @@ Tier assignments and rebalance targets are now active. Foods in `reviewed_tiers.
 | Honey Glazed Walnut (`delightful:honey_glazed_walnut`) | 6 hunger / 12 saturation | 4 hunger / 3 saturation | 0.75 | No | Skillet: 3 inputs |
 | Matcha Ice Cream (`delightful:matcha_ice_cream`) | 6 hunger / 12 saturation | 4 hunger / 3 saturation | 0.75 | No | Skillet: 5 inputs ×2 |
 | Nut Dough (`delightful:nut_dough`) | 2 hunger / 1.2 saturation | 3 hunger / 3 saturation | 0.75 | No | Crafting Table: 2 inputs, 5 inputs |
-| Rock Candy (`delightful:rock_candy`) | 4 hunger / 4 saturation | 4 hunger / 3 saturation | 0.75 | No | Cooking Pot: 3 inputs; Monster Pot: 3 inputs |
+| Rock Candy (`delightful:rock_candy`) | 4 hunger / 4 saturation | 4 hunger / 3 saturation | 0.75 | No | Cooking Pot: 3 inputs ×2; Monster Pot: 3 inputs |
 | Roe Roll (`delightful:roe_roll`) | 8 hunger / 11.2 saturation | 4 hunger / 3 saturation | 0.75 | No | Skillet: 3 inputs |
 | Salmonberry Ice Cream (`delightful:salmonberry_ice_cream`) | 6 hunger / 12 saturation | 4 hunger / 3 saturation | 0.75 | No | Skillet: 5 inputs ×2 |
 | Sinigang Cup (`delightful:sinigang_cup`) | 6 hunger / 4.2 saturation | 4 hunger / 3 saturation | 0.75 | No | No declared recipes |
@@ -683,7 +683,7 @@ Tier assignments and rebalance targets are now active. Foods in `reviewed_tiers.
 | Oyakodon (`doggytalents:oyakodon`) | 14 hunger / 35 saturation | 4 hunger / 3 saturation | 0.75 | No | Skillet: 4 inputs ×3 |
 | Salmon Sushi (`doggytalents:salmon_sushi`) | 8 hunger / 9.6 saturation | 4 hunger / 3 saturation | 0.75 | No | Skillet: 2 inputs |
 | Tofu (`doggytalents:tofu`) | 5 hunger / 6 saturation | 4 hunger / 3 saturation | 0.75 | No | Skillet: 6 inputs |
-| Amethyst Rock Candy (`dungeonsdelight:amethyst_rock_candy`) | 4 hunger / 4 saturation | 4 hunger / 3 saturation | 0.75 | No | Monster Pot: 3 inputs |
+| Amethyst Rock Candy (`dungeonsdelight:amethyst_rock_candy`) | 4 hunger / 4 saturation | 4 hunger / 3 saturation | 0.75 | No | Cooking Pot: 3 inputs; Monster Pot: 3 inputs |
 | Brined Flesh (`dungeonsdelight:brined_flesh`) | 4 hunger / 0.8 saturation | 4 hunger / 3 saturation | 0.75 | No | No declared recipes |
 | Bug Chops (`dungeonsdelight:bug_chops`) | 4 hunger / 2.4 saturation | 4 hunger / 3 saturation | 0.75 | No | No declared recipes |
 | Candied Silverfish Sucker (`dungeonsdelight:candied_silverfish_sucker`) | 6 hunger / 3.6 saturation | 4 hunger / 3 saturation | 0.75 | No | No declared recipes |
@@ -693,19 +693,19 @@ Tier assignments and rebalance targets are now active. Foods in `reviewed_tiers.
 | Gritty Flesh (`dungeonsdelight:gritty_flesh`) | 4 hunger / 0.8 saturation | 4 hunger / 3 saturation | 0.75 | No | No declared recipes |
 | Guardian Angel (`dungeonsdelight:guardian_angel`) | 8 hunger / 20 saturation | 4 hunger / 3 saturation | 0.75 | No | No declared recipes |
 | Maze Roll (`dungeonsdelight:maze_roll`) | 6 hunger / 7.2 saturation | 4 hunger / 3 saturation | 0.75 | No | Cooking Pot: 4 inputs |
-| Monster Muffin (`dungeonsdelight:monster_muffin`) | 5 hunger / 5 saturation | 4 hunger / 3 saturation | 0.75 | No | Monster Pot: 3 inputs |
-| Poi (`dungeonsdelight:poi`) | 6 hunger / 12 saturation | 4 hunger / 3 saturation | 0.75 | No | Monster Pot: 3 inputs; Skillet: 7 inputs |
-| Rubaboo (`dungeonsdelight:rubaboo`) | 5 hunger / 10 saturation | 4 hunger / 3 saturation | 0.75 | No | Monster Pot: 2 inputs, 3 inputs ×4 |
+| Monster Muffin (`dungeonsdelight:monster_muffin`) | 5 hunger / 5 saturation | 4 hunger / 3 saturation | 0.75 | No | Cooking Pot: 3 inputs; Monster Pot: 3 inputs |
+| Poi (`dungeonsdelight:poi`) | 6 hunger / 12 saturation | 4 hunger / 3 saturation | 0.75 | No | Cooking Pot: 3 inputs; Monster Pot: 3 inputs; Skillet: 7 inputs |
+| Rubaboo (`dungeonsdelight:rubaboo`) | 5 hunger / 10 saturation | 4 hunger / 3 saturation | 0.75 | No | Cooking Pot: 2 inputs, 3 inputs ×4; Monster Pot: 2 inputs, 3 inputs ×4 |
 | Sculk Apple (`dungeonsdelight:sculk_apple`) | 5 hunger / 5 saturation | 4 hunger / 3 saturation | 0.75 | No | Crafting Table: 4 inputs |
 | Sculk Catblueberry (`dungeonsdelight:sculk_catblueberry`) | 5 hunger / 5 saturation | 4 hunger / 3 saturation | 0.75 | No | No declared recipes |
 | Sculk Dogapple (`dungeonsdelight:sculk_dogapple`) | 5 hunger / 5 saturation | 4 hunger / 3 saturation | 0.75 | No | Skillet: 4 inputs ×2 |
 | Slicorice (`dungeonsdelight:slicorice`) | 3 hunger / 2.4 saturation | 3 hunger / 3 saturation | 0.75 | No | Skillet: 3 inputs |
 | Sniffer Shank (`dungeonsdelight:sniffer_shank`) | 4 hunger / 3.2 saturation | 4 hunger / 3 saturation | 0.75 | No | No declared recipes |
 | Trollber Chutney (`dungeonsdelight:trollber_chutney`) | 5 hunger / 5 saturation | 4 hunger / 3 saturation | 0.75 | No | Cooking Pot: 2 inputs |
-| Wardenzola (`dungeonsdelight:wardenzola`) | 4 hunger / 4.8 saturation | 4 hunger / 3 saturation | 0.75 | No | Monster Pot: 3 inputs |
+| Wardenzola (`dungeonsdelight:wardenzola`) | 4 hunger / 4.8 saturation | 4 hunger / 3 saturation | 0.75 | No | Cooking Pot: 3 inputs; Monster Pot: 3 inputs |
 | Shiny Muscle (`ender_sins:shiny_muscle`) | 4 hunger / 2.4 saturation | 4 hunger / 3 saturation | 0.75 | No | Crafting Table: 1 input; Skillet: 5 inputs |
-| Crawling Sandwich (`endersdelight:crawling_sandwich`) | 5 hunger / 12 saturation | 4 hunger / 3 saturation | 0.75 | No | Crafting Table: 4 inputs; Monster Pot: 4 inputs |
-| Crispy Skewer (`endersdelight:crispy_skewer`) | 4 hunger / 9.6 saturation | 4 hunger / 3 saturation | 0.75 | No | Crafting Table: 4 inputs; Monster Pot: 4 inputs |
+| Crawling Sandwich (`endersdelight:crawling_sandwich`) | 5 hunger / 12 saturation | 4 hunger / 3 saturation | 0.75 | No | Cooking Pot: 4 inputs; Crafting Table: 4 inputs; Monster Pot: 4 inputs |
+| Crispy Skewer (`endersdelight:crispy_skewer`) | 4 hunger / 9.6 saturation | 4 hunger / 3 saturation | 0.75 | No | Cooking Pot: 4 inputs; Crafting Table: 4 inputs; Monster Pot: 4 inputs |
 | Shulker Mollusk (`endersdelight:shulker_mollusk`) | 3 hunger / 7.2 saturation | 3 hunger / 3 saturation | 0.75 | No | No declared recipes |
 | Owlbear Meat (`fangs_n_claws:owlbear_meat`) | 4 hunger / 3.2 saturation | 4 hunger / 3 saturation | 0.75 | No | No declared recipes |
 | Apple Pie (`farmersdelight:apple_pie`) | No direct food values | Serving item/block-defined | 0.75 | Yes | Crafting Table: 4 inputs; Skillet: 9 inputs |
@@ -940,28 +940,28 @@ Tier assignments and rebalance targets are now active. Foods in `reviewed_tiers.
 | Vegetable Noodles (`displaydelight:vegetable_noodles`) | No direct food values | Serving item/block-defined | 1.25 | Yes | No declared recipes |
 | Vegetable Soup (`displaydelight:vegetable_soup`) | No direct food values | Serving item/block-defined | 1.25 | Yes | No declared recipes |
 | Rice Bowl (`doggytalents:rice_bowl`) | 5 hunger / 10 saturation | 8 hunger / 8.5 saturation | 1.25 | No | Campfire: 1 input; Cooking Pot: 1 input; Furnace: 1 input; Smoker: 1 input |
-| Devilish Eggs (`dungeonsdelight:devilish_eggs`) | 6 hunger / 8.4 saturation | 8 hunger / 8.5 saturation | 1.25 | No | Monster Pot: 3 inputs |
-| Ghoulash (`dungeonsdelight:ghoulash`) | 8 hunger / 16 saturation | 8 hunger / 8.5 saturation | 1.25 | No | Monster Pot: 3 inputs |
-| Salt Soaked Stew (`dungeonsdelight:salt_soaked_stew`) | 10 hunger / 21 saturation | 8 hunger / 8.5 saturation | 1.25 | No | Monster Pot: 4 inputs |
+| Devilish Eggs (`dungeonsdelight:devilish_eggs`) | 6 hunger / 8.4 saturation | 8 hunger / 8.5 saturation | 1.25 | No | Cooking Pot: 3 inputs; Monster Pot: 3 inputs |
+| Ghoulash (`dungeonsdelight:ghoulash`) | 8 hunger / 16 saturation | 8 hunger / 8.5 saturation | 1.25 | No | Cooking Pot: 3 inputs; Monster Pot: 3 inputs |
+| Salt Soaked Stew (`dungeonsdelight:salt_soaked_stew`) | 10 hunger / 21 saturation | 8 hunger / 8.5 saturation | 1.25 | No | Cooking Pot: 4 inputs; Monster Pot: 4 inputs |
 | Sculk Tart (`dungeonsdelight:sculk_tart`) | No direct food values | Serving item/block-defined | 1.25 | Yes | Crafting Table: 4 inputs; Skillet: 9 inputs |
 | Slime Noodles (`dungeonsdelight:slime_noodles`) | 1 hunger / 0.4 saturation | 8 hunger / 8.5 saturation | 1.25 | No | Cutting Board: 1 input |
-| Snifferwurst (`dungeonsdelight:snifferwurst`) | 6 hunger / 6 saturation | 8 hunger / 8.5 saturation | 1.25 | No | Monster Pot: 4 inputs |
-| Soaked Skewer (`dungeonsdelight:soaked_skewer`) | 7 hunger / 8.4 saturation | 8 hunger / 8.5 saturation | 1.25 | No | Monster Pot: 3 inputs |
+| Snifferwurst (`dungeonsdelight:snifferwurst`) | 6 hunger / 6 saturation | 8 hunger / 8.5 saturation | 1.25 | No | Cooking Pot: 4 inputs; Monster Pot: 4 inputs |
+| Soaked Skewer (`dungeonsdelight:soaked_skewer`) | 7 hunger / 8.4 saturation | 8 hunger / 8.5 saturation | 1.25 | No | Cooking Pot: 3 inputs; Monster Pot: 3 inputs |
 | Spider Pie (`dungeonsdelight:spider_pie`) | No direct food values | Serving item/block-defined | 1.25 | Yes | Crafting Table: 4 inputs; Skillet: 9 inputs |
 | Spider Pie Slice (`dungeonsdelight:spider_pie_slice`) | 3 hunger / 1.8 saturation | 8 hunger / 8.5 saturation | 1.25 | No | Cutting Board: 1 input |
-| Sweetbread (`dungeonsdelight:sweetbread`) | 6 hunger / 9.6 saturation | 8 hunger / 8.5 saturation | 1.25 | No | Monster Pot: 4 inputs |
-| Tokayaki (`dungeonsdelight:tokayaki`) | 9 hunger / 18 saturation | 8 hunger / 8.5 saturation | 1.25 | No | Monster Pot: 4 inputs |
-| Amberveil Stew (`endersdelight:amberveil_stew`) | 6 hunger / 14.4 saturation | 8 hunger / 8.5 saturation | 1.25 | No | Cooking Pot: 4 inputs; Monster Pot: 4 inputs |
-| Amberveiled Curry (`endersdelight:amberveiled_curry`) | 7 hunger / 16.8 saturation | 8 hunger / 8.5 saturation | 1.25 | No | Cooking Pot: 3 inputs; Monster Pot: 3 inputs |
-| Chorus Pie (`endersdelight:chorus_pie`) | No direct food values | Serving item/block-defined | 1.25 | Yes | Crafting Table: 9 inputs; Monster Pot: 4 inputs |
+| Sweetbread (`dungeonsdelight:sweetbread`) | 6 hunger / 9.6 saturation | 8 hunger / 8.5 saturation | 1.25 | No | Cooking Pot: 4 inputs; Monster Pot: 4 inputs |
+| Tokayaki (`dungeonsdelight:tokayaki`) | 9 hunger / 18 saturation | 8 hunger / 8.5 saturation | 1.25 | No | Cooking Pot: 4 inputs; Monster Pot: 4 inputs |
+| Amberveil Stew (`endersdelight:amberveil_stew`) | 6 hunger / 14.4 saturation | 8 hunger / 8.5 saturation | 1.25 | No | Cooking Pot: 4 inputs ×2; Monster Pot: 4 inputs |
+| Amberveiled Curry (`endersdelight:amberveiled_curry`) | 7 hunger / 16.8 saturation | 8 hunger / 8.5 saturation | 1.25 | No | Cooking Pot: 3 inputs ×2; Monster Pot: 3 inputs |
+| Chorus Pie (`endersdelight:chorus_pie`) | No direct food values | Serving item/block-defined | 1.25 | Yes | Cooking Pot: 4 inputs; Crafting Table: 9 inputs; Monster Pot: 4 inputs |
 | Chorus Pie Slice (`endersdelight:chorus_pie_slice`) | 5 hunger / 12 saturation | 8 hunger / 8.5 saturation | 1.25 | No | Cutting Board: 1 input |
-| Ender Paella (`endersdelight:ender_paella`) | 6 hunger / 14.4 saturation | 8 hunger / 8.5 saturation | 1.25 | No | Cooking Pot: 4 inputs; Monster Pot: 4 inputs |
-| Endermite Stew (`endersdelight:endermite_stew`) | 6 hunger / 14.4 saturation | 8 hunger / 8.5 saturation | 1.25 | No | Cooking Pot: 2 inputs; Monster Pot: 2 inputs |
-| Pearl Pasta (`endersdelight:pearl_pasta`) | 6 hunger / 14.4 saturation | 8 hunger / 8.5 saturation | 1.25 | No | Cooking Pot: 3 inputs; Monster Pot: 3 inputs |
-| Steak Fries (`endersdelight:steak_fries`) | 8 hunger / 19.2 saturation | 8 hunger / 8.5 saturation | 1.25 | No | Cooking Pot: 4 inputs; Monster Pot: 4 inputs |
-| Strange Eclair (`endersdelight:strange_eclair`) | 7 hunger / 16.8 saturation | 8 hunger / 8.5 saturation | 1.25 | No | Crafting Table: 4 inputs; Monster Pot: 4 inputs |
-| Uncanny Cookies (`endersdelight:uncanny_cookies`) | 7 hunger / 16.8 saturation | 8 hunger / 8.5 saturation | 1.25 | No | Crafting Table: 4 inputs; Monster Pot: 4 inputs |
-| Veil Of Flames Risotto (`endersdelight:veil_of_flames_risotto`) | 9 hunger / 23.4 saturation | 8 hunger / 8.5 saturation | 1.25 | No | Cooking Pot: 3 inputs; Monster Pot: 3 inputs |
+| Ender Paella (`endersdelight:ender_paella`) | 6 hunger / 14.4 saturation | 8 hunger / 8.5 saturation | 1.25 | No | Cooking Pot: 4 inputs ×2; Monster Pot: 4 inputs |
+| Endermite Stew (`endersdelight:endermite_stew`) | 6 hunger / 14.4 saturation | 8 hunger / 8.5 saturation | 1.25 | No | Cooking Pot: 2 inputs ×2; Monster Pot: 2 inputs |
+| Pearl Pasta (`endersdelight:pearl_pasta`) | 6 hunger / 14.4 saturation | 8 hunger / 8.5 saturation | 1.25 | No | Cooking Pot: 3 inputs ×2; Monster Pot: 3 inputs |
+| Steak Fries (`endersdelight:steak_fries`) | 8 hunger / 19.2 saturation | 8 hunger / 8.5 saturation | 1.25 | No | Cooking Pot: 4 inputs ×2; Monster Pot: 4 inputs |
+| Strange Eclair (`endersdelight:strange_eclair`) | 7 hunger / 16.8 saturation | 8 hunger / 8.5 saturation | 1.25 | No | Cooking Pot: 4 inputs; Crafting Table: 4 inputs; Monster Pot: 4 inputs |
+| Uncanny Cookies (`endersdelight:uncanny_cookies`) | 7 hunger / 16.8 saturation | 8 hunger / 8.5 saturation | 1.25 | No | Cooking Pot: 4 inputs; Crafting Table: 4 inputs; Monster Pot: 4 inputs |
+| Veil Of Flames Risotto (`endersdelight:veil_of_flames_risotto`) | 9 hunger / 23.4 saturation | 8 hunger / 8.5 saturation | 1.25 | No | Cooking Pot: 3 inputs ×2; Monster Pot: 3 inputs |
 | Apple Pie Slice (`farmersdelight:apple_pie_slice`) | 3 hunger / 1.8 saturation | 8 hunger / 8.5 saturation | 1.25 | No | Cutting Board: 1 input |
 | Bacon And Eggs (`farmersdelight:bacon_and_eggs`) | 10 hunger / 20 saturation | 8 hunger / 8.5 saturation | 1.25 | No | Skillet: 5 inputs |
 | Bacon Sandwich (`farmersdelight:bacon_sandwich`) | 10 hunger / 16 saturation | 8 hunger / 8.5 saturation | 1.25 | No | Skillet: 4 inputs |
@@ -1112,42 +1112,42 @@ Tier assignments and rebalance targets are now active. Foods in `reviewed_tiers.
 | Roast Chicken (`displaydelight:roast_chicken`) | No direct food values | Serving item/block-defined | 1.75 | Yes | No declared recipes |
 | Small Plated Stuffed Potato (`displaydelight:small_plated_stuffed_potato`) | No direct food values | Serving item/block-defined | 1.75 | Yes | No declared recipes |
 | Stuffed Pumpkin (`displaydelight:stuffed_pumpkin`) | No direct food values | Serving item/block-defined | 1.75 | Yes | No declared recipes |
-| Arcane Chili (`dungeonsdelight:arcane_chili`) | 7 hunger / 9.8 saturation | 7 hunger / 13.8 saturation | 1.75 | No | Monster Pot: 5 inputs |
-| Au Rotten Potatoes (`dungeonsdelight:au_rotten_potatoes`) | 6 hunger / 6 saturation | 6 hunger / 10 saturation | 1.75 | No | Monster Pot: 5 inputs |
+| Arcane Chili (`dungeonsdelight:arcane_chili`) | 7 hunger / 9.8 saturation | 7 hunger / 13.8 saturation | 1.75 | No | Cooking Pot: 5 inputs; Monster Pot: 5 inputs |
+| Au Rotten Potatoes (`dungeonsdelight:au_rotten_potatoes`) | 6 hunger / 6 saturation | 6 hunger / 10 saturation | 1.75 | No | Cooking Pot: 5 inputs; Monster Pot: 5 inputs |
 | Aurora Ice Cream (`dungeonsdelight:aurora_ice_cream`) | 9 hunger / 18 saturation | 9 hunger / 22 saturation | 1.75 | No | Cooking Pot: 5 inputs |
-| Blazing Blood Sausage (`dungeonsdelight:blazing_blood_sausage`) | 14 hunger / 25.2 saturation | 14 hunger / 29.2 saturation | 1.75 | No | Monster Pot: 5 inputs |
-| Bloated Baked Potato (`dungeonsdelight:bloated_baked_potato`) | 4 hunger / 3.2 saturation | 4 hunger / 7.2 saturation | 1.75 | No | Monster Pot: 5 inputs |
-| Chicken Jockey Sandwich (`dungeonsdelight:chicken_jockey_sandwich`) | 7 hunger / 9.8 saturation | 7 hunger / 13.8 saturation | 1.75 | No | Monster Pot: 5 inputs |
-| Chloropasta (`dungeonsdelight:chloropasta`) | 12 hunger / 25.2 saturation | 12 hunger / 29.2 saturation | 1.75 | No | Monster Pot: 6 inputs |
-| Cob N Candy (`dungeonsdelight:cob_n_candy`) | 4 hunger / 3.2 saturation | 4 hunger / 7.2 saturation | 1.75 | No | Monster Pot: 2 inputs, 6 inputs |
-| Gelled Salad (`dungeonsdelight:gelled_salad`) | 8 hunger / 16 saturation | 8 hunger / 20 saturation | 1.75 | No | Monster Pot: 5 inputs |
-| Ghast Roll (`dungeonsdelight:ghast_roll`) | 6 hunger / 7.2 saturation | 6 hunger / 11.2 saturation | 1.75 | No | Monster Pot: 5 inputs |
-| Glow Berry Gelatin Block (`dungeonsdelight:glow_berry_gelatin_block`) | No direct food values | Serving item/block-defined | 1.75 | Yes | Monster Pot: 6 inputs |
-| Guardian Angel Block (`dungeonsdelight:guardian_angel_block`) | No direct food values | Serving item/block-defined | 1.75 | Yes | Monster Pot: 6 inputs |
-| Gyudon (`dungeonsdelight:gyudon`) | 9 hunger / 18 saturation | 9 hunger / 22 saturation | 1.75 | No | Monster Pot: 5 inputs |
-| Hydra Fricassee (`dungeonsdelight:hydra_fricassee`) | 10 hunger / 25 saturation | 10 hunger / 29 saturation | 1.75 | No | Monster Pot: 6 inputs |
-| Malicious Sandwich (`dungeonsdelight:malicious_sandwich`) | 9 hunger / 16.2 saturation | 9 hunger / 20.2 saturation | 1.75 | No | Monster Pot: 5 inputs |
+| Blazing Blood Sausage (`dungeonsdelight:blazing_blood_sausage`) | 14 hunger / 25.2 saturation | 14 hunger / 29.2 saturation | 1.75 | No | Cooking Pot: 5 inputs; Monster Pot: 5 inputs |
+| Bloated Baked Potato (`dungeonsdelight:bloated_baked_potato`) | 4 hunger / 3.2 saturation | 4 hunger / 7.2 saturation | 1.75 | No | Cooking Pot: 5 inputs; Monster Pot: 5 inputs |
+| Chicken Jockey Sandwich (`dungeonsdelight:chicken_jockey_sandwich`) | 7 hunger / 9.8 saturation | 7 hunger / 13.8 saturation | 1.75 | No | Cooking Pot: 5 inputs; Monster Pot: 5 inputs |
+| Chloropasta (`dungeonsdelight:chloropasta`) | 12 hunger / 25.2 saturation | 12 hunger / 29.2 saturation | 1.75 | No | Cooking Pot: 6 inputs; Monster Pot: 6 inputs |
+| Cob N Candy (`dungeonsdelight:cob_n_candy`) | 4 hunger / 3.2 saturation | 4 hunger / 7.2 saturation | 1.75 | No | Cooking Pot: 2 inputs, 6 inputs; Monster Pot: 2 inputs, 6 inputs |
+| Gelled Salad (`dungeonsdelight:gelled_salad`) | 8 hunger / 16 saturation | 8 hunger / 20 saturation | 1.75 | No | Cooking Pot: 5 inputs; Monster Pot: 5 inputs |
+| Ghast Roll (`dungeonsdelight:ghast_roll`) | 6 hunger / 7.2 saturation | 6 hunger / 11.2 saturation | 1.75 | No | Cooking Pot: 5 inputs; Monster Pot: 5 inputs |
+| Glow Berry Gelatin Block (`dungeonsdelight:glow_berry_gelatin_block`) | No direct food values | Serving item/block-defined | 1.75 | Yes | Cooking Pot: 6 inputs; Monster Pot: 6 inputs |
+| Guardian Angel Block (`dungeonsdelight:guardian_angel_block`) | No direct food values | Serving item/block-defined | 1.75 | Yes | Cooking Pot: 6 inputs; Monster Pot: 6 inputs |
+| Gyudon (`dungeonsdelight:gyudon`) | 9 hunger / 18 saturation | 9 hunger / 22 saturation | 1.75 | No | Cooking Pot: 5 inputs; Monster Pot: 5 inputs |
+| Hydra Fricassee (`dungeonsdelight:hydra_fricassee`) | 10 hunger / 25 saturation | 10 hunger / 29 saturation | 1.75 | No | Cooking Pot: 6 inputs; Monster Pot: 6 inputs |
+| Malicious Sandwich (`dungeonsdelight:malicious_sandwich`) | 9 hunger / 16.2 saturation | 9 hunger / 20.2 saturation | 1.75 | No | Cooking Pot: 5 inputs; Monster Pot: 5 inputs |
 | Meef Wellington (`dungeonsdelight:meef_wellington`) | 10 hunger / 14 saturation | 10 hunger / 18 saturation | 1.75 | No | Cooking Pot: 5 inputs |
-| Monster Burger (`dungeonsdelight:monster_burger`) | 20 hunger / 40 saturation | 20 hunger / 44 saturation | 1.75 | No | Monster Pot: 6 inputs |
+| Monster Burger (`dungeonsdelight:monster_burger`) | 20 hunger / 40 saturation | 20 hunger / 44 saturation | 1.75 | No | Cooking Pot: 6 inputs; Monster Pot: 6 inputs |
 | Monster Cake (`dungeonsdelight:monster_cake`) | No direct food values | Serving item/block-defined | 1.75 | Yes | Crafting Table: 7 inputs; Skillet: 9 inputs |
 | Ossobuco (`dungeonsdelight:ossobuco`) | 12 hunger / 27.6 saturation | 12 hunger / 31.6 saturation | 1.75 | No | No declared recipes |
-| Ossobuco Block (`dungeonsdelight:ossobuco_block`) | No direct food values | Serving item/block-defined | 1.75 | Yes | Monster Pot: 6 inputs |
-| Poisonous Poutine (`dungeonsdelight:poisonous_poutine`) | 8 hunger / 16 saturation | 8 hunger / 20 saturation | 1.75 | No | Monster Pot: 5 inputs |
-| Scaly Fiddlehead Risotto (`dungeonsdelight:scaly_fiddlehead_risotto`) | 8 hunger / 16.8 saturation | 8 hunger / 20.8 saturation | 1.75 | No | Monster Pot: 5 inputs |
-| Shiokara (`dungeonsdelight:shiokara`) | 7 hunger / 14 saturation | 7 hunger / 18 saturation | 1.75 | No | Monster Pot: 5 inputs |
+| Ossobuco Block (`dungeonsdelight:ossobuco_block`) | No direct food values | Serving item/block-defined | 1.75 | Yes | Cooking Pot: 6 inputs; Monster Pot: 6 inputs |
+| Poisonous Poutine (`dungeonsdelight:poisonous_poutine`) | 8 hunger / 16 saturation | 8 hunger / 20 saturation | 1.75 | No | Cooking Pot: 5 inputs; Monster Pot: 5 inputs |
+| Scaly Fiddlehead Risotto (`dungeonsdelight:scaly_fiddlehead_risotto`) | 8 hunger / 16.8 saturation | 8 hunger / 20.8 saturation | 1.75 | No | Cooking Pot: 5 inputs; Monster Pot: 5 inputs |
+| Shiokara (`dungeonsdelight:shiokara`) | 7 hunger / 14 saturation | 7 hunger / 18 saturation | 1.75 | No | Cooking Pot: 5 inputs; Monster Pot: 5 inputs |
 | Silverfish And Chips (`dungeonsdelight:silverfish_and_chips`) | 10 hunger / 23 saturation | 10 hunger / 27 saturation | 1.75 | No | No declared recipes |
-| Silverfish And Chips Block (`dungeonsdelight:silverfish_and_chips_block`) | No direct food values | Serving item/block-defined | 1.75 | Yes | Monster Pot: 6 inputs |
-| Silverfish Fried Rice (`dungeonsdelight:silverfish_fried_rice`) | 12 hunger / 27.6 saturation | 12 hunger / 31.6 saturation | 1.75 | No | Monster Pot: 5 inputs |
-| Sinigang (`dungeonsdelight:sinigang`) | 6 hunger / 12 saturation | 6 hunger / 16 saturation | 1.75 | No | Monster Pot: 5 inputs |
-| Snuffledog (`dungeonsdelight:snuffledog`) | 14 hunger / 30.8 saturation | 14 hunger / 34.8 saturation | 1.75 | No | Monster Pot: 5 inputs |
-| Spider Salmagundi (`dungeonsdelight:spider_salmagundi`) | 7 hunger / 16.1 saturation | 7 hunger / 20.1 saturation | 1.75 | No | Monster Pot: 4 inputs |
-| Spider Tanghulu (`dungeonsdelight:spider_tanghulu`) | 5 hunger / 7 saturation | 5 hunger / 11 saturation | 1.75 | No | Monster Pot: 5 inputs |
-| Terrine Loaf (`dungeonsdelight:terrine_loaf`) | 7 hunger / 12.6 saturation | 7 hunger / 16.6 saturation | 1.75 | No | Monster Pot: 5 inputs |
-| Tower Boreito (`dungeonsdelight:tower_boreito`) | 12 hunger / 28.8 saturation | 12 hunger / 32.8 saturation | 1.75 | No | Monster Pot: 5 inputs |
+| Silverfish And Chips Block (`dungeonsdelight:silverfish_and_chips_block`) | No direct food values | Serving item/block-defined | 1.75 | Yes | Cooking Pot: 6 inputs; Monster Pot: 6 inputs |
+| Silverfish Fried Rice (`dungeonsdelight:silverfish_fried_rice`) | 12 hunger / 27.6 saturation | 12 hunger / 31.6 saturation | 1.75 | No | Cooking Pot: 5 inputs; Monster Pot: 5 inputs |
+| Sinigang (`dungeonsdelight:sinigang`) | 6 hunger / 12 saturation | 6 hunger / 16 saturation | 1.75 | No | Cooking Pot: 5 inputs; Monster Pot: 5 inputs |
+| Snuffledog (`dungeonsdelight:snuffledog`) | 14 hunger / 30.8 saturation | 14 hunger / 34.8 saturation | 1.75 | No | Cooking Pot: 5 inputs; Monster Pot: 5 inputs |
+| Spider Salmagundi (`dungeonsdelight:spider_salmagundi`) | 7 hunger / 16.1 saturation | 7 hunger / 20.1 saturation | 1.75 | No | Cooking Pot: 4 inputs; Monster Pot: 4 inputs |
+| Spider Tanghulu (`dungeonsdelight:spider_tanghulu`) | 5 hunger / 7 saturation | 5 hunger / 11 saturation | 1.75 | No | Cooking Pot: 5 inputs; Monster Pot: 5 inputs |
+| Terrine Loaf (`dungeonsdelight:terrine_loaf`) | 7 hunger / 12.6 saturation | 7 hunger / 16.6 saturation | 1.75 | No | Cooking Pot: 5 inputs; Monster Pot: 5 inputs |
+| Tower Boreito (`dungeonsdelight:tower_boreito`) | 12 hunger / 28.8 saturation | 12 hunger / 32.8 saturation | 1.75 | No | Cooking Pot: 5 inputs; Monster Pot: 5 inputs |
 | Wilderness Luncheon (`dungeonsdelight:wilderness_luncheon`) | 7 hunger / 8.4 saturation | 7 hunger / 12.4 saturation | 1.75 | No | Skillet: 6 inputs |
-| Chicken Curry (`endersdelight:chicken_curry`) | 9 hunger / 23.4 saturation | 9 hunger / 27.4 saturation | 1.75 | No | Cooking Pot: 6 inputs; Monster Pot: 6 inputs |
+| Chicken Curry (`endersdelight:chicken_curry`) | 9 hunger / 23.4 saturation | 9 hunger / 27.4 saturation | 1.75 | No | Cooking Pot: 6 inputs ×2; Monster Pot: 6 inputs |
 | Stuffed Shulker Bowl (`endersdelight:stuffed_shulker_bowl`) | 9 hunger / 23.4 saturation | 9 hunger / 27.4 saturation | 1.75 | No | No declared recipes |
-| Twisted Cereal (`endersdelight:twisted_cereal`) | 6 hunger / 14.4 saturation | 6 hunger / 18.4 saturation | 1.75 | No | Crafting Table: 5 inputs; Monster Pot: 4 inputs |
+| Twisted Cereal (`endersdelight:twisted_cereal`) | 6 hunger / 14.4 saturation | 6 hunger / 18.4 saturation | 1.75 | No | Cooking Pot: 4 inputs; Crafting Table: 5 inputs; Monster Pot: 4 inputs |
 | Gleaming Salad (`farmersdelight:gleaming_salad`) | 14 hunger / 28 saturation | 14 hunger / 32 saturation | 1.75 | No | No declared recipes |
 | Gleaming Salad Block (`farmersdelight:gleaming_salad_block`) | No direct food values | Serving item/block-defined | 1.75 | Yes | Skillet: 9 inputs |
 | Honey Glazed Ham (`farmersdelight:honey_glazed_ham`) | 14 hunger / 28 saturation | 14 hunger / 32 saturation | 1.75 | No | No declared recipes |
@@ -1215,15 +1215,15 @@ Tier assignments and rebalance targets are now active. Foods in `reviewed_tiers.
 | Source Berry Milkshake (`delightful:source_berry_milkshake`) | 2 hunger / 6 saturation | Unchanged in Phase 3 | 8 / 13 | No | Crafting Table: 5 inputs |
 | Sake (`doggytalents:sake`) | 0 hunger / 0 saturation | Unchanged in Phase 3 | 6 / 11 | No | No declared recipes |
 | Soy Milk (`doggytalents:soy_milk`) | 6 hunger / 12 saturation | Unchanged in Phase 3 | 6 / 8 | No | Crafting Table: 6 inputs |
-| Bloody Mary (`dungeonsdelight:bloody_mary`) | 0 hunger / 0 saturation | Unchanged in Phase 3 | 8 / 13 | No | Monster Pot: 4 inputs |
-| Ghastly Spirits (`dungeonsdelight:ghastly_spirits`) | 0 hunger / 0 saturation | Unchanged in Phase 3 | 8 / 13 | No | Monster Pot: 6 inputs |
+| Bloody Mary (`dungeonsdelight:bloody_mary`) | 0 hunger / 0 saturation | Unchanged in Phase 3 | 8 / 13 | No | Cooking Pot: 4 inputs; Monster Pot: 4 inputs |
+| Ghastly Spirits (`dungeonsdelight:ghastly_spirits`) | 0 hunger / 0 saturation | Unchanged in Phase 3 | 8 / 13 | No | Cooking Pot: 6 inputs; Monster Pot: 6 inputs |
 | Liveroot Beer (`dungeonsdelight:liveroot_beer`) | 2 hunger / 1.6 saturation | Unchanged in Phase 3 | 10 / 14 | No | Cooking Pot: 4 inputs |
-| Sculk Mayo (`dungeonsdelight:sculk_mayo`) | 1 hunger / 0.4 saturation | Unchanged in Phase 3 | Not configured | No | Monster Pot: 4 inputs |
+| Sculk Mayo (`dungeonsdelight:sculk_mayo`) | 1 hunger / 0.4 saturation | Unchanged in Phase 3 | Not configured | No | Cooking Pot: 4 inputs; Monster Pot: 4 inputs |
 | Spider Bubble Tea (`dungeonsdelight:spider_bubble_tea`) | 2 hunger / 5 saturation | Unchanged in Phase 3 | 10 / 14 | No | Kettle: 2 inputs; Monster Pot: 6 inputs |
-| Spider Extract (`dungeonsdelight:spider_extract`) | 0 hunger / 0 saturation | Unchanged in Phase 3 | 6 / 8 | No | Monster Pot: 2 inputs |
+| Spider Extract (`dungeonsdelight:spider_extract`) | 0 hunger / 0 saturation | Unchanged in Phase 3 | 6 / 8 | No | Cooking Pot: 2 inputs; Monster Pot: 2 inputs |
 | Taro Milk Tea (`dungeonsdelight:taro_milk_tea`) | 2 hunger / 5 saturation | Unchanged in Phase 3 | 10 / 14 | No | Kettle: 2 inputs; Monster Pot: 5 inputs |
 | Chorus Juice (`endersdelight:chorus_juice`) | 4 hunger / 9.6 saturation | Unchanged in Phase 3 | 8 / 13 | No | Crafting Table: 3 inputs; Kettle: 2 inputs |
-| Chorus Stew (`endersdelight:chorus_stew`) | 6 hunger / 14.4 saturation | Unchanged in Phase 3 | Not configured | No | Cooking Pot: 2 inputs; Monster Pot: 2 inputs |
+| Chorus Stew (`endersdelight:chorus_stew`) | 6 hunger / 14.4 saturation | Unchanged in Phase 3 | Not configured | No | Cooking Pot: 2 inputs ×2; Monster Pot: 2 inputs |
 | Apple Cider (`farmersdelight:apple_cider`) | 2 hunger / 5 saturation | Unchanged in Phase 3 | 8 / 13 | No | Cooking Pot: 3 inputs; Create Filling: 2 inputs; Kettle: 2 inputs |
 | Bone Broth (`farmersdelight:bone_broth`) | 8 hunger / 16 saturation | Unchanged in Phase 3 | Not configured | No | Cooking Pot: 2 inputs |
 | Hot Cocoa (`farmersdelight:hot_cocoa`) | No direct food values | Unchanged in Phase 3 | 6 / 8 | No | Cooking Pot: 4 inputs; Create Filling: 2 inputs; Kettle: 2 inputs |

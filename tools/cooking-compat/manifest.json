@@ -677,6 +677,7 @@
   "thirst_nourished_variants": [
     {
       "base_item": "abnormals_delight:pickerelweed_juice",
+      "container": "minecraft:glass_bottle",
       "display_name": "Sweetened Pickerelweed Juice",
       "hydration": 8,
       "id": "kubejs:thirst_nourished_abnormals_delight_pickerelweed_juice",
@@ -691,6 +692,7 @@
     },
     {
       "base_item": "biomeswevegone:aloe_vera_juice",
+      "container": "minecraft:glass_bottle",
       "display_name": "Sweetened Aloe Vera Juice",
       "hydration": 8,
       "id": "kubejs:thirst_nourished_biomeswevegone_aloe_vera_juice",
@@ -705,6 +707,7 @@
     },
     {
       "base_item": "create:builders_tea",
+      "container": "minecraft:glass_bottle",
       "display_name": "Spiced Builders Tea",
       "hydration": 12,
       "id": "kubejs:thirst_nourished_create_builders_tea",
@@ -719,6 +722,7 @@
     },
     {
       "base_item": "delightful:azalea_tea",
+      "container": "minecraft:glass_bottle",
       "display_name": "Spiced Azalea Tea",
       "hydration": 10,
       "id": "kubejs:thirst_nourished_delightful_azalea_tea",
@@ -733,6 +737,7 @@
     },
     {
       "base_item": "delightful:berry_matcha_latte",
+      "container": "minecraft:glass_bottle",
       "display_name": "Spiced Berry Matcha Latte",
       "hydration": 8,
       "id": "kubejs:thirst_nourished_delightful_berry_matcha_latte",
@@ -748,6 +753,7 @@
     },
     {
       "base_item": "delightful:long_prickly_pear_juice",
+      "container": "minecraft:glass_bottle",
       "display_name": "Sweetened Long Prickly Pear Juice",
       "hydration": 8,
       "id": "kubejs:thirst_nourished_delightful_long_prickly_pear_juice",
@@ -762,6 +768,7 @@
     },
     {
       "base_item": "delightful:matcha_latte",
+      "container": "minecraft:glass_bottle",
       "display_name": "Spiced Matcha Latte",
       "hydration": 8,
       "id": "kubejs:thirst_nourished_delightful_matcha_latte",
@@ -777,6 +784,7 @@
     },
     {
       "base_item": "delightful:prickly_pear_juice",
+      "container": "minecraft:glass_bottle",
       "display_name": "Sweetened Prickly Pear Juice",
       "hydration": 8,
       "id": "kubejs:thirst_nourished_delightful_prickly_pear_juice",
@@ -793,6 +801,7 @@
     },
     {
       "base_item": "dungeonsdelight:spider_bubble_tea",
+      "container": "farmersdelight:milk_bottle",
       "display_name": "Spiced Spider Bubble Tea",
       "hydration": 10,
       "id": "kubejs:thirst_nourished_dungeonsdelight_spider_bubble_tea",
@@ -807,6 +816,7 @@
     },
     {
       "base_item": "dungeonsdelight:taro_milk_tea",
+      "container": "minecraft:glass_bottle",
       "display_name": "Spiced Taro Milk Tea",
       "hydration": 10,
       "id": "kubejs:thirst_nourished_dungeonsdelight_taro_milk_tea",
@@ -821,6 +831,7 @@
     },
     {
       "base_item": "endersdelight:chorus_juice",
+      "container": "minecraft:glass_bottle",
       "display_name": "Sweetened Chorus Juice",
       "hydration": 8,
       "id": "kubejs:thirst_nourished_endersdelight_chorus_juice",
@@ -835,6 +846,7 @@
     },
     {
       "base_item": "farmersdelight:melon_juice",
+      "container": "minecraft:glass_bottle",
       "display_name": "Sweetened Melon Juice",
       "hydration": 8,
       "id": "kubejs:thirst_nourished_farmersdelight_melon_juice",
@@ -851,6 +863,7 @@
     },
     {
       "base_item": "farmersrespite:black_tea",
+      "container": "minecraft:glass_bottle",
       "display_name": "Spiced Black Tea",
       "hydration": 10,
       "id": "kubejs:thirst_nourished_farmersrespite_black_tea",
@@ -865,6 +878,7 @@
     },
     {
       "base_item": "farmersrespite:dandelion_tea",
+      "container": "minecraft:glass_bottle",
       "display_name": "Spiced Dandelion Tea",
       "hydration": 12,
       "id": "kubejs:thirst_nourished_farmersrespite_dandelion_tea",
@@ -879,6 +893,7 @@
     },
     {
       "base_item": "farmersrespite:gamblers_tea",
+      "container": "minecraft:glass_bottle",
       "display_name": "Spiced Gamblers Tea",
       "hydration": 6,
       "id": "kubejs:thirst_nourished_farmersrespite_gamblers_tea",
@@ -893,6 +908,7 @@
     },
     {
       "base_item": "farmersrespite:green_tea",
+      "container": "minecraft:glass_bottle",
       "display_name": "Spiced Green Tea",
       "hydration": 10,
       "id": "kubejs:thirst_nourished_farmersrespite_green_tea",
@@ -907,6 +923,7 @@
     },
     {
       "base_item": "farmersrespite:long_black_tea",
+      "container": "minecraft:glass_bottle",
       "display_name": "Spiced Long Black Tea",
       "hydration": 10,
       "id": "kubejs:thirst_nourished_farmersrespite_long_black_tea",
@@ -921,6 +938,7 @@
     },
     {
       "base_item": "farmersrespite:long_dandelion_tea",
+      "container": "minecraft:glass_bottle",
       "display_name": "Spiced Long Dandelion Tea",
       "hydration": 12,
       "id": "kubejs:thirst_nourished_farmersrespite_long_dandelion_tea",
@@ -935,6 +953,7 @@
     },
     {
       "base_item": "farmersrespite:long_gamblers_tea",
+      "container": "minecraft:glass_bottle",
       "display_name": "Spiced Long Gamblers Tea",
       "hydration": 6,
       "id": "kubejs:thirst_nourished_farmersrespite_long_gamblers_tea",
@@ -949,6 +968,7 @@
     },
     {
       "base_item": "farmersrespite:long_green_tea",
+      "container": "minecraft:glass_bottle",
       "display_name": "Spiced Long Green Tea",
       "hydration": 10,
       "id": "kubejs:thirst_nourished_farmersrespite_long_green_tea",
@@ -963,6 +983,7 @@
     },
     {
       "base_item": "farmersrespite:long_purulent_tea",
+      "container": "minecraft:glass_bottle",
       "display_name": "Spiced Long Purulent Tea",
       "hydration": 10,
       "id": "kubejs:thirst_nourished_farmersrespite_long_purulent_tea",
@@ -977,6 +998,7 @@
     },
     {
       "base_item": "farmersrespite:long_rose_hip_tea",
+      "container": "minecraft:glass_bottle",
       "display_name": "Spiced Long Rose Hip Tea",
       "hydration": 12,
       "id": "kubejs:thirst_nourished_farmersrespite_long_rose_hip_tea",
@@ -991,6 +1013,7 @@
     },
     {
       "base_item": "farmersrespite:long_yellow_tea",
+      "container": "minecraft:glass_bottle",
       "display_name": "Spiced Long Yellow Tea",
       "hydration": 10,
       "id": "kubejs:thirst_nourished_farmersrespite_long_yellow_tea",
@@ -1005,6 +1028,7 @@
     },
     {
       "base_item": "farmersrespite:purulent_tea",
+      "container": "minecraft:glass_bottle",
       "display_name": "Spiced Purulent Tea",
       "hydration": 10,
       "id": "kubejs:thirst_nourished_farmersrespite_purulent_tea",
@@ -1019,6 +1043,7 @@
     },
     {
       "base_item": "farmersrespite:rose_hip_tea",
+      "container": "minecraft:glass_bottle",
       "display_name": "Spiced Rose Hip Tea",
       "hydration": 12,
       "id": "kubejs:thirst_nourished_farmersrespite_rose_hip_tea",
@@ -1033,6 +1058,7 @@
     },
     {
       "base_item": "farmersrespite:strong_black_tea",
+      "container": "minecraft:glass_bottle",
       "display_name": "Strong Spiced Black Tea",
       "hydration": 10,
       "id": "kubejs:thirst_nourished_farmersrespite_strong_black_tea",
@@ -1050,6 +1076,7 @@
     },
     {
       "base_item": "farmersrespite:strong_gamblers_tea",
+      "container": "minecraft:glass_bottle",
       "display_name": "Strong Spiced Gamblers Tea",
       "hydration": 6,
       "id": "kubejs:thirst_nourished_farmersrespite_strong_gamblers_tea",
@@ -1067,6 +1094,7 @@
     },
     {
       "base_item": "farmersrespite:strong_green_tea",
+      "container": "minecraft:glass_bottle",
       "display_name": "Strong Spiced Green Tea",
       "hydration": 10,
       "id": "kubejs:thirst_nourished_farmersrespite_strong_green_tea",
@@ -1084,6 +1112,7 @@
     },
     {
       "base_item": "farmersrespite:strong_melon_juice",
+      "container": "minecraft:glass_bottle",
       "display_name": "Strong Sweetened Melon Juice",
       "hydration": 8,
       "id": "kubejs:thirst_nourished_farmersrespite_strong_melon_juice",
@@ -1103,6 +1132,7 @@
     },
     {
       "base_item": "farmersrespite:strong_purulent_tea",
+      "container": "minecraft:glass_bottle",
       "display_name": "Strong Spiced Purulent Tea",
       "hydration": 10,
       "id": "kubejs:thirst_nourished_farmersrespite_strong_purulent_tea",
@@ -1120,6 +1150,7 @@
     },
     {
       "base_item": "farmersrespite:strong_rose_hip_tea",
+      "container": "minecraft:glass_bottle",
       "display_name": "Strong Spiced Rose Hip Tea",
       "hydration": 12,
       "id": "kubejs:thirst_nourished_farmersrespite_strong_rose_hip_tea",
@@ -1137,6 +1168,7 @@
     },
     {
       "base_item": "farmersrespite:strong_yellow_tea",
+      "container": "minecraft:glass_bottle",
       "display_name": "Strong Spiced Yellow Tea",
       "hydration": 10,
       "id": "kubejs:thirst_nourished_farmersrespite_strong_yellow_tea",
@@ -1154,6 +1186,7 @@
     },
     {
       "base_item": "farmersrespite:yellow_tea",
+      "container": "minecraft:glass_bottle",
       "display_name": "Spiced Yellow Tea",
       "hydration": 10,
       "id": "kubejs:thirst_nourished_farmersrespite_yellow_tea",
@@ -1168,6 +1201,7 @@
     },
     {
       "base_item": "festive_delight:christmas_tea",
+      "container": "minecraft:glass_bottle",
       "display_name": "Spiced Christmas Tea",
       "hydration": 10,
       "id": "kubejs:thirst_nourished_festive_delight_christmas_tea",
@@ -1182,6 +1216,7 @@
     },
     {
       "base_item": "oceanic_delight:nautilus_juice",
+      "container": "minecraft:nautilus_shell",
       "display_name": "Sweetened Nautilus Juice",
       "hydration": 8,
       "id": "kubejs:thirst_nourished_oceanic_delight_nautilus_juice",
@@ -1196,6 +1231,7 @@
     },
     {
       "base_item": "oceanic_delight:sea_grape_juice",
+      "container": "minecraft:glass_bottle",
       "display_name": "Sweetened Sea Grape Juice",
       "hydration": 8,
       "id": "kubejs:thirst_nourished_oceanic_delight_sea_grape_juice",
@@ -1210,6 +1246,7 @@
     },
     {
       "base_item": "unusualend:chorus_juice",
+      "container": "minecraft:glass_bottle",
       "display_name": "Sweetened Chorus Juice",
       "hydration": 8,
       "id": "kubejs:thirst_nourished_unusualend_chorus_juice",
@@ -1225,6 +1262,7 @@
     },
     {
       "base_item": "unusualend:chorus_tea",
+      "container": "minecraft:glass_bottle",
       "display_name": "Spiced Chorus Tea",
       "hydration": 10,
       "id": "kubejs:thirst_nourished_unusualend_chorus_tea",
@@ -1240,6 +1278,7 @@
     },
     {
       "base_item": "abnormals_delight:pickerelweed_juice",
+      "container": "minecraft:glass_bottle",
       "display_name": "Strong Sweetened Pickerelweed Juice",
       "hydration": 8,
       "id": "kubejs:thirst_nourished_strong_abnormals_delight_pickerelweed_juice",
@@ -1257,6 +1296,7 @@
     },
     {
       "base_item": "biomeswevegone:aloe_vera_juice",
+      "container": "minecraft:glass_bottle",
       "display_name": "Strong Sweetened Aloe Vera Juice",
       "hydration": 8,
       "id": "kubejs:thirst_nourished_strong_biomeswevegone_aloe_vera_juice",
@@ -1274,6 +1314,7 @@
     },
     {
       "base_item": "create:builders_tea",
+      "container": "minecraft:glass_bottle",
       "display_name": "Strong Spiced Builders Tea",
       "hydration": 12,
       "id": "kubejs:thirst_nourished_strong_create_builders_tea",
@@ -1291,6 +1332,7 @@
     },
     {
       "base_item": "delightful:azalea_tea",
+      "container": "minecraft:glass_bottle",
       "display_name": "Strong Spiced Azalea Tea",
       "hydration": 10,
       "id": "kubejs:thirst_nourished_strong_delightful_azalea_tea",
@@ -1308,6 +1350,7 @@
     },
     {
       "base_item": "delightful:berry_matcha_latte",
+      "container": "minecraft:glass_bottle",
       "display_name": "Strong Spiced Berry Matcha Latte",
       "hydration": 8,
       "id": "kubejs:thirst_nourished_strong_delightful_berry_matcha_latte",
@@ -1326,6 +1369,7 @@
     },
     {
       "base_item": "delightful:long_prickly_pear_juice",
+      "container": "minecraft:glass_bottle",
       "display_name": "Strong Sweetened Long Prickly Pear Juice",
       "hydration": 8,
       "id": "kubejs:thirst_nourished_strong_delightful_long_prickly_pear_juice",
@@ -1343,6 +1387,7 @@
     },
     {
       "base_item": "delightful:matcha_latte",
+      "container": "minecraft:glass_bottle",
       "display_name": "Strong Spiced Matcha Latte",
       "hydration": 8,
       "id": "kubejs:thirst_nourished_strong_delightful_matcha_latte",
@@ -1361,6 +1406,7 @@
     },
     {
       "base_item": "delightful:prickly_pear_juice",
+      "container": "minecraft:glass_bottle",
       "display_name": "Strong Sweetened Prickly Pear Juice",
       "hydration": 8,
       "id": "kubejs:thirst_nourished_strong_delightful_prickly_pear_juice",
@@ -1380,6 +1426,7 @@
     },
     {
       "base_item": "dungeonsdelight:spider_bubble_tea",
+      "container": "farmersdelight:milk_bottle",
       "display_name": "Strong Spiced Spider Bubble Tea",
       "hydration": 10,
       "id": "kubejs:thirst_nourished_strong_dungeonsdelight_spider_bubble_tea",
@@ -1397,6 +1444,7 @@
     },
     {
       "base_item": "dungeonsdelight:taro_milk_tea",
+      "container": "minecraft:glass_bottle",
       "display_name": "Strong Spiced Taro Milk Tea",
       "hydration": 10,
       "id": "kubejs:thirst_nourished_strong_dungeonsdelight_taro_milk_tea",
@@ -1414,6 +1462,7 @@
     },
     {
       "base_item": "endersdelight:chorus_juice",
+      "container": "minecraft:glass_bottle",
       "display_name": "Strong Sweetened Chorus Juice",
       "hydration": 8,
       "id": "kubejs:thirst_nourished_strong_endersdelight_chorus_juice",
@@ -1431,6 +1480,7 @@
     },
     {
       "base_item": "farmersrespite:dandelion_tea",
+      "container": "minecraft:glass_bottle",
       "display_name": "Strong Spiced Dandelion Tea",
       "hydration": 12,
       "id": "kubejs:thirst_nourished_strong_farmersrespite_dandelion_tea",
@@ -1448,6 +1498,7 @@
     },
     {
       "base_item": "farmersrespite:long_black_tea",
+      "container": "minecraft:glass_bottle",
       "display_name": "Strong Spiced Long Black Tea",
       "hydration": 10,
       "id": "kubejs:thirst_nourished_strong_farmersrespite_long_black_tea",
@@ -1465,6 +1516,7 @@
     },
     {
       "base_item": "farmersrespite:long_dandelion_tea",
+      "container": "minecraft:glass_bottle",
       "display_name": "Strong Spiced Long Dandelion Tea",
       "hydration": 12,
       "id": "kubejs:thirst_nourished_strong_farmersrespite_long_dandelion_tea",
@@ -1482,6 +1534,7 @@
     },
     {
       "base_item": "farmersrespite:long_gamblers_tea",
+      "container": "minecraft:glass_bottle",
       "display_name": "Strong Spiced Long Gamblers Tea",
       "hydration": 6,
       "id": "kubejs:thirst_nourished_strong_farmersrespite_long_gamblers_tea",
@@ -1499,6 +1552,7 @@
     },
     {
       "base_item": "farmersrespite:long_green_tea",
+      "container": "minecraft:glass_bottle",
       "display_name": "Strong Spiced Long Green Tea",
       "hydration": 10,
       "id": "kubejs:thirst_nourished_strong_farmersrespite_long_green_tea",
@@ -1516,6 +1570,7 @@
     },
     {
       "base_item": "farmersrespite:long_purulent_tea",
+      "container": "minecraft:glass_bottle",
       "display_name": "Strong Spiced Long Purulent Tea",
       "hydration": 10,
       "id": "kubejs:thirst_nourished_strong_farmersrespite_long_purulent_tea",
@@ -1533,6 +1588,7 @@
     },
     {
       "base_item": "farmersrespite:long_rose_hip_tea",
+      "container": "minecraft:glass_bottle",
       "display_name": "Strong Spiced Long Rose Hip Tea",
       "hydration": 12,
       "id": "kubejs:thirst_nourished_strong_farmersrespite_long_rose_hip_tea",
@@ -1550,6 +1606,7 @@
     },
     {
       "base_item": "farmersrespite:long_yellow_tea",
+      "container": "minecraft:glass_bottle",
       "display_name": "Strong Spiced Long Yellow Tea",
       "hydration": 10,
       "id": "kubejs:thirst_nourished_strong_farmersrespite_long_yellow_tea",
@@ -1567,6 +1624,7 @@
     },
     {
       "base_item": "festive_delight:christmas_tea",
+      "container": "minecraft:glass_bottle",
       "display_name": "Strong Spiced Christmas Tea",
       "hydration": 10,
       "id": "kubejs:thirst_nourished_strong_festive_delight_christmas_tea",
@@ -1584,6 +1642,7 @@
     },
     {
       "base_item": "oceanic_delight:nautilus_juice",
+      "container": "minecraft:nautilus_shell",
       "display_name": "Strong Sweetened Nautilus Juice",
       "hydration": 8,
       "id": "kubejs:thirst_nourished_strong_oceanic_delight_nautilus_juice",
@@ -1601,6 +1660,7 @@
     },
     {
       "base_item": "oceanic_delight:sea_grape_juice",
+      "container": "minecraft:glass_bottle",
       "display_name": "Strong Sweetened Sea Grape Juice",
       "hydration": 8,
       "id": "kubejs:thirst_nourished_strong_oceanic_delight_sea_grape_juice",
@@ -1618,6 +1678,7 @@
     },
     {
       "base_item": "unusualend:chorus_juice",
+      "container": "minecraft:glass_bottle",
       "display_name": "Strong Sweetened Chorus Juice",
       "hydration": 8,
       "id": "kubejs:thirst_nourished_strong_unusualend_chorus_juice",
@@ -1636,6 +1697,7 @@
     },
     {
       "base_item": "unusualend:chorus_tea",
+      "container": "minecraft:glass_bottle",
       "display_name": "Strong Spiced Chorus Tea",
       "hydration": 10,
       "id": "kubejs:thirst_nourished_strong_unusualend_chorus_tea",

@@ -18,6 +18,13 @@ public final class SkilletScreen extends AbstractContainerScreen<SkilletMenu> {
         f_97727_ = 166;
     }
 
+    // AbstractContainerScreen draws neither the dimmed backdrop nor slot tooltips on its own.
+    @Override public void m_88315_(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
+        m_280273_(graphics);
+        super.m_88315_(graphics, mouseX, mouseY, partialTick);
+        m_280072_(graphics, mouseX, mouseY);
+    }
+
     @Override protected void m_280003_(GuiGraphics graphics, int mouseX, int mouseY) {
         // The skillet panel intentionally draws neither container label.
     }
