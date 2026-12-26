@@ -18,5 +18,6 @@
   "emi_jei_compat.cookbook.dog.header": "Feeding a dog:",
   "emi_jei_compat.cookbook.dog.hunger": " +%s dog hunger",
   "emi_jei_compat.cookbook.dog.effect": " Can give: %s",
-  "emi_jei_compat.cookbook.tab.search": "Search Results"
+  "emi_jei_compat.cookbook.tab.search": "Search Results",
+  "emi_jei_compat.category.kettle": "Kettle"
 }

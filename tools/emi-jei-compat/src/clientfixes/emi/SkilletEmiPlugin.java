@@ -74,6 +74,13 @@ public final class SkilletEmiPlugin implements EmiPlugin {
             registry.addRecipe(new SkilletEmiRecipe(recipe));
         }
 
+        KettleEmi.register(registry);
+        // Every KubeJS food, drink and ingredient must be listed so its recipe can be looked up.
+        for (var item : ForgeRegistries.ITEMS.getValues()) {
+            ResourceLocation itemId = ForgeRegistries.ITEMS.getKey(item);
+            if (itemId != null && itemId.m_135827_().equals("kubejs")) addMissingStack(registry, EmiStack.of(item));
+        }
+
         boolean foundUpgradedDrink = false;
         for (var item : ForgeRegistries.ITEMS.getValues()) {
             ResourceLocation itemId = ForgeRegistries.ITEMS.getKey(item);

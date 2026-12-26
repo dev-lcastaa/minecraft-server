@@ -13,6 +13,7 @@ JAR_NAME = "emi-jei-compat-1.20.1-1.0.0.jar"
 MOD_JARS = (
     "emi-1.1.24+1.20.1+forge.jar",
     "FarmersDelight-1.20.1-1.3.4.jar",
+    "farmersrespite-1.20.1-2.1.2.jar",
     "skillet-compat-1.20.1-1.0.0.jar",
 )
 
@@ -69,6 +70,7 @@ def build():
                 "assets/emi_jei_compat/lang/en_us.json",
                 "assets/emi_jei_compat/textures/gui/cookbook.png",
                 "clientfixes/emi/CookbookScreen.class",
+                "clientfixes/emi/KettleEmi.class",
                 "clientfixes/emi/EffectInfoScrollPlugin.class",
                 "clientfixes/emi/ScrollingEffectInfo.class",
                 "clientfixes/emi/ItemInfoPlugin.class",
