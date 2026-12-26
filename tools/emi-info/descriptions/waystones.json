@@ -1,0 +1,85 @@
+[
+ {
+  "items": [
+   "waystone",
+   "mossy_waystone",
+   "sandy_waystone",
+   "deepslate_waystone",
+   "blackstone_waystone",
+   "end_stone_waystone"
+  ],
+  "text": "Waystone. Right-click it to activate and name it; you can then teleport between activated waystones. Craft with stone bricks, a Warp Stone and obsidian (variants use their own stone). Some generate in the world."
+ },
+ {
+  "items": [
+   "sharestone",
+   "scoped_sharestone",
+   "white_sharestone",
+   "orange_sharestone",
+   "magenta_sharestone",
+   "light_blue_sharestone",
+   "yellow_sharestone",
+   "lime_sharestone",
+   "pink_sharestone",
+   "gray_sharestone",
+   "light_gray_sharestone",
+   "cyan_sharestone",
+   "purple_sharestone",
+   "blue_sharestone",
+   "brown_sharestone",
+   "green_sharestone",
+   "red_sharestone",
+   "black_sharestone"
+  ],
+  "text": "Sharestone. Teleports between all sharestones of the same color, shared by every player without activating them."
+ },
+ {
+  "items": [
+   "portstone"
+  ],
+  "text": "Portstone. Lets you teleport to your activated waystones, but cannot itself be a destination."
+ },
+ {
+  "items": [
+   "warp_plate"
+  ],
+  "text": "Warp Plate. Teleports whatever stands on it to the plate its Attuned Shard is bound to."
+ },
+ {
+  "items": [
+   "attuned_shard",
+   "crumbling_attuned_shard"
+  ],
+  "text": "Attuned Shard. Attune it at one Warp Plate, then insert it into another to link them. A crumbling shard is consumed on its next teleport."
+ },
+ {
+  "items": [
+   "warp_dust"
+  ],
+  "text": "Warp Dust: 4 from an ender pearl and an amethyst shard. Used to make Warp Plates."
+ },
+ {
+  "items": [
+   "warp_stone"
+  ],
+  "text": "Warp Stone. A reusable teleporter to your activated waystones, with a cooldown. Also the core of waystone recipes: amethyst shards, ender pearls and an emerald."
+ },
+ {
+  "items": [
+   "warp_scroll"
+  ],
+  "text": "Warp Scroll. A single-use teleport to one of your activated waystones."
+ },
+ {
+  "items": [
+   "return_scroll"
+  ],
+  "text": "Return Scroll. A single-use teleport back to your nearest waystone."
+ },
+ {
+  "items": [
+   "bound_scroll"
+  ],
+  "text": "Bound Scroll. Bind it to a waystone, then use it once to teleport there."
+ }
+]

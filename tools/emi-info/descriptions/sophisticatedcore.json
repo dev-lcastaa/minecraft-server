@@ -1,0 +1,15 @@
+[
+ {
+  "items": [
+   "ender_linker",
+   "ender_linker_bound"
+  ],
+  "text": "Ender Linker. Right-click a compatible storage, or craft it with one, to link it. Craft a bound linker with another unlinked storage to join the same group so they share contents."
+ },
+ {
+  "items": [
+   "xp_bucket"
+  ],
+  "text": "A bucket of liquid experience, the fluid form of XP used by Sophisticated tanks and the Experience Pump Upgrade."
+ }
+]

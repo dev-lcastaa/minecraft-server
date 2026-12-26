@@ -736,6 +736,18 @@
       "type": "item",
       "unitWorth": 120,
       "weightMult": 0.1
+    },
+    "bounty_backport_compat_compat_cleric_rews_waystones_warp_dust": {
+      "amount": {
+        "max": 4,
+        "min": 2
+      },
+      "content": "waystones:warp_dust",
+      "rarity": "COMMON",
+      "timeMult": 3.0,
+      "type": "item",
+      "unitWorth": 287.5,
+      "weightMult": 0.1
     }
   },
   "replace": false,

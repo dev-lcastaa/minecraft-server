@@ -27,6 +27,10 @@ base image. The server is configured to admit up to two simultaneous players.
 `mods/` contains the server's mod JARs. Add only **server-compatible Forge 1.20.1**
 mods and their dependencies. Do not include client-only mods.
 
+Sophisticated Storage (with Sophisticated Core) and Waystones (with the already
+installed Balm) were added on December 26, 2026. The server and every player
+instance need all three new JARs from `mods/`.
+
 When reviewing additions, keep mods that support both client and dedicated
 server, including optional server features and shared libraries. A dependency's
 `side="BOTH"` in `mods.toml` describes when that dependency is required; it does

@@ -1,0 +1,292 @@
+[
+ {
+  "items": [
+   "oak_storage_connector",
+   "spruce_storage_connector",
+   "birch_storage_connector",
+   "jungle_storage_connector",
+   "acacia_storage_connector",
+   "dark_oak_storage_connector",
+   "mangrove_storage_connector",
+   "cherry_storage_connector",
+   "bamboo_storage_connector",
+   "crimson_storage_connector",
+   "warped_storage_connector"
+  ],
+  "text": "Storage Connector. Extends a Storage Controller's network across a gap, so storages that are not touching still join it."
+ },
+ {
+  "items": [
+   "barrel",
+   "copper_barrel",
+   "iron_barrel",
+   "gold_barrel",
+   "diamond_barrel",
+   "netherite_barrel"
+  ],
+  "text": "Sophisticated barrel. Keeps items, takes upgrades in its side slots, and holds more at each tier: wood, copper, iron, gold, diamond, netherite. Raise it with a tier upgrade without emptying it."
+ },
+ {
+  "items": [
+   "limited_barrel_1",
+   "limited_barrel_2",
+   "limited_barrel_3",
+   "limited_barrel_4",
+   "limited_copper_barrel_1",
+   "limited_copper_barrel_2",
+   "limited_copper_barrel_3",
+   "limited_copper_barrel_4",
+   "limited_iron_barrel_1",
+   "limited_iron_barrel_2",
+   "limited_iron_barrel_3",
+   "limited_iron_barrel_4",
+   "limited_gold_barrel_1",
+   "limited_gold_barrel_2",
+   "limited_gold_barrel_3",
+   "limited_gold_barrel_4",
+   "limited_diamond_barrel_1",
+   "limited_diamond_barrel_2",
+   "limited_diamond_barrel_3",
+   "limited_diamond_barrel_4",
+   "limited_netherite_barrel_1",
+   "limited_netherite_barrel_2",
+   "limited_netherite_barrel_3",
+   "limited_netherite_barrel_4"
+  ],
+  "text": "Limited barrel. Has 1 to 4 large compartments shown on its front, each holding one kind of item in bulk. Higher tiers hold more."
+ },
+ {
+  "items": [
+   "chest",
+   "copper_chest",
+   "iron_chest",
+   "gold_chest",
+   "diamond_chest",
+   "netherite_chest"
+  ],
+  "text": "Sophisticated chest. A larger, upgradeable chest; each tier adds slots and upgrade slots. Raise it with a tier upgrade without emptying it."
+ },
+ {
+  "items": [
+   "shulker_box",
+   "copper_shulker_box",
+   "iron_shulker_box",
+   "gold_shulker_box",
+   "diamond_shulker_box",
+   "netherite_shulker_box"
+  ],
+  "text": "Sophisticated shulker box. Keeps its contents and upgrades when broken and carried. Higher tiers have more slots."
+ },
+ {
+  "items": [
+   "tank",
+   "copper_tank",
+   "iron_tank",
+   "gold_tank",
+   "diamond_tank",
+   "netherite_tank"
+  ],
+  "text": "Fluid tank for liquids, including experience. Higher tiers hold more."
+ },
+ {
+  "items": [
+   "controller"
+  ],
+  "text": "Storage Controller. Place it against your storages to treat them as one inventory: it sorts deposits into matching storages and lets pipes reach them all."
+ },
+ {
+  "items": [
+   "storage_link"
+  ],
+  "text": "Storage Link. Connects a distant storage to a Storage Controller without blocks in between."
+ },
+ {
+  "items": [
+   "storage_io",
+   "storage_input",
+   "storage_output"
+  ],
+  "text": "Attach to a controller's network so hoppers and pipes can move items. The I/O block does both directions; Input only inserts, Output only extracts."
+ },
+ {
+  "items": [
+   "decoration_table"
+  ],
+  "text": "Decoration Table. Choose materials and colors for storage blocks, or load a paintbrush with them."
+ },
+ {
+  "items": [
+   "paintbrush"
+  ],
+  "text": "Paintbrush. Applies the decoration set in a Decoration Table to storage blocks in the world."
+ },
+ {
+  "items": [
+   "storage_tool"
+  ],
+  "text": "Storage Tool. Links, locks and hides counts, tiers and overlays on storages. Sneak and scroll to change mode."
+ },
+ {
+  "items": [
+   "packing_tape",
+   "super_packing_tape"
+  ],
+  "text": "Tape a storage shut so it can be picked up and moved with its contents. It has limited uses."
+ },
+ {
+  "items": [
+   "debug_tool",
+   "inaccessible_slot"
+  ],
+  "text": "Internal or testing item. It is not obtained in normal play."
+ },
+ {
+  "items": [
+   "upgrade_base"
+  ],
+  "text": "Upgrade Base. The crafting ingredient for storage upgrades."
+ },
+ {
+  "items": [
+   "basic_tier_upgrade",
+   "basic_to_copper_tier_upgrade",
+   "basic_to_iron_tier_upgrade",
+   "basic_to_gold_tier_upgrade",
+   "basic_to_diamond_tier_upgrade",
+   "basic_to_netherite_tier_upgrade"
+  ],
+  "text": "Use on a vanilla chest or barrel to turn it into a Sophisticated one of the named tier, keeping its contents."
+ },
+ {
+  "items": [
+   "copper_to_iron_tier_upgrade",
+   "copper_to_gold_tier_upgrade",
+   "copper_to_diamond_tier_upgrade",
+   "copper_to_netherite_tier_upgrade",
+   "iron_to_gold_tier_upgrade",
+   "iron_to_diamond_tier_upgrade",
+   "iron_to_netherite_tier_upgrade",
+   "gold_to_diamond_tier_upgrade",
+   "gold_to_netherite_tier_upgrade",
+   "diamond_to_netherite_tier_upgrade"
+  ],
+  "text": "Tier upgrade. Use on a storage of the first tier to raise it to the second while keeping its contents and upgrades."
+ },
+ {
+  "items": [
+   "pickup_upgrade",
+   "advanced_pickup_upgrade",
+   "magnet_upgrade",
+   "advanced_magnet_upgrade"
+  ],
+  "text": "Pickup upgrades make the storage collect items; magnet upgrades pull nearby items into it. Advanced versions have more filter options and the magnet reaches farther."
+ },
+ {
+  "items": [
+   "filter_upgrade",
+   "advanced_filter_upgrade",
+   "void_upgrade",
+   "advanced_void_upgrade"
+  ],
+  "text": "Filter upgrades control what can be piped in or out. Void upgrades destroy the items chosen in their filter. Advanced versions filter more precisely."
+ },
+ {
+  "items": [
+   "feeding_upgrade",
+   "advanced_feeding_upgrade",
+   "alchemy_upgrade",
+   "advanced_alchemy_upgrade"
+  ],
+  "text": "Feeding upgrades feed you from the storage. Alchemy upgrades automatically use potions, effect foods or milk. Advanced versions have more options."
+ },
+ {
+  "items": [
+   "compacting_upgrade",
+   "advanced_compacting_upgrade",
+   "compression_upgrade"
+  ],
+  "text": "Compacting upgrades craft items into compressed forms (2x2; the advanced one also 3x3). The compression upgrade compresses and decompresses automatically."
+ },
+ {
+  "items": [
+   "smelting_upgrade",
+   "auto_smelting_upgrade",
+   "smoking_upgrade",
+   "auto_smoking_upgrade",
+   "blasting_upgrade",
+   "auto_blasting_upgrade"
+  ],
+  "text": "Adds a furnace, smoker or blast furnace tab to the storage. Auto versions also pull inputs and push out results."
+ },
+ {
+  "items": [
+   "crafting_upgrade",
+   "stonecutter_upgrade",
+   "jukebox_upgrade",
+   "advanced_jukebox_upgrade"
+  ],
+  "text": "Adds a crafting table, stonecutter or jukebox tab to the storage. The advanced jukebox holds more discs and has more playback options."
+ },
+ {
+  "items": [
+   "hopper_upgrade",
+   "advanced_hopper_upgrade"
+  ],
+  "text": "Moves items between the storage and neighbouring blocks. The basic one pulls from above and pushes below; the advanced one is faster and works from any side."
+ },
+ {
+  "items": [
+   "pump_upgrade",
+   "advanced_pump_upgrade",
+   "xp_pump_upgrade"
+  ],
+  "text": "Pump upgrades move fluid between a tank upgrade and nearby blocks; the advanced one also handles held containers and world fluids. The XP pump moves experience to and from you."
+ },
+ {
+  "items": [
+   "stack_upgrade_tier_1",
+   "stack_upgrade_tier_1_plus",
+   "stack_upgrade_tier_2",
+   "stack_upgrade_tier_3",
+   "stack_upgrade_tier_4",
+   "stack_upgrade_tier_5",
+   "stack_upgrade_omega_tier"
+  ],
+  "text": "Raises how many stacks fit in one slot: tier 1 x2, 1 Plus x3, 2 x4, 3 x8, 4 x16, 5 x32. The Omega tier is effectively unlimited."
+ },
+ {
+  "items": [
+   "stack_upgrade_tier_1_to_tier_1_plus_conversion",
+   "stack_upgrade_tier_1_to_tier_2_conversion",
+   "stack_upgrade_tier_1_to_tier_3_conversion",
+   "stack_upgrade_tier_1_to_tier_4_conversion",
+   "stack_upgrade_tier_1_to_tier_5_conversion",
+   "stack_upgrade_tier_1_plus_to_tier_2_conversion",
+   "stack_upgrade_tier_1_plus_to_tier_3_conversion",
+   "stack_upgrade_tier_1_plus_to_tier_4_conversion",
+   "stack_upgrade_tier_1_plus_to_tier_5_conversion",
+   "stack_upgrade_tier_2_to_tier_3_conversion",
+   "stack_upgrade_tier_2_to_tier_4_conversion",
+   "stack_upgrade_tier_2_to_tier_5_conversion",
+   "stack_upgrade_tier_3_to_tier_4_conversion",
+   "stack_upgrade_tier_3_to_tier_5_conversion",
+   "stack_upgrade_tier_4_to_tier_5_conversion"
+  ],
+  "text": "Stack Upgrade Conversion. Right-click an installed Stack Upgrade to convert it to the higher tier named."
+ },
+ {
+  "items": [
+   "stack_downgrade_tier_1",
+   "stack_downgrade_tier_2",
+   "stack_downgrade_tier_3"
+  ],
+  "text": "Lowers how many stacks fit in a slot: tier 1 divides by 8, tier 2 by 16, tier 3 by 32."
+ },
+ {
+  "items": [
+   "infinity_upgrade",
+   "survival_infinity_upgrade"
+  ],
+  "text": "Makes every item in the storage infinite. The Infinity Upgrade is for admins only; the Survival version can be used by anyone."
+ }
+]
