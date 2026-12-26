@@ -292,7 +292,9 @@ public final class Cooking {
 
     private static boolean isTea(String id) {
         String path = id.substring(id.indexOf(':') + 1);
-        return path.contains("tea") || path.contains("matcha_latte");
+        // Every hot tea, coffee, cocoa and cider warms and comforts.
+        return path.contains("tea") || path.contains("latte") || path.contains("mocha")
+            || path.contains("coffee") || path.contains("hot_cocoa") || path.contains("cider");
     }
 
     private static MobEffect requiredEffect(String id) {

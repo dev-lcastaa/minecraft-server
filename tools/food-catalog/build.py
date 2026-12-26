@@ -434,6 +434,10 @@ def build():
     generated_drinks = {
         item["id"] for item in compat_manifest.get("thirst_nourished_variants", [])
     }
+    # Chef specials are registered by KubeJS and are newer than the live registry snapshot.
+    chef_script = (ROOT / "server-config/kubejs/startup_scripts/chef_specials.js").read_text()
+    generated_drinks.update(item_id for item_id in drink_settings
+                            if item_id.startswith("kubejs:") and f"['{item_id[7:]}'," in chef_script)
     missing_drinks = set(drink_settings) - set(registry_items) - generated_drinks
     if missing_drinks:
         raise ValueError("Thirst drinks missing from live registry: " + ", ".join(sorted(missing_drinks)))

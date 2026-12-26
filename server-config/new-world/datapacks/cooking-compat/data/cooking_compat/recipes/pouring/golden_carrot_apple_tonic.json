@@ -1,0 +1,12 @@
+{
+  "amount": 1000,
+  "container": {
+    "item": "minecraft:glass_bottle"
+  },
+  "fluid": "kubejs:juice_golden_carrot_apple_tonic_ready",
+  "output": {
+    "count": 1,
+    "item": "kubejs:golden_carrot_apple_tonic"
+  },
+  "type": "farmersrespite:kettle_pouring"
+}

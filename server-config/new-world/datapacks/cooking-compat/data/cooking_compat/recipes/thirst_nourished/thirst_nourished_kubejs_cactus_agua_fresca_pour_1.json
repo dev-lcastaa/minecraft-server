@@ -1,0 +1,12 @@
+{
+  "amount": 250,
+  "container": {
+    "item": "minecraft:glass_bottle"
+  },
+  "fluid": "kubejs:thirst_nourished_kubejs_cactus_agua_fresca_ready_1",
+  "output": {
+    "count": 1,
+    "item": "kubejs:thirst_nourished_kubejs_cactus_agua_fresca"
+  },
+  "type": "farmersrespite:kettle_pouring"
+}

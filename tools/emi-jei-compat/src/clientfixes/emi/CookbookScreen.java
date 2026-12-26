@@ -39,9 +39,9 @@ import java.util.List;
 import java.util.Locale;
 
 /**
- * The Ultimate Cookbook: every Delight-family food and drink with a recipe, browsable by tier.
+ * The Ultimate Cookbook: every food and drink with a recipe, from any mod, browsable by tier.
  * Entries are discovered from the registries and EMI each time the book opens, so newly added
- * delight mods appear automatically. It is a container screen so EMI's Back button returns here.
+ * food mods appear automatically. It is a container screen so EMI's Back button returns here.
  * The Dog Food tab lists the dog-safe foods (serverfixes:dog_food) and what each gives a dog.
  */
 public final class CookbookScreen extends AbstractContainerScreen<AbstractContainerMenu> {
@@ -88,10 +88,6 @@ public final class CookbookScreen extends AbstractContainerScreen<AbstractContai
         return TagKey.m_203882_(Registries.f_256913_, new ResourceLocation(namespace, path));
     }
 
-    static boolean delightNamespace(String namespace) {
-        return namespace.contains("delight") || namespace.contains("respite") || namespace.equals("kubejs");
-    }
-
     private static boolean isDish(ItemStack stack) {
         if (stack.m_41614_() || stack.m_41780_() == UseAnim.DRINK || stack.m_204117_(FD_DRINKS)) return true;
         for (int i = 0; i < 6; i++) if (stack.m_204117_(tabTag(i))) return true;
@@ -128,7 +124,7 @@ public final class CookbookScreen extends AbstractContainerScreen<AbstractContai
             ItemStack stack = new ItemStack(item);
             boolean dogFood = stack.m_204117_(DOG_FOOD) && item.m_41473_() != null;
             if (dogFood) tabs.get(DOG_TAB).add(stack);
-            if (delightNamespace(id.m_135827_()) && !stack.m_204117_(EXCLUDED) && isDish(stack) && hasRecipe(stack)) {
+            if (!stack.m_204117_(EXCLUDED) && isDish(stack) && hasRecipe(stack)) {
                 tabs.get(tabOf(stack)).add(stack);
                 all.add(stack);
             } else if (dogFood) {

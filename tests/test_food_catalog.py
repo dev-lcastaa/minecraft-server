@@ -39,6 +39,10 @@ class FoodCatalogTest(unittest.TestCase):
                 (ROOT / "tools/cooking-compat/manifest.json").read_text()
             )["thirst_nourished_variants"]
         }
+        # Chef specials are newer than the live registry snapshot.
+        chef = (ROOT / "server-config/kubejs/startup_scripts/chef_specials.js").read_text()
+        generated.update(item_id for item_id in thirst
+                         if item_id.startswith("kubejs:") and f"['{item_id[7:]}'," in chef)
         self.assertTrue((set(thirst) - generated).issubset(self.items))
         for item_id, values in thirst.items():
             if item_id in generated:

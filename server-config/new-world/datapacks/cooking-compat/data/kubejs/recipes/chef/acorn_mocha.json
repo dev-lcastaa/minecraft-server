@@ -1,0 +1,27 @@
+{
+  "base": {
+    "count": 1000,
+    "fluid": "minecraft:water"
+  },
+  "brewingtime": 200,
+  "experience": 0.35,
+  "ingredients": [
+    {
+      "item": "delightful:acorn"
+    },
+    {
+      "item": "farmersrespite:coffee_berries"
+    },
+    {
+      "item": "farmersdelight:milk_bottle"
+    },
+    {
+      "item": "minecraft:sugar"
+    }
+  ],
+  "result": {
+    "count": 1000,
+    "fluid": "kubejs:juice_kubejs_chef_acorn_mocha_ready"
+  },
+  "type": "farmersrespite:brewing"
+}

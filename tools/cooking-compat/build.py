@@ -51,8 +51,27 @@ def ingredients(recipe):
     return deepcopy(recipe["ingredients"])
 
 
+CHEF = json.loads(Path(__file__).with_name("chef_drinks.json").read_text())
+HOT = ("coffee", "hot_cocoa", "apple_cider", "matcha_latte", "mocha", "acorn_latte")
+
+
+def hot_drink(item):
+    path = item.split(":")[-1]
+    if "iced" in path:
+        return False
+    return path.endswith("_tea") or path.endswith(HOT)
+
+
 def drink_item(item):
     path = item.split(":")[-1]
+    # Spiced Apple Cider is already spiced, so it gets no kettle upgrade of its own.
+    if path == "spiced_apple_cider":
+        return False
+    if item.startswith("kubejs:") and path in CHEF["drinks"]:
+        return True
+    if item.startswith("farmersrespite:") and path.removeprefix("long_").removeprefix("strong_") in (
+            "coffee", "apple_cider", "hot_cocoa"):
+        return True
     return "juice" in path or path.endswith("_tea") or path in ("matcha_latte", "berry_matcha_latte")
 
 
@@ -71,6 +90,12 @@ def sync_thirst_settings(variants):
 def item_models(items):
     remaining = set(items)
     models = {}
+    for item in tuple(remaining):
+        if item.startswith("kubejs:"):
+            model = json.loads((ROOT / "client-config/kubejs/assets/kubejs/models/item"
+                                / (item[7:] + ".json")).read_text())
+            models[item] = {"parent": model["parent"], "texture": model["textures"]["layer0"]}
+            remaining.remove(item)
     for path in sorted((ROOT / "mods").glob("*.jar")):
         with ZipFile(path) as jar:
             for item in tuple(remaining):
@@ -157,8 +182,22 @@ def cutting_audit():
     return definitions, known, covered, expand
 
 
+def chef_effect(variant):
+    """Kettle upgrades of a chef drink keep its effect, one minute longer."""
+    effect = CHEF["effects"].get(variant["base_item"].removeprefix("kubejs:"))
+    if not effect:
+        return ""
+    name, seconds = effect
+    return f".food(food => food.hunger(0).saturation(0).alwaysEdible().effect('{name}', {(seconds + 60) * 20}, 0, 1.0))"
+
+
 def build():
     originals = catalog()
+    for name, inputs in CHEF["drinks"].items():
+        originals["kubejs:chef/" + name] = {
+            "type": "minecraft:crafting_shapeless", "ingredients": [{"item": i} for i in inputs],
+            "result": {"item": "kubejs:" + name, "count": 4},
+        }
     replacements = {}
     removals = []
     fluids = {}
@@ -377,7 +416,8 @@ def build():
     # Ingredient.count works.
     for ident, recipe in originals.items():
         result = recipe.get("result", {})
-        if not isinstance(result, dict) or not drink_item(result.get("item", "")):
+        if not isinstance(result, dict) or not (drink_item(result.get("item", ""))
+                                                or ident.startswith("kubejs:chef/")):
             continue
         if recipe.get("type") not in ("minecraft:crafting_shaped", "minecraft:crafting_shapeless",
                                      "farmersdelight:cooking", "dungeonsdelight:monster_cooking"):
@@ -473,7 +513,7 @@ def build():
         if not sources:
             raise ValueError(f"Configured tea/juice has no kettle pouring source: {item}")
         namespace, path = item.split(":")
-        is_tea = "tea" in path or "matcha_latte" in path
+        is_tea = hot_drink(item)
         ingredient = "festive_delight:cinnamon_powder" if is_tea else "minecraft:sugar"
         verb = "Spiced" if is_tea else "Sweetened"
         strong = path.startswith("strong_")
@@ -582,6 +622,26 @@ def build():
                     brew["conditions"] = deepcopy(source["conditions"])
                 add(f"cooking_compat:thirst_nourished/{stem}_{kind}_{index}", brew)
 
+    # Golden tonics: one batch fills one bottle; sugar sweetens the finished golden brew.
+    golden, sweet = ("kubejs:juice_golden_carrot_apple_tonic_ready",
+                     "kubejs:juice_sweetened_golden_carrot_apple_tonic_ready")
+    for fluid, base, inputs, item in (
+            (golden, "minecraft:water", ["minecraft:golden_carrot", "minecraft:golden_apple",
+                                         "minecraft:gold_nugget", "minecraft:glowstone_dust"],
+             "kubejs:golden_carrot_apple_tonic"),
+            (sweet, golden, ["minecraft:sugar"], "kubejs:sweetened_golden_carrot_apple_tonic")):
+        name = item.split(":")[1]
+        fluids[fluid] = name.replace("_", " ").title()
+        add("cooking_compat:brewing/" + name, {
+            "type": "farmersrespite:brewing", "base": {"fluid": base, "count": 1000},
+            "result": {"fluid": fluid, "count": 1000}, "ingredients": [{"item": i} for i in inputs],
+            "brewingtime": 200, "experience": 0.35,
+        })
+        add("cooking_compat:pouring/" + name, {
+            "type": "farmersrespite:kettle_pouring", "fluid": fluid, "amount": 1000,
+            "container": {"item": "minecraft:glass_bottle"}, "output": {"item": item, "count": 1},
+        })
+
     brewing_keys = defaultdict(list)
     for ident, recipe in {**originals, **replacements}.items():
         if recipe.get("type") == "farmersrespite:brewing":
@@ -681,6 +741,7 @@ def build():
             + ".texture(" + json.dumps(variant["texture"]) + ").glow(true)"
             + ".food(food => food.hunger(0).saturation(0).alwaysEdible())"
             + ".useAnimation(drinkAnimation)"
+            + chef_effect(variant)
             for variant in variants
         ) + "\n"
         "})\n"
@@ -705,7 +766,7 @@ def build():
         "  event.add(" + json.dumps([variant["id"] for variant in variants if variant["strong"]])
         + ", Text.aqua('Thirst Nourishment for 3:00.'))\n"
         "  event.add('minecraft:honey_bottle', Text.gold('Causes Thirst for 45 seconds.'))\n"
-        "  event.add(" + json.dumps(sorted(item for item in juice_items if "tea" in item or "matcha_latte" in item))
+        "  event.add(" + json.dumps(sorted(item for item in juice_items if "tea" in item or hot_drink(item)))
         + ", Text.gray('Comfort for 1 minute. Restores thirst, not hunger.'))\n"
         "  event.add(['doggytalents:rice_bowl', 'doggytalents:natto_rice'], Text.gray('Compatible with Doggy Talents food bowls; feeding returns the bowl.'))\n"
         "})\n"

@@ -1,0 +1,21 @@
+{
+  "base": {
+    "count": 1000,
+    "fluid": "minecraft:water"
+  },
+  "brewingtime": 200,
+  "experience": 0.35,
+  "ingredients": [
+    {
+      "item": "minecraft:chorus_fruit"
+    },
+    {
+      "item": "endergetic:bolloom_fruit"
+    }
+  ],
+  "result": {
+    "count": 1000,
+    "fluid": "kubejs:juice_kubejs_chef_chorus_fizz_ready"
+  },
+  "type": "farmersrespite:brewing"
+}

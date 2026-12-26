@@ -22,6 +22,50 @@ PHASE_SIX_MEAL_TIERS = {
     "kubejs:mushroom_stuffed_baked_potato": "tier_2",
     "kubejs:brisket_mac_and_cheese": "tier_3",
     "kubejs:butter_chicken": "tier_4",
+    "kubejs:banana_pine_nut_bread": "tier_2",
+    "kubejs:surf_and_turf_platter": "tier_4",
+    "kubejs:seafood_chowder": "tier_3",
+    "kubejs:bison_tacos": "tier_2",
+    "kubejs:meat_lovers_pizza": "tier_4",
+    "kubejs:trail_jerky": "tier_1",
+    "kubejs:green_tea_mochi": "tier_1",
+    "kubejs:southern_fried_catfish_plate": "tier_3",
+    "kubejs:crab_cakes": "tier_2",
+    "kubejs:reef_poke_bowl": "tier_3",
+    "kubejs:owlbear_pot_roast": "tier_4",
+    "kubejs:bunfungus_ramen": "tier_3",
+    "kubejs:cactus_fajitas": "tier_2",
+    "kubejs:primal_kebab": "tier_2",
+    "kubejs:moose_chili": "tier_4",
+    "kubejs:duck_dumpling_soup": "tier_3",
+    "kubejs:cave_fish_and_chips": "tier_2",
+    "kubejs:minishrimp_fritters": "tier_2",
+    "kubejs:ghast_tentacle_takoyaki": "tier_3",
+    "kubejs:baobab_berry_parfait": "tier_2",
+    "kubejs:yucca_fries": "tier_1",
+    "kubejs:ancient_fish_egg_roll": "tier_2",
+    "kubejs:ancient_fish_egg_roll_slice": "tier_1",
+    "kubejs:golden_carrot_apple_tonic": "drink",
+    "kubejs:sweetened_golden_carrot_apple_tonic": "drink",
+    "kubejs:prickly_peach_smoothie": "drink",
+    "kubejs:bolloom_fizz": "drink",
+    "kubejs:acorn_mocha": "drink",
+    "kubejs:banana_milkshake": "drink",
+    "kubejs:cantaloupe_cooler": "drink",
+    "kubejs:salmonberry_lemonade": "drink",
+    "kubejs:glow_berry_spritz": "drink",
+    "kubejs:spiced_apple_cider": "drink",
+    "kubejs:green_apple_iced_tea": "drink",
+    "kubejs:blueberry_pine_nut_milk": "drink",
+    "kubejs:chorus_fizz": "drink",
+    "kubejs:rice_horchata": "drink",
+    "kubejs:cactus_agua_fresca": "drink",
+    "kubejs:sweet_berry_soda": "drink",
+    "kubejs:carrot_apple_tonic": "drink",
+    "kubejs:roasted_acorn_latte": "drink",
+    "kubejs:yucca_root_beer": "drink",
+    "kubejs:honey_green_tea": "drink",
+    "kubejs:sea_grape_refresher": "drink",
 }
 
 
@@ -81,13 +125,18 @@ def food_rebalance():
         },
     })
     targets = {
+        "tier_1": {"nutrition": 2, "saturation": 1.5},
         "tier_2": {"nutrition": 4, "saturation": 3.0},
         "tier_3": {"nutrition": 8, "saturation": 8.5},
         "tier_4": {"nutrition": 10, "saturation": 14.0},
     }
     rebalance.update({
         item_id: {"tier": tier, **targets[tier], "experience": catalog_builder.XP_PER_COOK[tier]}
-        for item_id, tier in PHASE_SIX_MEAL_TIERS.items()
+        for item_id, tier in PHASE_SIX_MEAL_TIERS.items() if tier != "drink"
+    })
+    rebalance.update({
+        item_id: {"tier": tier, "nutrition": None, "saturation": None, "experience": None}
+        for item_id, tier in PHASE_SIX_MEAL_TIERS.items() if tier == "drink"
     })
     return rebalance
 
@@ -121,7 +170,8 @@ def build():
     for name in ("startup_scripts/hydration_hooks.js", "server_scripts/hydration_recipes.js",
                  "startup_scripts/cooking_rewards.js", "startup_scripts/bbq_ingredients.js",
                  "server_scripts/bbq_ingredients.js", "startup_scripts/phase_six_foods.js",
-                 "server_scripts/phase_six_foods.js"):
+                 "server_scripts/phase_six_foods.js", "startup_scripts/chef_specials.js",
+                 "server_scripts/chef_specials.js"):
         relative = Path("kubejs") / name
         client = ROOT / "client-config" / relative
         client.parent.mkdir(parents=True, exist_ok=True)

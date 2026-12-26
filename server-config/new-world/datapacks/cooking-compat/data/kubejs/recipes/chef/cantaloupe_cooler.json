@@ -1,0 +1,21 @@
+{
+  "base": {
+    "count": 1000,
+    "fluid": "minecraft:water"
+  },
+  "brewingtime": 200,
+  "experience": 0.35,
+  "ingredients": [
+    {
+      "item": "delightful:cantaloupe_slice"
+    },
+    {
+      "item": "minecraft:snowball"
+    }
+  ],
+  "result": {
+    "count": 1000,
+    "fluid": "kubejs:juice_kubejs_chef_cantaloupe_cooler_ready"
+  },
+  "type": "farmersrespite:brewing"
+}

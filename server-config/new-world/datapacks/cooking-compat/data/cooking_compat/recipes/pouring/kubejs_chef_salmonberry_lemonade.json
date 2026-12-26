@@ -1,0 +1,12 @@
+{
+  "amount": 250,
+  "container": {
+    "item": "minecraft:glass_bottle"
+  },
+  "fluid": "kubejs:juice_kubejs_chef_salmonberry_lemonade_ready",
+  "output": {
+    "count": 1,
+    "item": "kubejs:salmonberry_lemonade"
+  },
+  "type": "farmersrespite:kettle_pouring"
+}

@@ -14,19 +14,28 @@ KUBEJS_DRINKS = ROOT / "server-config/kubejs/startup_scripts/cooking_compat.js"
 OUTPUT = ROOT / "server-config/new-world/datapacks/modpack-fixes/data/serverfixes/cold_sweat/item/food"
 TEMPERATURE = 5
 
-COOLING = re.compile(r"juice|nectar")
-WARMING = re.compile(r"tea|coffee|cocoa|hot_chocolate|latte|cider|hot_cream|bone_broth")
+COOLING = re.compile(r"juice|nectar|iced")
+WARMING = re.compile(r"tea|mocha|coffee|cocoa|hot_chocolate|latte|cider|hot_cream|bone_broth")
+
+
+CHEF_COOLING = ["cantaloupe_cooler", "green_apple_iced_tea", "cactus_agua_fresca"]
+CHEF_WARMING = ["spiced_apple_cider", "honey_green_tea", "acorn_mocha", "roasted_acorn_latte"]
 
 
 def drinks():
     catalog = json.loads(CATALOG.read_text())["items"]
     ids = {item["id"] for item in catalog if item.get("use_animation") == "DRINK"}
     ids.update(re.findall(r'event\.create\("(kubejs:thirst_nourished_[a-z0-9_]+)"', KUBEJS_DRINKS.read_text()))
+    ids.update("kubejs:" + name for name in CHEF_COOLING + CHEF_WARMING)
     return sorted(ids)
 
 
 def classify(item_id):
     path = item_id.split(":", 1)[1]
+    if path in CHEF_COOLING:
+        return "cooling"
+    if path in CHEF_WARMING:
+        return "warming"
     if COOLING.search(path):
         return "cooling"
     if WARMING.search(path):

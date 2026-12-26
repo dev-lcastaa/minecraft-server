@@ -182,7 +182,7 @@ class ConfigOverridesTest(unittest.TestCase):
         foods = config["Foods"]["foods"]
         manifest = json.loads((ROOT / "tools/cooking-compat/manifest.json").read_text())
         variants = manifest["thirst_nourished_variants"]
-        self.assertEqual(len(drinks), 102 + len(variants))
+        self.assertEqual(len(drinks), 123 + len(variants))
         self.assertEqual(len(foods), 176)
         self.assertEqual(
             len({row[0] for row in drinks + foods}), len(drinks) + len(foods)
@@ -318,6 +318,9 @@ class ConfigOverridesTest(unittest.TestCase):
                         self.assertIn(item, startup)
                         self.assertIn(variants[item]["texture"], startup)
                         self.assertIn(variants[item]["parent"], startup)
+                        continue
+                    chef = ROOT / "client-config/kubejs/assets/kubejs/models/item" / f"{item[7:]}.json"
+                    if item.startswith("kubejs:") and chef.is_file():
                         continue
                     self.assertIn(item, models | downloaded_items)
         for item in models:

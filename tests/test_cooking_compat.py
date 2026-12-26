@@ -351,13 +351,18 @@ console.log(JSON.stringify(tips))
         )["Drinks"]["drinks"]
         values = {row[0]: row[1:] for row in settings}
         startup = (ROOT / "server-config/kubejs/startup_scripts/cooking_compat.js").read_text()
+        def hot(item):
+            path = item.split(":")[-1]
+            return "iced" not in path and path.endswith(
+                ("_tea", "coffee", "hot_cocoa", "apple_cider", "matcha_latte", "mocha", "acorn_latte"))
+
         for variant in variants:
             with self.subTest(id=variant["id"]):
                 self.assertEqual(values[variant["id"]],
                                  [variant["hydration"], variant["quenching"]])
                 self.assertEqual(variant["ingredient"],
                                  "festive_delight:cinnamon_powder"
-                                 if "tea" in variant["base_item"] or "matcha_latte" in variant["base_item"]
+                                 if hot(variant["base_item"])
                                  else "minecraft:sugar")
                 self.assertEqual(variant["strong"], "strong_" in variant["id"])
                 pours = [recipe for recipe in self.recipes.values()

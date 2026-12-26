@@ -1,0 +1,18 @@
+{
+  "base": {
+    "count": 1000,
+    "fluid": "kubejs:juice_kubejs_chef_prickly_peach_smoothie_ready"
+  },
+  "brewingtime": 200,
+  "experience": 0.35,
+  "ingredients": [
+    {
+      "item": "minecraft:sugar"
+    }
+  ],
+  "result": {
+    "count": 1000,
+    "fluid": "kubejs:thirst_nourished_kubejs_prickly_peach_smoothie_ready_1"
+  },
+  "type": "farmersrespite:brewing"
+}

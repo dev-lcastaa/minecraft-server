@@ -67,6 +67,16 @@ class HydrationCompatTest(unittest.TestCase):
                 expected_food[item_id] = {
                     "tier": tier, "nutrition": nutrition, "saturation": saturation, "experience": experience,
                 }
+            spec = importlib.util.spec_from_file_location("hydration_build", SOURCE / "build.py")
+            build = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(build)
+            chef_targets = {"tier_1": (2, 1.5, 0.25), **meal_targets}
+            for item_id, tier in build.PHASE_SIX_MEAL_TIERS.items():
+                if tier != "drink":
+                    nutrition, saturation, experience = chef_targets[tier]
+                    expected_food[item_id] = {
+                        "tier": tier, "nutrition": nutrition, "saturation": saturation, "experience": experience,
+                    }
             for item_id, _, _ in tomllib.loads(
                     (ROOT / "server-config/config/thirst/item_settings.toml").read_text()
             )["Drinks"]["drinks"]:
@@ -121,7 +131,8 @@ class HydrationCompatTest(unittest.TestCase):
             self.assertEqual(respite["versionRange"], "[1.20.1-2.1,1.20.1-2.2)")
         for name in ("startup_scripts/hydration_hooks.js", "server_scripts/hydration_recipes.js",
                      "startup_scripts/bbq_ingredients.js", "server_scripts/bbq_ingredients.js",
-                     "startup_scripts/phase_six_foods.js", "server_scripts/phase_six_foods.js"):
+                     "startup_scripts/phase_six_foods.js", "server_scripts/phase_six_foods.js",
+                     "startup_scripts/chef_specials.js", "server_scripts/chef_specials.js"):
             self.assertEqual((ROOT / "server-config/kubejs" / name).read_bytes(),
                              (ROOT / "client-config/kubejs" / name).read_bytes())
         self.assertEqual((ROOT / "server-config/kubejs/startup_scripts/cooking_rewards.js").read_bytes(),

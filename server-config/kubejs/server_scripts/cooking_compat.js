@@ -129,6 +129,51 @@ const COOKING_COMPAT_RECIPES = {
     },
     "type": "farmersrespite:brewing"
   },
+  "cooking_compat:brewing/golden_carrot_apple_tonic": {
+    "base": {
+      "count": 1000,
+      "fluid": "minecraft:water"
+    },
+    "brewingtime": 200,
+    "experience": 0.35,
+    "ingredients": [
+      {
+        "item": "minecraft:golden_carrot"
+      },
+      {
+        "item": "minecraft:golden_apple"
+      },
+      {
+        "item": "minecraft:gold_nugget"
+      },
+      {
+        "item": "minecraft:glowstone_dust"
+      }
+    ],
+    "result": {
+      "count": 1000,
+      "fluid": "kubejs:juice_golden_carrot_apple_tonic_ready"
+    },
+    "type": "farmersrespite:brewing"
+  },
+  "cooking_compat:brewing/sweetened_golden_carrot_apple_tonic": {
+    "base": {
+      "count": 1000,
+      "fluid": "kubejs:juice_golden_carrot_apple_tonic_ready"
+    },
+    "brewingtime": 200,
+    "experience": 0.35,
+    "ingredients": [
+      {
+        "item": "minecraft:sugar"
+      }
+    ],
+    "result": {
+      "count": 1000,
+      "fluid": "kubejs:juice_sweetened_golden_carrot_apple_tonic_ready"
+    },
+    "type": "farmersrespite:brewing"
+  },
   "cooking_compat:chocolate_cake_slice": {
     "conditions": [
       {
@@ -2845,6 +2890,246 @@ const COOKING_COMPAT_RECIPES = {
     },
     "type": "farmersrespite:kettle_pouring"
   },
+  "cooking_compat:pouring/golden_carrot_apple_tonic": {
+    "amount": 1000,
+    "container": {
+      "item": "minecraft:glass_bottle"
+    },
+    "fluid": "kubejs:juice_golden_carrot_apple_tonic_ready",
+    "output": {
+      "count": 1,
+      "item": "kubejs:golden_carrot_apple_tonic"
+    },
+    "type": "farmersrespite:kettle_pouring"
+  },
+  "cooking_compat:pouring/kubejs_chef_acorn_mocha": {
+    "amount": 250,
+    "container": {
+      "item": "minecraft:glass_bottle"
+    },
+    "fluid": "kubejs:juice_kubejs_chef_acorn_mocha_ready",
+    "output": {
+      "count": 1,
+      "item": "kubejs:acorn_mocha"
+    },
+    "type": "farmersrespite:kettle_pouring"
+  },
+  "cooking_compat:pouring/kubejs_chef_banana_milkshake": {
+    "amount": 250,
+    "container": {
+      "item": "minecraft:glass_bottle"
+    },
+    "fluid": "kubejs:juice_kubejs_chef_banana_milkshake_ready",
+    "output": {
+      "count": 1,
+      "item": "kubejs:banana_milkshake"
+    },
+    "type": "farmersrespite:kettle_pouring"
+  },
+  "cooking_compat:pouring/kubejs_chef_blueberry_pine_nut_milk": {
+    "amount": 250,
+    "container": {
+      "item": "minecraft:glass_bottle"
+    },
+    "fluid": "kubejs:juice_kubejs_chef_blueberry_pine_nut_milk_ready",
+    "output": {
+      "count": 1,
+      "item": "kubejs:blueberry_pine_nut_milk"
+    },
+    "type": "farmersrespite:kettle_pouring"
+  },
+  "cooking_compat:pouring/kubejs_chef_bolloom_fizz": {
+    "amount": 250,
+    "container": {
+      "item": "minecraft:glass_bottle"
+    },
+    "fluid": "kubejs:juice_kubejs_chef_bolloom_fizz_ready",
+    "output": {
+      "count": 1,
+      "item": "kubejs:bolloom_fizz"
+    },
+    "type": "farmersrespite:kettle_pouring"
+  },
+  "cooking_compat:pouring/kubejs_chef_cactus_agua_fresca": {
+    "amount": 250,
+    "container": {
+      "item": "minecraft:glass_bottle"
+    },
+    "fluid": "kubejs:juice_kubejs_chef_cactus_agua_fresca_ready",
+    "output": {
+      "count": 1,
+      "item": "kubejs:cactus_agua_fresca"
+    },
+    "type": "farmersrespite:kettle_pouring"
+  },
+  "cooking_compat:pouring/kubejs_chef_cantaloupe_cooler": {
+    "amount": 250,
+    "container": {
+      "item": "minecraft:glass_bottle"
+    },
+    "fluid": "kubejs:juice_kubejs_chef_cantaloupe_cooler_ready",
+    "output": {
+      "count": 1,
+      "item": "kubejs:cantaloupe_cooler"
+    },
+    "type": "farmersrespite:kettle_pouring"
+  },
+  "cooking_compat:pouring/kubejs_chef_carrot_apple_tonic": {
+    "amount": 250,
+    "container": {
+      "item": "minecraft:glass_bottle"
+    },
+    "fluid": "kubejs:juice_kubejs_chef_carrot_apple_tonic_ready",
+    "output": {
+      "count": 1,
+      "item": "kubejs:carrot_apple_tonic"
+    },
+    "type": "farmersrespite:kettle_pouring"
+  },
+  "cooking_compat:pouring/kubejs_chef_chorus_fizz": {
+    "amount": 250,
+    "container": {
+      "item": "minecraft:glass_bottle"
+    },
+    "fluid": "kubejs:juice_kubejs_chef_chorus_fizz_ready",
+    "output": {
+      "count": 1,
+      "item": "kubejs:chorus_fizz"
+    },
+    "type": "farmersrespite:kettle_pouring"
+  },
+  "cooking_compat:pouring/kubejs_chef_glow_berry_spritz": {
+    "amount": 250,
+    "container": {
+      "item": "minecraft:glass_bottle"
+    },
+    "fluid": "kubejs:juice_kubejs_chef_glow_berry_spritz_ready",
+    "output": {
+      "count": 1,
+      "item": "kubejs:glow_berry_spritz"
+    },
+    "type": "farmersrespite:kettle_pouring"
+  },
+  "cooking_compat:pouring/kubejs_chef_green_apple_iced_tea": {
+    "amount": 250,
+    "container": {
+      "item": "minecraft:glass_bottle"
+    },
+    "fluid": "kubejs:juice_kubejs_chef_green_apple_iced_tea_ready",
+    "output": {
+      "count": 1,
+      "item": "kubejs:green_apple_iced_tea"
+    },
+    "type": "farmersrespite:kettle_pouring"
+  },
+  "cooking_compat:pouring/kubejs_chef_honey_green_tea": {
+    "amount": 250,
+    "container": {
+      "item": "minecraft:glass_bottle"
+    },
+    "fluid": "kubejs:juice_kubejs_chef_honey_green_tea_ready",
+    "output": {
+      "count": 1,
+      "item": "kubejs:honey_green_tea"
+    },
+    "type": "farmersrespite:kettle_pouring"
+  },
+  "cooking_compat:pouring/kubejs_chef_prickly_peach_smoothie": {
+    "amount": 250,
+    "container": {
+      "item": "minecraft:glass_bottle"
+    },
+    "fluid": "kubejs:juice_kubejs_chef_prickly_peach_smoothie_ready",
+    "output": {
+      "count": 1,
+      "item": "kubejs:prickly_peach_smoothie"
+    },
+    "type": "farmersrespite:kettle_pouring"
+  },
+  "cooking_compat:pouring/kubejs_chef_rice_horchata": {
+    "amount": 250,
+    "container": {
+      "item": "minecraft:glass_bottle"
+    },
+    "fluid": "kubejs:juice_kubejs_chef_rice_horchata_ready",
+    "output": {
+      "count": 1,
+      "item": "kubejs:rice_horchata"
+    },
+    "type": "farmersrespite:kettle_pouring"
+  },
+  "cooking_compat:pouring/kubejs_chef_roasted_acorn_latte": {
+    "amount": 250,
+    "container": {
+      "item": "minecraft:glass_bottle"
+    },
+    "fluid": "kubejs:juice_kubejs_chef_roasted_acorn_latte_ready",
+    "output": {
+      "count": 1,
+      "item": "kubejs:roasted_acorn_latte"
+    },
+    "type": "farmersrespite:kettle_pouring"
+  },
+  "cooking_compat:pouring/kubejs_chef_salmonberry_lemonade": {
+    "amount": 250,
+    "container": {
+      "item": "minecraft:glass_bottle"
+    },
+    "fluid": "kubejs:juice_kubejs_chef_salmonberry_lemonade_ready",
+    "output": {
+      "count": 1,
+      "item": "kubejs:salmonberry_lemonade"
+    },
+    "type": "farmersrespite:kettle_pouring"
+  },
+  "cooking_compat:pouring/kubejs_chef_sea_grape_refresher": {
+    "amount": 250,
+    "container": {
+      "item": "minecraft:glass_bottle"
+    },
+    "fluid": "kubejs:juice_kubejs_chef_sea_grape_refresher_ready",
+    "output": {
+      "count": 1,
+      "item": "kubejs:sea_grape_refresher"
+    },
+    "type": "farmersrespite:kettle_pouring"
+  },
+  "cooking_compat:pouring/kubejs_chef_spiced_apple_cider": {
+    "amount": 250,
+    "container": {
+      "item": "minecraft:glass_bottle"
+    },
+    "fluid": "kubejs:juice_kubejs_chef_spiced_apple_cider_ready",
+    "output": {
+      "count": 1,
+      "item": "kubejs:spiced_apple_cider"
+    },
+    "type": "farmersrespite:kettle_pouring"
+  },
+  "cooking_compat:pouring/kubejs_chef_sweet_berry_soda": {
+    "amount": 250,
+    "container": {
+      "item": "minecraft:glass_bottle"
+    },
+    "fluid": "kubejs:juice_kubejs_chef_sweet_berry_soda_ready",
+    "output": {
+      "count": 1,
+      "item": "kubejs:sweet_berry_soda"
+    },
+    "type": "farmersrespite:kettle_pouring"
+  },
+  "cooking_compat:pouring/kubejs_chef_yucca_root_beer": {
+    "amount": 250,
+    "container": {
+      "item": "minecraft:glass_bottle"
+    },
+    "fluid": "kubejs:juice_kubejs_chef_yucca_root_beer_ready",
+    "output": {
+      "count": 1,
+      "item": "kubejs:yucca_root_beer"
+    },
+    "type": "farmersrespite:kettle_pouring"
+  },
   "cooking_compat:pouring/oceanic_delight_nautilus_juice": {
     "amount": 1000,
     "container": {
@@ -2866,6 +3151,18 @@ const COOKING_COMPAT_RECIPES = {
     "output": {
       "count": 1,
       "item": "oceanic_delight:sea_grape_juice"
+    },
+    "type": "farmersrespite:kettle_pouring"
+  },
+  "cooking_compat:pouring/sweetened_golden_carrot_apple_tonic": {
+    "amount": 1000,
+    "container": {
+      "item": "minecraft:glass_bottle"
+    },
+    "fluid": "kubejs:juice_sweetened_golden_carrot_apple_tonic_ready",
+    "output": {
+      "count": 1,
+      "item": "kubejs:sweetened_golden_carrot_apple_tonic"
     },
     "type": "farmersrespite:kettle_pouring"
   },
@@ -5199,6 +5496,75 @@ const COOKING_COMPAT_RECIPES = {
     },
     "type": "farmersrespite:brewing"
   },
+  "cooking_compat:thirst_nourished/thirst_nourished_farmersrespite_coffee_brew_1": {
+    "base": {
+      "count": 1000,
+      "fluid": "farmersrespite:coffee"
+    },
+    "brewingtime": 200,
+    "experience": 0.35,
+    "ingredients": [
+      {
+        "item": "festive_delight:cinnamon_powder"
+      }
+    ],
+    "result": {
+      "count": 1000,
+      "fluid": "kubejs:thirst_nourished_farmersrespite_coffee_ready_1"
+    },
+    "type": "farmersrespite:brewing"
+  },
+  "cooking_compat:thirst_nourished/thirst_nourished_farmersrespite_coffee_pour_1": {
+    "amount": 250,
+    "container": {
+      "item": "minecraft:glass_bottle"
+    },
+    "fluid": "kubejs:thirst_nourished_farmersrespite_coffee_ready_1",
+    "output": {
+      "count": 1,
+      "item": "kubejs:thirst_nourished_farmersrespite_coffee"
+    },
+    "type": "farmersrespite:kettle_pouring"
+  },
+  "cooking_compat:thirst_nourished/thirst_nourished_farmersrespite_coffee_strengthen_1": {
+    "base": {
+      "count": 1000,
+      "fluid": "kubejs:thirst_nourished_farmersrespite_coffee_ready_1"
+    },
+    "brewingtime": 200,
+    "experience": 0.35,
+    "ingredients": [
+      {
+        "item": "minecraft:honey_bottle"
+      }
+    ],
+    "result": {
+      "count": 1000,
+      "fluid": "kubejs:thirst_nourished_farmersrespite_strong_coffee_ready_1"
+    },
+    "type": "farmersrespite:brewing"
+  },
+  "cooking_compat:thirst_nourished/thirst_nourished_farmersrespite_coffee_strong_brew_1": {
+    "base": {
+      "count": 1000,
+      "fluid": "farmersrespite:coffee"
+    },
+    "brewingtime": 200,
+    "experience": 0.35,
+    "ingredients": [
+      {
+        "item": "festive_delight:cinnamon_powder"
+      },
+      {
+        "item": "minecraft:honey_bottle"
+      }
+    ],
+    "result": {
+      "count": 1000,
+      "fluid": "kubejs:thirst_nourished_farmersrespite_strong_coffee_ready_1"
+    },
+    "type": "farmersrespite:brewing"
+  },
   "cooking_compat:thirst_nourished/thirst_nourished_farmersrespite_dandelion_tea_brew_1": {
     "base": {
       "count": 1000,
@@ -5418,6 +5784,87 @@ const COOKING_COMPAT_RECIPES = {
     },
     "type": "farmersrespite:brewing"
   },
+  "cooking_compat:thirst_nourished/thirst_nourished_farmersrespite_long_apple_cider_brew_1": {
+    "base": {
+      "count": 1000,
+      "fluid": "farmersrespite:long_apple_cider"
+    },
+    "brewingtime": 200,
+    "experience": 0.35,
+    "ingredients": [
+      {
+        "item": "festive_delight:cinnamon_powder"
+      }
+    ],
+    "result": {
+      "count": 1000,
+      "fluid": "kubejs:thirst_nourished_farmersrespite_long_apple_cider_ready_1"
+    },
+    "type": "farmersrespite:brewing"
+  },
+  "cooking_compat:thirst_nourished/thirst_nourished_farmersrespite_long_apple_cider_pour_1": {
+    "amount": 250,
+    "container": {
+      "item": "minecraft:glass_bottle"
+    },
+    "fluid": "kubejs:thirst_nourished_farmersrespite_long_apple_cider_ready_1",
+    "output": {
+      "count": 1,
+      "item": "kubejs:thirst_nourished_farmersrespite_long_apple_cider"
+    },
+    "type": "farmersrespite:kettle_pouring"
+  },
+  "cooking_compat:thirst_nourished/thirst_nourished_farmersrespite_long_apple_cider_strengthen_1": {
+    "base": {
+      "count": 1000,
+      "fluid": "kubejs:thirst_nourished_farmersrespite_long_apple_cider_ready_1"
+    },
+    "brewingtime": 200,
+    "experience": 0.35,
+    "ingredients": [
+      {
+        "item": "minecraft:honey_bottle"
+      }
+    ],
+    "result": {
+      "count": 1000,
+      "fluid": "kubejs:thirst_nourished_farmersrespite_long_apple_cider_strong_ready_1"
+    },
+    "type": "farmersrespite:brewing"
+  },
+  "cooking_compat:thirst_nourished/thirst_nourished_farmersrespite_long_apple_cider_strong_brew_1": {
+    "base": {
+      "count": 1000,
+      "fluid": "farmersrespite:long_apple_cider"
+    },
+    "brewingtime": 200,
+    "experience": 0.35,
+    "ingredients": [
+      {
+        "item": "festive_delight:cinnamon_powder"
+      },
+      {
+        "item": "minecraft:honey_bottle"
+      }
+    ],
+    "result": {
+      "count": 1000,
+      "fluid": "kubejs:thirst_nourished_farmersrespite_long_apple_cider_strong_ready_1"
+    },
+    "type": "farmersrespite:brewing"
+  },
+  "cooking_compat:thirst_nourished/thirst_nourished_farmersrespite_long_apple_cider_strong_pour_1": {
+    "amount": 250,
+    "container": {
+      "item": "minecraft:glass_bottle"
+    },
+    "fluid": "kubejs:thirst_nourished_farmersrespite_long_apple_cider_strong_ready_1",
+    "output": {
+      "count": 1,
+      "item": "kubejs:thirst_nourished_strong_farmersrespite_long_apple_cider"
+    },
+    "type": "farmersrespite:kettle_pouring"
+  },
   "cooking_compat:thirst_nourished/thirst_nourished_farmersrespite_long_black_tea_brew_1": {
     "base": {
       "count": 1000,
@@ -5496,6 +5943,87 @@ const COOKING_COMPAT_RECIPES = {
     "output": {
       "count": 1,
       "item": "kubejs:thirst_nourished_strong_farmersrespite_long_black_tea"
+    },
+    "type": "farmersrespite:kettle_pouring"
+  },
+  "cooking_compat:thirst_nourished/thirst_nourished_farmersrespite_long_coffee_brew_1": {
+    "base": {
+      "count": 1000,
+      "fluid": "farmersrespite:long_coffee"
+    },
+    "brewingtime": 200,
+    "experience": 0.35,
+    "ingredients": [
+      {
+        "item": "festive_delight:cinnamon_powder"
+      }
+    ],
+    "result": {
+      "count": 1000,
+      "fluid": "kubejs:thirst_nourished_farmersrespite_long_coffee_ready_1"
+    },
+    "type": "farmersrespite:brewing"
+  },
+  "cooking_compat:thirst_nourished/thirst_nourished_farmersrespite_long_coffee_pour_1": {
+    "amount": 250,
+    "container": {
+      "item": "minecraft:glass_bottle"
+    },
+    "fluid": "kubejs:thirst_nourished_farmersrespite_long_coffee_ready_1",
+    "output": {
+      "count": 1,
+      "item": "kubejs:thirst_nourished_farmersrespite_long_coffee"
+    },
+    "type": "farmersrespite:kettle_pouring"
+  },
+  "cooking_compat:thirst_nourished/thirst_nourished_farmersrespite_long_coffee_strengthen_1": {
+    "base": {
+      "count": 1000,
+      "fluid": "kubejs:thirst_nourished_farmersrespite_long_coffee_ready_1"
+    },
+    "brewingtime": 200,
+    "experience": 0.35,
+    "ingredients": [
+      {
+        "item": "minecraft:honey_bottle"
+      }
+    ],
+    "result": {
+      "count": 1000,
+      "fluid": "kubejs:thirst_nourished_farmersrespite_long_coffee_strong_ready_1"
+    },
+    "type": "farmersrespite:brewing"
+  },
+  "cooking_compat:thirst_nourished/thirst_nourished_farmersrespite_long_coffee_strong_brew_1": {
+    "base": {
+      "count": 1000,
+      "fluid": "farmersrespite:long_coffee"
+    },
+    "brewingtime": 200,
+    "experience": 0.35,
+    "ingredients": [
+      {
+        "item": "festive_delight:cinnamon_powder"
+      },
+      {
+        "item": "minecraft:honey_bottle"
+      }
+    ],
+    "result": {
+      "count": 1000,
+      "fluid": "kubejs:thirst_nourished_farmersrespite_long_coffee_strong_ready_1"
+    },
+    "type": "farmersrespite:brewing"
+  },
+  "cooking_compat:thirst_nourished/thirst_nourished_farmersrespite_long_coffee_strong_pour_1": {
+    "amount": 250,
+    "container": {
+      "item": "minecraft:glass_bottle"
+    },
+    "fluid": "kubejs:thirst_nourished_farmersrespite_long_coffee_strong_ready_1",
+    "output": {
+      "count": 1,
+      "item": "kubejs:thirst_nourished_strong_farmersrespite_long_coffee"
     },
     "type": "farmersrespite:kettle_pouring"
   },
@@ -6123,6 +6651,36 @@ const COOKING_COMPAT_RECIPES = {
     },
     "type": "farmersrespite:brewing"
   },
+  "cooking_compat:thirst_nourished/thirst_nourished_farmersrespite_strong_apple_cider_brew_1": {
+    "base": {
+      "count": 1000,
+      "fluid": "farmersrespite:strong_apple_cider"
+    },
+    "brewingtime": 200,
+    "experience": 0.35,
+    "ingredients": [
+      {
+        "item": "festive_delight:cinnamon_powder"
+      }
+    ],
+    "result": {
+      "count": 1000,
+      "fluid": "kubejs:thirst_nourished_farmersrespite_strong_apple_cider_ready_1"
+    },
+    "type": "farmersrespite:brewing"
+  },
+  "cooking_compat:thirst_nourished/thirst_nourished_farmersrespite_strong_apple_cider_pour_1": {
+    "amount": 250,
+    "container": {
+      "item": "minecraft:glass_bottle"
+    },
+    "fluid": "kubejs:thirst_nourished_farmersrespite_strong_apple_cider_ready_1",
+    "output": {
+      "count": 1,
+      "item": "kubejs:thirst_nourished_farmersrespite_strong_apple_cider"
+    },
+    "type": "farmersrespite:kettle_pouring"
+  },
   "cooking_compat:thirst_nourished/thirst_nourished_farmersrespite_strong_black_tea_brew_1": {
     "base": {
       "count": 1000,
@@ -6150,6 +6708,36 @@ const COOKING_COMPAT_RECIPES = {
     "output": {
       "count": 1,
       "item": "kubejs:thirst_nourished_farmersrespite_strong_black_tea"
+    },
+    "type": "farmersrespite:kettle_pouring"
+  },
+  "cooking_compat:thirst_nourished/thirst_nourished_farmersrespite_strong_coffee_brew_1": {
+    "base": {
+      "count": 1000,
+      "fluid": "farmersrespite:strong_coffee"
+    },
+    "brewingtime": 200,
+    "experience": 0.35,
+    "ingredients": [
+      {
+        "item": "festive_delight:cinnamon_powder"
+      }
+    ],
+    "result": {
+      "count": 1000,
+      "fluid": "kubejs:thirst_nourished_farmersrespite_strong_coffee_ready_1"
+    },
+    "type": "farmersrespite:brewing"
+  },
+  "cooking_compat:thirst_nourished/thirst_nourished_farmersrespite_strong_coffee_pour_1": {
+    "amount": 250,
+    "container": {
+      "item": "minecraft:glass_bottle"
+    },
+    "fluid": "kubejs:thirst_nourished_farmersrespite_strong_coffee_ready_1",
+    "output": {
+      "count": 1,
+      "item": "kubejs:thirst_nourished_farmersrespite_strong_coffee"
     },
     "type": "farmersrespite:kettle_pouring"
   },
@@ -6210,6 +6798,36 @@ const COOKING_COMPAT_RECIPES = {
     "output": {
       "count": 1,
       "item": "kubejs:thirst_nourished_farmersrespite_strong_green_tea"
+    },
+    "type": "farmersrespite:kettle_pouring"
+  },
+  "cooking_compat:thirst_nourished/thirst_nourished_farmersrespite_strong_hot_cocoa_brew_1": {
+    "base": {
+      "count": 1000,
+      "fluid": "farmersrespite:strong_hot_cocoa"
+    },
+    "brewingtime": 200,
+    "experience": 0.35,
+    "ingredients": [
+      {
+        "item": "festive_delight:cinnamon_powder"
+      }
+    ],
+    "result": {
+      "count": 1000,
+      "fluid": "kubejs:thirst_nourished_farmersrespite_strong_hot_cocoa_ready_1"
+    },
+    "type": "farmersrespite:brewing"
+  },
+  "cooking_compat:thirst_nourished/thirst_nourished_farmersrespite_strong_hot_cocoa_pour_1": {
+    "amount": 250,
+    "container": {
+      "item": "minecraft:glass_bottle"
+    },
+    "fluid": "kubejs:thirst_nourished_farmersrespite_strong_hot_cocoa_ready_1",
+    "output": {
+      "count": 1,
+      "item": "kubejs:thirst_nourished_farmersrespite_strong_hot_cocoa"
     },
     "type": "farmersrespite:kettle_pouring"
   },
@@ -6480,6 +7098,1545 @@ const COOKING_COMPAT_RECIPES = {
     "output": {
       "count": 1,
       "item": "kubejs:thirst_nourished_strong_festive_delight_christmas_tea"
+    },
+    "type": "farmersrespite:kettle_pouring"
+  },
+  "cooking_compat:thirst_nourished/thirst_nourished_kubejs_acorn_mocha_brew_1": {
+    "base": {
+      "count": 1000,
+      "fluid": "kubejs:juice_kubejs_chef_acorn_mocha_ready"
+    },
+    "brewingtime": 200,
+    "experience": 0.35,
+    "ingredients": [
+      {
+        "item": "festive_delight:cinnamon_powder"
+      }
+    ],
+    "result": {
+      "count": 1000,
+      "fluid": "kubejs:thirst_nourished_kubejs_acorn_mocha_ready_1"
+    },
+    "type": "farmersrespite:brewing"
+  },
+  "cooking_compat:thirst_nourished/thirst_nourished_kubejs_acorn_mocha_pour_1": {
+    "amount": 250,
+    "container": {
+      "item": "minecraft:glass_bottle"
+    },
+    "fluid": "kubejs:thirst_nourished_kubejs_acorn_mocha_ready_1",
+    "output": {
+      "count": 1,
+      "item": "kubejs:thirst_nourished_kubejs_acorn_mocha"
+    },
+    "type": "farmersrespite:kettle_pouring"
+  },
+  "cooking_compat:thirst_nourished/thirst_nourished_kubejs_acorn_mocha_strengthen_1": {
+    "base": {
+      "count": 1000,
+      "fluid": "kubejs:thirst_nourished_kubejs_acorn_mocha_ready_1"
+    },
+    "brewingtime": 200,
+    "experience": 0.35,
+    "ingredients": [
+      {
+        "item": "minecraft:honey_bottle"
+      }
+    ],
+    "result": {
+      "count": 1000,
+      "fluid": "kubejs:thirst_nourished_kubejs_acorn_mocha_strong_ready_1"
+    },
+    "type": "farmersrespite:brewing"
+  },
+  "cooking_compat:thirst_nourished/thirst_nourished_kubejs_acorn_mocha_strong_brew_1": {
+    "base": {
+      "count": 1000,
+      "fluid": "kubejs:juice_kubejs_chef_acorn_mocha_ready"
+    },
+    "brewingtime": 200,
+    "experience": 0.35,
+    "ingredients": [
+      {
+        "item": "festive_delight:cinnamon_powder"
+      },
+      {
+        "item": "minecraft:honey_bottle"
+      }
+    ],
+    "result": {
+      "count": 1000,
+      "fluid": "kubejs:thirst_nourished_kubejs_acorn_mocha_strong_ready_1"
+    },
+    "type": "farmersrespite:brewing"
+  },
+  "cooking_compat:thirst_nourished/thirst_nourished_kubejs_acorn_mocha_strong_pour_1": {
+    "amount": 250,
+    "container": {
+      "item": "minecraft:glass_bottle"
+    },
+    "fluid": "kubejs:thirst_nourished_kubejs_acorn_mocha_strong_ready_1",
+    "output": {
+      "count": 1,
+      "item": "kubejs:thirst_nourished_strong_kubejs_acorn_mocha"
+    },
+    "type": "farmersrespite:kettle_pouring"
+  },
+  "cooking_compat:thirst_nourished/thirst_nourished_kubejs_banana_milkshake_brew_1": {
+    "base": {
+      "count": 1000,
+      "fluid": "kubejs:juice_kubejs_chef_banana_milkshake_ready"
+    },
+    "brewingtime": 200,
+    "experience": 0.35,
+    "ingredients": [
+      {
+        "item": "minecraft:sugar"
+      }
+    ],
+    "result": {
+      "count": 1000,
+      "fluid": "kubejs:thirst_nourished_kubejs_banana_milkshake_ready_1"
+    },
+    "type": "farmersrespite:brewing"
+  },
+  "cooking_compat:thirst_nourished/thirst_nourished_kubejs_banana_milkshake_pour_1": {
+    "amount": 250,
+    "container": {
+      "item": "minecraft:glass_bottle"
+    },
+    "fluid": "kubejs:thirst_nourished_kubejs_banana_milkshake_ready_1",
+    "output": {
+      "count": 1,
+      "item": "kubejs:thirst_nourished_kubejs_banana_milkshake"
+    },
+    "type": "farmersrespite:kettle_pouring"
+  },
+  "cooking_compat:thirst_nourished/thirst_nourished_kubejs_banana_milkshake_strengthen_1": {
+    "base": {
+      "count": 1000,
+      "fluid": "kubejs:thirst_nourished_kubejs_banana_milkshake_ready_1"
+    },
+    "brewingtime": 200,
+    "experience": 0.35,
+    "ingredients": [
+      {
+        "item": "minecraft:honey_bottle"
+      }
+    ],
+    "result": {
+      "count": 1000,
+      "fluid": "kubejs:thirst_nourished_kubejs_banana_milkshake_strong_ready_1"
+    },
+    "type": "farmersrespite:brewing"
+  },
+  "cooking_compat:thirst_nourished/thirst_nourished_kubejs_banana_milkshake_strong_brew_1": {
+    "base": {
+      "count": 1000,
+      "fluid": "kubejs:juice_kubejs_chef_banana_milkshake_ready"
+    },
+    "brewingtime": 200,
+    "experience": 0.35,
+    "ingredients": [
+      {
+        "item": "minecraft:sugar"
+      },
+      {
+        "item": "minecraft:honey_bottle"
+      }
+    ],
+    "result": {
+      "count": 1000,
+      "fluid": "kubejs:thirst_nourished_kubejs_banana_milkshake_strong_ready_1"
+    },
+    "type": "farmersrespite:brewing"
+  },
+  "cooking_compat:thirst_nourished/thirst_nourished_kubejs_banana_milkshake_strong_pour_1": {
+    "amount": 250,
+    "container": {
+      "item": "minecraft:glass_bottle"
+    },
+    "fluid": "kubejs:thirst_nourished_kubejs_banana_milkshake_strong_ready_1",
+    "output": {
+      "count": 1,
+      "item": "kubejs:thirst_nourished_strong_kubejs_banana_milkshake"
+    },
+    "type": "farmersrespite:kettle_pouring"
+  },
+  "cooking_compat:thirst_nourished/thirst_nourished_kubejs_blueberry_pine_nut_milk_brew_1": {
+    "base": {
+      "count": 1000,
+      "fluid": "kubejs:juice_kubejs_chef_blueberry_pine_nut_milk_ready"
+    },
+    "brewingtime": 200,
+    "experience": 0.35,
+    "ingredients": [
+      {
+        "item": "minecraft:sugar"
+      }
+    ],
+    "result": {
+      "count": 1000,
+      "fluid": "kubejs:thirst_nourished_kubejs_blueberry_pine_nut_milk_ready_1"
+    },
+    "type": "farmersrespite:brewing"
+  },
+  "cooking_compat:thirst_nourished/thirst_nourished_kubejs_blueberry_pine_nut_milk_pour_1": {
+    "amount": 250,
+    "container": {
+      "item": "minecraft:glass_bottle"
+    },
+    "fluid": "kubejs:thirst_nourished_kubejs_blueberry_pine_nut_milk_ready_1",
+    "output": {
+      "count": 1,
+      "item": "kubejs:thirst_nourished_kubejs_blueberry_pine_nut_milk"
+    },
+    "type": "farmersrespite:kettle_pouring"
+  },
+  "cooking_compat:thirst_nourished/thirst_nourished_kubejs_blueberry_pine_nut_milk_strengthen_1": {
+    "base": {
+      "count": 1000,
+      "fluid": "kubejs:thirst_nourished_kubejs_blueberry_pine_nut_milk_ready_1"
+    },
+    "brewingtime": 200,
+    "experience": 0.35,
+    "ingredients": [
+      {
+        "item": "minecraft:honey_bottle"
+      }
+    ],
+    "result": {
+      "count": 1000,
+      "fluid": "kubejs:thirst_nourished_kubejs_blueberry_pine_nut_milk_strong_ready_1"
+    },
+    "type": "farmersrespite:brewing"
+  },
+  "cooking_compat:thirst_nourished/thirst_nourished_kubejs_blueberry_pine_nut_milk_strong_brew_1": {
+    "base": {
+      "count": 1000,
+      "fluid": "kubejs:juice_kubejs_chef_blueberry_pine_nut_milk_ready"
+    },
+    "brewingtime": 200,
+    "experience": 0.35,
+    "ingredients": [
+      {
+        "item": "minecraft:sugar"
+      },
+      {
+        "item": "minecraft:honey_bottle"
+      }
+    ],
+    "result": {
+      "count": 1000,
+      "fluid": "kubejs:thirst_nourished_kubejs_blueberry_pine_nut_milk_strong_ready_1"
+    },
+    "type": "farmersrespite:brewing"
+  },
+  "cooking_compat:thirst_nourished/thirst_nourished_kubejs_blueberry_pine_nut_milk_strong_pour_1": {
+    "amount": 250,
+    "container": {
+      "item": "minecraft:glass_bottle"
+    },
+    "fluid": "kubejs:thirst_nourished_kubejs_blueberry_pine_nut_milk_strong_ready_1",
+    "output": {
+      "count": 1,
+      "item": "kubejs:thirst_nourished_strong_kubejs_blueberry_pine_nut_milk"
+    },
+    "type": "farmersrespite:kettle_pouring"
+  },
+  "cooking_compat:thirst_nourished/thirst_nourished_kubejs_bolloom_fizz_brew_1": {
+    "base": {
+      "count": 1000,
+      "fluid": "kubejs:juice_kubejs_chef_bolloom_fizz_ready"
+    },
+    "brewingtime": 200,
+    "experience": 0.35,
+    "ingredients": [
+      {
+        "item": "minecraft:sugar"
+      }
+    ],
+    "result": {
+      "count": 1000,
+      "fluid": "kubejs:thirst_nourished_kubejs_bolloom_fizz_ready_1"
+    },
+    "type": "farmersrespite:brewing"
+  },
+  "cooking_compat:thirst_nourished/thirst_nourished_kubejs_bolloom_fizz_pour_1": {
+    "amount": 250,
+    "container": {
+      "item": "minecraft:glass_bottle"
+    },
+    "fluid": "kubejs:thirst_nourished_kubejs_bolloom_fizz_ready_1",
+    "output": {
+      "count": 1,
+      "item": "kubejs:thirst_nourished_kubejs_bolloom_fizz"
+    },
+    "type": "farmersrespite:kettle_pouring"
+  },
+  "cooking_compat:thirst_nourished/thirst_nourished_kubejs_bolloom_fizz_strengthen_1": {
+    "base": {
+      "count": 1000,
+      "fluid": "kubejs:thirst_nourished_kubejs_bolloom_fizz_ready_1"
+    },
+    "brewingtime": 200,
+    "experience": 0.35,
+    "ingredients": [
+      {
+        "item": "minecraft:honey_bottle"
+      }
+    ],
+    "result": {
+      "count": 1000,
+      "fluid": "kubejs:thirst_nourished_kubejs_bolloom_fizz_strong_ready_1"
+    },
+    "type": "farmersrespite:brewing"
+  },
+  "cooking_compat:thirst_nourished/thirst_nourished_kubejs_bolloom_fizz_strong_brew_1": {
+    "base": {
+      "count": 1000,
+      "fluid": "kubejs:juice_kubejs_chef_bolloom_fizz_ready"
+    },
+    "brewingtime": 200,
+    "experience": 0.35,
+    "ingredients": [
+      {
+        "item": "minecraft:sugar"
+      },
+      {
+        "item": "minecraft:honey_bottle"
+      }
+    ],
+    "result": {
+      "count": 1000,
+      "fluid": "kubejs:thirst_nourished_kubejs_bolloom_fizz_strong_ready_1"
+    },
+    "type": "farmersrespite:brewing"
+  },
+  "cooking_compat:thirst_nourished/thirst_nourished_kubejs_bolloom_fizz_strong_pour_1": {
+    "amount": 250,
+    "container": {
+      "item": "minecraft:glass_bottle"
+    },
+    "fluid": "kubejs:thirst_nourished_kubejs_bolloom_fizz_strong_ready_1",
+    "output": {
+      "count": 1,
+      "item": "kubejs:thirst_nourished_strong_kubejs_bolloom_fizz"
+    },
+    "type": "farmersrespite:kettle_pouring"
+  },
+  "cooking_compat:thirst_nourished/thirst_nourished_kubejs_cactus_agua_fresca_brew_1": {
+    "base": {
+      "count": 1000,
+      "fluid": "kubejs:juice_kubejs_chef_cactus_agua_fresca_ready"
+    },
+    "brewingtime": 200,
+    "experience": 0.35,
+    "ingredients": [
+      {
+        "item": "minecraft:sugar"
+      }
+    ],
+    "result": {
+      "count": 1000,
+      "fluid": "kubejs:thirst_nourished_kubejs_cactus_agua_fresca_ready_1"
+    },
+    "type": "farmersrespite:brewing"
+  },
+  "cooking_compat:thirst_nourished/thirst_nourished_kubejs_cactus_agua_fresca_pour_1": {
+    "amount": 250,
+    "container": {
+      "item": "minecraft:glass_bottle"
+    },
+    "fluid": "kubejs:thirst_nourished_kubejs_cactus_agua_fresca_ready_1",
+    "output": {
+      "count": 1,
+      "item": "kubejs:thirst_nourished_kubejs_cactus_agua_fresca"
+    },
+    "type": "farmersrespite:kettle_pouring"
+  },
+  "cooking_compat:thirst_nourished/thirst_nourished_kubejs_cactus_agua_fresca_strengthen_1": {
+    "base": {
+      "count": 1000,
+      "fluid": "kubejs:thirst_nourished_kubejs_cactus_agua_fresca_ready_1"
+    },
+    "brewingtime": 200,
+    "experience": 0.35,
+    "ingredients": [
+      {
+        "item": "minecraft:honey_bottle"
+      }
+    ],
+    "result": {
+      "count": 1000,
+      "fluid": "kubejs:thirst_nourished_kubejs_cactus_agua_fresca_strong_ready_1"
+    },
+    "type": "farmersrespite:brewing"
+  },
+  "cooking_compat:thirst_nourished/thirst_nourished_kubejs_cactus_agua_fresca_strong_brew_1": {
+    "base": {
+      "count": 1000,
+      "fluid": "kubejs:juice_kubejs_chef_cactus_agua_fresca_ready"
+    },
+    "brewingtime": 200,
+    "experience": 0.35,
+    "ingredients": [
+      {
+        "item": "minecraft:sugar"
+      },
+      {
+        "item": "minecraft:honey_bottle"
+      }
+    ],
+    "result": {
+      "count": 1000,
+      "fluid": "kubejs:thirst_nourished_kubejs_cactus_agua_fresca_strong_ready_1"
+    },
+    "type": "farmersrespite:brewing"
+  },
+  "cooking_compat:thirst_nourished/thirst_nourished_kubejs_cactus_agua_fresca_strong_pour_1": {
+    "amount": 250,
+    "container": {
+      "item": "minecraft:glass_bottle"
+    },
+    "fluid": "kubejs:thirst_nourished_kubejs_cactus_agua_fresca_strong_ready_1",
+    "output": {
+      "count": 1,
+      "item": "kubejs:thirst_nourished_strong_kubejs_cactus_agua_fresca"
+    },
+    "type": "farmersrespite:kettle_pouring"
+  },
+  "cooking_compat:thirst_nourished/thirst_nourished_kubejs_cantaloupe_cooler_brew_1": {
+    "base": {
+      "count": 1000,
+      "fluid": "kubejs:juice_kubejs_chef_cantaloupe_cooler_ready"
+    },
+    "brewingtime": 200,
+    "experience": 0.35,
+    "ingredients": [
+      {
+        "item": "minecraft:sugar"
+      }
+    ],
+    "result": {
+      "count": 1000,
+      "fluid": "kubejs:thirst_nourished_kubejs_cantaloupe_cooler_ready_1"
+    },
+    "type": "farmersrespite:brewing"
+  },
+  "cooking_compat:thirst_nourished/thirst_nourished_kubejs_cantaloupe_cooler_pour_1": {
+    "amount": 250,
+    "container": {
+      "item": "minecraft:glass_bottle"
+    },
+    "fluid": "kubejs:thirst_nourished_kubejs_cantaloupe_cooler_ready_1",
+    "output": {
+      "count": 1,
+      "item": "kubejs:thirst_nourished_kubejs_cantaloupe_cooler"
+    },
+    "type": "farmersrespite:kettle_pouring"
+  },
+  "cooking_compat:thirst_nourished/thirst_nourished_kubejs_cantaloupe_cooler_strengthen_1": {
+    "base": {
+      "count": 1000,
+      "fluid": "kubejs:thirst_nourished_kubejs_cantaloupe_cooler_ready_1"
+    },
+    "brewingtime": 200,
+    "experience": 0.35,
+    "ingredients": [
+      {
+        "item": "minecraft:honey_bottle"
+      }
+    ],
+    "result": {
+      "count": 1000,
+      "fluid": "kubejs:thirst_nourished_kubejs_cantaloupe_cooler_strong_ready_1"
+    },
+    "type": "farmersrespite:brewing"
+  },
+  "cooking_compat:thirst_nourished/thirst_nourished_kubejs_cantaloupe_cooler_strong_brew_1": {
+    "base": {
+      "count": 1000,
+      "fluid": "kubejs:juice_kubejs_chef_cantaloupe_cooler_ready"
+    },
+    "brewingtime": 200,
+    "experience": 0.35,
+    "ingredients": [
+      {
+        "item": "minecraft:sugar"
+      },
+      {
+        "item": "minecraft:honey_bottle"
+      }
+    ],
+    "result": {
+      "count": 1000,
+      "fluid": "kubejs:thirst_nourished_kubejs_cantaloupe_cooler_strong_ready_1"
+    },
+    "type": "farmersrespite:brewing"
+  },
+  "cooking_compat:thirst_nourished/thirst_nourished_kubejs_cantaloupe_cooler_strong_pour_1": {
+    "amount": 250,
+    "container": {
+      "item": "minecraft:glass_bottle"
+    },
+    "fluid": "kubejs:thirst_nourished_kubejs_cantaloupe_cooler_strong_ready_1",
+    "output": {
+      "count": 1,
+      "item": "kubejs:thirst_nourished_strong_kubejs_cantaloupe_cooler"
+    },
+    "type": "farmersrespite:kettle_pouring"
+  },
+  "cooking_compat:thirst_nourished/thirst_nourished_kubejs_carrot_apple_tonic_brew_1": {
+    "base": {
+      "count": 1000,
+      "fluid": "kubejs:juice_kubejs_chef_carrot_apple_tonic_ready"
+    },
+    "brewingtime": 200,
+    "experience": 0.35,
+    "ingredients": [
+      {
+        "item": "minecraft:sugar"
+      }
+    ],
+    "result": {
+      "count": 1000,
+      "fluid": "kubejs:thirst_nourished_kubejs_carrot_apple_tonic_ready_1"
+    },
+    "type": "farmersrespite:brewing"
+  },
+  "cooking_compat:thirst_nourished/thirst_nourished_kubejs_carrot_apple_tonic_pour_1": {
+    "amount": 250,
+    "container": {
+      "item": "minecraft:glass_bottle"
+    },
+    "fluid": "kubejs:thirst_nourished_kubejs_carrot_apple_tonic_ready_1",
+    "output": {
+      "count": 1,
+      "item": "kubejs:thirst_nourished_kubejs_carrot_apple_tonic"
+    },
+    "type": "farmersrespite:kettle_pouring"
+  },
+  "cooking_compat:thirst_nourished/thirst_nourished_kubejs_carrot_apple_tonic_strengthen_1": {
+    "base": {
+      "count": 1000,
+      "fluid": "kubejs:thirst_nourished_kubejs_carrot_apple_tonic_ready_1"
+    },
+    "brewingtime": 200,
+    "experience": 0.35,
+    "ingredients": [
+      {
+        "item": "minecraft:honey_bottle"
+      }
+    ],
+    "result": {
+      "count": 1000,
+      "fluid": "kubejs:thirst_nourished_kubejs_carrot_apple_tonic_strong_ready_1"
+    },
+    "type": "farmersrespite:brewing"
+  },
+  "cooking_compat:thirst_nourished/thirst_nourished_kubejs_carrot_apple_tonic_strong_brew_1": {
+    "base": {
+      "count": 1000,
+      "fluid": "kubejs:juice_kubejs_chef_carrot_apple_tonic_ready"
+    },
+    "brewingtime": 200,
+    "experience": 0.35,
+    "ingredients": [
+      {
+        "item": "minecraft:sugar"
+      },
+      {
+        "item": "minecraft:honey_bottle"
+      }
+    ],
+    "result": {
+      "count": 1000,
+      "fluid": "kubejs:thirst_nourished_kubejs_carrot_apple_tonic_strong_ready_1"
+    },
+    "type": "farmersrespite:brewing"
+  },
+  "cooking_compat:thirst_nourished/thirst_nourished_kubejs_carrot_apple_tonic_strong_pour_1": {
+    "amount": 250,
+    "container": {
+      "item": "minecraft:glass_bottle"
+    },
+    "fluid": "kubejs:thirst_nourished_kubejs_carrot_apple_tonic_strong_ready_1",
+    "output": {
+      "count": 1,
+      "item": "kubejs:thirst_nourished_strong_kubejs_carrot_apple_tonic"
+    },
+    "type": "farmersrespite:kettle_pouring"
+  },
+  "cooking_compat:thirst_nourished/thirst_nourished_kubejs_chorus_fizz_brew_1": {
+    "base": {
+      "count": 1000,
+      "fluid": "kubejs:juice_kubejs_chef_chorus_fizz_ready"
+    },
+    "brewingtime": 200,
+    "experience": 0.35,
+    "ingredients": [
+      {
+        "item": "minecraft:sugar"
+      }
+    ],
+    "result": {
+      "count": 1000,
+      "fluid": "kubejs:thirst_nourished_kubejs_chorus_fizz_ready_1"
+    },
+    "type": "farmersrespite:brewing"
+  },
+  "cooking_compat:thirst_nourished/thirst_nourished_kubejs_chorus_fizz_pour_1": {
+    "amount": 250,
+    "container": {
+      "item": "minecraft:glass_bottle"
+    },
+    "fluid": "kubejs:thirst_nourished_kubejs_chorus_fizz_ready_1",
+    "output": {
+      "count": 1,
+      "item": "kubejs:thirst_nourished_kubejs_chorus_fizz"
+    },
+    "type": "farmersrespite:kettle_pouring"
+  },
+  "cooking_compat:thirst_nourished/thirst_nourished_kubejs_chorus_fizz_strengthen_1": {
+    "base": {
+      "count": 1000,
+      "fluid": "kubejs:thirst_nourished_kubejs_chorus_fizz_ready_1"
+    },
+    "brewingtime": 200,
+    "experience": 0.35,
+    "ingredients": [
+      {
+        "item": "minecraft:honey_bottle"
+      }
+    ],
+    "result": {
+      "count": 1000,
+      "fluid": "kubejs:thirst_nourished_kubejs_chorus_fizz_strong_ready_1"
+    },
+    "type": "farmersrespite:brewing"
+  },
+  "cooking_compat:thirst_nourished/thirst_nourished_kubejs_chorus_fizz_strong_brew_1": {
+    "base": {
+      "count": 1000,
+      "fluid": "kubejs:juice_kubejs_chef_chorus_fizz_ready"
+    },
+    "brewingtime": 200,
+    "experience": 0.35,
+    "ingredients": [
+      {
+        "item": "minecraft:sugar"
+      },
+      {
+        "item": "minecraft:honey_bottle"
+      }
+    ],
+    "result": {
+      "count": 1000,
+      "fluid": "kubejs:thirst_nourished_kubejs_chorus_fizz_strong_ready_1"
+    },
+    "type": "farmersrespite:brewing"
+  },
+  "cooking_compat:thirst_nourished/thirst_nourished_kubejs_chorus_fizz_strong_pour_1": {
+    "amount": 250,
+    "container": {
+      "item": "minecraft:glass_bottle"
+    },
+    "fluid": "kubejs:thirst_nourished_kubejs_chorus_fizz_strong_ready_1",
+    "output": {
+      "count": 1,
+      "item": "kubejs:thirst_nourished_strong_kubejs_chorus_fizz"
+    },
+    "type": "farmersrespite:kettle_pouring"
+  },
+  "cooking_compat:thirst_nourished/thirst_nourished_kubejs_glow_berry_spritz_brew_1": {
+    "base": {
+      "count": 1000,
+      "fluid": "kubejs:juice_kubejs_chef_glow_berry_spritz_ready"
+    },
+    "brewingtime": 200,
+    "experience": 0.35,
+    "ingredients": [
+      {
+        "item": "minecraft:sugar"
+      }
+    ],
+    "result": {
+      "count": 1000,
+      "fluid": "kubejs:thirst_nourished_kubejs_glow_berry_spritz_ready_1"
+    },
+    "type": "farmersrespite:brewing"
+  },
+  "cooking_compat:thirst_nourished/thirst_nourished_kubejs_glow_berry_spritz_pour_1": {
+    "amount": 250,
+    "container": {
+      "item": "minecraft:glass_bottle"
+    },
+    "fluid": "kubejs:thirst_nourished_kubejs_glow_berry_spritz_ready_1",
+    "output": {
+      "count": 1,
+      "item": "kubejs:thirst_nourished_kubejs_glow_berry_spritz"
+    },
+    "type": "farmersrespite:kettle_pouring"
+  },
+  "cooking_compat:thirst_nourished/thirst_nourished_kubejs_glow_berry_spritz_strengthen_1": {
+    "base": {
+      "count": 1000,
+      "fluid": "kubejs:thirst_nourished_kubejs_glow_berry_spritz_ready_1"
+    },
+    "brewingtime": 200,
+    "experience": 0.35,
+    "ingredients": [
+      {
+        "item": "minecraft:honey_bottle"
+      }
+    ],
+    "result": {
+      "count": 1000,
+      "fluid": "kubejs:thirst_nourished_kubejs_glow_berry_spritz_strong_ready_1"
+    },
+    "type": "farmersrespite:brewing"
+  },
+  "cooking_compat:thirst_nourished/thirst_nourished_kubejs_glow_berry_spritz_strong_brew_1": {
+    "base": {
+      "count": 1000,
+      "fluid": "kubejs:juice_kubejs_chef_glow_berry_spritz_ready"
+    },
+    "brewingtime": 200,
+    "experience": 0.35,
+    "ingredients": [
+      {
+        "item": "minecraft:sugar"
+      },
+      {
+        "item": "minecraft:honey_bottle"
+      }
+    ],
+    "result": {
+      "count": 1000,
+      "fluid": "kubejs:thirst_nourished_kubejs_glow_berry_spritz_strong_ready_1"
+    },
+    "type": "farmersrespite:brewing"
+  },
+  "cooking_compat:thirst_nourished/thirst_nourished_kubejs_glow_berry_spritz_strong_pour_1": {
+    "amount": 250,
+    "container": {
+      "item": "minecraft:glass_bottle"
+    },
+    "fluid": "kubejs:thirst_nourished_kubejs_glow_berry_spritz_strong_ready_1",
+    "output": {
+      "count": 1,
+      "item": "kubejs:thirst_nourished_strong_kubejs_glow_berry_spritz"
+    },
+    "type": "farmersrespite:kettle_pouring"
+  },
+  "cooking_compat:thirst_nourished/thirst_nourished_kubejs_green_apple_iced_tea_brew_1": {
+    "base": {
+      "count": 1000,
+      "fluid": "kubejs:juice_kubejs_chef_green_apple_iced_tea_ready"
+    },
+    "brewingtime": 200,
+    "experience": 0.35,
+    "ingredients": [
+      {
+        "item": "minecraft:sugar"
+      }
+    ],
+    "result": {
+      "count": 1000,
+      "fluid": "kubejs:thirst_nourished_kubejs_green_apple_iced_tea_ready_1"
+    },
+    "type": "farmersrespite:brewing"
+  },
+  "cooking_compat:thirst_nourished/thirst_nourished_kubejs_green_apple_iced_tea_pour_1": {
+    "amount": 250,
+    "container": {
+      "item": "minecraft:glass_bottle"
+    },
+    "fluid": "kubejs:thirst_nourished_kubejs_green_apple_iced_tea_ready_1",
+    "output": {
+      "count": 1,
+      "item": "kubejs:thirst_nourished_kubejs_green_apple_iced_tea"
+    },
+    "type": "farmersrespite:kettle_pouring"
+  },
+  "cooking_compat:thirst_nourished/thirst_nourished_kubejs_green_apple_iced_tea_strengthen_1": {
+    "base": {
+      "count": 1000,
+      "fluid": "kubejs:thirst_nourished_kubejs_green_apple_iced_tea_ready_1"
+    },
+    "brewingtime": 200,
+    "experience": 0.35,
+    "ingredients": [
+      {
+        "item": "minecraft:honey_bottle"
+      }
+    ],
+    "result": {
+      "count": 1000,
+      "fluid": "kubejs:thirst_nourished_kubejs_green_apple_iced_tea_strong_ready_1"
+    },
+    "type": "farmersrespite:brewing"
+  },
+  "cooking_compat:thirst_nourished/thirst_nourished_kubejs_green_apple_iced_tea_strong_brew_1": {
+    "base": {
+      "count": 1000,
+      "fluid": "kubejs:juice_kubejs_chef_green_apple_iced_tea_ready"
+    },
+    "brewingtime": 200,
+    "experience": 0.35,
+    "ingredients": [
+      {
+        "item": "minecraft:sugar"
+      },
+      {
+        "item": "minecraft:honey_bottle"
+      }
+    ],
+    "result": {
+      "count": 1000,
+      "fluid": "kubejs:thirst_nourished_kubejs_green_apple_iced_tea_strong_ready_1"
+    },
+    "type": "farmersrespite:brewing"
+  },
+  "cooking_compat:thirst_nourished/thirst_nourished_kubejs_green_apple_iced_tea_strong_pour_1": {
+    "amount": 250,
+    "container": {
+      "item": "minecraft:glass_bottle"
+    },
+    "fluid": "kubejs:thirst_nourished_kubejs_green_apple_iced_tea_strong_ready_1",
+    "output": {
+      "count": 1,
+      "item": "kubejs:thirst_nourished_strong_kubejs_green_apple_iced_tea"
+    },
+    "type": "farmersrespite:kettle_pouring"
+  },
+  "cooking_compat:thirst_nourished/thirst_nourished_kubejs_honey_green_tea_brew_1": {
+    "base": {
+      "count": 1000,
+      "fluid": "kubejs:juice_kubejs_chef_honey_green_tea_ready"
+    },
+    "brewingtime": 200,
+    "experience": 0.35,
+    "ingredients": [
+      {
+        "item": "festive_delight:cinnamon_powder"
+      }
+    ],
+    "result": {
+      "count": 1000,
+      "fluid": "kubejs:thirst_nourished_kubejs_honey_green_tea_ready_1"
+    },
+    "type": "farmersrespite:brewing"
+  },
+  "cooking_compat:thirst_nourished/thirst_nourished_kubejs_honey_green_tea_pour_1": {
+    "amount": 250,
+    "container": {
+      "item": "minecraft:glass_bottle"
+    },
+    "fluid": "kubejs:thirst_nourished_kubejs_honey_green_tea_ready_1",
+    "output": {
+      "count": 1,
+      "item": "kubejs:thirst_nourished_kubejs_honey_green_tea"
+    },
+    "type": "farmersrespite:kettle_pouring"
+  },
+  "cooking_compat:thirst_nourished/thirst_nourished_kubejs_honey_green_tea_strengthen_1": {
+    "base": {
+      "count": 1000,
+      "fluid": "kubejs:thirst_nourished_kubejs_honey_green_tea_ready_1"
+    },
+    "brewingtime": 200,
+    "experience": 0.35,
+    "ingredients": [
+      {
+        "item": "minecraft:honey_bottle"
+      }
+    ],
+    "result": {
+      "count": 1000,
+      "fluid": "kubejs:thirst_nourished_kubejs_honey_green_tea_strong_ready_1"
+    },
+    "type": "farmersrespite:brewing"
+  },
+  "cooking_compat:thirst_nourished/thirst_nourished_kubejs_honey_green_tea_strong_brew_1": {
+    "base": {
+      "count": 1000,
+      "fluid": "kubejs:juice_kubejs_chef_honey_green_tea_ready"
+    },
+    "brewingtime": 200,
+    "experience": 0.35,
+    "ingredients": [
+      {
+        "item": "festive_delight:cinnamon_powder"
+      },
+      {
+        "item": "minecraft:honey_bottle"
+      }
+    ],
+    "result": {
+      "count": 1000,
+      "fluid": "kubejs:thirst_nourished_kubejs_honey_green_tea_strong_ready_1"
+    },
+    "type": "farmersrespite:brewing"
+  },
+  "cooking_compat:thirst_nourished/thirst_nourished_kubejs_honey_green_tea_strong_pour_1": {
+    "amount": 250,
+    "container": {
+      "item": "minecraft:glass_bottle"
+    },
+    "fluid": "kubejs:thirst_nourished_kubejs_honey_green_tea_strong_ready_1",
+    "output": {
+      "count": 1,
+      "item": "kubejs:thirst_nourished_strong_kubejs_honey_green_tea"
+    },
+    "type": "farmersrespite:kettle_pouring"
+  },
+  "cooking_compat:thirst_nourished/thirst_nourished_kubejs_prickly_peach_smoothie_brew_1": {
+    "base": {
+      "count": 1000,
+      "fluid": "kubejs:juice_kubejs_chef_prickly_peach_smoothie_ready"
+    },
+    "brewingtime": 200,
+    "experience": 0.35,
+    "ingredients": [
+      {
+        "item": "minecraft:sugar"
+      }
+    ],
+    "result": {
+      "count": 1000,
+      "fluid": "kubejs:thirst_nourished_kubejs_prickly_peach_smoothie_ready_1"
+    },
+    "type": "farmersrespite:brewing"
+  },
+  "cooking_compat:thirst_nourished/thirst_nourished_kubejs_prickly_peach_smoothie_pour_1": {
+    "amount": 250,
+    "container": {
+      "item": "minecraft:glass_bottle"
+    },
+    "fluid": "kubejs:thirst_nourished_kubejs_prickly_peach_smoothie_ready_1",
+    "output": {
+      "count": 1,
+      "item": "kubejs:thirst_nourished_kubejs_prickly_peach_smoothie"
+    },
+    "type": "farmersrespite:kettle_pouring"
+  },
+  "cooking_compat:thirst_nourished/thirst_nourished_kubejs_prickly_peach_smoothie_strengthen_1": {
+    "base": {
+      "count": 1000,
+      "fluid": "kubejs:thirst_nourished_kubejs_prickly_peach_smoothie_ready_1"
+    },
+    "brewingtime": 200,
+    "experience": 0.35,
+    "ingredients": [
+      {
+        "item": "minecraft:honey_bottle"
+      }
+    ],
+    "result": {
+      "count": 1000,
+      "fluid": "kubejs:thirst_nourished_kubejs_prickly_peach_smoothie_strong_ready_1"
+    },
+    "type": "farmersrespite:brewing"
+  },
+  "cooking_compat:thirst_nourished/thirst_nourished_kubejs_prickly_peach_smoothie_strong_brew_1": {
+    "base": {
+      "count": 1000,
+      "fluid": "kubejs:juice_kubejs_chef_prickly_peach_smoothie_ready"
+    },
+    "brewingtime": 200,
+    "experience": 0.35,
+    "ingredients": [
+      {
+        "item": "minecraft:sugar"
+      },
+      {
+        "item": "minecraft:honey_bottle"
+      }
+    ],
+    "result": {
+      "count": 1000,
+      "fluid": "kubejs:thirst_nourished_kubejs_prickly_peach_smoothie_strong_ready_1"
+    },
+    "type": "farmersrespite:brewing"
+  },
+  "cooking_compat:thirst_nourished/thirst_nourished_kubejs_prickly_peach_smoothie_strong_pour_1": {
+    "amount": 250,
+    "container": {
+      "item": "minecraft:glass_bottle"
+    },
+    "fluid": "kubejs:thirst_nourished_kubejs_prickly_peach_smoothie_strong_ready_1",
+    "output": {
+      "count": 1,
+      "item": "kubejs:thirst_nourished_strong_kubejs_prickly_peach_smoothie"
+    },
+    "type": "farmersrespite:kettle_pouring"
+  },
+  "cooking_compat:thirst_nourished/thirst_nourished_kubejs_rice_horchata_brew_1": {
+    "base": {
+      "count": 1000,
+      "fluid": "kubejs:juice_kubejs_chef_rice_horchata_ready"
+    },
+    "brewingtime": 200,
+    "experience": 0.35,
+    "ingredients": [
+      {
+        "item": "minecraft:sugar"
+      }
+    ],
+    "result": {
+      "count": 1000,
+      "fluid": "kubejs:thirst_nourished_kubejs_rice_horchata_ready_1"
+    },
+    "type": "farmersrespite:brewing"
+  },
+  "cooking_compat:thirst_nourished/thirst_nourished_kubejs_rice_horchata_pour_1": {
+    "amount": 250,
+    "container": {
+      "item": "minecraft:glass_bottle"
+    },
+    "fluid": "kubejs:thirst_nourished_kubejs_rice_horchata_ready_1",
+    "output": {
+      "count": 1,
+      "item": "kubejs:thirst_nourished_kubejs_rice_horchata"
+    },
+    "type": "farmersrespite:kettle_pouring"
+  },
+  "cooking_compat:thirst_nourished/thirst_nourished_kubejs_rice_horchata_strengthen_1": {
+    "base": {
+      "count": 1000,
+      "fluid": "kubejs:thirst_nourished_kubejs_rice_horchata_ready_1"
+    },
+    "brewingtime": 200,
+    "experience": 0.35,
+    "ingredients": [
+      {
+        "item": "minecraft:honey_bottle"
+      }
+    ],
+    "result": {
+      "count": 1000,
+      "fluid": "kubejs:thirst_nourished_kubejs_rice_horchata_strong_ready_1"
+    },
+    "type": "farmersrespite:brewing"
+  },
+  "cooking_compat:thirst_nourished/thirst_nourished_kubejs_rice_horchata_strong_brew_1": {
+    "base": {
+      "count": 1000,
+      "fluid": "kubejs:juice_kubejs_chef_rice_horchata_ready"
+    },
+    "brewingtime": 200,
+    "experience": 0.35,
+    "ingredients": [
+      {
+        "item": "minecraft:sugar"
+      },
+      {
+        "item": "minecraft:honey_bottle"
+      }
+    ],
+    "result": {
+      "count": 1000,
+      "fluid": "kubejs:thirst_nourished_kubejs_rice_horchata_strong_ready_1"
+    },
+    "type": "farmersrespite:brewing"
+  },
+  "cooking_compat:thirst_nourished/thirst_nourished_kubejs_rice_horchata_strong_pour_1": {
+    "amount": 250,
+    "container": {
+      "item": "minecraft:glass_bottle"
+    },
+    "fluid": "kubejs:thirst_nourished_kubejs_rice_horchata_strong_ready_1",
+    "output": {
+      "count": 1,
+      "item": "kubejs:thirst_nourished_strong_kubejs_rice_horchata"
+    },
+    "type": "farmersrespite:kettle_pouring"
+  },
+  "cooking_compat:thirst_nourished/thirst_nourished_kubejs_roasted_acorn_latte_brew_1": {
+    "base": {
+      "count": 1000,
+      "fluid": "kubejs:juice_kubejs_chef_roasted_acorn_latte_ready"
+    },
+    "brewingtime": 200,
+    "experience": 0.35,
+    "ingredients": [
+      {
+        "item": "festive_delight:cinnamon_powder"
+      }
+    ],
+    "result": {
+      "count": 1000,
+      "fluid": "kubejs:thirst_nourished_kubejs_roasted_acorn_latte_ready_1"
+    },
+    "type": "farmersrespite:brewing"
+  },
+  "cooking_compat:thirst_nourished/thirst_nourished_kubejs_roasted_acorn_latte_pour_1": {
+    "amount": 250,
+    "container": {
+      "item": "minecraft:glass_bottle"
+    },
+    "fluid": "kubejs:thirst_nourished_kubejs_roasted_acorn_latte_ready_1",
+    "output": {
+      "count": 1,
+      "item": "kubejs:thirst_nourished_kubejs_roasted_acorn_latte"
+    },
+    "type": "farmersrespite:kettle_pouring"
+  },
+  "cooking_compat:thirst_nourished/thirst_nourished_kubejs_roasted_acorn_latte_strengthen_1": {
+    "base": {
+      "count": 1000,
+      "fluid": "kubejs:thirst_nourished_kubejs_roasted_acorn_latte_ready_1"
+    },
+    "brewingtime": 200,
+    "experience": 0.35,
+    "ingredients": [
+      {
+        "item": "minecraft:honey_bottle"
+      }
+    ],
+    "result": {
+      "count": 1000,
+      "fluid": "kubejs:thirst_nourished_kubejs_roasted_acorn_latte_strong_ready_1"
+    },
+    "type": "farmersrespite:brewing"
+  },
+  "cooking_compat:thirst_nourished/thirst_nourished_kubejs_roasted_acorn_latte_strong_brew_1": {
+    "base": {
+      "count": 1000,
+      "fluid": "kubejs:juice_kubejs_chef_roasted_acorn_latte_ready"
+    },
+    "brewingtime": 200,
+    "experience": 0.35,
+    "ingredients": [
+      {
+        "item": "festive_delight:cinnamon_powder"
+      },
+      {
+        "item": "minecraft:honey_bottle"
+      }
+    ],
+    "result": {
+      "count": 1000,
+      "fluid": "kubejs:thirst_nourished_kubejs_roasted_acorn_latte_strong_ready_1"
+    },
+    "type": "farmersrespite:brewing"
+  },
+  "cooking_compat:thirst_nourished/thirst_nourished_kubejs_roasted_acorn_latte_strong_pour_1": {
+    "amount": 250,
+    "container": {
+      "item": "minecraft:glass_bottle"
+    },
+    "fluid": "kubejs:thirst_nourished_kubejs_roasted_acorn_latte_strong_ready_1",
+    "output": {
+      "count": 1,
+      "item": "kubejs:thirst_nourished_strong_kubejs_roasted_acorn_latte"
+    },
+    "type": "farmersrespite:kettle_pouring"
+  },
+  "cooking_compat:thirst_nourished/thirst_nourished_kubejs_salmonberry_lemonade_brew_1": {
+    "base": {
+      "count": 1000,
+      "fluid": "kubejs:juice_kubejs_chef_salmonberry_lemonade_ready"
+    },
+    "brewingtime": 200,
+    "experience": 0.35,
+    "ingredients": [
+      {
+        "item": "minecraft:sugar"
+      }
+    ],
+    "result": {
+      "count": 1000,
+      "fluid": "kubejs:thirst_nourished_kubejs_salmonberry_lemonade_ready_1"
+    },
+    "type": "farmersrespite:brewing"
+  },
+  "cooking_compat:thirst_nourished/thirst_nourished_kubejs_salmonberry_lemonade_pour_1": {
+    "amount": 250,
+    "container": {
+      "item": "minecraft:glass_bottle"
+    },
+    "fluid": "kubejs:thirst_nourished_kubejs_salmonberry_lemonade_ready_1",
+    "output": {
+      "count": 1,
+      "item": "kubejs:thirst_nourished_kubejs_salmonberry_lemonade"
+    },
+    "type": "farmersrespite:kettle_pouring"
+  },
+  "cooking_compat:thirst_nourished/thirst_nourished_kubejs_salmonberry_lemonade_strengthen_1": {
+    "base": {
+      "count": 1000,
+      "fluid": "kubejs:thirst_nourished_kubejs_salmonberry_lemonade_ready_1"
+    },
+    "brewingtime": 200,
+    "experience": 0.35,
+    "ingredients": [
+      {
+        "item": "minecraft:honey_bottle"
+      }
+    ],
+    "result": {
+      "count": 1000,
+      "fluid": "kubejs:thirst_nourished_kubejs_salmonberry_lemonade_strong_ready_1"
+    },
+    "type": "farmersrespite:brewing"
+  },
+  "cooking_compat:thirst_nourished/thirst_nourished_kubejs_salmonberry_lemonade_strong_brew_1": {
+    "base": {
+      "count": 1000,
+      "fluid": "kubejs:juice_kubejs_chef_salmonberry_lemonade_ready"
+    },
+    "brewingtime": 200,
+    "experience": 0.35,
+    "ingredients": [
+      {
+        "item": "minecraft:sugar"
+      },
+      {
+        "item": "minecraft:honey_bottle"
+      }
+    ],
+    "result": {
+      "count": 1000,
+      "fluid": "kubejs:thirst_nourished_kubejs_salmonberry_lemonade_strong_ready_1"
+    },
+    "type": "farmersrespite:brewing"
+  },
+  "cooking_compat:thirst_nourished/thirst_nourished_kubejs_salmonberry_lemonade_strong_pour_1": {
+    "amount": 250,
+    "container": {
+      "item": "minecraft:glass_bottle"
+    },
+    "fluid": "kubejs:thirst_nourished_kubejs_salmonberry_lemonade_strong_ready_1",
+    "output": {
+      "count": 1,
+      "item": "kubejs:thirst_nourished_strong_kubejs_salmonberry_lemonade"
+    },
+    "type": "farmersrespite:kettle_pouring"
+  },
+  "cooking_compat:thirst_nourished/thirst_nourished_kubejs_sea_grape_refresher_brew_1": {
+    "base": {
+      "count": 1000,
+      "fluid": "kubejs:juice_kubejs_chef_sea_grape_refresher_ready"
+    },
+    "brewingtime": 200,
+    "experience": 0.35,
+    "ingredients": [
+      {
+        "item": "minecraft:sugar"
+      }
+    ],
+    "result": {
+      "count": 1000,
+      "fluid": "kubejs:thirst_nourished_kubejs_sea_grape_refresher_ready_1"
+    },
+    "type": "farmersrespite:brewing"
+  },
+  "cooking_compat:thirst_nourished/thirst_nourished_kubejs_sea_grape_refresher_pour_1": {
+    "amount": 250,
+    "container": {
+      "item": "minecraft:glass_bottle"
+    },
+    "fluid": "kubejs:thirst_nourished_kubejs_sea_grape_refresher_ready_1",
+    "output": {
+      "count": 1,
+      "item": "kubejs:thirst_nourished_kubejs_sea_grape_refresher"
+    },
+    "type": "farmersrespite:kettle_pouring"
+  },
+  "cooking_compat:thirst_nourished/thirst_nourished_kubejs_sea_grape_refresher_strengthen_1": {
+    "base": {
+      "count": 1000,
+      "fluid": "kubejs:thirst_nourished_kubejs_sea_grape_refresher_ready_1"
+    },
+    "brewingtime": 200,
+    "experience": 0.35,
+    "ingredients": [
+      {
+        "item": "minecraft:honey_bottle"
+      }
+    ],
+    "result": {
+      "count": 1000,
+      "fluid": "kubejs:thirst_nourished_kubejs_sea_grape_refresher_strong_ready_1"
+    },
+    "type": "farmersrespite:brewing"
+  },
+  "cooking_compat:thirst_nourished/thirst_nourished_kubejs_sea_grape_refresher_strong_brew_1": {
+    "base": {
+      "count": 1000,
+      "fluid": "kubejs:juice_kubejs_chef_sea_grape_refresher_ready"
+    },
+    "brewingtime": 200,
+    "experience": 0.35,
+    "ingredients": [
+      {
+        "item": "minecraft:sugar"
+      },
+      {
+        "item": "minecraft:honey_bottle"
+      }
+    ],
+    "result": {
+      "count": 1000,
+      "fluid": "kubejs:thirst_nourished_kubejs_sea_grape_refresher_strong_ready_1"
+    },
+    "type": "farmersrespite:brewing"
+  },
+  "cooking_compat:thirst_nourished/thirst_nourished_kubejs_sea_grape_refresher_strong_pour_1": {
+    "amount": 250,
+    "container": {
+      "item": "minecraft:glass_bottle"
+    },
+    "fluid": "kubejs:thirst_nourished_kubejs_sea_grape_refresher_strong_ready_1",
+    "output": {
+      "count": 1,
+      "item": "kubejs:thirst_nourished_strong_kubejs_sea_grape_refresher"
+    },
+    "type": "farmersrespite:kettle_pouring"
+  },
+  "cooking_compat:thirst_nourished/thirst_nourished_kubejs_spiced_apple_cider_brew_1": {
+    "base": {
+      "count": 1000,
+      "fluid": "kubejs:juice_kubejs_chef_spiced_apple_cider_ready"
+    },
+    "brewingtime": 200,
+    "experience": 0.35,
+    "ingredients": [
+      {
+        "item": "minecraft:sugar"
+      }
+    ],
+    "result": {
+      "count": 1000,
+      "fluid": "kubejs:thirst_nourished_kubejs_spiced_apple_cider_ready_1"
+    },
+    "type": "farmersrespite:brewing"
+  },
+  "cooking_compat:thirst_nourished/thirst_nourished_kubejs_spiced_apple_cider_pour_1": {
+    "amount": 250,
+    "container": {
+      "item": "minecraft:glass_bottle"
+    },
+    "fluid": "kubejs:thirst_nourished_kubejs_spiced_apple_cider_ready_1",
+    "output": {
+      "count": 1,
+      "item": "kubejs:thirst_nourished_kubejs_spiced_apple_cider"
+    },
+    "type": "farmersrespite:kettle_pouring"
+  },
+  "cooking_compat:thirst_nourished/thirst_nourished_kubejs_spiced_apple_cider_strengthen_1": {
+    "base": {
+      "count": 1000,
+      "fluid": "kubejs:thirst_nourished_kubejs_spiced_apple_cider_ready_1"
+    },
+    "brewingtime": 200,
+    "experience": 0.35,
+    "ingredients": [
+      {
+        "item": "minecraft:honey_bottle"
+      }
+    ],
+    "result": {
+      "count": 1000,
+      "fluid": "kubejs:thirst_nourished_kubejs_spiced_apple_cider_strong_ready_1"
+    },
+    "type": "farmersrespite:brewing"
+  },
+  "cooking_compat:thirst_nourished/thirst_nourished_kubejs_spiced_apple_cider_strong_brew_1": {
+    "base": {
+      "count": 1000,
+      "fluid": "kubejs:juice_kubejs_chef_spiced_apple_cider_ready"
+    },
+    "brewingtime": 200,
+    "experience": 0.35,
+    "ingredients": [
+      {
+        "item": "minecraft:sugar"
+      },
+      {
+        "item": "minecraft:honey_bottle"
+      }
+    ],
+    "result": {
+      "count": 1000,
+      "fluid": "kubejs:thirst_nourished_kubejs_spiced_apple_cider_strong_ready_1"
+    },
+    "type": "farmersrespite:brewing"
+  },
+  "cooking_compat:thirst_nourished/thirst_nourished_kubejs_spiced_apple_cider_strong_pour_1": {
+    "amount": 250,
+    "container": {
+      "item": "minecraft:glass_bottle"
+    },
+    "fluid": "kubejs:thirst_nourished_kubejs_spiced_apple_cider_strong_ready_1",
+    "output": {
+      "count": 1,
+      "item": "kubejs:thirst_nourished_strong_kubejs_spiced_apple_cider"
+    },
+    "type": "farmersrespite:kettle_pouring"
+  },
+  "cooking_compat:thirst_nourished/thirst_nourished_kubejs_sweet_berry_soda_brew_1": {
+    "base": {
+      "count": 1000,
+      "fluid": "kubejs:juice_kubejs_chef_sweet_berry_soda_ready"
+    },
+    "brewingtime": 200,
+    "experience": 0.35,
+    "ingredients": [
+      {
+        "item": "minecraft:sugar"
+      }
+    ],
+    "result": {
+      "count": 1000,
+      "fluid": "kubejs:thirst_nourished_kubejs_sweet_berry_soda_ready_1"
+    },
+    "type": "farmersrespite:brewing"
+  },
+  "cooking_compat:thirst_nourished/thirst_nourished_kubejs_sweet_berry_soda_pour_1": {
+    "amount": 250,
+    "container": {
+      "item": "minecraft:glass_bottle"
+    },
+    "fluid": "kubejs:thirst_nourished_kubejs_sweet_berry_soda_ready_1",
+    "output": {
+      "count": 1,
+      "item": "kubejs:thirst_nourished_kubejs_sweet_berry_soda"
+    },
+    "type": "farmersrespite:kettle_pouring"
+  },
+  "cooking_compat:thirst_nourished/thirst_nourished_kubejs_sweet_berry_soda_strengthen_1": {
+    "base": {
+      "count": 1000,
+      "fluid": "kubejs:thirst_nourished_kubejs_sweet_berry_soda_ready_1"
+    },
+    "brewingtime": 200,
+    "experience": 0.35,
+    "ingredients": [
+      {
+        "item": "minecraft:honey_bottle"
+      }
+    ],
+    "result": {
+      "count": 1000,
+      "fluid": "kubejs:thirst_nourished_kubejs_sweet_berry_soda_strong_ready_1"
+    },
+    "type": "farmersrespite:brewing"
+  },
+  "cooking_compat:thirst_nourished/thirst_nourished_kubejs_sweet_berry_soda_strong_brew_1": {
+    "base": {
+      "count": 1000,
+      "fluid": "kubejs:juice_kubejs_chef_sweet_berry_soda_ready"
+    },
+    "brewingtime": 200,
+    "experience": 0.35,
+    "ingredients": [
+      {
+        "item": "minecraft:sugar"
+      },
+      {
+        "item": "minecraft:honey_bottle"
+      }
+    ],
+    "result": {
+      "count": 1000,
+      "fluid": "kubejs:thirst_nourished_kubejs_sweet_berry_soda_strong_ready_1"
+    },
+    "type": "farmersrespite:brewing"
+  },
+  "cooking_compat:thirst_nourished/thirst_nourished_kubejs_sweet_berry_soda_strong_pour_1": {
+    "amount": 250,
+    "container": {
+      "item": "minecraft:glass_bottle"
+    },
+    "fluid": "kubejs:thirst_nourished_kubejs_sweet_berry_soda_strong_ready_1",
+    "output": {
+      "count": 1,
+      "item": "kubejs:thirst_nourished_strong_kubejs_sweet_berry_soda"
+    },
+    "type": "farmersrespite:kettle_pouring"
+  },
+  "cooking_compat:thirst_nourished/thirst_nourished_kubejs_yucca_root_beer_brew_1": {
+    "base": {
+      "count": 1000,
+      "fluid": "kubejs:juice_kubejs_chef_yucca_root_beer_ready"
+    },
+    "brewingtime": 200,
+    "experience": 0.35,
+    "ingredients": [
+      {
+        "item": "minecraft:sugar"
+      }
+    ],
+    "result": {
+      "count": 1000,
+      "fluid": "kubejs:thirst_nourished_kubejs_yucca_root_beer_ready_1"
+    },
+    "type": "farmersrespite:brewing"
+  },
+  "cooking_compat:thirst_nourished/thirst_nourished_kubejs_yucca_root_beer_pour_1": {
+    "amount": 250,
+    "container": {
+      "item": "minecraft:glass_bottle"
+    },
+    "fluid": "kubejs:thirst_nourished_kubejs_yucca_root_beer_ready_1",
+    "output": {
+      "count": 1,
+      "item": "kubejs:thirst_nourished_kubejs_yucca_root_beer"
+    },
+    "type": "farmersrespite:kettle_pouring"
+  },
+  "cooking_compat:thirst_nourished/thirst_nourished_kubejs_yucca_root_beer_strengthen_1": {
+    "base": {
+      "count": 1000,
+      "fluid": "kubejs:thirst_nourished_kubejs_yucca_root_beer_ready_1"
+    },
+    "brewingtime": 200,
+    "experience": 0.35,
+    "ingredients": [
+      {
+        "item": "minecraft:honey_bottle"
+      }
+    ],
+    "result": {
+      "count": 1000,
+      "fluid": "kubejs:thirst_nourished_kubejs_yucca_root_beer_strong_ready_1"
+    },
+    "type": "farmersrespite:brewing"
+  },
+  "cooking_compat:thirst_nourished/thirst_nourished_kubejs_yucca_root_beer_strong_brew_1": {
+    "base": {
+      "count": 1000,
+      "fluid": "kubejs:juice_kubejs_chef_yucca_root_beer_ready"
+    },
+    "brewingtime": 200,
+    "experience": 0.35,
+    "ingredients": [
+      {
+        "item": "minecraft:sugar"
+      },
+      {
+        "item": "minecraft:honey_bottle"
+      }
+    ],
+    "result": {
+      "count": 1000,
+      "fluid": "kubejs:thirst_nourished_kubejs_yucca_root_beer_strong_ready_1"
+    },
+    "type": "farmersrespite:brewing"
+  },
+  "cooking_compat:thirst_nourished/thirst_nourished_kubejs_yucca_root_beer_strong_pour_1": {
+    "amount": 250,
+    "container": {
+      "item": "minecraft:glass_bottle"
+    },
+    "fluid": "kubejs:thirst_nourished_kubejs_yucca_root_beer_strong_ready_1",
+    "output": {
+      "count": 1,
+      "item": "kubejs:thirst_nourished_strong_kubejs_yucca_root_beer"
     },
     "type": "farmersrespite:kettle_pouring"
   },
@@ -7852,6 +10009,435 @@ const COOKING_COMPAT_RECIPES = {
     },
     "type": "farmersrespite:brewing"
   },
+  "kubejs:chef/acorn_mocha": {
+    "base": {
+      "count": 1000,
+      "fluid": "minecraft:water"
+    },
+    "brewingtime": 200,
+    "experience": 0.35,
+    "ingredients": [
+      {
+        "item": "delightful:acorn"
+      },
+      {
+        "item": "farmersrespite:coffee_berries"
+      },
+      {
+        "item": "farmersdelight:milk_bottle"
+      },
+      {
+        "item": "minecraft:sugar"
+      }
+    ],
+    "result": {
+      "count": 1000,
+      "fluid": "kubejs:juice_kubejs_chef_acorn_mocha_ready"
+    },
+    "type": "farmersrespite:brewing"
+  },
+  "kubejs:chef/banana_milkshake": {
+    "base": {
+      "count": 1000,
+      "fluid": "minecraft:water"
+    },
+    "brewingtime": 200,
+    "experience": 0.35,
+    "ingredients": [
+      {
+        "item": "alexsmobs:banana"
+      },
+      {
+        "item": "farmersdelight:milk_bottle"
+      },
+      {
+        "item": "minecraft:sugar"
+      }
+    ],
+    "result": {
+      "count": 1000,
+      "fluid": "kubejs:juice_kubejs_chef_banana_milkshake_ready"
+    },
+    "type": "farmersrespite:brewing"
+  },
+  "kubejs:chef/blueberry_pine_nut_milk": {
+    "base": {
+      "count": 1000,
+      "fluid": "minecraft:water"
+    },
+    "brewingtime": 200,
+    "experience": 0.35,
+    "ingredients": [
+      {
+        "item": "biomeswevegone:blueberries"
+      },
+      {
+        "item": "alexscaves:pine_nuts"
+      },
+      {
+        "item": "farmersdelight:milk_bottle"
+      }
+    ],
+    "result": {
+      "count": 1000,
+      "fluid": "kubejs:juice_kubejs_chef_blueberry_pine_nut_milk_ready"
+    },
+    "type": "farmersrespite:brewing"
+  },
+  "kubejs:chef/bolloom_fizz": {
+    "base": {
+      "count": 1000,
+      "fluid": "minecraft:water"
+    },
+    "brewingtime": 200,
+    "experience": 0.35,
+    "ingredients": [
+      {
+        "item": "endergetic:bolloom_fruit"
+      },
+      {
+        "item": "minecraft:sugar"
+      }
+    ],
+    "result": {
+      "count": 1000,
+      "fluid": "kubejs:juice_kubejs_chef_bolloom_fizz_ready"
+    },
+    "type": "farmersrespite:brewing"
+  },
+  "kubejs:chef/cactus_agua_fresca": {
+    "base": {
+      "count": 1000,
+      "fluid": "minecraft:water"
+    },
+    "brewingtime": 200,
+    "experience": 0.35,
+    "ingredients": [
+      {
+        "item": "delightful:cactus_flesh"
+      },
+      {
+        "item": "minecraft:sugar"
+      }
+    ],
+    "result": {
+      "count": 1000,
+      "fluid": "kubejs:juice_kubejs_chef_cactus_agua_fresca_ready"
+    },
+    "type": "farmersrespite:brewing"
+  },
+  "kubejs:chef/cantaloupe_cooler": {
+    "base": {
+      "count": 1000,
+      "fluid": "minecraft:water"
+    },
+    "brewingtime": 200,
+    "experience": 0.35,
+    "ingredients": [
+      {
+        "item": "delightful:cantaloupe_slice"
+      },
+      {
+        "item": "minecraft:snowball"
+      }
+    ],
+    "result": {
+      "count": 1000,
+      "fluid": "kubejs:juice_kubejs_chef_cantaloupe_cooler_ready"
+    },
+    "type": "farmersrespite:brewing"
+  },
+  "kubejs:chef/carrot_apple_tonic": {
+    "base": {
+      "count": 1000,
+      "fluid": "minecraft:water"
+    },
+    "brewingtime": 200,
+    "experience": 0.35,
+    "ingredients": [
+      {
+        "item": "minecraft:carrot"
+      },
+      {
+        "item": "minecraft:apple"
+      }
+    ],
+    "result": {
+      "count": 1000,
+      "fluid": "kubejs:juice_kubejs_chef_carrot_apple_tonic_ready"
+    },
+    "type": "farmersrespite:brewing"
+  },
+  "kubejs:chef/chorus_fizz": {
+    "base": {
+      "count": 1000,
+      "fluid": "minecraft:water"
+    },
+    "brewingtime": 200,
+    "experience": 0.35,
+    "ingredients": [
+      {
+        "item": "minecraft:chorus_fruit"
+      },
+      {
+        "item": "endergetic:bolloom_fruit"
+      }
+    ],
+    "result": {
+      "count": 1000,
+      "fluid": "kubejs:juice_kubejs_chef_chorus_fizz_ready"
+    },
+    "type": "farmersrespite:brewing"
+  },
+  "kubejs:chef/glow_berry_spritz": {
+    "base": {
+      "count": 1000,
+      "fluid": "minecraft:water"
+    },
+    "brewingtime": 200,
+    "experience": 0.35,
+    "ingredients": [
+      {
+        "item": "minecraft:glow_berries"
+      },
+      {
+        "item": "minecraft:sugar"
+      }
+    ],
+    "result": {
+      "count": 1000,
+      "fluid": "kubejs:juice_kubejs_chef_glow_berry_spritz_ready"
+    },
+    "type": "farmersrespite:brewing"
+  },
+  "kubejs:chef/green_apple_iced_tea": {
+    "base": {
+      "count": 1000,
+      "fluid": "minecraft:water"
+    },
+    "brewingtime": 200,
+    "experience": 0.35,
+    "ingredients": [
+      {
+        "item": "biomeswevegone:green_apple"
+      },
+      {
+        "item": "delightful:green_tea_leaf"
+      },
+      {
+        "item": "minecraft:snowball"
+      }
+    ],
+    "result": {
+      "count": 1000,
+      "fluid": "kubejs:juice_kubejs_chef_green_apple_iced_tea_ready"
+    },
+    "type": "farmersrespite:brewing"
+  },
+  "kubejs:chef/honey_green_tea": {
+    "base": {
+      "count": 1000,
+      "fluid": "minecraft:water"
+    },
+    "brewingtime": 200,
+    "experience": 0.35,
+    "ingredients": [
+      {
+        "item": "minecraft:honey_bottle"
+      },
+      {
+        "item": "delightful:green_tea_leaf"
+      }
+    ],
+    "result": {
+      "count": 1000,
+      "fluid": "kubejs:juice_kubejs_chef_honey_green_tea_ready"
+    },
+    "type": "farmersrespite:brewing"
+  },
+  "kubejs:chef/prickly_peach_smoothie": {
+    "base": {
+      "count": 1000,
+      "fluid": "minecraft:water"
+    },
+    "brewingtime": 200,
+    "experience": 0.35,
+    "ingredients": [
+      {
+        "item": "yungscavebiomes:prickly_peach"
+      },
+      {
+        "item": "alexsmobs:banana"
+      },
+      {
+        "item": "farmersdelight:milk_bottle"
+      }
+    ],
+    "result": {
+      "count": 1000,
+      "fluid": "kubejs:juice_kubejs_chef_prickly_peach_smoothie_ready"
+    },
+    "type": "farmersrespite:brewing"
+  },
+  "kubejs:chef/rice_horchata": {
+    "base": {
+      "count": 1000,
+      "fluid": "minecraft:water"
+    },
+    "brewingtime": 200,
+    "experience": 0.35,
+    "ingredients": [
+      {
+        "item": "farmersdelight:rice"
+      },
+      {
+        "item": "minecraft:sugar"
+      },
+      {
+        "item": "festive_delight:cinnamon_sticks"
+      },
+      {
+        "item": "minecraft:ice"
+      }
+    ],
+    "result": {
+      "count": 1000,
+      "fluid": "kubejs:juice_kubejs_chef_rice_horchata_ready"
+    },
+    "type": "farmersrespite:brewing"
+  },
+  "kubejs:chef/roasted_acorn_latte": {
+    "base": {
+      "count": 1000,
+      "fluid": "minecraft:water"
+    },
+    "brewingtime": 200,
+    "experience": 0.35,
+    "ingredients": [
+      {
+        "item": "delightful:roasted_acorn"
+      },
+      {
+        "item": "farmersdelight:milk_bottle"
+      },
+      {
+        "item": "minecraft:sugar"
+      }
+    ],
+    "result": {
+      "count": 1000,
+      "fluid": "kubejs:juice_kubejs_chef_roasted_acorn_latte_ready"
+    },
+    "type": "farmersrespite:brewing"
+  },
+  "kubejs:chef/salmonberry_lemonade": {
+    "base": {
+      "count": 1000,
+      "fluid": "minecraft:water"
+    },
+    "brewingtime": 200,
+    "experience": 0.35,
+    "ingredients": [
+      {
+        "item": "delightful:salmonberries"
+      },
+      {
+        "item": "minecraft:sugar"
+      }
+    ],
+    "result": {
+      "count": 1000,
+      "fluid": "kubejs:juice_kubejs_chef_salmonberry_lemonade_ready"
+    },
+    "type": "farmersrespite:brewing"
+  },
+  "kubejs:chef/sea_grape_refresher": {
+    "base": {
+      "count": 1000,
+      "fluid": "minecraft:water"
+    },
+    "brewingtime": 200,
+    "experience": 0.35,
+    "ingredients": [
+      {
+        "item": "oceanic_delight:sea_grape"
+      },
+      {
+        "item": "minecraft:sugar"
+      }
+    ],
+    "result": {
+      "count": 1000,
+      "fluid": "kubejs:juice_kubejs_chef_sea_grape_refresher_ready"
+    },
+    "type": "farmersrespite:brewing"
+  },
+  "kubejs:chef/spiced_apple_cider": {
+    "base": {
+      "count": 1000,
+      "fluid": "minecraft:water"
+    },
+    "brewingtime": 200,
+    "experience": 0.35,
+    "ingredients": [
+      {
+        "item": "minecraft:apple"
+      },
+      {
+        "item": "minecraft:sugar"
+      },
+      {
+        "item": "festive_delight:cinnamon_powder"
+      }
+    ],
+    "result": {
+      "count": 1000,
+      "fluid": "kubejs:juice_kubejs_chef_spiced_apple_cider_ready"
+    },
+    "type": "farmersrespite:brewing"
+  },
+  "kubejs:chef/sweet_berry_soda": {
+    "base": {
+      "count": 1000,
+      "fluid": "minecraft:water"
+    },
+    "brewingtime": 200,
+    "experience": 0.35,
+    "ingredients": [
+      {
+        "item": "minecraft:sweet_berries"
+      },
+      {
+        "item": "minecraft:sugar"
+      }
+    ],
+    "result": {
+      "count": 1000,
+      "fluid": "kubejs:juice_kubejs_chef_sweet_berry_soda_ready"
+    },
+    "type": "farmersrespite:brewing"
+  },
+  "kubejs:chef/yucca_root_beer": {
+    "base": {
+      "count": 1000,
+      "fluid": "minecraft:water"
+    },
+    "brewingtime": 200,
+    "experience": 0.35,
+    "ingredients": [
+      {
+        "item": "biomeswevegone:yucca_fruit"
+      },
+      {
+        "item": "minecraft:sugar"
+      }
+    ],
+    "result": {
+      "count": 1000,
+      "fluid": "kubejs:juice_kubejs_chef_yucca_root_beer_ready"
+    },
+    "type": "farmersrespite:brewing"
+  },
   "mekanismdelight:salted_rice_ball": {
     "category": "misc",
     "conditions": [
@@ -8198,7 +10784,7 @@ const COOKING_COMPAT_RECIPES = {
     "type": "farmersrespite:brewing"
   }
 }
-const COOKING_COMPAT_REMOVALS = ["create:filling/builders_tea", "delightful:integration/brewinandchewin/pouring/matcha_latte", "delightful:integration/create/filling/azalea_tea", "delightful:integration/create/filling/long_prickly_pear_juice", "delightful:integration/create/filling/matcha_latte", "delightful:integration/create/filling/prickly_pear_juice", "farmersrespite:filling/black_tea", "farmersrespite:filling/dandelion_tea", "farmersrespite:filling/gamblers_tea", "farmersrespite:filling/green_tea", "farmersrespite:filling/long_black_tea", "farmersrespite:filling/long_dandelion_tea", "farmersrespite:filling/long_gamblers_tea", "farmersrespite:filling/long_green_tea", "farmersrespite:filling/long_purulent_tea", "farmersrespite:filling/long_rose_hip_tea", "farmersrespite:filling/long_yellow_tea", "farmersrespite:filling/melon_juice", "farmersrespite:filling/purulent_tea", "farmersrespite:filling/rose_hip_tea", "farmersrespite:filling/strong_black_tea", "farmersrespite:filling/strong_gamblers_tea", "farmersrespite:filling/strong_green_tea", "farmersrespite:filling/strong_melon_juice", "farmersrespite:filling/strong_purulent_tea", "farmersrespite:filling/strong_rose_hip_tea", "farmersrespite:filling/strong_yellow_tea", "farmersrespite:filling/yellow_tea"]
+const COOKING_COMPAT_REMOVALS = ["create:filling/builders_tea", "delightful:integration/brewinandchewin/pouring/matcha_latte", "delightful:integration/create/filling/azalea_tea", "delightful:integration/create/filling/long_prickly_pear_juice", "delightful:integration/create/filling/matcha_latte", "delightful:integration/create/filling/prickly_pear_juice", "farmersrespite:filling/black_tea", "farmersrespite:filling/coffee", "farmersrespite:filling/dandelion_tea", "farmersrespite:filling/gamblers_tea", "farmersrespite:filling/green_tea", "farmersrespite:filling/long_apple_cider", "farmersrespite:filling/long_black_tea", "farmersrespite:filling/long_coffee", "farmersrespite:filling/long_dandelion_tea", "farmersrespite:filling/long_gamblers_tea", "farmersrespite:filling/long_green_tea", "farmersrespite:filling/long_purulent_tea", "farmersrespite:filling/long_rose_hip_tea", "farmersrespite:filling/long_yellow_tea", "farmersrespite:filling/melon_juice", "farmersrespite:filling/purulent_tea", "farmersrespite:filling/rose_hip_tea", "farmersrespite:filling/strong_apple_cider", "farmersrespite:filling/strong_black_tea", "farmersrespite:filling/strong_coffee", "farmersrespite:filling/strong_gamblers_tea", "farmersrespite:filling/strong_green_tea", "farmersrespite:filling/strong_hot_cocoa", "farmersrespite:filling/strong_melon_juice", "farmersrespite:filling/strong_purulent_tea", "farmersrespite:filling/strong_rose_hip_tea", "farmersrespite:filling/strong_yellow_tea", "farmersrespite:filling/yellow_tea"]
 function cookingMissingIngredient(ingredient) {
   if (Array.isArray(ingredient)) {
     var missing = null

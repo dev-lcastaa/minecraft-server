@@ -1,0 +1,12 @@
+{
+  "amount": 250,
+  "container": {
+    "item": "minecraft:glass_bottle"
+  },
+  "fluid": "kubejs:juice_kubejs_chef_prickly_peach_smoothie_ready",
+  "output": {
+    "count": 1,
+    "item": "kubejs:prickly_peach_smoothie"
+  },
+  "type": "farmersrespite:kettle_pouring"
+}

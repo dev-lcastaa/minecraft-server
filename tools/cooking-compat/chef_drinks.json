@@ -1,0 +1,148 @@
+{
+  "drinks": {
+    "prickly_peach_smoothie": [
+      "yungscavebiomes:prickly_peach",
+      "alexsmobs:banana",
+      "farmersdelight:milk_bottle"
+    ],
+    "bolloom_fizz": [
+      "endergetic:bolloom_fruit",
+      "minecraft:sugar"
+    ],
+    "acorn_mocha": [
+      "delightful:acorn",
+      "farmersrespite:coffee_berries",
+      "farmersdelight:milk_bottle",
+      "minecraft:sugar"
+    ],
+    "banana_milkshake": [
+      "alexsmobs:banana",
+      "farmersdelight:milk_bottle",
+      "minecraft:sugar"
+    ],
+    "cantaloupe_cooler": [
+      "delightful:cantaloupe_slice",
+      "minecraft:snowball"
+    ],
+    "salmonberry_lemonade": [
+      "delightful:salmonberries",
+      "minecraft:sugar"
+    ],
+    "glow_berry_spritz": [
+      "minecraft:glow_berries",
+      "minecraft:sugar"
+    ],
+    "spiced_apple_cider": [
+      "minecraft:apple",
+      "minecraft:sugar",
+      "festive_delight:cinnamon_powder"
+    ],
+    "green_apple_iced_tea": [
+      "biomeswevegone:green_apple",
+      "delightful:green_tea_leaf",
+      "minecraft:snowball"
+    ],
+    "blueberry_pine_nut_milk": [
+      "biomeswevegone:blueberries",
+      "alexscaves:pine_nuts",
+      "farmersdelight:milk_bottle"
+    ],
+    "chorus_fizz": [
+      "minecraft:chorus_fruit",
+      "endergetic:bolloom_fruit"
+    ],
+    "rice_horchata": [
+      "farmersdelight:rice",
+      "minecraft:sugar",
+      "festive_delight:cinnamon_sticks",
+      "minecraft:ice"
+    ],
+    "cactus_agua_fresca": [
+      "delightful:cactus_flesh",
+      "minecraft:sugar"
+    ],
+    "sweet_berry_soda": [
+      "minecraft:sweet_berries",
+      "minecraft:sugar"
+    ],
+    "carrot_apple_tonic": [
+      "minecraft:carrot",
+      "minecraft:apple"
+    ],
+    "roasted_acorn_latte": [
+      "delightful:roasted_acorn",
+      "farmersdelight:milk_bottle",
+      "minecraft:sugar"
+    ],
+    "yucca_root_beer": [
+      "biomeswevegone:yucca_fruit",
+      "minecraft:sugar"
+    ],
+    "honey_green_tea": [
+      "minecraft:honey_bottle",
+      "delightful:green_tea_leaf"
+    ],
+    "sea_grape_refresher": [
+      "oceanic_delight:sea_grape",
+      "minecraft:sugar"
+    ]
+  },
+  "effects": {
+    "prickly_peach_smoothie": [
+      "minecraft:regeneration",
+      8
+    ],
+    "bolloom_fizz": [
+      "minecraft:jump_boost",
+      60
+    ],
+    "acorn_mocha": [
+      "minecraft:haste",
+      90
+    ],
+    "banana_milkshake": [
+      "minecraft:speed",
+      90
+    ],
+    "salmonberry_lemonade": [
+      "minecraft:haste",
+      60
+    ],
+    "glow_berry_spritz": [
+      "minecraft:night_vision",
+      90
+    ],
+    "blueberry_pine_nut_milk": [
+      "minecraft:regeneration",
+      8
+    ],
+    "chorus_fizz": [
+      "minecraft:slow_falling",
+      60
+    ],
+    "rice_horchata": [
+      "minecraft:saturation",
+      1
+    ],
+    "sweet_berry_soda": [
+      "minecraft:jump_boost",
+      90
+    ],
+    "carrot_apple_tonic": [
+      "minecraft:night_vision",
+      90
+    ],
+    "roasted_acorn_latte": [
+      "minecraft:haste",
+      90
+    ],
+    "yucca_root_beer": [
+      "minecraft:strength",
+      60
+    ],
+    "sea_grape_refresher": [
+      "minecraft:water_breathing",
+      90
+    ]
+  }
+}

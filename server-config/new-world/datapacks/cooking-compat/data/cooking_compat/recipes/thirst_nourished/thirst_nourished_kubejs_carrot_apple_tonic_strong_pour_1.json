@@ -1,0 +1,12 @@
+{
+  "amount": 250,
+  "container": {
+    "item": "minecraft:glass_bottle"
+  },
+  "fluid": "kubejs:thirst_nourished_kubejs_carrot_apple_tonic_strong_ready_1",
+  "output": {
+    "count": 1,
+    "item": "kubejs:thirst_nourished_strong_kubejs_carrot_apple_tonic"
+  },
+  "type": "farmersrespite:kettle_pouring"
+}

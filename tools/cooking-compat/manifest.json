@@ -279,8 +279,29 @@
     "kubejs:juice_farmersdelight_melon_juice_ready": "Melon Juice",
     "kubejs:juice_farmersdelight_melon_juice_stage_1": "Melon Juice (Brewing)",
     "kubejs:juice_festive_delight_tea_craft_ready": "Christmas Tea",
+    "kubejs:juice_golden_carrot_apple_tonic_ready": "Golden Carrot Apple Tonic",
+    "kubejs:juice_kubejs_chef_acorn_mocha_ready": "Acorn Mocha",
+    "kubejs:juice_kubejs_chef_banana_milkshake_ready": "Banana Milkshake",
+    "kubejs:juice_kubejs_chef_blueberry_pine_nut_milk_ready": "Blueberry Pine Nut Milk",
+    "kubejs:juice_kubejs_chef_bolloom_fizz_ready": "Bolloom Fizz",
+    "kubejs:juice_kubejs_chef_cactus_agua_fresca_ready": "Cactus Agua Fresca",
+    "kubejs:juice_kubejs_chef_cantaloupe_cooler_ready": "Cantaloupe Cooler",
+    "kubejs:juice_kubejs_chef_carrot_apple_tonic_ready": "Carrot Apple Tonic",
+    "kubejs:juice_kubejs_chef_chorus_fizz_ready": "Chorus Fizz",
+    "kubejs:juice_kubejs_chef_glow_berry_spritz_ready": "Glow Berry Spritz",
+    "kubejs:juice_kubejs_chef_green_apple_iced_tea_ready": "Green Apple Iced Tea",
+    "kubejs:juice_kubejs_chef_honey_green_tea_ready": "Honey Green Tea",
+    "kubejs:juice_kubejs_chef_prickly_peach_smoothie_ready": "Prickly Peach Smoothie",
+    "kubejs:juice_kubejs_chef_rice_horchata_ready": "Rice Horchata",
+    "kubejs:juice_kubejs_chef_roasted_acorn_latte_ready": "Roasted Acorn Latte",
+    "kubejs:juice_kubejs_chef_salmonberry_lemonade_ready": "Salmonberry Lemonade",
+    "kubejs:juice_kubejs_chef_sea_grape_refresher_ready": "Sea Grape Refresher",
+    "kubejs:juice_kubejs_chef_spiced_apple_cider_ready": "Spiced Apple Cider",
+    "kubejs:juice_kubejs_chef_sweet_berry_soda_ready": "Sweet Berry Soda",
+    "kubejs:juice_kubejs_chef_yucca_root_beer_ready": "Yucca Root Beer",
     "kubejs:juice_oceanic_delight_nautilus_juice_ready": "Nautilus Juice",
     "kubejs:juice_oceanic_delight_sea_grape_juice_ready": "Sea Grape Juice",
+    "kubejs:juice_sweetened_golden_carrot_apple_tonic_ready": "Sweetened Golden Carrot Apple Tonic",
     "kubejs:juice_unusualend_chorus_juice_farming_delight_ready": "Chorus Juice",
     "kubejs:juice_unusualend_chorus_juice_ready": "Chorus Juice",
     "kubejs:juice_unusualend_chorus_tea_farming_delight_ready": "Chorus Tea",
@@ -321,12 +342,17 @@
     "kubejs:thirst_nourished_farmersdelight_melon_juice_strong_ready_1": "Strong Sweetened Melon Juice (Thirst Nourished)",
     "kubejs:thirst_nourished_farmersdelight_melon_juice_strong_ready_2": "Strong Sweetened Melon Juice (Thirst Nourished)",
     "kubejs:thirst_nourished_farmersrespite_black_tea_ready_1": "Spiced Black Tea (Thirst Nourished)",
+    "kubejs:thirst_nourished_farmersrespite_coffee_ready_1": "Spiced Coffee (Thirst Nourished)",
     "kubejs:thirst_nourished_farmersrespite_dandelion_tea_ready_1": "Spiced Dandelion Tea (Thirst Nourished)",
     "kubejs:thirst_nourished_farmersrespite_dandelion_tea_strong_ready_1": "Strong Spiced Dandelion Tea (Thirst Nourished)",
     "kubejs:thirst_nourished_farmersrespite_gamblers_tea_ready_1": "Spiced Gamblers Tea (Thirst Nourished)",
     "kubejs:thirst_nourished_farmersrespite_green_tea_ready_1": "Spiced Green Tea (Thirst Nourished)",
+    "kubejs:thirst_nourished_farmersrespite_long_apple_cider_ready_1": "Spiced Long Apple Cider (Thirst Nourished)",
+    "kubejs:thirst_nourished_farmersrespite_long_apple_cider_strong_ready_1": "Strong Spiced Long Apple Cider (Thirst Nourished)",
     "kubejs:thirst_nourished_farmersrespite_long_black_tea_ready_1": "Spiced Long Black Tea (Thirst Nourished)",
     "kubejs:thirst_nourished_farmersrespite_long_black_tea_strong_ready_1": "Strong Spiced Long Black Tea (Thirst Nourished)",
+    "kubejs:thirst_nourished_farmersrespite_long_coffee_ready_1": "Spiced Long Coffee (Thirst Nourished)",
+    "kubejs:thirst_nourished_farmersrespite_long_coffee_strong_ready_1": "Strong Spiced Long Coffee (Thirst Nourished)",
     "kubejs:thirst_nourished_farmersrespite_long_dandelion_tea_ready_1": "Spiced Long Dandelion Tea (Thirst Nourished)",
     "kubejs:thirst_nourished_farmersrespite_long_dandelion_tea_strong_ready_1": "Strong Spiced Long Dandelion Tea (Thirst Nourished)",
     "kubejs:thirst_nourished_farmersrespite_long_gamblers_tea_ready_1": "Spiced Long Gamblers Tea (Thirst Nourished)",
@@ -341,9 +367,12 @@
     "kubejs:thirst_nourished_farmersrespite_long_yellow_tea_strong_ready_1": "Strong Spiced Long Yellow Tea (Thirst Nourished)",
     "kubejs:thirst_nourished_farmersrespite_purulent_tea_ready_1": "Spiced Purulent Tea (Thirst Nourished)",
     "kubejs:thirst_nourished_farmersrespite_rose_hip_tea_ready_1": "Spiced Rose Hip Tea (Thirst Nourished)",
+    "kubejs:thirst_nourished_farmersrespite_strong_apple_cider_ready_1": "Strong Spiced Apple Cider (Thirst Nourished)",
     "kubejs:thirst_nourished_farmersrespite_strong_black_tea_ready_1": "Strong Spiced Black Tea (Thirst Nourished)",
+    "kubejs:thirst_nourished_farmersrespite_strong_coffee_ready_1": "Strong Spiced Coffee (Thirst Nourished)",
     "kubejs:thirst_nourished_farmersrespite_strong_gamblers_tea_ready_1": "Strong Spiced Gamblers Tea (Thirst Nourished)",
     "kubejs:thirst_nourished_farmersrespite_strong_green_tea_ready_1": "Strong Spiced Green Tea (Thirst Nourished)",
+    "kubejs:thirst_nourished_farmersrespite_strong_hot_cocoa_ready_1": "Strong Spiced Hot Cocoa (Thirst Nourished)",
     "kubejs:thirst_nourished_farmersrespite_strong_melon_juice_ready_1": "Strong Sweetened Melon Juice (Thirst Nourished)",
     "kubejs:thirst_nourished_farmersrespite_strong_purulent_tea_ready_1": "Strong Spiced Purulent Tea (Thirst Nourished)",
     "kubejs:thirst_nourished_farmersrespite_strong_rose_hip_tea_ready_1": "Strong Spiced Rose Hip Tea (Thirst Nourished)",
@@ -351,6 +380,44 @@
     "kubejs:thirst_nourished_farmersrespite_yellow_tea_ready_1": "Spiced Yellow Tea (Thirst Nourished)",
     "kubejs:thirst_nourished_festive_delight_christmas_tea_ready_1": "Spiced Christmas Tea (Thirst Nourished)",
     "kubejs:thirst_nourished_festive_delight_christmas_tea_strong_ready_1": "Strong Spiced Christmas Tea (Thirst Nourished)",
+    "kubejs:thirst_nourished_kubejs_acorn_mocha_ready_1": "Spiced Acorn Mocha (Thirst Nourished)",
+    "kubejs:thirst_nourished_kubejs_acorn_mocha_strong_ready_1": "Strong Spiced Acorn Mocha (Thirst Nourished)",
+    "kubejs:thirst_nourished_kubejs_banana_milkshake_ready_1": "Sweetened Banana Milkshake (Thirst Nourished)",
+    "kubejs:thirst_nourished_kubejs_banana_milkshake_strong_ready_1": "Strong Sweetened Banana Milkshake (Thirst Nourished)",
+    "kubejs:thirst_nourished_kubejs_blueberry_pine_nut_milk_ready_1": "Sweetened Blueberry Pine Nut Milk (Thirst Nourished)",
+    "kubejs:thirst_nourished_kubejs_blueberry_pine_nut_milk_strong_ready_1": "Strong Sweetened Blueberry Pine Nut Milk (Thirst Nourished)",
+    "kubejs:thirst_nourished_kubejs_bolloom_fizz_ready_1": "Sweetened Bolloom Fizz (Thirst Nourished)",
+    "kubejs:thirst_nourished_kubejs_bolloom_fizz_strong_ready_1": "Strong Sweetened Bolloom Fizz (Thirst Nourished)",
+    "kubejs:thirst_nourished_kubejs_cactus_agua_fresca_ready_1": "Sweetened Cactus Agua Fresca (Thirst Nourished)",
+    "kubejs:thirst_nourished_kubejs_cactus_agua_fresca_strong_ready_1": "Strong Sweetened Cactus Agua Fresca (Thirst Nourished)",
+    "kubejs:thirst_nourished_kubejs_cantaloupe_cooler_ready_1": "Sweetened Cantaloupe Cooler (Thirst Nourished)",
+    "kubejs:thirst_nourished_kubejs_cantaloupe_cooler_strong_ready_1": "Strong Sweetened Cantaloupe Cooler (Thirst Nourished)",
+    "kubejs:thirst_nourished_kubejs_carrot_apple_tonic_ready_1": "Sweetened Carrot Apple Tonic (Thirst Nourished)",
+    "kubejs:thirst_nourished_kubejs_carrot_apple_tonic_strong_ready_1": "Strong Sweetened Carrot Apple Tonic (Thirst Nourished)",
+    "kubejs:thirst_nourished_kubejs_chorus_fizz_ready_1": "Sweetened Chorus Fizz (Thirst Nourished)",
+    "kubejs:thirst_nourished_kubejs_chorus_fizz_strong_ready_1": "Strong Sweetened Chorus Fizz (Thirst Nourished)",
+    "kubejs:thirst_nourished_kubejs_glow_berry_spritz_ready_1": "Sweetened Glow Berry Spritz (Thirst Nourished)",
+    "kubejs:thirst_nourished_kubejs_glow_berry_spritz_strong_ready_1": "Strong Sweetened Glow Berry Spritz (Thirst Nourished)",
+    "kubejs:thirst_nourished_kubejs_green_apple_iced_tea_ready_1": "Sweetened Green Apple Iced Tea (Thirst Nourished)",
+    "kubejs:thirst_nourished_kubejs_green_apple_iced_tea_strong_ready_1": "Strong Sweetened Green Apple Iced Tea (Thirst Nourished)",
+    "kubejs:thirst_nourished_kubejs_honey_green_tea_ready_1": "Spiced Honey Green Tea (Thirst Nourished)",
+    "kubejs:thirst_nourished_kubejs_honey_green_tea_strong_ready_1": "Strong Spiced Honey Green Tea (Thirst Nourished)",
+    "kubejs:thirst_nourished_kubejs_prickly_peach_smoothie_ready_1": "Sweetened Prickly Peach Smoothie (Thirst Nourished)",
+    "kubejs:thirst_nourished_kubejs_prickly_peach_smoothie_strong_ready_1": "Strong Sweetened Prickly Peach Smoothie (Thirst Nourished)",
+    "kubejs:thirst_nourished_kubejs_rice_horchata_ready_1": "Sweetened Rice Horchata (Thirst Nourished)",
+    "kubejs:thirst_nourished_kubejs_rice_horchata_strong_ready_1": "Strong Sweetened Rice Horchata (Thirst Nourished)",
+    "kubejs:thirst_nourished_kubejs_roasted_acorn_latte_ready_1": "Spiced Roasted Acorn Latte (Thirst Nourished)",
+    "kubejs:thirst_nourished_kubejs_roasted_acorn_latte_strong_ready_1": "Strong Spiced Roasted Acorn Latte (Thirst Nourished)",
+    "kubejs:thirst_nourished_kubejs_salmonberry_lemonade_ready_1": "Sweetened Salmonberry Lemonade (Thirst Nourished)",
+    "kubejs:thirst_nourished_kubejs_salmonberry_lemonade_strong_ready_1": "Strong Sweetened Salmonberry Lemonade (Thirst Nourished)",
+    "kubejs:thirst_nourished_kubejs_sea_grape_refresher_ready_1": "Sweetened Sea Grape Refresher (Thirst Nourished)",
+    "kubejs:thirst_nourished_kubejs_sea_grape_refresher_strong_ready_1": "Strong Sweetened Sea Grape Refresher (Thirst Nourished)",
+    "kubejs:thirst_nourished_kubejs_spiced_apple_cider_ready_1": "Sweetened Spiced Apple Cider (Thirst Nourished)",
+    "kubejs:thirst_nourished_kubejs_spiced_apple_cider_strong_ready_1": "Strong Sweetened Spiced Apple Cider (Thirst Nourished)",
+    "kubejs:thirst_nourished_kubejs_sweet_berry_soda_ready_1": "Sweetened Sweet Berry Soda (Thirst Nourished)",
+    "kubejs:thirst_nourished_kubejs_sweet_berry_soda_strong_ready_1": "Strong Sweetened Sweet Berry Soda (Thirst Nourished)",
+    "kubejs:thirst_nourished_kubejs_yucca_root_beer_ready_1": "Sweetened Yucca Root Beer (Thirst Nourished)",
+    "kubejs:thirst_nourished_kubejs_yucca_root_beer_strong_ready_1": "Strong Sweetened Yucca Root Beer (Thirst Nourished)",
     "kubejs:thirst_nourished_oceanic_delight_nautilus_juice_ready_1": "Sweetened Nautilus Juice (Thirst Nourished)",
     "kubejs:thirst_nourished_oceanic_delight_nautilus_juice_strong_ready_1": "Strong Sweetened Nautilus Juice (Thirst Nourished)",
     "kubejs:thirst_nourished_oceanic_delight_sea_grape_juice_ready_1": "Sweetened Sea Grape Juice (Thirst Nourished)",
@@ -379,10 +446,13 @@
     "kubejs:thirst_nourished_endersdelight_chorus_juice": "Sweetened Chorus Juice",
     "kubejs:thirst_nourished_farmersdelight_melon_juice": "Sweetened Melon Juice",
     "kubejs:thirst_nourished_farmersrespite_black_tea": "Spiced Black Tea",
+    "kubejs:thirst_nourished_farmersrespite_coffee": "Spiced Coffee",
     "kubejs:thirst_nourished_farmersrespite_dandelion_tea": "Spiced Dandelion Tea",
     "kubejs:thirst_nourished_farmersrespite_gamblers_tea": "Spiced Gamblers Tea",
     "kubejs:thirst_nourished_farmersrespite_green_tea": "Spiced Green Tea",
+    "kubejs:thirst_nourished_farmersrespite_long_apple_cider": "Spiced Long Apple Cider",
     "kubejs:thirst_nourished_farmersrespite_long_black_tea": "Spiced Long Black Tea",
+    "kubejs:thirst_nourished_farmersrespite_long_coffee": "Spiced Long Coffee",
     "kubejs:thirst_nourished_farmersrespite_long_dandelion_tea": "Spiced Long Dandelion Tea",
     "kubejs:thirst_nourished_farmersrespite_long_gamblers_tea": "Spiced Long Gamblers Tea",
     "kubejs:thirst_nourished_farmersrespite_long_green_tea": "Spiced Long Green Tea",
@@ -391,15 +461,37 @@
     "kubejs:thirst_nourished_farmersrespite_long_yellow_tea": "Spiced Long Yellow Tea",
     "kubejs:thirst_nourished_farmersrespite_purulent_tea": "Spiced Purulent Tea",
     "kubejs:thirst_nourished_farmersrespite_rose_hip_tea": "Spiced Rose Hip Tea",
+    "kubejs:thirst_nourished_farmersrespite_strong_apple_cider": "Strong Spiced Apple Cider",
     "kubejs:thirst_nourished_farmersrespite_strong_black_tea": "Strong Spiced Black Tea",
+    "kubejs:thirst_nourished_farmersrespite_strong_coffee": "Strong Spiced Coffee",
     "kubejs:thirst_nourished_farmersrespite_strong_gamblers_tea": "Strong Spiced Gamblers Tea",
     "kubejs:thirst_nourished_farmersrespite_strong_green_tea": "Strong Spiced Green Tea",
+    "kubejs:thirst_nourished_farmersrespite_strong_hot_cocoa": "Strong Spiced Hot Cocoa",
     "kubejs:thirst_nourished_farmersrespite_strong_melon_juice": "Strong Sweetened Melon Juice",
     "kubejs:thirst_nourished_farmersrespite_strong_purulent_tea": "Strong Spiced Purulent Tea",
     "kubejs:thirst_nourished_farmersrespite_strong_rose_hip_tea": "Strong Spiced Rose Hip Tea",
     "kubejs:thirst_nourished_farmersrespite_strong_yellow_tea": "Strong Spiced Yellow Tea",
     "kubejs:thirst_nourished_farmersrespite_yellow_tea": "Spiced Yellow Tea",
     "kubejs:thirst_nourished_festive_delight_christmas_tea": "Spiced Christmas Tea",
+    "kubejs:thirst_nourished_kubejs_acorn_mocha": "Spiced Acorn Mocha",
+    "kubejs:thirst_nourished_kubejs_banana_milkshake": "Sweetened Banana Milkshake",
+    "kubejs:thirst_nourished_kubejs_blueberry_pine_nut_milk": "Sweetened Blueberry Pine Nut Milk",
+    "kubejs:thirst_nourished_kubejs_bolloom_fizz": "Sweetened Bolloom Fizz",
+    "kubejs:thirst_nourished_kubejs_cactus_agua_fresca": "Sweetened Cactus Agua Fresca",
+    "kubejs:thirst_nourished_kubejs_cantaloupe_cooler": "Sweetened Cantaloupe Cooler",
+    "kubejs:thirst_nourished_kubejs_carrot_apple_tonic": "Sweetened Carrot Apple Tonic",
+    "kubejs:thirst_nourished_kubejs_chorus_fizz": "Sweetened Chorus Fizz",
+    "kubejs:thirst_nourished_kubejs_glow_berry_spritz": "Sweetened Glow Berry Spritz",
+    "kubejs:thirst_nourished_kubejs_green_apple_iced_tea": "Sweetened Green Apple Iced Tea",
+    "kubejs:thirst_nourished_kubejs_honey_green_tea": "Spiced Honey Green Tea",
+    "kubejs:thirst_nourished_kubejs_prickly_peach_smoothie": "Sweetened Prickly Peach Smoothie",
+    "kubejs:thirst_nourished_kubejs_rice_horchata": "Sweetened Rice Horchata",
+    "kubejs:thirst_nourished_kubejs_roasted_acorn_latte": "Spiced Roasted Acorn Latte",
+    "kubejs:thirst_nourished_kubejs_salmonberry_lemonade": "Sweetened Salmonberry Lemonade",
+    "kubejs:thirst_nourished_kubejs_sea_grape_refresher": "Sweetened Sea Grape Refresher",
+    "kubejs:thirst_nourished_kubejs_spiced_apple_cider": "Sweetened Spiced Apple Cider",
+    "kubejs:thirst_nourished_kubejs_sweet_berry_soda": "Sweetened Sweet Berry Soda",
+    "kubejs:thirst_nourished_kubejs_yucca_root_beer": "Sweetened Yucca Root Beer",
     "kubejs:thirst_nourished_oceanic_delight_nautilus_juice": "Sweetened Nautilus Juice",
     "kubejs:thirst_nourished_oceanic_delight_sea_grape_juice": "Sweetened Sea Grape Juice",
     "kubejs:thirst_nourished_strong_abnormals_delight_pickerelweed_juice": "Strong Sweetened Pickerelweed Juice",
@@ -414,7 +506,9 @@
     "kubejs:thirst_nourished_strong_dungeonsdelight_taro_milk_tea": "Strong Spiced Taro Milk Tea",
     "kubejs:thirst_nourished_strong_endersdelight_chorus_juice": "Strong Sweetened Chorus Juice",
     "kubejs:thirst_nourished_strong_farmersrespite_dandelion_tea": "Strong Spiced Dandelion Tea",
+    "kubejs:thirst_nourished_strong_farmersrespite_long_apple_cider": "Strong Spiced Long Apple Cider",
     "kubejs:thirst_nourished_strong_farmersrespite_long_black_tea": "Strong Spiced Long Black Tea",
+    "kubejs:thirst_nourished_strong_farmersrespite_long_coffee": "Strong Spiced Long Coffee",
     "kubejs:thirst_nourished_strong_farmersrespite_long_dandelion_tea": "Strong Spiced Long Dandelion Tea",
     "kubejs:thirst_nourished_strong_farmersrespite_long_gamblers_tea": "Strong Spiced Long Gamblers Tea",
     "kubejs:thirst_nourished_strong_farmersrespite_long_green_tea": "Strong Spiced Long Green Tea",
@@ -422,6 +516,25 @@
     "kubejs:thirst_nourished_strong_farmersrespite_long_rose_hip_tea": "Strong Spiced Long Rose Hip Tea",
     "kubejs:thirst_nourished_strong_farmersrespite_long_yellow_tea": "Strong Spiced Long Yellow Tea",
     "kubejs:thirst_nourished_strong_festive_delight_christmas_tea": "Strong Spiced Christmas Tea",
+    "kubejs:thirst_nourished_strong_kubejs_acorn_mocha": "Strong Spiced Acorn Mocha",
+    "kubejs:thirst_nourished_strong_kubejs_banana_milkshake": "Strong Sweetened Banana Milkshake",
+    "kubejs:thirst_nourished_strong_kubejs_blueberry_pine_nut_milk": "Strong Sweetened Blueberry Pine Nut Milk",
+    "kubejs:thirst_nourished_strong_kubejs_bolloom_fizz": "Strong Sweetened Bolloom Fizz",
+    "kubejs:thirst_nourished_strong_kubejs_cactus_agua_fresca": "Strong Sweetened Cactus Agua Fresca",
+    "kubejs:thirst_nourished_strong_kubejs_cantaloupe_cooler": "Strong Sweetened Cantaloupe Cooler",
+    "kubejs:thirst_nourished_strong_kubejs_carrot_apple_tonic": "Strong Sweetened Carrot Apple Tonic",
+    "kubejs:thirst_nourished_strong_kubejs_chorus_fizz": "Strong Sweetened Chorus Fizz",
+    "kubejs:thirst_nourished_strong_kubejs_glow_berry_spritz": "Strong Sweetened Glow Berry Spritz",
+    "kubejs:thirst_nourished_strong_kubejs_green_apple_iced_tea": "Strong Sweetened Green Apple Iced Tea",
+    "kubejs:thirst_nourished_strong_kubejs_honey_green_tea": "Strong Spiced Honey Green Tea",
+    "kubejs:thirst_nourished_strong_kubejs_prickly_peach_smoothie": "Strong Sweetened Prickly Peach Smoothie",
+    "kubejs:thirst_nourished_strong_kubejs_rice_horchata": "Strong Sweetened Rice Horchata",
+    "kubejs:thirst_nourished_strong_kubejs_roasted_acorn_latte": "Strong Spiced Roasted Acorn Latte",
+    "kubejs:thirst_nourished_strong_kubejs_salmonberry_lemonade": "Strong Sweetened Salmonberry Lemonade",
+    "kubejs:thirst_nourished_strong_kubejs_sea_grape_refresher": "Strong Sweetened Sea Grape Refresher",
+    "kubejs:thirst_nourished_strong_kubejs_spiced_apple_cider": "Strong Sweetened Spiced Apple Cider",
+    "kubejs:thirst_nourished_strong_kubejs_sweet_berry_soda": "Strong Sweetened Sweet Berry Soda",
+    "kubejs:thirst_nourished_strong_kubejs_yucca_root_beer": "Strong Sweetened Yucca Root Beer",
     "kubejs:thirst_nourished_strong_oceanic_delight_nautilus_juice": "Strong Sweetened Nautilus Juice",
     "kubejs:thirst_nourished_strong_oceanic_delight_sea_grape_juice": "Strong Sweetened Sea Grape Juice",
     "kubejs:thirst_nourished_strong_unusualend_chorus_juice": "Strong Sweetened Chorus Juice",
@@ -443,10 +556,13 @@
     "endersdelight:chorus_juice",
     "farmersdelight:melon_juice",
     "farmersrespite:black_tea",
+    "farmersrespite:coffee",
     "farmersrespite:dandelion_tea",
     "farmersrespite:gamblers_tea",
     "farmersrespite:green_tea",
+    "farmersrespite:long_apple_cider",
     "farmersrespite:long_black_tea",
+    "farmersrespite:long_coffee",
     "farmersrespite:long_dandelion_tea",
     "farmersrespite:long_gamblers_tea",
     "farmersrespite:long_green_tea",
@@ -455,15 +571,37 @@
     "farmersrespite:long_yellow_tea",
     "farmersrespite:purulent_tea",
     "farmersrespite:rose_hip_tea",
+    "farmersrespite:strong_apple_cider",
     "farmersrespite:strong_black_tea",
+    "farmersrespite:strong_coffee",
     "farmersrespite:strong_gamblers_tea",
     "farmersrespite:strong_green_tea",
+    "farmersrespite:strong_hot_cocoa",
     "farmersrespite:strong_melon_juice",
     "farmersrespite:strong_purulent_tea",
     "farmersrespite:strong_rose_hip_tea",
     "farmersrespite:strong_yellow_tea",
     "farmersrespite:yellow_tea",
     "festive_delight:christmas_tea",
+    "kubejs:acorn_mocha",
+    "kubejs:banana_milkshake",
+    "kubejs:blueberry_pine_nut_milk",
+    "kubejs:bolloom_fizz",
+    "kubejs:cactus_agua_fresca",
+    "kubejs:cantaloupe_cooler",
+    "kubejs:carrot_apple_tonic",
+    "kubejs:chorus_fizz",
+    "kubejs:glow_berry_spritz",
+    "kubejs:green_apple_iced_tea",
+    "kubejs:honey_green_tea",
+    "kubejs:prickly_peach_smoothie",
+    "kubejs:rice_horchata",
+    "kubejs:roasted_acorn_latte",
+    "kubejs:salmonberry_lemonade",
+    "kubejs:sea_grape_refresher",
+    "kubejs:spiced_apple_cider",
+    "kubejs:sweet_berry_soda",
+    "kubejs:yucca_root_beer",
     "oceanic_delight:nautilus_juice",
     "oceanic_delight:sea_grape_juice",
     "unusualend:chorus_juice",
@@ -487,7 +625,7 @@
     "endersdelight:uncanny_cookies",
     "endersdelight:veil_of_flames_risotto"
   ],
-  "recipe_count": 380,
+  "recipe_count": 537,
   "removals": [
     "create:filling/builders_tea",
     "delightful:integration/brewinandchewin/pouring/matcha_latte",
@@ -496,10 +634,13 @@
     "delightful:integration/create/filling/matcha_latte",
     "delightful:integration/create/filling/prickly_pear_juice",
     "farmersrespite:filling/black_tea",
+    "farmersrespite:filling/coffee",
     "farmersrespite:filling/dandelion_tea",
     "farmersrespite:filling/gamblers_tea",
     "farmersrespite:filling/green_tea",
+    "farmersrespite:filling/long_apple_cider",
     "farmersrespite:filling/long_black_tea",
+    "farmersrespite:filling/long_coffee",
     "farmersrespite:filling/long_dandelion_tea",
     "farmersrespite:filling/long_gamblers_tea",
     "farmersrespite:filling/long_green_tea",
@@ -509,9 +650,12 @@
     "farmersrespite:filling/melon_juice",
     "farmersrespite:filling/purulent_tea",
     "farmersrespite:filling/rose_hip_tea",
+    "farmersrespite:filling/strong_apple_cider",
     "farmersrespite:filling/strong_black_tea",
+    "farmersrespite:filling/strong_coffee",
     "farmersrespite:filling/strong_gamblers_tea",
     "farmersrespite:filling/strong_green_tea",
+    "farmersrespite:filling/strong_hot_cocoa",
     "farmersrespite:filling/strong_melon_juice",
     "farmersrespite:filling/strong_purulent_tea",
     "farmersrespite:filling/strong_rose_hip_tea",
@@ -625,6 +769,25 @@
     "cooking_compat:pouring/endersdelight_chorus_juice": "endersdelight:chorus_juice",
     "cooking_compat:pouring/farmersdelight_melon_juice": "farmersdelight:melon_juice",
     "cooking_compat:pouring/festive_delight_tea_craft": "festive_delight:tea_craft",
+    "cooking_compat:pouring/kubejs_chef_acorn_mocha": "kubejs:chef/acorn_mocha",
+    "cooking_compat:pouring/kubejs_chef_banana_milkshake": "kubejs:chef/banana_milkshake",
+    "cooking_compat:pouring/kubejs_chef_blueberry_pine_nut_milk": "kubejs:chef/blueberry_pine_nut_milk",
+    "cooking_compat:pouring/kubejs_chef_bolloom_fizz": "kubejs:chef/bolloom_fizz",
+    "cooking_compat:pouring/kubejs_chef_cactus_agua_fresca": "kubejs:chef/cactus_agua_fresca",
+    "cooking_compat:pouring/kubejs_chef_cantaloupe_cooler": "kubejs:chef/cantaloupe_cooler",
+    "cooking_compat:pouring/kubejs_chef_carrot_apple_tonic": "kubejs:chef/carrot_apple_tonic",
+    "cooking_compat:pouring/kubejs_chef_chorus_fizz": "kubejs:chef/chorus_fizz",
+    "cooking_compat:pouring/kubejs_chef_glow_berry_spritz": "kubejs:chef/glow_berry_spritz",
+    "cooking_compat:pouring/kubejs_chef_green_apple_iced_tea": "kubejs:chef/green_apple_iced_tea",
+    "cooking_compat:pouring/kubejs_chef_honey_green_tea": "kubejs:chef/honey_green_tea",
+    "cooking_compat:pouring/kubejs_chef_prickly_peach_smoothie": "kubejs:chef/prickly_peach_smoothie",
+    "cooking_compat:pouring/kubejs_chef_rice_horchata": "kubejs:chef/rice_horchata",
+    "cooking_compat:pouring/kubejs_chef_roasted_acorn_latte": "kubejs:chef/roasted_acorn_latte",
+    "cooking_compat:pouring/kubejs_chef_salmonberry_lemonade": "kubejs:chef/salmonberry_lemonade",
+    "cooking_compat:pouring/kubejs_chef_sea_grape_refresher": "kubejs:chef/sea_grape_refresher",
+    "cooking_compat:pouring/kubejs_chef_spiced_apple_cider": "kubejs:chef/spiced_apple_cider",
+    "cooking_compat:pouring/kubejs_chef_sweet_berry_soda": "kubejs:chef/sweet_berry_soda",
+    "cooking_compat:pouring/kubejs_chef_yucca_root_beer": "kubejs:chef/yucca_root_beer",
     "cooking_compat:pouring/oceanic_delight_nautilus_juice": "oceanic_delight:nautilus_juice",
     "cooking_compat:pouring/oceanic_delight_sea_grape_juice": "oceanic_delight:sea_grape_juice",
     "cooking_compat:pouring/unusualend_chorus_juice": "unusualend:chorus_juice",
@@ -660,6 +823,25 @@
     "endersdelight:uncanny_cookies": "endersdelight:uncanny_cookies",
     "farmersdelight:melon_juice": "farmersdelight:melon_juice",
     "festive_delight:tea_craft": "festive_delight:tea_craft",
+    "kubejs:chef/acorn_mocha": "kubejs:chef/acorn_mocha",
+    "kubejs:chef/banana_milkshake": "kubejs:chef/banana_milkshake",
+    "kubejs:chef/blueberry_pine_nut_milk": "kubejs:chef/blueberry_pine_nut_milk",
+    "kubejs:chef/bolloom_fizz": "kubejs:chef/bolloom_fizz",
+    "kubejs:chef/cactus_agua_fresca": "kubejs:chef/cactus_agua_fresca",
+    "kubejs:chef/cantaloupe_cooler": "kubejs:chef/cantaloupe_cooler",
+    "kubejs:chef/carrot_apple_tonic": "kubejs:chef/carrot_apple_tonic",
+    "kubejs:chef/chorus_fizz": "kubejs:chef/chorus_fizz",
+    "kubejs:chef/glow_berry_spritz": "kubejs:chef/glow_berry_spritz",
+    "kubejs:chef/green_apple_iced_tea": "kubejs:chef/green_apple_iced_tea",
+    "kubejs:chef/honey_green_tea": "kubejs:chef/honey_green_tea",
+    "kubejs:chef/prickly_peach_smoothie": "kubejs:chef/prickly_peach_smoothie",
+    "kubejs:chef/rice_horchata": "kubejs:chef/rice_horchata",
+    "kubejs:chef/roasted_acorn_latte": "kubejs:chef/roasted_acorn_latte",
+    "kubejs:chef/salmonberry_lemonade": "kubejs:chef/salmonberry_lemonade",
+    "kubejs:chef/sea_grape_refresher": "kubejs:chef/sea_grape_refresher",
+    "kubejs:chef/spiced_apple_cider": "kubejs:chef/spiced_apple_cider",
+    "kubejs:chef/sweet_berry_soda": "kubejs:chef/sweet_berry_soda",
+    "kubejs:chef/yucca_root_beer": "kubejs:chef/yucca_root_beer",
     "mekanismdelight:salted_rice_ball": "MekanismDelight salt rework",
     "miners_delight:calamari_roll": "miners_delight:calamari_roll",
     "miners_delight:cave_hamburger": "miners_delight:cave_hamburger",
@@ -877,6 +1059,21 @@
       "texture": "farmersrespite:item/black_tea"
     },
     {
+      "base_item": "farmersrespite:coffee",
+      "container": "minecraft:glass_bottle",
+      "display_name": "Spiced Coffee",
+      "hydration": 6,
+      "id": "kubejs:thirst_nourished_farmersrespite_coffee",
+      "ingredient": "festive_delight:cinnamon_powder",
+      "parent": "farmersdelight:item/mug",
+      "quenching": 11,
+      "source_fluids": [
+        "farmersrespite:coffee"
+      ],
+      "strong": false,
+      "texture": "farmersrespite:item/coffee"
+    },
+    {
       "base_item": "farmersrespite:dandelion_tea",
       "container": "minecraft:glass_bottle",
       "display_name": "Spiced Dandelion Tea",
@@ -922,6 +1119,21 @@
       "texture": "farmersrespite:item/green_tea"
     },
     {
+      "base_item": "farmersrespite:long_apple_cider",
+      "container": "minecraft:glass_bottle",
+      "display_name": "Spiced Long Apple Cider",
+      "hydration": 8,
+      "id": "kubejs:thirst_nourished_farmersrespite_long_apple_cider",
+      "ingredient": "festive_delight:cinnamon_powder",
+      "parent": "farmersdelight:item/mug",
+      "quenching": 13,
+      "source_fluids": [
+        "farmersrespite:long_apple_cider"
+      ],
+      "strong": false,
+      "texture": "farmersdelight:item/apple_cider"
+    },
+    {
       "base_item": "farmersrespite:long_black_tea",
       "container": "minecraft:glass_bottle",
       "display_name": "Spiced Long Black Tea",
@@ -935,6 +1147,21 @@
       ],
       "strong": false,
       "texture": "farmersrespite:item/black_tea"
+    },
+    {
+      "base_item": "farmersrespite:long_coffee",
+      "container": "minecraft:glass_bottle",
+      "display_name": "Spiced Long Coffee",
+      "hydration": 6,
+      "id": "kubejs:thirst_nourished_farmersrespite_long_coffee",
+      "ingredient": "festive_delight:cinnamon_powder",
+      "parent": "farmersdelight:item/mug",
+      "quenching": 11,
+      "source_fluids": [
+        "farmersrespite:long_coffee"
+      ],
+      "strong": false,
+      "texture": "farmersrespite:item/coffee"
     },
     {
       "base_item": "farmersrespite:long_dandelion_tea",
@@ -1057,6 +1284,21 @@
       "texture": "farmersrespite:item/rose_hip_tea"
     },
     {
+      "base_item": "farmersrespite:strong_apple_cider",
+      "container": "minecraft:glass_bottle",
+      "display_name": "Strong Spiced Apple Cider",
+      "hydration": 8,
+      "id": "kubejs:thirst_nourished_farmersrespite_strong_apple_cider",
+      "ingredient": "festive_delight:cinnamon_powder",
+      "parent": "farmersdelight:item/mug",
+      "quenching": 13,
+      "source_fluids": [
+        "farmersrespite:strong_apple_cider"
+      ],
+      "strong": true,
+      "texture": "farmersdelight:item/apple_cider"
+    },
+    {
       "base_item": "farmersrespite:strong_black_tea",
       "container": "minecraft:glass_bottle",
       "display_name": "Strong Spiced Black Tea",
@@ -1073,6 +1315,24 @@
       ],
       "strong": true,
       "texture": "farmersrespite:item/black_tea"
+    },
+    {
+      "base_item": "farmersrespite:strong_coffee",
+      "container": "minecraft:glass_bottle",
+      "display_name": "Strong Spiced Coffee",
+      "hydration": 6,
+      "id": "kubejs:thirst_nourished_farmersrespite_strong_coffee",
+      "ingredient": "festive_delight:cinnamon_powder",
+      "parent": "farmersdelight:item/mug",
+      "quenching": 11,
+      "source_fluids": [
+        "farmersrespite:strong_coffee"
+      ],
+      "strengthens": [
+        "kubejs:thirst_nourished_farmersrespite_coffee"
+      ],
+      "strong": true,
+      "texture": "farmersrespite:item/coffee"
     },
     {
       "base_item": "farmersrespite:strong_gamblers_tea",
@@ -1109,6 +1369,21 @@
       ],
       "strong": true,
       "texture": "farmersrespite:item/green_tea"
+    },
+    {
+      "base_item": "farmersrespite:strong_hot_cocoa",
+      "container": "minecraft:glass_bottle",
+      "display_name": "Strong Spiced Hot Cocoa",
+      "hydration": 6,
+      "id": "kubejs:thirst_nourished_farmersrespite_strong_hot_cocoa",
+      "ingredient": "festive_delight:cinnamon_powder",
+      "parent": "farmersdelight:item/mug",
+      "quenching": 8,
+      "source_fluids": [
+        "farmersrespite:strong_hot_cocoa"
+      ],
+      "strong": true,
+      "texture": "farmersdelight:item/hot_cocoa"
     },
     {
       "base_item": "farmersrespite:strong_melon_juice",
@@ -1213,6 +1488,291 @@
       ],
       "strong": false,
       "texture": "festive_delight:item/christmas_tea"
+    },
+    {
+      "base_item": "kubejs:acorn_mocha",
+      "container": "minecraft:glass_bottle",
+      "display_name": "Spiced Acorn Mocha",
+      "hydration": 6,
+      "id": "kubejs:thirst_nourished_kubejs_acorn_mocha",
+      "ingredient": "festive_delight:cinnamon_powder",
+      "parent": "minecraft:item/generated",
+      "quenching": 11,
+      "source_fluids": [
+        "kubejs:juice_kubejs_chef_acorn_mocha_ready"
+      ],
+      "strong": false,
+      "texture": "kubejs:item/acorn_mocha"
+    },
+    {
+      "base_item": "kubejs:banana_milkshake",
+      "container": "minecraft:glass_bottle",
+      "display_name": "Sweetened Banana Milkshake",
+      "hydration": 6,
+      "id": "kubejs:thirst_nourished_kubejs_banana_milkshake",
+      "ingredient": "minecraft:sugar",
+      "parent": "minecraft:item/generated",
+      "quenching": 8,
+      "source_fluids": [
+        "kubejs:juice_kubejs_chef_banana_milkshake_ready"
+      ],
+      "strong": false,
+      "texture": "kubejs:item/banana_milkshake"
+    },
+    {
+      "base_item": "kubejs:blueberry_pine_nut_milk",
+      "container": "minecraft:glass_bottle",
+      "display_name": "Sweetened Blueberry Pine Nut Milk",
+      "hydration": 6,
+      "id": "kubejs:thirst_nourished_kubejs_blueberry_pine_nut_milk",
+      "ingredient": "minecraft:sugar",
+      "parent": "minecraft:item/generated",
+      "quenching": 8,
+      "source_fluids": [
+        "kubejs:juice_kubejs_chef_blueberry_pine_nut_milk_ready"
+      ],
+      "strong": false,
+      "texture": "kubejs:item/blueberry_pine_nut_milk"
+    },
+    {
+      "base_item": "kubejs:bolloom_fizz",
+      "container": "minecraft:glass_bottle",
+      "display_name": "Sweetened Bolloom Fizz",
+      "hydration": 8,
+      "id": "kubejs:thirst_nourished_kubejs_bolloom_fizz",
+      "ingredient": "minecraft:sugar",
+      "parent": "minecraft:item/generated",
+      "quenching": 13,
+      "source_fluids": [
+        "kubejs:juice_kubejs_chef_bolloom_fizz_ready"
+      ],
+      "strong": false,
+      "texture": "kubejs:item/bolloom_fizz"
+    },
+    {
+      "base_item": "kubejs:cactus_agua_fresca",
+      "container": "minecraft:glass_bottle",
+      "display_name": "Sweetened Cactus Agua Fresca",
+      "hydration": 8,
+      "id": "kubejs:thirst_nourished_kubejs_cactus_agua_fresca",
+      "ingredient": "minecraft:sugar",
+      "parent": "minecraft:item/generated",
+      "quenching": 13,
+      "source_fluids": [
+        "kubejs:juice_kubejs_chef_cactus_agua_fresca_ready"
+      ],
+      "strong": false,
+      "texture": "kubejs:item/cactus_agua_fresca"
+    },
+    {
+      "base_item": "kubejs:cantaloupe_cooler",
+      "container": "minecraft:glass_bottle",
+      "display_name": "Sweetened Cantaloupe Cooler",
+      "hydration": 8,
+      "id": "kubejs:thirst_nourished_kubejs_cantaloupe_cooler",
+      "ingredient": "minecraft:sugar",
+      "parent": "minecraft:item/generated",
+      "quenching": 13,
+      "source_fluids": [
+        "kubejs:juice_kubejs_chef_cantaloupe_cooler_ready"
+      ],
+      "strong": false,
+      "texture": "kubejs:item/cantaloupe_cooler"
+    },
+    {
+      "base_item": "kubejs:carrot_apple_tonic",
+      "container": "minecraft:glass_bottle",
+      "display_name": "Sweetened Carrot Apple Tonic",
+      "hydration": 8,
+      "id": "kubejs:thirst_nourished_kubejs_carrot_apple_tonic",
+      "ingredient": "minecraft:sugar",
+      "parent": "minecraft:item/generated",
+      "quenching": 13,
+      "source_fluids": [
+        "kubejs:juice_kubejs_chef_carrot_apple_tonic_ready"
+      ],
+      "strong": false,
+      "texture": "kubejs:item/carrot_apple_tonic"
+    },
+    {
+      "base_item": "kubejs:chorus_fizz",
+      "container": "minecraft:glass_bottle",
+      "display_name": "Sweetened Chorus Fizz",
+      "hydration": 8,
+      "id": "kubejs:thirst_nourished_kubejs_chorus_fizz",
+      "ingredient": "minecraft:sugar",
+      "parent": "minecraft:item/generated",
+      "quenching": 13,
+      "source_fluids": [
+        "kubejs:juice_kubejs_chef_chorus_fizz_ready"
+      ],
+      "strong": false,
+      "texture": "kubejs:item/chorus_fizz"
+    },
+    {
+      "base_item": "kubejs:glow_berry_spritz",
+      "container": "minecraft:glass_bottle",
+      "display_name": "Sweetened Glow Berry Spritz",
+      "hydration": 8,
+      "id": "kubejs:thirst_nourished_kubejs_glow_berry_spritz",
+      "ingredient": "minecraft:sugar",
+      "parent": "minecraft:item/generated",
+      "quenching": 13,
+      "source_fluids": [
+        "kubejs:juice_kubejs_chef_glow_berry_spritz_ready"
+      ],
+      "strong": false,
+      "texture": "kubejs:item/glow_berry_spritz"
+    },
+    {
+      "base_item": "kubejs:green_apple_iced_tea",
+      "container": "minecraft:glass_bottle",
+      "display_name": "Sweetened Green Apple Iced Tea",
+      "hydration": 10,
+      "id": "kubejs:thirst_nourished_kubejs_green_apple_iced_tea",
+      "ingredient": "minecraft:sugar",
+      "parent": "minecraft:item/generated",
+      "quenching": 14,
+      "source_fluids": [
+        "kubejs:juice_kubejs_chef_green_apple_iced_tea_ready"
+      ],
+      "strong": false,
+      "texture": "kubejs:item/green_apple_iced_tea"
+    },
+    {
+      "base_item": "kubejs:honey_green_tea",
+      "container": "minecraft:glass_bottle",
+      "display_name": "Spiced Honey Green Tea",
+      "hydration": 10,
+      "id": "kubejs:thirst_nourished_kubejs_honey_green_tea",
+      "ingredient": "festive_delight:cinnamon_powder",
+      "parent": "minecraft:item/generated",
+      "quenching": 14,
+      "source_fluids": [
+        "kubejs:juice_kubejs_chef_honey_green_tea_ready"
+      ],
+      "strong": false,
+      "texture": "kubejs:item/honey_green_tea"
+    },
+    {
+      "base_item": "kubejs:prickly_peach_smoothie",
+      "container": "minecraft:glass_bottle",
+      "display_name": "Sweetened Prickly Peach Smoothie",
+      "hydration": 6,
+      "id": "kubejs:thirst_nourished_kubejs_prickly_peach_smoothie",
+      "ingredient": "minecraft:sugar",
+      "parent": "minecraft:item/generated",
+      "quenching": 8,
+      "source_fluids": [
+        "kubejs:juice_kubejs_chef_prickly_peach_smoothie_ready"
+      ],
+      "strong": false,
+      "texture": "kubejs:item/prickly_peach_smoothie"
+    },
+    {
+      "base_item": "kubejs:rice_horchata",
+      "container": "minecraft:glass_bottle",
+      "display_name": "Sweetened Rice Horchata",
+      "hydration": 6,
+      "id": "kubejs:thirst_nourished_kubejs_rice_horchata",
+      "ingredient": "minecraft:sugar",
+      "parent": "minecraft:item/generated",
+      "quenching": 8,
+      "source_fluids": [
+        "kubejs:juice_kubejs_chef_rice_horchata_ready"
+      ],
+      "strong": false,
+      "texture": "kubejs:item/rice_horchata"
+    },
+    {
+      "base_item": "kubejs:roasted_acorn_latte",
+      "container": "minecraft:glass_bottle",
+      "display_name": "Spiced Roasted Acorn Latte",
+      "hydration": 6,
+      "id": "kubejs:thirst_nourished_kubejs_roasted_acorn_latte",
+      "ingredient": "festive_delight:cinnamon_powder",
+      "parent": "minecraft:item/generated",
+      "quenching": 11,
+      "source_fluids": [
+        "kubejs:juice_kubejs_chef_roasted_acorn_latte_ready"
+      ],
+      "strong": false,
+      "texture": "kubejs:item/roasted_acorn_latte"
+    },
+    {
+      "base_item": "kubejs:salmonberry_lemonade",
+      "container": "minecraft:glass_bottle",
+      "display_name": "Sweetened Salmonberry Lemonade",
+      "hydration": 8,
+      "id": "kubejs:thirst_nourished_kubejs_salmonberry_lemonade",
+      "ingredient": "minecraft:sugar",
+      "parent": "minecraft:item/generated",
+      "quenching": 13,
+      "source_fluids": [
+        "kubejs:juice_kubejs_chef_salmonberry_lemonade_ready"
+      ],
+      "strong": false,
+      "texture": "kubejs:item/salmonberry_lemonade"
+    },
+    {
+      "base_item": "kubejs:sea_grape_refresher",
+      "container": "minecraft:glass_bottle",
+      "display_name": "Sweetened Sea Grape Refresher",
+      "hydration": 8,
+      "id": "kubejs:thirst_nourished_kubejs_sea_grape_refresher",
+      "ingredient": "minecraft:sugar",
+      "parent": "minecraft:item/generated",
+      "quenching": 13,
+      "source_fluids": [
+        "kubejs:juice_kubejs_chef_sea_grape_refresher_ready"
+      ],
+      "strong": false,
+      "texture": "kubejs:item/sea_grape_refresher"
+    },
+    {
+      "base_item": "kubejs:spiced_apple_cider",
+      "container": "minecraft:glass_bottle",
+      "display_name": "Sweetened Spiced Apple Cider",
+      "hydration": 8,
+      "id": "kubejs:thirst_nourished_kubejs_spiced_apple_cider",
+      "ingredient": "minecraft:sugar",
+      "parent": "minecraft:item/generated",
+      "quenching": 13,
+      "source_fluids": [
+        "kubejs:juice_kubejs_chef_spiced_apple_cider_ready"
+      ],
+      "strong": false,
+      "texture": "kubejs:item/spiced_apple_cider"
+    },
+    {
+      "base_item": "kubejs:sweet_berry_soda",
+      "container": "minecraft:glass_bottle",
+      "display_name": "Sweetened Sweet Berry Soda",
+      "hydration": 8,
+      "id": "kubejs:thirst_nourished_kubejs_sweet_berry_soda",
+      "ingredient": "minecraft:sugar",
+      "parent": "minecraft:item/generated",
+      "quenching": 13,
+      "source_fluids": [
+        "kubejs:juice_kubejs_chef_sweet_berry_soda_ready"
+      ],
+      "strong": false,
+      "texture": "kubejs:item/sweet_berry_soda"
+    },
+    {
+      "base_item": "kubejs:yucca_root_beer",
+      "container": "minecraft:glass_bottle",
+      "display_name": "Sweetened Yucca Root Beer",
+      "hydration": 8,
+      "id": "kubejs:thirst_nourished_kubejs_yucca_root_beer",
+      "ingredient": "minecraft:sugar",
+      "parent": "minecraft:item/generated",
+      "quenching": 13,
+      "source_fluids": [
+        "kubejs:juice_kubejs_chef_yucca_root_beer_ready"
+      ],
+      "strong": false,
+      "texture": "kubejs:item/yucca_root_beer"
     },
     {
       "base_item": "oceanic_delight:nautilus_juice",
@@ -1497,6 +2057,24 @@
       "texture": "farmersrespite:item/dandelion_tea"
     },
     {
+      "base_item": "farmersrespite:long_apple_cider",
+      "container": "minecraft:glass_bottle",
+      "display_name": "Strong Spiced Long Apple Cider",
+      "hydration": 8,
+      "id": "kubejs:thirst_nourished_strong_farmersrespite_long_apple_cider",
+      "ingredient": "festive_delight:cinnamon_powder",
+      "parent": "farmersdelight:item/mug",
+      "quenching": 13,
+      "source_fluids": [
+        "farmersrespite:long_apple_cider"
+      ],
+      "strengthens": [
+        "kubejs:thirst_nourished_farmersrespite_long_apple_cider"
+      ],
+      "strong": true,
+      "texture": "farmersdelight:item/apple_cider"
+    },
+    {
       "base_item": "farmersrespite:long_black_tea",
       "container": "minecraft:glass_bottle",
       "display_name": "Strong Spiced Long Black Tea",
@@ -1513,6 +2091,24 @@
       ],
       "strong": true,
       "texture": "farmersrespite:item/black_tea"
+    },
+    {
+      "base_item": "farmersrespite:long_coffee",
+      "container": "minecraft:glass_bottle",
+      "display_name": "Strong Spiced Long Coffee",
+      "hydration": 6,
+      "id": "kubejs:thirst_nourished_strong_farmersrespite_long_coffee",
+      "ingredient": "festive_delight:cinnamon_powder",
+      "parent": "farmersdelight:item/mug",
+      "quenching": 11,
+      "source_fluids": [
+        "farmersrespite:long_coffee"
+      ],
+      "strengthens": [
+        "kubejs:thirst_nourished_farmersrespite_long_coffee"
+      ],
+      "strong": true,
+      "texture": "farmersrespite:item/coffee"
     },
     {
       "base_item": "farmersrespite:long_dandelion_tea",
@@ -1639,6 +2235,348 @@
       ],
       "strong": true,
       "texture": "festive_delight:item/christmas_tea"
+    },
+    {
+      "base_item": "kubejs:acorn_mocha",
+      "container": "minecraft:glass_bottle",
+      "display_name": "Strong Spiced Acorn Mocha",
+      "hydration": 6,
+      "id": "kubejs:thirst_nourished_strong_kubejs_acorn_mocha",
+      "ingredient": "festive_delight:cinnamon_powder",
+      "parent": "minecraft:item/generated",
+      "quenching": 11,
+      "source_fluids": [
+        "kubejs:juice_kubejs_chef_acorn_mocha_ready"
+      ],
+      "strengthens": [
+        "kubejs:thirst_nourished_kubejs_acorn_mocha"
+      ],
+      "strong": true,
+      "texture": "kubejs:item/acorn_mocha"
+    },
+    {
+      "base_item": "kubejs:banana_milkshake",
+      "container": "minecraft:glass_bottle",
+      "display_name": "Strong Sweetened Banana Milkshake",
+      "hydration": 6,
+      "id": "kubejs:thirst_nourished_strong_kubejs_banana_milkshake",
+      "ingredient": "minecraft:sugar",
+      "parent": "minecraft:item/generated",
+      "quenching": 8,
+      "source_fluids": [
+        "kubejs:juice_kubejs_chef_banana_milkshake_ready"
+      ],
+      "strengthens": [
+        "kubejs:thirst_nourished_kubejs_banana_milkshake"
+      ],
+      "strong": true,
+      "texture": "kubejs:item/banana_milkshake"
+    },
+    {
+      "base_item": "kubejs:blueberry_pine_nut_milk",
+      "container": "minecraft:glass_bottle",
+      "display_name": "Strong Sweetened Blueberry Pine Nut Milk",
+      "hydration": 6,
+      "id": "kubejs:thirst_nourished_strong_kubejs_blueberry_pine_nut_milk",
+      "ingredient": "minecraft:sugar",
+      "parent": "minecraft:item/generated",
+      "quenching": 8,
+      "source_fluids": [
+        "kubejs:juice_kubejs_chef_blueberry_pine_nut_milk_ready"
+      ],
+      "strengthens": [
+        "kubejs:thirst_nourished_kubejs_blueberry_pine_nut_milk"
+      ],
+      "strong": true,
+      "texture": "kubejs:item/blueberry_pine_nut_milk"
+    },
+    {
+      "base_item": "kubejs:bolloom_fizz",
+      "container": "minecraft:glass_bottle",
+      "display_name": "Strong Sweetened Bolloom Fizz",
+      "hydration": 8,
+      "id": "kubejs:thirst_nourished_strong_kubejs_bolloom_fizz",
+      "ingredient": "minecraft:sugar",
+      "parent": "minecraft:item/generated",
+      "quenching": 13,
+      "source_fluids": [
+        "kubejs:juice_kubejs_chef_bolloom_fizz_ready"
+      ],
+      "strengthens": [
+        "kubejs:thirst_nourished_kubejs_bolloom_fizz"
+      ],
+      "strong": true,
+      "texture": "kubejs:item/bolloom_fizz"
+    },
+    {
+      "base_item": "kubejs:cactus_agua_fresca",
+      "container": "minecraft:glass_bottle",
+      "display_name": "Strong Sweetened Cactus Agua Fresca",
+      "hydration": 8,
+      "id": "kubejs:thirst_nourished_strong_kubejs_cactus_agua_fresca",
+      "ingredient": "minecraft:sugar",
+      "parent": "minecraft:item/generated",
+      "quenching": 13,
+      "source_fluids": [
+        "kubejs:juice_kubejs_chef_cactus_agua_fresca_ready"
+      ],
+      "strengthens": [
+        "kubejs:thirst_nourished_kubejs_cactus_agua_fresca"
+      ],
+      "strong": true,
+      "texture": "kubejs:item/cactus_agua_fresca"
+    },
+    {
+      "base_item": "kubejs:cantaloupe_cooler",
+      "container": "minecraft:glass_bottle",
+      "display_name": "Strong Sweetened Cantaloupe Cooler",
+      "hydration": 8,
+      "id": "kubejs:thirst_nourished_strong_kubejs_cantaloupe_cooler",
+      "ingredient": "minecraft:sugar",
+      "parent": "minecraft:item/generated",
+      "quenching": 13,
+      "source_fluids": [
+        "kubejs:juice_kubejs_chef_cantaloupe_cooler_ready"
+      ],
+      "strengthens": [
+        "kubejs:thirst_nourished_kubejs_cantaloupe_cooler"
+      ],
+      "strong": true,
+      "texture": "kubejs:item/cantaloupe_cooler"
+    },
+    {
+      "base_item": "kubejs:carrot_apple_tonic",
+      "container": "minecraft:glass_bottle",
+      "display_name": "Strong Sweetened Carrot Apple Tonic",
+      "hydration": 8,
+      "id": "kubejs:thirst_nourished_strong_kubejs_carrot_apple_tonic",
+      "ingredient": "minecraft:sugar",
+      "parent": "minecraft:item/generated",
+      "quenching": 13,
+      "source_fluids": [
+        "kubejs:juice_kubejs_chef_carrot_apple_tonic_ready"
+      ],
+      "strengthens": [
+        "kubejs:thirst_nourished_kubejs_carrot_apple_tonic"
+      ],
+      "strong": true,
+      "texture": "kubejs:item/carrot_apple_tonic"
+    },
+    {
+      "base_item": "kubejs:chorus_fizz",
+      "container": "minecraft:glass_bottle",
+      "display_name": "Strong Sweetened Chorus Fizz",
+      "hydration": 8,
+      "id": "kubejs:thirst_nourished_strong_kubejs_chorus_fizz",
+      "ingredient": "minecraft:sugar",
+      "parent": "minecraft:item/generated",
+      "quenching": 13,
+      "source_fluids": [
+        "kubejs:juice_kubejs_chef_chorus_fizz_ready"
+      ],
+      "strengthens": [
+        "kubejs:thirst_nourished_kubejs_chorus_fizz"
+      ],
+      "strong": true,
+      "texture": "kubejs:item/chorus_fizz"
+    },
+    {
+      "base_item": "kubejs:glow_berry_spritz",
+      "container": "minecraft:glass_bottle",
+      "display_name": "Strong Sweetened Glow Berry Spritz",
+      "hydration": 8,
+      "id": "kubejs:thirst_nourished_strong_kubejs_glow_berry_spritz",
+      "ingredient": "minecraft:sugar",
+      "parent": "minecraft:item/generated",
+      "quenching": 13,
+      "source_fluids": [
+        "kubejs:juice_kubejs_chef_glow_berry_spritz_ready"
+      ],
+      "strengthens": [
+        "kubejs:thirst_nourished_kubejs_glow_berry_spritz"
+      ],
+      "strong": true,
+      "texture": "kubejs:item/glow_berry_spritz"
+    },
+    {
+      "base_item": "kubejs:green_apple_iced_tea",
+      "container": "minecraft:glass_bottle",
+      "display_name": "Strong Sweetened Green Apple Iced Tea",
+      "hydration": 10,
+      "id": "kubejs:thirst_nourished_strong_kubejs_green_apple_iced_tea",
+      "ingredient": "minecraft:sugar",
+      "parent": "minecraft:item/generated",
+      "quenching": 14,
+      "source_fluids": [
+        "kubejs:juice_kubejs_chef_green_apple_iced_tea_ready"
+      ],
+      "strengthens": [
+        "kubejs:thirst_nourished_kubejs_green_apple_iced_tea"
+      ],
+      "strong": true,
+      "texture": "kubejs:item/green_apple_iced_tea"
+    },
+    {
+      "base_item": "kubejs:honey_green_tea",
+      "container": "minecraft:glass_bottle",
+      "display_name": "Strong Spiced Honey Green Tea",
+      "hydration": 10,
+      "id": "kubejs:thirst_nourished_strong_kubejs_honey_green_tea",
+      "ingredient": "festive_delight:cinnamon_powder",
+      "parent": "minecraft:item/generated",
+      "quenching": 14,
+      "source_fluids": [
+        "kubejs:juice_kubejs_chef_honey_green_tea_ready"
+      ],
+      "strengthens": [
+        "kubejs:thirst_nourished_kubejs_honey_green_tea"
+      ],
+      "strong": true,
+      "texture": "kubejs:item/honey_green_tea"
+    },
+    {
+      "base_item": "kubejs:prickly_peach_smoothie",
+      "container": "minecraft:glass_bottle",
+      "display_name": "Strong Sweetened Prickly Peach Smoothie",
+      "hydration": 6,
+      "id": "kubejs:thirst_nourished_strong_kubejs_prickly_peach_smoothie",
+      "ingredient": "minecraft:sugar",
+      "parent": "minecraft:item/generated",
+      "quenching": 8,
+      "source_fluids": [
+        "kubejs:juice_kubejs_chef_prickly_peach_smoothie_ready"
+      ],
+      "strengthens": [
+        "kubejs:thirst_nourished_kubejs_prickly_peach_smoothie"
+      ],
+      "strong": true,
+      "texture": "kubejs:item/prickly_peach_smoothie"
+    },
+    {
+      "base_item": "kubejs:rice_horchata",
+      "container": "minecraft:glass_bottle",
+      "display_name": "Strong Sweetened Rice Horchata",
+      "hydration": 6,
+      "id": "kubejs:thirst_nourished_strong_kubejs_rice_horchata",
+      "ingredient": "minecraft:sugar",
+      "parent": "minecraft:item/generated",
+      "quenching": 8,
+      "source_fluids": [
+        "kubejs:juice_kubejs_chef_rice_horchata_ready"
+      ],
+      "strengthens": [
+        "kubejs:thirst_nourished_kubejs_rice_horchata"
+      ],
+      "strong": true,
+      "texture": "kubejs:item/rice_horchata"
+    },
+    {
+      "base_item": "kubejs:roasted_acorn_latte",
+      "container": "minecraft:glass_bottle",
+      "display_name": "Strong Spiced Roasted Acorn Latte",
+      "hydration": 6,
+      "id": "kubejs:thirst_nourished_strong_kubejs_roasted_acorn_latte",
+      "ingredient": "festive_delight:cinnamon_powder",
+      "parent": "minecraft:item/generated",
+      "quenching": 11,
+      "source_fluids": [
+        "kubejs:juice_kubejs_chef_roasted_acorn_latte_ready"
+      ],
+      "strengthens": [
+        "kubejs:thirst_nourished_kubejs_roasted_acorn_latte"
+      ],
+      "strong": true,
+      "texture": "kubejs:item/roasted_acorn_latte"
+    },
+    {
+      "base_item": "kubejs:salmonberry_lemonade",
+      "container": "minecraft:glass_bottle",
+      "display_name": "Strong Sweetened Salmonberry Lemonade",
+      "hydration": 8,
+      "id": "kubejs:thirst_nourished_strong_kubejs_salmonberry_lemonade",
+      "ingredient": "minecraft:sugar",
+      "parent": "minecraft:item/generated",
+      "quenching": 13,
+      "source_fluids": [
+        "kubejs:juice_kubejs_chef_salmonberry_lemonade_ready"
+      ],
+      "strengthens": [
+        "kubejs:thirst_nourished_kubejs_salmonberry_lemonade"
+      ],
+      "strong": true,
+      "texture": "kubejs:item/salmonberry_lemonade"
+    },
+    {
+      "base_item": "kubejs:sea_grape_refresher",
+      "container": "minecraft:glass_bottle",
+      "display_name": "Strong Sweetened Sea Grape Refresher",
+      "hydration": 8,
+      "id": "kubejs:thirst_nourished_strong_kubejs_sea_grape_refresher",
+      "ingredient": "minecraft:sugar",
+      "parent": "minecraft:item/generated",
+      "quenching": 13,
+      "source_fluids": [
+        "kubejs:juice_kubejs_chef_sea_grape_refresher_ready"
+      ],
+      "strengthens": [
+        "kubejs:thirst_nourished_kubejs_sea_grape_refresher"
+      ],
+      "strong": true,
+      "texture": "kubejs:item/sea_grape_refresher"
+    },
+    {
+      "base_item": "kubejs:spiced_apple_cider",
+      "container": "minecraft:glass_bottle",
+      "display_name": "Strong Sweetened Spiced Apple Cider",
+      "hydration": 8,
+      "id": "kubejs:thirst_nourished_strong_kubejs_spiced_apple_cider",
+      "ingredient": "minecraft:sugar",
+      "parent": "minecraft:item/generated",
+      "quenching": 13,
+      "source_fluids": [
+        "kubejs:juice_kubejs_chef_spiced_apple_cider_ready"
+      ],
+      "strengthens": [
+        "kubejs:thirst_nourished_kubejs_spiced_apple_cider"
+      ],
+      "strong": true,
+      "texture": "kubejs:item/spiced_apple_cider"
+    },
+    {
+      "base_item": "kubejs:sweet_berry_soda",
+      "container": "minecraft:glass_bottle",
+      "display_name": "Strong Sweetened Sweet Berry Soda",
+      "hydration": 8,
+      "id": "kubejs:thirst_nourished_strong_kubejs_sweet_berry_soda",
+      "ingredient": "minecraft:sugar",
+      "parent": "minecraft:item/generated",
+      "quenching": 13,
+      "source_fluids": [
+        "kubejs:juice_kubejs_chef_sweet_berry_soda_ready"
+      ],
+      "strengthens": [
+        "kubejs:thirst_nourished_kubejs_sweet_berry_soda"
+      ],
+      "strong": true,
+      "texture": "kubejs:item/sweet_berry_soda"
+    },
+    {
+      "base_item": "kubejs:yucca_root_beer",
+      "container": "minecraft:glass_bottle",
+      "display_name": "Strong Sweetened Yucca Root Beer",
+      "hydration": 8,
+      "id": "kubejs:thirst_nourished_strong_kubejs_yucca_root_beer",
+      "ingredient": "minecraft:sugar",
+      "parent": "minecraft:item/generated",
+      "quenching": 13,
+      "source_fluids": [
+        "kubejs:juice_kubejs_chef_yucca_root_beer_ready"
+      ],
+      "strengthens": [
+        "kubejs:thirst_nourished_kubejs_yucca_root_beer"
+      ],
+      "strong": true,
+      "texture": "kubejs:item/yucca_root_beer"
     },
     {
       "base_item": "oceanic_delight:nautilus_juice",

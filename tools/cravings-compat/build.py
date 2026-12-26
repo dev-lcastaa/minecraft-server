@@ -33,7 +33,8 @@ def reward_tiers():
         "hydration_build", ROOT / "tools/hydration-compat/build.py")
     hydration_builder = importlib.util.module_from_spec(hydration_builder_spec)
     hydration_builder_spec.loader.exec_module(hydration_builder)
-    tiers.update(hydration_builder.PHASE_SIX_MEAL_TIERS)
+    tiers.update({item_id: tier for item_id, tier in hydration_builder.PHASE_SIX_MEAL_TIERS.items()
+                  if tier != "drink"})
     tiers.update({
         "kubejs:chicken_alfredo": "tier_4",
         "skillet_compat:bbq_ribs_serving": "tier_4",

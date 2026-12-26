@@ -1,0 +1,46 @@
+{
+  "parent": "minecraft:husbandry/root",
+  "display": {
+    "icon": {
+      "item": "kubejs:golden_carrot_apple_tonic"
+    },
+    "title": "Bugiee Drink!",
+    "description": "Brew a Golden Carrot Apple Tonic",
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "golden_carrot_apple_tonic": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "kubejs:golden_carrot_apple_tonic"
+            ]
+          }
+        ]
+      }
+    },
+    "sweetened_golden_carrot_apple_tonic": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "kubejs:sweetened_golden_carrot_apple_tonic"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "golden_carrot_apple_tonic",
+      "sweetened_golden_carrot_apple_tonic"
+    ]
+  ]
+}

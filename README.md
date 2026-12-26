@@ -1874,6 +1874,12 @@ JEI bridge, which predates the installed JEI 15.74:
   into the add-on's `emi_info` assets, and `ItemInfoPlugin` registers the pages.
   After adding a mod, describe its new items and rebuild both. The test fails
   while any modded item lacks a page.
+- Chef specials: foods are in `kubejs/*/chef_specials.js`, drinks are brewed in
+  the kettle from `tools/cooking-compat/chef_drinks.json`. Hot drinks can be
+  Spiced (cinnamon powder), cold ones Sweetened (sugar), and either made Strong
+  with honey. Rebuild with `python3 tools/cooking-compat/build.py`.
+- The Ultimate Cookbook lists every food and drink that has a recipe, from any
+  mod, except those tagged `skillet_compat:cookbook/excluded`.
 - The Ultimate Cookbook has a Dog Food tab listing every food in
   `serverfixes:dog_food`. Its tooltip shows the dog hunger the food restores and
   the good effects a dog can get from it.

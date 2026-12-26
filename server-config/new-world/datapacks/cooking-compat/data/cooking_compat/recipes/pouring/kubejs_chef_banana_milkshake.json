@@ -1,0 +1,12 @@
+{
+  "amount": 250,
+  "container": {
+    "item": "minecraft:glass_bottle"
+  },
+  "fluid": "kubejs:juice_kubejs_chef_banana_milkshake_ready",
+  "output": {
+    "count": 1,
+    "item": "kubejs:banana_milkshake"
+  },
+  "type": "farmersrespite:kettle_pouring"
+}
