@@ -1,0 +1,11 @@
+{
+  "type": "farmersdelight:cutting",
+  "ingredients": [
+    { "item": "mynethersdelight:powder_cannon" }
+  ],
+  "result": [
+    { "item": "minecraft:stick" },
+    { "chance": 0.75, "item": "minecraft:gunpowder" }
+  ],
+  "tool": { "tag": "forge:tools/knives" }
+}
