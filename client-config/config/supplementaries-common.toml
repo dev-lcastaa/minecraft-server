@@ -18,3 +18,7 @@ sack_increment = 2
 [building.goblet]
 enabled = true
 allow_drinking = true
+
+[building.flower_box]
+# Simple mode limits boxes to a few tall flowers; off lets them hold ordinary flowers, saplings and mushrooms.
+simple_mode = false
