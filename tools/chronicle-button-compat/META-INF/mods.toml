@@ -1,0 +1,14 @@
+modLoader="lowcodefml"
+loaderVersion="[47,48)"
+license="MIT"
+[[mods]]
+modId="chronicle_button_compat"
+version="1.0.0"
+displayName="Chronicle Button Position"
+description="Moves The Graveyard's chronicle button to the left of the inventory."
+[[dependencies.chronicle_button_compat]]
+modId="graveyard"
+mandatory=true
+versionRange="[4.0.1,4.0.2)"
+ordering="AFTER"
+side="CLIENT"
