@@ -181,8 +181,8 @@ TINTS = {
 }
 SHARED = ("meat", "fat", "bone", "dark", "pink")
 
-# Size of a carcass dropped or held; Butcher's Delight's cow lies at full size.
-SIZE = {"bison": 1.35, "moose": 1.3, "kangaroo": 1.1, "gazelle": 1.05, "tusklin": 1.2}
+# Scale that brings each carcass lying on the ground up to the live animal's size.
+SIZE = {"bison": 2.1, "moose": 2.4, "kangaroo": 1.7, "gazelle": 1.5, "tusklin": 2.0}
 
 HOOK = [
     ("hook", (7.5, 10, 13), (8.5, 16, 14)),
@@ -274,7 +274,14 @@ def moved(boxes, shift):
 
 def floor_model(animal):
     boxes, low, high = lying(animal)
-    return model(animal, moved(boxes, (8 - (low[0] + high[0]) / 2, -low[1], 8 - (low[2] + high[2]) / 2)))
+    boxes = moved(boxes, (-(low[0] + high[0]) / 2, -low[1], -(low[2] + high[2]) / 2))
+    # Live size, or as near as a block model may reach (-16 to 32).
+    reach = max(abs(c) for _, a, b in boxes for c in (a[0], a[2], b[0], b[2]))
+    under = -min(a[1] for _, a, _ in boxes)
+    size = min(SIZE[animal], 24 / reach, 32 / max(b[1] for _, _, b in boxes), 16 / max(under, 0.5))
+    grown = [(m, (a[0] * size + 8, a[1] * size, a[2] * size + 8), (b[0] * size + 8, b[1] * size, b[2] * size + 8))
+             for m, a, b in boxes]
+    return model(animal, [(m, tuple(round(c, 3) for c in a), tuple(round(c, 3) for c in b)) for m, a, b in grown])
 
 
 def item_model(animal):
@@ -290,7 +297,7 @@ def item_model(animal):
     def view(amount, rotation=(0, 0, 0), up=0):
         return {"rotation": list(rotation), "translation": [0, up, 0], "scale": [amount] * 3}
 
-    hand = view(round(size * 0.5, 3), (0, 45, 0), 2)
+    hand = view(round(size * 0.35, 3), (0, 45, 0), 2)
     return model(animal, boxes, gui_light="front", display={
         # Seen from the side in a slot, legs down.
         "gui": view(scale, (-90, 0, 0)), "ground": view(size, up=lift), "fixed": view(scale, (-90, 0, 0)),
