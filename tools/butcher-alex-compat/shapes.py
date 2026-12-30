@@ -181,6 +181,9 @@ TINTS = {
 }
 SHARED = ("meat", "fat", "bone", "dark", "pink")
 
+# Size of a carcass dropped or held; Butcher's Delight's cow lies at full size.
+SIZE = {"bison": 1.35, "moose": 1.3, "kangaroo": 1.1, "gazelle": 1.05, "tusklin": 1.2}
+
 HOOK = [
     ("hook", (7.5, 10, 13), (8.5, 16, 14)),
     ("hook", (7.5, 7, 13.5), (8.5, 10, 14.5)),
@@ -247,9 +250,13 @@ def item_model(animal):
     def view(size, rotation=(0, 0, 0), lift=0):
         return {"rotation": list(rotation), "translation": [0, lift, 0], "scale": [size] * 3}
 
-    hand = view(round(scale * 0.75, 3), (0, 45, 0), 2)
+    size = SIZE[animal]
+    hand = view(round(size * 0.5, 3), (0, 45, 0), 2)
+    # Dropped, it lies on its back. Minecraft centres an item a quarter block
+    # (times its scale) up, so lift it by what the body needs beyond that.
+    lift = max(0, round((high[2] - low[2]) / 2 * size - 4 * size, 2))
     return model(animal, moved, gui_light="side", display={
-        "gui": view(scale, (20, 205, 0)), "ground": view(round(scale * 0.95, 3), lift=3),
+        "gui": view(scale, (20, 205, 0)), "ground": view(size, (90, 0, 0), lift),
         "fixed": view(scale, (0, 180, 0)), "thirdperson_righthand": hand, "thirdperson_lefthand": hand,
         "firstperson_righthand": hand, "firstperson_lefthand": hand,
     })
