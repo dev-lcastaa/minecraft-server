@@ -1,17 +1,17 @@
 """Each animal's own cuts, and one signature dish for each."""
 
-# id: (name, hunger raw, hunger cooked, tag family or None, Krea icon prompt)
+# id: (name, tag family or None, Krea icon prompt)
 CUTS = {
-    "bison_ribs": ("Bison Ribs", 3, 8, "beef", "a rack of thick bison ribs with long curved bones, dark red meat"),
-    "bison_hump": ("Bison Hump", 4, 9, "beef", "a rounded boneless bison hump roast, dark red meat with a white fat cap"),
-    "moose_haunch": ("Moose Haunch", 4, 9, "beef", "a very large moose leg haunch with one thick bone sticking out, deep purple red meat"),
-    "gazelle_loin": ("Gazelle Loin", 2, 6, "mutton", "a slim long lean gazelle tenderloin, bright rose red meat"),
-    "gazelle_leg": ("Gazelle Leg", 3, 7, "mutton", "a slender gazelle leg of meat with a long thin shin bone"),
-    "gazelle_rack": ("Gazelle Rack", 3, 7, "mutton", "a small crown of thin gazelle rib chops with slender white bones"),
-    "tusklin_chop": ("Tusklin Chop", 3, 7, "pork", "a thick boar chop with a curved bone, pink meat and blue grey rind"),
-    "tusklin_ham": ("Tusklin Ham", 4, 10, "pork", "a big round boar ham with blue grey bristly rind and a bone knob"),
-    "tusklin_ribs": ("Tusklin Ribs", 3, 8, "pork", "a slab of short boar spare ribs, pink meat with blue grey rind edge"),
-    "kangaroo_tail": ("Kangaroo Tail", 3, 7, None, "a thick tapered kangaroo tail cut into joined segments, red meat at the cut end"),
+    "bison_ribs": ("Bison Ribs", "beef", "a rack of thick bison ribs with long curved bones, dark red meat"),
+    "bison_hump": ("Bison Hump", "beef", "a rounded boneless bison hump roast, dark red meat with a white fat cap"),
+    "moose_haunch": ("Moose Haunch", "beef", "a very large moose leg haunch with one thick bone sticking out, deep purple red meat"),
+    "gazelle_loin": ("Gazelle Loin", "mutton", "a slim long lean gazelle tenderloin, bright rose red meat"),
+    "gazelle_leg": ("Gazelle Leg", "mutton", "a slender gazelle leg of meat with a long thin shin bone"),
+    "gazelle_rack": ("Gazelle Rack", "mutton", "a small crown of thin gazelle rib chops with slender white bones"),
+    "tusklin_chop": ("Tusklin Chop", "pork", "a thick boar chop with a curved bone, pink meat and blue grey rind"),
+    "tusklin_ham": ("Tusklin Ham", "pork", "a big round boar ham with blue grey bristly rind and a bone knob"),
+    "tusklin_ribs": ("Tusklin Ribs", "pork", "a slab of short boar spare ribs, pink meat with blue grey rind edge"),
+    "kangaroo_tail": ("Kangaroo Tail", None, "a thick tapered kangaroo tail cut into joined segments, red meat at the cut end"),
 }
 
 # id: (name, tier, returned container, cooking method, ingredients, count, Krea icon prompt)
@@ -36,7 +36,7 @@ DISHES = {
 }
 
 # hunger, saturation modifier, stack size; the chef specials' tiers.
-TIERS = {2: (4, 0.375, 16), 3: (8, 0.53125, 8), 4: (10, 0.7, 4)}
+TIERS = {1: (2, 0.375, 64), 2: (4, 0.375, 16), 3: (8, 0.53125, 8), 4: (10, 0.7, 4)}
 
 
 def cooked(cut):
@@ -59,8 +59,8 @@ def names():
 def prompts():
     out = {}
     for cut, spec in CUTS.items():
-        out[cut] = f"raw uncooked {spec[4]}"
-        out[cooked(cut)] = f"well cooked browned roasted {spec[4].split(',')[0]} with dark grill marks"
+        out[cut] = f"raw uncooked {spec[2]}"
+        out[cooked(cut)] = f"well cooked browned roasted {spec[2].split(',')[0]} with dark grill marks"
     out.update({dish: spec[6] for dish, spec in DISHES.items()})
     return out
 
@@ -78,10 +78,12 @@ def registry():
     """Rows for the startup script."""
     rows = []
     title = names()
-    for cut, spec in CUTS.items():
-        rows.append({"id": cut, "name": title[cut], "hunger": spec[1], "saturation": 0.3, "stack": 64, "meat": True})
-        rows.append({"id": cooked(cut), "name": title[cooked(cut)], "hunger": spec[2], "saturation": 0.8,
-                     "stack": 64, "meat": True})
+    # Meat cuts are tier 1, raw or cooked, like the rest of the pack's.
+    hunger, saturation, stack = TIERS[1]
+    for cut in CUTS:
+        for ident in (cut, cooked(cut)):
+            rows.append({"id": ident, "name": title[ident], "hunger": hunger, "saturation": saturation,
+                         "stack": stack, "meat": True})
     for dish, spec in DISHES.items():
         hunger, saturation, stack = TIERS[spec[1]]
         rows.append({"id": dish, "name": spec[0], "hunger": hunger, "saturation": saturation, "stack": stack,
@@ -98,7 +100,7 @@ def recipes():
                 "type": f"minecraft:{method}", "ingredient": {"item": f"kubejs:{cut}"},
                 "result": f"kubejs:{cooked(cut)}", "experience": 0.35, "cookingtime": ticks}
         for name, state in ((cut, "raw"), (cooked(cut), "cooked")):
-            family = [f"forge:{state}_meat"] + ([f"forge:{state}_{spec[3]}"] if spec[3] else [])
+            family = [f"forge:{state}_meat"] + ([f"forge:{state}_{spec[1]}"] if spec[1] else [])
             for tag in family:
                 tags.setdefault(tag, []).append(f"kubejs:{name}")
     for dish, spec in DISHES.items():

@@ -68,6 +68,12 @@ PHASE_SIX_MEAL_TIERS = {
     "kubejs:sea_grape_refresher": "drink",
 }
 
+# The butchering cuts and dishes for Alex's Mobs are tiered where they are defined.
+_butcher = importlib.util.spec_from_file_location("butcher_foods", ROOT / "tools/butcher-alex-compat/foods.py")
+butcher_foods = importlib.util.module_from_spec(_butcher)
+_butcher.loader.exec_module(butcher_foods)
+PHASE_SIX_MEAL_TIERS.update(butcher_foods.reward_tiers())
+
 
 def classpath():
     """Real SRG Minecraft/Forge classes (see jade-season-compat) plus the kettle's mods; None if unavailable."""

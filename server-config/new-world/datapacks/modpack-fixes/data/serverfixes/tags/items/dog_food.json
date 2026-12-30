@@ -410,6 +410,86 @@
       "required": false
     },
     {
+      "id": "kubejs:bison_hump",
+      "required": false
+    },
+    {
+      "id": "kubejs:bison_ribs",
+      "required": false
+    },
+    {
+      "id": "kubejs:cooked_bison_hump",
+      "required": false
+    },
+    {
+      "id": "kubejs:cooked_bison_ribs",
+      "required": false
+    },
+    {
+      "id": "kubejs:cooked_gazelle_leg",
+      "required": false
+    },
+    {
+      "id": "kubejs:cooked_gazelle_loin",
+      "required": false
+    },
+    {
+      "id": "kubejs:cooked_gazelle_rack",
+      "required": false
+    },
+    {
+      "id": "kubejs:cooked_kangaroo_tail",
+      "required": false
+    },
+    {
+      "id": "kubejs:cooked_moose_haunch",
+      "required": false
+    },
+    {
+      "id": "kubejs:cooked_tusklin_chop",
+      "required": false
+    },
+    {
+      "id": "kubejs:cooked_tusklin_ham",
+      "required": false
+    },
+    {
+      "id": "kubejs:cooked_tusklin_ribs",
+      "required": false
+    },
+    {
+      "id": "kubejs:gazelle_leg",
+      "required": false
+    },
+    {
+      "id": "kubejs:gazelle_loin",
+      "required": false
+    },
+    {
+      "id": "kubejs:gazelle_rack",
+      "required": false
+    },
+    {
+      "id": "kubejs:kangaroo_tail",
+      "required": false
+    },
+    {
+      "id": "kubejs:moose_haunch",
+      "required": false
+    },
+    {
+      "id": "kubejs:tusklin_chop",
+      "required": false
+    },
+    {
+      "id": "kubejs:tusklin_ham",
+      "required": false
+    },
+    {
+      "id": "kubejs:tusklin_ribs",
+      "required": false
+    },
+    {
       "id": "miners_delight:baked_cod_stew_cup",
       "required": false
     },

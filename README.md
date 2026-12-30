@@ -1242,6 +1242,9 @@ furnace, smoker or campfire, and one signature dish: Bison Hump Roast, Kangaroo
 Tail Soup and Glazed Tusklin Ham in a cooking pot; Moose Hunter's Pie and Spiced
 Gazelle Skewer by crafting. They are listed in
 `tools/butcher-alex-compat/foods.py`.
+Cuts are Tier 1 and dishes Tier 2-4; after changing that file also rebuild
+`tools/hydration-compat`, `tools/skillet-compat` (cookbook tabs) and
+`tools/dog-food`, then give both players the two rebuilt JARs.
 
 ### Butcher's Delight texture refresh and recipe compatibility
 

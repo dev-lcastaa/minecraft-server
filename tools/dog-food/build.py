@@ -92,10 +92,15 @@ def classify(item_id, parts):
 def dog_foods():
     items = {item["id"]: item for item in json.loads(CATALOG.read_text())["items"]}
     direct = ingredients(items)
-    return sorted(
+    # The butchering cuts are newer than the catalog; all are plain meat.
+    spec = importlib.util.spec_from_file_location("butcher_foods", ROOT / "tools/butcher-alex-compat/foods.py")
+    butcher = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(butcher)
+    cuts = [f"kubejs:{name}" for cut in butcher.CUTS for name in (cut, butcher.cooked(cut))]
+    return sorted(cuts + [
         item_id for item_id, item in items.items()
         if is_delight(item_id) and item.get("edible") and item.get("use_animation") == "EAT"
-        and not item.get("placeable") and classify(item_id, expand(item_id, direct, items)))
+        and not item.get("placeable") and classify(item_id, expand(item_id, direct, items))])
 
 
 def build():
