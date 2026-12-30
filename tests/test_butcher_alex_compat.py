@@ -36,21 +36,28 @@ class ButcherAlexCompatTest(unittest.TestCase):
                 self.assertLessEqual(set(drops), known, animal)
             self.assertLessEqual(set(data["replaces"]), known, animal)
 
-    def test_every_block_has_loot_and_resolvable_assets(self):
+    def test_every_block_has_loot_and_its_own_model(self):
         assets = CLIENT / "assets/kubejs"
-        with ZipFile(build.BD_JAR) as jar:
-            bundled = set(jar.namelist())
-        for block in build.runtime_data()["stages"]:
+        stages = build.runtime_data()["stages"]
+        shapes = set()
+        for block in [*stages, *build.runtime_data()["carcasses"]]:
             name = block.split(":")[1]
-            self.assertTrue((SERVER / f"data/kubejs/loot_tables/blocks/{name}.json").is_file(), name)
-            self.assertTrue((assets / f"blockstates/{name}.json").is_file(), name)
-            model = json.loads((assets / f"models/block/{name}.json").read_text())
-            self.assertIn(f"assets/butchersdelight/models/{model['parent'].split(':')[1]}.json", bundled)
-            self.assertTrue(any(v.startswith("kubejs:") for v in model["textures"].values()), name)
+            if block in stages:
+                self.assertTrue((SERVER / f"data/kubejs/loot_tables/blocks/{name}.json").is_file(), name)
+                self.assertTrue((assets / f"blockstates/{name}.json").is_file(), name)
+            folder = "block" if block in stages else "item"
+            model = json.loads((assets / f"models/{folder}/{name}.json").read_text())
+            # Nothing is borrowed from another animal, and no two are alike.
+            self.assertNotIn("parent", model, name)
+            shapes.add(json.dumps([model["elements"], model["textures"]], sort_keys=True))
+            for element in model["elements"]:
+                for low, high in zip(element["from"], element["to"]):
+                    self.assertTrue(-16 <= low < high <= 32, name)
             for value in model["textures"].values():
                 namespace, path = value.split(":")
                 if namespace == "kubejs":
                     self.assertTrue((assets / f"textures/{path}.png").is_file(), value)
+        self.assertEqual(len(shapes), len(stages) + len(build.ANIMALS))
 
     @unittest.skipUnless(shutil.which("node"), "Node is required to drive the server script")
     def test_butchering_and_death_drops(self):

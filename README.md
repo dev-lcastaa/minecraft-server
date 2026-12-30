@@ -1231,8 +1231,8 @@ mirrored `butcher_alex_compat.js` scripts, clients also need
 `client-config/kubejs/assets/`, and all need a restart. The yields are the
 `ANIMALS` table in [`tools/butcher-alex-compat/build.py`](./tools/butcher-alex-compat/build.py);
 edit it, run the script, then
-`python3 -m unittest tests.test_butcher_alex_compat`. Models reuse Butcher's
-Delight's shapes by reference (no moose antlers or bison hump). Hides and icons
+`python3 -m unittest tests.test_butcher_alex_compat`. Every animal has its own
+carcass shape and cutting stages, in `tools/butcher-alex-compat/shapes.py`; hides
 come from the Krea images in `tools/butcher-alex-compat/art/`.
 
 ### Butcher's Delight texture refresh and recipe compatibility

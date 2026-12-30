@@ -5,7 +5,6 @@ StartupEvents.registry('item', event => {
   for (var i = 0; i < bacAnimals.length; i++) {
     event.create('kubejs:dead_' + bacAnimals[i][0])
       .displayName(bacAnimals[i][1] + ' Carcass')
-      .texture('kubejs:item/dead_' + bacAnimals[i][0])
       .maxStackSize(16)
   }
 })
