@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "kubejs:block/roast_spit"
+    },
+    "facing=east": {
+      "model": "kubejs:block/roast_spit",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "kubejs:block/roast_spit",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "kubejs:block/roast_spit",
+      "y": 270
+    }
+  }
+}

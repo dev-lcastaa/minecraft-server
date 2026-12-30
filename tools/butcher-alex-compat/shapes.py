@@ -392,51 +392,65 @@ def item_model(animal):
     })
 
 
-def meat_tiles(muscle, fat, bone):
-    """The 32 pixel tiles under the hide, from the Krea swatches."""
-    def tile(image):
-        return image.convert("RGBA").resize((32, 32), Image.BOX)
+# Outline, shade, body and light of the meat; fat and its shade; bone and its shade.
+FRESH = {"o": (108, 28, 30), "d": (146, 40, 40), "m": (178, 56, 52), "l": (204, 82, 72),
+         "F": (236, 200, 184), "f": (204, 156, 142), "B": (236, 228, 204), "b": (192, 178, 148)}
 
-    muscle, fat, bone = tile(muscle), tile(fat), tile(bone)
-    shade = lambda image, color, amount: Image.blend(image, Image.new("RGBA", (32, 32), color + (255,)), amount)
 
-    def laid(base, over, draw_mask):
-        mask = Image.new("L", (32, 32), 0)
-        draw_mask(ImageDraw.Draw(mask))
-        return Image.composite(over, base, mask)
+def meat_tiles(palette=FRESH):
+    """The 16 pixel tiles under the hide, a few flat shades each as vanilla's are."""
+    def tile(chooser):
+        image = Image.new("RGBA", (16, 16))
+        for y in range(16):
+            for x in range(16):
+                image.putpixel((x, y), palette[chooser(x, y)] + (255,))
+        return image
 
-    def cap(d):  # a fat cap with a ragged edge, and a few flecks below it
-        d.polygon([(0, 0), (31, 0), (31, 9), (25, 12), (19, 8), (13, 13), (6, 9), (0, 12)], fill=255)
-        for x, y in ((4, 20), (17, 23), (26, 18), (11, 28)):
-            d.ellipse([x, y, x + 3, y + 2], fill=255)
+    def speck(x, y):  # the same scatter on every run
+        return (x * 37 + y * 91 + x * y * 13) % 17
 
-    def rib_stripes(width):
-        def draw(d):
-            for y in range(3, 32, 7):
-                d.line([(0, y + 3), (10, y), (22, y), (31, y + 3)], fill=255, width=width)
-        return draw
+    def muscle(x, y):  # short slanted grain in blocks two pixels wide
+        n = speck(x // 2, (y + x // 4) // 2)
+        return "d" if n < 4 else "l" if n > 13 else "m"
 
-    ribs = laid(laid(muscle, fat, rib_stripes(5)), shade(bone, (255, 250, 232), 0.2), rib_stripes(2))
-    cut = fat.copy()
-    cut = laid(cut, muscle.rotate(90), lambda d: d.ellipse([3, 3, 28, 28], fill=255))
-    cut = laid(cut, shade(muscle, (60, 6, 8), 0.5), lambda d: d.ellipse([10, 10, 21, 21], fill=255))
-    cut = laid(cut, bone, lambda d: d.ellipse([11, 11, 20, 20], fill=255))
-    cut = laid(cut, shade(muscle, (110, 30, 24), 0.4), lambda d: d.ellipse([14, 14, 17, 17], fill=255))
+    def capped(x, y):  # a fat cap with a ragged edge
+        edge = (4, 4, 5, 5, 4, 3, 3, 4, 5, 5, 4, 4, 3, 4, 5, 4)[x]
+        if y < edge:
+            return "F" if y < edge - 1 else "f"
+        return "F" if speck(x, y) == 0 and y > 9 else muscle(x, y)
 
-    def streaks(d):
-        for x in (5, 14, 24):
-            d.line([(x, 0), (x + 2, 12), (x - 1, 22), (x + 1, 31)], fill=190, width=2)
+    def ribs(x, y):  # bowed bones with fat beside them
+        row = (y + (1 if 4 <= x < 12 else 0) - 1) % 5
+        if row < 2:
+            return "B" if row == 0 else "b"
+        return "f" if row == 2 else muscle(x, y)
 
-    return {
-        "carcass_meat": muscle,
-        "carcass_marbled": laid(muscle, fat, cap),
-        "carcass_ribs": ribs,
-        "carcass_sinew": laid(shade(muscle, (150, 60, 50), 0.15), fat, streaks),
-        "carcass_cut": cut,
-        "carcass_cavity": shade(muscle.rotate(90), (34, 0, 6), 0.62),
-        "carcass_fat": fat,
-        "carcass_bone": bone,
-    }
+    def cut(x, y):  # the cut end: rind of fat, rings of meat round the bone
+        dx, dy = abs(2 * x - 15), abs(2 * y - 15)
+        ring = max(dx, dy, (dx + dy) * 2 // 3)
+        if ring <= 3:
+            return "b" if dx == 1 and dy == 1 else "B"
+        if ring <= 5:
+            return "o"
+        if ring <= 11:
+            return muscle(y, x)
+        return "f" if ring == 13 else "F"
+
+    def cavity(x, y):
+        return "d" if speck(x // 2, y // 3) > 12 else "o"
+
+    def sinew(x, y):  # pale streaks along the grain
+        return "f" if (x + (y // 5) % 2) % 6 == 2 and speck(x, y // 3) > 3 else muscle(x, y)
+
+    def fatty(x, y):
+        return "f" if speck(x // 2, y // 2) < 3 else "F"
+
+    def bone(x, y):
+        return "b" if speck(x // 2, y // 2) < 3 else "B"
+
+    tiles = {"meat": muscle, "marbled": capped, "ribs": ribs, "sinew": sinew, "cut": cut,
+             "cavity": cavity, "fat": fatty, "bone": bone}
+    return {f"carcass_{name}": tile(chooser) for name, chooser in tiles.items()}
 
 
 def textures(animal, swatch):

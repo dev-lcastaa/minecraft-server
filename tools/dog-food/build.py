@@ -97,6 +97,7 @@ def dog_foods():
     butcher = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(butcher)
     cuts = [f"kubejs:{name}" for cut in butcher.CUTS for name in (cut, butcher.cooked(cut))]
+    cuts.append(f"kubejs:{butcher.STRIDER}")
     return sorted(cuts + [
         item_id for item_id, item in items.items()
         if is_delight(item_id) and item.get("edible") and item.get("use_animation") == "EAT"

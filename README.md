@@ -1227,6 +1227,21 @@ cut it with any knife: four cuts per stage. A hung carcass gives more than one c
 on the ground. Cuts are each animal's own (from this pack's KubeJS items, Alex's
 Delight or Alex's Mobs) and carry the Forge meat tags, so existing recipes accept them.
 
+#### Roasting
+
+Put a Butcher's Delight roaster on a lit campfire and right-click it with a
+carcass: cow, pig, sheep, goat, llama, hoglin, rabbit, chicken, strider, bison,
+moose, kangaroo, gazelle or tusklin. It roasts for ten seconds, then is carved
+with any knife, four cuts to a stage, into that animal's cooked cuts. An uncooked
+roast comes back with the roaster when broken; a cooked one is lost. Placed
+roasters become this pack's `kubejs:roast_spit`, which drops the roaster again.
+The animals, yields and shapes are in
+[`tools/butcher-alex-compat/roast.py`](./tools/butcher-alex-compat/roast.py).
+
+#### Egg crates
+
+Nine eggs, brown eggs or blue eggs craft into a crate, and a crate crafts back.
+
 These are KubeJS items and blocks, so the server **and both clients** need the
 mirrored `butcher_alex_compat.js` scripts, clients also need
 `client-config/kubejs/assets/`, and all need a restart. The yields are the
@@ -1234,7 +1249,9 @@ mirrored `butcher_alex_compat.js` scripts, clients also need
 edit it, run the script, then
 `python3 -m unittest tests.test_butcher_alex_compat`. Every animal has its own
 carcass shape and cutting stages, in `tools/butcher-alex-compat/shapes.py`; hides
-come from the Krea images in `tools/butcher-alex-compat/art/`.
+come from the Krea images in `tools/butcher-alex-compat/art/`. The meat,
+fat and bone tiles and the cut and dish icons are 16x16 pixel art drawn in
+`shapes.py` and `icons.py`.
 
 Each animal has its own cuts (bison ribs and hump, moose haunch, gazelle loin,
 leg and rack, tusklin chop, ham and ribs, kangaroo tail), which cook in a

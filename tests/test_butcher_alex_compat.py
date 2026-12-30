@@ -25,25 +25,33 @@ class ButcherAlexCompatTest(unittest.TestCase):
     def test_every_referenced_item_exists(self):
         known = {"minecraft:beef", "minecraft:bone", "minecraft:leather", "minecraft:mutton",
                  "minecraft:porkchop", "minecraft:snowball", "minecraft:saddle", "minecraft:potato", "minecraft:carrot",
-                 "minecraft:sweet_berries", "minecraft:honey_bottle", "minecraft:stick"}
+                 "minecraft:sweet_berries", "minecraft:honey_bottle", "minecraft:stick", "minecraft:string",
+                 "minecraft:egg", "minecraft:cooked_beef", "minecraft:cooked_porkchop", "minecraft:cooked_mutton",
+                 "minecraft:cooked_rabbit", "minecraft:cooked_chicken"}
         for jar in (ROOT / "mods").glob("*.jar"):
             with ZipFile(jar) as archive:
                 for name in archive.namelist():
                     parts = name.split("/")
                     if len(parts) == 5 and parts[0] == "assets" and parts[2:4] == ["models", "item"]:
                         known.add(f"{parts[1]}:{parts[4][:-5]}")
-        known |= set(build.foods.item_ids())
+        known |= set(build.foods.item_ids()) | {f"kubejs:{n}" for n in build.roast.CRATES}
+        known |= {build.item_id(a) for a in build.ANIMALS}
         for recipe in build.foods.recipes()[0].values():
             ingredients = recipe.get("ingredients", [recipe.get("ingredient")])
+            ingredients = list(recipe["key"].values()) if "key" in recipe else ingredients
             self.assertLessEqual({i["item"] for i in ingredients}, known)
         for animal, data in build.ANIMALS.items():
             for drops in [data["floor"], *data["hooked"]]:
                 self.assertLessEqual(set(drops), known, animal)
         self.assertLessEqual(set(build.KEEPS), known)
+        for mob, (_, carcasses, _, _, stages) in build.roast.MOBS.items():
+            self.assertLessEqual(set(carcasses), known, mob)
+            for drops in stages:
+                self.assertLessEqual(set(drops), known, mob)
 
     def test_every_block_has_loot_and_its_own_model(self):
         assets = CLIENT / "assets/kubejs"
-        stages = build.runtime_data()["stages"]
+        stages = {b: s for b, s in build.runtime_data()["stages"].items() if s.get("below") or "carcass" in b}
         shapes = set()
         for block in [*stages, *build.runtime_data()["carcasses"]]:
             name = block.split(":")[1]
@@ -66,6 +74,26 @@ class ButcherAlexCompatTest(unittest.TestCase):
                 if namespace == "kubejs":
                     self.assertTrue((assets / f"textures/{path}.png").is_file(), value)
         self.assertEqual(len(shapes), len(stages) + len(build.ANIMALS))
+
+    def test_every_roast_has_loot_and_its_own_model(self):
+        assets = CLIENT / "assets/kubejs"
+        roast = build.roast
+        blocks = roast.models()
+        self.assertEqual(len({json.dumps(m, sort_keys=True) for m in blocks.values()}), len(blocks))
+        for block, model in blocks.items():
+            name = block.split(":")[1]
+            self.assertTrue((SERVER / f"data/kubejs/loot_tables/blocks/{name}.json").is_file(), name)
+            self.assertTrue((assets / f"blockstates/{name}.json").is_file(), name)
+            written = json.loads((assets / f"models/block/{name}.json").read_text())
+            for element in written["elements"]:
+                for low, high in zip(element["from"], element["to"]):
+                    self.assertTrue(-16 <= low < high <= 32, name)
+            for value in written["textures"].values():
+                namespace, path = value.split(":")
+                if namespace == "kubejs":
+                    self.assertTrue((assets / f"textures/{path}.png").is_file(), value)
+        for name in roast.CRATES:
+            self.assertTrue((SERVER / f"data/kubejs/loot_tables/blocks/{name}.json").is_file(), name)
 
     def test_no_animal_gives_another_animals_meat(self):
         borrowed = ("minecraft:beef", "minecraft:mutton", "minecraft:porkchop", "butchersdelightfoods:")

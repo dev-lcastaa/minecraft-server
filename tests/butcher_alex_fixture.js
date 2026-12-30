@@ -4,6 +4,7 @@ const vm = require('vm')
 const assert = require('assert')
 
 const handlers = {drops: {}}
+let loaded = true
 const world = {}
 const data = new Map()
 const popped = []
@@ -11,8 +12,8 @@ const context = {
   Java: {loadClass: () => ({UP: 'up'})},
   Ingredient: {of: tag => ({test: item => tag === '#forge:tools/knives' && item.id === 'test:knife'})},
   Item: {of: (id, count = 1) => ({id, count})},
-  BlockEvents: {rightClicked: fn => { handlers.click = fn }},
-  ServerEvents: {recipes: fn => { handlers.recipes = fn }, tags: (type, fn) => { handlers.tags = fn }},
+  BlockEvents: {rightClicked: fn => { handlers.click = fn }, placed: (id, fn) => { handlers.placed = fn }},
+  ServerEvents: {tick: fn => { handlers.tick = fn }, recipes: fn => { handlers.recipes = fn }, tags: (type, fn) => { handlers.tags = fn }},
   EntityEvents: {drops: (type, fn) => { handlers.drops[type] = fn }},
 }
 vm.runInNewContext(fs.readFileSync(process.argv[2], 'utf8'), context)
@@ -24,7 +25,7 @@ function block(x, y, z) {
   return {
     pos: {x, y, z},
     get id() { return here().id },
-    get properties() { return {get: () => here().facing} },
+    get properties() { return {get: name => name == 'lit' ? here().lit : here().facing} },
     get up() { return block(x, y + 1, z) },
     get down() { return block(x, y - 1, z) },
     blockState: {isFaceSturdy: () => true},
@@ -44,7 +45,8 @@ function click(target, itemId, {creative = false, face = 'up', hand = 'MAIN_HAND
     level: {dimension: 'minecraft:overworld', random: null},
     player: {isCreative: () => creative, swing: () => {}, getDirection: () => ({getSerializedName: () => 'east'})},
     server: {runCommandSilent: () => {}, persistentData: {
-      getInt: k => data.get(k) || 0, putInt: (k, v) => data.set(k, v), remove: k => data.delete(k)}},
+      getInt: k => data.get(k) || 0, putInt: (k, v) => data.set(k, v), remove: k => data.delete(k),
+      putString: (k, v) => data.set(k, v), getString: k => data.get(k) || ''}},
     cancel: () => { event.cancelled = true },
   }
   handlers.click(event)
@@ -87,6 +89,57 @@ for (const [carcass, blocks] of Object.entries(config.carcasses)) {
   assert.strictEqual(block(3, 1, 0).id, 'minecraft:air')
   assert(popped.length > 0)
 }
+
+// The roaster: Butcher's Delight's is swapped for ours as it is placed.
+world[key(9, 1, 0)] = {id: 'butchersdelight:roaster', facing: 'south'}
+handlers.placed({block: block(9, 1, 0)})
+assert.deepStrictEqual(world[key(9, 1, 0)], {id: config.roast.spit, facing: 'south'})
+
+// One placed earlier is swapped on the first click, which keeps the carcass.
+world[key(9, 1, 0)] = {id: 'butchersdelight:roaster', facing: 'south'}
+const swapped = click(block(9, 1, 0), 'butchersdelight:dead_cow')
+assert(swapped.cancelled)
+assert.strictEqual(swapped.item.count, 2)
+assert.strictEqual(block(9, 1, 0).id, config.roast.spit)
+assert(!click(block(9, 1, 0), 'test:knife').cancelled, 'nothing to carve on an empty spit')
+
+const server = {tickCount: 20, runCommandSilent: () => {}, persistentData: {
+  getString: k => data.get(k) || '', putString: (k, v) => data.set(k, v)},
+  getAllLevels: () => [{dimension: "minecraft:overworld", getBlock: (x, y, z) => block(x, y, z), isLoaded: () => loaded}]}
+const tick = times => { for (let i = 0; i < times; i++) handlers.tick({server}) }
+const roasts = {}
+for (const [carcass, raw] of Object.entries(config.roast.carcasses)) {
+  data.clear()
+  world[key(9, 1, 0)] = {id: config.roast.spit, facing: 'north'}
+  world[key(9, 0, 0)] = {id: 'minecraft:campfire', facing: 'north', lit: 'false'}
+  const put = click(block(9, 1, 0), carcass)
+  assert(put.cancelled)
+  assert.strictEqual(put.item.count, 1)
+  assert.strictEqual(block(9, 1, 0).id, raw)
+  assert(!click(block(9, 1, 0), 'test:knife').cancelled, 'raw roasts are not carved')
+  tick(20)
+  assert.strictEqual(block(9, 1, 0).id, raw, 'no fire, no roast')
+  world[key(9, 0, 0)].lit = 'true'
+  loaded = false
+  tick(20)
+  assert.strictEqual(block(9, 1, 0).id, raw, 'unloaded roasts wait')
+  loaded = true
+  tick(config.roast.ticks / 20 - 1)
+  assert.strictEqual(block(9, 1, 0).id, raw)
+  tick(1)
+  assert.strictEqual(block(9, 1, 0).id, config.roast.raw[raw])
+  popped.length = 0
+  let cuts = 0
+  while (block(9, 1, 0).id !== config.roast.spit) {
+    assert(click(block(9, 1, 0), 'test:knife').cancelled)
+    assert(++cuts <= 20)
+  }
+  roasts[carcass] = popped.reduce((sum, s) => (sum[s.id] = (sum[s.id] || 0) + s.count, sum), {})
+  tick(1)
+  assert.strictEqual(data.get('bacRoasting'), '[]')
+}
+assert(roasts['butchersdelight:dead_cow']['minecraft:cooked_beef'] > 0)
+assert(roasts['butchersdelight:deadstrider']['kubejs:cooked_strider_slice'] === 3)
 
 // Other items and the off hand are ignored.
 world[key(0, 5, 0)] = {id: 'kubejs:hooked_bison', facing: 'north'}

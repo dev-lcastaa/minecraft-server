@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "kubejs:block/roasted_strider"
+    },
+    "facing=east": {
+      "model": "kubejs:block/roasted_strider",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "kubejs:block/roasted_strider",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "kubejs:block/roasted_strider",
+      "y": 270
+    }
+  }
+}

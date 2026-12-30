@@ -47,3 +47,33 @@ StartupEvents.registry('block', event => {
     }
   }
 })
+
+// The roaster with nothing on it, a raw carcass on it, and each carving stage.
+StartupEvents.registry('block', event => {
+  function spit(id, name) {
+    return event.create(id, 'cardinal')
+      .displayName(name)
+      .noItem()
+      .woodSoundType()
+      .hardness(1)
+      .resistance(10)
+      .opaque(false)
+      .fullBlock(false)
+      .notSolid()
+      .renderType('cutout')
+      .box(0, 4, 4, 16, 13, 12)
+  }
+
+  spit('kubejs:roast_spit', 'Roaster')
+  bacRoasts.forEach(row => {
+    spit('kubejs:roasting_' + row[0], 'Roasting ' + row[1])
+    for (var stage = 0; stage < row[2]; stage++) {
+      spit('kubejs:roasted_' + row[0] + (stage ? '_' + stage : ''), 'Roast ' + row[1])
+    }
+  })
+
+  bacCrates.forEach(row => {
+    event.create('kubejs:' + row[0]).displayName(row[1]).woodSoundType().hardness(1.5).resistance(3)
+      .tagBlock('minecraft:mineable/axe')
+  })
+})

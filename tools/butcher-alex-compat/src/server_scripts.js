@@ -49,7 +49,7 @@ function bacCut(event, stage) {
   progress.remove(key)
   var facing = String(event.block.properties.get('facing'))
   // Hanging cuts fall below the hook, as Butcher's Delight's do.
-  var from = stage.wear == 1 ? event.block.down : event.block
+  var from = stage.below ? event.block.down : event.block
   if (stage.next == 'minecraft:air') event.block.set('minecraft:air')
   else event.block.set(stage.next, {facing: facing})
   Object.keys(stage.drops).forEach(id => from.popItem(Item.of(id, stage.drops[id])))
@@ -61,8 +61,84 @@ function bacCut(event, stage) {
   }
 }
 
+// Butcher's Delight's roaster only takes its own animals and hands the whole
+// roast over at once, so ours stands in for it.
+function bacToSpit(block) {
+  block.set(bacData.roast.spit, {facing: String(block.properties.get('facing') || 'north')})
+}
+
+// The roasts on the fire, kept in the server's saved data so a restart keeps them.
+function bacRoasting(server) {
+  var saved = String(server.persistentData.getString('bacRoasting'))
+  return saved ? JSON.parse(saved) : []
+}
+
+function bacSpit(event, raw) {
+  var block = event.block
+  var pos = block.pos
+  block.set(raw, {facing: String(block.properties.get('facing') || 'north')})
+  var roasting = bacRoasting(event.server).filter(r =>
+    r.d != String(event.level.dimension) || r.x != pos.x || r.y != pos.y || r.z != pos.z)
+  roasting.push({d: String(event.level.dimension), x: pos.x, y: pos.y, z: pos.z, id: raw, t: 0})
+  event.server.persistentData.putString('bacRoasting', JSON.stringify(roasting))
+  event.server.persistentData.remove(bacProgressKey(event))
+  if (!event.player.isCreative()) event.item.shrink(1)
+  bacSound(event)
+}
+
+function bacFire(block) {
+  var id = String(block.id)
+  return (id == 'minecraft:campfire' || id == 'minecraft:soul_campfire') &&
+    String(block.properties.get('lit')) == 'true'
+}
+
+ServerEvents.tick(event => {
+  var server = event.server
+  if (server.tickCount % 20 != 0) return
+  var roasting = bacRoasting(server)
+  if (!roasting.length) return
+  var left = []
+  roasting.forEach(roast => {
+    // server.getLevel(string) is ambiguous to Rhino, so look the level up.
+    var level = null
+    server.getAllLevels().forEach(found => { if (String(found.dimension) == roast.d) level = found })
+    if (!level) return left.push(roast)
+    var block = level.getBlock(roast.x, roast.y, roast.z)
+    // An unloaded roast waits, as a campfire does.
+    if (!level.isLoaded(block.pos)) return left.push(roast)
+    if (String(block.id) != roast.id) return
+    if (bacFire(block.down)) roast.t += 20
+    if (roast.t < bacData.roast.ticks) return left.push(roast)
+    block.set(bacData.roast.raw[roast.id], {facing: String(block.properties.get('facing'))})
+    server.runCommandSilent('execute in ' + roast.d + ' run playsound minecraft:block.lava.extinguish block @a ' +
+      roast.x + ' ' + roast.y + ' ' + roast.z)
+  })
+  server.persistentData.putString('bacRoasting', JSON.stringify(left))
+})
+
+BlockEvents.placed('butchersdelight:roaster', event => bacToSpit(event.block))
+
 BlockEvents.rightClicked(event => {
   if (String(event.hand) != 'MAIN_HAND') return
+  var raw = bacData.roast.carcasses[String(event.item.id)]
+  var id = String(event.block.id)
+  // A roaster placed before this still belongs to Butcher's Delight: swap it
+  // first, and take the carcass on the next click.
+  if (id == 'butchersdelight:roaster') {
+    bacToSpit(event.block)
+    if (raw) {
+      event.player.swing()
+      event.cancel()
+    }
+    return
+  }
+  if (id == bacData.roast.spit) {
+    if (!raw) return
+    bacSpit(event, raw)
+    event.player.swing()
+    event.cancel()
+    return
+  }
   var carcass = bacData.carcasses[String(event.item.id)]
   if (carcass) {
     if (!bacPlace(event, carcass)) return

@@ -446,6 +446,10 @@
       "required": false
     },
     {
+      "id": "kubejs:cooked_strider_slice",
+      "required": false
+    },
+    {
       "id": "kubejs:cooked_tusklin_chop",
       "required": false
     },

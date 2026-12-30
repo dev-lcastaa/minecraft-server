@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "kubejs:block/roasting_tusklin"
+    },
+    "facing=east": {
+      "model": "kubejs:block/roasting_tusklin",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "kubejs:block/roasting_tusklin",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "kubejs:block/roasting_tusklin",
+      "y": 270
+    }
+  }
+}

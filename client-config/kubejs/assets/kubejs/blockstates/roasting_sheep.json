@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "kubejs:block/roasting_sheep"
+    },
+    "facing=east": {
+      "model": "kubejs:block/roasting_sheep",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "kubejs:block/roasting_sheep",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "kubejs:block/roasting_sheep",
+      "y": 270
+    }
+  }
+}

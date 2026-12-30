@@ -36,14 +36,16 @@ var bacData = {
       "drops": {
         "alexsmobs:bison_fur": 2
       },
-      "wear": 1
+      "wear": 1,
+      "below": true
     },
     "kubejs:hooked_bison_1": {
       "next": "kubejs:hooked_bison_2",
       "drops": {
         "alexsdelight:raw_bison": 2
       },
-      "wear": 1
+      "wear": 1,
+      "below": true
     },
     "kubejs:hooked_bison_2": {
       "next": "kubejs:hooked_bison_3",
@@ -51,7 +53,8 @@ var bacData = {
         "alexsdelight:raw_bison": 2,
         "kubejs:bison_ribs": 1
       },
-      "wear": 1
+      "wear": 1,
+      "below": true
     },
     "kubejs:hooked_bison_3": {
       "next": "kubejs:hooked_bison_4",
@@ -59,7 +62,8 @@ var bacData = {
         "alexsdelight:raw_bison": 2,
         "kubejs:bison_hump": 1
       },
-      "wear": 1
+      "wear": 1,
+      "below": true
     },
     "kubejs:hooked_bison_4": {
       "next": "butchersdelight:hook",
@@ -68,7 +72,8 @@ var bacData = {
         "kubejs:bison_ribs": 1,
         "minecraft:bone": 1
       },
-      "wear": 1
+      "wear": 1,
+      "below": true
     },
     "kubejs:moose_carcass": {
       "next": "minecraft:air",
@@ -83,28 +88,32 @@ var bacData = {
       "drops": {
         "minecraft:leather": 3
       },
-      "wear": 1
+      "wear": 1,
+      "below": true
     },
     "kubejs:hooked_moose_1": {
       "next": "kubejs:hooked_moose_2",
       "drops": {
         "alexsmobs:moose_ribs": 2
       },
-      "wear": 1
+      "wear": 1,
+      "below": true
     },
     "kubejs:hooked_moose_2": {
       "next": "kubejs:hooked_moose_3",
       "drops": {
         "kubejs:moose_haunch": 2
       },
-      "wear": 1
+      "wear": 1,
+      "below": true
     },
     "kubejs:hooked_moose_3": {
       "next": "kubejs:hooked_moose_4",
       "drops": {
         "alexsmobs:moose_ribs": 2
       },
-      "wear": 1
+      "wear": 1,
+      "below": true
     },
     "kubejs:hooked_moose_4": {
       "next": "butchersdelight:hook",
@@ -113,7 +122,8 @@ var bacData = {
         "kubejs:moose_haunch": 1,
         "minecraft:bone": 2
       },
-      "wear": 1
+      "wear": 1,
+      "below": true
     },
     "kubejs:kangaroo_carcass": {
       "next": "minecraft:air",
@@ -128,7 +138,8 @@ var bacData = {
       "drops": {
         "alexsmobs:kangaroo_hide": 2
       },
-      "wear": 1
+      "wear": 1,
+      "below": true
     },
     "kubejs:hooked_kangaroo_1": {
       "next": "kubejs:hooked_kangaroo_2",
@@ -136,21 +147,24 @@ var bacData = {
         "alexsmobs:kangaroo_meat": 1,
         "kubejs:kangaroo_tail": 1
       },
-      "wear": 1
+      "wear": 1,
+      "below": true
     },
     "kubejs:hooked_kangaroo_2": {
       "next": "kubejs:hooked_kangaroo_3",
       "drops": {
         "alexsmobs:kangaroo_meat": 1
       },
-      "wear": 1
+      "wear": 1,
+      "below": true
     },
     "kubejs:hooked_kangaroo_3": {
       "next": "kubejs:hooked_kangaroo_4",
       "drops": {
         "alexsmobs:kangaroo_meat": 1
       },
-      "wear": 1
+      "wear": 1,
+      "below": true
     },
     "kubejs:hooked_kangaroo_4": {
       "next": "butchersdelight:hook",
@@ -158,7 +172,8 @@ var bacData = {
         "alexsmobs:kangaroo_meat": 1,
         "minecraft:bone": 1
       },
-      "wear": 1
+      "wear": 1,
+      "below": true
     },
     "kubejs:gazelle_carcass": {
       "next": "minecraft:air",
@@ -173,7 +188,8 @@ var bacData = {
       "drops": {
         "minecraft:leather": 1
       },
-      "wear": 1
+      "wear": 1,
+      "below": true
     },
     "kubejs:hooked_gazelle_1": {
       "next": "kubejs:hooked_gazelle_2",
@@ -181,21 +197,24 @@ var bacData = {
         "kubejs:gazelle_loin": 1,
         "alexsmobs:gazelle_horn": 1
       },
-      "wear": 1
+      "wear": 1,
+      "below": true
     },
     "kubejs:hooked_gazelle_2": {
       "next": "kubejs:hooked_gazelle_3",
       "drops": {
         "kubejs:gazelle_leg": 1
       },
-      "wear": 1
+      "wear": 1,
+      "below": true
     },
     "kubejs:hooked_gazelle_3": {
       "next": "kubejs:hooked_gazelle_4",
       "drops": {
         "kubejs:gazelle_rack": 1
       },
-      "wear": 1
+      "wear": 1,
+      "below": true
     },
     "kubejs:hooked_gazelle_4": {
       "next": "butchersdelight:hook",
@@ -203,7 +222,8 @@ var bacData = {
         "kubejs:gazelle_loin": 1,
         "minecraft:bone": 1
       },
-      "wear": 1
+      "wear": 1,
+      "below": true
     },
     "kubejs:tusklin_carcass": {
       "next": "minecraft:air",
@@ -219,21 +239,24 @@ var bacData = {
         "kubejs:tusklin_chop": 2,
         "minecraft:snowball": 1
       },
-      "wear": 1
+      "wear": 1,
+      "below": true
     },
     "kubejs:hooked_tusklin_1": {
       "next": "kubejs:hooked_tusklin_2",
       "drops": {
         "kubejs:tusklin_ham": 1
       },
-      "wear": 1
+      "wear": 1,
+      "below": true
     },
     "kubejs:hooked_tusklin_2": {
       "next": "kubejs:hooked_tusklin_3",
       "drops": {
         "kubejs:tusklin_ribs": 1
       },
-      "wear": 1
+      "wear": 1,
+      "below": true
     },
     "kubejs:hooked_tusklin_3": {
       "next": "butchersdelight:hook",
@@ -241,8 +264,490 @@ var bacData = {
         "kubejs:tusklin_chop": 2,
         "minecraft:bone": 1
       },
+      "wear": 1,
+      "below": true
+    },
+    "kubejs:roasted_cow": {
+      "next": "kubejs:roasted_cow_1",
+      "drops": {
+        "minecraft:cooked_beef": 2
+      },
+      "wear": 1
+    },
+    "kubejs:roasted_cow_1": {
+      "next": "kubejs:roasted_cow_2",
+      "drops": {
+        "minecraft:cooked_beef": 1,
+        "butchersdelightfoods:cookedbeefribs": 1
+      },
+      "wear": 1
+    },
+    "kubejs:roasted_cow_2": {
+      "next": "kubejs:roasted_cow_3",
+      "drops": {
+        "butchersdelightfoods:cooked_leg_cow": 1
+      },
+      "wear": 1
+    },
+    "kubejs:roasted_cow_3": {
+      "next": "kubejs:roasted_cow_4",
+      "drops": {
+        "butchersdelightfoods:coockedbeeftenderloin": 1
+      },
+      "wear": 1
+    },
+    "kubejs:roasted_cow_4": {
+      "next": "kubejs:roast_spit",
+      "drops": {
+        "minecraft:cooked_beef": 2,
+        "minecraft:bone": 2
+      },
+      "wear": 1
+    },
+    "kubejs:roasted_pig": {
+      "next": "kubejs:roasted_pig_1",
+      "drops": {
+        "minecraft:cooked_porkchop": 2
+      },
+      "wear": 1
+    },
+    "kubejs:roasted_pig_1": {
+      "next": "kubejs:roasted_pig_2",
+      "drops": {
+        "butchersdelightfoods:cookedporkribs": 1
+      },
+      "wear": 1
+    },
+    "kubejs:roasted_pig_2": {
+      "next": "kubejs:roasted_pig_3",
+      "drops": {
+        "butchersdelightfoods:cooked_ham": 1
+      },
+      "wear": 1
+    },
+    "kubejs:roasted_pig_3": {
+      "next": "kubejs:roasted_pig_4",
+      "drops": {
+        "butchersdelightfoods:cookedporkloin": 1
+      },
+      "wear": 1
+    },
+    "kubejs:roasted_pig_4": {
+      "next": "kubejs:roast_spit",
+      "drops": {
+        "minecraft:cooked_porkchop": 1,
+        "minecraft:bone": 1
+      },
+      "wear": 1
+    },
+    "kubejs:roasted_sheep": {
+      "next": "kubejs:roasted_sheep_1",
+      "drops": {
+        "minecraft:cooked_mutton": 2
+      },
+      "wear": 1
+    },
+    "kubejs:roasted_sheep_1": {
+      "next": "kubejs:roasted_sheep_2",
+      "drops": {
+        "butchersdelightfoods:cookedsheeprack": 1
+      },
+      "wear": 1
+    },
+    "kubejs:roasted_sheep_2": {
+      "next": "kubejs:roasted_sheep_3",
+      "drops": {
+        "butchersdelightfoods:cookedsheepshank": 1
+      },
+      "wear": 1
+    },
+    "kubejs:roasted_sheep_3": {
+      "next": "kubejs:roasted_sheep_4",
+      "drops": {
+        "butchersdelightfoods:cooked_sheeploin": 1
+      },
+      "wear": 1
+    },
+    "kubejs:roasted_sheep_4": {
+      "next": "kubejs:roast_spit",
+      "drops": {
+        "minecraft:cooked_mutton": 1,
+        "minecraft:bone": 1
+      },
+      "wear": 1
+    },
+    "kubejs:roasted_goat": {
+      "next": "kubejs:roasted_goat_1",
+      "drops": {
+        "minecraft:cooked_mutton": 1
+      },
+      "wear": 1
+    },
+    "kubejs:roasted_goat_1": {
+      "next": "kubejs:roasted_goat_2",
+      "drops": {
+        "butchersdelightfoods:cooked_goat_rack": 1
+      },
+      "wear": 1
+    },
+    "kubejs:roasted_goat_2": {
+      "next": "kubejs:roasted_goat_3",
+      "drops": {
+        "butchersdelightfoods:cooked_goat_shank": 1
+      },
+      "wear": 1
+    },
+    "kubejs:roasted_goat_3": {
+      "next": "kubejs:roasted_goat_4",
+      "drops": {
+        "butchersdelightfoods:cooked_goat_loin": 1
+      },
+      "wear": 1
+    },
+    "kubejs:roasted_goat_4": {
+      "next": "kubejs:roast_spit",
+      "drops": {
+        "minecraft:cooked_mutton": 1,
+        "minecraft:bone": 1
+      },
+      "wear": 1
+    },
+    "kubejs:roasted_llama": {
+      "next": "kubejs:roasted_llama_1",
+      "drops": {
+        "minecraft:cooked_mutton": 1
+      },
+      "wear": 1
+    },
+    "kubejs:roasted_llama_1": {
+      "next": "kubejs:roasted_llama_2",
+      "drops": {
+        "butchersdelightfoods:cooked_llama_ribs": 1
+      },
+      "wear": 1
+    },
+    "kubejs:roasted_llama_2": {
+      "next": "kubejs:roasted_llama_3",
+      "drops": {
+        "butchersdelightfoods:cooked_llama_leg": 1
+      },
+      "wear": 1
+    },
+    "kubejs:roasted_llama_3": {
+      "next": "kubejs:roasted_llama_4",
+      "drops": {
+        "butchersdelightfoods:cooked_llama_loin": 1
+      },
+      "wear": 1
+    },
+    "kubejs:roasted_llama_4": {
+      "next": "kubejs:roast_spit",
+      "drops": {
+        "minecraft:cooked_mutton": 1,
+        "minecraft:bone": 1
+      },
+      "wear": 1
+    },
+    "kubejs:roasted_hoglin": {
+      "next": "kubejs:roasted_hoglin_1",
+      "drops": {
+        "minecraft:cooked_porkchop": 2
+      },
+      "wear": 1
+    },
+    "kubejs:roasted_hoglin_1": {
+      "next": "kubejs:roasted_hoglin_2",
+      "drops": {
+        "butchersdelightfoods:cookedporkribs": 2
+      },
+      "wear": 1
+    },
+    "kubejs:roasted_hoglin_2": {
+      "next": "kubejs:roasted_hoglin_3",
+      "drops": {
+        "butchersdelightfoods:cooked_ham": 2
+      },
+      "wear": 1
+    },
+    "kubejs:roasted_hoglin_3": {
+      "next": "kubejs:roasted_hoglin_4",
+      "drops": {
+        "butchersdelightfoods:cookedporkloin": 2
+      },
+      "wear": 1
+    },
+    "kubejs:roasted_hoglin_4": {
+      "next": "kubejs:roast_spit",
+      "drops": {
+        "minecraft:cooked_porkchop": 2,
+        "minecraft:bone": 2
+      },
+      "wear": 1
+    },
+    "kubejs:roasted_rabbit": {
+      "next": "kubejs:roasted_rabbit_1",
+      "drops": {
+        "minecraft:cooked_rabbit": 1
+      },
+      "wear": 1
+    },
+    "kubejs:roasted_rabbit_1": {
+      "next": "kubejs:roast_spit",
+      "drops": {
+        "minecraft:cooked_rabbit": 1,
+        "minecraft:bone": 1
+      },
+      "wear": 1
+    },
+    "kubejs:roasted_chicken": {
+      "next": "kubejs:roasted_chicken_1",
+      "drops": {
+        "minecraft:cooked_chicken": 1
+      },
+      "wear": 1
+    },
+    "kubejs:roasted_chicken_1": {
+      "next": "kubejs:roast_spit",
+      "drops": {
+        "minecraft:cooked_chicken": 1,
+        "minecraft:bone": 1
+      },
+      "wear": 1
+    },
+    "kubejs:roasted_strider": {
+      "next": "kubejs:roasted_strider_1",
+      "drops": {
+        "kubejs:cooked_strider_slice": 2
+      },
+      "wear": 1
+    },
+    "kubejs:roasted_strider_1": {
+      "next": "kubejs:roast_spit",
+      "drops": {
+        "kubejs:cooked_strider_slice": 1,
+        "minecraft:string": 3,
+        "minecraft:bone": 1
+      },
+      "wear": 1
+    },
+    "kubejs:roasted_bison": {
+      "next": "kubejs:roasted_bison_1",
+      "drops": {
+        "alexsdelight:cooked_bison": 2
+      },
+      "wear": 1
+    },
+    "kubejs:roasted_bison_1": {
+      "next": "kubejs:roasted_bison_2",
+      "drops": {
+        "alexsdelight:cooked_bison": 2,
+        "kubejs:cooked_bison_ribs": 1
+      },
+      "wear": 1
+    },
+    "kubejs:roasted_bison_2": {
+      "next": "kubejs:roasted_bison_3",
+      "drops": {
+        "alexsdelight:cooked_bison": 2,
+        "kubejs:cooked_bison_hump": 1
+      },
+      "wear": 1
+    },
+    "kubejs:roasted_bison_3": {
+      "next": "kubejs:roasted_bison_4",
+      "drops": {
+        "alexsdelight:cooked_bison": 2
+      },
+      "wear": 1
+    },
+    "kubejs:roasted_bison_4": {
+      "next": "kubejs:roast_spit",
+      "drops": {
+        "alexsdelight:cooked_bison": 1,
+        "kubejs:cooked_bison_ribs": 1,
+        "minecraft:bone": 1
+      },
+      "wear": 1
+    },
+    "kubejs:roasted_moose": {
+      "next": "kubejs:roasted_moose_1",
+      "drops": {
+        "alexsmobs:cooked_moose_ribs": 2
+      },
+      "wear": 1
+    },
+    "kubejs:roasted_moose_1": {
+      "next": "kubejs:roasted_moose_2",
+      "drops": {
+        "alexsmobs:cooked_moose_ribs": 2
+      },
+      "wear": 1
+    },
+    "kubejs:roasted_moose_2": {
+      "next": "kubejs:roasted_moose_3",
+      "drops": {
+        "kubejs:cooked_moose_haunch": 2
+      },
+      "wear": 1
+    },
+    "kubejs:roasted_moose_3": {
+      "next": "kubejs:roasted_moose_4",
+      "drops": {
+        "alexsmobs:cooked_moose_ribs": 2
+      },
+      "wear": 1
+    },
+    "kubejs:roasted_moose_4": {
+      "next": "kubejs:roast_spit",
+      "drops": {
+        "alexsmobs:cooked_moose_ribs": 1,
+        "kubejs:cooked_moose_haunch": 1,
+        "minecraft:bone": 2
+      },
+      "wear": 1
+    },
+    "kubejs:roasted_kangaroo": {
+      "next": "kubejs:roasted_kangaroo_1",
+      "drops": {
+        "alexsmobs:cooked_kangaroo_meat": 1
+      },
+      "wear": 1
+    },
+    "kubejs:roasted_kangaroo_1": {
+      "next": "kubejs:roasted_kangaroo_2",
+      "drops": {
+        "kubejs:cooked_kangaroo_tail": 1
+      },
+      "wear": 1
+    },
+    "kubejs:roasted_kangaroo_2": {
+      "next": "kubejs:roasted_kangaroo_3",
+      "drops": {
+        "alexsmobs:cooked_kangaroo_meat": 1
+      },
+      "wear": 1
+    },
+    "kubejs:roasted_kangaroo_3": {
+      "next": "kubejs:roasted_kangaroo_4",
+      "drops": {
+        "alexsmobs:cooked_kangaroo_meat": 1
+      },
+      "wear": 1
+    },
+    "kubejs:roasted_kangaroo_4": {
+      "next": "kubejs:roast_spit",
+      "drops": {
+        "alexsmobs:cooked_kangaroo_meat": 1,
+        "minecraft:bone": 1
+      },
+      "wear": 1
+    },
+    "kubejs:roasted_gazelle": {
+      "next": "kubejs:roasted_gazelle_1",
+      "drops": {
+        "kubejs:cooked_gazelle_loin": 1
+      },
+      "wear": 1
+    },
+    "kubejs:roasted_gazelle_1": {
+      "next": "kubejs:roasted_gazelle_2",
+      "drops": {
+        "kubejs:cooked_gazelle_loin": 1
+      },
+      "wear": 1
+    },
+    "kubejs:roasted_gazelle_2": {
+      "next": "kubejs:roasted_gazelle_3",
+      "drops": {
+        "kubejs:cooked_gazelle_leg": 1
+      },
+      "wear": 1
+    },
+    "kubejs:roasted_gazelle_3": {
+      "next": "kubejs:roasted_gazelle_4",
+      "drops": {
+        "kubejs:cooked_gazelle_rack": 1
+      },
+      "wear": 1
+    },
+    "kubejs:roasted_gazelle_4": {
+      "next": "kubejs:roast_spit",
+      "drops": {
+        "kubejs:cooked_gazelle_loin": 1,
+        "minecraft:bone": 1
+      },
+      "wear": 1
+    },
+    "kubejs:roasted_tusklin": {
+      "next": "kubejs:roasted_tusklin_1",
+      "drops": {
+        "kubejs:cooked_tusklin_chop": 2
+      },
+      "wear": 1
+    },
+    "kubejs:roasted_tusklin_1": {
+      "next": "kubejs:roasted_tusklin_2",
+      "drops": {
+        "kubejs:cooked_tusklin_ham": 1
+      },
+      "wear": 1
+    },
+    "kubejs:roasted_tusklin_2": {
+      "next": "kubejs:roasted_tusklin_3",
+      "drops": {
+        "kubejs:cooked_tusklin_ribs": 1
+      },
+      "wear": 1
+    },
+    "kubejs:roasted_tusklin_3": {
+      "next": "kubejs:roast_spit",
+      "drops": {
+        "kubejs:cooked_tusklin_chop": 2,
+        "minecraft:bone": 1
+      },
       "wear": 1
     }
+  },
+  "roast": {
+    "spit": "kubejs:roast_spit",
+    "carcasses": {
+      "butchersdelight:dead_cow": "kubejs:roasting_cow",
+      "butchersdelight:deadpig": "kubejs:roasting_pig",
+      "butchersdelight:deadsheep": "kubejs:roasting_sheep",
+      "butchersdelight:deadgoat": "kubejs:roasting_goat",
+      "butchersdelight:deadllama": "kubejs:roasting_llama",
+      "butchersdelight:deadhoglin": "kubejs:roasting_hoglin",
+      "butchersdelight:deadrabbitbrown": "kubejs:roasting_rabbit",
+      "butchersdelight:deadrabbitwhite": "kubejs:roasting_rabbit",
+      "butchersdelight:deadrabbitblack": "kubejs:roasting_rabbit",
+      "butchersdelight:deadrabbitblackandwhite": "kubejs:roasting_rabbit",
+      "butchersdelight:deadrabbitgold": "kubejs:roasting_rabbit",
+      "butchersdelight:deadrabbitsalt": "kubejs:roasting_rabbit",
+      "butchersdelight:deadchiken": "kubejs:roasting_chicken",
+      "butchersdelight:deadstrider": "kubejs:roasting_strider",
+      "kubejs:dead_bison": "kubejs:roasting_bison",
+      "kubejs:dead_moose": "kubejs:roasting_moose",
+      "kubejs:dead_kangaroo": "kubejs:roasting_kangaroo",
+      "kubejs:dead_gazelle": "kubejs:roasting_gazelle",
+      "kubejs:dead_tusklin": "kubejs:roasting_tusklin"
+    },
+    "raw": {
+      "kubejs:roasting_cow": "kubejs:roasted_cow",
+      "kubejs:roasting_pig": "kubejs:roasted_pig",
+      "kubejs:roasting_sheep": "kubejs:roasted_sheep",
+      "kubejs:roasting_goat": "kubejs:roasted_goat",
+      "kubejs:roasting_llama": "kubejs:roasted_llama",
+      "kubejs:roasting_hoglin": "kubejs:roasted_hoglin",
+      "kubejs:roasting_rabbit": "kubejs:roasted_rabbit",
+      "kubejs:roasting_chicken": "kubejs:roasted_chicken",
+      "kubejs:roasting_strider": "kubejs:roasted_strider",
+      "kubejs:roasting_bison": "kubejs:roasted_bison",
+      "kubejs:roasting_moose": "kubejs:roasted_moose",
+      "kubejs:roasting_kangaroo": "kubejs:roasted_kangaroo",
+      "kubejs:roasting_gazelle": "kubejs:roasted_gazelle",
+      "kubejs:roasting_tusklin": "kubejs:roasted_tusklin"
+    },
+    "ticks": 200
   },
   "deaths": {
     "alexsmobs:bison": "kubejs:dead_bison",
@@ -526,6 +1031,33 @@ var bacData = {
       "experience": 0.35,
       "cookingtime": 600
     },
+    "kubejs:bac/cooked_strider_slice_smelting": {
+      "type": "minecraft:smelting",
+      "ingredient": {
+        "item": "mynethersdelight:strider_slice"
+      },
+      "result": "kubejs:cooked_strider_slice",
+      "experience": 0.35,
+      "cookingtime": 200
+    },
+    "kubejs:bac/cooked_strider_slice_smoking": {
+      "type": "minecraft:smoking",
+      "ingredient": {
+        "item": "mynethersdelight:strider_slice"
+      },
+      "result": "kubejs:cooked_strider_slice",
+      "experience": 0.35,
+      "cookingtime": 100
+    },
+    "kubejs:bac/cooked_strider_slice_campfire_cooking": {
+      "type": "minecraft:campfire_cooking",
+      "ingredient": {
+        "item": "mynethersdelight:strider_slice"
+      },
+      "result": "kubejs:cooked_strider_slice",
+      "experience": 0.35,
+      "cookingtime": 600
+    },
     "kubejs:bac/bison_hump_roast": {
       "type": "farmersdelight:cooking",
       "ingredients": [
@@ -666,6 +1198,90 @@ var bacData = {
           "count": 1
         }
       ]
+    },
+    "kubejs:bac/egg_crate": {
+      "type": "minecraft:crafting_shaped",
+      "pattern": [
+        "EEE",
+        "EEE",
+        "EEE"
+      ],
+      "key": {
+        "E": {
+          "item": "minecraft:egg"
+        }
+      },
+      "result": {
+        "item": "kubejs:egg_crate"
+      }
+    },
+    "kubejs:bac/egg_crate_unpack": {
+      "type": "minecraft:crafting_shapeless",
+      "ingredients": [
+        {
+          "item": "kubejs:egg_crate"
+        }
+      ],
+      "result": {
+        "item": "minecraft:egg",
+        "count": 9
+      }
+    },
+    "kubejs:bac/brown_egg_crate": {
+      "type": "minecraft:crafting_shaped",
+      "pattern": [
+        "EEE",
+        "EEE",
+        "EEE"
+      ],
+      "key": {
+        "E": {
+          "item": "minecraft:brown_egg"
+        }
+      },
+      "result": {
+        "item": "kubejs:brown_egg_crate"
+      }
+    },
+    "kubejs:bac/brown_egg_crate_unpack": {
+      "type": "minecraft:crafting_shapeless",
+      "ingredients": [
+        {
+          "item": "kubejs:brown_egg_crate"
+        }
+      ],
+      "result": {
+        "item": "minecraft:brown_egg",
+        "count": 9
+      }
+    },
+    "kubejs:bac/blue_egg_crate": {
+      "type": "minecraft:crafting_shaped",
+      "pattern": [
+        "EEE",
+        "EEE",
+        "EEE"
+      ],
+      "key": {
+        "E": {
+          "item": "minecraft:blue_egg"
+        }
+      },
+      "result": {
+        "item": "kubejs:blue_egg_crate"
+      }
+    },
+    "kubejs:bac/blue_egg_crate_unpack": {
+      "type": "minecraft:crafting_shapeless",
+      "ingredients": [
+        {
+          "item": "kubejs:blue_egg_crate"
+        }
+      ],
+      "result": {
+        "item": "minecraft:blue_egg",
+        "count": 9
+      }
     }
   },
   "tags": {
@@ -696,7 +1312,8 @@ var bacData = {
       "kubejs:cooked_tusklin_chop",
       "kubejs:cooked_tusklin_ham",
       "kubejs:cooked_tusklin_ribs",
-      "kubejs:cooked_kangaroo_tail"
+      "kubejs:cooked_kangaroo_tail",
+      "kubejs:cooked_strider_slice"
     ],
     "forge:cooked_beef": [
       "kubejs:cooked_bison_ribs",
@@ -776,7 +1393,7 @@ function bacCut(event, stage) {
   progress.remove(key)
   var facing = String(event.block.properties.get('facing'))
   // Hanging cuts fall below the hook, as Butcher's Delight's do.
-  var from = stage.wear == 1 ? event.block.down : event.block
+  var from = stage.below ? event.block.down : event.block
   if (stage.next == 'minecraft:air') event.block.set('minecraft:air')
   else event.block.set(stage.next, {facing: facing})
   Object.keys(stage.drops).forEach(id => from.popItem(Item.of(id, stage.drops[id])))
@@ -788,8 +1405,84 @@ function bacCut(event, stage) {
   }
 }
 
+// Butcher's Delight's roaster only takes its own animals and hands the whole
+// roast over at once, so ours stands in for it.
+function bacToSpit(block) {
+  block.set(bacData.roast.spit, {facing: String(block.properties.get('facing') || 'north')})
+}
+
+// The roasts on the fire, kept in the server's saved data so a restart keeps them.
+function bacRoasting(server) {
+  var saved = String(server.persistentData.getString('bacRoasting'))
+  return saved ? JSON.parse(saved) : []
+}
+
+function bacSpit(event, raw) {
+  var block = event.block
+  var pos = block.pos
+  block.set(raw, {facing: String(block.properties.get('facing') || 'north')})
+  var roasting = bacRoasting(event.server).filter(r =>
+    r.d != String(event.level.dimension) || r.x != pos.x || r.y != pos.y || r.z != pos.z)
+  roasting.push({d: String(event.level.dimension), x: pos.x, y: pos.y, z: pos.z, id: raw, t: 0})
+  event.server.persistentData.putString('bacRoasting', JSON.stringify(roasting))
+  event.server.persistentData.remove(bacProgressKey(event))
+  if (!event.player.isCreative()) event.item.shrink(1)
+  bacSound(event)
+}
+
+function bacFire(block) {
+  var id = String(block.id)
+  return (id == 'minecraft:campfire' || id == 'minecraft:soul_campfire') &&
+    String(block.properties.get('lit')) == 'true'
+}
+
+ServerEvents.tick(event => {
+  var server = event.server
+  if (server.tickCount % 20 != 0) return
+  var roasting = bacRoasting(server)
+  if (!roasting.length) return
+  var left = []
+  roasting.forEach(roast => {
+    // server.getLevel(string) is ambiguous to Rhino, so look the level up.
+    var level = null
+    server.getAllLevels().forEach(found => { if (String(found.dimension) == roast.d) level = found })
+    if (!level) return left.push(roast)
+    var block = level.getBlock(roast.x, roast.y, roast.z)
+    // An unloaded roast waits, as a campfire does.
+    if (!level.isLoaded(block.pos)) return left.push(roast)
+    if (String(block.id) != roast.id) return
+    if (bacFire(block.down)) roast.t += 20
+    if (roast.t < bacData.roast.ticks) return left.push(roast)
+    block.set(bacData.roast.raw[roast.id], {facing: String(block.properties.get('facing'))})
+    server.runCommandSilent('execute in ' + roast.d + ' run playsound minecraft:block.lava.extinguish block @a ' +
+      roast.x + ' ' + roast.y + ' ' + roast.z)
+  })
+  server.persistentData.putString('bacRoasting', JSON.stringify(left))
+})
+
+BlockEvents.placed('butchersdelight:roaster', event => bacToSpit(event.block))
+
 BlockEvents.rightClicked(event => {
   if (String(event.hand) != 'MAIN_HAND') return
+  var raw = bacData.roast.carcasses[String(event.item.id)]
+  var id = String(event.block.id)
+  // A roaster placed before this still belongs to Butcher's Delight: swap it
+  // first, and take the carcass on the next click.
+  if (id == 'butchersdelight:roaster') {
+    bacToSpit(event.block)
+    if (raw) {
+      event.player.swing()
+      event.cancel()
+    }
+    return
+  }
+  if (id == bacData.roast.spit) {
+    if (!raw) return
+    bacSpit(event, raw)
+    event.player.swing()
+    event.cancel()
+    return
+  }
   var carcass = bacData.carcasses[String(event.item.id)]
   if (carcass) {
     if (!bacPlace(event, carcass)) return
