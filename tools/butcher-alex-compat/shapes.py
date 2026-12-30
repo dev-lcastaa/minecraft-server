@@ -181,7 +181,7 @@ TINTS = {
 }
 SHARED = ("meat", "fat", "bone", "dark", "pink")
 
-# Scale that brings each carcass lying on the ground up to the live animal's size.
+# Scale that brings each carcass, hung or lying, up to the live animal's size.
 SIZE = {"bison": 2.1, "moose": 2.4, "kangaroo": 1.7, "gazelle": 1.5, "tusklin": 2.0}
 
 HOOK = [
@@ -225,8 +225,25 @@ def model(animal, boxes, **extra):
             "elements": [element(*b) for b in boxes], **extra}
 
 
+# Where the hind feet hang from, in sixteenths.
+ANKLES = (8, 9, 12)
+
+
+def scaled(animal, origin):
+    """Forge grows the baked model, past the reach of a block model's own boxes."""
+    return {"origin": [c / 16 for c in origin], "scale": SIZE[animal]}
+
+
 def hooked_model(animal, stage, stages):
-    return model(animal, [*parts(animal, STAGES[stages][stage], stage == 0), *HOOK])
+    size = SIZE[animal]
+    # A bar spreads the hind feet; it grows with the animal but stays thin.
+    bar = [("hook", (5.75, ANKLES[1] - 0.5 / size, ANKLES[2] - 0.5 / size),
+            (10.25, ANKLES[1] + 0.5 / size, ANKLES[2] + 0.5 / size))]
+    # The hook is shrunk to match, so that it comes out its own size.
+    hook = [(m, *[tuple(round(o + (c - o) / size, 4) for c, o in zip(end, ANKLES)) for end in (low, high)])
+            for m, low, high in HOOK]
+    return model(animal, [*parts(animal, STAGES[stages][stage], stage == 0), *bar, *hook],
+                 transform=scaled(animal, ANKLES))
 
 
 def lying(animal):
@@ -274,14 +291,8 @@ def moved(boxes, shift):
 
 def floor_model(animal):
     boxes, low, high = lying(animal)
-    boxes = moved(boxes, (-(low[0] + high[0]) / 2, -low[1], -(low[2] + high[2]) / 2))
-    # Live size, or as near as a block model may reach (-16 to 32).
-    reach = max(abs(c) for _, a, b in boxes for c in (a[0], a[2], b[0], b[2]))
-    under = -min(a[1] for _, a, _ in boxes)
-    size = min(SIZE[animal], 24 / reach, 32 / max(b[1] for _, _, b in boxes), 16 / max(under, 0.5))
-    grown = [(m, (a[0] * size + 8, a[1] * size, a[2] * size + 8), (b[0] * size + 8, b[1] * size, b[2] * size + 8))
-             for m, a, b in boxes]
-    return model(animal, [(m, tuple(round(c, 3) for c in a), tuple(round(c, 3) for c in b)) for m, a, b in grown])
+    boxes = moved(boxes, (8 - (low[0] + high[0]) / 2, -low[1], 8 - (low[2] + high[2]) / 2))
+    return model(animal, boxes, transform=scaled(animal, (8, 0, 8)))
 
 
 def item_model(animal):

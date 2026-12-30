@@ -50,6 +50,9 @@ class ButcherAlexCompatTest(unittest.TestCase):
             # Nothing is borrowed from another animal, and no two are alike.
             self.assertNotIn("parent", model, name)
             shapes.add(json.dumps([model["elements"], model["textures"]], sort_keys=True))
+            if block in stages:
+                animal, = (a for a in build.ANIMALS if a in name.split("_"))
+                self.assertEqual(model["transform"]["scale"], build.shapes.SIZE[animal], name)
             for element in model["elements"]:
                 for low, high in zip(element["from"], element["to"]):
                     self.assertTrue(-16 <= low < high <= 32, name)
