@@ -49,7 +49,7 @@ var bacData = {
       "next": "kubejs:hooked_bison_3",
       "drops": {
         "alexsdelight:raw_bison": 2,
-        "minecraft:beef": 1
+        "kubejs:bison_ribs": 1
       },
       "wear": 1
     },
@@ -57,7 +57,7 @@ var bacData = {
       "next": "kubejs:hooked_bison_4",
       "drops": {
         "alexsdelight:raw_bison": 2,
-        "minecraft:beef": 1
+        "kubejs:bison_hump": 1
       },
       "wear": 1
     },
@@ -65,7 +65,7 @@ var bacData = {
       "next": "butchersdelight:hook",
       "drops": {
         "alexsdelight:raw_bison": 1,
-        "minecraft:beef": 1,
+        "kubejs:bison_ribs": 1,
         "minecraft:bone": 1
       },
       "wear": 1
@@ -95,7 +95,7 @@ var bacData = {
     "kubejs:hooked_moose_2": {
       "next": "kubejs:hooked_moose_3",
       "drops": {
-        "minecraft:beef": 2
+        "kubejs:moose_haunch": 2
       },
       "wear": 1
     },
@@ -110,7 +110,7 @@ var bacData = {
       "next": "butchersdelight:hook",
       "drops": {
         "alexsmobs:moose_ribs": 1,
-        "minecraft:beef": 1,
+        "kubejs:moose_haunch": 1,
         "minecraft:bone": 2
       },
       "wear": 1
@@ -133,7 +133,8 @@ var bacData = {
     "kubejs:hooked_kangaroo_1": {
       "next": "kubejs:hooked_kangaroo_2",
       "drops": {
-        "alexsmobs:kangaroo_meat": 1
+        "alexsmobs:kangaroo_meat": 1,
+        "kubejs:kangaroo_tail": 1
       },
       "wear": 1
     },
@@ -162,7 +163,7 @@ var bacData = {
     "kubejs:gazelle_carcass": {
       "next": "minecraft:air",
       "drops": {
-        "minecraft:mutton": 2,
+        "kubejs:gazelle_loin": 2,
         "alexsmobs:gazelle_horn": 1
       },
       "wear": 2
@@ -177,7 +178,7 @@ var bacData = {
     "kubejs:hooked_gazelle_1": {
       "next": "kubejs:hooked_gazelle_2",
       "drops": {
-        "minecraft:mutton": 1,
+        "kubejs:gazelle_loin": 1,
         "alexsmobs:gazelle_horn": 1
       },
       "wear": 1
@@ -185,21 +186,21 @@ var bacData = {
     "kubejs:hooked_gazelle_2": {
       "next": "kubejs:hooked_gazelle_3",
       "drops": {
-        "butchersdelightfoods:sheepshank": 1
+        "kubejs:gazelle_leg": 1
       },
       "wear": 1
     },
     "kubejs:hooked_gazelle_3": {
       "next": "kubejs:hooked_gazelle_4",
       "drops": {
-        "butchersdelightfoods:sheeprack": 1
+        "kubejs:gazelle_rack": 1
       },
       "wear": 1
     },
     "kubejs:hooked_gazelle_4": {
       "next": "butchersdelight:hook",
       "drops": {
-        "butchersdelightfoods:sheeploin": 1,
+        "kubejs:gazelle_loin": 1,
         "minecraft:bone": 1
       },
       "wear": 1
@@ -207,7 +208,7 @@ var bacData = {
     "kubejs:tusklin_carcass": {
       "next": "minecraft:air",
       "drops": {
-        "minecraft:porkchop": 4,
+        "kubejs:tusklin_chop": 4,
         "minecraft:snowball": 1
       },
       "wear": 2
@@ -215,7 +216,7 @@ var bacData = {
     "kubejs:hooked_tusklin": {
       "next": "kubejs:hooked_tusklin_1",
       "drops": {
-        "minecraft:porkchop": 2,
+        "kubejs:tusklin_chop": 2,
         "minecraft:snowball": 1
       },
       "wear": 1
@@ -223,22 +224,21 @@ var bacData = {
     "kubejs:hooked_tusklin_1": {
       "next": "kubejs:hooked_tusklin_2",
       "drops": {
-        "butchersdelightfoods:ham": 1
+        "kubejs:tusklin_ham": 1
       },
       "wear": 1
     },
     "kubejs:hooked_tusklin_2": {
       "next": "kubejs:hooked_tusklin_3",
       "drops": {
-        "butchersdelightfoods:porkribs": 1
+        "kubejs:tusklin_ribs": 1
       },
       "wear": 1
     },
     "kubejs:hooked_tusklin_3": {
       "next": "butchersdelight:hook",
       "drops": {
-        "butchersdelightfoods:porkloin": 1,
-        "minecraft:porkchop": 1,
+        "kubejs:tusklin_chop": 2,
         "minecraft:bone": 1
       },
       "wear": 1
@@ -254,7 +254,476 @@ var bacData = {
   "keeps": [
     "minecraft:saddle",
     "alexsmobs:pigshoes"
-  ]
+  ],
+  "recipes": {
+    "kubejs:bac/cooked_bison_ribs_smelting": {
+      "type": "minecraft:smelting",
+      "ingredient": {
+        "item": "kubejs:bison_ribs"
+      },
+      "result": "kubejs:cooked_bison_ribs",
+      "experience": 0.35,
+      "cookingtime": 200
+    },
+    "kubejs:bac/cooked_bison_ribs_smoking": {
+      "type": "minecraft:smoking",
+      "ingredient": {
+        "item": "kubejs:bison_ribs"
+      },
+      "result": "kubejs:cooked_bison_ribs",
+      "experience": 0.35,
+      "cookingtime": 100
+    },
+    "kubejs:bac/cooked_bison_ribs_campfire_cooking": {
+      "type": "minecraft:campfire_cooking",
+      "ingredient": {
+        "item": "kubejs:bison_ribs"
+      },
+      "result": "kubejs:cooked_bison_ribs",
+      "experience": 0.35,
+      "cookingtime": 600
+    },
+    "kubejs:bac/cooked_bison_hump_smelting": {
+      "type": "minecraft:smelting",
+      "ingredient": {
+        "item": "kubejs:bison_hump"
+      },
+      "result": "kubejs:cooked_bison_hump",
+      "experience": 0.35,
+      "cookingtime": 200
+    },
+    "kubejs:bac/cooked_bison_hump_smoking": {
+      "type": "minecraft:smoking",
+      "ingredient": {
+        "item": "kubejs:bison_hump"
+      },
+      "result": "kubejs:cooked_bison_hump",
+      "experience": 0.35,
+      "cookingtime": 100
+    },
+    "kubejs:bac/cooked_bison_hump_campfire_cooking": {
+      "type": "minecraft:campfire_cooking",
+      "ingredient": {
+        "item": "kubejs:bison_hump"
+      },
+      "result": "kubejs:cooked_bison_hump",
+      "experience": 0.35,
+      "cookingtime": 600
+    },
+    "kubejs:bac/cooked_moose_haunch_smelting": {
+      "type": "minecraft:smelting",
+      "ingredient": {
+        "item": "kubejs:moose_haunch"
+      },
+      "result": "kubejs:cooked_moose_haunch",
+      "experience": 0.35,
+      "cookingtime": 200
+    },
+    "kubejs:bac/cooked_moose_haunch_smoking": {
+      "type": "minecraft:smoking",
+      "ingredient": {
+        "item": "kubejs:moose_haunch"
+      },
+      "result": "kubejs:cooked_moose_haunch",
+      "experience": 0.35,
+      "cookingtime": 100
+    },
+    "kubejs:bac/cooked_moose_haunch_campfire_cooking": {
+      "type": "minecraft:campfire_cooking",
+      "ingredient": {
+        "item": "kubejs:moose_haunch"
+      },
+      "result": "kubejs:cooked_moose_haunch",
+      "experience": 0.35,
+      "cookingtime": 600
+    },
+    "kubejs:bac/cooked_gazelle_loin_smelting": {
+      "type": "minecraft:smelting",
+      "ingredient": {
+        "item": "kubejs:gazelle_loin"
+      },
+      "result": "kubejs:cooked_gazelle_loin",
+      "experience": 0.35,
+      "cookingtime": 200
+    },
+    "kubejs:bac/cooked_gazelle_loin_smoking": {
+      "type": "minecraft:smoking",
+      "ingredient": {
+        "item": "kubejs:gazelle_loin"
+      },
+      "result": "kubejs:cooked_gazelle_loin",
+      "experience": 0.35,
+      "cookingtime": 100
+    },
+    "kubejs:bac/cooked_gazelle_loin_campfire_cooking": {
+      "type": "minecraft:campfire_cooking",
+      "ingredient": {
+        "item": "kubejs:gazelle_loin"
+      },
+      "result": "kubejs:cooked_gazelle_loin",
+      "experience": 0.35,
+      "cookingtime": 600
+    },
+    "kubejs:bac/cooked_gazelle_leg_smelting": {
+      "type": "minecraft:smelting",
+      "ingredient": {
+        "item": "kubejs:gazelle_leg"
+      },
+      "result": "kubejs:cooked_gazelle_leg",
+      "experience": 0.35,
+      "cookingtime": 200
+    },
+    "kubejs:bac/cooked_gazelle_leg_smoking": {
+      "type": "minecraft:smoking",
+      "ingredient": {
+        "item": "kubejs:gazelle_leg"
+      },
+      "result": "kubejs:cooked_gazelle_leg",
+      "experience": 0.35,
+      "cookingtime": 100
+    },
+    "kubejs:bac/cooked_gazelle_leg_campfire_cooking": {
+      "type": "minecraft:campfire_cooking",
+      "ingredient": {
+        "item": "kubejs:gazelle_leg"
+      },
+      "result": "kubejs:cooked_gazelle_leg",
+      "experience": 0.35,
+      "cookingtime": 600
+    },
+    "kubejs:bac/cooked_gazelle_rack_smelting": {
+      "type": "minecraft:smelting",
+      "ingredient": {
+        "item": "kubejs:gazelle_rack"
+      },
+      "result": "kubejs:cooked_gazelle_rack",
+      "experience": 0.35,
+      "cookingtime": 200
+    },
+    "kubejs:bac/cooked_gazelle_rack_smoking": {
+      "type": "minecraft:smoking",
+      "ingredient": {
+        "item": "kubejs:gazelle_rack"
+      },
+      "result": "kubejs:cooked_gazelle_rack",
+      "experience": 0.35,
+      "cookingtime": 100
+    },
+    "kubejs:bac/cooked_gazelle_rack_campfire_cooking": {
+      "type": "minecraft:campfire_cooking",
+      "ingredient": {
+        "item": "kubejs:gazelle_rack"
+      },
+      "result": "kubejs:cooked_gazelle_rack",
+      "experience": 0.35,
+      "cookingtime": 600
+    },
+    "kubejs:bac/cooked_tusklin_chop_smelting": {
+      "type": "minecraft:smelting",
+      "ingredient": {
+        "item": "kubejs:tusklin_chop"
+      },
+      "result": "kubejs:cooked_tusklin_chop",
+      "experience": 0.35,
+      "cookingtime": 200
+    },
+    "kubejs:bac/cooked_tusklin_chop_smoking": {
+      "type": "minecraft:smoking",
+      "ingredient": {
+        "item": "kubejs:tusklin_chop"
+      },
+      "result": "kubejs:cooked_tusklin_chop",
+      "experience": 0.35,
+      "cookingtime": 100
+    },
+    "kubejs:bac/cooked_tusklin_chop_campfire_cooking": {
+      "type": "minecraft:campfire_cooking",
+      "ingredient": {
+        "item": "kubejs:tusklin_chop"
+      },
+      "result": "kubejs:cooked_tusklin_chop",
+      "experience": 0.35,
+      "cookingtime": 600
+    },
+    "kubejs:bac/cooked_tusklin_ham_smelting": {
+      "type": "minecraft:smelting",
+      "ingredient": {
+        "item": "kubejs:tusklin_ham"
+      },
+      "result": "kubejs:cooked_tusklin_ham",
+      "experience": 0.35,
+      "cookingtime": 200
+    },
+    "kubejs:bac/cooked_tusklin_ham_smoking": {
+      "type": "minecraft:smoking",
+      "ingredient": {
+        "item": "kubejs:tusklin_ham"
+      },
+      "result": "kubejs:cooked_tusklin_ham",
+      "experience": 0.35,
+      "cookingtime": 100
+    },
+    "kubejs:bac/cooked_tusklin_ham_campfire_cooking": {
+      "type": "minecraft:campfire_cooking",
+      "ingredient": {
+        "item": "kubejs:tusklin_ham"
+      },
+      "result": "kubejs:cooked_tusklin_ham",
+      "experience": 0.35,
+      "cookingtime": 600
+    },
+    "kubejs:bac/cooked_tusklin_ribs_smelting": {
+      "type": "minecraft:smelting",
+      "ingredient": {
+        "item": "kubejs:tusklin_ribs"
+      },
+      "result": "kubejs:cooked_tusklin_ribs",
+      "experience": 0.35,
+      "cookingtime": 200
+    },
+    "kubejs:bac/cooked_tusklin_ribs_smoking": {
+      "type": "minecraft:smoking",
+      "ingredient": {
+        "item": "kubejs:tusklin_ribs"
+      },
+      "result": "kubejs:cooked_tusklin_ribs",
+      "experience": 0.35,
+      "cookingtime": 100
+    },
+    "kubejs:bac/cooked_tusklin_ribs_campfire_cooking": {
+      "type": "minecraft:campfire_cooking",
+      "ingredient": {
+        "item": "kubejs:tusklin_ribs"
+      },
+      "result": "kubejs:cooked_tusklin_ribs",
+      "experience": 0.35,
+      "cookingtime": 600
+    },
+    "kubejs:bac/cooked_kangaroo_tail_smelting": {
+      "type": "minecraft:smelting",
+      "ingredient": {
+        "item": "kubejs:kangaroo_tail"
+      },
+      "result": "kubejs:cooked_kangaroo_tail",
+      "experience": 0.35,
+      "cookingtime": 200
+    },
+    "kubejs:bac/cooked_kangaroo_tail_smoking": {
+      "type": "minecraft:smoking",
+      "ingredient": {
+        "item": "kubejs:kangaroo_tail"
+      },
+      "result": "kubejs:cooked_kangaroo_tail",
+      "experience": 0.35,
+      "cookingtime": 100
+    },
+    "kubejs:bac/cooked_kangaroo_tail_campfire_cooking": {
+      "type": "minecraft:campfire_cooking",
+      "ingredient": {
+        "item": "kubejs:kangaroo_tail"
+      },
+      "result": "kubejs:cooked_kangaroo_tail",
+      "experience": 0.35,
+      "cookingtime": 600
+    },
+    "kubejs:bac/bison_hump_roast": {
+      "type": "farmersdelight:cooking",
+      "ingredients": [
+        {
+          "item": "kubejs:bison_hump"
+        },
+        {
+          "item": "minecraft:potato"
+        },
+        {
+          "item": "minecraft:carrot"
+        },
+        {
+          "item": "farmersdelight:onion"
+        }
+      ],
+      "result": {
+        "item": "kubejs:bison_hump_roast",
+        "count": 1
+      },
+      "container": {
+        "item": "minecraft:bowl"
+      },
+      "cookingtime": 200,
+      "experience": 1,
+      "recipe_book_tab": "meals"
+    },
+    "kubejs:bac/moose_hunters_pie": {
+      "type": "minecraft:crafting_shapeless",
+      "ingredients": [
+        {
+          "item": "kubejs:moose_haunch"
+        },
+        {
+          "item": "farmersdelight:wheat_dough"
+        },
+        {
+          "item": "farmersdelight:onion"
+        },
+        {
+          "item": "minecraft:sweet_berries"
+        }
+      ],
+      "result": {
+        "item": "kubejs:moose_hunters_pie",
+        "count": 1
+      }
+    },
+    "kubejs:bac/spiced_gazelle_skewer": {
+      "type": "minecraft:crafting_shapeless",
+      "ingredients": [
+        {
+          "item": "kubejs:gazelle_loin"
+        },
+        {
+          "item": "farmersdelight:onion"
+        },
+        {
+          "item": "mynethersdelight:bullet_pepper"
+        },
+        {
+          "item": "minecraft:stick"
+        }
+      ],
+      "result": {
+        "item": "kubejs:spiced_gazelle_skewer",
+        "count": 1
+      }
+    },
+    "kubejs:bac/glazed_tusklin_ham": {
+      "type": "farmersdelight:cooking",
+      "ingredients": [
+        {
+          "item": "kubejs:tusklin_ham"
+        },
+        {
+          "item": "minecraft:honey_bottle"
+        },
+        {
+          "item": "minecraft:sweet_berries"
+        }
+      ],
+      "result": {
+        "item": "kubejs:glazed_tusklin_ham",
+        "count": 1
+      },
+      "container": {
+        "item": "minecraft:bowl"
+      },
+      "cookingtime": 200,
+      "experience": 1,
+      "recipe_book_tab": "meals"
+    },
+    "kubejs:bac/kangaroo_tail_soup": {
+      "type": "farmersdelight:cooking",
+      "ingredients": [
+        {
+          "item": "kubejs:kangaroo_tail"
+        },
+        {
+          "item": "minecraft:carrot"
+        },
+        {
+          "item": "minecraft:potato"
+        },
+        {
+          "item": "farmersdelight:onion"
+        }
+      ],
+      "result": {
+        "item": "kubejs:kangaroo_tail_soup",
+        "count": 1
+      },
+      "container": {
+        "item": "minecraft:bowl"
+      },
+      "cookingtime": 200,
+      "experience": 1,
+      "recipe_book_tab": "meals"
+    },
+    "kubejs:bac/bison_ribs_mince": {
+      "type": "farmersdelight:cutting",
+      "ingredients": [
+        {
+          "item": "kubejs:bison_ribs"
+        }
+      ],
+      "tool": {
+        "tag": "forge:tools/knives"
+      },
+      "result": [
+        {
+          "item": "alexsdelight:bison_mince",
+          "count": 2
+        },
+        {
+          "item": "minecraft:bone",
+          "count": 1
+        }
+      ]
+    }
+  },
+  "tags": {
+    "forge:raw_meat": [
+      "kubejs:bison_ribs",
+      "kubejs:bison_hump",
+      "kubejs:moose_haunch",
+      "kubejs:gazelle_loin",
+      "kubejs:gazelle_leg",
+      "kubejs:gazelle_rack",
+      "kubejs:tusklin_chop",
+      "kubejs:tusklin_ham",
+      "kubejs:tusklin_ribs",
+      "kubejs:kangaroo_tail"
+    ],
+    "forge:raw_beef": [
+      "kubejs:bison_ribs",
+      "kubejs:bison_hump",
+      "kubejs:moose_haunch"
+    ],
+    "forge:cooked_meat": [
+      "kubejs:cooked_bison_ribs",
+      "kubejs:cooked_bison_hump",
+      "kubejs:cooked_moose_haunch",
+      "kubejs:cooked_gazelle_loin",
+      "kubejs:cooked_gazelle_leg",
+      "kubejs:cooked_gazelle_rack",
+      "kubejs:cooked_tusklin_chop",
+      "kubejs:cooked_tusklin_ham",
+      "kubejs:cooked_tusklin_ribs",
+      "kubejs:cooked_kangaroo_tail"
+    ],
+    "forge:cooked_beef": [
+      "kubejs:cooked_bison_ribs",
+      "kubejs:cooked_bison_hump",
+      "kubejs:cooked_moose_haunch"
+    ],
+    "forge:raw_mutton": [
+      "kubejs:gazelle_loin",
+      "kubejs:gazelle_leg",
+      "kubejs:gazelle_rack"
+    ],
+    "forge:cooked_mutton": [
+      "kubejs:cooked_gazelle_loin",
+      "kubejs:cooked_gazelle_leg",
+      "kubejs:cooked_gazelle_rack"
+    ],
+    "forge:raw_pork": [
+      "kubejs:tusklin_chop",
+      "kubejs:tusklin_ham",
+      "kubejs:tusklin_ribs"
+    ],
+    "forge:cooked_pork": [
+      "kubejs:cooked_tusklin_chop",
+      "kubejs:cooked_tusklin_ham",
+      "kubejs:cooked_tusklin_ribs"
+    ]
+  }
 }
 // Butchers Alex's Mobs the way Butcher's Delight butchers vanilla animals:
 // a death gives a carcass, which is hung on the meat hook (or laid down) and cut
@@ -344,4 +813,12 @@ Object.keys(bacData.deaths).forEach(type => {
     event.drops.removeIf(drop => bacData.keeps.indexOf(String(drop.item.id)) < 0)
     event.addDrop(Item.of(bacData.deaths[type]))
   })
+})
+
+ServerEvents.recipes(event => {
+  Object.keys(bacData.recipes).forEach(id => event.custom(bacData.recipes[id]).id(id))
+})
+
+ServerEvents.tags('item', event => {
+  Object.keys(bacData.tags).forEach(tag => event.add(tag, bacData.tags[tag]))
 })

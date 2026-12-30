@@ -7,6 +7,22 @@ StartupEvents.registry('item', event => {
   }
 })
 
+// Each animal's cuts, raw and cooked, and their signature dishes.
+StartupEvents.registry('item', event => {
+  bacFoods.forEach(row => {
+    var builder = event.create('kubejs:' + row.id)
+      .displayName(row.name)
+      .texture('kubejs:item/' + row.id)
+      .maxStackSize(row.stack)
+      .food(food => {
+        food.hunger(row.hunger).saturation(row.saturation)
+        if (row.meat) food.meat()
+        if (row.container) food.eaten(e => { if (e.player) e.player.give(row.container) })
+      })
+    if (row.container) builder.containerItem(row.container)
+  })
+})
+
 StartupEvents.registry('block', event => {
   function carcass(id, name, height) {
     event.create(id, 'cardinal')

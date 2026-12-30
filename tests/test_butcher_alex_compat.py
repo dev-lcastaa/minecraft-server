@@ -24,13 +24,18 @@ class ButcherAlexCompatTest(unittest.TestCase):
 
     def test_every_referenced_item_exists(self):
         known = {"minecraft:beef", "minecraft:bone", "minecraft:leather", "minecraft:mutton",
-                 "minecraft:porkchop", "minecraft:snowball", "minecraft:saddle"}
+                 "minecraft:porkchop", "minecraft:snowball", "minecraft:saddle", "minecraft:potato", "minecraft:carrot",
+                 "minecraft:sweet_berries", "minecraft:honey_bottle", "minecraft:stick"}
         for jar in (ROOT / "mods").glob("*.jar"):
             with ZipFile(jar) as archive:
                 for name in archive.namelist():
                     parts = name.split("/")
                     if len(parts) == 5 and parts[0] == "assets" and parts[2:4] == ["models", "item"]:
                         known.add(f"{parts[1]}:{parts[4][:-5]}")
+        known |= set(build.foods.item_ids())
+        for recipe in build.foods.recipes()[0].values():
+            ingredients = recipe.get("ingredients", [recipe.get("ingredient")])
+            self.assertLessEqual({i["item"] for i in ingredients}, known)
         for animal, data in build.ANIMALS.items():
             for drops in [data["floor"], *data["hooked"]]:
                 self.assertLessEqual(set(drops), known, animal)
@@ -61,6 +66,19 @@ class ButcherAlexCompatTest(unittest.TestCase):
                 if namespace == "kubejs":
                     self.assertTrue((assets / f"textures/{path}.png").is_file(), value)
         self.assertEqual(len(shapes), len(stages) + len(build.ANIMALS))
+
+    def test_no_animal_gives_another_animals_meat(self):
+        borrowed = ("minecraft:beef", "minecraft:mutton", "minecraft:porkchop", "butchersdelightfoods:")
+        for animal, data in build.ANIMALS.items():
+            for drops in [data["floor"], *data["hooked"]]:
+                for item in drops:
+                    self.assertFalse(item.startswith(borrowed), f"{animal}: {item}")
+
+    def test_new_foods_have_icons_and_reward_tiers(self):
+        tiers = json.loads((SERVER / "config/craving_reward_tiers.json").read_text())
+        for ident, tier in build.foods.reward_tiers().items():
+            self.assertEqual(tiers[ident], tier)
+            self.assertTrue((CLIENT / f"assets/kubejs/textures/item/{ident.split(':')[1]}.png").is_file(), ident)
 
     @unittest.skipUnless(shutil.which("node"), "Node is required to drive the server script")
     def test_butchering_and_death_drops(self):

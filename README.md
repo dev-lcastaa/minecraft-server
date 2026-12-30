@@ -1236,6 +1236,13 @@ edit it, run the script, then
 carcass shape and cutting stages, in `tools/butcher-alex-compat/shapes.py`; hides
 come from the Krea images in `tools/butcher-alex-compat/art/`.
 
+Each animal has its own cuts (bison ribs and hump, moose haunch, gazelle loin,
+leg and rack, tusklin chop, ham and ribs, kangaroo tail), which cook in a
+furnace, smoker or campfire, and one signature dish: Bison Hump Roast, Kangaroo
+Tail Soup and Glazed Tusklin Ham in a cooking pot; Moose Hunter's Pie and Spiced
+Gazelle Skewer by crafting. They are listed in
+`tools/butcher-alex-compat/foods.py`.
+
 ### Butcher's Delight texture refresh and recipe compatibility
 
 The client [resource pack](./client-config/resourcepacks/butchers-delight-refresh/)

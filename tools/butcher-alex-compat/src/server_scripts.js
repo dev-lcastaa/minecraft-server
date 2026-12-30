@@ -87,3 +87,11 @@ Object.keys(bacData.deaths).forEach(type => {
     event.addDrop(Item.of(bacData.deaths[type]))
   })
 })
+
+ServerEvents.recipes(event => {
+  Object.keys(bacData.recipes).forEach(id => event.custom(bacData.recipes[id]).id(id))
+})
+
+ServerEvents.tags('item', event => {
+  Object.keys(bacData.tags).forEach(tag => event.add(tag, bacData.tags[tag]))
+})

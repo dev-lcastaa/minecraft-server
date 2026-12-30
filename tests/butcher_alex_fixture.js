@@ -12,6 +12,7 @@ const context = {
   Ingredient: {of: tag => ({test: item => tag === '#forge:tools/knives' && item.id === 'test:knife'})},
   Item: {of: (id, count = 1) => ({id, count})},
   BlockEvents: {rightClicked: fn => { handlers.click = fn }},
+  ServerEvents: {recipes: fn => { handlers.recipes = fn }, tags: (type, fn) => { handlers.tags = fn }},
   EntityEvents: {drops: (type, fn) => { handlers.drops[type] = fn }},
 }
 vm.runInNewContext(fs.readFileSync(process.argv[2], 'utf8'), context)
@@ -106,5 +107,10 @@ assert.deepStrictEqual(die('alexsmobs:gazelle', ['minecraft:mutton', 'alexsmobs:
 assert.deepStrictEqual(die('alexsmobs:moose', ['alexsmobs:moose_ribs'], {baby: true}), ['alexsmobs:moose_ribs'])
 assert.deepStrictEqual(die('alexsmobs:kangaroo', ['alexsmobs:kangaroo_meat'], {tame: true}), ['alexsmobs:kangaroo_meat'])
 assert(totals['kubejs:dead_gazelle']['alexsmobs:gazelle_horn'] === 1)
+
+const made = []
+handlers.recipes({custom: json => ({id: id => made.push([id, json])})})
+assert.strictEqual(made.length, Object.keys(config.recipes).length)
+handlers.tags({add: (tag, ids) => assert(ids.length > 0, tag)})
 
 console.log(JSON.stringify(totals))
