@@ -51,7 +51,8 @@ def compile_to(classes, *extra):
     cp = os.pathsep.join([cp, *map(str, sorted((ROOT / "mods").glob("DoggyTalentsNext-*.jar"))),
                           str(ROOT / "mods/emi-1.1.24+1.20.1+forge.jar"),
                           str(ROOT / "mods/mbackrooms-1.4.0.jar"),
-                          *map(str, sorted((ROOT / "mods").glob("moonlight-*.jar")))])
+                          *map(str, sorted((ROOT / "mods").glob("moonlight-*.jar"))),
+                          *map(str, sorted((ROOT / "mods").glob("supplementaries-*.jar")))])
     subprocess.run(["java", "-m", "jdk.compiler/com.sun.tools.javac.Main", "-source", "17", "-target", "17",
                     "-proc:none", "-nowarn", "-cp", cp, "-d", str(classes),
                     *map(str, (SOURCE / "src").rglob("*.java")), *map(str, extra)], check=True, cwd=ROOT)

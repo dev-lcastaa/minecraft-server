@@ -1849,7 +1849,11 @@ Vanilla Backport or vanilla already provide.
 
 With an empty glass bottle on the cursor, right-click a Supplementaries Jar or
 Tinted Jar holding potions to take one bottle out; holding the jar and
-right-clicking a bottle stack works too. Placing the jar is not needed. This is
+right-clicking a bottle stack works too. To fill a jar, left-click it with a
+potion on the cursor: it takes the potion if the jar is empty or already holds
+that exact potion (same effect, strength, duration and bottle kind) and has
+room, and hands the empty bottle back. Otherwise the items just swap as usual.
+Placing the jar is not needed. This is
 in `pack-overhaul-compat`, so both server and clients need the updated JAR.
 
 #### Zombification potion
