@@ -1224,8 +1224,8 @@ Adult bison, moose, kangaroos, gazelles and tusklins drop only their carcass
 and horns come from butchering. Right-click
 a Butcher's Delight meat hook, or the top of a solid block, with the carcass, then
 cut it with any knife: four cuts per stage. A hung carcass gives more than one cut
-on the ground. Cuts are Alex's Delight, Alex's Mobs, Butcher's Delight Foods and
-vanilla items, so existing recipes apply.
+on the ground. Cuts are each animal's own (from this pack's KubeJS items, Alex's
+Delight or Alex's Mobs) and carry the Forge meat tags, so existing recipes accept them.
 
 These are KubeJS items and blocks, so the server **and both clients** need the
 mirrored `butcher_alex_compat.js` scripts, clients also need
