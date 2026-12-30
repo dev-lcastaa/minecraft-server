@@ -92,6 +92,23 @@ class ModpackFixesTest(unittest.TestCase):
             self.assertEqual(recipe["experience"], 0.1)
             self.assertEqual(recipe["cookingtime"], ticks)
 
+    def test_anvil_and_raw_block_smelting(self):
+        for name, source, result, count, xp in (
+                ("iron_block_from_{}_anvil", "anvil", "iron_block", 1, 6.3),
+                ("iron_ingot_from_{}_chipped_anvil", "chipped_anvil", "iron_ingot", 6, 4.2),
+                ("iron_ingot_from_{}_damaged_anvil", "damaged_anvil", "iron_ingot", 3, 2.1),
+                ("iron_block_from_{}_raw_iron_block", "raw_iron_block", "iron_block", 1, 6.3),
+                ("gold_block_from_{}_raw_gold_block", "raw_gold_block", "gold_block", 1, 9.0)):
+            for kind, ticks in (("smelting", 200), ("blasting", 100)):
+                recipe = load(f"serverfixes/recipes/{name.format(kind)}.json")
+                output = "minecraft:" + result
+                self.assertEqual(recipe["type"], "minecraft:" + kind)
+                self.assertEqual(recipe["ingredient"], {"item": "minecraft:" + source})
+                self.assertEqual(recipe["result"],
+                                 {"item": output, "count": count} if count > 1 else output)
+                self.assertEqual(recipe["experience"], xp)
+                self.assertEqual(recipe["cookingtime"], ticks)
+
     def test_mutant_more_trader_map_disabled(self):
         tag = load("mutantmore/tags/worldgen/structure/on_suspicious_entrance_maps.json")
         self.assertEqual(tag, {"replace": True, "values": []})

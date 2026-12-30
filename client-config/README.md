@@ -33,6 +33,10 @@ SHA-256: `230af45e645ebe36f621d0b4362afed6ad0faf940129f4363aaba8058f245576`
 
 ## Included settings
 
+- Mindful Darkness (`config/mindfuldarkness-client.toml`): adds
+  `animal_dictionary.title` to `font_color_blacklist`, so dark mode no longer
+  brightens the text on the Alex's Mobs Animal Dictionary's light pages. To keep
+  your own darkness settings, add only that entry, then restart Minecraft.
 - Butcher's Delight Refresh (`resourcepacks/butchers-delight-refresh/`): original
   16x16 pixel-art meat, tool, hide, equipment and carcass icons for Butcher's
   Delight 2.1.0 and Foods 1.0.3. Carcass/block UV sheets retain their original

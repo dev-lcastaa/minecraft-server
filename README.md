@@ -1384,7 +1384,8 @@ Foods added by future mods are picked up automatically on tag reload. Whole
 cakes, pies, Farmer's Delight feasts and their subclasses, the pack's custom
 Oceanic/Ender's/My Nether's Delight cakes and pies, Supplementaries pancakes,
 and Display Delight plated foods are also accepted. Optional food/cake/feast/pie
-tags cover additional integrations. A new mod's non-edible placeable meal may
+tags cover additional integrations. BBQ Sauce (`kubejs:bbq_sauce`) can also be
+packed, though it is not edible by itself. A new mod's non-edible placeable meal may
 need its block class or food tag added to this integration.
 
 This patches Supplementaries' shared insertion predicate, so inventory clicks,
@@ -1645,6 +1646,16 @@ Create's copper diving helmet/boots) recycle into **one copper nugget** with **0
 furnaces (100 ticks). Variants using standard smelting/blasting recipes inherit
 these recipes, including damaged or enchanted equipment. Reload the world
 datapacks after installation; the cooking runtime requires a restart on both sides.
+
+`modpack-fixes` also adds furnace (200 ticks) and blast furnace (100 ticks) recipes:
+
+| Input | Output | XP |
+|---|---|---|
+| Anvil | 1 iron block | 6.3 |
+| Chipped anvil | 6 iron ingots | 4.2 |
+| Damaged anvil | 3 iron ingots | 2.1 |
+| Raw iron block | 1 iron block | 6.3 |
+| Raw gold block | 1 gold block | 9.0 |
 
 Farmer's Delight rice integrates with Doggy Talents rice recipes, food bowls
 and feeding. Available Abnormals Delight chocolate/banana cake slices have

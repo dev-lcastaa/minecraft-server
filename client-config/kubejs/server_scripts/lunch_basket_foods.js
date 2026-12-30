@@ -13,6 +13,8 @@ var LUNCH_BASKET_FOOD_BLOCKS = [
   'com.jkvin114.displaydelight.block.SmallPlatedFoodBlock',
   'com.jkvin114.displaydelight.block.AbstractStackablePlatedFoodBlock'
 ]
+// Not edible on their own, but packed alongside meals. Storage only.
+var LUNCH_BASKET_EXTRA_ITEMS = ['kubejs:bbq_sauce']
 
 function lunchBasketPlaceableFood(item) {
   if (!(item instanceof $LunchBasketBlockItem)) return false
@@ -29,7 +31,8 @@ ServerEvents.tags('item', event => {
   // Unlike Item.getList(), this includes items outside creative tabs and foods from newly added mods.
   Item.getTypeList().forEach(id => {
     var item = Item.of(id).item
-    if (item.isEdible() || lunchBasketPlaceableFood(item)) foods.push(String(id))
+    if (item.isEdible() || lunchBasketPlaceableFood(item) ||
+        LUNCH_BASKET_EXTRA_ITEMS.indexOf(String(id)) >= 0) foods.push(String(id))
   })
   event.add(LUNCH_BASKET_FOOD_TAG, foods)
   console.info('Lunch basket compatibility: registered ' + foods.length + ' foods and placeable meals')

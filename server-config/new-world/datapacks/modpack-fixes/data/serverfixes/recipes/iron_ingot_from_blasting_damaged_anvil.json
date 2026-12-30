@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:blasting",
+  "category": "misc",
+  "ingredient": {
+    "item": "minecraft:damaged_anvil"
+  },
+  "result": {
+    "item": "minecraft:iron_ingot",
+    "count": 3
+  },
+  "experience": 2.1,
+  "cookingtime": 100
+}

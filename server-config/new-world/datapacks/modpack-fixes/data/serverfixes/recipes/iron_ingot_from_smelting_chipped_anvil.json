@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "ingredient": {
+    "item": "minecraft:chipped_anvil"
+  },
+  "result": {
+    "item": "minecraft:iron_ingot",
+    "count": 6
+  },
+  "experience": 4.2,
+  "cookingtime": 200
+}

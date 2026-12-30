@@ -90,6 +90,7 @@ const items = {
   'displaydelight:plated_food': new BlockItem(type('com.jkvin114.displaydelight.block.SmallPlatedFoodBlock', ordinaryBlock)),
   'minecraft:stone': new BlockItem(ordinaryBlock),
   'minecraft:diamond_sword': {isEdible: () => false},
+  'kubejs:bbq_sauce': {isEdible: () => false},
   'supplementaries:lunch_basket': new BlockItem(type('net.mehvahdjukaar.supplementaries.common.block.blocks.LunchBoxBlock', ordinaryBlock)),
   'doggytalents:food_bowl': new BlockItem(type('doggytalents.common.block.FoodBowlBlock', ordinaryBlock))
 };
@@ -137,9 +138,9 @@ for (let reload = 0; reload < 2; reload++) {
   tagged = entries;
 }
 assert.equal(messages.length, 2);
-assert.ok(messages.every(message => message.includes('12 foods')));
+assert.ok(messages.every(message => message.includes('13 foods')));
 loaded();
-assert.ok(messages[2].includes('validated 12 food-tag items'));
+assert.ok(messages[2].includes('validated 13 food-tag items'));
 rejectFood = true;
 assert.throws(loaded, /validation failed: rejected/);
 tagged = [];
