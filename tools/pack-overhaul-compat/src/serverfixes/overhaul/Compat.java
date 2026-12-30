@@ -25,6 +25,9 @@ public final class Compat {
         MinecraftForge.EVENT_BUS.addListener(LocatorBarSync::onPlayerTick);
         MinecraftForge.EVENT_BUS.addListener(EventPriority.LOWEST, VillagerRestock::onVillagerTrades);
         MinecraftForge.EVENT_BUS.addListener(VillagerRestock::onEntityJoin);
+        if (ModList.get().isLoaded("moonlight")) {
+            MinecraftForge.EVENT_BUS.addListener(JarPotionExtract::onStackedOn);
+        }
         if (ModList.get().isLoaded("mbackrooms")) {
             MinecraftForge.EVENT_BUS.addListener(EventPriority.LOWEST, BackroomsSuffocation::onDeath);
             MinecraftForge.EVENT_BUS.addListener(BackroomsReset::onServerAboutToStart);

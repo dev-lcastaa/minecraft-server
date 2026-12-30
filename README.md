@@ -1845,6 +1845,13 @@ These replace Old Glass Photograph and are required on **both server and clients
 The backport's Dennis painting and Tears and Relic discs duplicate ones that
 Vanilla Backport or vanilla already provide.
 
+#### Bottling potions from a jar in the inventory
+
+With an empty glass bottle on the cursor, right-click a Supplementaries Jar or
+Tinted Jar holding potions to take one bottle out; holding the jar and
+right-clicking a bottle stack works too. Placing the jar is not needed. This is
+in `pack-overhaul-compat`, so both server and clients need the updated JAR.
+
 #### Zombification potion
 
 In a brewing stand, brew water bottles with **nether wart**, then add a
