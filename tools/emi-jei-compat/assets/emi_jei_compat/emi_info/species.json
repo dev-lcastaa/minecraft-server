@@ -1,0 +1,311 @@
+[
+ {
+  "items": [
+   "species:alphacene_grass",
+   "species:alphacene_grass_block",
+   "species:alphacene_moss_block",
+   "species:alphacene_moss_carpet",
+   "species:alphacene_tall_grass"
+  ],
+  "text": "Prehistoric ground cover from the Alphacene. Goober Goo turns ordinary terrain into it."
+ },
+ {
+  "items": [
+   "species:alphacene_mushroom",
+   "species:alphacene_mushroom_block",
+   "species:alphacene_mushroom_growth"
+  ],
+  "text": "A prehistoric Alphacene mushroom, its growth and its giant block form. A decorative plant."
+ },
+ {
+  "items": [
+   "species:ancient_pinecone"
+  ],
+  "text": "Plant it to grow a Trooper, which you can tame."
+ },
+ {
+  "items": [
+   "species:bewereager_spawn_egg",
+   "species:birt_spawn_egg",
+   "species:cliff_hanger_spawn_egg",
+   "species:cruncher_spawn_egg",
+   "species:deepfish_spawn_egg",
+   "species:droul_spawn_egg",
+   "species:flaminco_spawn_egg",
+   "species:fractured_spawn_egg",
+   "species:ghoul_spawn_egg",
+   "species:goober_spawn_egg",
+   "species:leaf_hanger_spawn_egg",
+   "species:limpet_spawn_egg",
+   "species:mammutilation_spawn_egg",
+   "species:quake_spawn_egg",
+   "species:spectre_spawn_egg",
+   "species:springling_spawn_egg",
+   "species:stackatick_spawn_egg",
+   "species:treeper_spawn_egg",
+   "species:trooper_spawn_egg",
+   "species:wicked_spawn_egg",
+   "species:wraptor_spawn_egg"
+  ],
+  "text": "Creative mode spawn egg for a Species mob."
+ },
+ {
+  "items": [
+   "species:cracked_wraptor_egg",
+   "species:cruncher_egg",
+   "species:petrified_egg",
+   "species:springling_egg",
+   "species:wraptor_egg"
+  ],
+  "text": "An ancient egg of a prehistoric creature. Hatch it to raise the animal. A Wraptor Egg can be hatched with an anvil."
+ },
+ {
+  "items": [
+   "species:birt_egg"
+  ],
+  "text": "A throwable egg laid by the Birt. Anything it hits is unable to move for a few seconds."
+ },
+ {
+  "items": [
+   "species:birt_dwelling"
+  ],
+  "text": "A nest block for Birts, made from a Birt Egg and a birch log."
+ },
+ {
+  "items": [
+   "species:birtday_cake",
+   "species:birtday_cake_slice"
+  ],
+  "text": "A cake made with a Birt Egg. Eating a slice stops you moving for a short while."
+ },
+ {
+  "items": [
+   "species:bewereager_head",
+   "species:ghoul_head",
+   "species:quake_head"
+  ],
+  "text": "A mob head trophy to place as decoration or wear."
+ },
+ {
+  "items": [
+   "species:bone_bark",
+   "species:bone_spike",
+   "species:bone_vertebra"
+  ],
+  "text": "A decorative bone block or piece found with prehistoric remains. It can be crafted from bones or bone blocks."
+ },
+ {
+  "items": [
+   "species:broken_links"
+  ],
+  "text": "Salvaged chain links used to craft Chaindeliers, lights and the Ricoshield. They can also be turned back into chains."
+ },
+ {
+  "items": [
+   "species:chaindelier",
+   "species:hopelight",
+   "species:speclight"
+  ],
+  "text": "A decorative light made with Broken Links."
+ },
+ {
+  "items": [
+   "species:coil",
+   "species:coil_not_placing",
+   "species:coil_placing"
+  ],
+  "text": "A tether that links two points. It is also a part of the Harpoon."
+ },
+ {
+  "items": [
+   "species:harpoon",
+   "species:harpoon_cast",
+   "species:harpoon_not_cast"
+  ],
+  "text": "A thrown weapon on a line, crafted with a Coil, a tripwire hook and copper."
+ },
+ {
+  "items": [
+   "species:crankbow",
+   "species:crankbow_pulling_0",
+   "species:crankbow_pulling_1",
+   "species:crankbow_pulling_2",
+   "species:crankbow_pulling_3",
+   "species:crankbow_pulling_4",
+   "species:crankbow_small_template",
+   "species:crankbow_standby",
+   "species:crankbow_template"
+  ],
+  "text": "A repeating crossbow that fires faster the longer you crank it. Crafted from a crossbow, Werefang and iron."
+ },
+ {
+  "items": [
+   "species:cranktrap"
+  ],
+  "text": "A trap made from Werefang and iron that catches whatever steps on it."
+ },
+ {
+  "items": [
+   "species:cruncher_fossil_mount",
+   "species:fossil_stand",
+   "species:goober_fossil_mount",
+   "species:sniffer_fossil_mount",
+   "species:springling_fossil_mount"
+  ],
+  "text": "A display mount for a prehistoric skeleton, assembled from fossils."
+ },
+ {
+  "items": [
+   "species:fossilized_footprint",
+   "species:fossilized_plant",
+   "species:fossilized_shell",
+   "species:fossilized_spike",
+   "species:fossilized_vertebra",
+   "species:red_suspicious_sand"
+  ],
+  "text": "Fossil finds from excavation sites. Brush suspicious sand, then use the fossils to build skeleton mounts."
+ },
+ {
+  "items": [
+   "species:cruncher_pellet"
+  ],
+  "text": "A pellet left by a Cruncher after hunting. It holds the remains of what it ate."
+ },
+ {
+  "items": [
+   "species:deepfish_bucket"
+  ],
+  "text": "A Deepfish caught in a bucket. Use it to release the fish."
+ },
+ {
+  "items": [
+   "species:deflector_dummy"
+  ],
+  "text": "A dummy that soaks up damage while powered by redstone."
+ },
+ {
+  "items": [
+   "species:ricoshield",
+   "species:ricoshield_blocking"
+  ],
+  "text": "A shield that absorbs damage while you block with it."
+ },
+ {
+  "items": [
+   "species:enchanted_gem_apple"
+  ],
+  "text": "A rare enchanted apple from the Species mod. Eat it for its magical effects."
+ },
+ {
+  "items": [
+   "species:frozen_hair"
+  ],
+  "text": "Hair from a frozen prehistoric animal. Craft it into brown wool."
+ },
+ {
+  "items": [
+   "species:frozen_meat"
+  ],
+  "text": "Meat preserved in ice. It can be turned into leather."
+ },
+ {
+  "items": [
+   "species:ghoul_tongue",
+   "species:ichor_bottle",
+   "species:kinetic_core",
+   "species:werefang",
+   "species:wicked_wax"
+  ],
+  "text": "A mob material from Species used in crafting its gear, masks and potions."
+ },
+ {
+  "items": [
+   "species:youth_potion"
+  ],
+  "text": "Turns a mob back into its baby form."
+ },
+ {
+  "items": [
+   "species:advanced_potion",
+   "species:large_handheld",
+   "species:logo",
+   "species:logo_trinkets",
+   "species:music_disk_spawner",
+   "species:tab",
+   "species:v1",
+   "species:v2",
+   "species:v3",
+   "species:v4"
+  ],
+  "text": "An item the Species mod uses for icons, models and menus. It is not normally obtainable."
+ },
+ {
+  "items": [
+   "species:monster_meal"
+  ],
+  "text": "Food that gives a random Wicked effect."
+ },
+ {
+  "items": [
+   "species:music_disc_dial",
+   "species:music_disc_fractured",
+   "species:music_disc_lapidarian"
+  ],
+  "text": "A music disc from the Species mod. Play it in a jukebox."
+ },
+ {
+  "items": [
+   "species:smoke_bomb"
+  ],
+  "text": "Throw it for a burst of smoke that grants brief invisibility and speed."
+ },
+ {
+  "items": [
+   "species:spectralibur",
+   "species:spectralibur_0",
+   "species:spectralibur_1",
+   "species:spectralibur_2",
+   "species:spectralibur_3",
+   "species:spectralibur_4",
+   "species:spectralibur_5"
+  ],
+  "text": "A sword that collects souls and can release them as Spectres to fight for you."
+ },
+ {
+  "items": [
+   "species:spectralibur_pedestal"
+  ],
+  "text": "The pedestal that holds Spectralibur. Its chamber starts a challenge."
+ },
+ {
+  "items": [
+   "species:wicked_candle"
+  ],
+  "text": "A decorative candle from the Wicked."
+ },
+ {
+  "items": [
+   "species:wicked_dope"
+  ],
+  "text": "Raises the level of all your active effects by one."
+ },
+ {
+  "items": [
+   "species:wicked_mask",
+   "species:wicked_mask_worn"
+  ],
+  "text": "Disguises the wearer as a selected mob."
+ },
+ {
+  "items": [
+   "species:wicked_swapper"
+  ],
+  "text": "A Wicked Wax and Ender Pearl tool used for swapping places."
+ },
+ {
+  "items": [
+   "species:wicked_treat"
+  ],
+  "text": "A treat for pets that grants them several temporary effects."
+ }
+]

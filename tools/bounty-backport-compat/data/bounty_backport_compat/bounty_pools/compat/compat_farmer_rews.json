@@ -2308,6 +2308,18 @@
       "unitWorth": 120,
       "weightMult": 0.1
     },
+    "bounty_backport_compat_compat_farmer_rews_species_cracked_wraptor_egg": {
+      "amount": {
+        "max": 4,
+        "min": 2
+      },
+      "content": "species:cracked_wraptor_egg",
+      "rarity": "COMMON",
+      "timeMult": 3.0,
+      "type": "item",
+      "unitWorth": 120,
+      "weightMult": 0.1
+    },
     "bounty_backport_compat_compat_farmer_rews_supplementaries_flax_seeds": {
       "amount": {
         "max": 4,

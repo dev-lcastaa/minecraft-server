@@ -24,6 +24,8 @@ SPECIAL_CRAFTING = {
 # Edible bucket meals that the drink suffix rule would otherwise skip.
 BUCKET_MEALS = {"mynethersdelight:hot_wings_bucket"}
 RAW_OR_INTERMEDIATE = {
+    # A potion-like Species consumable, not a prepared meal.
+    "species:wicked_dope",
     "ad_astra:cheese",
     "biomeswevegone:baobab_fruit", "biomeswevegone:blooming_oddion", "biomeswevegone:green_apple",
     "delightful:acorn", "delightful:cantaloupe_slice", "delightful:nut_dough", "delightful:salmonberries",

@@ -1,0 +1,98 @@
+[
+ {
+  "items": [
+   "exposure:camera",
+   "exposure:camera_active",
+   "exposure:camera_gold",
+   "exposure:camera_gold_active",
+   "exposure:camera_gold_gui",
+   "exposure:camera_gold_selfie",
+   "exposure:camera_gui",
+   "exposure:camera_selfie"
+  ],
+  "text": "A film camera. Load it with film and use it to take pictures. Sneak and use it to fit film, a flash, a lens or a filter."
+ },
+ {
+  "items": [
+   "exposure:camera_stand"
+  ],
+  "text": "A tripod that holds a Camera for steady shots, group photos and timed pictures."
+ },
+ {
+  "items": [
+   "exposure:selfie_stick"
+  ],
+  "text": "Holds the camera at arm's length for selfies."
+ },
+ {
+  "items": [
+   "exposure:black_and_white_film",
+   "exposure:color_film",
+   "exposure:high_sensitivity_black_and_white_film",
+   "exposure:high_sensitivity_color_film"
+  ],
+  "text": "A blank film roll to load into a Camera. High sensitivity film works better in the dark. Develop a used roll before printing."
+ },
+ {
+  "items": [
+   "exposure:developed_black_and_white_film",
+   "exposure:developed_color_film"
+  ],
+  "text": "A developed roll of negatives. Put it in a Lightroom to print photographs."
+ },
+ {
+  "items": [
+   "exposure:lightroom"
+  ],
+  "text": "Prints photographs from developed film using paper and dyes."
+ },
+ {
+  "items": [
+   "exposure:photograph",
+   "exposure:stacked_photographs",
+   "exposure:stacked_photographs_three",
+   "exposure:stacked_photographs_two"
+  ],
+  "text": "A printed photograph. View it in hand, stack several together, or copy it with paper and dye."
+ },
+ {
+  "items": [
+   "exposure:aged_photograph"
+  ],
+  "text": "A photograph given a worn, old look by crafting it with a brush and an ageing ingredient."
+ },
+ {
+  "items": [
+   "exposure:chromatic_sheet",
+   "exposure:chromatic_sheet_one",
+   "exposure:chromatic_sheet_three",
+   "exposure:chromatic_sheet_two"
+  ],
+  "text": "Holds the colour layers of a chromatic print. Use it as paper for the remaining layers, then keep it in your inventory to combine them."
+ },
+ {
+  "items": [
+   "exposure:album",
+   "exposure:album_one",
+   "exposure:album_three",
+   "exposure:album_two",
+   "exposure:signed_album"
+  ],
+  "text": "A book for keeping photographs together with captions. A signed album can no longer be edited."
+ },
+ {
+  "items": [
+   "exposure:glass_photograph_frame",
+   "exposure:photograph_frame"
+  ],
+  "text": "A frame for displaying a photograph. It hangs on walls, floors and ceilings in sizes up to 3x3."
+ },
+ {
+  "items": [
+   "exposure:broken_interplanar_projector",
+   "exposure:interplanar_projector",
+   "exposure:interplanar_projector_active"
+  ],
+  "text": "A camera filter that projects an image from a file or web address onto the film. A broken one is repaired with an Eye of Ender."
+ }
+]

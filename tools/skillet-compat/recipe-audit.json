@@ -1,5 +1,5 @@
 {
-  "candidate_count": 435,
+  "candidate_count": 436,
   "recipe_id_conflicts": [
     {
       "id": "alexsmobs:kangaroo_burger",
@@ -187,7 +187,7 @@
       ]
     }
   ],
-  "recipe_variant_count": 470,
+  "recipe_variant_count": 471,
   "recipes": [
     {
       "classification": "prepared_food",
@@ -18634,6 +18634,44 @@
       ]
     },
     {
+      "classification": "raw_or_intermediate",
+      "decision": "keep",
+      "decision_reason": "Raw produce or a food ingredient stays in ordinary crafting.",
+      "id": "species:wicked_dope",
+      "outputs": [
+        "species:wicked_dope"
+      ],
+      "variants": [
+        {
+          "conditions": [],
+          "ingredient_slots": 9,
+          "recipe": {
+            "key": {
+              "#": {
+                "item": "species:wicked_wax"
+              },
+              "B": {
+                "item": "minecraft:bone"
+              }
+            },
+            "pattern": [
+              "###",
+              "#B#",
+              "###"
+            ],
+            "result": {
+              "count": 1,
+              "item": "species:wicked_dope"
+            },
+            "type": "minecraft:crafting_shaped"
+          },
+          "source": "species-4.1_1.20.1.jar",
+          "source_mod_id": "species",
+          "type": "minecraft:crafting_shaped"
+        }
+      ]
+    },
+    {
       "classification": "prepared_food",
       "decision": "move",
       "decision_reason": "Finished edible crafting-table food moves to the skillet.",
@@ -19562,5 +19600,5 @@
     }
   ],
   "source": "tools/food-catalog/registry_snapshot.json",
-  "unique_edible_outputs": 337
+  "unique_edible_outputs": 338
 }

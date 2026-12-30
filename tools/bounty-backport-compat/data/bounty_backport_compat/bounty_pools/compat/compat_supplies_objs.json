@@ -1731,42 +1731,6 @@
       "unitWorth": 120,
       "weightMult": 0.1
     },
-    "bounty_backport_compat_compat_supplies_objs_ad_astra_mars_stone_brick_stairs": {
-      "amount": {
-        "max": 32,
-        "min": 2
-      },
-      "content": "ad_astra:mars_stone_brick_stairs",
-      "rarity": "UNCOMMON",
-      "timeMult": 3.0,
-      "type": "item",
-      "unitWorth": 120,
-      "weightMult": 0.1
-    },
-    "bounty_backport_compat_compat_supplies_objs_ad_astra_mars_stone_brick_wall": {
-      "amount": {
-        "max": 32,
-        "min": 2
-      },
-      "content": "ad_astra:mars_stone_brick_wall",
-      "rarity": "UNCOMMON",
-      "timeMult": 3.0,
-      "type": "item",
-      "unitWorth": 120,
-      "weightMult": 0.1
-    },
-    "bounty_backport_compat_compat_supplies_objs_ad_astra_mars_stone_bricks": {
-      "amount": {
-        "max": 32,
-        "min": 2
-      },
-      "content": "ad_astra:mars_stone_bricks",
-      "rarity": "UNCOMMON",
-      "timeMult": 3.0,
-      "type": "item",
-      "unitWorth": 120,
-      "weightMult": 0.1
-    },
     "bounty_backport_compat_compat_supplies_objs_alexscaves_abyssmarine": {
       "amount": {
         "max": 32,
@@ -3285,42 +3249,6 @@
       "timeMult": 3.0,
       "type": "item",
       "unitWorth": 100,
-      "weightMult": 0.1
-    },
-    "bounty_backport_compat_compat_supplies_objs_alexscaves_guanostone_slab": {
-      "amount": {
-        "max": 32,
-        "min": 2
-      },
-      "content": "alexscaves:guanostone_slab",
-      "rarity": "UNCOMMON",
-      "timeMult": 3.0,
-      "type": "item",
-      "unitWorth": 60.0,
-      "weightMult": 0.1
-    },
-    "bounty_backport_compat_compat_supplies_objs_alexscaves_guanostone_stairs": {
-      "amount": {
-        "max": 32,
-        "min": 2
-      },
-      "content": "alexscaves:guanostone_stairs",
-      "rarity": "UNCOMMON",
-      "timeMult": 3.0,
-      "type": "item",
-      "unitWorth": 120,
-      "weightMult": 0.1
-    },
-    "bounty_backport_compat_compat_supplies_objs_alexscaves_guanostone_tiles": {
-      "amount": {
-        "max": 32,
-        "min": 2
-      },
-      "content": "alexscaves:guanostone_tiles",
-      "rarity": "UNCOMMON",
-      "timeMult": 3.0,
-      "type": "item",
-      "unitWorth": 120,
       "weightMult": 0.1
     },
     "bounty_backport_compat_compat_supplies_objs_alexsmobs_banana_peel": {
@@ -6062,30 +5990,6 @@
       "unitWorth": 120,
       "weightMult": 0.1
     },
-    "bounty_backport_compat_compat_supplies_objs_biomeswevegone_cut_black_sandstone": {
-      "amount": {
-        "max": 32,
-        "min": 2
-      },
-      "content": "biomeswevegone:cut_black_sandstone",
-      "rarity": "UNCOMMON",
-      "timeMult": 3.0,
-      "type": "item",
-      "unitWorth": 140.0,
-      "weightMult": 0.1
-    },
-    "bounty_backport_compat_compat_supplies_objs_biomeswevegone_cut_black_sandstone_slab": {
-      "amount": {
-        "max": 32,
-        "min": 2
-      },
-      "content": "biomeswevegone:cut_black_sandstone_slab",
-      "rarity": "UNCOMMON",
-      "timeMult": 3.0,
-      "type": "item",
-      "unitWorth": 70.0,
-      "weightMult": 0.1
-    },
     "bounty_backport_compat_compat_supplies_objs_bosses_of_mass_destruction_ancient_anima": {
       "amount": {
         "max": 1,
@@ -8152,42 +8056,6 @@
       "unitWorth": 720.0,
       "weightMult": 0.1
     },
-    "bounty_backport_compat_compat_supplies_objs_cozy_home_spruce_plank": {
-      "amount": {
-        "max": 32,
-        "min": 2
-      },
-      "content": "cozy_home:spruce_plank",
-      "rarity": "UNCOMMON",
-      "timeMult": 3.0,
-      "type": "item",
-      "unitWorth": 30.0,
-      "weightMult": 0.1
-    },
-    "bounty_backport_compat_compat_supplies_objs_cozy_home_spruce_table": {
-      "amount": {
-        "max": 32,
-        "min": 2
-      },
-      "content": "cozy_home:spruce_table",
-      "rarity": "UNCOMMON",
-      "timeMult": 3.0,
-      "type": "item",
-      "unitWorth": 570.0,
-      "weightMult": 0.1
-    },
-    "bounty_backport_compat_compat_supplies_objs_cozy_home_telescope": {
-      "amount": {
-        "max": 32,
-        "min": 2
-      },
-      "content": "cozy_home:telescope",
-      "rarity": "UNCOMMON",
-      "timeMult": 3.0,
-      "type": "item",
-      "unitWorth": 1660.0,
-      "weightMult": 0.1
-    },
     "bounty_backport_compat_compat_supplies_objs_create_acacia_window": {
       "amount": {
         "max": 32,
@@ -9876,42 +9744,6 @@
       "timeMult": 3.0,
       "type": "item",
       "unitWorth": 120.0,
-      "weightMult": 0.1
-    },
-    "bounty_backport_compat_compat_supplies_objs_create_cut_scorchia_brick_slab": {
-      "amount": {
-        "max": 32,
-        "min": 2
-      },
-      "content": "create:cut_scorchia_brick_slab",
-      "rarity": "UNCOMMON",
-      "timeMult": 3.0,
-      "type": "item",
-      "unitWorth": 60.0,
-      "weightMult": 0.1
-    },
-    "bounty_backport_compat_compat_supplies_objs_create_cut_scorchia_brick_stairs": {
-      "amount": {
-        "max": 32,
-        "min": 2
-      },
-      "content": "create:cut_scorchia_brick_stairs",
-      "rarity": "UNCOMMON",
-      "timeMult": 3.0,
-      "type": "item",
-      "unitWorth": 120,
-      "weightMult": 0.1
-    },
-    "bounty_backport_compat_compat_supplies_objs_create_cut_scorchia_brick_wall": {
-      "amount": {
-        "max": 32,
-        "min": 2
-      },
-      "content": "create:cut_scorchia_brick_wall",
-      "rarity": "UNCOMMON",
-      "timeMult": 3.0,
-      "type": "item",
-      "unitWorth": 120,
       "weightMult": 0.1
     },
     "bounty_backport_compat_compat_supplies_objs_dappledforest_golden_poplar_leaves": {
@@ -11847,42 +11679,6 @@
       "unitWorth": 70.0,
       "weightMult": 0.1
     },
-    "bounty_backport_compat_compat_supplies_objs_dawnoftimebuilder_green_sculpted_plastered_stone_frieze": {
-      "amount": {
-        "max": 32,
-        "min": 2
-      },
-      "content": "dawnoftimebuilder:green_sculpted_plastered_stone_frieze",
-      "rarity": "UNCOMMON",
-      "timeMult": 3.0,
-      "type": "item",
-      "unitWorth": 98.52,
-      "weightMult": 0.1
-    },
-    "bounty_backport_compat_compat_supplies_objs_dawnoftimebuilder_green_small_plastered_stone_frieze": {
-      "amount": {
-        "max": 32,
-        "min": 2
-      },
-      "content": "dawnoftimebuilder:green_small_plastered_stone_frieze",
-      "rarity": "UNCOMMON",
-      "timeMult": 3.0,
-      "type": "item",
-      "unitWorth": 60.0,
-      "weightMult": 0.1
-    },
-    "bounty_backport_compat_compat_supplies_objs_dawnoftimebuilder_ikebana_flower_pot": {
-      "amount": {
-        "max": 32,
-        "min": 2
-      },
-      "content": "dawnoftimebuilder:ikebana_flower_pot",
-      "rarity": "UNCOMMON",
-      "timeMult": 3.0,
-      "type": "item",
-      "unitWorth": 120,
-      "weightMult": 0.1
-    },
     "bounty_backport_compat_compat_supplies_objs_delightful_cantaloupe": {
       "amount": {
         "max": 32,
@@ -13243,6 +13039,126 @@
       "timeMult": 3.0,
       "type": "item",
       "unitWorth": 49280.0,
+      "weightMult": 0.1
+    },
+    "bounty_backport_compat_compat_supplies_objs_exposure_album": {
+      "amount": {
+        "max": 1,
+        "min": 1
+      },
+      "content": "exposure:album",
+      "rarity": "UNCOMMON",
+      "timeMult": 3.0,
+      "type": "item",
+      "unitWorth": 240.0,
+      "weightMult": 0.1
+    },
+    "bounty_backport_compat_compat_supplies_objs_exposure_black_and_white_film": {
+      "amount": {
+        "max": 1,
+        "min": 1
+      },
+      "content": "exposure:black_and_white_film",
+      "rarity": "UNCOMMON",
+      "timeMult": 3.0,
+      "type": "item",
+      "unitWorth": 3720.0,
+      "weightMult": 0.1
+    },
+    "bounty_backport_compat_compat_supplies_objs_exposure_camera": {
+      "amount": {
+        "max": 1,
+        "min": 1
+      },
+      "content": "exposure:camera",
+      "rarity": "UNCOMMON",
+      "timeMult": 3.0,
+      "type": "item",
+      "unitWorth": 6360.0,
+      "weightMult": 0.1
+    },
+    "bounty_backport_compat_compat_supplies_objs_exposure_camera_stand": {
+      "amount": {
+        "max": 1,
+        "min": 1
+      },
+      "content": "exposure:camera_stand",
+      "rarity": "UNCOMMON",
+      "timeMult": 3.0,
+      "type": "item",
+      "unitWorth": 1720.0,
+      "weightMult": 0.1
+    },
+    "bounty_backport_compat_compat_supplies_objs_exposure_color_film": {
+      "amount": {
+        "max": 1,
+        "min": 1
+      },
+      "content": "exposure:color_film",
+      "rarity": "UNCOMMON",
+      "timeMult": 3.0,
+      "type": "item",
+      "unitWorth": 2831.11,
+      "weightMult": 0.1
+    },
+    "bounty_backport_compat_compat_supplies_objs_exposure_glass_photograph_frame": {
+      "amount": {
+        "max": 1,
+        "min": 1
+      },
+      "content": "exposure:glass_photograph_frame",
+      "rarity": "UNCOMMON",
+      "timeMult": 3.0,
+      "type": "item",
+      "unitWorth": 1200.0,
+      "weightMult": 0.1
+    },
+    "bounty_backport_compat_compat_supplies_objs_exposure_high_sensitivity_black_and_white_film": {
+      "amount": {
+        "max": 1,
+        "min": 1
+      },
+      "content": "exposure:high_sensitivity_black_and_white_film",
+      "rarity": "UNCOMMON",
+      "timeMult": 3.0,
+      "type": "item",
+      "unitWorth": 3720.0,
+      "weightMult": 0.1
+    },
+    "bounty_backport_compat_compat_supplies_objs_exposure_high_sensitivity_color_film": {
+      "amount": {
+        "max": 1,
+        "min": 1
+      },
+      "content": "exposure:high_sensitivity_color_film",
+      "rarity": "UNCOMMON",
+      "timeMult": 3.0,
+      "type": "item",
+      "unitWorth": 3720.0,
+      "weightMult": 0.1
+    },
+    "bounty_backport_compat_compat_supplies_objs_exposure_interplanar_projector": {
+      "amount": {
+        "max": 1,
+        "min": 1
+      },
+      "content": "exposure:interplanar_projector",
+      "rarity": "UNCOMMON",
+      "timeMult": 3.0,
+      "type": "item",
+      "unitWorth": 1000.0,
+      "weightMult": 0.1
+    },
+    "bounty_backport_compat_compat_supplies_objs_exposure_photograph_frame": {
+      "amount": {
+        "max": 1,
+        "min": 1
+      },
+      "content": "exposure:photograph_frame",
+      "rarity": "UNCOMMON",
+      "timeMult": 3.0,
+      "type": "item",
+      "unitWorth": 720.0,
       "weightMult": 0.1
     },
     "bounty_backport_compat_compat_supplies_objs_fangs_n_claws_beartrap": {
@@ -17851,42 +17767,6 @@
       "unitWorth": 60.0,
       "weightMult": 0.1
     },
-    "bounty_backport_compat_compat_supplies_objs_minecraft_cyan_concrete_stairs": {
-      "amount": {
-        "max": 32,
-        "min": 2
-      },
-      "content": "minecraft:cyan_concrete_stairs",
-      "rarity": "UNCOMMON",
-      "timeMult": 3.0,
-      "type": "item",
-      "unitWorth": 180.0,
-      "weightMult": 0.1
-    },
-    "bounty_backport_compat_compat_supplies_objs_minecraft_cyan_cushion": {
-      "amount": {
-        "max": 1,
-        "min": 1
-      },
-      "content": "minecraft:cyan_cushion",
-      "rarity": "UNCOMMON",
-      "timeMult": 3.0,
-      "type": "item",
-      "unitWorth": 360.0,
-      "weightMult": 0.1
-    },
-    "bounty_backport_compat_compat_supplies_objs_minecraft_cyan_harness": {
-      "amount": {
-        "max": 1,
-        "min": 1
-      },
-      "content": "minecraft:cyan_harness",
-      "rarity": "UNCOMMON",
-      "timeMult": 3.0,
-      "type": "item",
-      "unitWorth": 960.0,
-      "weightMult": 0.1
-    },
     "bounty_backport_compat_compat_supplies_objs_miners_delight_copper_cup": {
       "amount": {
         "max": 1,
@@ -18265,42 +18145,6 @@
       "timeMult": 3.0,
       "type": "item",
       "unitWorth": 2560.0,
-      "weightMult": 0.1
-    },
-    "bounty_backport_compat_compat_supplies_objs_old_glass_photograph_collodion_kit": {
-      "amount": {
-        "max": 1,
-        "min": 1
-      },
-      "content": "old_glass_photograph:collodion_kit",
-      "rarity": "UNCOMMON",
-      "timeMult": 3.0,
-      "type": "item",
-      "unitWorth": 48.75,
-      "weightMult": 0.1
-    },
-    "bounty_backport_compat_compat_supplies_objs_old_glass_photograph_developer": {
-      "amount": {
-        "max": 1,
-        "min": 1
-      },
-      "content": "old_glass_photograph:developer",
-      "rarity": "UNCOMMON",
-      "timeMult": 3.0,
-      "type": "item",
-      "unitWorth": 155.0,
-      "weightMult": 0.1
-    },
-    "bounty_backport_compat_compat_supplies_objs_old_glass_photograph_fixer": {
-      "amount": {
-        "max": 1,
-        "min": 1
-      },
-      "content": "old_glass_photograph:fixer",
-      "rarity": "UNCOMMON",
-      "timeMult": 3.0,
-      "type": "item",
-      "unitWorth": 30.0,
       "weightMult": 0.1
     },
     "bounty_backport_compat_compat_supplies_objs_quark_abacus": {
@@ -19991,42 +19835,6 @@
         "min": 2
       },
       "content": "quark:orange_corundum_pane",
-      "rarity": "UNCOMMON",
-      "timeMult": 3.0,
-      "type": "item",
-      "unitWorth": 120,
-      "weightMult": 0.1
-    },
-    "bounty_backport_compat_compat_supplies_objs_quark_orange_crystal_lamp": {
-      "amount": {
-        "max": 32,
-        "min": 2
-      },
-      "content": "quark:orange_crystal_lamp",
-      "rarity": "UNCOMMON",
-      "timeMult": 3.0,
-      "type": "item",
-      "unitWorth": 120,
-      "weightMult": 0.1
-    },
-    "bounty_backport_compat_compat_supplies_objs_quark_orange_framed_glass": {
-      "amount": {
-        "max": 32,
-        "min": 2
-      },
-      "content": "quark:orange_framed_glass",
-      "rarity": "UNCOMMON",
-      "timeMult": 3.0,
-      "type": "item",
-      "unitWorth": 120,
-      "weightMult": 0.1
-    },
-    "bounty_backport_compat_compat_supplies_objs_quark_orange_framed_glass_pane": {
-      "amount": {
-        "max": 32,
-        "min": 2
-      },
-      "content": "quark:orange_framed_glass_pane",
       "rarity": "UNCOMMON",
       "timeMult": 3.0,
       "type": "item",
@@ -21730,43 +21538,6 @@
       "unitWorth": 1080.0,
       "weightMult": 0.1
     },
-    "bounty_backport_compat_compat_supplies_objs_scp_ultimate_scp_098fragment": {
-      "amount": {
-        "max": 1,
-        "min": 1
-      },
-      "content": "scp_ultimate:scp_098fragment",
-      "rarity": "UNCOMMON",
-      "timeMult": 3.0,
-      "type": "item",
-      "unitWorth": 1080.0,
-      "weightMult": 0.1
-    },
-    "bounty_backport_compat_compat_supplies_objs_scp_ultimate_scp_1000fragment": {
-      "amount": {
-        "max": 1,
-        "min": 1
-      },
-      "content": "scp_ultimate:scp_1000fragment",
-      "rarity": "UNCOMMON",
-      "timeMult": 3.0,
-      "type": "item",
-      "unitWorth": 1400.0,
-      "weightMult": 0.1
-    },
-    "bounty_backport_compat_compat_supplies_objs_scp_ultimate_scp_100fragment": {
-      "amount": {
-        "max": 1,
-        "min": 1
-      },
-      "content": "scp_ultimate:scp_100fragment",
-      "rarity": "RARE",
-      "repRequired": 10,
-      "timeMult": 3.0,
-      "type": "item",
-      "unitWorth": 36520.0,
-      "weightMult": 0.1
-    },
     "bounty_backport_compat_compat_supplies_objs_shutterup_acacia_shutter": {
       "amount": {
         "max": 32,
@@ -22197,6 +21968,258 @@
       "timeMult": 3.0,
       "type": "item",
       "unitWorth": 480.0,
+      "weightMult": 0.1
+    },
+    "bounty_backport_compat_compat_supplies_objs_species_alphacene_mushroom": {
+      "amount": {
+        "max": 32,
+        "min": 2
+      },
+      "content": "species:alphacene_mushroom",
+      "rarity": "UNCOMMON",
+      "timeMult": 3.0,
+      "type": "item",
+      "unitWorth": 120,
+      "weightMult": 0.1
+    },
+    "bounty_backport_compat_compat_supplies_objs_species_bone_bark": {
+      "amount": {
+        "max": 32,
+        "min": 2
+      },
+      "content": "species:bone_bark",
+      "rarity": "UNCOMMON",
+      "timeMult": 3.0,
+      "type": "item",
+      "unitWorth": 120,
+      "weightMult": 0.1
+    },
+    "bounty_backport_compat_compat_supplies_objs_species_bone_spike": {
+      "amount": {
+        "max": 32,
+        "min": 2
+      },
+      "content": "species:bone_spike",
+      "rarity": "UNCOMMON",
+      "timeMult": 3.0,
+      "type": "item",
+      "unitWorth": 120,
+      "weightMult": 0.1
+    },
+    "bounty_backport_compat_compat_supplies_objs_species_bone_vertebra": {
+      "amount": {
+        "max": 32,
+        "min": 2
+      },
+      "content": "species:bone_vertebra",
+      "rarity": "UNCOMMON",
+      "timeMult": 3.0,
+      "type": "item",
+      "unitWorth": 120,
+      "weightMult": 0.1
+    },
+    "bounty_backport_compat_compat_supplies_objs_species_broken_links": {
+      "amount": {
+        "max": 1,
+        "min": 1
+      },
+      "content": "species:broken_links",
+      "rarity": "UNCOMMON",
+      "timeMult": 3.0,
+      "type": "item",
+      "unitWorth": 120,
+      "weightMult": 0.1
+    },
+    "bounty_backport_compat_compat_supplies_objs_species_crankbow": {
+      "amount": {
+        "max": 1,
+        "min": 1
+      },
+      "content": "species:crankbow",
+      "rarity": "UNCOMMON",
+      "timeMult": 3.0,
+      "type": "item",
+      "unitWorth": 4600.0,
+      "weightMult": 0.1
+    },
+    "bounty_backport_compat_compat_supplies_objs_species_cranktrap": {
+      "amount": {
+        "max": 32,
+        "min": 2
+      },
+      "content": "species:cranktrap",
+      "rarity": "UNCOMMON",
+      "timeMult": 3.0,
+      "type": "item",
+      "unitWorth": 1860.0,
+      "weightMult": 0.1
+    },
+    "bounty_backport_compat_compat_supplies_objs_species_deflector_dummy": {
+      "amount": {
+        "max": 1,
+        "min": 1
+      },
+      "content": "species:deflector_dummy",
+      "rarity": "UNCOMMON",
+      "timeMult": 3.0,
+      "type": "item",
+      "unitWorth": 360.0,
+      "weightMult": 0.1
+    },
+    "bounty_backport_compat_compat_supplies_objs_species_frozen_hair": {
+      "amount": {
+        "max": 32,
+        "min": 2
+      },
+      "content": "species:frozen_hair",
+      "rarity": "UNCOMMON",
+      "timeMult": 3.0,
+      "type": "item",
+      "unitWorth": 120,
+      "weightMult": 0.1
+    },
+    "bounty_backport_compat_compat_supplies_objs_species_frozen_meat": {
+      "amount": {
+        "max": 32,
+        "min": 2
+      },
+      "content": "species:frozen_meat",
+      "rarity": "UNCOMMON",
+      "timeMult": 3.0,
+      "type": "item",
+      "unitWorth": 120,
+      "weightMult": 0.1
+    },
+    "bounty_backport_compat_compat_supplies_objs_species_ghoul_tongue": {
+      "amount": {
+        "max": 1,
+        "min": 1
+      },
+      "content": "species:ghoul_tongue",
+      "rarity": "UNCOMMON",
+      "timeMult": 3.0,
+      "type": "item",
+      "unitWorth": 120,
+      "weightMult": 0.1
+    },
+    "bounty_backport_compat_compat_supplies_objs_species_kinetic_core": {
+      "amount": {
+        "max": 32,
+        "min": 2
+      },
+      "content": "species:kinetic_core",
+      "rarity": "UNCOMMON",
+      "timeMult": 3.0,
+      "type": "item",
+      "unitWorth": 120,
+      "weightMult": 0.1
+    },
+    "bounty_backport_compat_compat_supplies_objs_species_monster_meal": {
+      "amount": {
+        "max": 1,
+        "min": 1
+      },
+      "content": "species:monster_meal",
+      "rarity": "UNCOMMON",
+      "timeMult": 3.0,
+      "type": "item",
+      "unitWorth": 120.0,
+      "weightMult": 0.1
+    },
+    "bounty_backport_compat_compat_supplies_objs_species_ricoshield": {
+      "amount": {
+        "max": 1,
+        "min": 1
+      },
+      "content": "species:ricoshield",
+      "rarity": "UNCOMMON",
+      "timeMult": 3.0,
+      "type": "item",
+      "unitWorth": 840.0,
+      "weightMult": 0.1
+    },
+    "bounty_backport_compat_compat_supplies_objs_species_smoke_bomb": {
+      "amount": {
+        "max": 1,
+        "min": 1
+      },
+      "content": "species:smoke_bomb",
+      "rarity": "UNCOMMON",
+      "timeMult": 3.0,
+      "type": "item",
+      "unitWorth": 240.0,
+      "weightMult": 0.1
+    },
+    "bounty_backport_compat_compat_supplies_objs_species_werefang": {
+      "amount": {
+        "max": 1,
+        "min": 1
+      },
+      "content": "species:werefang",
+      "rarity": "UNCOMMON",
+      "timeMult": 3.0,
+      "type": "item",
+      "unitWorth": 120,
+      "weightMult": 0.1
+    },
+    "bounty_backport_compat_compat_supplies_objs_species_wicked_mask": {
+      "amount": {
+        "max": 1,
+        "min": 1
+      },
+      "content": "species:wicked_mask",
+      "rarity": "UNCOMMON",
+      "timeMult": 3.0,
+      "type": "item",
+      "unitWorth": 760.0,
+      "weightMult": 0.1
+    },
+    "bounty_backport_compat_compat_supplies_objs_species_wicked_swapper": {
+      "amount": {
+        "max": 1,
+        "min": 1
+      },
+      "content": "species:wicked_swapper",
+      "rarity": "UNCOMMON",
+      "timeMult": 3.0,
+      "type": "item",
+      "unitWorth": 1120.0,
+      "weightMult": 0.1
+    },
+    "bounty_backport_compat_compat_supplies_objs_species_wicked_treat": {
+      "amount": {
+        "max": 1,
+        "min": 1
+      },
+      "content": "species:wicked_treat",
+      "rarity": "UNCOMMON",
+      "timeMult": 3.0,
+      "type": "item",
+      "unitWorth": 200.0,
+      "weightMult": 0.1
+    },
+    "bounty_backport_compat_compat_supplies_objs_species_wicked_wax": {
+      "amount": {
+        "max": 1,
+        "min": 1
+      },
+      "content": "species:wicked_wax",
+      "rarity": "UNCOMMON",
+      "timeMult": 3.0,
+      "type": "item",
+      "unitWorth": 120,
+      "weightMult": 0.1
+    },
+    "bounty_backport_compat_compat_supplies_objs_species_wraptor_egg": {
+      "amount": {
+        "max": 32,
+        "min": 2
+      },
+      "content": "species:wraptor_egg",
+      "rarity": "UNCOMMON",
+      "timeMult": 3.0,
+      "type": "item",
+      "unitWorth": 120,
       "weightMult": 0.1
     },
     "bounty_backport_compat_compat_supplies_objs_supplementaries_ash": {
@@ -25669,30 +25692,6 @@
       "timeMult": 3.0,
       "type": "item",
       "unitWorth": 1080.0,
-      "weightMult": 0.1
-    },
-    "bounty_backport_compat_compat_supplies_objs_unusualend_prismalite_gem": {
-      "amount": {
-        "max": 1,
-        "min": 1
-      },
-      "content": "unusualend:prismalite_gem",
-      "rarity": "UNCOMMON",
-      "timeMult": 3.0,
-      "type": "item",
-      "unitWorth": 120,
-      "weightMult": 0.1
-    },
-    "bounty_backport_compat_compat_supplies_objs_unusualend_prismalite_shard": {
-      "amount": {
-        "max": 1,
-        "min": 1
-      },
-      "content": "unusualend:prismalite_shard",
-      "rarity": "UNCOMMON",
-      "timeMult": 3.0,
-      "type": "item",
-      "unitWorth": 120,
       "weightMult": 0.1
     },
     "bounty_backport_compat_compat_supplies_objs_valhelsia_structures_acacia_post": {

@@ -1832,14 +1832,18 @@ are ordinary blocks without persistent inventory. A coordinate-only reservoir
 would not safely survive moving/replacing blocks or support finite refills.
 Their existing behavior remains unchanged.
 
-#### Old Glass Photograph camera
+#### Exposure, Species and the paintings/disc backport
 
-The camera sends a 256x256 grayscale image (65,536 bytes), exceeding vanilla's
-32,767-byte serverbound custom-payload limit and disconnecting the photographer.
-The pack-overhaul compatibility coremod allows up to 65,555 bytes on
-`old_glass_photograph:main` only, covering the image plus its bounded packet
-headers. All other channels retain the vanilla limit. Deploy the updated server
-compatibility JAR and restart; clients keep the existing camera protocol.
+These replace Old Glass Photograph and are required on **both server and clients**:
+
+| Mod | Version |
+|---|---|
+| [Exposure](https://modrinth.com/mod/exposure) (film camera) | 1.9.24 |
+| [Species](https://modrinth.com/mod/species) (new mobs) | 4.1 |
+| [Paintings N' Discs Backport](https://www.curseforge.com/minecraft/mc-mods/paintings-n-discs-backport) | 1.3.1 |
+
+The backport's Dennis painting and Tears and Relic discs duplicate ones that
+Vanilla Backport or vanilla already provide.
 
 #### Zombification potion
 
@@ -1881,9 +1885,9 @@ JEI bridge, which predates the installed JEI 15.74:
 - Recipe pages with JEI recipe transfer, such as Brewing while the kettle is
   open, no longer show "Error Rendering"; `JemiRecipeSlot` gains JEI's
   `getAllIngredientsList()`.
-- Every modded item (11,116 of them, vanilla excluded) has an EMI info page
+- Every modded item (11,448 of them, vanilla excluded) has an EMI info page
   that says what it is, what it does and how to get it. Look-alike variants
-  (colours, wood types, stairs and slabs, tiers) share one page, 2,941 in all.
+  (colours, wood types, stairs and slabs, tiers) share one page, 3,068 in all.
   The text lives in [`tools/emi-info/descriptions`](./tools/emi-info/), one JSON
   list of `{"items", "text"}` per mod. `python3 tools/emi-info/build.py` copies it
   into the add-on's `emi_info` assets, and `ItemInfoPlugin` registers the pages.

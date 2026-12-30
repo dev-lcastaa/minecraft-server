@@ -108,6 +108,18 @@
       "unitWorth": 120,
       "weightMult": 0.1
     },
+    "bounty_backport_compat_compat_butcher_objs_species_cracked_wraptor_egg": {
+      "amount": {
+        "max": 8,
+        "min": 2
+      },
+      "content": "species:cracked_wraptor_egg",
+      "rarity": "COMMON",
+      "timeMult": 3.0,
+      "type": "item",
+      "unitWorth": 120,
+      "weightMult": 0.1
+    },
     "bounty_backport_compat_compat_butcher_objs_unusualend_ender_firefly_egg": {
       "amount": {
         "max": 8,

@@ -640,18 +640,6 @@
       "unitWorth": 100,
       "weightMult": 0.1
     },
-    "bounty_backport_compat_compat_inventor_rews_old_glass_photograph_glass_plate": {
-      "amount": {
-        "max": 4,
-        "min": 2
-      },
-      "content": "old_glass_photograph:glass_plate",
-      "rarity": "COMMON",
-      "timeMult": 3.0,
-      "type": "item",
-      "unitWorth": 120.0,
-      "weightMult": 0.1
-    },
     "bounty_backport_compat_compat_inventor_rews_scp_ultimate_gear": {
       "amount": {
         "max": 4,
