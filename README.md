@@ -1647,6 +1647,10 @@ furnaces (100 ticks). Variants using standard smelting/blasting recipes inherit
 these recipes, including damaged or enchanted equipment. Reload the world
 datapacks after installation; the cooking runtime requires a restart on both sides.
 
+Iron and golden **spears and nautilus armor** likewise recycle into one iron or
+gold nugget with 0.1 XP, in furnaces (200 ticks) and blast furnaces (100 ticks).
+Wooden, stone, diamond and netherite versions cannot be smelted, as in vanilla.
+
 `modpack-fixes` also adds furnace (200 ticks) and blast furnace (100 ticks) recipes:
 
 | Input | Output | XP |

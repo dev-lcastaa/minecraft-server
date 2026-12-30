@@ -92,6 +92,23 @@ class ModpackFixesTest(unittest.TestCase):
             self.assertEqual(recipe["experience"], 0.1)
             self.assertEqual(recipe["cookingtime"], ticks)
 
+    def test_iron_and_gold_spear_and_nautilus_armor_recycling(self):
+        with mod_jar("VanillaBackport-") as backport:
+            lang = json.loads(backport.read("assets/vanillabackport/lang/en_us.json"))
+        for metal, prefix in (("iron", "iron"), ("gold", "golden")):
+            entries = load(f"serverfixes/tags/items/{metal}_equipment.json")["values"]
+            self.assertEqual(entries, [f"minecraft:{prefix}_spear",
+                                       f"minecraft:{prefix}_nautilus_armor"])
+            for item in entries:
+                self.assertIn("item." + item.replace(":", "."), lang)
+            for kind, ticks in (("smelting", 200), ("blasting", 100)):
+                recipe = load(f"serverfixes/recipes/{metal}_nugget_from_{kind}_equipment.json")
+                self.assertEqual(recipe["type"], f"minecraft:{kind}")
+                self.assertEqual(recipe["ingredient"], {"tag": f"serverfixes:{metal}_equipment"})
+                self.assertEqual(recipe["result"], f"minecraft:{metal}_nugget")
+                self.assertEqual(recipe["experience"], 0.1)
+                self.assertEqual(recipe["cookingtime"], ticks)
+
     def test_anvil_and_raw_block_smelting(self):
         for name, source, result, count, xp in (
                 ("iron_block_from_{}_anvil", "anvil", "iron_block", 1, 6.3),
