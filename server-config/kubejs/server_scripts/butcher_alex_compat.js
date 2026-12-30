@@ -162,7 +162,8 @@ var bacData = {
     "kubejs:gazelle_carcass": {
       "next": "minecraft:air",
       "drops": {
-        "minecraft:mutton": 2
+        "minecraft:mutton": 2,
+        "alexsmobs:gazelle_horn": 1
       },
       "wear": 2
     },
@@ -176,7 +177,8 @@ var bacData = {
     "kubejs:hooked_gazelle_1": {
       "next": "kubejs:hooked_gazelle_2",
       "drops": {
-        "minecraft:mutton": 1
+        "minecraft:mutton": 1,
+        "alexsmobs:gazelle_horn": 1
       },
       "wear": 1
     },
@@ -205,14 +207,16 @@ var bacData = {
     "kubejs:tusklin_carcass": {
       "next": "minecraft:air",
       "drops": {
-        "minecraft:porkchop": 4
+        "minecraft:porkchop": 4,
+        "minecraft:snowball": 1
       },
       "wear": 2
     },
     "kubejs:hooked_tusklin": {
       "next": "kubejs:hooked_tusklin_1",
       "drops": {
-        "minecraft:porkchop": 2
+        "minecraft:porkchop": 2,
+        "minecraft:snowball": 1
       },
       "wear": 1
     },
@@ -241,40 +245,16 @@ var bacData = {
     }
   },
   "deaths": {
-    "alexsmobs:bison": {
-      "carcass": "kubejs:dead_bison",
-      "replaces": [
-        "alexsdelight:raw_bison",
-        "minecraft:beef",
-        "alexsmobs:bison_fur"
-      ]
-    },
-    "alexsmobs:moose": {
-      "carcass": "kubejs:dead_moose",
-      "replaces": [
-        "alexsmobs:moose_ribs"
-      ]
-    },
-    "alexsmobs:kangaroo": {
-      "carcass": "kubejs:dead_kangaroo",
-      "replaces": [
-        "alexsmobs:kangaroo_meat",
-        "alexsmobs:kangaroo_hide"
-      ]
-    },
-    "alexsmobs:gazelle": {
-      "carcass": "kubejs:dead_gazelle",
-      "replaces": [
-        "minecraft:mutton"
-      ]
-    },
-    "alexsmobs:tusklin": {
-      "carcass": "kubejs:dead_tusklin",
-      "replaces": [
-        "minecraft:porkchop"
-      ]
-    }
-  }
+    "alexsmobs:bison": "kubejs:dead_bison",
+    "alexsmobs:moose": "kubejs:dead_moose",
+    "alexsmobs:kangaroo": "kubejs:dead_kangaroo",
+    "alexsmobs:gazelle": "kubejs:dead_gazelle",
+    "alexsmobs:tusklin": "kubejs:dead_tusklin"
+  },
+  "keeps": [
+    "minecraft:saddle",
+    "alexsmobs:pigshoes"
+  ]
 }
 // Butchers Alex's Mobs the way Butcher's Delight butchers vanilla animals:
 // a death gives a carcass, which is hung on the meat hook (or laid down) and cut
@@ -357,14 +337,14 @@ BlockEvents.rightClicked(event => {
   event.cancel()
 })
 
-// Adults leave a carcass in place of their meat and hide; other drops stay.
-// Tamed kangaroos keep their normal drops, which include the pouch's contents.
+// Adults drop their carcass and nothing else but the gear they wore; the meat,
+// hide and horns come from butchering. Tamed kangaroos keep their normal drops,
+// which include the pouch's contents.
 Object.keys(bacData.deaths).forEach(type => {
   EntityEvents.drops(type, event => {
     var entity = event.entity
     if (entity.isBaby() || (type == 'alexsmobs:kangaroo' && entity.isTame())) return
-    var death = bacData.deaths[type]
-    event.drops.removeIf(drop => death.replaces.indexOf(String(drop.item.id)) >= 0)
-    event.addDrop(Item.of(death.carcass))
+    event.drops.removeIf(drop => bacData.keeps.indexOf(String(drop.item.id)) < 0)
+    event.addDrop(Item.of(bacData.deaths[type]))
   })
 })

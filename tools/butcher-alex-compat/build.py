@@ -23,11 +23,13 @@ PACK = ROOT / "client-config/resourcepacks/butchers-delight-refresh/assets/butch
 FOODS = "butchersdelightfoods:"
 
 # hooked: drops for each hook stage, in order. floor: drops for cutting it on the
-# ground. replaces: death drops the carcass takes the place of.
+# ground. A death drops only the carcass, so these are all an animal gives.
+# The animal's gear still drops.
+KEEPS = ["minecraft:saddle", "alexsmobs:pigshoes"]
+#
 ANIMALS = {
     "bison": {
         "name": "Bison",
-        "replaces": ["alexsdelight:raw_bison", "minecraft:beef", "alexsmobs:bison_fur"],
         "floor": {"alexsdelight:raw_bison": 3, "alexsmobs:bison_fur": 1},
         "hooked": [{"alexsmobs:bison_fur": 2},
                    {"alexsdelight:raw_bison": 2},
@@ -37,7 +39,6 @@ ANIMALS = {
     },
     "moose": {
         "name": "Moose",
-        "replaces": ["alexsmobs:moose_ribs"],
         "floor": {"alexsmobs:moose_ribs": 2, "minecraft:leather": 1},
         "hooked": [{"minecraft:leather": 3},
                    {"alexsmobs:moose_ribs": 2},
@@ -47,7 +48,6 @@ ANIMALS = {
     },
     "kangaroo": {
         "name": "Kangaroo",
-        "replaces": ["alexsmobs:kangaroo_meat", "alexsmobs:kangaroo_hide"],
         "floor": {"alexsmobs:kangaroo_meat": 2, "alexsmobs:kangaroo_hide": 1},
         "hooked": [{"alexsmobs:kangaroo_hide": 2},
                    {"alexsmobs:kangaroo_meat": 1},
@@ -57,19 +57,17 @@ ANIMALS = {
     },
     "gazelle": {
         "name": "Gazelle",
-        "replaces": ["minecraft:mutton"],
-        "floor": {"minecraft:mutton": 2},
+        "floor": {"minecraft:mutton": 2, "alexsmobs:gazelle_horn": 1},
         "hooked": [{"minecraft:leather": 1},
-                   {"minecraft:mutton": 1},
+                   {"minecraft:mutton": 1, "alexsmobs:gazelle_horn": 1},
                    {FOODS + "sheepshank": 1},
                    {FOODS + "sheeprack": 1},
                    {FOODS + "sheeploin": 1, "minecraft:bone": 1}],
     },
     "tusklin": {
         "name": "Tusklin",
-        "replaces": ["minecraft:porkchop"],
-        "floor": {"minecraft:porkchop": 4},
-        "hooked": [{"minecraft:porkchop": 2},
+        "floor": {"minecraft:porkchop": 4, "minecraft:snowball": 1},
+        "hooked": [{"minecraft:porkchop": 2, "minecraft:snowball": 1},
                    {FOODS + "ham": 1},
                    {FOODS + "porkribs": 1},
                    {FOODS + "porkloin": 1, "minecraft:porkchop": 1, "minecraft:bone": 1}],
@@ -104,8 +102,8 @@ def runtime_data():
     return {
         "carcasses": carcasses,
         "stages": stages,
-        "deaths": {f"alexsmobs:{a}": {"carcass": item_id(a), "replaces": s["replaces"]}
-                   for a, s in ANIMALS.items()},
+        "deaths": {f"alexsmobs:{a}": item_id(a) for a in ANIMALS},
+        "keeps": KEEPS,
     }
 
 

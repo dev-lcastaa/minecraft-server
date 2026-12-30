@@ -100,9 +100,10 @@ function die(type, ids, {baby = false, tame = false} = {}) {
 }
 assert.deepStrictEqual(die('alexsmobs:bison', ['alexsdelight:raw_bison', 'alexsmobs:bison_fur', 'minecraft:saddle']),
   ['minecraft:saddle', 'kubejs:dead_bison'])
-assert.deepStrictEqual(die('alexsmobs:gazelle', ['minecraft:mutton', 'alexsmobs:gazelle_horn']),
-  ['alexsmobs:gazelle_horn', 'kubejs:dead_gazelle'])
+assert.deepStrictEqual(die('alexsmobs:gazelle', ['minecraft:mutton', 'alexsmobs:gazelle_horn', 'mod:anything']),
+  ['kubejs:dead_gazelle'])
 assert.deepStrictEqual(die('alexsmobs:moose', ['alexsmobs:moose_ribs'], {baby: true}), ['alexsmobs:moose_ribs'])
 assert.deepStrictEqual(die('alexsmobs:kangaroo', ['alexsmobs:kangaroo_meat'], {tame: true}), ['alexsmobs:kangaroo_meat'])
+assert(totals['kubejs:dead_gazelle']['alexsmobs:gazelle_horn'] === 1)
 
 console.log(JSON.stringify(totals))

@@ -79,14 +79,14 @@ BlockEvents.rightClicked(event => {
   event.cancel()
 })
 
-// Adults leave a carcass in place of their meat and hide; other drops stay.
-// Tamed kangaroos keep their normal drops, which include the pouch's contents.
+// Adults drop their carcass and nothing else but the gear they wore; the meat,
+// hide and horns come from butchering. Tamed kangaroos keep their normal drops,
+// which include the pouch's contents.
 Object.keys(bacData.deaths).forEach(type => {
   EntityEvents.drops(type, event => {
     var entity = event.entity
     if (entity.isBaby() || (type == 'alexsmobs:kangaroo' && entity.isTame())) return
-    var death = bacData.deaths[type]
-    event.drops.removeIf(drop => death.replaces.indexOf(String(drop.item.id)) >= 0)
-    event.addDrop(Item.of(death.carcass))
+    event.drops.removeIf(drop => bacData.keeps.indexOf(String(drop.item.id)) < 0)
+    event.addDrop(Item.of(bacData.deaths[type]))
   })
 })

@@ -1219,8 +1219,9 @@ Validate with `python3 -m unittest discover -s tests -p 'test_loot_compat.py'`.
 
 ### Butchering Alex's Mobs
 
-Adult bison, moose, kangaroos, gazelles and tusklins leave a carcass in place of
-their meat and hide (other drops stay; tamed kangaroos are unchanged). Right-click
+Adult bison, moose, kangaroos, gazelles and tusklins drop only their carcass
+(plus any saddle or shoes they wore; tamed kangaroos are unchanged); meat, hide
+and horns come from butchering. Right-click
 a Butcher's Delight meat hook, or the top of a solid block, with the carcass, then
 cut it with any knife: four cuts per stage. A hung carcass gives more than one cut
 on the ground. Cuts are Alex's Delight, Alex's Mobs, Butcher's Delight Foods and

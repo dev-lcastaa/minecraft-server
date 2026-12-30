@@ -24,7 +24,7 @@ class ButcherAlexCompatTest(unittest.TestCase):
 
     def test_every_referenced_item_exists(self):
         known = {"minecraft:beef", "minecraft:bone", "minecraft:leather", "minecraft:mutton",
-                 "minecraft:porkchop"}
+                 "minecraft:porkchop", "minecraft:snowball", "minecraft:saddle"}
         for jar in (ROOT / "mods").glob("*.jar"):
             with ZipFile(jar) as archive:
                 for name in archive.namelist():
@@ -34,7 +34,7 @@ class ButcherAlexCompatTest(unittest.TestCase):
         for animal, data in build.ANIMALS.items():
             for drops in [data["floor"], *data["hooked"]]:
                 self.assertLessEqual(set(drops), known, animal)
-            self.assertLessEqual(set(data["replaces"]), known, animal)
+        self.assertLessEqual(set(build.KEEPS), known)
 
     def test_every_block_has_loot_and_its_own_model(self):
         assets = CLIENT / "assets/kubejs"

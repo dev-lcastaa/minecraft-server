@@ -229,35 +229,72 @@ def hooked_model(animal, stage, stages):
     return model(animal, [*parts(animal, STAGES[stages][stage], stage == 0), *HOOK])
 
 
+def lying(animal):
+    """The whole animal dead on its side, legs out from the belly and tail behind.
+
+    Returns the boxes and the lowest and highest corner of the body (antlers and
+    horns are left out of that, so they rest in the ground and not under it).
+    """
+    hanging = [(part, *found) for part in WHOLE for found in parts(animal, {part}, True)]
+    hanging.sort(key=repr)
+    belly = min(low[2] for part, _, low, _ in hanging if part == "torso")
+
+    def middle(name):
+        boxes = [(low, high) for part, _, low, high in hanging if part == name]
+        return (min(low[2] for low, _ in boxes) + max(high[2] for _, high in boxes)) / 2
+
+    hip, shoulder = middle("thighs"), middle("arms")
+    top = max(high[1] for part, _, _, high in hanging if part == "arms")
+
+    def turn(part, x, y, z):
+        if part in ("legs", "thighs"):  # hind legs swing from the hips
+            return x, z - hip, belly + 3 - y
+        if part == "arms":  # forelegs swing from the shoulders
+            return x, top + (z - shoulder), belly + 3 + (y - top)
+        if part == "tail":
+            return x, 2 - y, z
+        return x, y, z
+
+    turned = []
+    for part, material, low, high in hanging:
+        first, second = turn(part, *low), turn(part, *high)
+        ends = [tuple(map(pick, first, second)) for pick in (min, max)]
+        # Roll onto its side: the length lies along x and the width stands up.
+        turned.append((part, material, *[(e[1], e[0], e[2]) for e in ends]))
+    body = [b for b in turned if b[0] != "horns"]
+    low = [min(b[2][i] for b in (body if i == 1 else turned)) for i in range(3)]
+    high = [max(b[3][i] for b in (body if i == 1 else turned)) for i in range(3)]
+    return [(m, a, b) for _, m, a, b in turned], low, high
+
+
+def moved(boxes, shift):
+    return [(m, tuple(a[i] + shift[i] for i in range(3)), tuple(b[i] + shift[i] for i in range(3)))
+            for m, a, b in boxes]
+
+
 def floor_model(animal):
-    """The whole animal laid on its back."""
-    boxes = list(parts(animal, WHOLE, True))
-    back = max(high[2] for _, _, high in boxes)
-    return model(animal, [(m, (low[0], back - high[2], low[1] + 8), (high[0], back - low[2], high[1] + 8))
-                          for m, low, high in boxes])
+    boxes, low, high = lying(animal)
+    return model(animal, moved(boxes, (8 - (low[0] + high[0]) / 2, -low[1], 8 - (low[2] + high[2]) / 2)))
 
 
 def item_model(animal):
-    boxes = list(parts(animal, WHOLE, True))
-    low = [min(b[1][i] for b in boxes) for i in range(3)]
-    high = [max(b[2][i] for b in boxes) for i in range(3)]
-    shift = [8 - (low[i] + high[i]) / 2 for i in range(3)]
-    moved = [(m, tuple(a[i] + shift[i] for i in range(3)), tuple(b[i] + shift[i] for i in range(3)))
-             for m, a, b in boxes]
-    # Fill the inventory slot whatever the animal's size.
-    scale = round(15 / max(high[1] - low[1], (high[0] - low[0]) * 0.91 + (high[2] - low[2]) * 0.42), 3)
-
-    def view(size, rotation=(0, 0, 0), lift=0):
-        return {"rotation": list(rotation), "translation": [0, lift, 0], "scale": [size] * 3}
-
+    """The carcass as an item: built lying down, as Butcher's Delight's are."""
+    boxes, low, high = lying(animal)
+    boxes = moved(boxes, [8 - (low[i] + high[i]) / 2 for i in range(3)])
+    scale = round(15 / max(high[0] - low[0], high[2] - low[2]), 3)
     size = SIZE[animal]
+    # Minecraft centres a dropped item a quarter block (times its scale) up, so
+    # lift it by what the body needs beyond that.
+    lift = max(0, round((high[1] - low[1]) / 2 * size - 4 * size + 0.5, 2))
+
+    def view(amount, rotation=(0, 0, 0), up=0):
+        return {"rotation": list(rotation), "translation": [0, up, 0], "scale": [amount] * 3}
+
     hand = view(round(size * 0.5, 3), (0, 45, 0), 2)
-    # Dropped, it lies on its back. Minecraft centres an item a quarter block
-    # (times its scale) up, so lift it by what the body needs beyond that.
-    lift = max(0, round((high[2] - low[2]) / 2 * size - 4 * size, 2))
-    return model(animal, moved, gui_light="side", display={
-        "gui": view(scale, (20, 205, 0)), "ground": view(size, (90, 0, 0), lift),
-        "fixed": view(scale, (0, 180, 0)), "thirdperson_righthand": hand, "thirdperson_lefthand": hand,
+    return model(animal, boxes, gui_light="front", display={
+        # Seen from the side in a slot, legs down.
+        "gui": view(scale, (-90, 0, 0)), "ground": view(size, up=lift), "fixed": view(scale, (-90, 0, 0)),
+        "thirdperson_righthand": hand, "thirdperson_lefthand": hand,
         "firstperson_righthand": hand, "firstperson_lefthand": hand,
     })
 
