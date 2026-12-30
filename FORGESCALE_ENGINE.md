@@ -100,3 +100,12 @@ tick events 9-10%, movement 9%, pushing 3%.
 Limits: path search is only 0.2% here, so the test cannot judge phase 3.
 Dynamic Lights is set to process every entity (`$unlimited`), because there is
 no player for its range.
+
+## 2.15.1: StructureCheck lock (2026-12-30)
+
+The server crashed with `ArrayIndexOutOfBoundsException` in
+`StructureCheck`'s `Long2ObjectOpenHashMap` while generating chunks under a
+gliding player, then hung without exiting. Its three public methods share
+unguarded hash maps and are now synchronized (`coremods/structure_lock.js`). The
+log showed only the server thread's write, so the second writer is inferred, not
+observed. The crash is a race, so a clean run does not prove it fixed.
