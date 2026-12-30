@@ -8,8 +8,8 @@ const world = {}
 const data = new Map()
 const popped = []
 const context = {
-  Java: {loadClass: name => name.endsWith('ResourceLocation') ? function (id) { this.id = id }
-    : name.endsWith('ItemTags') ? {create: () => 'knives'} : {UP: 'up'}},
+  Java: {loadClass: () => ({UP: 'up'})},
+  Ingredient: {of: tag => ({test: item => tag === '#forge:tools/knives' && item.id === 'test:knife'})},
   Item: {of: (id, count = 1) => ({id, count})},
   BlockEvents: {rightClicked: fn => { handlers.click = fn }},
   EntityEvents: {drops: (type, fn) => { handlers.drops[type] = fn }},
@@ -33,7 +33,8 @@ function block(x, y, z) {
 }
 
 function click(target, itemId, {creative = false, face = 'up', hand = 'MAIN_HAND'} = {}) {
-  const item = {id: itemId, count: 2, damage: 0, is: () => itemId === 'test:knife',
+  const item = {id: itemId, count: 2, damage: 0,
+    is: () => { throw new Error('ItemStack.is is ambiguous in Rhino') },
     isDamageableItem: () => true, hurt: amount => { item.damage += amount; return false },
     shrink: n => { item.count -= n }, setDamageValue: () => {}}
   const event = {

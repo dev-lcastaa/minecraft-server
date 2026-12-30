@@ -2,10 +2,6 @@
 // a death gives a carcass, which is hung on the meat hook (or laid down) and cut
 // with any knife, four cuts to a stage.
 var $BacDirection = Java.loadClass('net.minecraft.core.Direction')
-var $BacIngredient = Java.loadClass('net.minecraft.world.item.crafting.Ingredient')
-var $BacItemTags = Java.loadClass('net.minecraft.tags.ItemTags')
-var $BacLocation = Java.loadClass('net.minecraft.resources.ResourceLocation')
-var bacKnives = $BacItemTags.create(new $BacLocation('forge:tools/knives'))
 var bacCutsPerStage = 4
 
 // Progress lives in the server's saved data: KubeJS blocks have no block entity.
@@ -72,7 +68,8 @@ BlockEvents.rightClicked(event => {
     if (!bacPlace(event, carcass)) return
   } else {
     var stage = bacData.stages[String(event.block.id)]
-    if (!stage || !event.item.is(bacKnives)) return
+    // ItemStack.is(tag) is ambiguous to Rhino, so ask an ingredient instead.
+    if (!stage || !Ingredient.of('#forge:tools/knives').test(event.item)) return
     bacCut(event, stage)
   }
   event.player.swing()
