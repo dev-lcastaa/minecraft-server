@@ -3,7 +3,7 @@
 
 Writes the mirrored KubeJS scripts, loot tables, models and textures. The shapes
 are this repo's own (shapes.py); hides come from the Krea swatches in art/ and
-meat from this repo's Butcher's Delight Refresh pack.
+meat, fat and bone from the Krea swatches there.
 """
 import json
 from pathlib import Path
@@ -19,7 +19,6 @@ ROOT = Path(__file__).resolve().parents[2]
 TOOL = ROOT / "tools/butcher-alex-compat"
 SERVER = ROOT / "server-config/kubejs"
 CLIENT = ROOT / "client-config/kubejs"
-PACK = ROOT / "client-config/resourcepacks/butchers-delight-refresh/assets/butchersdelight/textures"
 
 # hooked: drops for each hook stage, in order. floor: drops for cutting it on the
 # ground. A death drops only the carcass, so these are all an animal gives.
@@ -191,7 +190,9 @@ def food_icons():
 def assets():
     target = CLIENT / "assets/kubejs"
     (target / "textures/block").mkdir(parents=True, exist_ok=True)
-    meat = Image.open(PACK / "block/dead_cow_skinned.png")
+    meat = shapes.meat_tiles(*[Image.open(TOOL / "art" / f"meat_{k}.png") for k in ("muscle", "fat", "bone")])
+    for name, image in meat.items():
+        image.save(target / "textures/block" / f"{name}.png")
     for animal, spec in ANIMALS.items():
         stages = len(spec["hooked"])
         models = {floor_id(animal): shapes.floor_model(animal)}
@@ -206,7 +207,7 @@ def assets():
         # The item is the whole carcass in 3D.
         write(target / "models/item" / f"dead_{animal}.json", shapes.item_model(animal))
         swatch = Image.open(TOOL / "art" / f"fur_{animal}.png")
-        for name, image in shapes.textures(animal, swatch, meat).items():
+        for name, image in shapes.textures(animal, swatch).items():
             image.save(target / "textures/block" / f"{name}.png")
 
 

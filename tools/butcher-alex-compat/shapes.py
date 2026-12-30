@@ -19,12 +19,23 @@ def pair(part, material, low, high):
 
 
 def skeleton(width, low, z):
-    """Spine, hips and ribs, hanging from where the legs end."""
+    """Vertebrae, pelvis and a cage of ribs, with scraps of meat left on."""
     half = width / 2
-    return [*box("bones", "bone", (7.25, low, z + 2), (8.75, 3, z + 3.5)),
-            *box("bones", "bone", (8 - half * 0.7, 0, z + 0.5), (8 + half * 0.7, 2, z + 2.5)),
-            *[b for i in range(3) for b in box(
-                "bones", "bone", (8 - half, low + 1 + i * 2.25, z), (8 + half, low + 1.9 + i * 2.25, z + 3))]]
+    bones = box("bones", "bone", (7.6, low, z + 2.6), (8.4, 3, z + 3.4))  # the cord
+    y = low
+    while y < 2.5:
+        bones += box("bones", "bone", (7.1, y, z + 2.2), (8.9, y + 0.9, z + 3.8))
+        y += 1.5
+    for i, girth in enumerate((0.7, 0.95, 1, 0.95, 0.75)):
+        y, reach = low + 0.8 + i * 1.55, half * girth
+        bones += box("bones", "bone", (8 - reach, y, z + 3), (8 + reach, y + 0.6, z + 3.6))
+        bones += pair("bones", "bone", (8 - reach, y, z), (8 - reach + 0.6, y + 0.6, z + 3))
+        bones += pair("bones", "bone", (8 - reach, y, z), (8 - reach + min(1.8, reach - 0.6), y + 0.6, z + 0.6))
+    bones += pair("bones", "bone", (8 - half * 0.8, 0, z + 1.5), (7.1, 2.5, z + 3.5))  # hips
+    bones += box("bones", "bone", (8 - half * 0.8, 2.5, z + 2), (8 + half * 0.8, 3.25, z + 3))
+    bones += box("bones", "meat", (8.6, low + 3, z + 1.8), (10, low + 5.5, z + 2.8))
+    bones += pair("bones", "marbled", (8 - half * 0.75, 1.5, z + 1.25), (8 - half * 0.75 + 1.75, 3.5, z + 2.25))
+    return bones
 
 
 BISON = [
@@ -179,7 +190,7 @@ TINTS = {
     "gazelle": {"belly": ((250, 245, 232), 0.85), "mane": ((45, 26, 14), 0.75), "horn": (74, 58, 44)},
     "tusklin": {"belly": ((176, 160, 160), 0.5), "mane": ((20, 24, 40), 0.6), "horn": (236, 224, 190)},
 }
-SHARED = ("meat", "fat", "bone", "dark", "pink")
+SHARED = ("meat", "marbled", "ribs", "sinew", "cut", "cavity", "fat", "bone", "dark", "pink")
 
 # Scale that brings each carcass, hung or lying, up to the live animal's size.
 SIZE = {"bison": 2.1, "moose": 2.4, "kangaroo": 1.7, "gazelle": 1.5, "tusklin": 2.0}
@@ -200,29 +211,87 @@ def texture_id(animal, material):
     return f"kubejs:block/{'carcass' if material in SHARED else animal}_{material}"
 
 
+# What shows where the hide is off, by part.
+FLAYED = {"torso": "flank", "thighs": "capped", "hump": "capped", "legs": "sinew"}
+# Boxes whose faces differ.
+MIXED = {
+    "flank": {"default": "meat", "west": "ribs", "east": "ribs", "south": "marbled"},
+    "capped": {"default": "meat", "west": "marbled", "east": "marbled", "south": "marbled"},
+}
+# Tiles drawn as one picture across a face; the rest are cut from at random.
+WHOLE_TILE = {"cut", "cavity", "ribs"}
+
+
 def parts(animal, present, furred):
     for part, material, low, high in SHAPES[animal]:
         if part not in present:
             continue
         if not furred and material in ("fur", "belly", "mane"):
-            material = "fat" if material == "belly" else "meat"
+            if material == "belly":  # fat on the belly, sinew on pale shins
+                material = "fat" if part == "belly" else "sinew"
+            else:
+                material = FLAYED.get(part, "meat")
         yield material, low, high
+
+
+def butchered(animal, present):
+    """The cut ends left by what has been taken off, and the opened belly."""
+    shape = SHAPES[animal]
+    torso = [(low, high) for part, _, low, high in shape if part == "torso"]
+    (x0, y0, z0), (x1, y1, z1) = max(torso, key=lambda b: (b[1][0] - b[0][0]) * (b[1][1] - b[0][1]))
+    neck = min(low[1] for low, _ in torso)
+    out = []
+    if "thighs" not in present:
+        for part, material, low, high in shape:
+            end = min(l[1] for p, m, l, _ in shape if p == "legs" and m != "dark")
+            if part == "legs" and material != "dark" and low[1] == end:
+                out.append(("cut", (low[0], low[1] - 0.2, low[2]), (high[0], low[1], high[2])))
+        return out
+    if "head" not in present:
+        middle = (z0 + z1) / 2
+        out.append(("cut", (5.75, neck - 0.25, middle - 2.25), (10.25, neck, middle + 2.25)))
+        out.append(("cut", (6.5, y1 - 4, z1), (9.5, y1 - 1, z1 + 0.25)))  # where the tail was
+        # The belly is open: the cavity, the backbone and the ribs over it.
+        front = min(low[2] for part, _, low, _ in shape if part in ("torso", "belly") and low[1] < y1)
+        left, right = x0 + 0.75, x1 - 0.75
+        out.append(("cavity", (left, y0 + 0.5, front - 0.2), (right, y1 - 0.5, front)))
+        out.append(("bone", (7.4, y0 + 0.5, front - 0.35), (8.6, y1 - 0.5, front - 0.2)))
+        y = y0 + 1
+        while y + 0.6 < y1 - 0.5:
+            for rib_left, rib_right in ((x0 + 0.25, 7), (9, x1 - 0.25)):
+                out.append(("bone", (rib_left, y, front - 0.65), (rib_right, y + 0.55, front - 0.35)))
+            y += 1.5
+    if "arms" not in present:
+        middle = (z0 + z1) / 2
+        for low_x, high_x in ((x0 - 0.25, x0), (x1, x1 + 0.25)):
+            out.append(("cut", (low_x, y0 + 0.5, middle - 2), (high_x, y0 + 4.5, middle + 2)))
+    return out
 
 
 def element(material, low, high):
     size = [min(16, max(1, high[i] - low[i])) for i in range(3)]
     spans = {"north": (0, 1), "south": (0, 1), "east": (2, 1), "west": (2, 1), "up": (0, 2), "down": (0, 2)}
-    return {"from": list(low), "to": list(high), "faces": {
-        face: {"uv": [0, 0, size[u], size[v]], "texture": f"#{material}"} for face, (u, v) in spans.items()}}
+    faces = {}
+    for face, (u, v) in spans.items():
+        tile = MIXED[material].get(face, MIXED[material]["default"]) if material in MIXED else material
+        if tile in WHOLE_TILE:
+            uv = [0, 0, 16, 16]
+        else:
+            # A different patch of the tile for each box, so none repeats.
+            seed = int(abs(low[0] * 3 + low[1] * 5 + low[2] * 7))
+            left, top = seed % (int(16 - size[u]) + 1), (seed // 3) % (int(16 - size[v]) + 1)
+            uv = [left, top, left + size[u], top + size[v]]
+        faces[face] = {"uv": uv, "texture": f"#{tile}"}
+    return {"from": list(low), "to": list(high), "faces": faces}
 
 
 def model(animal, boxes, **extra):
-    boxes = list(boxes)
-    used = sorted({material for material, _, _ in boxes})
+    elements = [element(*b) for b in boxes]
+    used = sorted({face["texture"][1:] for e in elements for face in e["faces"].values()})
     textures = {m: texture_id(animal, m) for m in used}
     return {"ambientocclusion": False, "render_type": "cutout_mipped",
             "textures": {**textures, "particle": texture_id(animal, "fur")},
-            "elements": [element(*b) for b in boxes], **extra}
+            "elements": elements, **extra}
 
 
 # Where the hind feet hang from, in sixteenths.
@@ -242,7 +311,13 @@ def hooked_model(animal, stage, stages):
     # The hook is shrunk to match, so that it comes out its own size.
     hook = [(m, *[tuple(round(o + (c - o) / size, 4) for c, o in zip(end, ANKLES)) for end in (low, high)])
             for m, low, high in HOOK]
-    return model(animal, [*parts(animal, STAGES[stages][stage], stage == 0), *bar, *hook],
+    present = STAGES[stages][stage]
+    # Once the head is off, the belly is slit open.
+    opened = present - {"belly"} if stage and "head" not in present else present
+    boxes = list(parts(animal, opened, stage == 0))
+    if stage:
+        boxes += butchered(animal, present)
+    return model(animal, [*boxes, *bar, *hook],
                  transform=scaled(animal, ANKLES))
 
 
@@ -317,8 +392,55 @@ def item_model(animal):
     })
 
 
-def textures(animal, swatch, meat_layout):
-    """16 pixel tiles, keyed by texture file name."""
+def meat_tiles(muscle, fat, bone):
+    """The 32 pixel tiles under the hide, from the Krea swatches."""
+    def tile(image):
+        return image.convert("RGBA").resize((32, 32), Image.BOX)
+
+    muscle, fat, bone = tile(muscle), tile(fat), tile(bone)
+    shade = lambda image, color, amount: Image.blend(image, Image.new("RGBA", (32, 32), color + (255,)), amount)
+
+    def laid(base, over, draw_mask):
+        mask = Image.new("L", (32, 32), 0)
+        draw_mask(ImageDraw.Draw(mask))
+        return Image.composite(over, base, mask)
+
+    def cap(d):  # a fat cap with a ragged edge, and a few flecks below it
+        d.polygon([(0, 0), (31, 0), (31, 9), (25, 12), (19, 8), (13, 13), (6, 9), (0, 12)], fill=255)
+        for x, y in ((4, 20), (17, 23), (26, 18), (11, 28)):
+            d.ellipse([x, y, x + 3, y + 2], fill=255)
+
+    def rib_stripes(width):
+        def draw(d):
+            for y in range(3, 32, 7):
+                d.line([(0, y + 3), (10, y), (22, y), (31, y + 3)], fill=255, width=width)
+        return draw
+
+    ribs = laid(laid(muscle, fat, rib_stripes(5)), shade(bone, (255, 250, 232), 0.2), rib_stripes(2))
+    cut = fat.copy()
+    cut = laid(cut, muscle.rotate(90), lambda d: d.ellipse([3, 3, 28, 28], fill=255))
+    cut = laid(cut, shade(muscle, (60, 6, 8), 0.5), lambda d: d.ellipse([10, 10, 21, 21], fill=255))
+    cut = laid(cut, bone, lambda d: d.ellipse([11, 11, 20, 20], fill=255))
+    cut = laid(cut, shade(muscle, (110, 30, 24), 0.4), lambda d: d.ellipse([14, 14, 17, 17], fill=255))
+
+    def streaks(d):
+        for x in (5, 14, 24):
+            d.line([(x, 0), (x + 2, 12), (x - 1, 22), (x + 1, 31)], fill=190, width=2)
+
+    return {
+        "carcass_meat": muscle,
+        "carcass_marbled": laid(muscle, fat, cap),
+        "carcass_ribs": ribs,
+        "carcass_sinew": laid(shade(muscle, (150, 60, 50), 0.15), fat, streaks),
+        "carcass_cut": cut,
+        "carcass_cavity": shade(muscle.rotate(90), (34, 0, 6), 0.62),
+        "carcass_fat": fat,
+        "carcass_bone": bone,
+    }
+
+
+def textures(animal, swatch):
+    """The animal's own tiles, keyed by texture file name."""
     side = int(min(swatch.size) * 0.45)
     left, top = (swatch.width - side) // 2, (swatch.height - side) // 2
     fur = swatch.convert("RGB").crop((left, top, left + side, top + side)).resize((16, 16), Image.BOX)
@@ -326,8 +448,6 @@ def textures(animal, swatch, meat_layout):
     def mix(base, color, amount):
         return Image.blend(base.convert("RGB"), Image.new("RGB", (16, 16), color), amount).convert("RGBA")
 
-    # A patch of flank from the skinned cow: all muscle, no face or gaps.
-    meat = meat_layout.convert("RGBA").crop((24, 16, 40, 32))
     tint = TINTS[animal]
     horn = mix(fur, tint["horn"], 0.9)
     rings = ImageDraw.Draw(horn)
@@ -339,9 +459,6 @@ def textures(animal, swatch, meat_layout):
         f"{animal}_belly": mix(fur, *tint["belly"]),
         f"{animal}_mane": mix(fur, *tint["mane"]),
         f"{animal}_horn": horn,
-        "carcass_meat": meat,
-        "carcass_fat": mix(meat, (236, 190, 170), 0.45),
-        "carcass_bone": mix(flat, (232, 224, 204), 0.92),
         "carcass_dark": mix(flat, (34, 24, 20), 0.88),
         "carcass_pink": mix(flat, (206, 128, 126), 0.85),
     }
