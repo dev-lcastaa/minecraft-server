@@ -1,0 +1,10 @@
+{
+  "parent": "butchersdelight:custom/hookedcowskinned",
+  "textures": {
+    "all": "butchersdelight:block/hookedcowskinned",
+    "particle": "kubejs:block/bison_hide",
+    "0": "butchersdelight:block/hook",
+    "2": "butchersdelight:block/dead_cow_skinned"
+  },
+  "render_type": "cutout_mipped"
+}

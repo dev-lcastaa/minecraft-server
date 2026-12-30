@@ -1,0 +1,9 @@
+{
+  "parent": "butchersdelight:custom/dead_cow",
+  "textures": {
+    "all": "butchersdelight:block/deadcowicon",
+    "particle": "kubejs:block/moose_hide",
+    "0": "kubejs:block/moose_hide"
+  },
+  "render_type": "cutout_mipped"
+}

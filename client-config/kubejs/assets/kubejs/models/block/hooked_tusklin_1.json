@@ -1,0 +1,10 @@
+{
+  "parent": "butchersdelight:custom/hookedpigp1",
+  "textures": {
+    "all": "butchersdelight:block/hookedpigp1",
+    "particle": "kubejs:block/tusklin_hide",
+    "0": "butchersdelight:block/hook",
+    "1": "butchersdelight:block/pigp1"
+  },
+  "render_type": "cutout_mipped"
+}

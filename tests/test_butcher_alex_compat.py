@@ -1,0 +1,65 @@
+import importlib.util
+import json
+from pathlib import Path
+import shutil
+import subprocess
+import unittest
+from zipfile import ZipFile
+
+
+ROOT = Path(__file__).resolve().parents[1]
+SERVER = ROOT / "server-config/kubejs"
+CLIENT = ROOT / "client-config/kubejs"
+SCRIPTS = tuple(f"{side}_scripts/butcher_alex_compat.js" for side in ("startup", "server", "client"))
+
+spec = importlib.util.spec_from_file_location("bac_build", ROOT / "tools/butcher-alex-compat/build.py")
+build = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(build)
+
+
+class ButcherAlexCompatTest(unittest.TestCase):
+    def test_scripts_are_mirrored(self):
+        for name in SCRIPTS:
+            self.assertEqual((SERVER / name).read_bytes(), (CLIENT / name).read_bytes(), name)
+
+    def test_every_referenced_item_exists(self):
+        known = {"minecraft:beef", "minecraft:bone", "minecraft:leather", "minecraft:mutton",
+                 "minecraft:porkchop"}
+        for jar in (ROOT / "mods").glob("*.jar"):
+            with ZipFile(jar) as archive:
+                for name in archive.namelist():
+                    parts = name.split("/")
+                    if len(parts) == 5 and parts[0] == "assets" and parts[2:4] == ["models", "item"]:
+                        known.add(f"{parts[1]}:{parts[4][:-5]}")
+        for animal, data in build.ANIMALS.items():
+            for drops in [data["floor"], *data["hooked"]]:
+                self.assertLessEqual(set(drops), known, animal)
+            self.assertLessEqual(set(data["replaces"]), known, animal)
+
+    def test_every_block_has_loot_and_resolvable_assets(self):
+        assets = CLIENT / "assets/kubejs"
+        with ZipFile(build.BD_JAR) as jar:
+            bundled = set(jar.namelist())
+        for block in build.runtime_data()["stages"]:
+            name = block.split(":")[1]
+            self.assertTrue((SERVER / f"data/kubejs/loot_tables/blocks/{name}.json").is_file(), name)
+            self.assertTrue((assets / f"blockstates/{name}.json").is_file(), name)
+            model = json.loads((assets / f"models/block/{name}.json").read_text())
+            self.assertIn(f"assets/butchersdelight/models/{model['parent'].split(':')[1]}.json", bundled)
+            self.assertTrue(any(v.startswith("kubejs:") for v in model["textures"].values()), name)
+            for value in model["textures"].values():
+                namespace, path = value.split(":")
+                if namespace == "kubejs":
+                    self.assertTrue((assets / f"textures/{path}.png").is_file(), value)
+
+    @unittest.skipUnless(shutil.which("node"), "Node is required to drive the server script")
+    def test_butchering_and_death_drops(self):
+        result = subprocess.run(["node", str(ROOT / "tests/butcher_alex_fixture.js"), str(SERVER / SCRIPTS[1])],
+                                capture_output=True, text=True)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        totals = json.loads(result.stdout)
+        self.assertEqual(totals["kubejs:dead_bison"]["alexsdelight:raw_bison"], 7)
+
+
+if __name__ == "__main__":
+    unittest.main()

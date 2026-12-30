@@ -1217,6 +1217,24 @@ No restart is needed. Keep the pack enabled and edit the repository copy rather
 than the volume copy. Clients do not need the pack.
 Validate with `python3 -m unittest discover -s tests -p 'test_loot_compat.py'`.
 
+### Butchering Alex's Mobs
+
+Adult bison, moose, kangaroos, gazelles and tusklins leave a carcass in place of
+their meat and hide (other drops stay; tamed kangaroos are unchanged). Right-click
+a Butcher's Delight meat hook, or the top of a solid block, with the carcass, then
+cut it with any knife: four cuts per stage. A hung carcass gives more than one cut
+on the ground. Cuts are Alex's Delight, Alex's Mobs, Butcher's Delight Foods and
+vanilla items, so existing recipes apply.
+
+These are KubeJS items and blocks, so the server **and both clients** need the
+mirrored `butcher_alex_compat.js` scripts, clients also need
+`client-config/kubejs/assets/`, and all need a restart. The yields are the
+`ANIMALS` table in [`tools/butcher-alex-compat/build.py`](./tools/butcher-alex-compat/build.py);
+edit it, run the script, then
+`python3 -m unittest tests.test_butcher_alex_compat`. Models reuse Butcher's
+Delight's shapes by reference (no moose antlers or bison hump). Hides and icons
+come from the Krea images in `tools/butcher-alex-compat/art/`.
+
 ### Butcher's Delight texture refresh and recipe compatibility
 
 The client [resource pack](./client-config/resourcepacks/butchers-delight-refresh/)

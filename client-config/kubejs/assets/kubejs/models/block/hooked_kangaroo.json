@@ -1,0 +1,10 @@
+{
+  "parent": "butchersdelight:custom/hookedgoat",
+  "textures": {
+    "all": "butchersdelight:block/hookedgoat",
+    "particle": "kubejs:block/kangaroo_hide",
+    "0": "kubejs:block/kangaroo_hide",
+    "1": "butchersdelight:block/hook"
+  },
+  "render_type": "cutout_mipped"
+}

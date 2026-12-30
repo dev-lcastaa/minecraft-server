@@ -1,0 +1,9 @@
+{
+  "parent": "butchersdelight:custom/deadgoatblock",
+  "textures": {
+    "all": "butchersdelight:block/deadgoat",
+    "particle": "kubejs:block/kangaroo_hide",
+    "0": "kubejs:block/kangaroo_hide"
+  },
+  "render_type": "cutout_mipped"
+}

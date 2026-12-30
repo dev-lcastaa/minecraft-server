@@ -1,0 +1,9 @@
+{
+  "parent": "butchersdelight:custom/dead_sheep",
+  "textures": {
+    "all": "butchersdelight:block/deadsheepicon",
+    "particle": "kubejs:block/gazelle_hide",
+    "0": "kubejs:block/gazelle_hide"
+  },
+  "render_type": "cutout_mipped"
+}

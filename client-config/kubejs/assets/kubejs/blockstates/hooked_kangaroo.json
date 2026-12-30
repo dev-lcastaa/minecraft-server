@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "kubejs:block/hooked_kangaroo"
+    },
+    "facing=east": {
+      "model": "kubejs:block/hooked_kangaroo",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "kubejs:block/hooked_kangaroo",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "kubejs:block/hooked_kangaroo",
+      "y": 270
+    }
+  }
+}
