@@ -1856,6 +1856,11 @@ room, and hands the empty bottle back. Otherwise the items just swap as usual.
 Placing the jar is not needed. This is
 in `pack-overhaul-compat`, so both server and clients need the updated JAR.
 
+#### Zombie head drop
+
+A zombie killed by a player holding a sword with Looting has a 1% chance to drop
+a zombie head, at any Looting level (`modpack-fixes` datapack).
+
 #### Zombification potion
 
 In a brewing stand, brew water bottles with **nether wart**, then add a

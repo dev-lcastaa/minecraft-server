@@ -109,6 +109,21 @@ class ModpackFixesTest(unittest.TestCase):
                 self.assertEqual(recipe["experience"], xp)
                 self.assertEqual(recipe["cookingtime"], ticks)
 
+    def test_zombie_head_drop(self):
+        modifier = load("serverfixes/loot_modifiers/zombie_head_drop.json")
+        self.assertEqual(modifier["type"], "farmersdelight:add_item")
+        self.assertEqual(modifier["item"], "minecraft:zombie_head")
+        conditions = {c["condition"]: c for c in modifier["conditions"]}
+        self.assertEqual(conditions["forge:loot_table_id"]["loot_table_id"], "minecraft:entities/zombie")
+        self.assertIn("minecraft:killed_by_player", conditions)
+        self.assertEqual(conditions["minecraft:random_chance"]["chance"], 0.01)
+        held = conditions["minecraft:entity_properties"]["predicate"]["equipment"]["mainhand"]
+        self.assertEqual(held["tag"], "minecraft:swords")
+        self.assertEqual(held["enchantments"],
+                         [{"enchantment": "minecraft:looting", "levels": {"min": 1}}])
+        self.assertIn("serverfixes:zombie_head_drop",
+                      load("forge/loot_modifiers/global_loot_modifiers.json")["entries"])
+
     def test_mutant_more_trader_map_disabled(self):
         tag = load("mutantmore/tags/worldgen/structure/on_suspicious_entrance_maps.json")
         self.assertEqual(tag, {"replace": True, "values": []})
@@ -117,7 +132,7 @@ class ModpackFixesTest(unittest.TestCase):
         # Sons of Sins slicing stays exclusive to its own slicers; the kept file unregisters the old modifier
         # on servers where the deleted JSON still lingers in the world datapack.
         registration = load("forge/loot_modifiers/global_loot_modifiers.json")
-        self.assertEqual(registration, {"replace": False, "entries": []})
+        self.assertEqual(registration, {"replace": False, "entries": ["serverfixes:zombie_head_drop"]})
         for relative in ("serverfixes/loot_modifiers/sons_of_sins_blade_slicing.json",
                          "serverfixes/loot_tables/sons_of_sins/blade_slicing.json",
                          "serverfixes/tags/items/tools/organ_slicers.json"):

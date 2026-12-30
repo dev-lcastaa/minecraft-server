@@ -1,4 +1,6 @@
 {
   "replace": false,
-  "entries": []
+  "entries": [
+    "serverfixes:zombie_head_drop"
+  ]
 }
