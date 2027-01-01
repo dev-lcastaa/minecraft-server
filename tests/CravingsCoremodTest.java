@@ -319,7 +319,15 @@ class CravingsCoremodTest {
                 public class CakeBlock {
                     public static void eat(net.minecraft.world.level.block.state.BlockState state,
                             net.minecraft.world.entity.player.Player player) {
-                        player.food().m_38707_(2, 0.1f);
+                        // As left by hydration-compat, whose coremod may run first.
+                        serverfixes.hydration.Cooking.cakeBite(player.food(), 2, 0.1f);
+                    }
+                }
+                """),
+            Map.entry("serverfixes.hydration.Cooking", """
+                public class Cooking {
+                    public static void cakeBite(net.minecraft.world.food.FoodData food, int nutrition, float saturation) {
+                        food.m_38707_(nutrition, saturation);
                     }
                 }
                 """)

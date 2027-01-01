@@ -510,7 +510,7 @@ const registry = {
 const context = {
  ServerEvents: {recipes:fn=>recipes=fn,highPriorityData:fn=>data=fn,loaded:fn=>loaded=fn},
  Java: {loadClass:name=>name.endsWith('ForgeRegistries')?{ITEMS:registry}:
-  name.endsWith('SoftFluidStack')?{fromItem:stack=>stack.id==='farmersrespite:broken_drink'?null:
+  name.endsWith('SoftFluidStack')?{fromItem:stack=>stack.id==='farmersrespite:broken_drink'||stack.id==='mynethersdelight:strider_egg'?null:
    {getFirst:()=>({isEmpty:()=>false,getFoodProvider:()=>({isEmpty:()=>false})})}}:{DRINK:'DRINK'}},
  Item: {getTypeList:()=>Object.keys(drinks),of:id=>({id,getUseAnimation:()=>drinks[id][0], item:{
   hasCraftingRemainingItem:()=>drinks[id][1]!==null,
@@ -518,6 +518,7 @@ const context = {
  }})},
  console:{warn:message=>warnings.push(message),info:()=>{}}
 };
+drinks['mynethersdelight:strider_egg']=['DRINK',null];
 vm.runInNewContext(fs.readFileSync(process.argv[1],'utf8'),context);
 data({addJson:(id,value)=>written[id]=JSON.parse(JSON.stringify(value))});
 assert.equal(Object.keys(written).length,3);

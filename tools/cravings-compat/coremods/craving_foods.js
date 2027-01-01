@@ -282,12 +282,16 @@ function initializeCoreMod() {
       });
       if (playerLocal < 0 || stateLocal < 0) return;
       Java.from(method.instructions.toArray()).forEach(function(insn) {
-        if (!(insn instanceof MethodInsnNode) || insn.owner !== 'net/minecraft/world/food/FoodData') return;
+        if (!(insn instanceof MethodInsnNode)) return;
+        // hydration-compat swaps the cake's FoodData.eat for its own static call, and the two
+        // coremods apply in no fixed order.
+        var cake = insn.owner === 'serverfixes/hydration/Cooking' && insn.name === 'cakeBite';
+        if (!cake && insn.owner !== 'net/minecraft/world/food/FoodData') return;
         var sliced = insn.name === ASMAPI.mapMethod('m_38712_');
         var numeric = insn.name === ASMAPI.mapMethod('m_38707_');
         var sponge = node.name === 'net/mcreator/oceanicdelight/procedures/SpongeCakeSliceEatenProcedure' &&
           insn.name === ASMAPI.mapMethod('m_38717_');
-        if (!sliced && !numeric && !sponge) return;
+        if (!sliced && !numeric && !sponge && !cake) return;
         var stackLocal = -1;
         if (sliced) {
           stackLocal = method.maxLocals++;
