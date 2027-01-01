@@ -64,6 +64,18 @@ def mutant_weights(regulars, mutants):
 
 
 HORDE_ZOMBIES = mutant_weights(HORDE_REGULARS, HORDE_MUTANTS)
+# Skeleton and creeper moons keep the Horde Moon's mutant share; mutant wither skeletons never spawn on them.
+SKELETON_REGULARS = [
+    ("minecraft:skeleton", 400, 2, 4), ("minecraft:stray", 100, 2, 4),
+    ("minecraft:wither_skeleton", 20, 1, 2), ("fangs_n_claws:silver_skeleton", 20, 1, 2),
+    ("quark:forgotten", 10, 1, 1),
+]
+SKELETON_HORDE = mutant_weights(SKELETON_REGULARS, {"mutantmonsters:mutant_skeleton": 0.004})
+CREEPER_REGULARS = [
+    ("minecraft:creeper", 400, 1, 3), ("ad_astra:sulfur_creeper", 40, 1, 2),
+    ("graveyard:skeleton_creeper", 40, 1, 1),
+]
+CREEPERS = mutant_weights(CREEPER_REGULARS, {"mutantmonsters:mutant_creeper": 0.004})
 BABY_ZOMBIES = [
     ("minecraft:zombie", 300, 2, 4), ("minecraft:husk", 60, 1, 3),
     ("minecraft:drowned", 40, 1, 3), ("minecraft:zombie_villager", 40, 1, 2),
@@ -116,6 +128,7 @@ SPIDERS = [
 
 PLAYER = {"type": "corgilib:is_type", "id": "minecraft:player"}
 HORDE_FILTER = {"type": "corgilib:is_type_tag", "tag": f"#{NS}:horde_zombies"}
+SKELETON_FILTER = {"type": "corgilib:is_type_tag", "tag": f"#{NS}:horde_skeletons"}
 NO_SLEEP = {"condition": {"type": "corgilib:any"}}
 
 
@@ -181,6 +194,59 @@ EVENTS = {
         "title": "Super Horde Moon",
         "rise": "The \"Super Horde Moon\" rises... Every monster in the land answers its call!",
         "set": "The \"Super Horde Moon\" sets... The great horde scatters.",
+    },
+    "skeleton_horde_moon": {
+        "sky": "9aa3ad", "moon": "c8c8c8", "size": 25.0, "name": "aaaaaa", "style": "gray",
+        "sound": "blood_moon", "weight": 3, "min_nights": 12, "phases": ALL_PHASES,
+        "modifiers": {
+            "spawn_category_multiplier": {"multipliers": {"monster": 1.75}},
+            "disable_biome_spawn_settings": {},
+            "mob_spawn_settings": spawn_settings(SKELETON_HORDE),
+            "mob_effects": {"effects": [
+                effect(SKELETON_FILTER, "minecraft:strength", 0, 100),
+                effect(SKELETON_FILTER, "minecraft:slowness", 0, 100),
+            ]},
+            "force_surface_spawning": {},
+            "block_sleeping": NO_SLEEP,
+            "mob_spawn_distances": {"distances": {"monster": 64}},
+        },
+        "title": "Skeleton Horde Moon",
+        "rise": "The \"Skeleton Horde Moon\" rises... Bones rattle in the dark.",
+        "set": "The \"Skeleton Horde Moon\" sets... The bones fall still.",
+    },
+    "super_skeleton_horde_moon": {
+        "sky": "5b6470", "moon": "e8e8f0", "size": 40.0, "name": "ffffff", "style": "white",
+        "sound": "blood_moon", "weight": 2, "min_nights": 20, "phases": [0],
+        "modifiers": {
+            "spawn_category_multiplier": {"multipliers": {"monster": 2.0}},
+            "disable_biome_spawn_settings": {},
+            "mob_spawn_settings": spawn_settings(SKELETON_HORDE),
+            "mob_effects": {"effects": [
+                effect(SKELETON_FILTER, "minecraft:strength", 1, 100),
+                effect(SKELETON_FILTER, "minecraft:slowness", 0, 100),
+            ]},
+            "force_surface_spawning": {},
+            "block_sleeping": NO_SLEEP,
+            "mob_spawn_distances": {"distances": {"monster": 64}},
+        },
+        "title": "Super Skeleton Horde Moon",
+        "rise": "The \"Super Skeleton Horde Moon\" rises... An army of bones marches on you!",
+        "set": "The \"Super Skeleton Horde Moon\" sets... The army crumbles.",
+    },
+    "creeper_moon": {
+        "sky": "3f7f3f", "moon": "55ff55", "size": 25.0, "name": "55ff55", "style": "green",
+        "sound": "blood_moon", "weight": 2, "min_nights": 12, "phases": ALL_PHASES,
+        "modifiers": {
+            "spawn_category_multiplier": {"multipliers": {"monster": 1.75}},
+            "disable_biome_spawn_settings": {},
+            "mob_spawn_settings": spawn_settings(CREEPERS),
+            "force_surface_spawning": {},
+            "block_sleeping": NO_SLEEP,
+            "mob_spawn_distances": {"distances": {"monster": 64}},
+        },
+        "title": "Creeper Moon",
+        "rise": "The \"Creeper Moon\" rises... Something is hissing in the dark.",
+        "set": "The \"Creeper Moon\" sets... The hissing fades.",
     },
     "baby_horde_moon": {
         "sky": "ffb3d9", "moon": "ff99cc", "size": 12.0, "name": "ff55ff", "style": "light_purple",
@@ -337,11 +403,14 @@ def resources():
     files = {
         "pack.mcmeta": encoded({"pack": {
             "pack_format": 15,
-            "description": "Enhanced Celestials 2 compat: nine extra lunar events and peaceful Harvest/Blue Moons",
+            "description": "Enhanced Celestials 2 compat: twelve extra lunar events and peaceful Harvest/Blue Moons",
         }}),
         f"data/{NS}/tags/entity_types/horde_zombies.json": encoded({"replace": False, "values": [
             id if id.startswith("minecraft:") else {"id": id, "required": False}
             for id in sorted({id for id, *_ in HORDE_ZOMBIES})]}),
+        f"data/{NS}/tags/entity_types/horde_skeletons.json": encoded({"replace": False, "values": [
+            id if id.startswith("minecraft:") else {"id": id, "required": False}
+            for id in sorted({id for id, *_ in SKELETON_HORDE})]}),
     }
     lang = {}
     for name, event in EVENTS.items():

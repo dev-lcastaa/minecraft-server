@@ -19,12 +19,13 @@ NS = "lunar_events_compat"
 CORE = "enhancedcelestials2core"
 DEFAULTS = "enhancedcelestials2defaultlunarevents"
 EVENTS = ("peaceful_moon", "horde_moon", "super_horde_moon", "baby_horde_moon", "miners_moon",
-          "black_moon", "ender_moon", "spider_moon", "chaos_moon")
+          "black_moon", "ender_moon", "spider_moon", "chaos_moon",
+          "skeleton_horde_moon", "super_skeleton_horde_moon", "creeper_moon")
 PEACEFUL_DEFAULTS = ("harvest_moon", "super_harvest_moon", "blue_moon", "super_blue_moon")
 # Vanilla 1.20.1 entity types referenced by the pack (vanilla has no JAR in mods/).
 VANILLA_ENTITIES = {
     "minecraft:zombie", "minecraft:husk", "minecraft:drowned", "minecraft:zombie_villager",
-    "minecraft:skeleton", "minecraft:spider", "minecraft:creeper", "minecraft:witch",
+    "minecraft:skeleton", "minecraft:wither_skeleton", "minecraft:spider", "minecraft:creeper", "minecraft:witch",
     "minecraft:enderman", "minecraft:stray", "minecraft:pillager", "minecraft:vindicator",
     "minecraft:endermite", "minecraft:shulker", "minecraft:cave_spider", "minecraft:silverfish",
     "minecraft:player",
@@ -296,6 +297,17 @@ class LunarEventsCompatTest(unittest.TestCase):
         effects = json.loads((modifiers / "super_horde_moon_mob_effects.json").read_text())["settings"]["effects"]
         self.assertEqual({(e["mob_effect"]["effect"], e["mob_effect"]["amplifier"]) for e in effects},
                          {("minecraft:strength", 1), ("minecraft:slowness", 0)})
+
+    def test_skeleton_and_creeper_moons_keep_mutants_rare(self):
+        modifiers = PACK / f"data/{NS}/{CORE}/lunar/event_modifier"
+        for moon, mutant in (("skeleton_horde_moon", "mutant_skeleton"),
+                             ("super_skeleton_horde_moon", "mutant_skeleton"), ("creeper_moon", "mutant_creeper")):
+            with self.subTest(moon=moon):
+                spawners = json.loads((modifiers / f"{moon}_mob_spawn_settings.json").read_text())
+                entries = spawners["settings"]["spawn_settings"]["spawners"]["monster"]
+                mobs = {e["type"]: e["weight"] * (e["minCount"] + e["maxCount"]) / 2 for e in entries}
+                self.assertNotIn("mutantmore:mutant_wither_skeleton", mobs)
+                self.assertAlmostEqual(mobs[f"mutantmonsters:{mutant}"] / sum(mobs.values()), 0.004, places=4)
 
     def test_moon_night_runs_7pm_to_7am_without_rain_interruptions(self):
         settings = json.loads((PACK / "data/minecraft/enhancedcelestials2core/lunar/dimension_settings/overworld.json")

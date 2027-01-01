@@ -32,7 +32,8 @@ public final class Rules {
 
     /** Fewer monsters spawn on hostile moons, so each one is stronger and a few are far stronger. */
     public static final Set<String> HOSTILE = Set.of(HORDE, BABY_HORDE, ENDER, CHAOS, NS + "super_horde_moon",
-        NS + "spider_moon", "enhancedcelestials2defaultlunarevents:blood_moon",
+        NS + "spider_moon", NS + "skeleton_horde_moon", NS + "super_skeleton_horde_moon", NS + "creeper_moon",
+        "enhancedcelestials2defaultlunarevents:blood_moon",
         "enhancedcelestials2defaultlunarevents:super_blood_moon");
     public static final double ELITE_CHANCE = 0.08;
 

@@ -1,0 +1,48 @@
+{
+  "type": "enhancedcelestials2core:mob_spawn_settings",
+  "settings": {
+    "spawn_settings": {
+      "spawners": {
+        "monster": [
+          {
+            "type": "minecraft:skeleton",
+            "weight": 25376,
+            "minCount": 2,
+            "maxCount": 4
+          },
+          {
+            "type": "minecraft:stray",
+            "weight": 6344,
+            "minCount": 2,
+            "maxCount": 4
+          },
+          {
+            "type": "minecraft:wither_skeleton",
+            "weight": 1269,
+            "minCount": 1,
+            "maxCount": 2
+          },
+          {
+            "type": "fangs_n_claws:silver_skeleton",
+            "weight": 1269,
+            "minCount": 1,
+            "maxCount": 2
+          },
+          {
+            "type": "quark:forgotten",
+            "weight": 634,
+            "minCount": 1,
+            "maxCount": 1
+          },
+          {
+            "type": "mutantmonsters:mutant_skeleton",
+            "weight": 400,
+            "minCount": 1,
+            "maxCount": 1
+          }
+        ]
+      },
+      "spawn_costs": {}
+    }
+  }
+}
