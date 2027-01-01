@@ -1,0 +1,16 @@
+modLoader="javafml"
+loaderVersion="[47,48)"
+license="MIT"
+
+[[mods]]
+modId="backpack_tabs"
+version="1.0.0"
+displayName="Backpack Tabs on Containers"
+description="Buttons beside chest screens that show a Better Inventory backpack page in the inventory rows."
+
+[[dependencies.backpack_tabs]]
+modId="betterinventory"
+mandatory=true
+versionRange="[2.1.0,2.2)"
+ordering="AFTER"
+side="BOTH"

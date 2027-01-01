@@ -2100,6 +2100,16 @@ The full jet suit with oxygen gets the same: its four files in
 `cold_sweat/item/insulator/ad_astra/jet_suit/` raise heat dampening from 12.5%
 to 100%.
 
+#### Backpack tabs on containers
+
+On chests and other screens with your inventory under them, a column of buttons
+on the left picks what the 9×3 rows show: **I** for your inventory, or 1–5 for
+that backpack page. A page has five rows, so scroll with the wheel or the arrow
+buttons. Nothing is moved by looking; shift-click and dragging work on whatever
+is shown. The hotbar never changes. `tools/backpack-tabs/build.py` builds the
+`backpack-tabs` mod; the server and both clients need it. Rebuild it after
+updating Better Inventory.
+
 #### Hopper furnace queue
 
 Better Inventory's furnace panel has a hopper slot. With a hopper in it, the
