@@ -26,7 +26,7 @@ import net.minecraftforge.fml.common.Mod;
 @Mod.EventBusSubscriber(modid = "backpack_tabs", value = Dist.CLIENT)
 public final class Buttons {
     private static final int SIZE = 12;
-    private static final int STEP = 13;
+    private static final int STEP = 12;
     private static final int UP = -1;
     private static final int DOWN = -2;
 
@@ -65,17 +65,18 @@ public final class Buttons {
         int x = container.getGuiLeft() + first.f_40220_ - 8 - SIZE - 3;
         List<Button> buttons = new ArrayList<>();
         if (loadout.pages() >= 1) {
-            // One column ending level with the bottom of the hotbar.
-            int count = loadout.pages() + 3;
-            int y = container.getGuiTop() + first.f_40221_ + 75 - count * STEP;
+            // Tabs start level with the inventory rows and stay beside them: wider screens, such as
+            // Sophisticated Storage's, have their own panel just above.
+            int y = container.getGuiTop() + first.f_40221_ - 1;
             buttons.add(new Button(0, x, y, "I", "Your inventory", state.tab == 0, true));
             for (int tab = 1; tab <= loadout.pages(); tab++) {
                 buttons.add(new Button(tab, x, y + tab * STEP, Integer.toString(tab), "Backpack page " + tab,
                     state.tab == tab, loadout.tabAvailable(tab)));
             }
-            int next = y + (loadout.pages() + 1) * STEP;
-            buttons.add(new Button(UP, x, next, "\u25B2", "Scroll up", false, state.tab != 0 && state.row > 0));
-            buttons.add(new Button(DOWN, x, next + STEP, "\u25BC", "Scroll down", false,
+            // The scroll arrows sit in their own column to the left.
+            buttons.add(new Button(UP, x - SIZE - 1, y + STEP, "\u25B2", "Scroll up", false,
+                state.tab != 0 && state.row > 0));
+            buttons.add(new Button(DOWN, x - SIZE - 1, y + 2 * STEP, "\u25BC", "Scroll down", false,
                 state.tab != 0 && state.row < Views.PAGE_ROWS - Views.SHOWN_ROWS));
         }
         // Right of the screen, level with the hotbar.
@@ -120,10 +121,10 @@ public final class Buttons {
         for (Button button : panel.buttons) {
             boolean over = button.over(event.getMouseX(), event.getMouseY());
             if (over) hovered = button;
-            int face = button.active ? 0xFFFFFFFF : over && button.enabled ? 0xFFDDDDDD : 0xFF8B8B8B;
+            int face = button.active ? 0xFF3C8527 : over && button.enabled ? 0xFFAAAAAA : 0xFF8B8B8B;
             graphics.m_280509_(button.x, button.y, button.x + SIZE, button.y + SIZE, 0xFF000000);
             graphics.m_280509_(button.x + 1, button.y + 1, button.x + SIZE - 1, button.y + SIZE - 1, face);
-            int ink = !button.enabled ? 0xFF555555 : button.active ? 0xFF000000 : 0xFFFFFFFF;
+            int ink = button.enabled ? 0xFFFFFFFF : 0xFF555555;
             graphics.m_280056_(font, button.label, button.x + (SIZE - font.m_92895_(button.label) + 1) / 2,
                 button.y + 2, ink, false);
         }
