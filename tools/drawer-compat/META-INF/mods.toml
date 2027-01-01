@@ -1,0 +1,16 @@
+modLoader="lowcodefml"
+loaderVersion="[47,48)"
+license="MIT"
+
+[[mods]]
+modId="drawer_compat"
+version="1.0.0"
+displayName="Cozy Home Drawer Storage"
+description="Gives Cozy Home drawers a second row of five slots."
+
+[[dependencies.drawer_compat]]
+modId="cozy_home"
+mandatory=true
+versionRange="[3.0.4,)"
+ordering="AFTER"
+side="BOTH"

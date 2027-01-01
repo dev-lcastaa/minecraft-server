@@ -2100,6 +2100,25 @@ The full jet suit with oxygen gets the same: its four files in
 `cold_sweat/item/insulator/ad_astra/jet_suit/` raise heat dampening from 12.5%
 to 100%.
 
+#### Hopper furnace queue
+
+Better Inventory's furnace panel has a hopper slot. With a hopper in it, the
+panel shows four queue slots (the first is the one smelting), and finished
+items go to your inventory, then the backpack; if both are full they wait in
+the output slot. Shift-click sends smeltable items to the queue. Fuel is still
+loaded by hand. Without a hopper the furnace behaves as before, and removing it
+returns anything still queued. `tools/hopper-furnace/build.py` builds the
+`hopper-furnace` mod (a coremod plus Java hooks); server and both clients need
+it. Rebuild after updating Better Inventory.
+
+#### Cozy Home drawer storage
+
+Cozy Home's eleven drawers hold ten stacks in two rows instead of five.
+`drawer-compat` (`tools/drawer-compat/build.py`) is a coremod that widens the
+block entity and menu, moves shift-click ranges and uses its own screen image,
+`assets/drawer_compat/textures/gui/drawer_gui.png`. Items in existing drawers
+stay in the top row. Server and both clients need the jar.
+
 #### Water cooler and sinks
 
 The SCP water cooler and every Cozy Home sink counter give drinking water of

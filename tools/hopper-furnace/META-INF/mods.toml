@@ -1,0 +1,16 @@
+modLoader="javafml"
+loaderVersion="[47,48)"
+license="MIT"
+
+[[mods]]
+modId="hopper_furnace"
+version="1.0.0"
+displayName="Hopper Furnace Queue"
+description="A hopper in Better Inventory's furnace attachment unlocks a smelting queue and auto-collection."
+
+[[dependencies.hopper_furnace]]
+modId="betterinventory"
+mandatory=true
+versionRange="[2.1.0,2.2)"
+ordering="AFTER"
+side="BOTH"
