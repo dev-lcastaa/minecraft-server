@@ -2106,7 +2106,9 @@ On chests and other screens with your inventory under them, a column of buttons
 on the left picks what the 9×3 rows show: **I** for your inventory, or 1–5 for
 that backpack page. A page has five rows, so scroll with the wheel or the arrow
 buttons. Nothing is moved by looking; shift-click and dragging work on whatever
-is shown. The hotbar never changes. `tools/backpack-tabs/build.py` builds the
+is shown. The hotbar never changes. With a Trash Upgrade
+fitted, a trash slot sits right of the hotbar: drop a held stack on it to
+destroy it when the screen closes, or click it empty-handed to take it back. `tools/backpack-tabs/build.py` builds the
 `backpack-tabs` mod; the server and both clients need it. Rebuild it after
 updating Better Inventory.
 

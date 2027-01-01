@@ -2,6 +2,8 @@ package serverfixes.backpacktabs;
 
 import com.mojang.blaze3d.systems.RenderSystem;
 import dev.fallingcloud.betterinventory.inv.PlayerLoadout;
+import dev.fallingcloud.betterinventory.net.BetterInventoryPayloads;
+import dev.fallingcloud.betterinventory.net.Net;
 import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.client.Minecraft;
@@ -14,12 +16,13 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.Slot;
+import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.client.event.ScreenEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 
-/** The column of buttons left of a container screen, and the wheel over its inventory rows. */
+/** The buttons left of a container screen, its trash slot, and the wheel over its inventory rows. */
 @Mod.EventBusSubscriber(modid = "backpack_tabs", value = Dist.CLIENT)
 public final class Buttons {
     private static final int SIZE = 12;
@@ -33,7 +36,19 @@ public final class Buttons {
         }
     }
 
-    private record Panel(AbstractContainerScreen<?> screen, Player player, Views.State state, List<Button> buttons) { }
+    /** Better Inventory's TrashService targets: the held stack, and taking the last one back. */
+    private static final int TRASH_CARRIED = -1;
+    private static final int TRASH_RESCUE = -2;
+    private static final int TRASH_SIZE = 18;
+
+    /** trashX is negative when no Trash Upgrade is fitted. */
+    private record Panel(AbstractContainerScreen<?> screen, Player player, Views.State state, List<Button> buttons,
+                         int trashX, int trashY) {
+        boolean overTrash(double mouseX, double mouseY) {
+            return trashX >= 0 && mouseX >= trashX && mouseX < trashX + TRASH_SIZE
+                && mouseY >= trashY && mouseY < trashY + TRASH_SIZE;
+        }
+    }
 
     private Buttons() { }
 
@@ -42,26 +57,50 @@ public final class Buttons {
         if (player == null || !(screen instanceof AbstractContainerScreen<?> container)
                 || screen instanceof CreativeModeInventoryScreen) return null;
         PlayerLoadout loadout = PlayerLoadout.of(player);
-        if (loadout.pages() < 1) return null;
+        if (loadout.pages() < 1 && !loadout.trashOpen()) return null;
         Views.State state = Views.state(container.m_6262_(), player, true);
         if (state == null) return null;
 
         Slot first = container.m_6262_().f_38839_.get(state.indices[0]);
         int x = container.getGuiLeft() + first.f_40220_ - 8 - SIZE - 3;
-        // One column ending level with the bottom of the hotbar.
-        int count = loadout.pages() + 3;
-        int y = container.getGuiTop() + first.f_40221_ + 75 - count * STEP;
         List<Button> buttons = new ArrayList<>();
-        buttons.add(new Button(0, x, y, "I", "Your inventory", state.tab == 0, true));
-        for (int tab = 1; tab <= loadout.pages(); tab++) {
-            buttons.add(new Button(tab, x, y + tab * STEP, Integer.toString(tab), "Backpack page " + tab,
-                state.tab == tab, loadout.tabAvailable(tab)));
+        if (loadout.pages() >= 1) {
+            // One column ending level with the bottom of the hotbar.
+            int count = loadout.pages() + 3;
+            int y = container.getGuiTop() + first.f_40221_ + 75 - count * STEP;
+            buttons.add(new Button(0, x, y, "I", "Your inventory", state.tab == 0, true));
+            for (int tab = 1; tab <= loadout.pages(); tab++) {
+                buttons.add(new Button(tab, x, y + tab * STEP, Integer.toString(tab), "Backpack page " + tab,
+                    state.tab == tab, loadout.tabAvailable(tab)));
+            }
+            int next = y + (loadout.pages() + 1) * STEP;
+            buttons.add(new Button(UP, x, next, "\u25B2", "Scroll up", false, state.tab != 0 && state.row > 0));
+            buttons.add(new Button(DOWN, x, next + STEP, "\u25BC", "Scroll down", false,
+                state.tab != 0 && state.row < Views.PAGE_ROWS - Views.SHOWN_ROWS));
         }
-        int next = y + (loadout.pages() + 1) * STEP;
-        buttons.add(new Button(UP, x, next, "\u25B2", "Scroll up", false, state.tab != 0 && state.row > 0));
-        buttons.add(new Button(DOWN, x, next + STEP, "\u25BC", "Scroll down", false,
-            state.tab != 0 && state.row < Views.PAGE_ROWS - Views.SHOWN_ROWS));
-        return new Panel(container, player, state, buttons);
+        // Right of the screen, level with the hotbar.
+        int trashX = loadout.trashOpen() ? container.getGuiLeft() + first.f_40220_ + 171 : -1;
+        int trashY = container.getGuiTop() + first.f_40221_ + 57;
+        return new Panel(container, player, state, buttons, trashX, trashY);
+    }
+
+    private static void drawTrash(GuiGraphics graphics, Panel panel, boolean over) {
+        int x = panel.trashX;
+        int y = panel.trashY;
+        graphics.m_280509_(x, y, x + TRASH_SIZE, y + TRASH_SIZE, 0xFF373737);
+        graphics.m_280509_(x + 1, y + 1, x + TRASH_SIZE, y + TRASH_SIZE, 0xFFFFFFFF);
+        graphics.m_280509_(x + 1, y + 1, x + TRASH_SIZE - 1, y + TRASH_SIZE - 1, over ? 0xFFB5B5B5 : 0xFF8B8B8B);
+        ItemStack trashed = PlayerLoadout.of(panel.player).trash.m_8020_(0);
+        if (!trashed.m_41619_()) {
+            graphics.m_280480_(trashed, x + 1, y + 1);
+            return;
+        }
+        // An empty bin: lid, handle and ribbed body.
+        graphics.m_280509_(x + 7, y + 3, x + 11, y + 4, 0xFF373737);
+        graphics.m_280509_(x + 4, y + 4, x + 14, y + 6, 0xFF373737);
+        graphics.m_280509_(x + 5, y + 7, x + 13, y + 15, 0xFF373737);
+        graphics.m_280509_(x + 7, y + 8, x + 8, y + 14, 0xFF8B8B8B);
+        graphics.m_280509_(x + 10, y + 8, x + 11, y + 14, 0xFF8B8B8B);
     }
 
     private static void show(Panel panel, int tab, int row) {
@@ -88,6 +127,14 @@ public final class Buttons {
             graphics.m_280056_(font, button.label, button.x + (SIZE - font.m_92895_(button.label) + 1) / 2,
                 button.y + 2, ink, false);
         }
+        if (panel.trashX >= 0) {
+            boolean over = panel.overTrash(event.getMouseX(), event.getMouseY());
+            drawTrash(graphics, panel, over);
+            if (over && panel.screen.m_6262_().m_142621_().m_41619_()) {
+                graphics.m_280557_(font, Component.m_237113_("Trash: destroyed when you close this screen"),
+                    event.getMouseX(), event.getMouseY());
+            }
+        }
         if (hovered != null) {
             graphics.m_280557_(font, Component.m_237113_(hovered.tip), event.getMouseX(), event.getMouseY());
         }
@@ -98,6 +145,13 @@ public final class Buttons {
     public static void click(ScreenEvent.MouseButtonPressed.Pre event) {
         Panel panel = panel(event.getScreen());
         if (panel == null || event.getButton() != 0) return;
+        if (panel.overTrash(event.getMouseX(), event.getMouseY())) {
+            // Outside the screen's bounds, so this must not fall through and drop the held stack.
+            event.setCanceled(true);
+            int target = panel.screen.m_6262_().m_142621_().m_41619_() ? TRASH_RESCUE : TRASH_CARRIED;
+            Net.sendToServer(new BetterInventoryPayloads.TrashItem(panel.screen.m_6262_().f_38840_, target));
+            return;
+        }
         for (Button button : panel.buttons) {
             if (!button.over(event.getMouseX(), event.getMouseY())) continue;
             // A click on a greyed button still must not count as "outside" and drop the carried stack.

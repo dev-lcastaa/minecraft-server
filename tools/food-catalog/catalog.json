@@ -40060,7 +40060,7 @@
   "source": {
     "capture_method": "KubeJS Item registry; see export_registry.js",
     "mod_jar_count": 277,
-    "mods_sha256": "2c5f955a8cd9c2bb6d2afb8b4c42826c8fab2c5e2d6cfee28edcc54455401a91",
+    "mods_sha256": "48261aa21a7d4590fd9d4bedcd1451b38b4c8221c1798003b3e6c638b1daecdd",
     "nutrition_units": "vanilla food points; saturation is effective saturation points",
     "recipe_scope": "Declared vanilla, mod and pack recipes with skillet routes applied; conditional variants are retained.",
     "registry_capture": "2026-11-30T20:40:43-06:00",
