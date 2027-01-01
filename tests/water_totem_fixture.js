@@ -11,7 +11,9 @@ const stack = (id, count = 1, potion) => ({
 const handlers = []
 const BlockEvents = { rightClicked: (ids, fn) => handlers.push({ ids: [].concat(ids), fn }) }
 const Item = { of: (id, nbt) => Object.assign(stack(id), { tag: nbt }) }
-new Function('BlockEvents', 'Item', fs.readFileSync(root + 'server_scripts/water_fixtures.js', 'utf8'))(BlockEvents, Item)
+class Waterloggable {}
+new Function('BlockEvents', 'Item', 'Java', fs.readFileSync(root + 'server_scripts/water_fixtures.js', 'utf8'))(
+  BlockEvents, Item, { loadClass: () => Waterloggable })
 
 function click(blockId, level, held, potion, creative = false) {
   const block = { id: blockId, x: 0, y: 0, z: 0, level: { dimension: 'minecraft:overworld' },
@@ -45,6 +47,32 @@ r = click(sink, 3, 'minecraft:glass_bottle', null, true)
 assert.deepStrictEqual([r.level, r.left, r.given.length], [2, 1, 0])
 r = click('scp_ultimate:water_cooler_upper', 0, 'minecraft:glass_bottle')
 assert.deepStrictEqual([r.given[0].id, r.left, r.cancelled], ['minecraft:potion', 0, true])
+
+// The tap on a wood the mod left without one.
+function tap(id, below) {
+  const data = {}
+  const queue = []
+  const block = { id, x: 0, y: 0, z: 0, properties: { facing: 'north', blockstate: '0' },
+    down: { id: below, blockState: { block: {} } },
+    entity: { setChanged() {}, persistentData: {
+      getBoolean: k => !!data[k], putBoolean: (k, v) => { data[k] = v },
+      getInt: k => data[k] || 0, putInt: (k, v) => { data[k] = v } } },
+    set(unused, properties) { this.properties = properties } }
+  block.level = { dimension: 'minecraft:overworld', getBlock: () => block }
+  const event = { block, item: stack('minecraft:air'), hand: 'MAIN_HAND', cancelled: false,
+    cancel() { this.cancelled = true }, player: {},
+    server: { runCommandSilent() {}, scheduleInTicks: (t, fn) => queue.push(fn) } }
+  handlers.filter(h => h.ids.includes(id)).forEach(h => h.fn(event))
+  // Bamboo's own tap turns the flag on after the script has seen the click.
+  if (id.includes('bamboo')) data.on = true
+  for (let i = 0; i < 100 && queue.length; i++) queue.shift()()
+  return { level: Number(block.properties.blockstate), hidden: data.water || 0, cancelled: event.cancelled, on: !!data.on }
+}
+assert.deepStrictEqual(tap('cozy_home:spruce_sink_counter', 'minecraft:water'),
+  { level: 3, hidden: 0, cancelled: true, on: false })
+assert.strictEqual(tap('cozy_home:spruce_sink_counter', 'minecraft:stone').level, 0)
+assert.strictEqual(tap('cozy_home:oak_sink_counter', 'minecraft:water').cancelled, false)
+assert.strictEqual(tap('cozy_home:bamboo_sink_counter', 'minecraft:water').hidden, 3)
 
 // --- off-hand totems ---
 let hurt

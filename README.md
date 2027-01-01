@@ -2088,7 +2088,7 @@ Mars a −10 °F offset on its biomes, so the wastelands and canyons ran about
 now uses the same band as the other ≤ −50 °C bodies. Cold Sweat's Moon offset is
 already in range and unchanged. These files also need a server restart.
 
-#### Netherite space suit heat immunity
+#### Netherite space suit and jet suit heat immunity
 
 A full netherite space suit with oxygen in the chestpiece blocks all heat
 gain, so it works in the Nether as well as on Venus and Mercury. Cold Sweat
@@ -2096,11 +2096,17 @@ ships it with 20% heat dampening; `modpack-fixes` overrides the four files in
 `cold_sweat/item/insulator/ad_astra/netherite_space_suit/` to 100%. Cold
 dampening and the regular space suit are unchanged. Needs a server restart.
 
+The full jet suit with oxygen gets the same: its four files in
+`cold_sweat/item/insulator/ad_astra/jet_suit/` raise heat dampening from 12.5%
+to 100%.
+
 #### Water cooler and sinks
 
 The SCP water cooler and every Cozy Home sink counter give drinking water of
 Thirst's "Acceptable" quality. A glass bottle on the cooler fills it. A sink
-holds three bottles, like a cauldron: take water with a bottle (one level) or a
+holds three bottles, like a cauldron. Cozy Home gives only the oak and bamboo
+sinks a working tap, so the script runs it for the other woods; the bamboo sink
+has no water model and fills unseen. To use one: take water with a bottle (one level) or a
 bucket (only when full), or pour either back in. An empty hand still works the
 tap. The script is `water_fixtures.js`.
 
