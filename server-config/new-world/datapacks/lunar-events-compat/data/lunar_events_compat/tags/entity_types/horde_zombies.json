@@ -18,7 +18,15 @@
       "required": false
     },
     {
+      "id": "mutantmore:mutant_frozen_zombie",
+      "required": false
+    },
+    {
       "id": "mutantmore:mutant_husk",
+      "required": false
+    },
+    {
+      "id": "mutantmore:mutant_jungle_zombie",
       "required": false
     },
     {
@@ -26,7 +34,19 @@
       "required": false
     },
     {
+      "id": "rottencreatures:dead_beard",
+      "required": false
+    },
+    {
       "id": "rottencreatures:frostbitten",
+      "required": false
+    },
+    {
+      "id": "rottencreatures:glacial_hunter",
+      "required": false
+    },
+    {
+      "id": "rottencreatures:immortal",
       "required": false
     },
     {

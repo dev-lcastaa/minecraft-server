@@ -33,6 +33,14 @@ class BehaviorTest {
         check(Rules.moonClock(day + 25000) == day + 24000, "Moon set at 7am, next day's schedule");
         check(Rules.moonClock(day + 6000) < day + start, "No moon at noon");
         check(Rules.moonClock(500) == 0, "World start never goes negative");
+        check(!Rules.hordeBurnTime(day + 23499) && Rules.hordeBurnTime(day + 23500) && Rules.hordeBurnTime(day + 6000)
+            && !Rules.hordeBurnTime(day + 13000) && !Rules.hordeBurnTime(day + 18000), "Horde burns from 5:30am");
+        check(Rules.isHordeZombie("mutantmore:mutant_frozen_zombie", false) && Rules.isHordeZombie("x:y", true)
+            && !Rules.isHordeZombie("minecraft:skeleton", false), "What counts as a horde zombie");
+        check(Rules.blocksLateHordeSpawn(Rules.HORDE, true, "NATURAL", day + 23600)
+            && !Rules.blocksLateHordeSpawn(Rules.HORDE, true, "SPAWN_EGG", day + 23600)
+            && !Rules.blocksLateHordeSpawn(Rules.HORDE, true, "NATURAL", day + 18000)
+            && !Rules.blocksLateHordeSpawn(Rules.CHAOS, true, "NATURAL", day + 23600), "No new horde zombies after 5:30");
         System.out.println("Lunar rules behave as specified");
     }
 }

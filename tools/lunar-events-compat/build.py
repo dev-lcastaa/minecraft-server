@@ -36,15 +36,34 @@ PEACEFUL_DEFAULTS = ("harvest_moon", "super_harvest_moon", "blue_moon", "super_b
 
 # Minecraft drops the rest of a spawner list after an unknown entity (and logs it), so
 # vanilla entries always come before the optional modded ones.
-HORDE_ZOMBIES = [
+# Every regular zombie variant, with its weight relative to the others.
+HORDE_REGULARS = [
     ("minecraft:zombie", 400, 2, 4), ("minecraft:husk", 100, 2, 4),
     ("minecraft:drowned", 60, 1, 3), ("minecraft:zombie_villager", 40, 1, 2),
     ("dungeonsdelight:rotten_zombie", 25, 1, 3), ("rottencreatures:burned", 15, 1, 2),
     ("rottencreatures:frostbitten", 15, 1, 2), ("rottencreatures:swampy", 15, 1, 2),
     ("rottencreatures:undead_miner", 15, 1, 2), ("rottencreatures:mummy", 10, 1, 1),
-    ("rottencreatures:zap", 10, 1, 2), ("graveyard:ghoul", 20, 1, 2),
-    ("mutantmonsters:mutant_zombie", 8, 1, 1), ("mutantmore:mutant_husk", 6, 1, 1),
+    ("rottencreatures:zap", 10, 1, 2), ("rottencreatures:glacial_hunter", 5, 1, 1),
+    ("rottencreatures:immortal", 3, 1, 1), ("rottencreatures:dead_beard", 2, 1, 1),
+    ("graveyard:ghoul", 20, 1, 2),
 ]
+# Share of spawned mobs: mutants are 0.4% together, the jungle one rarest; regulars get the rest.
+HORDE_MUTANTS = {
+    "mutantmonsters:mutant_zombie": 0.0012, "mutantmore:mutant_husk": 0.0012,
+    "mutantmore:mutant_frozen_zombie": 0.0012, "mutantmore:mutant_jungle_zombie": 0.0004,
+}
+HORDE_WEIGHT_TOTAL = 100000
+
+
+def mutant_weights(regulars, mutants):
+    """Weights pick a group, so divide by the average group size to hit each share of mobs."""
+    mobs = sum(weight * (low + high) / 2 for _, weight, low, high in regulars)
+    scale = (1 - sum(mutants.values())) * HORDE_WEIGHT_TOTAL / mobs
+    return ([(id, round(weight * scale), low, high) for id, weight, low, high in regulars]
+            + [(id, round(share * HORDE_WEIGHT_TOTAL), 1, 1) for id, share in mutants.items()])
+
+
+HORDE_ZOMBIES = mutant_weights(HORDE_REGULARS, HORDE_MUTANTS)
 BABY_ZOMBIES = [
     ("minecraft:zombie", 300, 2, 4), ("minecraft:husk", 60, 1, 3),
     ("minecraft:drowned", 40, 1, 3), ("minecraft:zombie_villager", 40, 1, 2),
@@ -52,7 +71,7 @@ BABY_ZOMBIES = [
     ("rottencreatures:frostbitten", 10, 1, 2), ("rottencreatures:swampy", 10, 1, 2),
     ("rottencreatures:undead_miner", 10, 1, 2), ("rottencreatures:zap", 10, 1, 2),
 ]
-SUPER_HORDE = [
+SUPER_HORDE_REGULARS = [
     ("minecraft:zombie", 100, 2, 4), ("minecraft:skeleton", 100, 2, 4),
     ("minecraft:spider", 100, 2, 4), ("minecraft:creeper", 80, 1, 3),
     ("minecraft:witch", 20, 1, 1), ("minecraft:enderman", 20, 1, 2),
@@ -73,10 +92,14 @@ SUPER_HORDE = [
     ("takesapillage:skirmisher", 5, 1, 1),
     ("friendsandfoes:iceologer", 3, 1, 1), ("friendsandfoes:illusioner", 3, 1, 1),
     ("quark:forgotten", 4, 1, 1),
-    ("mutantmonsters:mutant_zombie", 4, 1, 1), ("mutantmonsters:mutant_skeleton", 4, 1, 1),
-    ("mutantmonsters:mutant_creeper", 4, 1, 1), ("mutantmore:mutant_husk", 2, 1, 1),
-    ("mutantmore:mutant_frozen_zombie", 2, 1, 1), ("mutantmore:mutant_jungle_zombie", 2, 1, 1),
 ]
+# Mutants are 0.4% of the mobs in the Super Horde (and Chaos) mix, the jungle one rarest.
+SUPER_HORDE_MUTANTS = {
+    "mutantmonsters:mutant_zombie": 0.0006, "mutantmonsters:mutant_skeleton": 0.0006,
+    "mutantmonsters:mutant_creeper": 0.0006, "mutantmore:mutant_husk": 0.0006,
+    "mutantmore:mutant_frozen_zombie": 0.0006, "mutantmore:mutant_jungle_zombie": 0.0004,
+}
+SUPER_HORDE = mutant_weights(SUPER_HORDE_REGULARS, SUPER_HORDE_MUTANTS)
 ENDER = [
     ("minecraft:enderman", 400, 1, 4), ("minecraft:endermite", 60, 1, 3),
     ("minecraft:shulker", 2, 1, 1),
@@ -129,7 +152,7 @@ EVENTS = {
             "mob_spawn_settings": spawn_settings(HORDE_ZOMBIES),
             "mob_effects": {"effects": [
                 effect(HORDE_FILTER, "minecraft:strength", 0, 100),
-                effect(HORDE_FILTER, "minecraft:speed", 0, 100),
+                effect(HORDE_FILTER, "minecraft:slowness", 0, 100),
             ]},
             "force_surface_spawning": {},
             "block_sleeping": NO_SLEEP,
@@ -138,7 +161,7 @@ EVENTS = {
         },
         "title": "Horde Moon",
         "rise": "The \"Horde Moon\" rises... A rotting horde shambles out of the dark.",
-        "set": "The \"Horde Moon\" sets... The horde begins to burn.",
+        "set": "The \"Horde Moon\" sets... The horde crumbles to ash.",
     },
     "super_horde_moon": {
         "sky": "a33a3a", "moon": "7a1f1f", "size": 40.0, "name": "aa0000", "style": "dark_red",
@@ -146,6 +169,10 @@ EVENTS = {
         "modifiers": {
             "spawn_category_multiplier": {"multipliers": {"monster": 2.0}},
             "mob_spawn_settings": spawn_settings(SUPER_HORDE),
+            "mob_effects": {"effects": [
+                effect(HORDE_FILTER, "minecraft:strength", 1, 100),
+                effect(HORDE_FILTER, "minecraft:slowness", 0, 100),
+            ]},
             "force_surface_spawning": {},
             "block_sleeping": NO_SLEEP,
             "village_siege_probability": {"probability": 1.0},
@@ -243,7 +270,7 @@ EVENTS = {
 
 # The Default Blood Moons keep their other modifiers but spawn fewer monsters (was 2.25x and 4.5x). The extra
 # danger comes from tougher mobs (lunar_events_compat mod) and these mutants added to the biome's own list.
-BLOOD_MOONS = {"blood_moon": (1.25, 3), "super_blood_moon": (2.0, 6)}
+BLOOD_MOONS = {"blood_moon": (1.25, 1), "super_blood_moon": (2.0, 1)}
 BLOOD_MUTANTS = ("mutantmonsters:mutant_zombie", "mutantmonsters:mutant_skeleton", "mutantmonsters:mutant_creeper")
 
 DEFAULT_RISE = {

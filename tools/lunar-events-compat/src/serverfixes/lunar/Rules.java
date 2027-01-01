@@ -15,7 +15,13 @@ public final class Rules {
     public static final Set<String> HORDE_ZOMBIES = Set.of("minecraft:zombie", "minecraft:husk", "minecraft:drowned",
         "minecraft:zombie_villager", "dungeonsdelight:rotten_zombie", "rottencreatures:burned",
         "rottencreatures:frostbitten", "rottencreatures:swampy", "rottencreatures:undead_miner",
-        "rottencreatures:mummy", "rottencreatures:zap", "graveyard:ghoul");
+        "rottencreatures:mummy", "rottencreatures:zap", "rottencreatures:glacial_hunter", "rottencreatures:immortal",
+        "rottencreatures:dead_beard", "graveyard:ghoul");
+    public static final Set<String> HORDE_MUTANTS = Set.of("mutantmonsters:mutant_zombie", "mutantmore:mutant_husk",
+        "mutantmore:mutant_frozen_zombie", "mutantmore:mutant_jungle_zombie");
+    /** Tagged horde zombies burn at 5:30am (vanilla tick 0 is 6am) and die two seconds later. */
+    public static final long HORDE_BURN_TICK = 23500L;
+    public static final int HORDE_BURN_SECONDS = 2;
     public static final double BABY_CHANCE = 0.85;
     public static final int SHULKER_MAX_LIGHT = 7;
     /** Chaos: how far a mob looks for something to fight, and how often it re-picks. */
@@ -46,6 +52,22 @@ public final class Rules {
 
     public static boolean buffsHorde(String moon, boolean zombie, String spawnType) {
         return HORDE.equals(moon) && zombie && !spawnType.equals("COMMAND") && !spawnType.equals("SPAWN_EGG");
+    }
+
+    /** 5:30am until the next moonrise; covers zombies loaded later in the day too. */
+    public static boolean hordeBurnTime(long dayTime) {
+        long time = Math.floorMod(dayTime, 24000L);
+        return time >= HORDE_BURN_TICK || time < MOON_RISE_TICK;
+    }
+
+    public static boolean isHordeZombie(String type, boolean zombie) {
+        return zombie || HORDE_ZOMBIES.contains(type) || HORDE_MUTANTS.contains(type);
+    }
+
+    /** After 5:30 the horde moon stops bringing zombies that would only burn at once. */
+    public static boolean blocksLateHordeSpawn(String moon, boolean hordeZombie, String spawnType, long dayTime) {
+        return HORDE.equals(moon) && hordeZombie && hordeBurnTime(dayTime)
+            && (spawnType.equals("NATURAL") || spawnType.equals("REINFORCEMENT") || spawnType.equals("EVENT"));
     }
 
     public static boolean makesBaby(String moon, boolean eligible, String spawnType, double roll) {

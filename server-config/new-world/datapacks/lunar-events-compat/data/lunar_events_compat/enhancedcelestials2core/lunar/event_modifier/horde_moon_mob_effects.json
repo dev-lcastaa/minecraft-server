@@ -25,7 +25,7 @@
           "ambient": true,
           "amplifier": 0,
           "duration_in_ticks": 100,
-          "effect": "minecraft:speed",
+          "effect": "minecraft:slowness",
           "show_icon": false,
           "visible": false
         }

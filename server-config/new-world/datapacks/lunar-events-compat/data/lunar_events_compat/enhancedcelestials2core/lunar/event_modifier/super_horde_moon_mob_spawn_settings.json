@@ -6,253 +6,253 @@
         "monster": [
           {
             "type": "minecraft:zombie",
-            "weight": 100,
+            "weight": 6620,
             "minCount": 2,
             "maxCount": 4
           },
           {
             "type": "minecraft:skeleton",
-            "weight": 100,
+            "weight": 6620,
             "minCount": 2,
             "maxCount": 4
           },
           {
             "type": "minecraft:spider",
-            "weight": 100,
+            "weight": 6620,
             "minCount": 2,
             "maxCount": 4
           },
           {
             "type": "minecraft:creeper",
-            "weight": 80,
+            "weight": 5296,
             "minCount": 1,
             "maxCount": 3
           },
           {
             "type": "minecraft:witch",
-            "weight": 20,
+            "weight": 1324,
             "minCount": 1,
             "maxCount": 1
           },
           {
             "type": "minecraft:enderman",
-            "weight": 20,
+            "weight": 1324,
             "minCount": 1,
             "maxCount": 2
           },
           {
             "type": "minecraft:husk",
-            "weight": 20,
+            "weight": 1324,
             "minCount": 1,
             "maxCount": 3
           },
           {
             "type": "minecraft:stray",
-            "weight": 20,
+            "weight": 1324,
             "minCount": 1,
             "maxCount": 3
           },
           {
             "type": "minecraft:zombie_villager",
-            "weight": 20,
+            "weight": 1324,
             "minCount": 1,
             "maxCount": 2
           },
           {
             "type": "minecraft:pillager",
-            "weight": 10,
+            "weight": 662,
             "minCount": 1,
             "maxCount": 2
           },
           {
             "type": "minecraft:vindicator",
-            "weight": 5,
+            "weight": 331,
             "minCount": 1,
             "maxCount": 1
           },
           {
             "type": "fangs_n_claws:goblin",
-            "weight": 15,
+            "weight": 993,
             "minCount": 1,
             "maxCount": 3
           },
           {
             "type": "fangs_n_claws:dart_goblin",
-            "weight": 10,
+            "weight": 662,
             "minCount": 1,
             "maxCount": 2
           },
           {
             "type": "fangs_n_claws:ghost",
-            "weight": 8,
+            "weight": 530,
             "minCount": 1,
             "maxCount": 1
           },
           {
             "type": "fangs_n_claws:scorpion",
-            "weight": 10,
+            "weight": 662,
             "minCount": 1,
             "maxCount": 2
           },
           {
             "type": "fangs_n_claws:ogre",
-            "weight": 4,
+            "weight": 265,
             "minCount": 1,
             "maxCount": 1
           },
           {
             "type": "fangs_n_claws:werewolf",
-            "weight": 4,
+            "weight": 265,
             "minCount": 1,
             "maxCount": 1
           },
           {
             "type": "graveyard:ghoul",
-            "weight": 15,
+            "weight": 993,
             "minCount": 1,
             "maxCount": 2
           },
           {
             "type": "graveyard:revenant",
-            "weight": 15,
+            "weight": 993,
             "minCount": 1,
             "maxCount": 2
           },
           {
             "type": "graveyard:skeleton_creeper",
-            "weight": 10,
+            "weight": 662,
             "minCount": 1,
             "maxCount": 1
           },
           {
             "type": "graveyard:wraith",
-            "weight": 5,
+            "weight": 331,
             "minCount": 1,
             "maxCount": 1
           },
           {
             "type": "rottencreatures:burned",
-            "weight": 10,
+            "weight": 662,
             "minCount": 1,
             "maxCount": 2
           },
           {
             "type": "rottencreatures:frostbitten",
-            "weight": 10,
+            "weight": 662,
             "minCount": 1,
             "maxCount": 2
           },
           {
             "type": "rottencreatures:swampy",
-            "weight": 10,
+            "weight": 662,
             "minCount": 1,
             "maxCount": 2
           },
           {
             "type": "rottencreatures:undead_miner",
-            "weight": 10,
+            "weight": 662,
             "minCount": 1,
             "maxCount": 2
           },
           {
             "type": "rottencreatures:mummy",
-            "weight": 6,
+            "weight": 397,
             "minCount": 1,
             "maxCount": 1
           },
           {
             "type": "rottencreatures:zap",
-            "weight": 6,
+            "weight": 397,
             "minCount": 1,
             "maxCount": 1
           },
           {
             "type": "dungeonsdelight:rotten_zombie",
-            "weight": 15,
+            "weight": 993,
             "minCount": 1,
             "maxCount": 2
           },
           {
             "type": "illagerinvasion:basher",
-            "weight": 5,
+            "weight": 331,
             "minCount": 1,
             "maxCount": 1
           },
           {
             "type": "illagerinvasion:provoker",
-            "weight": 5,
+            "weight": 331,
             "minCount": 1,
             "maxCount": 1
           },
           {
             "type": "takesapillage:legioner",
-            "weight": 5,
+            "weight": 331,
             "minCount": 1,
             "maxCount": 1
           },
           {
             "type": "takesapillage:archer",
-            "weight": 5,
+            "weight": 331,
             "minCount": 1,
             "maxCount": 1
           },
           {
             "type": "takesapillage:skirmisher",
-            "weight": 5,
+            "weight": 331,
             "minCount": 1,
             "maxCount": 1
           },
           {
             "type": "friendsandfoes:iceologer",
-            "weight": 3,
+            "weight": 199,
             "minCount": 1,
             "maxCount": 1
           },
           {
             "type": "friendsandfoes:illusioner",
-            "weight": 3,
+            "weight": 199,
             "minCount": 1,
             "maxCount": 1
           },
           {
             "type": "quark:forgotten",
-            "weight": 4,
+            "weight": 265,
             "minCount": 1,
             "maxCount": 1
           },
           {
             "type": "mutantmonsters:mutant_zombie",
-            "weight": 4,
+            "weight": 60,
             "minCount": 1,
             "maxCount": 1
           },
           {
             "type": "mutantmonsters:mutant_skeleton",
-            "weight": 4,
+            "weight": 60,
             "minCount": 1,
             "maxCount": 1
           },
           {
             "type": "mutantmonsters:mutant_creeper",
-            "weight": 4,
+            "weight": 60,
             "minCount": 1,
             "maxCount": 1
           },
           {
             "type": "mutantmore:mutant_husk",
-            "weight": 2,
+            "weight": 60,
             "minCount": 1,
             "maxCount": 1
           },
           {
             "type": "mutantmore:mutant_frozen_zombie",
-            "weight": 2,
+            "weight": 60,
             "minCount": 1,
             "maxCount": 1
           },
           {
             "type": "mutantmore:mutant_jungle_zombie",
-            "weight": 2,
+            "weight": 40,
             "minCount": 1,
             "maxCount": 1
           }

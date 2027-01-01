@@ -6,85 +6,115 @@
         "monster": [
           {
             "type": "minecraft:zombie",
-            "weight": 400,
+            "weight": 21135,
             "minCount": 2,
             "maxCount": 4
           },
           {
             "type": "minecraft:husk",
-            "weight": 100,
+            "weight": 5284,
             "minCount": 2,
             "maxCount": 4
           },
           {
             "type": "minecraft:drowned",
-            "weight": 60,
+            "weight": 3170,
             "minCount": 1,
             "maxCount": 3
           },
           {
             "type": "minecraft:zombie_villager",
-            "weight": 40,
+            "weight": 2114,
             "minCount": 1,
             "maxCount": 2
           },
           {
             "type": "dungeonsdelight:rotten_zombie",
-            "weight": 25,
+            "weight": 1321,
             "minCount": 1,
             "maxCount": 3
           },
           {
             "type": "rottencreatures:burned",
-            "weight": 15,
+            "weight": 793,
             "minCount": 1,
             "maxCount": 2
           },
           {
             "type": "rottencreatures:frostbitten",
-            "weight": 15,
+            "weight": 793,
             "minCount": 1,
             "maxCount": 2
           },
           {
             "type": "rottencreatures:swampy",
-            "weight": 15,
+            "weight": 793,
             "minCount": 1,
             "maxCount": 2
           },
           {
             "type": "rottencreatures:undead_miner",
-            "weight": 15,
+            "weight": 793,
             "minCount": 1,
             "maxCount": 2
           },
           {
             "type": "rottencreatures:mummy",
-            "weight": 10,
+            "weight": 528,
             "minCount": 1,
             "maxCount": 1
           },
           {
             "type": "rottencreatures:zap",
-            "weight": 10,
+            "weight": 528,
             "minCount": 1,
             "maxCount": 2
           },
           {
+            "type": "rottencreatures:glacial_hunter",
+            "weight": 264,
+            "minCount": 1,
+            "maxCount": 1
+          },
+          {
+            "type": "rottencreatures:immortal",
+            "weight": 159,
+            "minCount": 1,
+            "maxCount": 1
+          },
+          {
+            "type": "rottencreatures:dead_beard",
+            "weight": 106,
+            "minCount": 1,
+            "maxCount": 1
+          },
+          {
             "type": "graveyard:ghoul",
-            "weight": 20,
+            "weight": 1057,
             "minCount": 1,
             "maxCount": 2
           },
           {
             "type": "mutantmonsters:mutant_zombie",
-            "weight": 8,
+            "weight": 120,
             "minCount": 1,
             "maxCount": 1
           },
           {
             "type": "mutantmore:mutant_husk",
-            "weight": 6,
+            "weight": 120,
+            "minCount": 1,
+            "maxCount": 1
+          },
+          {
+            "type": "mutantmore:mutant_frozen_zombie",
+            "weight": 120,
+            "minCount": 1,
+            "maxCount": 1
+          },
+          {
+            "type": "mutantmore:mutant_jungle_zombie",
+            "weight": 40,
             "minCount": 1,
             "maxCount": 1
           }

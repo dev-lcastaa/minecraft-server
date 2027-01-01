@@ -266,6 +266,37 @@ class LunarEventsCompatTest(unittest.TestCase):
         listed = set(re.findall(r'"([a-z_]+:[a-z_]+)"', block[:block.index(");")]))
         self.assertEqual(listed, {id for id, *_ in build.ENDER})
 
+    def test_horde_moon_shares_and_effects(self):
+        modifiers = PACK / f"data/{NS}/{CORE}/lunar/event_modifier"
+        spawners = json.loads((modifiers / "horde_moon_mob_spawn_settings.json").read_text())
+        entries = spawners["settings"]["spawn_settings"]["spawners"]["monster"]
+        mobs = {e["type"]: e["weight"] * (e["minCount"] + e["maxCount"]) / 2 for e in entries}
+        share = {id: count / sum(mobs.values()) for id, count in mobs.items()}
+        jungle = "mutantmore:mutant_jungle_zombie"
+        others = [share[id] for id in share if ":mutant_" in id and id != jungle]
+        self.assertAlmostEqual(sum(others), 0.0036, places=4)
+        self.assertAlmostEqual(share[jungle], 0.0004, places=4)
+        effects = json.loads((modifiers / "horde_moon_mob_effects.json").read_text())["settings"]["effects"]
+        self.assertEqual({e["mob_effect"]["effect"] for e in effects},
+                         {"minecraft:strength", "minecraft:slowness"})
+        rules = (SOURCE / "src/serverfixes/lunar/Rules.java").read_text()
+        listed = set()
+        for name in ("HORDE_ZOMBIES", "HORDE_MUTANTS"):
+            block = rules[rules.index(f"{name} = Set.of("):]
+            listed |= set(re.findall(r'"([a-z_]+:[a-z_]+)"', block[:block.index(");")]))
+        self.assertEqual(listed, set(share))
+
+    def test_super_horde_mutants_are_rare_and_zombies_are_strong_and_slow(self):
+        modifiers = PACK / f"data/{NS}/{CORE}/lunar/event_modifier"
+        spawners = json.loads((modifiers / "super_horde_moon_mob_spawn_settings.json").read_text())
+        entries = spawners["settings"]["spawn_settings"]["spawners"]["monster"]
+        mobs = {e["type"]: e["weight"] * (e["minCount"] + e["maxCount"]) / 2 for e in entries}
+        mutants = sum(count for id, count in mobs.items() if ":mutant_" in id)
+        self.assertAlmostEqual(mutants / sum(mobs.values()), 0.0034, places=3)
+        effects = json.loads((modifiers / "super_horde_moon_mob_effects.json").read_text())["settings"]["effects"]
+        self.assertEqual({(e["mob_effect"]["effect"], e["mob_effect"]["amplifier"]) for e in effects},
+                         {("minecraft:strength", 1), ("minecraft:slowness", 0)})
+
     def test_moon_night_runs_7pm_to_7am_without_rain_interruptions(self):
         settings = json.loads((PACK / "data/minecraft/enhancedcelestials2core/lunar/dimension_settings/overworld.json")
                               .read_text())

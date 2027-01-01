@@ -58,6 +58,8 @@ public final class LunarEvents {
     /** Older builds only tagged shulkers; both tags still leave with the moon. */
     static final String SHULKER_TAG = "lunar_events_compat.ender_moon_shulker";
     static final String ENDER_TAG = "lunar_events_compat.ender_moon_mob";
+    static final String HORDE_TAG = "lunar_events_compat.horde_zombie";
+    static final Map<Entity, Long> HORDE_DEATHS = new WeakHashMap<>();
     static final UUID HEALTH_ID = UUID.fromString("5d1c7a52-5f0e-4a8e-9a43-6f2b0c1e7a01");
     static final UUID ARMOR_ID = UUID.fromString("5d1c7a52-5f0e-4a8e-9a43-6f2b0c1e7a02");
     static final UUID TOUGHNESS_ID = UUID.fromString("5d1c7a52-5f0e-4a8e-9a43-6f2b0c1e7a03");
@@ -111,10 +113,30 @@ public final class LunarEvents {
         Level level = event.level;
         if (event.phase != TickEvent.Phase.END || level.m_5776_()) return;
         long time = level.m_46467_();
+        if (time % 10 == 0 && level instanceof ServerLevel server) burnHorde(server, time);
         if (time % 20 != 0) return;
         String moon = lookup(level);
         MOONS.put(level, moon);
         if (level instanceof ServerLevel server) trackEnderMoon(server, moon, time);
+    }
+
+    /** At 5:30am every horde zombie bursts into flames, then dies two seconds later. */
+    static void burnHorde(ServerLevel level, long time) {
+        if (!Rules.hordeBurnTime(level.m_46468_())) return;
+        List<Mob> burning = new ArrayList<>();
+        for (Entity entity : level.m_8583_())
+            if (entity instanceof Mob mob && mob.m_6084_() && mob.m_19880_().contains(HORDE_TAG)) burning.add(mob);
+        for (Mob mob : burning) {
+            Long death = HORDE_DEATHS.get(mob);
+            if (death == null) {
+                HORDE_DEATHS.put(mob, time + Rules.HORDE_BURN_SECONDS * 20L);
+                mob.m_20254_(Rules.HORDE_BURN_SECONDS);
+            } else if (time >= death) {
+                // Still alight when it dies, so mutant zombies cannot get back up.
+                mob.m_20254_(Rules.HORDE_BURN_SECONDS * 5);
+                mob.m_6074_();
+            }
+        }
     }
 
     /** Warns a minute before the Ender Moon sets, then sends every mob it brought back to the void. */
@@ -162,6 +184,11 @@ public final class LunarEvents {
         if (moon == null) return;
         String spawnType = event.getSpawnType().name();
         if (Rules.blocksPeacefulSpawn(moon, mob instanceof Enemy, spawnType)) {
+            event.setSpawnCancelled(true);
+            return;
+        }
+        if (Rules.blocksLateHordeSpawn(moon, Rules.isHordeZombie(typeId(mob), mob instanceof Zombie), spawnType,
+                level.m_46468_())) {
             event.setSpawnCancelled(true);
             return;
         }
@@ -225,6 +252,10 @@ public final class LunarEvents {
         if (ender && !event.loadedFromDisk() && !mob.m_8077_() && Rules.tagsEnderMob(Rules.ENDER, typeId(mob),
                 mob.getSpawnType() == null ? null : mob.getSpawnType().name()))
             mob.m_20049_(ENDER_TAG);
+        // Every zombie that arrives during a horde night is marked; named ones are someone's pets.
+        if (Rules.HORDE.equals(moon(level)) && !event.loadedFromDisk() && !mob.m_8077_()
+                && Rules.isHordeZombie(typeId(mob), mob instanceof Zombie))
+            mob.m_20049_(HORDE_TAG);
         if (!canBrawl(mob)) return;
         mob.f_21346_.m_25352_(0, new ChaosTargetGoal(mob));
         // Mobs with no attack of their own (most animals) get a simple melee so every mob can fight.
