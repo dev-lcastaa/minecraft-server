@@ -2104,11 +2104,15 @@ to 100%.
 
 On chests and other screens with your inventory under them, a column of buttons
 on the left picks what the 9×3 rows show: **I** for your inventory, or 1–5 for
-that backpack page. A page has five rows, so scroll with the wheel or the arrow
+that backpack page (on a villager's trade screen the buttons run along the top
+of those rows, clear of the trade list). A page has five rows, so scroll with the wheel or the arrow
 buttons. Nothing is moved by looking; shift-click and dragging work on whatever
 is shown. The hotbar never changes. With a Trash Upgrade
 fitted, a trash slot sits right of the hotbar: drop a held stack on it to
-destroy it when the screen closes, or click it empty-handed to take it back. `tools/backpack-tabs/build.py` builds the
+destroy it when the screen closes, or click it empty-handed to take it back. Dark mode (Mindful Darkness) only darkens textures in the folders listed under
+`paths` in `client-config/config/mindfuldarkness-client.toml`. A screen that
+stays light needs its texture folder added there; draw our own screen art from
+textures under `textures/gui` rather than with colour fills. `tools/backpack-tabs/build.py` builds the
 `backpack-tabs` mod; the server and both clients need it. Rebuild it after
 updating Better Inventory.
 
@@ -2146,7 +2150,12 @@ tap. The script is `water_fixtures.js`.
 Death, frost, freezing and illusion totems trigger from any of Better
 Inventory's four off-hand slots. `offhand_totems.js` selects that slot for a
 moment when a hit may set the totem off, then switches back. A totem already in
-either hand is used first.
+either hand is used first. Friends and Foes' freezing and illusion totems act
+before a hit does its damage, so the `backpack_tabs` mod shows them the stored
+slots directly instead.
+
+Hardcore Totem Nerf's cooldown between totem uses is 5 minutes
+([`hardcoretotemnerf.json`](./server-config/config/hardcoretotemnerf.json)).
 
 #### Drink temperatures
 

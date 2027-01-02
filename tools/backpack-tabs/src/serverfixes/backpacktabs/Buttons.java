@@ -11,8 +11,10 @@ import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.gui.screens.inventory.CreativeModeInventoryScreen;
+import net.minecraft.client.gui.screens.inventory.MerchantScreen;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.Slot;
@@ -22,7 +24,7 @@ import net.minecraftforge.client.event.ScreenEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 
-/** The buttons left of a container screen, its trash slot, and the wheel over its inventory rows. */
+/** The backpack buttons beside a container screen's inventory rows, its trash slot, and the wheel over its inventory rows. */
 @Mod.EventBusSubscriber(modid = "backpack_tabs", value = Dist.CLIENT)
 public final class Buttons {
     private static final int SIZE = 12;
@@ -62,22 +64,28 @@ public final class Buttons {
         if (state == null) return null;
 
         Slot first = container.m_6262_().f_38839_.get(state.indices[0]);
-        int x = container.getGuiLeft() + first.f_40220_ - 8 - SIZE - 3;
         List<Button> buttons = new ArrayList<>();
         if (loadout.pages() >= 1) {
-            // Tabs start level with the inventory rows and stay beside them: wider screens, such as
-            // Sophisticated Storage's, have their own panel just above.
-            int y = container.getGuiTop() + first.f_40221_ - 1;
+            // A villager's trade list is where the side column would go, so its tabs run along the
+            // top of the inventory rows instead. Elsewhere they start level with the rows and stay
+            // beside them: wider screens, such as Sophisticated Storage's, have their own panel above.
+            boolean across = screen instanceof MerchantScreen;
+            int x = container.getGuiLeft() + first.f_40220_ + (across ? -1 : -8 - SIZE - 3);
+            int y = container.getGuiTop() + first.f_40221_ - (across ? SIZE + 2 : 1);
+            int stepX = across ? STEP : 0;
+            int stepY = across ? 0 : STEP;
             buttons.add(new Button(0, x, y, "I", "Your inventory", state.tab == 0, true));
             for (int tab = 1; tab <= loadout.pages(); tab++) {
-                buttons.add(new Button(tab, x, y + tab * STEP, Integer.toString(tab), "Backpack page " + tab,
-                    state.tab == tab, loadout.tabAvailable(tab)));
+                buttons.add(new Button(tab, x + tab * stepX, y + tab * stepY, Integer.toString(tab),
+                    "Backpack page " + tab, state.tab == tab, loadout.tabAvailable(tab)));
             }
-            // The scroll arrows sit in their own column to the left.
-            buttons.add(new Button(UP, x - SIZE - 1, y + STEP, "\u25B2", "Scroll up", false,
+            // The scroll arrows sit apart: after the row of tabs, or in their own column to the left.
+            int upX = across ? x + 6 * STEP + 3 : x - SIZE - 1;
+            int upY = across ? y : y + STEP;
+            buttons.add(new Button(UP, upX, upY, "\u25B2", "Scroll up", false,
                 state.tab != 0 && state.row > 0));
-            buttons.add(new Button(DOWN, x - SIZE - 1, y + 2 * STEP, "\u25BC", "Scroll down", false,
-                state.tab != 0 && state.row < Views.PAGE_ROWS - Views.SHOWN_ROWS));
+            buttons.add(new Button(DOWN, across ? upX + STEP : upX, across ? upY : upY + STEP, "\u25BC",
+                "Scroll down", false, state.tab != 0 && state.row < Views.PAGE_ROWS - Views.SHOWN_ROWS));
         }
         // Right of the screen, level with the hotbar.
         int trashX = loadout.trashOpen() ? container.getGuiLeft() + first.f_40220_ + 171 : -1;
@@ -85,23 +93,17 @@ public final class Buttons {
         return new Panel(container, player, state, buttons, trashX, trashY);
     }
 
+    /** Drawn from textures under textures/gui so that Mindful Darkness darkens them with the screen. */
+    private static void sprite(GuiGraphics graphics, String name, int x, int y, int size) {
+        graphics.m_280163_(new ResourceLocation("backpack_tabs", "textures/gui/" + name + ".png"),
+            x, y, 0.0F, 0.0F, size, size, size, size);
+    }
+
     private static void drawTrash(GuiGraphics graphics, Panel panel, boolean over) {
-        int x = panel.trashX;
-        int y = panel.trashY;
-        graphics.m_280509_(x, y, x + TRASH_SIZE, y + TRASH_SIZE, 0xFF373737);
-        graphics.m_280509_(x + 1, y + 1, x + TRASH_SIZE, y + TRASH_SIZE, 0xFFFFFFFF);
-        graphics.m_280509_(x + 1, y + 1, x + TRASH_SIZE - 1, y + TRASH_SIZE - 1, over ? 0xFFB5B5B5 : 0xFF8B8B8B);
         ItemStack trashed = PlayerLoadout.of(panel.player).trash.m_8020_(0);
-        if (!trashed.m_41619_()) {
-            graphics.m_280480_(trashed, x + 1, y + 1);
-            return;
-        }
-        // An empty bin: lid, handle and ribbed body.
-        graphics.m_280509_(x + 7, y + 3, x + 11, y + 4, 0xFF373737);
-        graphics.m_280509_(x + 4, y + 4, x + 14, y + 6, 0xFF373737);
-        graphics.m_280509_(x + 5, y + 7, x + 13, y + 15, 0xFF373737);
-        graphics.m_280509_(x + 7, y + 8, x + 8, y + 14, 0xFF8B8B8B);
-        graphics.m_280509_(x + 10, y + 8, x + 11, y + 14, 0xFF8B8B8B);
+        String name = trashed.m_41619_() ? "trash" : "trash_full";
+        sprite(graphics, over ? name + "_hover" : name, panel.trashX, panel.trashY, TRASH_SIZE);
+        if (!trashed.m_41619_()) graphics.m_280480_(trashed, panel.trashX + 1, panel.trashY + 1);
     }
 
     private static void show(Panel panel, int tab, int row) {
@@ -121,9 +123,8 @@ public final class Buttons {
         for (Button button : panel.buttons) {
             boolean over = button.over(event.getMouseX(), event.getMouseY());
             if (over) hovered = button;
-            int face = button.active ? 0xFF3C8527 : over && button.enabled ? 0xFFAAAAAA : 0xFF8B8B8B;
-            graphics.m_280509_(button.x, button.y, button.x + SIZE, button.y + SIZE, 0xFF000000);
-            graphics.m_280509_(button.x + 1, button.y + 1, button.x + SIZE - 1, button.y + SIZE - 1, face);
+            String face = button.active ? "button_active" : over && button.enabled ? "button_hover" : "button";
+            sprite(graphics, face, button.x, button.y, SIZE);
             int ink = button.enabled ? 0xFFFFFFFF : 0xFF555555;
             graphics.m_280056_(font, button.label, button.x + (SIZE - font.m_92895_(button.label) + 1) / 2,
                 button.y + 2, ink, false);

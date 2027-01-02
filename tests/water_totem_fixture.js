@@ -116,6 +116,6 @@ const totem = 'minecraft:totem_of_undying'
 assert.deepStrictEqual(hit(totem, 30, true), [totem, 'minecraft:air'])
 assert.deepStrictEqual(hit(totem, 30, false), [totem, totem])
 assert.deepStrictEqual(hit(totem, 5, false), ['minecraft:lantern', totem])
-const freezing = 'friendsandfoes:totem_of_freezing'
-assert.deepStrictEqual(hit(freezing, 12, false), [freezing, freezing])
+const frost = 'fangs_n_claws:totem_of_frost'
+assert.deepStrictEqual(hit(frost, 16, false), [frost, frost])
 console.log('ok')

@@ -3,7 +3,10 @@ package serverfixes.backpacktabs;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraftforge.fml.ModList;
 import net.minecraftforge.fml.common.Mod;
+import net.minecraftforge.fml.event.lifecycle.FMLLoadCompleteEvent;
+import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 import net.minecraftforge.network.NetworkRegistry;
 import net.minecraftforge.network.simple.SimpleChannel;
 
@@ -28,6 +31,9 @@ public final class BackpackTabs {
     }
 
     public BackpackTabs() {
+        FMLJavaModLoadingContext.get().getModEventBus().addListener((FMLLoadCompleteEvent event) -> {
+            if (ModList.get().isLoaded("friendsandfoes")) event.enqueueWork(OffhandTotems::register);
+        });
         CHANNEL.registerMessage(0, Show.class, Show::write, Show::read, (show, context) -> {
             context.get().enqueueWork(() -> {
                 ServerPlayer player = context.get().getSender();

@@ -87,6 +87,7 @@
   "minecraft:potato",
   "minecraft:pufferfish",
   "minecraft:rabbit",
+  "minecraft:rotten_flesh",
   "minecraft:salmon",
   "minecraft:sweet_berries",
   "minecraft:tropical_fish",
@@ -111,6 +112,8 @@
   "oceanic_delight:shrimp_slices",
   "oceanic_delight:squid_tentacles",
   "quark:crab_leg",
+  "rottencreatures:frozen_rotten_flesh",
+  "rottencreatures:magma_rotten_flesh",
   "unusualend:raw_bluk",
   "unusualend:warped_berries",
   "yungscavebiomes:prickly_peach"

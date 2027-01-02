@@ -18,9 +18,9 @@ const OFFHAND_TOTEMS = {
   'moretotems:rotting_totem_of_undying': 0,
   'unusualend:linked_totem_undying': 0,
   'immersive_pillagers:crude_totem_of_undying': 0,
-  'fangs_n_claws:totem_of_frost': 0.25,
-  'friendsandfoes:totem_of_freezing': 0.5,
-  'friendsandfoes:totem_of_illusion': 0.5
+  // Friends and Foes' freezing and illusion totems act too early for this swap; the
+  // backpack_tabs mod shows them the stored slots instead.
+  'fangs_n_claws:totem_of_frost': 0.25
 }
 const switchedOffhands = {}
 

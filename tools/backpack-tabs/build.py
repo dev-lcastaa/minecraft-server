@@ -24,7 +24,8 @@ def classpath():
     base = season.classpath()
     if base is None:
         return None
-    return os.pathsep.join([base, *map(str, (ROOT / "mods").glob("betterinventory-*.jar"))])
+    return os.pathsep.join([base, *map(str, (ROOT / "mods").glob("betterinventory-*.jar")),
+                           *map(str, (ROOT / "mods").glob("friendsandfoes-*.jar"))])
 
 
 def compile_classes(classes):
@@ -39,7 +40,7 @@ def compile_classes(classes):
 
 def resources():
     paths = [SOURCE / "pack.mcmeta"]
-    paths.extend(path for folder in ("META-INF",)
+    paths.extend(path for folder in ("META-INF", "assets")
                  for path in (SOURCE / folder).rglob("*") if path.is_file())
     return {path.relative_to(SOURCE).as_posix(): path.read_bytes() for path in paths}
 
