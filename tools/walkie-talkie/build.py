@@ -17,14 +17,15 @@ JAR_NAME = "walkie-talkie-1.20.1-1.0.0.jar"
 
 
 def classpath():
-    """Real SRG Minecraft/Forge classes (see jade-season-compat) plus Simple Voice Chat."""
+    """Real SRG Minecraft/Forge classes (see jade-season-compat) plus Simple Voice Chat and Better Inventory."""
     spec = importlib.util.spec_from_file_location("season_build", ROOT / "tools/jade-season-compat/build.py")
     season = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(season)
     base = season.classpath()
     if base is None:
         return None
-    return os.pathsep.join([base, *map(str, (ROOT / "mods").glob("voicechat-*.jar"))])
+    return os.pathsep.join([base, *map(str, (ROOT / "mods").glob("voicechat-*.jar")),
+                           *map(str, (ROOT / "mods").glob("betterinventory-*.jar"))])
 
 
 def compile_classes(classes):

@@ -1736,6 +1736,11 @@ Delight addons eligible and tunes rewards against cooking XP:
   **0.25 points per worth** (was 1.0, minimum 3)
   and currency `unit_worth` is **0.9** (about 11% more emeralds). Example: 12
   beef stews pay 17 emeralds + 17 XP points instead of 15 + 69.
+- Harder food pays more. Each contract's emeralds and XP are multiplied by the
+  tier of the food it asks for: x1.25, x2, x3 and x4 for tiers 1-4, averaged by
+  each line's worth. Tier 2 orders add Bottles o' Enchanting, tier 3 orders add
+  1-4 diamonds and tier 4 orders 2-8. Contracts already on a board keep their
+  old pay until it refreshes.
 - Feast delivery ignores NBT, so fresh and spent feasts are both accepted and
   consumed; there is no cook→deliver XP loop.
 - The board village-injection lookup is fixed for production servers. The
@@ -2139,9 +2144,10 @@ stay in the top row. Server and both clients need the jar.
 
 The SCP water cooler and every Cozy Home sink counter give drinking water of
 Thirst's "Acceptable" quality. A glass bottle on the cooler fills it. A sink
-holds three bottles, like a cauldron. Cozy Home gives only the oak and bamboo
-sinks a working tap, so the script runs it for the other woods; the bamboo sink
-has no water model and fills unseen. To use one: take water with a bottle (one level) or a
+holds three bottles, like a cauldron. Cozy Home's own tap only works with water
+or a waterloggable block under the sink, and most woods have none, so the script
+runs the tap everywhere else; no plumbing is needed. The bamboo sink has no
+water model and fills unseen. To use one: take water with a bottle (one level) or a
 bucket (only when full), or pour either back in. An empty hand still works the
 tap. The script is `water_fixtures.js`.
 
@@ -2410,6 +2416,9 @@ non-food objectives. Re-run `build.py` after changing food mods.
 - Kettle brews take 2-6 seconds (stage 2, base drink 4, long or spiced 5,
   strong 6). Skillet recipes take 3-8 seconds by food tier.
 - The skillet grid screen dims the background and shows item tooltips.
+- While carrying something, right-click still uses doors, trapdoors, fence
+  gates, buttons, levers, bells and waystones; sneak to set the load down
+  against one. Chests and other containers stay closed while carrying.
 - Carry On can pick up another player's Doggy Talents dog
   (`carryOtherPlayersDogs` in `pack_overhaul_compat-common.toml`).
 - Zombification has a description, and its tipped arrows last 3 minutes.
@@ -2424,9 +2433,12 @@ non-food objectives. Re-run `build.py` after changing food mods.
 [`walkie-talkie`](./tools/walkie-talkie/) (server and clients) adds a radio for
 Simple Voice Chat. Craft it with iron ingots in the corners and bottom middle,
 a lightning rod on top, redstone either side of and below a block of gold.
-Right-click changes channel (1-12), sneak and right-click goes back. Holding it
-in either hand while you talk sends your voice to everyone carrying one on the
-same channel, in any dimension. Within 32 blocks ordinary voice chat is used.
+Right-click opens its menu: a power switch and one channel per dimension in the
+pack, named after it. A channel is a shared frequency, so both of you pick the
+same one, wherever you are. While it is switched on in either hand or any Better
+Inventory off-hand slot, your voice goes over the radio to everyone carrying a
+switched-on one on the same channel, in place of proximity chat. Switched off,
+it neither sends nor receives.
 A radio stored in a backpack or tool belt does not receive.
 
 #### Validation and rollout

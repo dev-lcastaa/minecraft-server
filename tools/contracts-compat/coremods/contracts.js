@@ -75,6 +75,27 @@ function initializeCoreMod() {
         return method;
       }
     },
+    contracts_tier_pay: {
+      target: {
+        type: 'METHOD',
+        class: 'dev.flomik.farmerscontracts.contract.ContractGenerator',
+        methodName: 'simulate',
+        methodDesc: '(Ldev/flomik/farmerscontracts/contract/Customer;Ldev/flomik/farmerscontracts/contract/ContractRarity;' +
+          'Lnet/minecraft/util/RandomSource;)Ljava/util/Optional;'
+      },
+      transformer: function(method) {
+        var count = 0;
+        for (var node = method.instructions.getFirst(); node !== null; node = node.getNext()) {
+          if (node.getOpcode() !== Opcodes.ARETURN) continue;
+          // Every generated contract is repriced by the tier of food it asks for.
+          method.instructions.insertBefore(node, new MethodInsnNode(Opcodes.INVOKESTATIC, COMPAT, 'payByTier',
+            '(Ljava/util/Optional;)Ljava/util/Optional;', false));
+          count++;
+        }
+        if (count === 0) throw new Error('Contracts compat: no generated contract to reprice');
+        return method;
+      }
+    },
     contracts_village_pool: {
       target: {
         type: 'METHOD',

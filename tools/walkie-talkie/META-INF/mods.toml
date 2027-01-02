@@ -14,3 +14,10 @@ mandatory=true
 versionRange="[1.20.1-2.6,)"
 ordering="AFTER"
 side="BOTH"
+
+[[dependencies.walkie_talkie]]
+modId="betterinventory"
+mandatory=true
+versionRange="[2.1,)"
+ordering="AFTER"
+side="BOTH"

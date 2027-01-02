@@ -2,6 +2,7 @@ import importlib.util
 import json
 from pathlib import Path
 import subprocess
+import tempfile
 import unittest
 from zipfile import ZipFile
 
@@ -34,6 +35,30 @@ class ContractsCompatTest(unittest.TestCase):
              str(ROOT / "tests/ContractsCoremodTest.java"), str(ROOT)],
             cwd=ROOT, capture_output=True, text=True)
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+
+    def test_harder_food_pays_more(self):
+        source = """
+import serverfixes.contracts.TierPay;
+class Pay {
+  static void check(boolean value) { if (!value) throw new AssertionError(); }
+  public static void main(String[] args) {
+    check(TierPay.factor(new int[] {1}, new double[] {10}) == 1.25);
+    check(TierPay.factor(new int[] {4}, new double[] {10}) == 4.0);
+    check(TierPay.factor(new int[] {1, 3}, new double[] {10, 30}) == (1.25 * 10 + 3.0 * 30) / 40);
+    check(TierPay.diamonds(1, 60) == 0 && TierPay.diamonds(2, 60) == 0);
+    check(TierPay.diamonds(3, 1) == 1 && TierPay.diamonds(3, 200) == 4);
+    check(TierPay.diamonds(4, 1) == 2 && TierPay.diamonds(4, 200) == 8);
+    check(TierPay.experienceBottles(2, 20) == 10 && TierPay.experienceBottles(3, 20) == 0);
+  }
+}
+"""
+        with tempfile.TemporaryDirectory() as temporary:
+            (Path(temporary) / "Pay.java").write_text(source)
+            subprocess.run(["java", "-m", "jdk.compiler/com.sun.tools.javac.Main", "-d", temporary,
+                            str(SOURCE / "src/serverfixes/contracts/TierPay.java"),
+                            str(Path(temporary) / "Pay.java")], check=True, capture_output=True)
+            result = subprocess.run(["java", "-cp", temporary, "Pay"], capture_output=True, text=True)
+            self.assertEqual(result.returncode, 0, result.stderr)
 
     def test_generated_datapack_jar_and_manifest_are_reproducible(self):
         expected = self.build.datapack_files(self.result, self.feasts)

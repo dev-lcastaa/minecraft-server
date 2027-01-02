@@ -22,7 +22,7 @@ function exchangeHeld(event, result) {
 }
 
 function fixtureSound(event, sound) {
-  const block = event.block
+  var block = event.block
   event.server.runCommandSilent('execute in ' + block.level.dimension + ' run playsound ' + sound +
     ' block @a ' + block.x + ' ' + block.y + ' ' + block.z)
 }
@@ -46,35 +46,38 @@ function setSinkWater(block, level) {
   block.set(block.id, properties)
 }
 
-// Cozy Home only wires a tap into the oak and bamboo sinks. Oak fills itself;
-// for every other wood this script runs the tap: water below, one level every
-// three seconds, until full or turned off. Bamboo's own tap sets the same flag.
+// Cozy Home's own tap needs water or a waterloggable block under the sink and says
+// nothing without it, and most woods have no tap at all. This script runs every tap
+// that the mod can't: one level every three seconds until full or turned off. The
+// oak sink with water under it keeps the mod's own tap.
 const $Waterloggable = Java.loadClass('net.minecraft.world.level.block.SimpleWaterloggedBlock')
+const OAK_SINK = 'cozy_home:oak_sink_counter'
 const fillingSinks = {}
 const SINK_STEP_TICKS = 10
 const SINK_STEPS_PER_LEVEL = 6
 
 function hasWaterBelow(block) {
-  const below = block.down
+  var below = block.down
   return String(below.id) === 'minecraft:water' || below.blockState.block instanceof $Waterloggable
 }
 
+// A flag of its own: the mod's tick switches its 'on' flag off when there is no water below.
 function isTapOn(block) {
-  return block.entity.persistentData.getBoolean('on')
+  return block.entity.persistentData.getBoolean('tap')
 }
 
 function setTap(block, on) {
-  block.entity.persistentData.putBoolean('on', on)
+  block.entity.persistentData.putBoolean('tap', on)
   block.entity.setChanged()
 }
 
 function fillFromTap(server, level, x, y, z, id, key) {
   if (fillingSinks[key]) return
   fillingSinks[key] = true
-  let steps = 0
-  const step = () => {
-    let block = level.getBlock(x, y, z)
-    if (String(block.id) !== id || !isTapOn(block) || !hasWaterBelow(block) || getSinkWater(block) >= 3) {
+  var steps = 0
+  var step = () => {
+    var block = level.getBlock(x, y, z)
+    if (String(block.id) !== id || !isTapOn(block) || getSinkWater(block) >= 3) {
       if (String(block.id) === id) setTap(block, false)
       delete fillingSinks[key]
       return
@@ -88,24 +91,15 @@ function fillFromTap(server, level, x, y, z, id, key) {
 }
 
 function useTap(event) {
-  const block = event.block
-  const id = String(block.id)
-  if (id === 'cozy_home:oak_sink_counter') return
-  const level = block.level
-  const x = block.x
-  const y = block.y
-  const z = block.z
-  const key = level.dimension + ' ' + x + ' ' + y + ' ' + z
-  if (id === HIDDEN_SINK) {
-    // Let the mod toggle its tap first, then follow it.
-    event.server.scheduleInTicks(1, () => {
-      let now = level.getBlock(x, y, z)
-      if (String(now.id) === id && isTapOn(now)) fillFromTap(event.server, level, x, y, z, id, key)
-    })
-    return
-  }
-  const on = !isTapOn(block)
-  if (on && !hasWaterBelow(block)) return
+  var block = event.block
+  var id = String(block.id)
+  if (id === OAK_SINK && hasWaterBelow(block)) return
+  var level = block.level
+  var x = block.x
+  var y = block.y
+  var z = block.z
+  var key = level.dimension + ' ' + x + ' ' + y + ' ' + z
+  var on = !isTapOn(block)
   setTap(block, on)
   fixtureSound(event, 'cozy_home:sink_turned_on')
   if (on) fillFromTap(event.server, level, x, y, z, id, key)
@@ -120,12 +114,12 @@ BlockEvents.rightClicked(['scp_ultimate:water_cooler', 'scp_ultimate:water_coole
 })
 
 BlockEvents.rightClicked(SINK_WOODS.map(wood => 'cozy_home:' + wood + '_sink_counter'), event => {
-  const held = String(event.item.id)
+  var held = String(event.item.id)
   if (held === 'minecraft:air') {
     if (String(event.hand) === 'MAIN_HAND') useTap(event)
     return
   }
-  const level = getSinkWater(event.block)
+  var level = getSinkWater(event.block)
   if (held === 'minecraft:glass_bottle') {
     if (level > 0) {
       setSinkWater(event.block, level - 1)

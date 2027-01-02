@@ -48,7 +48,7 @@ assert.deepStrictEqual([r.level, r.left, r.given.length], [2, 1, 0])
 r = click('scp_ultimate:water_cooler_upper', 0, 'minecraft:glass_bottle')
 assert.deepStrictEqual([r.given[0].id, r.left, r.cancelled], ['minecraft:potion', 0, true])
 
-// The tap on a wood the mod left without one.
+// Taps the mod can't run: other woods, and the oak sink with no water under it.
 function tap(id, below) {
   const data = {}
   const queue = []
@@ -63,14 +63,13 @@ function tap(id, below) {
     cancel() { this.cancelled = true }, player: {},
     server: { runCommandSilent() {}, scheduleInTicks: (t, fn) => queue.push(fn) } }
   handlers.filter(h => h.ids.includes(id)).forEach(h => h.fn(event))
-  // Bamboo's own tap turns the flag on after the script has seen the click.
-  if (id.includes('bamboo')) data.on = true
   for (let i = 0; i < 100 && queue.length; i++) queue.shift()()
-  return { level: Number(block.properties.blockstate), hidden: data.water || 0, cancelled: event.cancelled, on: !!data.on }
+  return { level: Number(block.properties.blockstate), hidden: data.water || 0, cancelled: event.cancelled, on: !!data.tap }
 }
 assert.deepStrictEqual(tap('cozy_home:spruce_sink_counter', 'minecraft:water'),
   { level: 3, hidden: 0, cancelled: true, on: false })
-assert.strictEqual(tap('cozy_home:spruce_sink_counter', 'minecraft:stone').level, 0)
+assert.strictEqual(tap('cozy_home:spruce_sink_counter', 'minecraft:stripped_oak_log').level, 3)
+assert.strictEqual(tap('cozy_home:oak_sink_counter', 'minecraft:stone').level, 3)
 assert.strictEqual(tap('cozy_home:oak_sink_counter', 'minecraft:water').cancelled, false)
 assert.strictEqual(tap('cozy_home:bamboo_sink_counter', 'minecraft:water').hidden, 3)
 

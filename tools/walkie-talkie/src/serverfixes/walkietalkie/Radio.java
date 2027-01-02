@@ -1,24 +1,30 @@
 package serverfixes.walkietalkie;
 
+import java.util.Set;
+
 /** Who hears whom over the air. Plain values, so the voice thread never touches the world. */
 public final class Radio {
-    public static final int CHANNELS = 12;
-    /** Closer than this, ordinary voice chat (48 blocks) carries well enough on its own. */
-    public static final double NEARBY = 32.0;
+    /** Channels are named after dimensions; a new radio starts on this one. */
+    public static final String DEFAULT_CHANNEL = "minecraft:overworld";
 
-    /** held is the channel of the radio in a hand, or 0; carried has bit n set for each channel on the player. */
-    public record State(int held, int carried, String dimension, double x, double y, double z) { }
+    /** held is the channel of a switched-on radio in a hand or off-hand slot, or null; carried lists every one on. */
+    public record State(String held, Set<String> carried) { }
 
     private Radio() { }
 
-    public static int next(int channel, boolean back) {
-        return Math.floorMod(channel - 1 + (back ? -1 : 1), CHANNELS) + 1;
+    /** The radio replaces ordinary voice chat for these two, however close they are. */
+    public static boolean overTheAir(State speaker, State listener) {
+        return speaker.held() != null && listener.carried().contains(speaker.held());
     }
 
-    public static boolean overTheAir(State speaker, State listener) {
-        if (speaker.held() == 0 || (listener.carried() & 1 << speaker.held()) == 0) return false;
-        if (!speaker.dimension().equals(listener.dimension())) return true;
-        double dx = speaker.x() - listener.x(), dy = speaker.y() - listener.y(), dz = speaker.z() - listener.z();
-        return dx * dx + dy * dy + dz * dz > NEARBY * NEARBY;
+    /** "minecraft:the_nether" as "The Nether"; used when no mod names the dimension. */
+    public static String title(String dimension) {
+        StringBuilder title = new StringBuilder();
+        for (String word : dimension.substring(dimension.indexOf(':') + 1).split("[_/]")) {
+            if (word.isEmpty()) continue;
+            if (title.length() > 0) title.append(' ');
+            title.append(Character.toUpperCase(word.charAt(0))).append(word.substring(1));
+        }
+        return title.toString();
     }
 }

@@ -15,21 +15,18 @@ JAR = "walkie-talkie-1.20.1-1.0.0.jar"
 ROUTING = """
 import serverfixes.walkietalkie.Radio;
 class Routing {
-  static Radio.State at(int held, int carried, String dimension, double x) {
-    return new Radio.State(held, carried, dimension, x, 64, 0);
-  }
   static void check(boolean value) { if (!value) throw new AssertionError(); }
   public static void main(String[] args) {
-    var speaker = at(3, 1 << 3, "overworld", 0);
-    check(Radio.overTheAir(speaker, at(0, 1 << 3, "overworld", 500)));
-    check(Radio.overTheAir(speaker, at(0, 1 << 3, "nether", 0)));
-    check(!Radio.overTheAir(speaker, at(0, 1 << 4, "overworld", 500)));
-    check(!Radio.overTheAir(speaker, at(0, 0, "overworld", 500)));
-    // Nearby players talk through ordinary voice chat.
-    check(!Radio.overTheAir(speaker, at(0, 1 << 3, "overworld", 10)));
-    // A radio that is carried but not in hand does not transmit.
-    check(!Radio.overTheAir(at(0, 1 << 3, "overworld", 0), at(3, 1 << 3, "overworld", 500)));
-    check(Radio.next(1, false) == 2 && Radio.next(12, false) == 1 && Radio.next(1, true) == 12);
+    var nether = "minecraft:the_nether";
+    var speaker = new Radio.State(nether, java.util.Set.of(nether));
+    check(Radio.overTheAir(speaker, new Radio.State(null, java.util.Set.of(nether))));
+    check(!Radio.overTheAir(speaker, new Radio.State(null, java.util.Set.of("minecraft:the_end"))));
+    // Switched off radios are carried by nobody's state.
+    check(!Radio.overTheAir(speaker, new Radio.State(null, java.util.Set.of())));
+    // A radio that is only carried does not transmit.
+    check(!Radio.overTheAir(new Radio.State(null, java.util.Set.of(nether)), speaker));
+    check(Radio.title(nether).equals("The Nether"));
+    check(Radio.title("faithfulbackrooms:infinite_interior").equals("Infinite Interior"));
   }
 }
 """

@@ -3,6 +3,6 @@
   "items": [
    "walkie_talkie:walkie_talkie"
   ],
-  "text": "A radio for voice chat. Hold it while you talk and everyone carrying a walkie talkie on the same channel hears you, however far away. Right-click for the next channel, sneak and right-click for the previous one. There are 12 channels."
+  "text": "A radio for voice chat. Right-click to switch it on or off and pick a channel, each named after a dimension. Keep it in a hand or any off-hand slot while you talk and everyone carrying one switched on to the same channel hears you over the radio, near or far."
  }
 ]

@@ -1,0 +1,14 @@
+# Use Cloth Config mod for the descriptions.
+---
+contributorCosmetic: ''
+cosmeticScreenKeybind: true
+globalTooltip: false
+noMicrosoftTelemetry: true
+debug:
+  tagsTooltip: true
+  debugTooltipMsg: true
+  tagsTooltipAppendKeybindHint: false
+  tagsPerPage: 6
+  NBTTooltip: true
+  F3CopyInInventory: true
+suppressExperimentalSettingsWarning: false

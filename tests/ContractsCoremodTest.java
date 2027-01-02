@@ -58,6 +58,18 @@ class ContractsCoremodTest {
             .analyze(BASE + "contract/ContractGenerator", simulate);
         rejects(engine, "contracts_xp", simulate);
 
+        transform(engine, "contracts_tier_pay", simulate);
+        int returns = 0;
+        for (var node : simulate.instructions)
+            if (node.getOpcode() == Opcodes.ARETURN) {
+                if (!(node.getPrevious() instanceof MethodInsnNode call) || !call.name.equals("payByTier"))
+                    throw new AssertionError("A generated contract skips tier pay");
+                returns++;
+            }
+        if (returns == 0) throw new AssertionError("No contract return found");
+        new org.objectweb.asm.tree.analysis.Analyzer<>(new org.objectweb.asm.tree.analysis.BasicVerifier())
+            .analyze(BASE + "contract/ContractGenerator", simulate);
+
         MethodNode inject = method(jar, "worldgen/VillagePoolInjector", "inject");
         transform(engine, "contracts_village_pool", inject);
         boolean mapped = false;

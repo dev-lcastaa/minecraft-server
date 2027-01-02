@@ -1,5 +1,11 @@
 {
   "item.walkie_talkie.walkie_talkie": "Walkie Talkie",
-  "walkie_talkie.channel": "Channel %s",
-  "walkie_talkie.hint": "Hold it to talk. Right-click: next channel, sneak: previous"
+  "walkie_talkie.selected": "> %s <",
+  "walkie_talkie.on": "Radio: On",
+  "walkie_talkie.off": "Radio: Off",
+  "walkie_talkie.hint": "Right-click for channels and power",
+  "dimension.minecraft.overworld": "Overworld",
+  "dimension.minecraft.the_nether": "Nether",
+  "dimension.minecraft.the_end": "The End",
+  "dimension.the_bumblezone.the_bumblezone": "Bumblezone"
 }

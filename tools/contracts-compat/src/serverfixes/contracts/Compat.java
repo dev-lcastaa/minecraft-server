@@ -1,5 +1,13 @@
 package serverfixes.contracts;
 
+import net.minecraft.tags.TagKey;
+import net.minecraft.tags.ItemTags;
+import dev.flomik.farmerscontracts.contract.GeneratedLine;
+import dev.flomik.farmerscontracts.contract.ContractGenerator;
+import java.util.stream.IntStream;
+import java.util.Optional;
+import java.util.List;
+import java.util.ArrayList;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
@@ -168,6 +176,51 @@ public final class Compat {
             json.addProperty("fluid", ForgeRegistries.FLUIDS.getKey(stack.getFluid()).toString());
             json.addProperty("count", stack.getAmount());
             return json;
+        }
+    }
+    private static final List<TagKey<Item>> TIERS = IntStream.rangeClosed(1, 4)
+        .mapToObj(tier -> ItemTags.create(new ResourceLocation("cravings", "reward_tier_" + tier))).toList();
+
+    /** The food's tier from the Cravings tags the pack fills from its food catalog. */
+    private static int tier(ItemStack stack) {
+        for (int tier = 4; tier > 1; tier--) {
+            if (stack.m_204117_(TIERS.get(tier - 1))) return tier;
+        }
+        return 1;
+    }
+
+    /** Called by the coremod on each generated contract: harder food pays more. */
+    public static Optional<ContractGenerator.SimulationResult> payByTier(
+            Optional<ContractGenerator.SimulationResult> generated) {
+        if (generated.isEmpty()) return generated;
+        ContractGenerator.SimulationResult result = generated.get();
+        List<GeneratedLine> objectives = result.objectives();
+        int[] tiers = objectives.stream().mapToInt(line -> tier(line.stack())).toArray();
+        double factor = TierPay.factor(tiers, objectives.stream().mapToDouble(GeneratedLine::worth).toArray());
+        int highest = IntStream.of(tiers).max().orElse(1);
+
+        List<GeneratedLine> rewards = new ArrayList<>();
+        int baseEmeralds = 0;
+        for (GeneratedLine line : result.rewards()) {
+            if (!line.stack().m_150930_(Items.f_42616_)) {
+                rewards.add(line);
+                continue;
+            }
+            baseEmeralds += line.amount();
+            add(rewards, line.stack(), (int) Math.round(line.amount() * factor), line.worth() * factor);
+        }
+        add(rewards, new ItemStack(Items.f_42415_), TierPay.diamonds(highest, baseEmeralds), 0);
+        add(rewards, new ItemStack(Items.f_42612_), TierPay.experienceBottles(highest, baseEmeralds), 0);
+        return Optional.of(new ContractGenerator.SimulationResult(objectives, rewards,
+            (int) Math.round(result.xp() * factor), result.targetWorth()));
+    }
+
+    /** Appends a reward in stacks no larger than the item allows. */
+    private static void add(List<GeneratedLine> rewards, ItemStack stack, int amount, double worth) {
+        int stacks = stack.m_41741_();
+        for (int left = amount; left > 0; left -= stacks) {
+            int count = Math.min(left, stacks);
+            rewards.add(new GeneratedLine(stack.m_41777_(), count, worth * count / amount));
         }
     }
 }

@@ -26,6 +26,12 @@ class GameplayFixCoremodTest {
         patch(jar(root, "carryon-"), "tschipp/carryon/common/carry/PickupHandler", "carry_other_players_dogs",
             "tryPickupEntity", "serverfixes/overhaul/CarryDogs");
 
+        load(root, "tools/pack-overhaul-compat/coremods/carry_interact.js");
+        patch(jar(root, "carryon-"), "tschipp/carryon/events/CommonEvents", "carry_use_blocks",
+            "onBlockClick", "serverfixes/overhaul/CarryInteract");
+        patch(jar(root, "carryon-"), "tschipp/carryon/events/ClientEvents", "carry_keep_screens",
+            "onGuiInit", "serverfixes/overhaul/CarryScreens");
+
         load(root, "tools/pack-overhaul-compat/coremods/zombification_arrow.js");
         patch(minecraft, "net/minecraft/world/item/TippedArrowItem", "zombification_arrow_tooltip",
             "m_7373_", "serverfixes/overhaul/Zombification");
