@@ -15,7 +15,7 @@ public final class BackroomsDeath {
     private BackroomsDeath() {}
 
     private static boolean backrooms(ResourceKey<Level> dimension) {
-        return dimension.m_135782_().m_135827_().equals("mbackrooms");
+        return dimension.m_135782_().m_135827_().equals("faithfulbackrooms");
     }
 
     public static boolean protectedPlayer(Entity entity) {

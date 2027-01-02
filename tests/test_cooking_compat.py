@@ -322,14 +322,9 @@ console.log(JSON.stringify(tips))
                                 self.assertTrue(model["parent"].startswith("displaydelight:block/"))
         self.assertEqual(len(names), 19)
         self.assertEqual(len(displays), 8)
-        self.assertEqual(names - displays - {"mbackrooms:juice"},
+        # Yuushya's dispenser is a decoration block, not a drink.
+        self.assertEqual(names - displays - {"yuushya:cold_juice_dispenser"},
                          {item for item in self.manifest["juice_items"] if "juice" in item})
-        for recipe in self.originals.values():
-            outputs = recipe.get("results", []) + [recipe.get("result", {}), recipe.get("output", {})]
-            self.assertFalse(any(isinstance(o, dict) and o.get("item") == "mbackrooms:juice" for o in outputs))
-        # Backrooms' plain food item has no source production recipe to
-        # migrate; no invented ingredient/container recipe is introduced.
-        self.assertFalse(any("mbackrooms:juice" in json.dumps(r) for r in self.recipes.values()))
 
     def test_tea_migration_keeps_original_yields_and_removes_old_producers(self):
         for ident in ("festive_delight:tea_craft", "unusualend:chorus_tea_farming_delight",
@@ -419,7 +414,7 @@ console.log(JSON.stringify(tips))
                             str(ROOT / "tools/hydration-compat/src/serverfixes/hydration/CookingRules.java"),
                             str(ROOT / "tests/CookingRewardsTest.java")], check=True, cwd=ROOT, capture_output=True)
             result = subprocess.run(["java", "-cp", str(work) + os.pathsep + classpath, "CookingRewardsTest",
-                                     *self.manifest["juice_items"], "mbackrooms:juice"],
+                                     *self.manifest["juice_items"]],
                                     cwd=ROOT, capture_output=True, text=True)
             self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
         finally:

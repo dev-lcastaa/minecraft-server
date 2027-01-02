@@ -50,7 +50,6 @@ def compile_to(classes, *extra):
     # and the effect column's EMI exclusion area.
     cp = os.pathsep.join([cp, *map(str, sorted((ROOT / "mods").glob("DoggyTalentsNext-*.jar"))),
                           str(ROOT / "mods/emi-1.1.24+1.20.1+forge.jar"),
-                          str(ROOT / "mods/mbackrooms-1.4.0.jar"),
                           *map(str, sorted((ROOT / "mods").glob("moonlight-*.jar"))),
                           *map(str, sorted((ROOT / "mods").glob("supplementaries-*.jar")))])
     subprocess.run(["java", "-m", "jdk.compiler/com.sun.tools.javac.Main", "-source", "17", "-target", "17",
@@ -99,8 +98,7 @@ def build():
     for script in ("startup_scripts/bulk_storage.js", "server_scripts/storage_drinks.js"):
         relative = Path("kubejs") / script
         shutil.copyfile(ROOT / "server-config" / relative, ROOT / "client-config" / relative)
-    for name in ("supplementaries-common.toml", "easymagic-server.toml",
-                 "mbackrooms/Mbackrooms-Config-Common.toml"):
+    for name in ("supplementaries-common.toml", "easymagic-server.toml"):
         shutil.copyfile(ROOT / "server-config/config" / name, ROOT / "client-config/config" / name)
     print(f"Built and mirrored {JAR_NAME}, storage scripts and configs")
 

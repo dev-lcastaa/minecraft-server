@@ -82,22 +82,6 @@
       "required": false
     },
     {
-      "id": "mbackrooms:hollow_maw",
-      "required": false
-    },
-    {
-      "id": "mbackrooms:howler",
-      "required": false
-    },
-    {
-      "id": "mbackrooms:skin_stealer",
-      "required": false
-    },
-    {
-      "id": "mbackrooms:sstealer",
-      "required": false
-    },
-    {
       "id": "mutantmore:mutant_frozen_zombie",
       "required": false
     },

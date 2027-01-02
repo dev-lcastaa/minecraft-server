@@ -38,7 +38,7 @@
     "alexscaves:radgill", "alexscaves:lanternfish", "alexscaves:sea_pig",
     "alexscaves:hullbreaker", "alexscaves:gossamer_worm", "alexscaves:tripodfish",
     "alexscaves:deep_one", "alexscaves:deep_one_knight", "alexscaves:deep_one_mage",
-    "alexscaves:sweetish_fish", "mbackrooms:volt_fish", "unusualend:glub", "unusualend:bluk"
+    "alexscaves:sweetish_fish", "unusualend:glub", "unusualend:bluk"
   ],
   "bloodless": [
     "alexsmobs:bone_serpent", "alexsmobs:bone_serpent_part",
@@ -55,7 +55,7 @@
     "mutantmore:concoction_w", "mutantmore:mutant_wither_skeleton",
     "mutantmore:mutant_shulker_turret", "mutantmore:mutant_shulker_trap",
     "cozy_home:seat", "cozy_home:seat_low", "cozy_home:clock_entity",
-    "mbackrooms:bed", "mbackrooms:guardian_bed",
+    
     "takesapillage:clay_golem", "unusualend:endstone_trapper", "unusualend:endstone_golem",
     "unusualend:block_updater", "unusualend:void_crack", "unusualend:warped_balloon",
     "unusualend:void_bomb", "unusualend:enderbulb", "unusualend:small_enderbulb",

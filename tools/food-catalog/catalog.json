@@ -29472,83 +29472,6 @@
     },
     {
       "block_class": "",
-      "edible": true,
-      "experience_per_cook": null,
-      "id": "mbackrooms:almond_water",
-      "item_class": "net.minecraft.world.item.Item",
-      "nutrition": 6,
-      "placeable": false,
-      "recipes": [],
-      "saturation": 12.0,
-      "target_nutrition": null,
-      "target_saturation": null,
-      "thirst": {
-        "hydration": 6,
-        "quenching": 8
-      },
-      "tier": "drink",
-      "tier_reason": "drink item or configured thirst drink",
-      "use_animation": "EAT"
-    },
-    {
-      "block_class": "",
-      "edible": true,
-      "experience_per_cook": 0.75,
-      "id": "mbackrooms:food_can",
-      "item_class": "net.minecraft.world.item.Item",
-      "nutrition": 7,
-      "placeable": false,
-      "recipes": [],
-      "saturation": 14.0,
-      "target_nutrition": 4,
-      "target_saturation": 3.0,
-      "thirst": null,
-      "tier": "tier_2",
-      "tier_reason": "prepared food between the simple and substantial tiers",
-      "use_animation": "EAT"
-    },
-    {
-      "block_class": "",
-      "edible": true,
-      "experience_per_cook": null,
-      "id": "mbackrooms:juice",
-      "item_class": "net.minecraft.world.item.Item",
-      "nutrition": 5,
-      "placeable": false,
-      "recipes": [],
-      "saturation": 12.5,
-      "target_nutrition": null,
-      "target_saturation": null,
-      "thirst": {
-        "hydration": 8,
-        "quenching": 13
-      },
-      "tier": "drink",
-      "tier_reason": "drink item or configured thirst drink",
-      "use_animation": "EAT"
-    },
-    {
-      "block_class": "",
-      "edible": true,
-      "experience_per_cook": null,
-      "id": "mbackrooms:water_can",
-      "item_class": "net.minecraft.world.item.Item",
-      "nutrition": 4,
-      "placeable": false,
-      "recipes": [],
-      "saturation": 1.6,
-      "target_nutrition": null,
-      "target_saturation": null,
-      "thirst": {
-        "hydration": 6,
-        "quenching": 8
-      },
-      "tier": "drink",
-      "tier_reason": "drink item or configured thirst drink",
-      "use_animation": "EAT"
-    },
-    {
-      "block_class": "",
       "edible": false,
       "experience_per_cook": null,
       "id": "mekanism:canteen",
@@ -30216,6 +30139,26 @@
           "recipe_type": "minecraft:smoking",
           "source": "client-1.20.1-20230612.114412-extra.jar!data/minecraft/recipes/baked_potato_from_smoking.json",
           "station": "smoker"
+        },
+        {
+          "conditions": [],
+          "cook_time": null,
+          "experience": null,
+          "id": "refurbished_furniture:baking/baked_potato",
+          "ingredient_count": 1,
+          "recipe_type": "refurbished_furniture:oven_baking",
+          "source": "refurbished_furniture-forge-1.20.1-1.0.20.jar!data/refurbished_furniture/recipes/baking/baked_potato.json",
+          "station": "other"
+        },
+        {
+          "conditions": [],
+          "cook_time": null,
+          "experience": null,
+          "id": "refurbished_furniture:heating/baked_potato",
+          "ingredient_count": 1,
+          "recipe_type": "refurbished_furniture:microwave_heating",
+          "source": "refurbished_furniture-forge-1.20.1-1.0.20.jar!data/refurbished_furniture/recipes/heating/baked_potato.json",
+          "station": "other"
         }
       ],
       "saturation": 2.0,
@@ -31709,6 +31652,16 @@
           "recipe_type": "farmersdelight:cutting",
           "source": "FarmersDelight-1.20.1-1.3.4.jar!data/farmersdelight/recipes/cutting/melon.json",
           "station": "cutting_board"
+        },
+        {
+          "conditions": [],
+          "cook_time": null,
+          "experience": null,
+          "id": "refurbished_furniture:slicing/melon_slice_from_melon",
+          "ingredient_count": 1,
+          "recipe_type": "refurbished_furniture:cutting_board_slicing",
+          "source": "refurbished_furniture-forge-1.20.1-1.0.20.jar!data/refurbished_furniture/recipes/slicing/melon_slice_from_melon.json",
+          "station": "other"
         }
       ],
       "saturation": 1.2,
@@ -40059,26 +40012,26 @@
   "schema_version": 1,
   "source": {
     "capture_method": "KubeJS Item registry; see export_registry.js",
-    "mod_jar_count": 277,
-    "mods_sha256": "312d0796ec06072bc04ff7c378faba734c64456e52380ef0509256284a5ab905",
+    "mod_jar_count": 291,
+    "mods_sha256": "e771038f0c87912da8715b068990573cbb9aabbbb0f27493c3a811c801181f4f",
     "nutrition_units": "vanilla food points; saturation is effective saturation points",
     "recipe_scope": "Declared vanilla, mod and pack recipes with skillet routes applied; conditional variants are retained.",
     "registry_capture": "2026-11-30T20:40:43-06:00",
-    "registry_item_count": 1286,
+    "registry_item_count": 1282,
     "tier_status": "active; reviewed tier rules with explicit named overrides"
   },
   "summary": {
-    "drinks": 119,
-    "edible_items": 883,
+    "drinks": 116,
+    "edible_items": 879,
     "excluded_items": 8,
-    "items": 1286,
+    "items": 1282,
     "items_with_recipes": 713,
     "placeable_foods": 381,
-    "recipe_records": 1415,
+    "recipe_records": 1418,
     "tiers": {
       "excluded": 8,
       "tier_1": 414,
-      "tier_2": 369,
+      "tier_2": 368,
       "tier_3": 265,
       "tier_4": 111
     }

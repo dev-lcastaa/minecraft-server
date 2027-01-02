@@ -2,9 +2,9 @@
 
 Snapshot date: 2026-11-30.
 
-1,286 registered items; 883 edible, 381 placeable-food items, and 119 drink-class items. These categories may overlap.
+1,282 registered items; 879 edible, 381 placeable-food items, and 116 drink-class items. These categories may overlap.
 
-1,415 declared recipe records are summarized by station and ingredient count. Recipe IDs, sources and conditions are in `catalog.json`.
+1,418 declared recipe records are summarized by station and ingredient count. Recipe IDs, sources and conditions are in `catalog.json`.
 
 Tier assignments and rebalance targets are now active. Foods in `reviewed_tiers.json` use their hand-reviewed tier; other foods use the automatic rules. Values use vanilla hunger points and effective saturation points (saturation actually restored). Tier 2 hunger keeps each item's current value clamped to 3–4; Tier 4 keeps current hunger and adds 4 saturation. Tiered foods stack to 32, 16, 8 and 4 for Tiers 1–4. Drinks are unchanged in Phase 3. Without a reviewed tier, copper carrots, golden apples (including enchanted), Butcher's Delight meats and cake slices are Tier 1. Rock candy is Tier 2, pies are Tier 3, and whole cakes are Tier 4. Items without direct food properties use their serving item's or block's food values.
 
@@ -329,7 +329,7 @@ Tier assignments and rebalance targets are now active. Foods in `reviewed_tiers.
 | Reinforced Jelly (`mekanismdelight:reinforced_jelly`) | 2 hunger / 4 saturation | 2 hunger / 1.5 saturation | 0.25 | No | No declared recipes |
 | Salted Rice Ball (`mekanismdelight:salted_rice_ball`) | 4 hunger / 4 saturation | 2 hunger / 1.5 saturation | 0.25 | No | Skillet: 2 inputs ×2 |
 | Apple (`minecraft:apple`) | 4 hunger / 2.4 saturation | 2 hunger / 1.5 saturation | 0.25 | No | Crafting Table: 1 input ×2; Insolator: 1 input; Thermal Press: 2 inputs ×2 |
-| Baked Potato (`minecraft:baked_potato`) | 5 hunger / 2 saturation | 2 hunger / 1.5 saturation | 0.25 | No | Campfire: 1 input; Furnace: 1 input; Smoker: 1 input |
+| Baked Potato (`minecraft:baked_potato`) | 5 hunger / 2 saturation | 2 hunger / 1.5 saturation | 0.25 | No | Campfire: 1 input; Furnace: 1 input; Other: 1 input ×2; Smoker: 1 input |
 | Beef (`minecraft:beef`) | 3 hunger / 1.8 saturation | 2 hunger / 1.5 saturation | 0.25 | No | Cutting Board: 1 input ×3 |
 | Beetroot (`minecraft:beetroot`) | 1 hunger / 1.2 saturation | 2 hunger / 1.5 saturation | 0.25 | No | Crafting Table: 1 input ×2; Thermal Press: 2 inputs |
 | Bread (`minecraft:bread`) | 5 hunger / 2 saturation | 2 hunger / 1.5 saturation | 0.25 | No | Campfire: 1 input; Furnace: 1 input ×3; Skillet: 3 inputs ×3; Smoker: 1 input ×3 |
@@ -348,7 +348,7 @@ Tier assignments and rebalance targets are now active. Foods in `reviewed_tiers.
 | Dried Kelp (`minecraft:dried_kelp`) | 1 hunger / 0.6 saturation | 2 hunger / 1.5 saturation | 0.25 | No | Campfire: 1 input; Crafting Table: 1 input; Furnace: 1 input; Smoker: 1 input |
 | Enchanted Golden Apple (`minecraft:enchanted_golden_apple`) | 4 hunger / 9.6 saturation | 2 hunger / 1.5 saturation | 0.25 | No | Nucleosynthesizer: 2 inputs |
 | Glow Berries (`minecraft:glow_berries`) | 2 hunger / 0.4 saturation | 2 hunger / 1.5 saturation | 0.25 | No | Combiner: 2 inputs; Crafting Table: 1 input; Create Haunting: 1 input |
-| Melon Slice (`minecraft:melon_slice`) | 2 hunger / 1.2 saturation | 2 hunger / 1.5 saturation | 0.25 | No | Crafting Table: 1 input; Cutting Board: 1 input ×2; Sawmill: 1 input |
+| Melon Slice (`minecraft:melon_slice`) | 2 hunger / 1.2 saturation | 2 hunger / 1.5 saturation | 0.25 | No | Crafting Table: 1 input; Cutting Board: 1 input ×2; Other: 1 input; Sawmill: 1 input |
 | Mutton (`minecraft:mutton`) | 2 hunger / 1.2 saturation | 2 hunger / 1.5 saturation | 0.25 | No | Cutting Board: 1 input ×9 |
 | Poisonous Potato (`minecraft:poisonous_potato`) | 2 hunger / 1.2 saturation | 2 hunger / 1.5 saturation | 0.25 | No | Crafting Table: 1 input; Create Haunting: 1 input |
 | Porkchop (`minecraft:porkchop`) | 3 hunger / 1.8 saturation | 2 hunger / 1.5 saturation | 0.25 | No | Cutting Board: 1 input ×4 |
@@ -427,7 +427,7 @@ Tier assignments and rebalance targets are now active. Foods in `reviewed_tiers.
 | Warped Berries (`unusualend:warped_berries`) | 3 hunger / 1.8 saturation | 2 hunger / 1.5 saturation | 0.25 | No | Trading: 1 input |
 | Warped Squash Wedge (`unusualend:warped_squash_wedge`) | 4 hunger / 3.2 saturation | 2 hunger / 1.5 saturation | 0.25 | No | Cutting Board: 1 input ×3; Trading: 1 input |
 
-## Tier 2 (369)
+## Tier 2 (368)
 
 | Item | Current hunger / saturation | Target hunger / saturation | XP per cook | Placeable | Declared recipes |
 | --- | --- | --- | --- | --- | --- |
@@ -726,7 +726,6 @@ Tier assignments and rebalance targets are now active. Foods in `reviewed_tiers.
 | Nether Wart Sourdough (`farmersrespite:nether_wart_sourdough`) | 4 hunger / 1.6 saturation | 4 hunger / 3 saturation | 0.75 | No | Crafting Table: 4 inputs |
 | Spring Rolls (`festive_delight:spring_rolls`) | 6 hunger / 6 saturation | 4 hunger / 3 saturation | 0.75 | No | Cooking Pot: 4 inputs |
 | Sugar Cane (`festive_delight:sugar_cane`) | 3 hunger / 4.8 saturation | 3 hunger / 3 saturation | 0.75 | No | Crafting Table: 5 inputs |
-| Food Can (`mbackrooms:food_can`) | 7 hunger / 14 saturation | 4 hunger / 3 saturation | 0.75 | No | No declared recipes |
 | Alloy Jelly Medley (`mekanismdelight:alloy_jelly_medley`) | No direct food values | Serving item/block-defined | 0.75 | Yes | Skillet: 4 inputs |
 | Polonium Ice Cream (`mekanismdelight:polonium_ice_cream`) | 4 hunger / 8 saturation | 4 hunger / 3 saturation | 0.75 | No | No declared recipes |
 | Rabbit (`minecraft:rabbit`) | 3 hunger / 1.8 saturation | 3 hunger / 3 saturation | 0.75 | No | No declared recipes |
@@ -1187,7 +1186,7 @@ Tier assignments and rebalance targets are now active. Foods in `reviewed_tiers.
 | Shrimp Rice (`oceanic_delight:shrimp_rice`) | 14 hunger / 21 saturation | 14 hunger / 25 saturation | 1.75 | No | Cooking Pot: 5 inputs |
 | Shrimp Stew (`oceanic_delight:shrimp_stew`) | 15 hunger / 27 saturation | 15 hunger / 31 saturation | 1.75 | No | Cooking Pot: 5 inputs |
 
-## Drinks (119)
+## Drinks (116)
 
 | Item | Current hunger / saturation | Phase 3 food target | Thirst (hydration / quenching) | Placeable | Declared recipes |
 | --- | --- | --- | --- | --- | --- |
@@ -1257,9 +1256,6 @@ Tier assignments and rebalance targets are now active. Foods in `reviewed_tiers.
 | Strong Yellow Tea (`farmersrespite:strong_yellow_tea`) | 2 hunger / 8 saturation | Unchanged in Phase 3 | 10 / 14 | No | Create Filling: 2 inputs; Kettle: 2 inputs |
 | Yellow Tea (`farmersrespite:yellow_tea`) | 2 hunger / 5 saturation | Unchanged in Phase 3 | 10 / 14 | No | Create Filling: 2 inputs; Kettle: 2 inputs |
 | Christmas Tea (`festive_delight:christmas_tea`) | 2 hunger / 5 saturation | Unchanged in Phase 3 | 10 / 14 | No | Cooking Pot: 4 inputs; Kettle: 2 inputs |
-| Almond Water (`mbackrooms:almond_water`) | 6 hunger / 12 saturation | Unchanged in Phase 3 | 6 / 8 | No | No declared recipes |
-| Juice (`mbackrooms:juice`) | 5 hunger / 12.5 saturation | Unchanged in Phase 3 | 8 / 13 | No | No declared recipes |
-| Water Can (`mbackrooms:water_can`) | 4 hunger / 1.6 saturation | Unchanged in Phase 3 | 6 / 8 | No | No declared recipes |
 | Canteen (`mekanism:canteen`) | No direct food values | Unchanged in Phase 3 | Not configured | No | Crafting Table: 5 inputs |
 | Nutritional Paste Bucket (`mekanism:nutritional_paste_bucket`) | No direct food values | Unchanged in Phase 3 | Not configured | No | No declared recipes |
 | Atomic Shake (`mekanismdelight:atomic_shake`) | 6 hunger / 9 saturation | Unchanged in Phase 3 | 8 / 13 | No | Crafting Table: 3 inputs |

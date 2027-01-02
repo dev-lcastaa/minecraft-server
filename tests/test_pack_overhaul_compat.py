@@ -571,8 +571,7 @@ loaded();
                              "coremods/raid_horn_volume.js")
             self.assertEqual(json.loads(jar.read("pack.mcmeta"))["pack"]["pack_format"], 15)
         for relative in ("kubejs/startup_scripts/bulk_storage.js", "kubejs/server_scripts/storage_drinks.js",
-                         "config/easymagic-server.toml", "config/supplementaries-common.toml",
-                         "config/mbackrooms/Mbackrooms-Config-Common.toml"):
+                         "config/easymagic-server.toml", "config/supplementaries-common.toml"):
             self.assertEqual((ROOT / "server-config" / relative).read_bytes(),
                              (ROOT / "client-config" / relative).read_bytes())
 
@@ -666,8 +665,8 @@ class BackroomsRetentionTest {
   }
   public static void main(String[] args) {
     var rules=new GameRules();
-    for(String level:new String[]{"level_zero","level_one","level_two","level_pools","level_stairs"}) {
-      var dimension=new ResourceKey<Level>(new ResourceLocation("mbackrooms",level));
+    for(String level:new String[]{"infinite_interior","infinite_exterior"}) {
+      var dimension=new ResourceKey<Level>(new ResourceLocation("faithfulbackrooms",level));
       var old=player(dimension,rules);
       for(int i=0;i<41;i++) old.f_36093_.items[i]=new ItemStack("slot"+i,64,"{custom:1}");
       for(int i=0;i<12;i++) old.loadout.gear[i]=new ItemStack("gear"+i,1,"{enchanted:1}");
@@ -701,7 +700,7 @@ class BackroomsRetentionTest {
     check(!BackroomsDeath.protectedPlayer(new net.minecraft.world.entity.player.Player()));
     rules.keep=true;check(outside.m_213860_()==0);
     check(BackroomsDeath.keepInventory(rules,GameRules.f_46133_,outside));
-    var protectedPlayer=player(new ResourceKey<>(new ResourceLocation("mbackrooms","level_zero")),rules);
+    var protectedPlayer=player(new ResourceKey<>(new ResourceLocation("faithfulbackrooms","infinite_interior")),rules);
     check(!BackroomsDeath.keepInventory(rules,GameRules.OTHER,protectedPlayer));
     System.out.println("Exact inventory, extra slots, XP and saved spawn retention passed");
   }

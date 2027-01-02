@@ -543,6 +543,11 @@ def value_proofs(proofs, data):
         proof["unitWorth"] = round(max(worth, 1), 2)
 
 
+# Faithful Backrooms and the building mods it needs add thousands of decoration pieces. Offering them
+# as bounties would crowd everything else out of the capped supply pools.
+NOT_BOUNTY_MODS = ("faithfulbackrooms-", "yuushya-", "mcw-", "refurbished_furniture-", "framework-")
+
+
 def resources():
     """Read installed, enabled jars only; never read the user's root config overlays."""
     data, models, classes, mods, blocks = {}, {}, {}, {"minecraft", "forge"}, set()
@@ -550,7 +555,7 @@ def resources():
     namespace_jars, mod_jars = defaultdict(set), defaultdict(set)
     references = re.compile(rb"[a-z0-9_.-]+:[a-z0-9_./-]+")
     for path in sorted((ROOT / "mods").glob("*.jar")):
-        if path.name.endswith("-compat-1.20.1-1.0.0.jar"):
+        if path.name.endswith("-compat-1.20.1-1.0.0.jar") or path.name.startswith(NOT_BOUNTY_MODS):
             continue
         with ZipFile(path) as jar:
             for name in jar.namelist():

@@ -19,7 +19,7 @@ class BackroomsDeathCoremodTest {
         engine.eval(Files.readString(root.resolve("tools/pack-overhaul-compat/coremods/backrooms_death.js")));
         var transforms = (ScriptObjectMirror) engine.eval("var transforms = initializeCoreMod(); transforms");
         Map<String, ClassNode> classes = new HashMap<>();
-        int keepChecks = 0, spawnChecks = 0;
+        int keepChecks = 0;
         for (String key : transforms.keySet()) {
             var transform = (ScriptObjectMirror) transforms.get(key);
             var target = (ScriptObjectMirror) transform.get("target");
@@ -31,14 +31,8 @@ class BackroomsDeathCoremodTest {
                 classes.put(name, clazz);
             }
             engine.put("key", key);
-            if (classTarget) {
-                int teleports = calls(clazz, "m_8999_");
-                engine.put("clazz", clazz);
-                engine.eval("transforms[key].transformer(clazz)");
-                if (calls(clazz, "m_9158_") != 0 || calls(clazz, "m_8999_") != teleports)
-                    throw new AssertionError("Spawn reset removed incorrectly: " + name);
-                spawnChecks++;
-            } else {
+            if (classTarget) throw new AssertionError("Only method targets are expected: " + key);
+            {
                 MethodNode method = clazz.methods.stream().filter(m ->
                     m.name.equals(target.get("methodName")) && m.desc.equals(target.get("methodDesc")))
                     .findFirst().orElseThrow();
@@ -71,23 +65,17 @@ class BackroomsDeathCoremodTest {
                 }
                 new Analyzer<>(new BasicVerifier()).analyze(clazz.name, method);
             }
-            if (classTarget) {
-                for (var method : clazz.methods) {
-                    if ((method.access & (Opcodes.ACC_ABSTRACT | Opcodes.ACC_NATIVE)) == 0)
-                        new Analyzer<>(new BasicVerifier()).analyze(clazz.name, method);
-                }
-            }
-            if (classTarget || key.contains("inventory") || key.equals("xp_drops")) {
+            if (key.contains("inventory") || key.equals("xp_drops")) {
                 boolean rejected = false;
                 try {
-                    engine.eval(classTarget ? "transforms[key].transformer(clazz)" : "transforms[key].transformer(method)");
+                    engine.eval("transforms[key].transformer(method)");
                 } catch (javax.script.ScriptException expected) {
                     rejected = true;
                 }
                 if (!rejected) throw new AssertionError("Changed or duplicate targets must fail: " + key);
             }
         }
-        if (keepChecks != 5 || spawnChecks != 4) throw new AssertionError("Missing death/teleport paths");
+        if (keepChecks != 5) throw new AssertionError("Missing death paths");
 
         var player = classes.get("net.minecraft.world.entity.player.Player");
         var playerFixture = readFile(fixtures, player.name);
@@ -126,7 +114,7 @@ class BackroomsDeathCoremodTest {
         var hooksFixture = readFile(fixtures, hooks.name);
         replace(hooksFixture, method(hooks, "onClone"));
         write(fixtures, hooksFixture);
-        System.out.println("Backrooms installed death, XP, extra inventory, spawn and totem paths verified");
+        System.out.println("Backrooms installed death, XP, extra inventory, respawn and totem paths verified");
     }
 
     static MethodNode method(ClassNode clazz, String name) {
@@ -138,14 +126,6 @@ class BackroomsDeathCoremodTest {
         method.access = Opcodes.ACC_PUBLIC | (method.access & Opcodes.ACC_STATIC);
         method.localVariables = null;
         clazz.methods.add(method);
-    }
-
-    static int calls(ClassNode clazz, String name) {
-        int count = 0;
-        for (var method : clazz.methods)
-            for (var node : method.instructions)
-                if (node instanceof MethodInsnNode call && call.name.equals(name)) count++;
-        return count;
     }
 
     static ClassNode readFile(Path folder, String name) throws Exception {
@@ -164,8 +144,7 @@ class BackroomsDeathCoremodTest {
                 return clazz;
             }
         }
-        String jarName = name.startsWith("fr.meulti.") ? "mbackrooms-1.4.0.jar" :
-            name.startsWith("dev.fallingcloud.") ? "betterinventory-forge-1.20.1-2.1.0.jar" : "Quark-4.0-462.jar";
+        String jarName = name.startsWith("dev.fallingcloud.") ? "betterinventory-forge-1.20.1-2.1.0.jar" : "Quark-4.0-462.jar";
         try (var jar = new JarFile(root.resolve("mods/" + jarName).toFile())) {
             var clazz = new ClassNode();
             new ClassReader(jar.getInputStream(jar.getJarEntry(entry))).accept(clazz, 0);

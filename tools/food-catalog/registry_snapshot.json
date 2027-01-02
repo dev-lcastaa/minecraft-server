@@ -10542,50 +10542,6 @@
     },
     {
       "block_class": "",
-      "edible": true,
-      "has_food_properties": true,
-      "id": "mbackrooms:almond_water",
-      "item_class": "net.minecraft.world.item.Item",
-      "nutrition": 6,
-      "placeable": false,
-      "saturation": 6.0,
-      "use_animation": "EAT"
-    },
-    {
-      "block_class": "",
-      "edible": true,
-      "has_food_properties": true,
-      "id": "mbackrooms:food_can",
-      "item_class": "net.minecraft.world.item.Item",
-      "nutrition": 7,
-      "placeable": false,
-      "saturation": 7.0,
-      "use_animation": "EAT"
-    },
-    {
-      "block_class": "",
-      "edible": true,
-      "has_food_properties": true,
-      "id": "mbackrooms:juice",
-      "item_class": "net.minecraft.world.item.Item",
-      "nutrition": 5,
-      "placeable": false,
-      "saturation": 6.25,
-      "use_animation": "EAT"
-    },
-    {
-      "block_class": "",
-      "edible": true,
-      "has_food_properties": true,
-      "id": "mbackrooms:water_can",
-      "item_class": "net.minecraft.world.item.Item",
-      "nutrition": 4,
-      "placeable": false,
-      "saturation": 0.800000011920929,
-      "use_animation": "EAT"
-    },
-    {
-      "block_class": "",
       "edible": false,
       "has_food_properties": false,
       "id": "mekanism:canteen",

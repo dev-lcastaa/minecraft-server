@@ -208,7 +208,7 @@ class ModpackFixesTest(unittest.TestCase):
         for path in (ROOT / "client-config/kubejs/assets").glob("*/lang/en_us.json"):
             descriptions.update({key: value for key, value in json.loads(path.read_text()).items()
                                  if re.fullmatch(r"effect\.[a-z0-9_]+\.[a-z0-9_/]+\.description", key)})
-        self.assertGreaterEqual(len(descriptions), 101)
+        self.assertGreaterEqual(len(descriptions), 98)
         self.assertTrue(all(len(text) >= 15 for text in descriptions.values()))
         for key in ("effect.kubejs.thirst.description", "effect.kubejs.thirst_nourishment.description",
                     "effect.alexscaves.irradiated.description", "effect.mynethersdelight.b_pungent.description"):

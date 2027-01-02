@@ -1264,56 +1264,6 @@
     "jar": "legionary-1.20.1-1.2.2.jar",
     "registry": "com.purity.legionary.registry.ModEntities"
   },
-  "mbackrooms:bed": {
-    "class": "fr.meulti.mbackrooms.entity.custom.BEDEntity",
-    "jar": "mbackrooms-1.4.0.jar",
-    "registry": "fr.meulti.mbackrooms.entity.ModEntities"
-  },
-  "mbackrooms:death_rat": {
-    "class": "fr.meulti.mbackrooms.entity.custom.DeathRatEntity",
-    "jar": "mbackrooms-1.4.0.jar",
-    "registry": "fr.meulti.mbackrooms.entity.ModEntities"
-  },
-  "mbackrooms:guardian_bed": {
-    "class": "fr.meulti.mbackrooms.entity.custom.GuardianBEDEntity",
-    "jar": "mbackrooms-1.4.0.jar",
-    "registry": "fr.meulti.mbackrooms.entity.ModEntities"
-  },
-  "mbackrooms:hollow_maw": {
-    "class": "fr.meulti.mbackrooms.entity.custom.HollowMawEntity",
-    "jar": "mbackrooms-1.4.0.jar",
-    "registry": "fr.meulti.mbackrooms.entity.ModEntities"
-  },
-  "mbackrooms:howler": {
-    "class": "fr.meulti.mbackrooms.entity.custom.HowlerEntity",
-    "jar": "mbackrooms-1.4.0.jar",
-    "registry": "fr.meulti.mbackrooms.entity.ModEntities"
-  },
-  "mbackrooms:level_two_entity": {
-    "class": "fr.meulti.mbackrooms.entity.custom.LevelTwoEntity",
-    "jar": "mbackrooms-1.4.0.jar",
-    "registry": "fr.meulti.mbackrooms.entity.ModEntities"
-  },
-  "mbackrooms:skin_stealer": {
-    "class": "fr.meulti.mbackrooms.entity.custom.SkinStealerEntity",
-    "jar": "mbackrooms-1.4.0.jar",
-    "registry": "fr.meulti.mbackrooms.entity.ModEntities"
-  },
-  "mbackrooms:smiler": {
-    "class": "fr.meulti.mbackrooms.entity.custom.SmilerEntity",
-    "jar": "mbackrooms-1.4.0.jar",
-    "registry": "fr.meulti.mbackrooms.entity.ModEntities"
-  },
-  "mbackrooms:sstealer": {
-    "class": "fr.meulti.mbackrooms.entity.custom.SStealerEntity",
-    "jar": "mbackrooms-1.4.0.jar",
-    "registry": "fr.meulti.mbackrooms.entity.ModEntities"
-  },
-  "mbackrooms:volt_fish": {
-    "class": "fr.meulti.mbackrooms.entity.custom.VoltFishEntity",
-    "jar": "mbackrooms-1.4.0.jar",
-    "registry": "fr.meulti.mbackrooms.entity.ModEntities"
-  },
   "minecraft:armadillo": {
     "class": "com.blackgear.vanillabackport.common.level.entities.mob.animal.armadillo.Armadillo",
     "jar": "VanillaBackport-forge-1.20.1-1.2.2.jar",

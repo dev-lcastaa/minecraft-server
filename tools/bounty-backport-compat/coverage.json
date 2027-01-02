@@ -2001,6 +2001,48 @@
       "shepherd",
       "toolsmith"
     ],
+    "ad_astra:mars_stone_brick_stairs": [
+      "armorer",
+      "butcher",
+      "cleric",
+      "farmer",
+      "fisherman",
+      "fletcher",
+      "inventor",
+      "leatherer",
+      "librarian",
+      "mapper",
+      "shepherd",
+      "toolsmith"
+    ],
+    "ad_astra:mars_stone_brick_wall": [
+      "armorer",
+      "butcher",
+      "cleric",
+      "farmer",
+      "fisherman",
+      "fletcher",
+      "inventor",
+      "leatherer",
+      "librarian",
+      "mapper",
+      "shepherd",
+      "toolsmith"
+    ],
+    "ad_astra:mars_stone_bricks": [
+      "armorer",
+      "butcher",
+      "cleric",
+      "farmer",
+      "fisherman",
+      "fletcher",
+      "inventor",
+      "leatherer",
+      "librarian",
+      "mapper",
+      "shepherd",
+      "toolsmith"
+    ],
     "ad_astra:netherite_space_boots": [
       "armorer"
     ],
@@ -4051,6 +4093,48 @@
       "toolsmith"
     ],
     "alexscaves:guanostone_redstone_ore": [
+      "armorer",
+      "butcher",
+      "cleric",
+      "farmer",
+      "fisherman",
+      "fletcher",
+      "inventor",
+      "leatherer",
+      "librarian",
+      "mapper",
+      "shepherd",
+      "toolsmith"
+    ],
+    "alexscaves:guanostone_slab": [
+      "armorer",
+      "butcher",
+      "cleric",
+      "farmer",
+      "fisherman",
+      "fletcher",
+      "inventor",
+      "leatherer",
+      "librarian",
+      "mapper",
+      "shepherd",
+      "toolsmith"
+    ],
+    "alexscaves:guanostone_stairs": [
+      "armorer",
+      "butcher",
+      "cleric",
+      "farmer",
+      "fisherman",
+      "fletcher",
+      "inventor",
+      "leatherer",
+      "librarian",
+      "mapper",
+      "shepherd",
+      "toolsmith"
+    ],
+    "alexscaves:guanostone_tiles": [
       "armorer",
       "butcher",
       "cleric",
@@ -7714,6 +7798,48 @@
       "shepherd",
       "toolsmith"
     ],
+    "biomeswevegone:cut_black_sandstone": [
+      "armorer",
+      "butcher",
+      "cleric",
+      "farmer",
+      "fisherman",
+      "fletcher",
+      "inventor",
+      "leatherer",
+      "librarian",
+      "mapper",
+      "shepherd",
+      "toolsmith"
+    ],
+    "biomeswevegone:cut_black_sandstone_slab": [
+      "armorer",
+      "butcher",
+      "cleric",
+      "farmer",
+      "fisherman",
+      "fletcher",
+      "inventor",
+      "leatherer",
+      "librarian",
+      "mapper",
+      "shepherd",
+      "toolsmith"
+    ],
+    "biomeswevegone:cut_blue_sandstone": [
+      "armorer",
+      "butcher",
+      "cleric",
+      "farmer",
+      "fisherman",
+      "fletcher",
+      "inventor",
+      "leatherer",
+      "librarian",
+      "mapper",
+      "shepherd",
+      "toolsmith"
+    ],
     "biomeswevegone:green_apple": [
       "farmer"
     ],
@@ -10449,6 +10575,62 @@
       "shepherd",
       "toolsmith"
     ],
+    "cozy_home:spruce_plank": [
+      "armorer",
+      "butcher",
+      "cleric",
+      "farmer",
+      "fisherman",
+      "fletcher",
+      "inventor",
+      "leatherer",
+      "librarian",
+      "mapper",
+      "shepherd",
+      "toolsmith"
+    ],
+    "cozy_home:spruce_table": [
+      "armorer",
+      "butcher",
+      "cleric",
+      "farmer",
+      "fisherman",
+      "fletcher",
+      "inventor",
+      "leatherer",
+      "librarian",
+      "mapper",
+      "shepherd",
+      "toolsmith"
+    ],
+    "cozy_home:telescope": [
+      "armorer",
+      "butcher",
+      "cleric",
+      "farmer",
+      "fisherman",
+      "fletcher",
+      "inventor",
+      "leatherer",
+      "librarian",
+      "mapper",
+      "shepherd",
+      "toolsmith"
+    ],
+    "cozy_home:warped_bench": [
+      "armorer",
+      "butcher",
+      "cleric",
+      "farmer",
+      "fisherman",
+      "fletcher",
+      "inventor",
+      "leatherer",
+      "librarian",
+      "mapper",
+      "shepherd",
+      "toolsmith"
+    ],
     "create:acacia_window": [
       "armorer",
       "butcher",
@@ -12435,6 +12617,62 @@
       "toolsmith"
     ],
     "create:cut_scorchia": [
+      "armorer",
+      "butcher",
+      "cleric",
+      "farmer",
+      "fisherman",
+      "fletcher",
+      "inventor",
+      "leatherer",
+      "librarian",
+      "mapper",
+      "shepherd",
+      "toolsmith"
+    ],
+    "create:cut_scorchia_brick_slab": [
+      "armorer",
+      "butcher",
+      "cleric",
+      "farmer",
+      "fisherman",
+      "fletcher",
+      "inventor",
+      "leatherer",
+      "librarian",
+      "mapper",
+      "shepherd",
+      "toolsmith"
+    ],
+    "create:cut_scorchia_brick_stairs": [
+      "armorer",
+      "butcher",
+      "cleric",
+      "farmer",
+      "fisherman",
+      "fletcher",
+      "inventor",
+      "leatherer",
+      "librarian",
+      "mapper",
+      "shepherd",
+      "toolsmith"
+    ],
+    "create:cut_scorchia_brick_wall": [
+      "armorer",
+      "butcher",
+      "cleric",
+      "farmer",
+      "fisherman",
+      "fletcher",
+      "inventor",
+      "leatherer",
+      "librarian",
+      "mapper",
+      "shepherd",
+      "toolsmith"
+    ],
+    "create:cut_scorchia_bricks": [
       "armorer",
       "butcher",
       "cleric",
@@ -14835,6 +15073,62 @@
       "toolsmith"
     ],
     "dawnoftimebuilder:green_roof_tiles_stairs": [
+      "armorer",
+      "butcher",
+      "cleric",
+      "farmer",
+      "fisherman",
+      "fletcher",
+      "inventor",
+      "leatherer",
+      "librarian",
+      "mapper",
+      "shepherd",
+      "toolsmith"
+    ],
+    "dawnoftimebuilder:green_sculpted_plastered_stone_frieze": [
+      "armorer",
+      "butcher",
+      "cleric",
+      "farmer",
+      "fisherman",
+      "fletcher",
+      "inventor",
+      "leatherer",
+      "librarian",
+      "mapper",
+      "shepherd",
+      "toolsmith"
+    ],
+    "dawnoftimebuilder:green_small_plastered_stone_frieze": [
+      "armorer",
+      "butcher",
+      "cleric",
+      "farmer",
+      "fisherman",
+      "fletcher",
+      "inventor",
+      "leatherer",
+      "librarian",
+      "mapper",
+      "shepherd",
+      "toolsmith"
+    ],
+    "dawnoftimebuilder:ikebana_flower_pot": [
+      "armorer",
+      "butcher",
+      "cleric",
+      "farmer",
+      "fisherman",
+      "fletcher",
+      "inventor",
+      "leatherer",
+      "librarian",
+      "mapper",
+      "shepherd",
+      "toolsmith"
+    ],
+    "dawnoftimebuilder:iron_column": [
       "armorer",
       "butcher",
       "cleric",
@@ -20805,492 +21099,6 @@
       "shepherd",
       "toolsmith"
     ],
-    "mbackrooms:0": [
-      "armorer",
-      "butcher",
-      "cleric",
-      "farmer",
-      "fisherman",
-      "fletcher",
-      "inventor",
-      "leatherer",
-      "librarian",
-      "mapper",
-      "shepherd",
-      "toolsmith"
-    ],
-    "mbackrooms:1": [
-      "armorer",
-      "butcher",
-      "cleric",
-      "farmer",
-      "fisherman",
-      "fletcher",
-      "inventor",
-      "leatherer",
-      "librarian",
-      "mapper",
-      "shepherd",
-      "toolsmith"
-    ],
-    "mbackrooms:2": [
-      "armorer",
-      "butcher",
-      "cleric",
-      "farmer",
-      "fisherman",
-      "fletcher",
-      "inventor",
-      "leatherer",
-      "librarian",
-      "mapper",
-      "shepherd",
-      "toolsmith"
-    ],
-    "mbackrooms:3": [
-      "armorer",
-      "butcher",
-      "cleric",
-      "farmer",
-      "fisherman",
-      "fletcher",
-      "inventor",
-      "leatherer",
-      "librarian",
-      "mapper",
-      "shepherd",
-      "toolsmith"
-    ],
-    "mbackrooms:4": [
-      "armorer",
-      "butcher",
-      "cleric",
-      "farmer",
-      "fisherman",
-      "fletcher",
-      "inventor",
-      "leatherer",
-      "librarian",
-      "mapper",
-      "shepherd",
-      "toolsmith"
-    ],
-    "mbackrooms:5": [
-      "armorer",
-      "butcher",
-      "cleric",
-      "farmer",
-      "fisherman",
-      "fletcher",
-      "inventor",
-      "leatherer",
-      "librarian",
-      "mapper",
-      "shepherd",
-      "toolsmith"
-    ],
-    "mbackrooms:6": [
-      "armorer",
-      "butcher",
-      "cleric",
-      "farmer",
-      "fisherman",
-      "fletcher",
-      "inventor",
-      "leatherer",
-      "librarian",
-      "mapper",
-      "shepherd",
-      "toolsmith"
-    ],
-    "mbackrooms:7": [
-      "armorer",
-      "butcher",
-      "cleric",
-      "farmer",
-      "fisherman",
-      "fletcher",
-      "inventor",
-      "leatherer",
-      "librarian",
-      "mapper",
-      "shepherd",
-      "toolsmith"
-    ],
-    "mbackrooms:8": [
-      "armorer",
-      "butcher",
-      "cleric",
-      "farmer",
-      "fisherman",
-      "fletcher",
-      "inventor",
-      "leatherer",
-      "librarian",
-      "mapper",
-      "shepherd",
-      "toolsmith"
-    ],
-    "mbackrooms:9": [
-      "armorer",
-      "butcher",
-      "cleric",
-      "farmer",
-      "fisherman",
-      "fletcher",
-      "inventor",
-      "leatherer",
-      "librarian",
-      "mapper",
-      "shepherd",
-      "toolsmith"
-    ],
-    "mbackrooms:calendar": [
-      "armorer",
-      "butcher",
-      "cleric",
-      "farmer",
-      "fisherman",
-      "fletcher",
-      "inventor",
-      "leatherer",
-      "librarian",
-      "mapper",
-      "shepherd",
-      "toolsmith"
-    ],
-    "mbackrooms:detector": [
-      "armorer",
-      "butcher",
-      "cleric",
-      "farmer",
-      "fisherman",
-      "fletcher",
-      "inventor",
-      "leatherer",
-      "librarian",
-      "mapper",
-      "shepherd",
-      "toolsmith"
-    ],
-    "mbackrooms:floppy_disk": [
-      "armorer",
-      "butcher",
-      "cleric",
-      "farmer",
-      "fisherman",
-      "fletcher",
-      "inventor",
-      "leatherer",
-      "librarian",
-      "mapper",
-      "shepherd",
-      "toolsmith"
-    ],
-    "mbackrooms:hard_drive": [
-      "armorer",
-      "butcher",
-      "cleric",
-      "farmer",
-      "fisherman",
-      "fletcher",
-      "inventor",
-      "leatherer",
-      "librarian",
-      "mapper",
-      "shepherd",
-      "toolsmith"
-    ],
-    "mbackrooms:hazmat_boots": [
-      "armorer"
-    ],
-    "mbackrooms:hazmat_chestplate": [
-      "armorer"
-    ],
-    "mbackrooms:hazmat_helmet": [
-      "armorer"
-    ],
-    "mbackrooms:hazmat_leggings": [
-      "armorer"
-    ],
-    "mbackrooms:lab_detector": [
-      "armorer",
-      "butcher",
-      "cleric",
-      "farmer",
-      "fisherman",
-      "fletcher",
-      "inventor",
-      "leatherer",
-      "librarian",
-      "mapper",
-      "shepherd",
-      "toolsmith"
-    ],
-    "mbackrooms:locker": [
-      "armorer",
-      "butcher",
-      "cleric",
-      "farmer",
-      "fisherman",
-      "fletcher",
-      "inventor",
-      "leatherer",
-      "librarian",
-      "mapper",
-      "shepherd",
-      "toolsmith"
-    ],
-    "mbackrooms:mattress_wall": [
-      "armorer",
-      "butcher",
-      "cleric",
-      "farmer",
-      "fisherman",
-      "fletcher",
-      "inventor",
-      "leatherer",
-      "librarian",
-      "mapper",
-      "shepherd",
-      "toolsmith"
-    ],
-    "mbackrooms:mbm_indicator": [
-      "armorer",
-      "butcher",
-      "cleric",
-      "farmer",
-      "fisherman",
-      "fletcher",
-      "inventor",
-      "leatherer",
-      "librarian",
-      "mapper",
-      "shepherd",
-      "toolsmith"
-    ],
-    "mbackrooms:observation_glass": [
-      "armorer",
-      "butcher",
-      "cleric",
-      "farmer",
-      "fisherman",
-      "fletcher",
-      "inventor",
-      "leatherer",
-      "librarian",
-      "mapper",
-      "shepherd",
-      "toolsmith"
-    ],
-    "mbackrooms:observation_glass_1": [
-      "armorer",
-      "butcher",
-      "cleric",
-      "farmer",
-      "fisherman",
-      "fletcher",
-      "inventor",
-      "leatherer",
-      "librarian",
-      "mapper",
-      "shepherd",
-      "toolsmith"
-    ],
-    "mbackrooms:observation_glass_2": [
-      "armorer",
-      "butcher",
-      "cleric",
-      "farmer",
-      "fisherman",
-      "fletcher",
-      "inventor",
-      "leatherer",
-      "librarian",
-      "mapper",
-      "shepherd",
-      "toolsmith"
-    ],
-    "mbackrooms:one_garage_door": [
-      "armorer",
-      "butcher",
-      "cleric",
-      "farmer",
-      "fisherman",
-      "fletcher",
-      "inventor",
-      "leatherer",
-      "librarian",
-      "mapper",
-      "shepherd",
-      "toolsmith"
-    ],
-    "mbackrooms:one_garage_door_glass": [
-      "armorer",
-      "butcher",
-      "cleric",
-      "farmer",
-      "fisherman",
-      "fletcher",
-      "inventor",
-      "leatherer",
-      "librarian",
-      "mapper",
-      "shepherd",
-      "toolsmith"
-    ],
-    "mbackrooms:one_lamp": [
-      "armorer",
-      "butcher",
-      "cleric",
-      "farmer",
-      "fisherman",
-      "fletcher",
-      "inventor",
-      "leatherer",
-      "librarian",
-      "mapper",
-      "shepherd",
-      "toolsmith"
-    ],
-    "mbackrooms:one_marked": [
-      "armorer",
-      "butcher",
-      "cleric",
-      "farmer",
-      "fisherman",
-      "fletcher",
-      "inventor",
-      "leatherer",
-      "librarian",
-      "mapper",
-      "shepherd",
-      "toolsmith"
-    ],
-    "mbackrooms:one_wall": [
-      "armorer",
-      "butcher",
-      "cleric",
-      "farmer",
-      "fisherman",
-      "fletcher",
-      "inventor",
-      "leatherer",
-      "librarian",
-      "mapper",
-      "shepherd",
-      "toolsmith"
-    ],
-    "mbackrooms:one_yellow_wall": [
-      "armorer",
-      "butcher",
-      "cleric",
-      "farmer",
-      "fisherman",
-      "fletcher",
-      "inventor",
-      "leatherer",
-      "librarian",
-      "mapper",
-      "shepherd",
-      "toolsmith"
-    ],
-    "mbackrooms:pools_wall": [
-      "armorer",
-      "butcher",
-      "cleric",
-      "farmer",
-      "fisherman",
-      "fletcher",
-      "inventor",
-      "leatherer",
-      "librarian",
-      "mapper",
-      "shepherd",
-      "toolsmith"
-    ],
-    "mbackrooms:pools_wall_slab": [
-      "armorer",
-      "butcher",
-      "cleric",
-      "farmer",
-      "fisherman",
-      "fletcher",
-      "inventor",
-      "leatherer",
-      "librarian",
-      "mapper",
-      "shepherd",
-      "toolsmith"
-    ],
-    "mbackrooms:pools_wall_stairs": [
-      "armorer",
-      "butcher",
-      "cleric",
-      "farmer",
-      "fisherman",
-      "fletcher",
-      "inventor",
-      "leatherer",
-      "librarian",
-      "mapper",
-      "shepherd",
-      "toolsmith"
-    ],
-    "mbackrooms:scuba_hazmat_boots": [
-      "armorer"
-    ],
-    "mbackrooms:scuba_hazmat_chestplate": [
-      "armorer"
-    ],
-    "mbackrooms:scuba_hazmat_helmet": [
-      "armorer"
-    ],
-    "mbackrooms:scuba_hazmat_leggings": [
-      "armorer"
-    ],
-    "mbackrooms:tv": [
-      "armorer",
-      "butcher",
-      "cleric",
-      "farmer",
-      "fisherman",
-      "fletcher",
-      "inventor",
-      "leatherer",
-      "librarian",
-      "mapper",
-      "shepherd",
-      "toolsmith"
-    ],
-    "mbackrooms:zero_bottom_wall": [
-      "armorer",
-      "butcher",
-      "cleric",
-      "farmer",
-      "fisherman",
-      "fletcher",
-      "inventor",
-      "leatherer",
-      "librarian",
-      "mapper",
-      "shepherd",
-      "toolsmith"
-    ],
-    "mbackrooms:zero_wall": [
-      "armorer",
-      "butcher",
-      "cleric",
-      "farmer",
-      "fisherman",
-      "fletcher",
-      "inventor",
-      "leatherer",
-      "librarian",
-      "mapper",
-      "shepherd",
-      "toolsmith"
-    ],
     "mekanism:bio_fuel": [
       "armorer",
       "butcher",
@@ -24168,8 +23976,50 @@
       "shepherd",
       "toolsmith"
     ],
+    "minecraft:cyan_concrete_stairs": [
+      "armorer",
+      "butcher",
+      "cleric",
+      "farmer",
+      "fisherman",
+      "fletcher",
+      "inventor",
+      "leatherer",
+      "librarian",
+      "mapper",
+      "shepherd",
+      "toolsmith"
+    ],
+    "minecraft:cyan_cushion": [
+      "armorer",
+      "butcher",
+      "cleric",
+      "farmer",
+      "fisherman",
+      "fletcher",
+      "inventor",
+      "leatherer",
+      "librarian",
+      "mapper",
+      "shepherd",
+      "toolsmith"
+    ],
     "minecraft:cyan_dye": [
       "shepherd"
+    ],
+    "minecraft:cyan_harness": [
+      "armorer",
+      "butcher",
+      "cleric",
+      "farmer",
+      "fisherman",
+      "fletcher",
+      "inventor",
+      "leatherer",
+      "librarian",
+      "mapper",
+      "shepherd",
+      "toolsmith"
     ],
     "minecraft:cyan_wool": [
       "shepherd"
@@ -28168,6 +28018,48 @@
       "shepherd",
       "toolsmith"
     ],
+    "quark:orange_crystal_lamp": [
+      "armorer",
+      "butcher",
+      "cleric",
+      "farmer",
+      "fisherman",
+      "fletcher",
+      "inventor",
+      "leatherer",
+      "librarian",
+      "mapper",
+      "shepherd",
+      "toolsmith"
+    ],
+    "quark:orange_framed_glass": [
+      "armorer",
+      "butcher",
+      "cleric",
+      "farmer",
+      "fisherman",
+      "fletcher",
+      "inventor",
+      "leatherer",
+      "librarian",
+      "mapper",
+      "shepherd",
+      "toolsmith"
+    ],
+    "quark:orange_framed_glass_pane": [
+      "armorer",
+      "butcher",
+      "cleric",
+      "farmer",
+      "fisherman",
+      "fletcher",
+      "inventor",
+      "leatherer",
+      "librarian",
+      "mapper",
+      "shepherd",
+      "toolsmith"
+    ],
     "quark:red_blossom_leaf_carpet": [
       "shepherd"
     ],
@@ -30184,6 +30076,48 @@
       "toolsmith"
     ],
     "scp_ultimate:scp_096fragment": [
+      "armorer",
+      "butcher",
+      "cleric",
+      "farmer",
+      "fisherman",
+      "fletcher",
+      "inventor",
+      "leatherer",
+      "librarian",
+      "mapper",
+      "shepherd",
+      "toolsmith"
+    ],
+    "scp_ultimate:scp_098fragment": [
+      "armorer",
+      "butcher",
+      "cleric",
+      "farmer",
+      "fisherman",
+      "fletcher",
+      "inventor",
+      "leatherer",
+      "librarian",
+      "mapper",
+      "shepherd",
+      "toolsmith"
+    ],
+    "scp_ultimate:scp_1000fragment": [
+      "armorer",
+      "butcher",
+      "cleric",
+      "farmer",
+      "fisherman",
+      "fletcher",
+      "inventor",
+      "leatherer",
+      "librarian",
+      "mapper",
+      "shepherd",
+      "toolsmith"
+    ],
+    "scp_ultimate:scp_100fragment": [
       "armorer",
       "butcher",
       "cleric",
@@ -35420,6 +35354,48 @@
       "shepherd",
       "toolsmith"
     ],
+    "unusualend:prismalite_gem": [
+      "armorer",
+      "butcher",
+      "cleric",
+      "farmer",
+      "fisherman",
+      "fletcher",
+      "inventor",
+      "leatherer",
+      "librarian",
+      "mapper",
+      "shepherd",
+      "toolsmith"
+    ],
+    "unusualend:prismalite_shard": [
+      "armorer",
+      "butcher",
+      "cleric",
+      "farmer",
+      "fisherman",
+      "fletcher",
+      "inventor",
+      "leatherer",
+      "librarian",
+      "mapper",
+      "shepherd",
+      "toolsmith"
+    ],
+    "unusualend:prismatic_gum": [
+      "armorer",
+      "butcher",
+      "cleric",
+      "farmer",
+      "fisherman",
+      "fletcher",
+      "inventor",
+      "leatherer",
+      "librarian",
+      "mapper",
+      "shepherd",
+      "toolsmith"
+    ],
     "unusualend:scale_horse_armor": [
       "armorer",
       "leatherer"
@@ -37914,43 +37890,43 @@
       "unclassified_exclusions": 344,
       "uncovered_graph_proven_mod_candidates": 2563
     },
-    "candidate_items": 14648,
-    "covered_proven_candidates": 3426,
+    "candidate_items": 14460,
+    "covered_proven_candidates": 3418,
     "exclusion_categories": {
-      "BLOCK_ENTITY": 404,
+      "BLOCK_ENTITY": 402,
       "CARCASS_OR_BUTCHERY_STATION": 89,
       "CONFIG_DISABLED": 425,
-      "CONTAINER_OR_CONFIGURED_BLOCK": 534,
-      "CREATIVE_OR_ADMIN": 571,
+      "CONTAINER_OR_CONFIGURED_BLOCK": 527,
+      "CREATIVE_OR_ADMIN": 567,
       "INACTIVE_OR_UNRESOLVED_CONDITION": 435,
       "NBT_VARIANT_OR_UNIQUE": 13,
       "NO_INSTALLED_REGISTRATION_WITNESS": 1540,
-      "NO_SUPPORTED_ACQUISITION_EVIDENCE": 2732,
+      "NO_SUPPORTED_ACQUISITION_EVIDENCE": 2610,
       "PRIVATE_FLUID_VEHICLE": 4,
       "PRIVATE_PROCESS_INTERMEDIATE": 4,
       "REQUIRES_NBT_STATE": 7,
       "RUNTIME_BLOCK_ENTITY": 312,
       "RUNTIME_UNREGISTERED": 3,
-      "STATION_OR_STATEFUL_RESOURCE": 288,
-      "SUPPLY_DIVERSITY_CAP": 2405,
+      "STATION_OR_STATEFUL_RESOURCE": 279,
+      "SUPPLY_DIVERSITY_CAP": 2372,
       "UNPROVEN_FLUID_OR_CHEMICAL_CHAIN": 172,
       "UNPROVEN_INPUT_OR_SERIALIZER": 837,
-      "UNPROVEN_LOOT_REACHABILITY_OR_STATE": 447
+      "UNPROVEN_LOOT_REACHABILITY_OR_STATE": 444
     },
-    "explicitly_excluded_proven_candidates": 3571,
+    "explicitly_excluded_proven_candidates": 3535,
     "non_item_recipe_outputs": 438,
-    "proven_candidates": 6997,
+    "proven_candidates": 6953,
     "proven_exclusion_categories": {
-      "BLOCK_ENTITY": 198,
+      "BLOCK_ENTITY": 197,
       "CARCASS_OR_BUTCHERY_STATION": 3,
       "CONFIG_DISABLED": 168,
-      "CONTAINER_OR_CONFIGURED_BLOCK": 265,
+      "CONTAINER_OR_CONFIGURED_BLOCK": 264,
       "PRIVATE_FLUID_VEHICLE": 4,
       "PRIVATE_PROCESS_INTERMEDIATE": 2,
       "RUNTIME_BLOCK_ENTITY": 312,
       "RUNTIME_UNREGISTERED": 3,
-      "STATION_OR_STATEFUL_RESOURCE": 211,
-      "SUPPLY_DIVERSITY_CAP": 2405
+      "STATION_OR_STATEFUL_RESOURCE": 210,
+      "SUPPLY_DIVERSITY_CAP": 2372
     },
     "unaccounted_proven_candidates": []
   },
@@ -212950,1498 +212926,6 @@
         "type": "minecraft:crafting_shaped"
       }
     ],
-    "mbackrooms:0": [
-      {
-        "functions": [],
-        "kind": "loot",
-        "source": "mbackrooms-1.4.0.jar!data/mbackrooms/loot_tables/blocks/0.json"
-      },
-      {
-        "kind": "item_model",
-        "source": "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/0.json"
-      }
-    ],
-    "mbackrooms:1": [
-      {
-        "functions": [],
-        "kind": "loot",
-        "source": "mbackrooms-1.4.0.jar!data/mbackrooms/loot_tables/blocks/1.json"
-      },
-      {
-        "kind": "item_model",
-        "source": "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/1.json"
-      }
-    ],
-    "mbackrooms:2": [
-      {
-        "functions": [],
-        "kind": "loot",
-        "source": "mbackrooms-1.4.0.jar!data/mbackrooms/loot_tables/blocks/2.json"
-      },
-      {
-        "kind": "item_model",
-        "source": "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/2.json"
-      }
-    ],
-    "mbackrooms:3": [
-      {
-        "functions": [],
-        "kind": "loot",
-        "source": "mbackrooms-1.4.0.jar!data/mbackrooms/loot_tables/blocks/3.json"
-      },
-      {
-        "kind": "item_model",
-        "source": "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/3.json"
-      }
-    ],
-    "mbackrooms:4": [
-      {
-        "functions": [],
-        "kind": "loot",
-        "source": "mbackrooms-1.4.0.jar!data/mbackrooms/loot_tables/blocks/4.json"
-      },
-      {
-        "kind": "item_model",
-        "source": "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/4.json"
-      }
-    ],
-    "mbackrooms:5": [
-      {
-        "functions": [],
-        "kind": "loot",
-        "source": "mbackrooms-1.4.0.jar!data/mbackrooms/loot_tables/blocks/5.json"
-      },
-      {
-        "kind": "item_model",
-        "source": "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/5.json"
-      }
-    ],
-    "mbackrooms:6": [
-      {
-        "functions": [],
-        "kind": "loot",
-        "source": "mbackrooms-1.4.0.jar!data/mbackrooms/loot_tables/blocks/6.json"
-      },
-      {
-        "kind": "item_model",
-        "source": "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/6.json"
-      }
-    ],
-    "mbackrooms:7": [
-      {
-        "functions": [],
-        "kind": "loot",
-        "source": "mbackrooms-1.4.0.jar!data/mbackrooms/loot_tables/blocks/7.json"
-      },
-      {
-        "kind": "item_model",
-        "source": "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/7.json"
-      }
-    ],
-    "mbackrooms:8": [
-      {
-        "functions": [],
-        "kind": "loot",
-        "source": "mbackrooms-1.4.0.jar!data/mbackrooms/loot_tables/blocks/8.json"
-      },
-      {
-        "kind": "item_model",
-        "source": "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/8.json"
-      }
-    ],
-    "mbackrooms:9": [
-      {
-        "functions": [],
-        "kind": "loot",
-        "source": "mbackrooms-1.4.0.jar!data/mbackrooms/loot_tables/blocks/9.json"
-      },
-      {
-        "kind": "item_model",
-        "source": "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/9.json"
-      }
-    ],
-    "mbackrooms:a_variant_zero_wall": [
-      {
-        "kind": "item_model",
-        "source": "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/a_variant_zero_wall.json"
-      }
-    ],
-    "mbackrooms:acidified_water_bucket": [
-      {
-        "kind": "item_model",
-        "source": "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/acidified_water_bucket.json"
-      }
-    ],
-    "mbackrooms:ak": [
-      {
-        "kind": "item_model",
-        "source": "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/ak.json"
-      }
-    ],
-    "mbackrooms:almond_water": [
-      {
-        "kind": "item_model",
-        "source": "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/almond_water.json"
-      }
-    ],
-    "mbackrooms:armor_crate": [
-      {
-        "kind": "item_model",
-        "source": "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/armor_crate.json"
-      }
-    ],
-    "mbackrooms:b_variant_zero_wall": [
-      {
-        "kind": "item_model",
-        "source": "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/b_variant_zero_wall.json"
-      }
-    ],
-    "mbackrooms:base_hole_wall": [
-      {
-        "kind": "item_model",
-        "source": "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/base_hole_wall.json"
-      }
-    ],
-    "mbackrooms:battery": [
-      {
-        "kind": "item_model",
-        "source": "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/battery.json"
-      }
-    ],
-    "mbackrooms:black_chalk": [
-      {
-        "kind": "item_model",
-        "source": "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/black_chalk.json"
-      }
-    ],
-    "mbackrooms:blue_chalk": [
-      {
-        "kind": "item_model",
-        "source": "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/blue_chalk.json"
-      }
-    ],
-    "mbackrooms:bottom_hole_wall": [
-      {
-        "kind": "item_model",
-        "source": "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/bottom_hole_wall.json"
-      }
-    ],
-    "mbackrooms:broken_terminal": [
-      {
-        "kind": "item_model",
-        "source": "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/broken_terminal.json"
-      }
-    ],
-    "mbackrooms:c_variant_zero_wall": [
-      {
-        "kind": "item_model",
-        "source": "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/c_variant_zero_wall.json"
-      }
-    ],
-    "mbackrooms:cabinet": [
-      {
-        "kind": "item_model",
-        "source": "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/cabinet.json"
-      }
-    ],
-    "mbackrooms:cabinet_mid": [
-      {
-        "kind": "item_model",
-        "source": "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/cabinet_mid.json"
-      }
-    ],
-    "mbackrooms:calendar": [
-      {
-        "active": true,
-        "fluid_or_chemical": false,
-        "kind": "recipe",
-        "nbt": false,
-        "references": [
-          "minecraft:paper",
-          "minecraft:red_dye"
-        ],
-        "source": "mbackrooms-1.4.0.jar!data/mbackrooms/recipes/calendar.json",
-        "type": "minecraft:crafting_shapeless"
-      },
-      {
-        "kind": "item_model",
-        "source": "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/calendar.json"
-      }
-    ],
-    "mbackrooms:cardboard_box": [
-      {
-        "kind": "item_model",
-        "source": "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/cardboard_box.json"
-      }
-    ],
-    "mbackrooms:chalk": [
-      {
-        "kind": "item_model",
-        "source": "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/chalk.json"
-      }
-    ],
-    "mbackrooms:chalk_mark_block": [
-      {
-        "kind": "item_model",
-        "source": "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/chalk_mark_block.json"
-      }
-    ],
-    "mbackrooms:charger_block": [
-      {
-        "kind": "item_model",
-        "source": "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/charger_block.json"
-      }
-    ],
-    "mbackrooms:corner_bottom": [
-      {
-        "kind": "item_model",
-        "source": "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/corner_bottom.json"
-      }
-    ],
-    "mbackrooms:corner_top": [
-      {
-        "kind": "item_model",
-        "source": "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/corner_top.json"
-      }
-    ],
-    "mbackrooms:cross_walkway": [
-      {
-        "kind": "item_model",
-        "source": "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/cross_walkway.json"
-      }
-    ],
-    "mbackrooms:custom_boots": [
-      {
-        "kind": "item_model",
-        "source": "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/custom_boots.json"
-      }
-    ],
-    "mbackrooms:custom_chestplate": [
-      {
-        "kind": "item_model",
-        "source": "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/custom_chestplate.json"
-      }
-    ],
-    "mbackrooms:custom_helmet": [
-      {
-        "kind": "item_model",
-        "source": "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/custom_helmet.json"
-      }
-    ],
-    "mbackrooms:custom_leggings": [
-      {
-        "kind": "item_model",
-        "source": "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/custom_leggings.json"
-      }
-    ],
-    "mbackrooms:d_variant_zero_wall": [
-      {
-        "kind": "item_model",
-        "source": "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/d_variant_zero_wall.json"
-      }
-    ],
-    "mbackrooms:death_rat_spawn_egg": [
-      {
-        "kind": "item_model",
-        "source": "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/death_rat_spawn_egg.json"
-      }
-    ],
-    "mbackrooms:default_zero_wall": [
-      {
-        "kind": "item_model",
-        "source": "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/default_zero_wall.json"
-      }
-    ],
-    "mbackrooms:detector": [
-      {
-        "active": true,
-        "fluid_or_chemical": false,
-        "kind": "recipe",
-        "nbt": false,
-        "references": [
-          "minecraft:copper_ingot",
-          "minecraft:gold_ingot",
-          "minecraft:iron_ingot"
-        ],
-        "source": "mbackrooms-1.4.0.jar!data/mbackrooms/recipes/detector.json",
-        "type": "minecraft:crafting_shaped"
-      },
-      {
-        "kind": "item_model",
-        "source": "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/detector.json"
-      }
-    ],
-    "mbackrooms:double_pipe": [
-      {
-        "kind": "item_model",
-        "source": "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/double_pipe.json"
-      }
-    ],
-    "mbackrooms:down_arrow": [
-      {
-        "kind": "item_model",
-        "source": "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/down_arrow.json"
-      }
-    ],
-    "mbackrooms:down_arrows": [
-      {
-        "kind": "item_model",
-        "source": "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/down_arrows.json"
-      }
-    ],
-    "mbackrooms:duffle_bag": [
-      {
-        "kind": "item_model",
-        "source": "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/duffle_bag.json"
-      }
-    ],
-    "mbackrooms:elevator_bottom_wall": [
-      {
-        "kind": "item_model",
-        "source": "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/elevator_bottom_wall.json"
-      }
-    ],
-    "mbackrooms:elevator_door": [
-      {
-        "kind": "item_model",
-        "source": "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/elevator_door.json"
-      }
-    ],
-    "mbackrooms:elevator_door_b": [
-      {
-        "kind": "item_model",
-        "source": "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/elevator_door_b.json"
-      }
-    ],
-    "mbackrooms:elevator_floor": [
-      {
-        "kind": "item_model",
-        "source": "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/elevator_floor.json"
-      }
-    ],
-    "mbackrooms:elevator_glass": [
-      {
-        "kind": "item_model",
-        "source": "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/elevator_glass.json"
-      }
-    ],
-    "mbackrooms:elevator_wall": [
-      {
-        "kind": "item_model",
-        "source": "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/elevator_wall.json"
-      }
-    ],
-    "mbackrooms:exit_sign": [
-      {
-        "functions": [],
-        "kind": "loot",
-        "source": "mbackrooms-1.4.0.jar!data/mbackrooms/loot_tables/blocks/exit_sign.json"
-      },
-      {
-        "kind": "item_model",
-        "source": "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/exit_sign.json"
-      }
-    ],
-    "mbackrooms:fade0": [
-      {
-        "kind": "item_model",
-        "source": "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/fade0.json"
-      }
-    ],
-    "mbackrooms:fade1": [
-      {
-        "kind": "item_model",
-        "source": "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/fade1.json"
-      }
-    ],
-    "mbackrooms:fade2": [
-      {
-        "kind": "item_model",
-        "source": "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/fade2.json"
-      }
-    ],
-    "mbackrooms:fade3": [
-      {
-        "kind": "item_model",
-        "source": "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/fade3.json"
-      }
-    ],
-    "mbackrooms:fade4": [
-      {
-        "kind": "item_model",
-        "source": "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/fade4.json"
-      }
-    ],
-    "mbackrooms:fade5": [
-      {
-        "kind": "item_model",
-        "source": "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/fade5.json"
-      }
-    ],
-    "mbackrooms:fade6": [
-      {
-        "kind": "item_model",
-        "source": "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/fade6.json"
-      }
-    ],
-    "mbackrooms:fade7": [
-      {
-        "kind": "item_model",
-        "source": "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/fade7.json"
-      }
-    ],
-    "mbackrooms:floor_sixteen": [
-      {
-        "kind": "item_model",
-        "source": "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/floor_sixteen.json"
-      }
-    ],
-    "mbackrooms:floppy_disk": [
-      {
-        "functions": [],
-        "kind": "loot",
-        "source": "mbackrooms-1.4.0.jar!data/mbackrooms/loot_tables/blocks/broken_terminal.json"
-      },
-      {
-        "kind": "item_model",
-        "source": "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/floppy_disk.json"
-      }
-    ],
-    "mbackrooms:food_can": [
-      {
-        "kind": "item_model",
-        "source": "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/food_can.json"
-      }
-    ],
-    "mbackrooms:green_chalk": [
-      {
-        "kind": "item_model",
-        "source": "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/green_chalk.json"
-      }
-    ],
-    "mbackrooms:gribouilli": [
-      {
-        "kind": "item_model",
-        "source": "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/gribouilli.json"
-      }
-    ],
-    "mbackrooms:half_brick_wall": [
-      {
-        "kind": "item_model",
-        "source": "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/half_brick_wall.json"
-      }
-    ],
-    "mbackrooms:hard_drive": [
-      {
-        "functions": [],
-        "kind": "loot",
-        "source": "mbackrooms-1.4.0.jar!data/mbackrooms/loot_tables/blocks/rover.json"
-      },
-      {
-        "kind": "item_model",
-        "source": "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/hard_drive.json"
-      }
-    ],
-    "mbackrooms:hazmat_boots": [
-      {
-        "active": true,
-        "fluid_or_chemical": false,
-        "kind": "recipe",
-        "nbt": false,
-        "references": [
-          "minecraft:white_wool"
-        ],
-        "source": "mbackrooms-1.4.0.jar!data/mbackrooms/recipes/hazmat_boots.json",
-        "type": "minecraft:crafting_shaped"
-      },
-      {
-        "kind": "item_model",
-        "source": "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/hazmat_boots.json"
-      }
-    ],
-    "mbackrooms:hazmat_chestplate": [
-      {
-        "active": true,
-        "fluid_or_chemical": false,
-        "kind": "recipe",
-        "nbt": false,
-        "references": [
-          "minecraft:white_wool"
-        ],
-        "source": "mbackrooms-1.4.0.jar!data/mbackrooms/recipes/hazmat_chestplate.json",
-        "type": "minecraft:crafting_shaped"
-      },
-      {
-        "kind": "item_model",
-        "source": "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/hazmat_chestplate.json"
-      }
-    ],
-    "mbackrooms:hazmat_helmet": [
-      {
-        "active": true,
-        "fluid_or_chemical": false,
-        "kind": "recipe",
-        "nbt": false,
-        "references": [
-          "minecraft:white_wool"
-        ],
-        "source": "mbackrooms-1.4.0.jar!data/mbackrooms/recipes/hazmat_helmet.json",
-        "type": "minecraft:crafting_shaped"
-      },
-      {
-        "kind": "item_model",
-        "source": "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/hazmat_helmet.json"
-      }
-    ],
-    "mbackrooms:hazmat_leggings": [
-      {
-        "active": true,
-        "fluid_or_chemical": false,
-        "kind": "recipe",
-        "nbt": false,
-        "references": [
-          "minecraft:white_wool"
-        ],
-        "source": "mbackrooms-1.4.0.jar!data/mbackrooms/recipes/hazmat_leggings.json",
-        "type": "minecraft:crafting_shaped"
-      },
-      {
-        "kind": "item_model",
-        "source": "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/hazmat_leggings.json"
-      }
-    ],
-    "mbackrooms:help": [
-      {
-        "kind": "item_model",
-        "source": "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/help.json"
-      }
-    ],
-    "mbackrooms:helps": [
-      {
-        "kind": "item_model",
-        "source": "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/helps.json"
-      }
-    ],
-    "mbackrooms:high_capacity_hard_drive": [
-      {
-        "functions": [],
-        "kind": "loot",
-        "source": "mbackrooms-1.4.0.jar!data/mbackrooms/loot_tables/entities/hexapod_bed_drop.json"
-      },
-      {
-        "kind": "item_model",
-        "source": "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/high_capacity_hard_drive.json"
-      }
-    ],
-    "mbackrooms:howler_spawn_egg": [
-      {
-        "kind": "item_model",
-        "source": "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/howler_spawn_egg.json"
-      }
-    ],
-    "mbackrooms:juice": [
-      {
-        "kind": "item_model",
-        "source": "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/juice.json"
-      }
-    ],
-    "mbackrooms:jump": [
-      {
-        "kind": "item_model",
-        "source": "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/jump.json"
-      }
-    ],
-    "mbackrooms:lab_detector": [
-      {
-        "active": true,
-        "fluid_or_chemical": false,
-        "kind": "recipe",
-        "nbt": false,
-        "references": [
-          "mbackrooms:detector",
-          "mbackrooms:hard_drive"
-        ],
-        "source": "mbackrooms-1.4.0.jar!data/mbackrooms/recipes/lab_detector.json",
-        "type": "minecraft:crafting_shapeless"
-      },
-      {
-        "kind": "item_model",
-        "source": "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/lab_detector.json"
-      }
-    ],
-    "mbackrooms:left_arrow": [
-      {
-        "kind": "item_model",
-        "source": "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/left_arrow.json"
-      }
-    ],
-    "mbackrooms:left_arrows": [
-      {
-        "kind": "item_model",
-        "source": "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/left_arrows.json"
-      }
-    ],
-    "mbackrooms:level_one_teleporter": [
-      {
-        "kind": "item_model",
-        "source": "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/level_one_teleporter.json"
-      }
-    ],
-    "mbackrooms:level_pools_teleporter": [
-      {
-        "kind": "item_model",
-        "source": "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/level_pools_teleporter.json"
-      }
-    ],
-    "mbackrooms:level_two_teleporter": [
-      {
-        "kind": "item_model",
-        "source": "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/level_two_teleporter.json"
-      }
-    ],
-    "mbackrooms:lil_pipes": [
-      {
-        "kind": "item_model",
-        "source": "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/lil_pipes.json"
-      }
-    ],
-    "mbackrooms:locked_door": [
-      {
-        "kind": "item_model",
-        "source": "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/locked_door.json"
-      }
-    ],
-    "mbackrooms:locked_top_door": [
-      {
-        "kind": "item_model",
-        "source": "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/locked_top_door.json"
-      }
-    ],
-    "mbackrooms:locker": [
-      {
-        "functions": [],
-        "kind": "loot",
-        "source": "mbackrooms-1.4.0.jar!data/mbackrooms/loot_tables/blocks/locker.json"
-      },
-      {
-        "kind": "item_model",
-        "source": "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/locker.json"
-      }
-    ],
-    "mbackrooms:marker": [
-      {
-        "kind": "item_model",
-        "source": "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/marker.json"
-      }
-    ],
-    "mbackrooms:marker_corner": [
-      {
-        "kind": "item_model",
-        "source": "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/marker_corner.json"
-      }
-    ],
-    "mbackrooms:mattress_ground": [
-      {
-        "kind": "item_model",
-        "source": "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/mattress_ground.json"
-      }
-    ],
-    "mbackrooms:mattress_wall": [
-      {
-        "functions": [],
-        "kind": "loot",
-        "source": "mbackrooms-1.4.0.jar!data/mbackrooms/loot_tables/blocks/mattress_wall.json"
-      },
-      {
-        "kind": "item_model",
-        "source": "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/mattress_wall.json"
-      }
-    ],
-    "mbackrooms:mbm_door": [
-      {
-        "kind": "item_model",
-        "source": "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/mbm_door.json"
-      }
-    ],
-    "mbackrooms:mbm_indicator": [
-      {
-        "active": true,
-        "fluid_or_chemical": false,
-        "kind": "recipe",
-        "nbt": false,
-        "references": [
-          "minecraft:iron_ingot",
-          "minecraft:redstone"
-        ],
-        "source": "mbackrooms-1.4.0.jar!data/mbackrooms/recipes/indicator.json",
-        "type": "minecraft:crafting_shapeless"
-      },
-      {
-        "kind": "item_model",
-        "source": "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/mbm_indicator.json"
-      }
-    ],
-    "mbackrooms:mould": [
-      {
-        "kind": "item_model",
-        "source": "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/mould.json"
-      }
-    ],
-    "mbackrooms:mrcable": [
-      {
-        "kind": "item_model",
-        "source": "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/mrcable.json"
-      }
-    ],
-    "mbackrooms:music_disc_liminal": [
-      {
-        "kind": "item_model",
-        "source": "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/music_disc_liminal.json"
-      }
-    ],
-    "mbackrooms:music_disc_pools": [
-      {
-        "kind": "item_model",
-        "source": "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/music_disc_pools.json"
-      }
-    ],
-    "mbackrooms:noeuille": [
-      {
-        "kind": "item_model",
-        "source": "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/noeuille.json"
-      }
-    ],
-    "mbackrooms:observation_glass": [
-      {
-        "functions": [],
-        "kind": "loot",
-        "source": "mbackrooms-1.4.0.jar!data/mbackrooms/loot_tables/blocks/observation_glass.json"
-      },
-      {
-        "kind": "item_model",
-        "source": "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/observation_glass.json"
-      }
-    ],
-    "mbackrooms:observation_glass_1": [
-      {
-        "functions": [],
-        "kind": "loot",
-        "source": "mbackrooms-1.4.0.jar!data/mbackrooms/loot_tables/blocks/observation_glass_1.json"
-      },
-      {
-        "kind": "item_model",
-        "source": "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/observation_glass_1.json"
-      }
-    ],
-    "mbackrooms:observation_glass_2": [
-      {
-        "functions": [],
-        "kind": "loot",
-        "source": "mbackrooms-1.4.0.jar!data/mbackrooms/loot_tables/blocks/observation_glass_2.json"
-      },
-      {
-        "kind": "item_model",
-        "source": "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/observation_glass_2.json"
-      }
-    ],
-    "mbackrooms:one_floor": [
-      {
-        "kind": "item_model",
-        "source": "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/one_floor.json"
-      }
-    ],
-    "mbackrooms:one_garage_door": [
-      {
-        "functions": [],
-        "kind": "loot",
-        "source": "mbackrooms-1.4.0.jar!data/mbackrooms/loot_tables/blocks/one_garage_door.json"
-      },
-      {
-        "kind": "item_model",
-        "source": "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/one_garage_door.json"
-      }
-    ],
-    "mbackrooms:one_garage_door_glass": [
-      {
-        "functions": [],
-        "kind": "loot",
-        "source": "mbackrooms-1.4.0.jar!data/mbackrooms/loot_tables/blocks/one_garage_door_glass.json"
-      },
-      {
-        "kind": "item_model",
-        "source": "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/one_garage_door_glass.json"
-      }
-    ],
-    "mbackrooms:one_lamp": [
-      {
-        "functions": [],
-        "kind": "loot",
-        "source": "mbackrooms-1.4.0.jar!data/mbackrooms/loot_tables/blocks/one_lamp.json"
-      },
-      {
-        "kind": "item_model",
-        "source": "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/one_lamp.json"
-      }
-    ],
-    "mbackrooms:one_marked": [
-      {
-        "functions": [],
-        "kind": "loot",
-        "source": "mbackrooms-1.4.0.jar!data/mbackrooms/loot_tables/blocks/one_marked.json"
-      },
-      {
-        "kind": "item_model",
-        "source": "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/one_marked.json"
-      }
-    ],
-    "mbackrooms:one_marked_floor": [
-      {
-        "kind": "item_model",
-        "source": "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/one_marked_floor.json"
-      }
-    ],
-    "mbackrooms:one_marked_floor_cross": [
-      {
-        "kind": "item_model",
-        "source": "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/one_marked_floor_cross.json"
-      }
-    ],
-    "mbackrooms:one_marked_floor_t": [
-      {
-        "kind": "item_model",
-        "source": "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/one_marked_floor_t.json"
-      }
-    ],
-    "mbackrooms:one_marked_floor_turn": [
-      {
-        "kind": "item_model",
-        "source": "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/one_marked_floor_turn.json"
-      }
-    ],
-    "mbackrooms:one_tiles": [
-      {
-        "kind": "item_model",
-        "source": "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/one_tiles.json"
-      }
-    ],
-    "mbackrooms:one_tiles_slab": [
-      {
-        "kind": "item_model",
-        "source": "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/one_tiles_slab.json"
-      }
-    ],
-    "mbackrooms:one_tiles_stairs": [
-      {
-        "kind": "item_model",
-        "source": "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/one_tiles_stairs.json"
-      }
-    ],
-    "mbackrooms:one_trophy": [
-      {
-        "functions": [],
-        "kind": "loot",
-        "source": "mbackrooms-1.4.0.jar!data/mbackrooms/loot_tables/blocks/one_trophy.json"
-      },
-      {
-        "kind": "item_model",
-        "source": "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/one_trophy.json"
-      }
-    ],
-    "mbackrooms:one_wall": [
-      {
-        "functions": [],
-        "kind": "loot",
-        "source": "mbackrooms-1.4.0.jar!data/mbackrooms/loot_tables/blocks/one_wall.json"
-      },
-      {
-        "kind": "item_model",
-        "source": "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/one_wall.json"
-      }
-    ],
-    "mbackrooms:one_yellow_wall": [
-      {
-        "functions": [],
-        "kind": "loot",
-        "source": "mbackrooms-1.4.0.jar!data/mbackrooms/loot_tables/blocks/one_yellow_wall.json"
-      },
-      {
-        "kind": "item_model",
-        "source": "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/one_yellow_wall.json"
-      }
-    ],
-    "mbackrooms:over_world_teleporter": [
-      {
-        "kind": "item_model",
-        "source": "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/over_world_teleporter.json"
-      }
-    ],
-    "mbackrooms:paper_1": [
-      {
-        "kind": "item_model",
-        "source": "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/paper_1.json"
-      }
-    ],
-    "mbackrooms:paper_2": [
-      {
-        "kind": "item_model",
-        "source": "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/paper_2.json"
-      }
-    ],
-    "mbackrooms:paper_3": [
-      {
-        "kind": "item_model",
-        "source": "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/paper_3.json"
-      }
-    ],
-    "mbackrooms:paper_4": [
-      {
-        "kind": "item_model",
-        "source": "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/paper_4.json"
-      }
-    ],
-    "mbackrooms:paper_code": [
-      {
-        "kind": "item_model",
-        "source": "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/paper_code.json"
-      }
-    ],
-    "mbackrooms:pipe": [
-      {
-        "kind": "item_model",
-        "source": "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/pipe.json"
-      }
-    ],
-    "mbackrooms:pipe_dream_andesite": [
-      {
-        "kind": "item_model",
-        "source": "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/pipe_dream_andesite.json"
-      }
-    ],
-    "mbackrooms:pipe_dream_andesite_slab": [
-      {
-        "kind": "item_model",
-        "source": "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/pipe_dream_andesite_slab.json"
-      }
-    ],
-    "mbackrooms:pipe_dream_andesite_stairs": [
-      {
-        "kind": "item_model",
-        "source": "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/pipe_dream_andesite_stairs.json"
-      }
-    ],
-    "mbackrooms:pipe_dream_brick": [
-      {
-        "kind": "item_model",
-        "source": "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/pipe_dream_brick.json"
-      }
-    ],
-    "mbackrooms:pipe_dream_brick_slab": [
-      {
-        "kind": "item_model",
-        "source": "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/pipe_dream_brick_slab.json"
-      }
-    ],
-    "mbackrooms:pipe_dream_brick_stairs": [
-      {
-        "kind": "item_model",
-        "source": "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/pipe_dream_brick_stairs.json"
-      }
-    ],
-    "mbackrooms:pipe_dream_granite": [
-      {
-        "kind": "item_model",
-        "source": "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/pipe_dream_granite.json"
-      }
-    ],
-    "mbackrooms:pipe_dream_granite_slab": [
-      {
-        "kind": "item_model",
-        "source": "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/pipe_dream_granite_slab.json"
-      }
-    ],
-    "mbackrooms:pipe_dream_granite_stairs": [
-      {
-        "kind": "item_model",
-        "source": "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/pipe_dream_granite_stairs.json"
-      }
-    ],
-    "mbackrooms:pipe_dream_lamp": [
-      {
-        "kind": "item_model",
-        "source": "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/pipe_dream_lamp.json"
-      }
-    ],
-    "mbackrooms:pipe_dream_polished_granite": [
-      {
-        "kind": "item_model",
-        "source": "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/pipe_dream_polished_granite.json"
-      }
-    ],
-    "mbackrooms:pipe_dream_polished_granite_slab": [
-      {
-        "kind": "item_model",
-        "source": "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/pipe_dream_polished_granite_slab.json"
-      }
-    ],
-    "mbackrooms:pipe_dream_polished_granite_stairs": [
-      {
-        "kind": "item_model",
-        "source": "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/pipe_dream_polished_granite_stairs.json"
-      }
-    ],
-    "mbackrooms:pipe_dream_stone": [
-      {
-        "kind": "item_model",
-        "source": "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/pipe_dream_stone.json"
-      }
-    ],
-    "mbackrooms:pipe_dream_stone_slab": [
-      {
-        "kind": "item_model",
-        "source": "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/pipe_dream_stone_slab.json"
-      }
-    ],
-    "mbackrooms:pipe_dream_stone_stairs": [
-      {
-        "kind": "item_model",
-        "source": "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/pipe_dream_stone_stairs.json"
-      }
-    ],
-    "mbackrooms:pools_crate": [
-      {
-        "kind": "item_model",
-        "source": "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/pools_crate.json"
-      }
-    ],
-    "mbackrooms:pools_floor": [
-      {
-        "kind": "item_model",
-        "source": "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/pools_floor.json"
-      }
-    ],
-    "mbackrooms:pools_floor_slab": [
-      {
-        "kind": "item_model",
-        "source": "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/pools_floor_slab.json"
-      }
-    ],
-    "mbackrooms:pools_floor_stairs": [
-      {
-        "kind": "item_model",
-        "source": "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/pools_floor_stairs.json"
-      }
-    ],
-    "mbackrooms:pools_wall": [
-      {
-        "functions": [],
-        "kind": "loot",
-        "source": "mbackrooms-1.4.0.jar!data/mbackrooms/loot_tables/blocks/pools_wall.json"
-      },
-      {
-        "kind": "item_model",
-        "source": "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/pools_wall.json"
-      }
-    ],
-    "mbackrooms:pools_wall_slab": [
-      {
-        "functions": [],
-        "kind": "loot",
-        "source": "mbackrooms-1.4.0.jar!data/mbackrooms/loot_tables/blocks/pools_wall_slab.json"
-      },
-      {
-        "kind": "item_model",
-        "source": "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/pools_wall_slab.json"
-      }
-    ],
-    "mbackrooms:pools_wall_stairs": [
-      {
-        "functions": [],
-        "kind": "loot",
-        "source": "mbackrooms-1.4.0.jar!data/mbackrooms/loot_tables/blocks/pools_wall_stairs.json"
-      },
-      {
-        "kind": "item_model",
-        "source": "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/pools_wall_stairs.json"
-      }
-    ],
-    "mbackrooms:portal": [
-      {
-        "kind": "item_model",
-        "source": "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/portal.json"
-      }
-    ],
-    "mbackrooms:portal_detector": [
-      {
-        "active": true,
-        "fluid_or_chemical": false,
-        "kind": "recipe",
-        "nbt": false,
-        "references": [
-          "mbackrooms:high_capacity_hard_drive",
-          "mbackrooms:lab_detector"
-        ],
-        "source": "mbackrooms-1.4.0.jar!data/mbackrooms/recipes/portal_detector.json",
-        "type": "minecraft:crafting_shapeless"
-      },
-      {
-        "active": true,
-        "fluid_or_chemical": false,
-        "kind": "recipe",
-        "nbt": false,
-        "references": [
-          "mbackrooms:detector",
-          "mbackrooms:high_capacity_hard_drive"
-        ],
-        "source": "mbackrooms-1.4.0.jar!data/mbackrooms/recipes/portal_detector_alternative.json",
-        "type": "minecraft:crafting_shapeless"
-      },
-      {
-        "kind": "item_model",
-        "source": "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/portal_detector.json"
-      }
-    ],
-    "mbackrooms:portal_frame": [
-      {
-        "kind": "item_model",
-        "source": "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/portal_frame.json"
-      }
-    ],
-    "mbackrooms:portal_frame_2": [
-      {
-        "kind": "item_model",
-        "source": "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/portal_frame_2.json"
-      }
-    ],
-    "mbackrooms:portal_marker": [
-      {
-        "kind": "item_model",
-        "source": "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/portal_marker.json"
-      }
-    ],
-    "mbackrooms:portal_marker_corner": [
-      {
-        "kind": "item_model",
-        "source": "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/portal_marker_corner.json"
-      }
-    ],
-    "mbackrooms:purple_chalk": [
-      {
-        "kind": "item_model",
-        "source": "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/purple_chalk.json"
-      }
-    ],
-    "mbackrooms:rat_nest": [
-      {
-        "kind": "item_model",
-        "source": "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/rat_nest.json"
-      }
-    ],
-    "mbackrooms:red_chalk": [
-      {
-        "kind": "item_model",
-        "source": "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/red_chalk.json"
-      }
-    ],
-    "mbackrooms:reinforced_hazmat_boots": [
-      {
-        "kind": "item_model",
-        "source": "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/reinforced_hazmat_boots.json"
-      }
-    ],
-    "mbackrooms:reinforced_hazmat_chestplate": [
-      {
-        "kind": "item_model",
-        "source": "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/reinforced_hazmat_chestplate.json"
-      }
-    ],
-    "mbackrooms:reinforced_hazmat_helmet": [
-      {
-        "kind": "item_model",
-        "source": "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/reinforced_hazmat_helmet.json"
-      }
-    ],
-    "mbackrooms:reinforced_hazmat_leggings": [
-      {
-        "kind": "item_model",
-        "source": "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/reinforced_hazmat_leggings.json"
-      }
-    ],
-    "mbackrooms:right_arrow": [
-      {
-        "kind": "item_model",
-        "source": "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/right_arrow.json"
-      }
-    ],
-    "mbackrooms:right_arrows": [
-      {
-        "kind": "item_model",
-        "source": "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/right_arrows.json"
-      }
-    ],
-    "mbackrooms:rover": [
-      {
-        "kind": "item_model",
-        "source": "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/rover.json"
-      }
-    ],
-    "mbackrooms:run": [
-      {
-        "kind": "item_model",
-        "source": "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/run.json"
-      }
-    ],
-    "mbackrooms:scuba_hazmat_boots": [
-      {
-        "active": true,
-        "fluid_or_chemical": false,
-        "kind": "recipe",
-        "nbt": false,
-        "references": [
-          "mbackrooms:hazmat_boots",
-          "minecraft:iron_ingot",
-          "minecraft:prismarine_shard"
-        ],
-        "source": "mbackrooms-1.4.0.jar!data/mbackrooms/recipes/scuba_hazmat_boots.json",
-        "type": "minecraft:crafting_shapeless"
-      },
-      {
-        "kind": "item_model",
-        "source": "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/scuba_hazmat_boots.json"
-      }
-    ],
-    "mbackrooms:scuba_hazmat_chestplate": [
-      {
-        "active": true,
-        "fluid_or_chemical": false,
-        "kind": "recipe",
-        "nbt": false,
-        "references": [
-          "mbackrooms:hazmat_chestplate",
-          "minecraft:iron_ingot",
-          "minecraft:prismarine_shard"
-        ],
-        "source": "mbackrooms-1.4.0.jar!data/mbackrooms/recipes/scuba_hazmat_chestplate.json",
-        "type": "minecraft:crafting_shapeless"
-      },
-      {
-        "kind": "item_model",
-        "source": "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/scuba_hazmat_chestplate.json"
-      }
-    ],
-    "mbackrooms:scuba_hazmat_helmet": [
-      {
-        "active": true,
-        "fluid_or_chemical": false,
-        "kind": "recipe",
-        "nbt": false,
-        "references": [
-          "mbackrooms:hazmat_helmet",
-          "minecraft:iron_ingot",
-          "minecraft:prismarine_shard"
-        ],
-        "source": "mbackrooms-1.4.0.jar!data/mbackrooms/recipes/scuba_hazmat_helmet.json",
-        "type": "minecraft:crafting_shapeless"
-      },
-      {
-        "kind": "item_model",
-        "source": "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/scuba_hazmat_helmet.json"
-      }
-    ],
-    "mbackrooms:scuba_hazmat_leggings": [
-      {
-        "active": true,
-        "fluid_or_chemical": false,
-        "kind": "recipe",
-        "nbt": false,
-        "references": [
-          "mbackrooms:hazmat_leggings",
-          "minecraft:iron_ingot",
-          "minecraft:prismarine_shard"
-        ],
-        "source": "mbackrooms-1.4.0.jar!data/mbackrooms/recipes/scuba_hazmat_leggings.json",
-        "type": "minecraft:crafting_shapeless"
-      },
-      {
-        "kind": "item_model",
-        "source": "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/scuba_hazmat_leggings.json"
-      }
-    ],
-    "mbackrooms:seven_tv": [
-      {
-        "kind": "item_model",
-        "source": "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/seven_tv.json"
-      }
-    ],
-    "mbackrooms:six_tv": [
-      {
-        "kind": "item_model",
-        "source": "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/six_tv.json"
-      }
-    ],
-    "mbackrooms:smile": [
-      {
-        "kind": "item_model",
-        "source": "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/smile.json"
-      }
-    ],
-    "mbackrooms:smiler_spawn_egg": [
-      {
-        "kind": "item_model",
-        "source": "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/smiler_spawn_egg.json"
-      }
-    ],
-    "mbackrooms:ss_spawn_egg": [
-      {
-        "kind": "item_model",
-        "source": "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/ss_spawn_egg.json"
-      }
-    ],
-    "mbackrooms:terminal": [
-      {
-        "functions": [],
-        "kind": "loot",
-        "source": "mbackrooms-1.4.0.jar!data/mbackrooms/loot_tables/blocks/terminal.json"
-      },
-      {
-        "kind": "item_model",
-        "source": "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/terminal.json"
-      }
-    ],
-    "mbackrooms:thirtyseven_lamp": [
-      {
-        "kind": "item_model",
-        "source": "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/thirtyseven_lamp.json"
-      }
-    ],
-    "mbackrooms:tv": [
-      {
-        "functions": [],
-        "kind": "loot",
-        "source": "mbackrooms-1.4.0.jar!data/mbackrooms/loot_tables/blocks/tv.json"
-      },
-      {
-        "kind": "item_model",
-        "source": "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/tv.json"
-      }
-    ],
-    "mbackrooms:upgrading_station": [
-      {
-        "functions": [],
-        "kind": "loot",
-        "source": "mbackrooms-1.4.0.jar!data/mbackrooms/loot_tables/blocks/upgrading_station.json"
-      },
-      {
-        "active": true,
-        "fluid_or_chemical": false,
-        "kind": "recipe",
-        "nbt": false,
-        "references": [
-          "minecraft:anvil",
-          "minecraft:barrel",
-          "minecraft:iron_ingot",
-          "minecraft:stick",
-          "minecraft:stone"
-        ],
-        "source": "mbackrooms-1.4.0.jar!data/mbackrooms/recipes/upgrading_station.json",
-        "type": "minecraft:crafting_shaped"
-      },
-      {
-        "kind": "item_model",
-        "source": "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/upgrading_station.json"
-      }
-    ],
-    "mbackrooms:ventilation": [
-      {
-        "kind": "item_model",
-        "source": "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/ventilation.json"
-      }
-    ],
-    "mbackrooms:walkway": [
-      {
-        "kind": "item_model",
-        "source": "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/walkway.json"
-      }
-    ],
-    "mbackrooms:water_blocker": [
-      {
-        "kind": "item_model",
-        "source": "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/water_blocker.json"
-      }
-    ],
-    "mbackrooms:water_can": [
-      {
-        "kind": "item_model",
-        "source": "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/water_can.json"
-      }
-    ],
-    "mbackrooms:yellow_chalk": [
-      {
-        "kind": "item_model",
-        "source": "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/yellow_chalk.json"
-      }
-    ],
-    "mbackrooms:zero_bottom_wall": [
-      {
-        "functions": [],
-        "kind": "loot",
-        "source": "mbackrooms-1.4.0.jar!data/mbackrooms/loot_tables/blocks/zero_bottom_wall.json"
-      },
-      {
-        "kind": "item_model",
-        "source": "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/zero_bottom_wall.json"
-      }
-    ],
-    "mbackrooms:zero_ceiling": [
-      {
-        "kind": "item_model",
-        "source": "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/zero_ceiling.json"
-      }
-    ],
-    "mbackrooms:zero_ceiling_mid": [
-      {
-        "kind": "item_model",
-        "source": "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/zero_ceiling_mid.json"
-      }
-    ],
-    "mbackrooms:zero_floor": [
-      {
-        "kind": "item_model",
-        "source": "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/zero_floor.json"
-      }
-    ],
-    "mbackrooms:zero_lamp": [
-      {
-        "kind": "item_model",
-        "source": "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/zero_lamp.json"
-      }
-    ],
-    "mbackrooms:zero_trophy": [
-      {
-        "functions": [],
-        "kind": "loot",
-        "source": "mbackrooms-1.4.0.jar!data/mbackrooms/loot_tables/blocks/zero_trophy.json"
-      },
-      {
-        "functions": [],
-        "kind": "loot",
-        "source": "mbackrooms-1.4.0.jar!data/mbackrooms/loot_tables/entities/guardian_hexapod_bed_drop.json"
-      },
-      {
-        "kind": "item_model",
-        "source": "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/zero_trophy.json"
-      }
-    ],
-    "mbackrooms:zero_wall": [
-      {
-        "functions": [],
-        "kind": "loot",
-        "source": "mbackrooms-1.4.0.jar!data/mbackrooms/loot_tables/blocks/zero_wall.json"
-      },
-      {
-        "kind": "item_model",
-        "source": "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/zero_wall.json"
-      }
-    ],
     "mekanism:advanced_bin": [
       {
         "functions": [
@@ -241572,11 +240056,6 @@
         "functions": [],
         "kind": "loot",
         "source": "lukis-strongholds-v1.0.jar!data/strongholds/loot_tables/crypt.json"
-      },
-      {
-        "functions": [],
-        "kind": "loot",
-        "source": "mbackrooms-1.4.0.jar!data/mbackrooms/loot_tables/blocks/rat_nest.json"
       },
       {
         "functions": [],
@@ -288827,11 +287306,6 @@
         ],
         "kind": "loot",
         "source": "jvs-forge-1.20.1-0.1.6.jar!data/jvs/loot_tables/chest/mob.json"
-      },
-      {
-        "functions": [],
-        "kind": "loot",
-        "source": "mbackrooms-1.4.0.jar!data/mbackrooms/loot_tables/blocks/rat_nest.json"
       },
       {
         "functions": [
@@ -349753,31 +348227,6 @@
         "source": "jvs-forge-1.20.1-0.1.6.jar!data/jvs/loot_tables/chest/donjonpot.json"
       },
       {
-        "functions": [],
-        "kind": "loot",
-        "source": "mbackrooms-1.4.0.jar!data/mbackrooms/loot_tables/blocks/paper_1.json"
-      },
-      {
-        "functions": [],
-        "kind": "loot",
-        "source": "mbackrooms-1.4.0.jar!data/mbackrooms/loot_tables/blocks/paper_2.json"
-      },
-      {
-        "functions": [],
-        "kind": "loot",
-        "source": "mbackrooms-1.4.0.jar!data/mbackrooms/loot_tables/blocks/paper_3.json"
-      },
-      {
-        "functions": [],
-        "kind": "loot",
-        "source": "mbackrooms-1.4.0.jar!data/mbackrooms/loot_tables/blocks/paper_4.json"
-      },
-      {
-        "functions": [],
-        "kind": "loot",
-        "source": "mbackrooms-1.4.0.jar!data/mbackrooms/loot_tables/blocks/thirtyseven_lamp.json"
-      },
-      {
         "functions": [
           "minecraft:set_count"
         ],
@@ -385325,11 +383774,6 @@
       {
         "functions": [],
         "kind": "loot",
-        "source": "mbackrooms-1.4.0.jar!data/mbackrooms/loot_tables/blocks/rat_nest.json"
-      },
-      {
-        "functions": [],
-        "kind": "loot",
         "source": "repurposed_structures-7.1.25+1.20.1-forge.jar!data/repurposed_structures/loot_tables/archaeology/well_cherry.json"
       },
       {
@@ -388553,11 +386997,6 @@
         ],
         "kind": "loot",
         "source": "jvs-forge-1.20.1-0.1.6.jar!data/jvs/loot_tables/chest/sussand.json"
-      },
-      {
-        "functions": [],
-        "kind": "loot",
-        "source": "mbackrooms-1.4.0.jar!data/mbackrooms/loot_tables/blocks/rat_nest.json"
       },
       {
         "active": true,
@@ -498686,7 +497125,6 @@
     "illagerinvasion",
     "immersive_pillagers",
     "legionary",
-    "mbackrooms",
     "mekanism",
     "mekanismaaa",
     "mekanismdelight",
@@ -498717,7 +497155,7 @@
     "yungscavebiomes"
   ],
   "decree_specific_nonfood_objectives": {
-    "armorer": 174,
+    "armorer": 166,
     "butcher": 15,
     "cleric": 71,
     "farmer": 47,
@@ -498731,7 +497169,7 @@
     "toolsmith": 65
   },
   "decrees": {
-    "armorer": 167,
+    "armorer": 159,
     "butcher": 82,
     "cleric": 60,
     "farmer": 210,
@@ -499750,24 +498188,6 @@
       "proven": true,
       "reason": "Bountiful runtime safety veto: BlockItem block implements EntityBlock",
       "source": "ad_astra-forge-1.20.1-1.15.21.jar!data/ad_astra/loot_tables/blocks/mars_globe.json"
-    },
-    "ad_astra:mars_stone_brick_stairs": {
-      "code": "SUPPLY_DIVERSITY_CAP",
-      "proven": true,
-      "reason": "Shared supply pool is capped at 2500 items with deterministic namespace round-robin selection",
-      "source": "ad_astra-forge-1.20.1-1.15.21.jar!data/ad_astra/loot_tables/blocks/mars_stone_brick_stairs.json"
-    },
-    "ad_astra:mars_stone_brick_wall": {
-      "code": "SUPPLY_DIVERSITY_CAP",
-      "proven": true,
-      "reason": "Shared supply pool is capped at 2500 items with deterministic namespace round-robin selection",
-      "source": "ad_astra-forge-1.20.1-1.15.21.jar!data/ad_astra/loot_tables/blocks/mars_stone_brick_wall.json"
-    },
-    "ad_astra:mars_stone_bricks": {
-      "code": "SUPPLY_DIVERSITY_CAP",
-      "proven": true,
-      "reason": "Shared supply pool is capped at 2500 items with deterministic namespace round-robin selection",
-      "source": "ad_astra-forge-1.20.1-1.15.21.jar!data/ad_astra/loot_tables/blocks/mars_stone_bricks.json"
     },
     "ad_astra:mars_stone_slab": {
       "code": "SUPPLY_DIVERSITY_CAP",
@@ -502369,24 +500789,6 @@
         "alexscaves-2.0.2.jar!data/alexscaves/loot_tables/blocks/grottoceratops_egg.json",
         "alexscaves-2.0.2.jar!assets/alexscaves/models/item/grottoceratops_egg.json"
       ]
-    },
-    "alexscaves:guanostone_slab": {
-      "code": "SUPPLY_DIVERSITY_CAP",
-      "proven": true,
-      "reason": "Shared supply pool is capped at 2500 items with deterministic namespace round-robin selection",
-      "source": "alexscaves-2.0.2.jar!data/alexscaves/recipes/guanostone_slab.json"
-    },
-    "alexscaves:guanostone_stairs": {
-      "code": "SUPPLY_DIVERSITY_CAP",
-      "proven": true,
-      "reason": "Shared supply pool is capped at 2500 items with deterministic namespace round-robin selection",
-      "source": "alexscaves-2.0.2.jar!data/alexscaves/loot_tables/blocks/guanostone_stairs.json"
-    },
-    "alexscaves:guanostone_tiles": {
-      "code": "SUPPLY_DIVERSITY_CAP",
-      "proven": true,
-      "reason": "Shared supply pool is capped at 2500 items with deterministic namespace round-robin selection",
-      "source": "alexscaves-2.0.2.jar!data/alexscaves/loot_tables/blocks/guanostone_tiles.json"
     },
     "alexscaves:guanostone_wall": {
       "code": "SUPPLY_DIVERSITY_CAP",
@@ -510784,24 +509186,6 @@
         "create-1.20.1-6.0.8.jar!data/create/recipes/crushing/compat/biomeswevegone/cryptic_redstone_ore.json"
       ]
     },
-    "biomeswevegone:cut_black_sandstone": {
-      "code": "SUPPLY_DIVERSITY_CAP",
-      "proven": true,
-      "reason": "Shared supply pool is capped at 2500 items with deterministic namespace round-robin selection",
-      "source": "Oh-The-Biomes-Weve-Gone-Forge-1.8.2.jar!data/biomeswevegone/recipes/cut_black_sandstone.json"
-    },
-    "biomeswevegone:cut_black_sandstone_slab": {
-      "code": "SUPPLY_DIVERSITY_CAP",
-      "proven": true,
-      "reason": "Shared supply pool is capped at 2500 items with deterministic namespace round-robin selection",
-      "source": "Oh-The-Biomes-Weve-Gone-Forge-1.8.2.jar!data/biomeswevegone/recipes/cut_black_sandstone_slab.json"
-    },
-    "biomeswevegone:cut_blue_sandstone": {
-      "code": "SUPPLY_DIVERSITY_CAP",
-      "proven": true,
-      "reason": "Shared supply pool is capped at 2500 items with deterministic namespace round-robin selection",
-      "source": "Oh-The-Biomes-Weve-Gone-Forge-1.8.2.jar!data/biomeswevegone/recipes/cut_blue_sandstone.json"
-    },
     "biomeswevegone:cut_blue_sandstone_slab": {
       "code": "SUPPLY_DIVERSITY_CAP",
       "proven": true,
@@ -519160,12 +517544,6 @@
       "reason": "Inventory-bearing container or configured block state is not represented by a plain item ID",
       "source": "cozy_home-3.0.4-forge-1.20.1.jar!data/cozy_home/recipes/grandfather_clock_spruce_recipe.json"
     },
-    "cozy_home:spruce_plank": {
-      "code": "SUPPLY_DIVERSITY_CAP",
-      "proven": true,
-      "reason": "Shared supply pool is capped at 2500 items with deterministic namespace round-robin selection",
-      "source": "cozy_home-3.0.4-forge-1.20.1.jar!data/cozy_home/recipes/spruce_plank_recipe.json"
-    },
     "cozy_home:spruce_sink_counter": {
       "code": "BLOCK_ENTITY",
       "proven": true,
@@ -519177,12 +517555,6 @@
       "proven": true,
       "reason": "Actual block superclass/interface implements block-entity state",
       "source": "cozy_home-3.0.4-forge-1.20.1.jar!data/cozy_home/recipes/counter_spruce_storage_recipe.json"
-    },
-    "cozy_home:spruce_table": {
-      "code": "SUPPLY_DIVERSITY_CAP",
-      "proven": true,
-      "reason": "Shared supply pool is capped at 2500 items with deterministic namespace round-robin selection",
-      "source": "cozy_home-3.0.4-forge-1.20.1.jar!data/cozy_home/recipes/table_spruce_recipe.json"
     },
     "cozy_home:spruce_wall_clock": {
       "code": "CONTAINER_OR_CONFIGURED_BLOCK",
@@ -519199,18 +517571,6 @@
         "cozy_home-3.0.4-forge-1.20.1.jar!data/cozy_home/loot_tables/blocks/stump_chair.json",
         "cozy_home-3.0.4-forge-1.20.1.jar!assets/cozy_home/models/item/stump_chair.json"
       ]
-    },
-    "cozy_home:telescope": {
-      "code": "SUPPLY_DIVERSITY_CAP",
-      "proven": true,
-      "reason": "Shared supply pool is capped at 2500 items with deterministic namespace round-robin selection",
-      "source": "cozy_home-3.0.4-forge-1.20.1.jar!data/cozy_home/recipes/telescope_recipe.json"
-    },
-    "cozy_home:warped_bench": {
-      "code": "SUPPLY_DIVERSITY_CAP",
-      "proven": true,
-      "reason": "Shared supply pool is capped at 2500 items with deterministic namespace round-robin selection",
-      "source": "cozy_home-3.0.4-forge-1.20.1.jar!data/cozy_home/recipes/warped_bench_recipe.json"
     },
     "cozy_home:warped_chair": {
       "code": "SUPPLY_DIVERSITY_CAP",
@@ -520458,30 +518818,6 @@
       "proven": true,
       "reason": "Inventory-bearing container or configured block state is not represented by a plain item ID",
       "source": "create-1.20.1-6.0.8.jar!data/create/loot_tables/blocks/cuckoo_clock.json"
-    },
-    "create:cut_scorchia_brick_slab": {
-      "code": "SUPPLY_DIVERSITY_CAP",
-      "proven": true,
-      "reason": "Shared supply pool is capped at 2500 items with deterministic namespace round-robin selection",
-      "source": "create-1.20.1-6.0.8.jar!data/create/recipes/cut_scorchia_brick_slab.json"
-    },
-    "create:cut_scorchia_brick_stairs": {
-      "code": "SUPPLY_DIVERSITY_CAP",
-      "proven": true,
-      "reason": "Shared supply pool is capped at 2500 items with deterministic namespace round-robin selection",
-      "source": "create-1.20.1-6.0.8.jar!data/create/loot_tables/blocks/cut_scorchia_brick_stairs.json"
-    },
-    "create:cut_scorchia_brick_wall": {
-      "code": "SUPPLY_DIVERSITY_CAP",
-      "proven": true,
-      "reason": "Shared supply pool is capped at 2500 items with deterministic namespace round-robin selection",
-      "source": "create-1.20.1-6.0.8.jar!data/create/loot_tables/blocks/cut_scorchia_brick_wall.json"
-    },
-    "create:cut_scorchia_bricks": {
-      "code": "SUPPLY_DIVERSITY_CAP",
-      "proven": true,
-      "reason": "Shared supply pool is capped at 2500 items with deterministic namespace round-robin selection",
-      "source": "create-1.20.1-6.0.8.jar!data/create/loot_tables/blocks/cut_scorchia_bricks.json"
     },
     "create:cut_scorchia_slab": {
       "code": "SUPPLY_DIVERSITY_CAP",
@@ -524707,30 +523043,6 @@
       "sources": [
         "dawnoftimebuilder-forge-1.20.1-1.5.54.jar!assets/dawnoftimebuilder/models/item/gravel_slab.json"
       ]
-    },
-    "dawnoftimebuilder:green_sculpted_plastered_stone_frieze": {
-      "code": "SUPPLY_DIVERSITY_CAP",
-      "proven": true,
-      "reason": "Shared supply pool is capped at 2500 items with deterministic namespace round-robin selection",
-      "source": "dawnoftimebuilder-forge-1.20.1-1.5.54.jar!data/dawnoftimebuilder/recipes/green_sculpted_plastered_stone_frieze.json"
-    },
-    "dawnoftimebuilder:green_small_plastered_stone_frieze": {
-      "code": "SUPPLY_DIVERSITY_CAP",
-      "proven": true,
-      "reason": "Shared supply pool is capped at 2500 items with deterministic namespace round-robin selection",
-      "source": "dawnoftimebuilder-forge-1.20.1-1.5.54.jar!data/dawnoftimebuilder/recipes/green_small_plastered_stone_frieze.json"
-    },
-    "dawnoftimebuilder:ikebana_flower_pot": {
-      "code": "SUPPLY_DIVERSITY_CAP",
-      "proven": true,
-      "reason": "Shared supply pool is capped at 2500 items with deterministic namespace round-robin selection",
-      "source": "ancientstructures-forge-1.20.1-0.0.16.jar!data/ancientstructures/loot_tables/chest/japanese.json"
-    },
-    "dawnoftimebuilder:iron_column": {
-      "code": "SUPPLY_DIVERSITY_CAP",
-      "proven": true,
-      "reason": "Shared supply pool is capped at 2500 items with deterministic namespace round-robin selection",
-      "source": "dawnoftimebuilder-forge-1.20.1-1.5.54.jar!data/dawnoftimebuilder/recipes/iron_column.json"
     },
     "dawnoftimebuilder:iron_fancy_lantern": {
       "code": "SUPPLY_DIVERSITY_CAP",
@@ -552006,1330 +550318,6 @@
         "Delightful-1.20.1-3.8.1.jar!data/malum/recipes/malum/soul_stained_steel_knife.json"
       ]
     },
-    "mbackrooms:a_variant_zero_wall": {
-      "code": "NO_SUPPORTED_ACQUISITION_EVIDENCE",
-      "input_references": [],
-      "proven": false,
-      "reason": "Item model exists, but no supported recipe, reachable plain-item loot or inspected native acquisition behavior proves obtainability",
-      "sources": [
-        "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/a_variant_zero_wall.json"
-      ]
-    },
-    "mbackrooms:acidified_water_bucket": {
-      "code": "NO_SUPPORTED_ACQUISITION_EVIDENCE",
-      "input_references": [],
-      "proven": false,
-      "reason": "Item model exists, but no supported recipe, reachable plain-item loot or inspected native acquisition behavior proves obtainability",
-      "sources": [
-        "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/acidified_water_bucket.json"
-      ]
-    },
-    "mbackrooms:ak": {
-      "code": "NO_SUPPORTED_ACQUISITION_EVIDENCE",
-      "input_references": [],
-      "proven": false,
-      "reason": "Item model exists, but no supported recipe, reachable plain-item loot or inspected native acquisition behavior proves obtainability",
-      "sources": [
-        "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/ak.json"
-      ]
-    },
-    "mbackrooms:almond_water": {
-      "code": "NO_SUPPORTED_ACQUISITION_EVIDENCE",
-      "input_references": [],
-      "proven": false,
-      "reason": "Item model exists, but no supported recipe, reachable plain-item loot or inspected native acquisition behavior proves obtainability",
-      "sources": [
-        "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/almond_water.json"
-      ]
-    },
-    "mbackrooms:armor_crate": {
-      "code": "CONTAINER_OR_CONFIGURED_BLOCK",
-      "input_references": [],
-      "proven": false,
-      "reason": "Inventory-bearing container or configured block state is not represented by a plain item ID",
-      "sources": [
-        "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/armor_crate.json"
-      ]
-    },
-    "mbackrooms:b_variant_zero_wall": {
-      "code": "NO_SUPPORTED_ACQUISITION_EVIDENCE",
-      "input_references": [],
-      "proven": false,
-      "reason": "Item model exists, but no supported recipe, reachable plain-item loot or inspected native acquisition behavior proves obtainability",
-      "sources": [
-        "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/b_variant_zero_wall.json"
-      ]
-    },
-    "mbackrooms:base_hole_wall": {
-      "code": "NO_SUPPORTED_ACQUISITION_EVIDENCE",
-      "input_references": [],
-      "proven": false,
-      "reason": "Item model exists, but no supported recipe, reachable plain-item loot or inspected native acquisition behavior proves obtainability",
-      "sources": [
-        "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/base_hole_wall.json"
-      ]
-    },
-    "mbackrooms:battery": {
-      "code": "NO_SUPPORTED_ACQUISITION_EVIDENCE",
-      "input_references": [],
-      "proven": false,
-      "reason": "Item model exists, but no supported recipe, reachable plain-item loot or inspected native acquisition behavior proves obtainability",
-      "sources": [
-        "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/battery.json"
-      ]
-    },
-    "mbackrooms:black_chalk": {
-      "code": "NO_SUPPORTED_ACQUISITION_EVIDENCE",
-      "input_references": [],
-      "proven": false,
-      "reason": "Item model exists, but no supported recipe, reachable plain-item loot or inspected native acquisition behavior proves obtainability",
-      "sources": [
-        "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/black_chalk.json"
-      ]
-    },
-    "mbackrooms:blue_chalk": {
-      "code": "NO_SUPPORTED_ACQUISITION_EVIDENCE",
-      "input_references": [],
-      "proven": false,
-      "reason": "Item model exists, but no supported recipe, reachable plain-item loot or inspected native acquisition behavior proves obtainability",
-      "sources": [
-        "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/blue_chalk.json"
-      ]
-    },
-    "mbackrooms:bottom_hole_wall": {
-      "code": "NO_SUPPORTED_ACQUISITION_EVIDENCE",
-      "input_references": [],
-      "proven": false,
-      "reason": "Item model exists, but no supported recipe, reachable plain-item loot or inspected native acquisition behavior proves obtainability",
-      "sources": [
-        "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/bottom_hole_wall.json"
-      ]
-    },
-    "mbackrooms:broken_terminal": {
-      "code": "NO_SUPPORTED_ACQUISITION_EVIDENCE",
-      "input_references": [],
-      "proven": false,
-      "reason": "Item model exists, but no supported recipe, reachable plain-item loot or inspected native acquisition behavior proves obtainability",
-      "sources": [
-        "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/broken_terminal.json"
-      ]
-    },
-    "mbackrooms:c_variant_zero_wall": {
-      "code": "NO_SUPPORTED_ACQUISITION_EVIDENCE",
-      "input_references": [],
-      "proven": false,
-      "reason": "Item model exists, but no supported recipe, reachable plain-item loot or inspected native acquisition behavior proves obtainability",
-      "sources": [
-        "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/c_variant_zero_wall.json"
-      ]
-    },
-    "mbackrooms:cabinet": {
-      "code": "STATION_OR_STATEFUL_RESOURCE",
-      "input_references": [],
-      "proven": false,
-      "reason": "Workstation, bounty economy item, carcass, biological/NBT-sensitive or unique trophy",
-      "sources": [
-        "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/cabinet.json"
-      ]
-    },
-    "mbackrooms:cabinet_mid": {
-      "code": "STATION_OR_STATEFUL_RESOURCE",
-      "input_references": [],
-      "proven": false,
-      "reason": "Workstation, bounty economy item, carcass, biological/NBT-sensitive or unique trophy",
-      "sources": [
-        "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/cabinet_mid.json"
-      ]
-    },
-    "mbackrooms:cardboard_box": {
-      "code": "NO_SUPPORTED_ACQUISITION_EVIDENCE",
-      "input_references": [],
-      "proven": false,
-      "reason": "Item model exists, but no supported recipe, reachable plain-item loot or inspected native acquisition behavior proves obtainability",
-      "sources": [
-        "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/cardboard_box.json"
-      ]
-    },
-    "mbackrooms:chalk": {
-      "code": "NO_SUPPORTED_ACQUISITION_EVIDENCE",
-      "input_references": [],
-      "proven": false,
-      "reason": "Item model exists, but no supported recipe, reachable plain-item loot or inspected native acquisition behavior proves obtainability",
-      "sources": [
-        "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/chalk.json"
-      ]
-    },
-    "mbackrooms:chalk_mark_block": {
-      "code": "NO_SUPPORTED_ACQUISITION_EVIDENCE",
-      "input_references": [],
-      "proven": false,
-      "reason": "Item model exists, but no supported recipe, reachable plain-item loot or inspected native acquisition behavior proves obtainability",
-      "sources": [
-        "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/chalk_mark_block.json"
-      ]
-    },
-    "mbackrooms:charger_block": {
-      "code": "NO_SUPPORTED_ACQUISITION_EVIDENCE",
-      "input_references": [],
-      "proven": false,
-      "reason": "Item model exists, but no supported recipe, reachable plain-item loot or inspected native acquisition behavior proves obtainability",
-      "sources": [
-        "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/charger_block.json"
-      ]
-    },
-    "mbackrooms:corner_bottom": {
-      "code": "NO_SUPPORTED_ACQUISITION_EVIDENCE",
-      "input_references": [],
-      "proven": false,
-      "reason": "Item model exists, but no supported recipe, reachable plain-item loot or inspected native acquisition behavior proves obtainability",
-      "sources": [
-        "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/corner_bottom.json"
-      ]
-    },
-    "mbackrooms:corner_top": {
-      "code": "NO_SUPPORTED_ACQUISITION_EVIDENCE",
-      "input_references": [],
-      "proven": false,
-      "reason": "Item model exists, but no supported recipe, reachable plain-item loot or inspected native acquisition behavior proves obtainability",
-      "sources": [
-        "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/corner_top.json"
-      ]
-    },
-    "mbackrooms:cross_walkway": {
-      "code": "NO_SUPPORTED_ACQUISITION_EVIDENCE",
-      "input_references": [],
-      "proven": false,
-      "reason": "Item model exists, but no supported recipe, reachable plain-item loot or inspected native acquisition behavior proves obtainability",
-      "sources": [
-        "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/cross_walkway.json"
-      ]
-    },
-    "mbackrooms:custom_boots": {
-      "code": "NO_SUPPORTED_ACQUISITION_EVIDENCE",
-      "input_references": [],
-      "proven": false,
-      "reason": "Item model exists, but no supported recipe, reachable plain-item loot or inspected native acquisition behavior proves obtainability",
-      "sources": [
-        "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/custom_boots.json"
-      ]
-    },
-    "mbackrooms:custom_chestplate": {
-      "code": "NO_SUPPORTED_ACQUISITION_EVIDENCE",
-      "input_references": [],
-      "proven": false,
-      "reason": "Item model exists, but no supported recipe, reachable plain-item loot or inspected native acquisition behavior proves obtainability",
-      "sources": [
-        "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/custom_chestplate.json"
-      ]
-    },
-    "mbackrooms:custom_helmet": {
-      "code": "NO_SUPPORTED_ACQUISITION_EVIDENCE",
-      "input_references": [],
-      "proven": false,
-      "reason": "Item model exists, but no supported recipe, reachable plain-item loot or inspected native acquisition behavior proves obtainability",
-      "sources": [
-        "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/custom_helmet.json"
-      ]
-    },
-    "mbackrooms:custom_leggings": {
-      "code": "NO_SUPPORTED_ACQUISITION_EVIDENCE",
-      "input_references": [],
-      "proven": false,
-      "reason": "Item model exists, but no supported recipe, reachable plain-item loot or inspected native acquisition behavior proves obtainability",
-      "sources": [
-        "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/custom_leggings.json"
-      ]
-    },
-    "mbackrooms:d_variant_zero_wall": {
-      "code": "NO_SUPPORTED_ACQUISITION_EVIDENCE",
-      "input_references": [],
-      "proven": false,
-      "reason": "Item model exists, but no supported recipe, reachable plain-item loot or inspected native acquisition behavior proves obtainability",
-      "sources": [
-        "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/d_variant_zero_wall.json"
-      ]
-    },
-    "mbackrooms:death_rat_spawn_egg": {
-      "code": "CREATIVE_OR_ADMIN",
-      "input_references": [],
-      "proven": false,
-      "reason": "Creative/admin-only or spawn-egg content is not a survival supply objective",
-      "sources": [
-        "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/death_rat_spawn_egg.json"
-      ]
-    },
-    "mbackrooms:default_zero_wall": {
-      "code": "NO_SUPPORTED_ACQUISITION_EVIDENCE",
-      "input_references": [],
-      "proven": false,
-      "reason": "Item model exists, but no supported recipe, reachable plain-item loot or inspected native acquisition behavior proves obtainability",
-      "sources": [
-        "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/default_zero_wall.json"
-      ]
-    },
-    "mbackrooms:double_pipe": {
-      "code": "NO_SUPPORTED_ACQUISITION_EVIDENCE",
-      "input_references": [],
-      "proven": false,
-      "reason": "Item model exists, but no supported recipe, reachable plain-item loot or inspected native acquisition behavior proves obtainability",
-      "sources": [
-        "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/double_pipe.json"
-      ]
-    },
-    "mbackrooms:down_arrow": {
-      "code": "NO_SUPPORTED_ACQUISITION_EVIDENCE",
-      "input_references": [],
-      "proven": false,
-      "reason": "Item model exists, but no supported recipe, reachable plain-item loot or inspected native acquisition behavior proves obtainability",
-      "sources": [
-        "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/down_arrow.json"
-      ]
-    },
-    "mbackrooms:down_arrows": {
-      "code": "NO_SUPPORTED_ACQUISITION_EVIDENCE",
-      "input_references": [],
-      "proven": false,
-      "reason": "Item model exists, but no supported recipe, reachable plain-item loot or inspected native acquisition behavior proves obtainability",
-      "sources": [
-        "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/down_arrows.json"
-      ]
-    },
-    "mbackrooms:duffle_bag": {
-      "code": "CONTAINER_OR_CONFIGURED_BLOCK",
-      "input_references": [],
-      "proven": false,
-      "reason": "Inventory-bearing items may contain private stacks/NBT that bounty consumption must preserve",
-      "sources": [
-        "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/duffle_bag.json"
-      ]
-    },
-    "mbackrooms:elevator_bottom_wall": {
-      "code": "NO_SUPPORTED_ACQUISITION_EVIDENCE",
-      "input_references": [],
-      "proven": false,
-      "reason": "Item model exists, but no supported recipe, reachable plain-item loot or inspected native acquisition behavior proves obtainability",
-      "sources": [
-        "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/elevator_bottom_wall.json"
-      ]
-    },
-    "mbackrooms:elevator_door": {
-      "code": "NO_SUPPORTED_ACQUISITION_EVIDENCE",
-      "input_references": [],
-      "proven": false,
-      "reason": "Item model exists, but no supported recipe, reachable plain-item loot or inspected native acquisition behavior proves obtainability",
-      "sources": [
-        "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/elevator_door.json"
-      ]
-    },
-    "mbackrooms:elevator_door_b": {
-      "code": "NO_SUPPORTED_ACQUISITION_EVIDENCE",
-      "input_references": [],
-      "proven": false,
-      "reason": "Item model exists, but no supported recipe, reachable plain-item loot or inspected native acquisition behavior proves obtainability",
-      "sources": [
-        "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/elevator_door_b.json"
-      ]
-    },
-    "mbackrooms:elevator_floor": {
-      "code": "NO_SUPPORTED_ACQUISITION_EVIDENCE",
-      "input_references": [],
-      "proven": false,
-      "reason": "Item model exists, but no supported recipe, reachable plain-item loot or inspected native acquisition behavior proves obtainability",
-      "sources": [
-        "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/elevator_floor.json"
-      ]
-    },
-    "mbackrooms:elevator_glass": {
-      "code": "NO_SUPPORTED_ACQUISITION_EVIDENCE",
-      "input_references": [],
-      "proven": false,
-      "reason": "Item model exists, but no supported recipe, reachable plain-item loot or inspected native acquisition behavior proves obtainability",
-      "sources": [
-        "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/elevator_glass.json"
-      ]
-    },
-    "mbackrooms:elevator_wall": {
-      "code": "NO_SUPPORTED_ACQUISITION_EVIDENCE",
-      "input_references": [],
-      "proven": false,
-      "reason": "Item model exists, but no supported recipe, reachable plain-item loot or inspected native acquisition behavior proves obtainability",
-      "sources": [
-        "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/elevator_wall.json"
-      ]
-    },
-    "mbackrooms:exit_sign": {
-      "code": "CONTAINER_OR_CONFIGURED_BLOCK",
-      "proven": true,
-      "reason": "Inventory-bearing container or configured block state is not represented by a plain item ID",
-      "source": "mbackrooms-1.4.0.jar!data/mbackrooms/loot_tables/blocks/exit_sign.json"
-    },
-    "mbackrooms:fade0": {
-      "code": "NO_SUPPORTED_ACQUISITION_EVIDENCE",
-      "input_references": [],
-      "proven": false,
-      "reason": "Item model exists, but no supported recipe, reachable plain-item loot or inspected native acquisition behavior proves obtainability",
-      "sources": [
-        "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/fade0.json"
-      ]
-    },
-    "mbackrooms:fade1": {
-      "code": "NO_SUPPORTED_ACQUISITION_EVIDENCE",
-      "input_references": [],
-      "proven": false,
-      "reason": "Item model exists, but no supported recipe, reachable plain-item loot or inspected native acquisition behavior proves obtainability",
-      "sources": [
-        "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/fade1.json"
-      ]
-    },
-    "mbackrooms:fade2": {
-      "code": "NO_SUPPORTED_ACQUISITION_EVIDENCE",
-      "input_references": [],
-      "proven": false,
-      "reason": "Item model exists, but no supported recipe, reachable plain-item loot or inspected native acquisition behavior proves obtainability",
-      "sources": [
-        "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/fade2.json"
-      ]
-    },
-    "mbackrooms:fade3": {
-      "code": "NO_SUPPORTED_ACQUISITION_EVIDENCE",
-      "input_references": [],
-      "proven": false,
-      "reason": "Item model exists, but no supported recipe, reachable plain-item loot or inspected native acquisition behavior proves obtainability",
-      "sources": [
-        "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/fade3.json"
-      ]
-    },
-    "mbackrooms:fade4": {
-      "code": "NO_SUPPORTED_ACQUISITION_EVIDENCE",
-      "input_references": [],
-      "proven": false,
-      "reason": "Item model exists, but no supported recipe, reachable plain-item loot or inspected native acquisition behavior proves obtainability",
-      "sources": [
-        "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/fade4.json"
-      ]
-    },
-    "mbackrooms:fade5": {
-      "code": "NO_SUPPORTED_ACQUISITION_EVIDENCE",
-      "input_references": [],
-      "proven": false,
-      "reason": "Item model exists, but no supported recipe, reachable plain-item loot or inspected native acquisition behavior proves obtainability",
-      "sources": [
-        "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/fade5.json"
-      ]
-    },
-    "mbackrooms:fade6": {
-      "code": "NO_SUPPORTED_ACQUISITION_EVIDENCE",
-      "input_references": [],
-      "proven": false,
-      "reason": "Item model exists, but no supported recipe, reachable plain-item loot or inspected native acquisition behavior proves obtainability",
-      "sources": [
-        "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/fade6.json"
-      ]
-    },
-    "mbackrooms:fade7": {
-      "code": "NO_SUPPORTED_ACQUISITION_EVIDENCE",
-      "input_references": [],
-      "proven": false,
-      "reason": "Item model exists, but no supported recipe, reachable plain-item loot or inspected native acquisition behavior proves obtainability",
-      "sources": [
-        "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/fade7.json"
-      ]
-    },
-    "mbackrooms:floor_sixteen": {
-      "code": "NO_SUPPORTED_ACQUISITION_EVIDENCE",
-      "input_references": [],
-      "proven": false,
-      "reason": "Item model exists, but no supported recipe, reachable plain-item loot or inspected native acquisition behavior proves obtainability",
-      "sources": [
-        "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/floor_sixteen.json"
-      ]
-    },
-    "mbackrooms:food_can": {
-      "code": "NO_SUPPORTED_ACQUISITION_EVIDENCE",
-      "input_references": [],
-      "proven": false,
-      "reason": "Item model exists, but no supported recipe, reachable plain-item loot or inspected native acquisition behavior proves obtainability",
-      "sources": [
-        "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/food_can.json"
-      ]
-    },
-    "mbackrooms:green_chalk": {
-      "code": "NO_SUPPORTED_ACQUISITION_EVIDENCE",
-      "input_references": [],
-      "proven": false,
-      "reason": "Item model exists, but no supported recipe, reachable plain-item loot or inspected native acquisition behavior proves obtainability",
-      "sources": [
-        "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/green_chalk.json"
-      ]
-    },
-    "mbackrooms:gribouilli": {
-      "code": "NO_SUPPORTED_ACQUISITION_EVIDENCE",
-      "input_references": [],
-      "proven": false,
-      "reason": "Item model exists, but no supported recipe, reachable plain-item loot or inspected native acquisition behavior proves obtainability",
-      "sources": [
-        "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/gribouilli.json"
-      ]
-    },
-    "mbackrooms:half_brick_wall": {
-      "code": "NO_SUPPORTED_ACQUISITION_EVIDENCE",
-      "input_references": [],
-      "proven": false,
-      "reason": "Item model exists, but no supported recipe, reachable plain-item loot or inspected native acquisition behavior proves obtainability",
-      "sources": [
-        "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/half_brick_wall.json"
-      ]
-    },
-    "mbackrooms:help": {
-      "code": "NO_SUPPORTED_ACQUISITION_EVIDENCE",
-      "input_references": [],
-      "proven": false,
-      "reason": "Item model exists, but no supported recipe, reachable plain-item loot or inspected native acquisition behavior proves obtainability",
-      "sources": [
-        "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/help.json"
-      ]
-    },
-    "mbackrooms:helps": {
-      "code": "NO_SUPPORTED_ACQUISITION_EVIDENCE",
-      "input_references": [],
-      "proven": false,
-      "reason": "Item model exists, but no supported recipe, reachable plain-item loot or inspected native acquisition behavior proves obtainability",
-      "sources": [
-        "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/helps.json"
-      ]
-    },
-    "mbackrooms:high_capacity_hard_drive": {
-      "code": "UNPROVEN_LOOT_REACHABILITY_OR_STATE",
-      "input_references": [],
-      "proven": false,
-      "reason": "Loot table has no verified placement/living-entity witness or applies unsupported state-changing loot functions",
-      "sources": [
-        "mbackrooms-1.4.0.jar!data/mbackrooms/loot_tables/entities/hexapod_bed_drop.json",
-        "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/high_capacity_hard_drive.json"
-      ]
-    },
-    "mbackrooms:howler_spawn_egg": {
-      "code": "CREATIVE_OR_ADMIN",
-      "input_references": [],
-      "proven": false,
-      "reason": "Creative/admin-only or spawn-egg content is not a survival supply objective",
-      "sources": [
-        "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/howler_spawn_egg.json"
-      ]
-    },
-    "mbackrooms:juice": {
-      "code": "NO_SUPPORTED_ACQUISITION_EVIDENCE",
-      "input_references": [],
-      "proven": false,
-      "reason": "Item model exists, but no supported recipe, reachable plain-item loot or inspected native acquisition behavior proves obtainability",
-      "sources": [
-        "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/juice.json"
-      ]
-    },
-    "mbackrooms:jump": {
-      "code": "NO_SUPPORTED_ACQUISITION_EVIDENCE",
-      "input_references": [],
-      "proven": false,
-      "reason": "Item model exists, but no supported recipe, reachable plain-item loot or inspected native acquisition behavior proves obtainability",
-      "sources": [
-        "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/jump.json"
-      ]
-    },
-    "mbackrooms:left_arrow": {
-      "code": "NO_SUPPORTED_ACQUISITION_EVIDENCE",
-      "input_references": [],
-      "proven": false,
-      "reason": "Item model exists, but no supported recipe, reachable plain-item loot or inspected native acquisition behavior proves obtainability",
-      "sources": [
-        "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/left_arrow.json"
-      ]
-    },
-    "mbackrooms:left_arrows": {
-      "code": "NO_SUPPORTED_ACQUISITION_EVIDENCE",
-      "input_references": [],
-      "proven": false,
-      "reason": "Item model exists, but no supported recipe, reachable plain-item loot or inspected native acquisition behavior proves obtainability",
-      "sources": [
-        "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/left_arrows.json"
-      ]
-    },
-    "mbackrooms:level_one_teleporter": {
-      "code": "CONTAINER_OR_CONFIGURED_BLOCK",
-      "input_references": [],
-      "proven": false,
-      "reason": "Inventory-bearing container or configured block state is not represented by a plain item ID",
-      "sources": [
-        "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/level_one_teleporter.json"
-      ]
-    },
-    "mbackrooms:level_pools_teleporter": {
-      "code": "NO_SUPPORTED_ACQUISITION_EVIDENCE",
-      "input_references": [],
-      "proven": false,
-      "reason": "Item model exists, but no supported recipe, reachable plain-item loot or inspected native acquisition behavior proves obtainability",
-      "sources": [
-        "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/level_pools_teleporter.json"
-      ]
-    },
-    "mbackrooms:level_two_teleporter": {
-      "code": "CONTAINER_OR_CONFIGURED_BLOCK",
-      "input_references": [],
-      "proven": false,
-      "reason": "Inventory-bearing container or configured block state is not represented by a plain item ID",
-      "sources": [
-        "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/level_two_teleporter.json"
-      ]
-    },
-    "mbackrooms:lil_pipes": {
-      "code": "NO_SUPPORTED_ACQUISITION_EVIDENCE",
-      "input_references": [],
-      "proven": false,
-      "reason": "Item model exists, but no supported recipe, reachable plain-item loot or inspected native acquisition behavior proves obtainability",
-      "sources": [
-        "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/lil_pipes.json"
-      ]
-    },
-    "mbackrooms:locked_door": {
-      "code": "NO_SUPPORTED_ACQUISITION_EVIDENCE",
-      "input_references": [],
-      "proven": false,
-      "reason": "Item model exists, but no supported recipe, reachable plain-item loot or inspected native acquisition behavior proves obtainability",
-      "sources": [
-        "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/locked_door.json"
-      ]
-    },
-    "mbackrooms:locked_top_door": {
-      "code": "NO_SUPPORTED_ACQUISITION_EVIDENCE",
-      "input_references": [],
-      "proven": false,
-      "reason": "Item model exists, but no supported recipe, reachable plain-item loot or inspected native acquisition behavior proves obtainability",
-      "sources": [
-        "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/locked_top_door.json"
-      ]
-    },
-    "mbackrooms:marker": {
-      "code": "NO_SUPPORTED_ACQUISITION_EVIDENCE",
-      "input_references": [],
-      "proven": false,
-      "reason": "Item model exists, but no supported recipe, reachable plain-item loot or inspected native acquisition behavior proves obtainability",
-      "sources": [
-        "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/marker.json"
-      ]
-    },
-    "mbackrooms:marker_corner": {
-      "code": "NO_SUPPORTED_ACQUISITION_EVIDENCE",
-      "input_references": [],
-      "proven": false,
-      "reason": "Item model exists, but no supported recipe, reachable plain-item loot or inspected native acquisition behavior proves obtainability",
-      "sources": [
-        "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/marker_corner.json"
-      ]
-    },
-    "mbackrooms:mattress_ground": {
-      "code": "NO_SUPPORTED_ACQUISITION_EVIDENCE",
-      "input_references": [],
-      "proven": false,
-      "reason": "Item model exists, but no supported recipe, reachable plain-item loot or inspected native acquisition behavior proves obtainability",
-      "sources": [
-        "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/mattress_ground.json"
-      ]
-    },
-    "mbackrooms:mbm_door": {
-      "code": "NO_SUPPORTED_ACQUISITION_EVIDENCE",
-      "input_references": [],
-      "proven": false,
-      "reason": "Item model exists, but no supported recipe, reachable plain-item loot or inspected native acquisition behavior proves obtainability",
-      "sources": [
-        "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/mbm_door.json"
-      ]
-    },
-    "mbackrooms:mould": {
-      "code": "NO_SUPPORTED_ACQUISITION_EVIDENCE",
-      "input_references": [],
-      "proven": false,
-      "reason": "Item model exists, but no supported recipe, reachable plain-item loot or inspected native acquisition behavior proves obtainability",
-      "sources": [
-        "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/mould.json"
-      ]
-    },
-    "mbackrooms:mrcable": {
-      "code": "NO_SUPPORTED_ACQUISITION_EVIDENCE",
-      "input_references": [],
-      "proven": false,
-      "reason": "Item model exists, but no supported recipe, reachable plain-item loot or inspected native acquisition behavior proves obtainability",
-      "sources": [
-        "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/mrcable.json"
-      ]
-    },
-    "mbackrooms:music_disc_liminal": {
-      "code": "NO_SUPPORTED_ACQUISITION_EVIDENCE",
-      "input_references": [],
-      "proven": false,
-      "reason": "Item model exists, but no supported recipe, reachable plain-item loot or inspected native acquisition behavior proves obtainability",
-      "sources": [
-        "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/music_disc_liminal.json"
-      ]
-    },
-    "mbackrooms:music_disc_pools": {
-      "code": "NO_SUPPORTED_ACQUISITION_EVIDENCE",
-      "input_references": [],
-      "proven": false,
-      "reason": "Item model exists, but no supported recipe, reachable plain-item loot or inspected native acquisition behavior proves obtainability",
-      "sources": [
-        "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/music_disc_pools.json"
-      ]
-    },
-    "mbackrooms:noeuille": {
-      "code": "NO_SUPPORTED_ACQUISITION_EVIDENCE",
-      "input_references": [],
-      "proven": false,
-      "reason": "Item model exists, but no supported recipe, reachable plain-item loot or inspected native acquisition behavior proves obtainability",
-      "sources": [
-        "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/noeuille.json"
-      ]
-    },
-    "mbackrooms:one_floor": {
-      "code": "NO_SUPPORTED_ACQUISITION_EVIDENCE",
-      "input_references": [],
-      "proven": false,
-      "reason": "Item model exists, but no supported recipe, reachable plain-item loot or inspected native acquisition behavior proves obtainability",
-      "sources": [
-        "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/one_floor.json"
-      ]
-    },
-    "mbackrooms:one_marked_floor": {
-      "code": "NO_SUPPORTED_ACQUISITION_EVIDENCE",
-      "input_references": [],
-      "proven": false,
-      "reason": "Item model exists, but no supported recipe, reachable plain-item loot or inspected native acquisition behavior proves obtainability",
-      "sources": [
-        "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/one_marked_floor.json"
-      ]
-    },
-    "mbackrooms:one_marked_floor_cross": {
-      "code": "NO_SUPPORTED_ACQUISITION_EVIDENCE",
-      "input_references": [],
-      "proven": false,
-      "reason": "Item model exists, but no supported recipe, reachable plain-item loot or inspected native acquisition behavior proves obtainability",
-      "sources": [
-        "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/one_marked_floor_cross.json"
-      ]
-    },
-    "mbackrooms:one_marked_floor_t": {
-      "code": "NO_SUPPORTED_ACQUISITION_EVIDENCE",
-      "input_references": [],
-      "proven": false,
-      "reason": "Item model exists, but no supported recipe, reachable plain-item loot or inspected native acquisition behavior proves obtainability",
-      "sources": [
-        "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/one_marked_floor_t.json"
-      ]
-    },
-    "mbackrooms:one_marked_floor_turn": {
-      "code": "NO_SUPPORTED_ACQUISITION_EVIDENCE",
-      "input_references": [],
-      "proven": false,
-      "reason": "Item model exists, but no supported recipe, reachable plain-item loot or inspected native acquisition behavior proves obtainability",
-      "sources": [
-        "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/one_marked_floor_turn.json"
-      ]
-    },
-    "mbackrooms:one_tiles": {
-      "code": "NO_SUPPORTED_ACQUISITION_EVIDENCE",
-      "input_references": [],
-      "proven": false,
-      "reason": "Item model exists, but no supported recipe, reachable plain-item loot or inspected native acquisition behavior proves obtainability",
-      "sources": [
-        "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/one_tiles.json"
-      ]
-    },
-    "mbackrooms:one_tiles_slab": {
-      "code": "NO_SUPPORTED_ACQUISITION_EVIDENCE",
-      "input_references": [],
-      "proven": false,
-      "reason": "Item model exists, but no supported recipe, reachable plain-item loot or inspected native acquisition behavior proves obtainability",
-      "sources": [
-        "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/one_tiles_slab.json"
-      ]
-    },
-    "mbackrooms:one_tiles_stairs": {
-      "code": "NO_SUPPORTED_ACQUISITION_EVIDENCE",
-      "input_references": [],
-      "proven": false,
-      "reason": "Item model exists, but no supported recipe, reachable plain-item loot or inspected native acquisition behavior proves obtainability",
-      "sources": [
-        "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/one_tiles_stairs.json"
-      ]
-    },
-    "mbackrooms:one_trophy": {
-      "code": "UNPROVEN_LOOT_REACHABILITY_OR_STATE",
-      "input_references": [],
-      "proven": false,
-      "reason": "Loot table has no verified placement/living-entity witness or applies unsupported state-changing loot functions",
-      "sources": [
-        "mbackrooms-1.4.0.jar!data/mbackrooms/loot_tables/blocks/one_trophy.json",
-        "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/one_trophy.json"
-      ]
-    },
-    "mbackrooms:over_world_teleporter": {
-      "code": "CONTAINER_OR_CONFIGURED_BLOCK",
-      "input_references": [],
-      "proven": false,
-      "reason": "Inventory-bearing container or configured block state is not represented by a plain item ID",
-      "sources": [
-        "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/over_world_teleporter.json"
-      ]
-    },
-    "mbackrooms:paper_1": {
-      "code": "NO_SUPPORTED_ACQUISITION_EVIDENCE",
-      "input_references": [],
-      "proven": false,
-      "reason": "Item model exists, but no supported recipe, reachable plain-item loot or inspected native acquisition behavior proves obtainability",
-      "sources": [
-        "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/paper_1.json"
-      ]
-    },
-    "mbackrooms:paper_2": {
-      "code": "NO_SUPPORTED_ACQUISITION_EVIDENCE",
-      "input_references": [],
-      "proven": false,
-      "reason": "Item model exists, but no supported recipe, reachable plain-item loot or inspected native acquisition behavior proves obtainability",
-      "sources": [
-        "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/paper_2.json"
-      ]
-    },
-    "mbackrooms:paper_3": {
-      "code": "NO_SUPPORTED_ACQUISITION_EVIDENCE",
-      "input_references": [],
-      "proven": false,
-      "reason": "Item model exists, but no supported recipe, reachable plain-item loot or inspected native acquisition behavior proves obtainability",
-      "sources": [
-        "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/paper_3.json"
-      ]
-    },
-    "mbackrooms:paper_4": {
-      "code": "NO_SUPPORTED_ACQUISITION_EVIDENCE",
-      "input_references": [],
-      "proven": false,
-      "reason": "Item model exists, but no supported recipe, reachable plain-item loot or inspected native acquisition behavior proves obtainability",
-      "sources": [
-        "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/paper_4.json"
-      ]
-    },
-    "mbackrooms:paper_code": {
-      "code": "NO_SUPPORTED_ACQUISITION_EVIDENCE",
-      "input_references": [],
-      "proven": false,
-      "reason": "Item model exists, but no supported recipe, reachable plain-item loot or inspected native acquisition behavior proves obtainability",
-      "sources": [
-        "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/paper_code.json"
-      ]
-    },
-    "mbackrooms:pipe": {
-      "code": "NO_SUPPORTED_ACQUISITION_EVIDENCE",
-      "input_references": [],
-      "proven": false,
-      "reason": "Item model exists, but no supported recipe, reachable plain-item loot or inspected native acquisition behavior proves obtainability",
-      "sources": [
-        "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/pipe.json"
-      ]
-    },
-    "mbackrooms:pipe_dream_andesite": {
-      "code": "NO_SUPPORTED_ACQUISITION_EVIDENCE",
-      "input_references": [],
-      "proven": false,
-      "reason": "Item model exists, but no supported recipe, reachable plain-item loot or inspected native acquisition behavior proves obtainability",
-      "sources": [
-        "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/pipe_dream_andesite.json"
-      ]
-    },
-    "mbackrooms:pipe_dream_andesite_slab": {
-      "code": "NO_SUPPORTED_ACQUISITION_EVIDENCE",
-      "input_references": [],
-      "proven": false,
-      "reason": "Item model exists, but no supported recipe, reachable plain-item loot or inspected native acquisition behavior proves obtainability",
-      "sources": [
-        "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/pipe_dream_andesite_slab.json"
-      ]
-    },
-    "mbackrooms:pipe_dream_andesite_stairs": {
-      "code": "NO_SUPPORTED_ACQUISITION_EVIDENCE",
-      "input_references": [],
-      "proven": false,
-      "reason": "Item model exists, but no supported recipe, reachable plain-item loot or inspected native acquisition behavior proves obtainability",
-      "sources": [
-        "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/pipe_dream_andesite_stairs.json"
-      ]
-    },
-    "mbackrooms:pipe_dream_brick": {
-      "code": "NO_SUPPORTED_ACQUISITION_EVIDENCE",
-      "input_references": [],
-      "proven": false,
-      "reason": "Item model exists, but no supported recipe, reachable plain-item loot or inspected native acquisition behavior proves obtainability",
-      "sources": [
-        "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/pipe_dream_brick.json"
-      ]
-    },
-    "mbackrooms:pipe_dream_brick_slab": {
-      "code": "NO_SUPPORTED_ACQUISITION_EVIDENCE",
-      "input_references": [],
-      "proven": false,
-      "reason": "Item model exists, but no supported recipe, reachable plain-item loot or inspected native acquisition behavior proves obtainability",
-      "sources": [
-        "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/pipe_dream_brick_slab.json"
-      ]
-    },
-    "mbackrooms:pipe_dream_brick_stairs": {
-      "code": "NO_SUPPORTED_ACQUISITION_EVIDENCE",
-      "input_references": [],
-      "proven": false,
-      "reason": "Item model exists, but no supported recipe, reachable plain-item loot or inspected native acquisition behavior proves obtainability",
-      "sources": [
-        "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/pipe_dream_brick_stairs.json"
-      ]
-    },
-    "mbackrooms:pipe_dream_granite": {
-      "code": "NO_SUPPORTED_ACQUISITION_EVIDENCE",
-      "input_references": [],
-      "proven": false,
-      "reason": "Item model exists, but no supported recipe, reachable plain-item loot or inspected native acquisition behavior proves obtainability",
-      "sources": [
-        "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/pipe_dream_granite.json"
-      ]
-    },
-    "mbackrooms:pipe_dream_granite_slab": {
-      "code": "NO_SUPPORTED_ACQUISITION_EVIDENCE",
-      "input_references": [],
-      "proven": false,
-      "reason": "Item model exists, but no supported recipe, reachable plain-item loot or inspected native acquisition behavior proves obtainability",
-      "sources": [
-        "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/pipe_dream_granite_slab.json"
-      ]
-    },
-    "mbackrooms:pipe_dream_granite_stairs": {
-      "code": "NO_SUPPORTED_ACQUISITION_EVIDENCE",
-      "input_references": [],
-      "proven": false,
-      "reason": "Item model exists, but no supported recipe, reachable plain-item loot or inspected native acquisition behavior proves obtainability",
-      "sources": [
-        "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/pipe_dream_granite_stairs.json"
-      ]
-    },
-    "mbackrooms:pipe_dream_lamp": {
-      "code": "NO_SUPPORTED_ACQUISITION_EVIDENCE",
-      "input_references": [],
-      "proven": false,
-      "reason": "Item model exists, but no supported recipe, reachable plain-item loot or inspected native acquisition behavior proves obtainability",
-      "sources": [
-        "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/pipe_dream_lamp.json"
-      ]
-    },
-    "mbackrooms:pipe_dream_polished_granite": {
-      "code": "NO_SUPPORTED_ACQUISITION_EVIDENCE",
-      "input_references": [],
-      "proven": false,
-      "reason": "Item model exists, but no supported recipe, reachable plain-item loot or inspected native acquisition behavior proves obtainability",
-      "sources": [
-        "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/pipe_dream_polished_granite.json"
-      ]
-    },
-    "mbackrooms:pipe_dream_polished_granite_slab": {
-      "code": "NO_SUPPORTED_ACQUISITION_EVIDENCE",
-      "input_references": [],
-      "proven": false,
-      "reason": "Item model exists, but no supported recipe, reachable plain-item loot or inspected native acquisition behavior proves obtainability",
-      "sources": [
-        "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/pipe_dream_polished_granite_slab.json"
-      ]
-    },
-    "mbackrooms:pipe_dream_polished_granite_stairs": {
-      "code": "NO_SUPPORTED_ACQUISITION_EVIDENCE",
-      "input_references": [],
-      "proven": false,
-      "reason": "Item model exists, but no supported recipe, reachable plain-item loot or inspected native acquisition behavior proves obtainability",
-      "sources": [
-        "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/pipe_dream_polished_granite_stairs.json"
-      ]
-    },
-    "mbackrooms:pipe_dream_stone": {
-      "code": "NO_SUPPORTED_ACQUISITION_EVIDENCE",
-      "input_references": [],
-      "proven": false,
-      "reason": "Item model exists, but no supported recipe, reachable plain-item loot or inspected native acquisition behavior proves obtainability",
-      "sources": [
-        "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/pipe_dream_stone.json"
-      ]
-    },
-    "mbackrooms:pipe_dream_stone_slab": {
-      "code": "NO_SUPPORTED_ACQUISITION_EVIDENCE",
-      "input_references": [],
-      "proven": false,
-      "reason": "Item model exists, but no supported recipe, reachable plain-item loot or inspected native acquisition behavior proves obtainability",
-      "sources": [
-        "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/pipe_dream_stone_slab.json"
-      ]
-    },
-    "mbackrooms:pipe_dream_stone_stairs": {
-      "code": "NO_SUPPORTED_ACQUISITION_EVIDENCE",
-      "input_references": [],
-      "proven": false,
-      "reason": "Item model exists, but no supported recipe, reachable plain-item loot or inspected native acquisition behavior proves obtainability",
-      "sources": [
-        "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/pipe_dream_stone_stairs.json"
-      ]
-    },
-    "mbackrooms:pools_crate": {
-      "code": "CONTAINER_OR_CONFIGURED_BLOCK",
-      "input_references": [],
-      "proven": false,
-      "reason": "Inventory-bearing container or configured block state is not represented by a plain item ID",
-      "sources": [
-        "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/pools_crate.json"
-      ]
-    },
-    "mbackrooms:pools_floor": {
-      "code": "NO_SUPPORTED_ACQUISITION_EVIDENCE",
-      "input_references": [],
-      "proven": false,
-      "reason": "Item model exists, but no supported recipe, reachable plain-item loot or inspected native acquisition behavior proves obtainability",
-      "sources": [
-        "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/pools_floor.json"
-      ]
-    },
-    "mbackrooms:pools_floor_slab": {
-      "code": "NO_SUPPORTED_ACQUISITION_EVIDENCE",
-      "input_references": [],
-      "proven": false,
-      "reason": "Item model exists, but no supported recipe, reachable plain-item loot or inspected native acquisition behavior proves obtainability",
-      "sources": [
-        "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/pools_floor_slab.json"
-      ]
-    },
-    "mbackrooms:pools_floor_stairs": {
-      "code": "NO_SUPPORTED_ACQUISITION_EVIDENCE",
-      "input_references": [],
-      "proven": false,
-      "reason": "Item model exists, but no supported recipe, reachable plain-item loot or inspected native acquisition behavior proves obtainability",
-      "sources": [
-        "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/pools_floor_stairs.json"
-      ]
-    },
-    "mbackrooms:portal": {
-      "code": "STATION_OR_STATEFUL_RESOURCE",
-      "input_references": [],
-      "proven": false,
-      "reason": "Workstation, bounty economy item, carcass, biological/NBT-sensitive or unique trophy",
-      "sources": [
-        "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/portal.json"
-      ]
-    },
-    "mbackrooms:portal_detector": {
-      "code": "STATION_OR_STATEFUL_RESOURCE",
-      "input_references": [
-        "mbackrooms:detector",
-        "mbackrooms:high_capacity_hard_drive",
-        "mbackrooms:lab_detector"
-      ],
-      "proven": false,
-      "reason": "Workstation, bounty economy item, carcass, biological/NBT-sensitive or unique trophy",
-      "sources": [
-        "mbackrooms-1.4.0.jar!data/mbackrooms/recipes/portal_detector.json",
-        "mbackrooms-1.4.0.jar!data/mbackrooms/recipes/portal_detector_alternative.json",
-        "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/portal_detector.json"
-      ]
-    },
-    "mbackrooms:portal_frame": {
-      "code": "STATION_OR_STATEFUL_RESOURCE",
-      "input_references": [],
-      "proven": false,
-      "reason": "Workstation, bounty economy item, carcass, biological/NBT-sensitive or unique trophy",
-      "sources": [
-        "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/portal_frame.json"
-      ]
-    },
-    "mbackrooms:portal_frame_2": {
-      "code": "STATION_OR_STATEFUL_RESOURCE",
-      "input_references": [],
-      "proven": false,
-      "reason": "Workstation, bounty economy item, carcass, biological/NBT-sensitive or unique trophy",
-      "sources": [
-        "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/portal_frame_2.json"
-      ]
-    },
-    "mbackrooms:portal_marker": {
-      "code": "STATION_OR_STATEFUL_RESOURCE",
-      "input_references": [],
-      "proven": false,
-      "reason": "Workstation, bounty economy item, carcass, biological/NBT-sensitive or unique trophy",
-      "sources": [
-        "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/portal_marker.json"
-      ]
-    },
-    "mbackrooms:portal_marker_corner": {
-      "code": "STATION_OR_STATEFUL_RESOURCE",
-      "input_references": [],
-      "proven": false,
-      "reason": "Workstation, bounty economy item, carcass, biological/NBT-sensitive or unique trophy",
-      "sources": [
-        "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/portal_marker_corner.json"
-      ]
-    },
-    "mbackrooms:purple_chalk": {
-      "code": "NO_SUPPORTED_ACQUISITION_EVIDENCE",
-      "input_references": [],
-      "proven": false,
-      "reason": "Item model exists, but no supported recipe, reachable plain-item loot or inspected native acquisition behavior proves obtainability",
-      "sources": [
-        "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/purple_chalk.json"
-      ]
-    },
-    "mbackrooms:rat_nest": {
-      "code": "NO_SUPPORTED_ACQUISITION_EVIDENCE",
-      "input_references": [],
-      "proven": false,
-      "reason": "Item model exists, but no supported recipe, reachable plain-item loot or inspected native acquisition behavior proves obtainability",
-      "sources": [
-        "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/rat_nest.json"
-      ]
-    },
-    "mbackrooms:red_chalk": {
-      "code": "NO_SUPPORTED_ACQUISITION_EVIDENCE",
-      "input_references": [],
-      "proven": false,
-      "reason": "Item model exists, but no supported recipe, reachable plain-item loot or inspected native acquisition behavior proves obtainability",
-      "sources": [
-        "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/red_chalk.json"
-      ]
-    },
-    "mbackrooms:reinforced_hazmat_boots": {
-      "code": "NO_SUPPORTED_ACQUISITION_EVIDENCE",
-      "input_references": [],
-      "proven": false,
-      "reason": "Item model exists, but no supported recipe, reachable plain-item loot or inspected native acquisition behavior proves obtainability",
-      "sources": [
-        "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/reinforced_hazmat_boots.json"
-      ]
-    },
-    "mbackrooms:reinforced_hazmat_chestplate": {
-      "code": "NO_SUPPORTED_ACQUISITION_EVIDENCE",
-      "input_references": [],
-      "proven": false,
-      "reason": "Item model exists, but no supported recipe, reachable plain-item loot or inspected native acquisition behavior proves obtainability",
-      "sources": [
-        "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/reinforced_hazmat_chestplate.json"
-      ]
-    },
-    "mbackrooms:reinforced_hazmat_helmet": {
-      "code": "NO_SUPPORTED_ACQUISITION_EVIDENCE",
-      "input_references": [],
-      "proven": false,
-      "reason": "Item model exists, but no supported recipe, reachable plain-item loot or inspected native acquisition behavior proves obtainability",
-      "sources": [
-        "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/reinforced_hazmat_helmet.json"
-      ]
-    },
-    "mbackrooms:reinforced_hazmat_leggings": {
-      "code": "NO_SUPPORTED_ACQUISITION_EVIDENCE",
-      "input_references": [],
-      "proven": false,
-      "reason": "Item model exists, but no supported recipe, reachable plain-item loot or inspected native acquisition behavior proves obtainability",
-      "sources": [
-        "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/reinforced_hazmat_leggings.json"
-      ]
-    },
-    "mbackrooms:right_arrow": {
-      "code": "NO_SUPPORTED_ACQUISITION_EVIDENCE",
-      "input_references": [],
-      "proven": false,
-      "reason": "Item model exists, but no supported recipe, reachable plain-item loot or inspected native acquisition behavior proves obtainability",
-      "sources": [
-        "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/right_arrow.json"
-      ]
-    },
-    "mbackrooms:right_arrows": {
-      "code": "NO_SUPPORTED_ACQUISITION_EVIDENCE",
-      "input_references": [],
-      "proven": false,
-      "reason": "Item model exists, but no supported recipe, reachable plain-item loot or inspected native acquisition behavior proves obtainability",
-      "sources": [
-        "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/right_arrows.json"
-      ]
-    },
-    "mbackrooms:rover": {
-      "code": "NO_SUPPORTED_ACQUISITION_EVIDENCE",
-      "input_references": [],
-      "proven": false,
-      "reason": "Item model exists, but no supported recipe, reachable plain-item loot or inspected native acquisition behavior proves obtainability",
-      "sources": [
-        "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/rover.json"
-      ]
-    },
-    "mbackrooms:run": {
-      "code": "NO_SUPPORTED_ACQUISITION_EVIDENCE",
-      "input_references": [],
-      "proven": false,
-      "reason": "Item model exists, but no supported recipe, reachable plain-item loot or inspected native acquisition behavior proves obtainability",
-      "sources": [
-        "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/run.json"
-      ]
-    },
-    "mbackrooms:seven_tv": {
-      "code": "NO_SUPPORTED_ACQUISITION_EVIDENCE",
-      "input_references": [],
-      "proven": false,
-      "reason": "Item model exists, but no supported recipe, reachable plain-item loot or inspected native acquisition behavior proves obtainability",
-      "sources": [
-        "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/seven_tv.json"
-      ]
-    },
-    "mbackrooms:six_tv": {
-      "code": "NO_SUPPORTED_ACQUISITION_EVIDENCE",
-      "input_references": [],
-      "proven": false,
-      "reason": "Item model exists, but no supported recipe, reachable plain-item loot or inspected native acquisition behavior proves obtainability",
-      "sources": [
-        "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/six_tv.json"
-      ]
-    },
-    "mbackrooms:smile": {
-      "code": "NO_SUPPORTED_ACQUISITION_EVIDENCE",
-      "input_references": [],
-      "proven": false,
-      "reason": "Item model exists, but no supported recipe, reachable plain-item loot or inspected native acquisition behavior proves obtainability",
-      "sources": [
-        "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/smile.json"
-      ]
-    },
-    "mbackrooms:smiler_spawn_egg": {
-      "code": "CREATIVE_OR_ADMIN",
-      "input_references": [],
-      "proven": false,
-      "reason": "Creative/admin-only or spawn-egg content is not a survival supply objective",
-      "sources": [
-        "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/smiler_spawn_egg.json"
-      ]
-    },
-    "mbackrooms:ss_spawn_egg": {
-      "code": "CREATIVE_OR_ADMIN",
-      "input_references": [],
-      "proven": false,
-      "reason": "Creative/admin-only or spawn-egg content is not a survival supply objective",
-      "sources": [
-        "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/ss_spawn_egg.json"
-      ]
-    },
-    "mbackrooms:terminal": {
-      "code": "BLOCK_ENTITY",
-      "proven": true,
-      "reason": "Actual block superclass/interface implements block-entity state",
-      "source": "mbackrooms-1.4.0.jar!data/mbackrooms/loot_tables/blocks/terminal.json"
-    },
-    "mbackrooms:thirtyseven_lamp": {
-      "code": "NO_SUPPORTED_ACQUISITION_EVIDENCE",
-      "input_references": [],
-      "proven": false,
-      "reason": "Item model exists, but no supported recipe, reachable plain-item loot or inspected native acquisition behavior proves obtainability",
-      "sources": [
-        "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/thirtyseven_lamp.json"
-      ]
-    },
-    "mbackrooms:upgrading_station": {
-      "code": "STATION_OR_STATEFUL_RESOURCE",
-      "proven": true,
-      "reason": "Workstation, bounty economy item, carcass, biological/NBT-sensitive or unique trophy",
-      "source": "mbackrooms-1.4.0.jar!data/mbackrooms/loot_tables/blocks/upgrading_station.json"
-    },
-    "mbackrooms:ventilation": {
-      "code": "NO_SUPPORTED_ACQUISITION_EVIDENCE",
-      "input_references": [],
-      "proven": false,
-      "reason": "Item model exists, but no supported recipe, reachable plain-item loot or inspected native acquisition behavior proves obtainability",
-      "sources": [
-        "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/ventilation.json"
-      ]
-    },
-    "mbackrooms:walkway": {
-      "code": "NO_SUPPORTED_ACQUISITION_EVIDENCE",
-      "input_references": [],
-      "proven": false,
-      "reason": "Item model exists, but no supported recipe, reachable plain-item loot or inspected native acquisition behavior proves obtainability",
-      "sources": [
-        "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/walkway.json"
-      ]
-    },
-    "mbackrooms:water_blocker": {
-      "code": "BLOCK_ENTITY",
-      "input_references": [],
-      "proven": false,
-      "reason": "Actual block superclass/interface implements block-entity state",
-      "sources": [
-        "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/water_blocker.json"
-      ]
-    },
-    "mbackrooms:water_can": {
-      "code": "NO_SUPPORTED_ACQUISITION_EVIDENCE",
-      "input_references": [],
-      "proven": false,
-      "reason": "Item model exists, but no supported recipe, reachable plain-item loot or inspected native acquisition behavior proves obtainability",
-      "sources": [
-        "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/water_can.json"
-      ]
-    },
-    "mbackrooms:yellow_chalk": {
-      "code": "NO_SUPPORTED_ACQUISITION_EVIDENCE",
-      "input_references": [],
-      "proven": false,
-      "reason": "Item model exists, but no supported recipe, reachable plain-item loot or inspected native acquisition behavior proves obtainability",
-      "sources": [
-        "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/yellow_chalk.json"
-      ]
-    },
-    "mbackrooms:zero_ceiling": {
-      "code": "NO_SUPPORTED_ACQUISITION_EVIDENCE",
-      "input_references": [],
-      "proven": false,
-      "reason": "Item model exists, but no supported recipe, reachable plain-item loot or inspected native acquisition behavior proves obtainability",
-      "sources": [
-        "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/zero_ceiling.json"
-      ]
-    },
-    "mbackrooms:zero_ceiling_mid": {
-      "code": "NO_SUPPORTED_ACQUISITION_EVIDENCE",
-      "input_references": [],
-      "proven": false,
-      "reason": "Item model exists, but no supported recipe, reachable plain-item loot or inspected native acquisition behavior proves obtainability",
-      "sources": [
-        "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/zero_ceiling_mid.json"
-      ]
-    },
-    "mbackrooms:zero_floor": {
-      "code": "NO_SUPPORTED_ACQUISITION_EVIDENCE",
-      "input_references": [],
-      "proven": false,
-      "reason": "Item model exists, but no supported recipe, reachable plain-item loot or inspected native acquisition behavior proves obtainability",
-      "sources": [
-        "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/zero_floor.json"
-      ]
-    },
-    "mbackrooms:zero_lamp": {
-      "code": "NO_SUPPORTED_ACQUISITION_EVIDENCE",
-      "input_references": [],
-      "proven": false,
-      "reason": "Item model exists, but no supported recipe, reachable plain-item loot or inspected native acquisition behavior proves obtainability",
-      "sources": [
-        "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/zero_lamp.json"
-      ]
-    },
-    "mbackrooms:zero_trophy": {
-      "code": "UNPROVEN_LOOT_REACHABILITY_OR_STATE",
-      "input_references": [],
-      "proven": false,
-      "reason": "Loot table has no verified placement/living-entity witness or applies unsupported state-changing loot functions",
-      "sources": [
-        "mbackrooms-1.4.0.jar!data/mbackrooms/loot_tables/blocks/zero_trophy.json",
-        "mbackrooms-1.4.0.jar!data/mbackrooms/loot_tables/entities/guardian_hexapod_bed_drop.json",
-        "mbackrooms-1.4.0.jar!assets/mbackrooms/models/item/zero_trophy.json"
-      ]
-    },
     "mekanism:advanced_bin": {
       "code": "UNPROVEN_INPUT_OR_SERIALIZER",
       "input_references": [
@@ -560211,24 +557199,6 @@
       "sources": [
         "Mekanism-1.20.1-10.4.16.80.jar!data/mekanism/recipes/painting/concrete_powder/cyan.json"
       ]
-    },
-    "minecraft:cyan_concrete_stairs": {
-      "code": "SUPPLY_DIVERSITY_CAP",
-      "proven": true,
-      "reason": "Shared supply pool is capped at 2500 items with deterministic namespace round-robin selection",
-      "source": "VanillaBackport-forge-1.20.1-1.2.2.jar!data/minecraft/recipes/cyan_concrete_stairs.json"
-    },
-    "minecraft:cyan_cushion": {
-      "code": "SUPPLY_DIVERSITY_CAP",
-      "proven": true,
-      "reason": "Shared supply pool is capped at 2500 items with deterministic namespace round-robin selection",
-      "source": "VanillaBackport-forge-1.20.1-1.2.2.jar!data/minecraft/recipes/cyan_cushion.json"
-    },
-    "minecraft:cyan_harness": {
-      "code": "SUPPLY_DIVERSITY_CAP",
-      "proven": true,
-      "reason": "Shared supply pool is capped at 2500 items with deterministic namespace round-robin selection",
-      "source": "VanillaBackport-forge-1.20.1-1.2.2.jar!data/minecraft/recipes/cyan_harness.json"
     },
     "minecraft:cyan_stained_glass": {
       "code": "SUPPLY_DIVERSITY_CAP",
@@ -575846,12 +572816,6 @@
         "Quark-4.0-462.jar!assets/quark/models/item/oak_vertical_slab.json"
       ]
     },
-    "quark:orange_crystal_lamp": {
-      "code": "SUPPLY_DIVERSITY_CAP",
-      "proven": true,
-      "reason": "Shared supply pool is capped at 2500 items with deterministic namespace round-robin selection",
-      "source": "Quark-4.0-462.jar!data/quark/loot_tables/blocks/orange_crystal_lamp.json"
-    },
     "quark:orange_frame_empty": {
       "code": "NO_SUPPORTED_ACQUISITION_EVIDENCE",
       "input_references": [],
@@ -575869,18 +572833,6 @@
       "sources": [
         "Quark-4.0-462.jar!assets/quark/models/item/orange_frame_map.json"
       ]
-    },
-    "quark:orange_framed_glass": {
-      "code": "SUPPLY_DIVERSITY_CAP",
-      "proven": true,
-      "reason": "Shared supply pool is capped at 2500 items with deterministic namespace round-robin selection",
-      "source": "Quark-4.0-462.jar!data/quark/loot_tables/blocks/orange_framed_glass.json"
-    },
-    "quark:orange_framed_glass_pane": {
-      "code": "SUPPLY_DIVERSITY_CAP",
-      "proven": true,
-      "reason": "Shared supply pool is capped at 2500 items with deterministic namespace round-robin selection",
-      "source": "Quark-4.0-462.jar!data/quark/loot_tables/blocks/orange_framed_glass_pane.json"
     },
     "quark:orange_shard": {
       "code": "UNPROVEN_LOOT_REACHABILITY_OR_STATE",
@@ -581096,12 +578048,6 @@
         "scp_ultimate-1.2.2-forge-1.20.1.jar!assets/scp_ultimate/models/item/scp_098_spawn_egg.json"
       ]
     },
-    "scp_ultimate:scp_098fragment": {
-      "code": "SUPPLY_DIVERSITY_CAP",
-      "proven": true,
-      "reason": "Shared supply pool is capped at 2500 items with deterministic namespace round-robin selection",
-      "source": "scp_ultimate-1.2.2-forge-1.20.1.jar!data/scp_ultimate/recipes/scp_098craft.json"
-    },
     "scp_ultimate:scp_098poster": {
       "code": "NO_SUPPORTED_ACQUISITION_EVIDENCE",
       "input_references": [],
@@ -581128,12 +578074,6 @@
       "sources": [
         "scp_ultimate-1.2.2-forge-1.20.1.jar!assets/scp_ultimate/models/item/scp_1000_spawn_egg.json"
       ]
-    },
-    "scp_ultimate:scp_1000fragment": {
-      "code": "SUPPLY_DIVERSITY_CAP",
-      "proven": true,
-      "reason": "Shared supply pool is capped at 2500 items with deterministic namespace round-robin selection",
-      "source": "scp_ultimate-1.2.2-forge-1.20.1.jar!data/scp_ultimate/recipes/scp_1000craft.json"
     },
     "scp_ultimate:scp_1000poster": {
       "code": "NO_SUPPORTED_ACQUISITION_EVIDENCE",
@@ -581179,12 +578119,6 @@
       "sources": [
         "scp_ultimate-1.2.2-forge-1.20.1.jar!assets/scp_ultimate/models/item/scp_100_spawn_egg.json"
       ]
-    },
-    "scp_ultimate:scp_100fragment": {
-      "code": "SUPPLY_DIVERSITY_CAP",
-      "proven": true,
-      "reason": "Shared supply pool is capped at 2500 items with deterministic namespace round-robin selection",
-      "source": "scp_ultimate-1.2.2-forge-1.20.1.jar!data/scp_ultimate/recipes/scp_100craft.json"
     },
     "scp_ultimate:scp_100poster": {
       "code": "NO_SUPPORTED_ACQUISITION_EVIDENCE",
@@ -596504,18 +593438,6 @@
         "unusualend-2.3.1.2.jar!assets/unusualend/models/item/potted_warped_bush.json"
       ]
     },
-    "unusualend:prismalite_gem": {
-      "code": "SUPPLY_DIVERSITY_CAP",
-      "proven": true,
-      "reason": "Shared supply pool is capped at 2500 items with deterministic namespace round-robin selection",
-      "source": "unusualend-2.3.1.2.jar!data/unusualend/loot_tables/blocks/gloopy_urn.json"
-    },
-    "unusualend:prismalite_shard": {
-      "code": "SUPPLY_DIVERSITY_CAP",
-      "proven": true,
-      "reason": "Shared supply pool is capped at 2500 items with deterministic namespace round-robin selection",
-      "source": "unusualend-2.3.1.2.jar!data/unusualend/loot_tables/blocks/gloopy_urn.json"
-    },
     "unusualend:prismalitic_gloopslate": {
       "code": "NO_SUPPORTED_ACQUISITION_EVIDENCE",
       "input_references": [],
@@ -596524,12 +593446,6 @@
       "sources": [
         "unusualend-2.3.1.2.jar!assets/unusualend/models/item/prismalitic_gloopslate.json"
       ]
-    },
-    "unusualend:prismatic_gum": {
-      "code": "SUPPLY_DIVERSITY_CAP",
-      "proven": true,
-      "reason": "Shared supply pool is capped at 2500 items with deterministic namespace round-robin selection",
-      "source": "unusualend-2.3.1.2.jar!data/unusualend/recipes/prismy_gum_recipe.json"
     },
     "unusualend:prismatic_mirror": {
       "code": "SUPPLY_DIVERSITY_CAP",
@@ -601760,6 +598676,9 @@
     "unusualend:lurker_sludge": [
       "Item class with food properties"
     ],
+    "unusualend:prismatic_gum": [
+      "Item class with food properties"
+    ],
     "unusualend:warped_berries": [
       "#forge:berries",
       "#forge:fruits"
@@ -601782,7 +598701,7 @@
     "librarian": 2,
     "mapper": 0,
     "shepherd": 0,
-    "supplies": 203,
+    "supplies": 204,
     "toolsmith": 0
   },
   "food_policy": "Farmer's Delight: Contracts & Feasts owns food deliveries. Items that are edible or drinkable (vanilla list, food tags, cooking/smoking/brewing/fermenting/serving recipes, dish names, FoodProperties bytecode) or requested by any farmerscontracts contract pool are removed from every Bountiful objective pool, including native Bountiful pools via same-path datapack overrides. Raw eggs, potions and inedible brewing ingredients remain objectives; food remains allowed as rewards.",
@@ -605466,7 +602385,7 @@
     }
   ],
   "objective_items": {
-    "armorer": 167,
+    "armorer": 159,
     "butcher": 11,
     "cleric": 56,
     "farmer": 39,
@@ -605477,7 +602396,7 @@
     "librarian": 85,
     "mapper": 63,
     "shepherd": 113,
-    "supplies": 2297,
+    "supplies": 2296,
     "toolsmith": 63
   },
   "policy": "Every acquisition-proven item is mapped to all applicable profession pools or shared delivery pools available to all twelve decrees, unless explicitly excluded for creative/admin, disabled content, station/container/NBT, unique progression, a runtime-confirmed BlockItem/EntityBlock safety veto, or the 2500-item shared supply cap. The cap uses deterministic namespace round-robin selection. Item models are acquisition-audit candidates, never obtainability proofs. Loot requires placement/living-class evidence; complete spawn/config/world reachability and procedural-only acquisition are not claimed. Native registry/block-entity checks still apply.",
@@ -608469,6 +605388,42 @@
       "loot_table": "ad_astra:blocks/mars_stone_brick_slab",
       "placement_source": "planets+-bv1.7.5-1.20x.jar!data/planetsplus/structures/village/tower/titan/titan_village_tower.nbt",
       "source": "ad_astra-forge-1.20.1-1.15.21.jar!data/ad_astra/loot_tables/blocks/mars_stone_brick_slab.json",
+      "unitWorth": 120
+    },
+    "ad_astra:mars_stone_brick_stairs": {
+      "block_item": true,
+      "conditions": [],
+      "depth": 0,
+      "entity_class_source": null,
+      "functions": [],
+      "kind": "loot",
+      "loot_table": "ad_astra:blocks/mars_stone_brick_stairs",
+      "placement_source": "planets+-bv1.7.5-1.20x.jar!data/planetsplus/structures/village/tower/titan/titan_village_tower.nbt",
+      "source": "ad_astra-forge-1.20.1-1.15.21.jar!data/ad_astra/loot_tables/blocks/mars_stone_brick_stairs.json",
+      "unitWorth": 120
+    },
+    "ad_astra:mars_stone_brick_wall": {
+      "block_item": true,
+      "conditions": [],
+      "depth": 0,
+      "entity_class_source": null,
+      "functions": [],
+      "kind": "loot",
+      "loot_table": "ad_astra:blocks/mars_stone_brick_wall",
+      "placement_source": "planets+-bv1.7.5-1.20x.jar!data/planetsplus/structures/village/tower/titan/titan_village_tower.nbt",
+      "source": "ad_astra-forge-1.20.1-1.15.21.jar!data/ad_astra/loot_tables/blocks/mars_stone_brick_wall.json",
+      "unitWorth": 120
+    },
+    "ad_astra:mars_stone_bricks": {
+      "block_item": true,
+      "conditions": [],
+      "depth": 0,
+      "entity_class_source": null,
+      "functions": [],
+      "kind": "loot",
+      "loot_table": "ad_astra:blocks/mars_stone_bricks",
+      "placement_source": "planets+-bv1.7.5-1.20x.jar!data/planetsplus/structures/village/tower/titan/titan_village_tower.nbt",
+      "source": "ad_astra-forge-1.20.1-1.15.21.jar!data/ad_astra/loot_tables/blocks/mars_stone_bricks.json",
       "unitWorth": 120
     },
     "ad_astra:netherite_space_boots": {
@@ -611873,6 +608828,50 @@
       "placement_source": "alexscaves-2.0.2.jar!data/alexscaves/worldgen/placed_feature/guanostone_redstone_ore.json",
       "source": "alexscaves-2.0.2.jar!data/alexscaves/loot_tables/blocks/guanostone_redstone_ore.json",
       "unitWorth": 100
+    },
+    "alexscaves:guanostone_slab": {
+      "block_item": true,
+      "depth": 1,
+      "ingredients": [
+        {
+          "item": "alexscaves:guanostone"
+        },
+        {
+          "item": "alexscaves:guanostone"
+        },
+        {
+          "item": "alexscaves:guanostone"
+        }
+      ],
+      "kind": "recipe",
+      "output_count": 6,
+      "source": "alexscaves-2.0.2.jar!data/alexscaves/recipes/guanostone_slab.json",
+      "type": "minecraft:crafting_shaped",
+      "unitWorth": 60.0
+    },
+    "alexscaves:guanostone_stairs": {
+      "block_item": true,
+      "conditions": [],
+      "depth": 0,
+      "entity_class_source": null,
+      "functions": [],
+      "kind": "loot",
+      "loot_table": "alexscaves:blocks/guanostone_stairs",
+      "placement_source": "alexscaves-2.0.2.jar!data/alexscaves/structures/forlorn_idol.nbt",
+      "source": "alexscaves-2.0.2.jar!data/alexscaves/loot_tables/blocks/guanostone_stairs.json",
+      "unitWorth": 120
+    },
+    "alexscaves:guanostone_tiles": {
+      "block_item": true,
+      "conditions": [],
+      "depth": 0,
+      "entity_class_source": null,
+      "functions": [],
+      "kind": "loot",
+      "loot_table": "alexscaves:blocks/guanostone_tiles",
+      "placement_source": "alexscaves-2.0.2.jar!data/alexscaves/structures/forlorn_post_2.nbt",
+      "source": "alexscaves-2.0.2.jar!data/alexscaves/loot_tables/blocks/guanostone_tiles.json",
+      "unitWorth": 120
     },
     "alexscaves:hazmat_boots": {
       "block_item": false,
@@ -619685,6 +616684,72 @@
       "source": "Oh-The-Biomes-Weve-Gone-Forge-1.8.2.jar!data/biomeswevegone/loot_tables/blocks/crocus.json",
       "unitWorth": 120
     },
+    "biomeswevegone:cut_black_sandstone": {
+      "block_item": true,
+      "depth": 3,
+      "ingredients": [
+        {
+          "item": "biomeswevegone:black_sandstone"
+        },
+        {
+          "item": "biomeswevegone:black_sandstone"
+        },
+        {
+          "item": "biomeswevegone:black_sandstone"
+        },
+        {
+          "item": "biomeswevegone:black_sandstone"
+        }
+      ],
+      "kind": "recipe",
+      "output_count": 4,
+      "source": "Oh-The-Biomes-Weve-Gone-Forge-1.8.2.jar!data/biomeswevegone/recipes/cut_black_sandstone.json",
+      "type": "minecraft:crafting_shaped",
+      "unitWorth": 140.0
+    },
+    "biomeswevegone:cut_black_sandstone_slab": {
+      "block_item": true,
+      "depth": 4,
+      "ingredients": [
+        {
+          "item": "biomeswevegone:cut_black_sandstone"
+        },
+        {
+          "item": "biomeswevegone:cut_black_sandstone"
+        },
+        {
+          "item": "biomeswevegone:cut_black_sandstone"
+        }
+      ],
+      "kind": "recipe",
+      "output_count": 6,
+      "source": "Oh-The-Biomes-Weve-Gone-Forge-1.8.2.jar!data/biomeswevegone/recipes/cut_black_sandstone_slab.json",
+      "type": "minecraft:crafting_shaped",
+      "unitWorth": 70.0
+    },
+    "biomeswevegone:cut_blue_sandstone": {
+      "block_item": true,
+      "depth": 3,
+      "ingredients": [
+        {
+          "item": "biomeswevegone:blue_sandstone"
+        },
+        {
+          "item": "biomeswevegone:blue_sandstone"
+        },
+        {
+          "item": "biomeswevegone:blue_sandstone"
+        },
+        {
+          "item": "biomeswevegone:blue_sandstone"
+        }
+      ],
+      "kind": "recipe",
+      "output_count": 4,
+      "source": "Oh-The-Biomes-Weve-Gone-Forge-1.8.2.jar!data/biomeswevegone/recipes/cut_blue_sandstone.json",
+      "type": "minecraft:crafting_shaped",
+      "unitWorth": 140.0
+    },
     "biomeswevegone:green_apple": {
       "block_item": false,
       "conditions": [],
@@ -625002,6 +622067,113 @@
       "type": "minecraft:crafting_shaped",
       "unitWorth": 720.0
     },
+    "cozy_home:spruce_plank": {
+      "block_item": true,
+      "depth": 1,
+      "ingredients": [
+        {
+          "item": "minecraft:spruce_planks"
+        },
+        {
+          "item": "minecraft:spruce_planks"
+        }
+      ],
+      "kind": "recipe",
+      "output_count": 8,
+      "source": "cozy_home-3.0.4-forge-1.20.1.jar!data/cozy_home/recipes/spruce_plank_recipe.json",
+      "type": "minecraft:crafting_shaped",
+      "unitWorth": 30.0
+    },
+    "cozy_home:spruce_table": {
+      "block_item": true,
+      "depth": 2,
+      "ingredients": [
+        {
+          "item": "cozy_home:spruce_plank"
+        },
+        {
+          "item": "cozy_home:spruce_plank"
+        },
+        {
+          "item": "cozy_home:spruce_plank"
+        },
+        {
+          "item": "minecraft:stick"
+        },
+        {
+          "item": "minecraft:stick"
+        },
+        {
+          "item": "minecraft:stick"
+        },
+        {
+          "item": "minecraft:stick"
+        }
+      ],
+      "kind": "recipe",
+      "output_count": 1,
+      "source": "cozy_home-3.0.4-forge-1.20.1.jar!data/cozy_home/recipes/table_spruce_recipe.json",
+      "type": "minecraft:crafting_shaped",
+      "unitWorth": 570.0
+    },
+    "cozy_home:telescope": {
+      "block_item": true,
+      "depth": 1,
+      "ingredients": [
+        {
+          "item": "minecraft:spyglass"
+        },
+        {
+          "item": "minecraft:stick"
+        },
+        {
+          "item": "minecraft:gold_ingot"
+        },
+        {
+          "item": "minecraft:stick"
+        },
+        {
+          "item": "minecraft:copper_ingot"
+        },
+        {
+          "item": "minecraft:copper_ingot"
+        }
+      ],
+      "kind": "recipe",
+      "output_count": 1,
+      "source": "cozy_home-3.0.4-forge-1.20.1.jar!data/cozy_home/recipes/telescope_recipe.json",
+      "type": "minecraft:crafting_shaped",
+      "unitWorth": 1660.0
+    },
+    "cozy_home:warped_bench": {
+      "block_item": true,
+      "depth": 2,
+      "ingredients": [
+        {
+          "item": "cozy_home:warped_plank"
+        },
+        {
+          "item": "cozy_home:warped_plank"
+        },
+        {
+          "item": "cozy_home:warped_plank"
+        },
+        {
+          "item": "cozy_home:warped_plank"
+        },
+        {
+          "item": "minecraft:stick"
+        },
+        {
+          "item": "minecraft:stick"
+        }
+      ],
+      "kind": "recipe",
+      "output_count": 1,
+      "source": "cozy_home-3.0.4-forge-1.20.1.jar!data/cozy_home/recipes/warped_bench_recipe.json",
+      "type": "minecraft:crafting_shaped",
+      "unitWorth": 360.0
+    },
     "create:acacia_window": {
       "block_item": true,
       "conditions": [],
@@ -627467,6 +624639,62 @@
       "source": "create-1.20.1-6.0.8.jar!data/create/recipes/cut_scorchia_from_stone_types_scorchia_stonecutting.json",
       "type": "minecraft:stonecutting",
       "unitWorth": 120.0
+    },
+    "create:cut_scorchia_brick_slab": {
+      "block_item": true,
+      "depth": 1,
+      "ingredients": [
+        {
+          "item": "create:cut_scorchia_bricks"
+        },
+        {
+          "item": "create:cut_scorchia_bricks"
+        },
+        {
+          "item": "create:cut_scorchia_bricks"
+        }
+      ],
+      "kind": "recipe",
+      "output_count": 6,
+      "source": "create-1.20.1-6.0.8.jar!data/create/recipes/cut_scorchia_brick_slab.json",
+      "type": "minecraft:crafting_shaped",
+      "unitWorth": 60.0
+    },
+    "create:cut_scorchia_brick_stairs": {
+      "block_item": true,
+      "conditions": [],
+      "depth": 0,
+      "entity_class_source": null,
+      "functions": [],
+      "kind": "loot",
+      "loot_table": "create:blocks/cut_scorchia_brick_stairs",
+      "placement_source": "idas_forge-1.13.0+1.20.1.jar!data/idas/structures/tinkers_citadel/tinkers_citadel3.nbt",
+      "source": "create-1.20.1-6.0.8.jar!data/create/loot_tables/blocks/cut_scorchia_brick_stairs.json",
+      "unitWorth": 120
+    },
+    "create:cut_scorchia_brick_wall": {
+      "block_item": true,
+      "conditions": [],
+      "depth": 0,
+      "entity_class_source": null,
+      "functions": [],
+      "kind": "loot",
+      "loot_table": "create:blocks/cut_scorchia_brick_wall",
+      "placement_source": "idas_forge-1.13.0+1.20.1.jar!data/idas/structures/frozen_crypt/frozen_crypt2.nbt",
+      "source": "create-1.20.1-6.0.8.jar!data/create/loot_tables/blocks/cut_scorchia_brick_wall.json",
+      "unitWorth": 120
+    },
+    "create:cut_scorchia_bricks": {
+      "block_item": true,
+      "conditions": [],
+      "depth": 0,
+      "entity_class_source": null,
+      "functions": [],
+      "kind": "loot",
+      "loot_table": "create:blocks/cut_scorchia_bricks",
+      "placement_source": "idas_forge-1.13.0+1.20.1.jar!data/idas/structures/tinkers_citadel/tinkers_citadel3.nbt",
+      "source": "create-1.20.1-6.0.8.jar!data/create/loot_tables/blocks/cut_scorchia_bricks.json",
+      "unitWorth": 120
     },
     "create:dough": {
       "block_item": false,
@@ -631924,6 +629152,93 @@
       "source": "dawnoftimebuilder-forge-1.20.1-1.5.54.jar!data/dawnoftimebuilder/recipes/green_roof_tiles_stairs.json",
       "type": "minecraft:crafting_shaped",
       "unitWorth": 70.0
+    },
+    "dawnoftimebuilder:green_sculpted_plastered_stone_frieze": {
+      "block_item": true,
+      "depth": 1,
+      "ingredients": [
+        {
+          "item": "minecraft:green_dye"
+        },
+        {
+          "item": "minecraft:gold_nugget"
+        },
+        {
+          "item": "dawnoftimebuilder:plastered_stone"
+        },
+        {
+          "item": "dawnoftimebuilder:plastered_stone"
+        },
+        {
+          "item": "dawnoftimebuilder:plastered_stone"
+        }
+      ],
+      "kind": "recipe",
+      "output_count": 6,
+      "source": "dawnoftimebuilder-forge-1.20.1-1.5.54.jar!data/dawnoftimebuilder/recipes/green_sculpted_plastered_stone_frieze.json",
+      "type": "minecraft:crafting_shaped",
+      "unitWorth": 98.52
+    },
+    "dawnoftimebuilder:green_small_plastered_stone_frieze": {
+      "block_item": true,
+      "depth": 1,
+      "ingredients": [
+        {
+          "item": "dawnoftimebuilder:plastered_stone"
+        },
+        {
+          "item": "minecraft:green_dye"
+        },
+        {
+          "item": "dawnoftimebuilder:plastered_stone"
+        }
+      ],
+      "kind": "recipe",
+      "output_count": 6,
+      "source": "dawnoftimebuilder-forge-1.20.1-1.5.54.jar!data/dawnoftimebuilder/recipes/green_small_plastered_stone_frieze.json",
+      "type": "minecraft:crafting_shaped",
+      "unitWorth": 60.0
+    },
+    "dawnoftimebuilder:ikebana_flower_pot": {
+      "block_item": true,
+      "conditions": [],
+      "depth": 0,
+      "entity_class_source": null,
+      "functions": [
+        {
+          "count": {
+            "max": 3,
+            "min": 1,
+            "type": "uniform"
+          },
+          "function": "set_count"
+        }
+      ],
+      "kind": "loot",
+      "loot_table": "ancientstructures:chest/japanese",
+      "placement_source": "ancientstructures-forge-1.20.1-0.0.16.jar!data/ancientstructures/structures/japanese_temple.nbt",
+      "source": "ancientstructures-forge-1.20.1-0.0.16.jar!data/ancientstructures/loot_tables/chest/japanese.json",
+      "unitWorth": 120
+    },
+    "dawnoftimebuilder:iron_column": {
+      "block_item": true,
+      "depth": 1,
+      "ingredients": [
+        {
+          "item": "minecraft:iron_ingot"
+        },
+        {
+          "item": "minecraft:iron_ingot"
+        },
+        {
+          "item": "minecraft:iron_ingot"
+        }
+      ],
+      "kind": "recipe",
+      "output_count": 3,
+      "source": "dawnoftimebuilder-forge-1.20.1-1.5.54.jar!data/dawnoftimebuilder/recipes/iron_column.json",
+      "type": "minecraft:crafting_shaped",
+      "unitWorth": 1000.0
     },
     "dawnoftimebuilder:persian_carpet_delicate_red": {
       "block_item": true,
@@ -645100,627 +642415,6 @@
       "source": "legionary-1.20.1-1.2.2.jar!data/legionary/loot_tables/entities/unbreakable.json",
       "unitWorth": 120
     },
-    "mbackrooms:0": {
-      "block_item": true,
-      "conditions": [],
-      "depth": 0,
-      "entity_class_source": null,
-      "functions": [],
-      "kind": "loot",
-      "loot_table": "mbackrooms:blocks/0",
-      "placement_source": "mbackrooms-1.4.0.jar!data/mbackrooms/structures/level_stairs/top_struct.nbt",
-      "source": "mbackrooms-1.4.0.jar!data/mbackrooms/loot_tables/blocks/0.json",
-      "unitWorth": 120
-    },
-    "mbackrooms:1": {
-      "block_item": true,
-      "conditions": [],
-      "depth": 0,
-      "entity_class_source": null,
-      "functions": [],
-      "kind": "loot",
-      "loot_table": "mbackrooms:blocks/1",
-      "placement_source": "mbackrooms-1.4.0.jar!data/mbackrooms/structures/level_stairs/top_struct.nbt",
-      "source": "mbackrooms-1.4.0.jar!data/mbackrooms/loot_tables/blocks/1.json",
-      "unitWorth": 120
-    },
-    "mbackrooms:2": {
-      "block_item": true,
-      "conditions": [],
-      "depth": 0,
-      "entity_class_source": null,
-      "functions": [],
-      "kind": "loot",
-      "loot_table": "mbackrooms:blocks/2",
-      "placement_source": "mbackrooms-1.4.0.jar!data/mbackrooms/structures/level_stairs/top_struct.nbt",
-      "source": "mbackrooms-1.4.0.jar!data/mbackrooms/loot_tables/blocks/2.json",
-      "unitWorth": 120
-    },
-    "mbackrooms:3": {
-      "block_item": true,
-      "conditions": [],
-      "depth": 0,
-      "entity_class_source": null,
-      "functions": [],
-      "kind": "loot",
-      "loot_table": "mbackrooms:blocks/3",
-      "placement_source": "mbackrooms-1.4.0.jar!data/mbackrooms/structures/level_stairs/top_struct.nbt",
-      "source": "mbackrooms-1.4.0.jar!data/mbackrooms/loot_tables/blocks/3.json",
-      "unitWorth": 120
-    },
-    "mbackrooms:4": {
-      "block_item": true,
-      "conditions": [],
-      "depth": 0,
-      "entity_class_source": null,
-      "functions": [],
-      "kind": "loot",
-      "loot_table": "mbackrooms:blocks/4",
-      "placement_source": "mbackrooms-1.4.0.jar!data/mbackrooms/structures/level_stairs/top_struct.nbt",
-      "source": "mbackrooms-1.4.0.jar!data/mbackrooms/loot_tables/blocks/4.json",
-      "unitWorth": 120
-    },
-    "mbackrooms:5": {
-      "block_item": true,
-      "conditions": [],
-      "depth": 0,
-      "entity_class_source": null,
-      "functions": [],
-      "kind": "loot",
-      "loot_table": "mbackrooms:blocks/5",
-      "placement_source": "mbackrooms-1.4.0.jar!data/mbackrooms/structures/level_stairs/top_struct.nbt",
-      "source": "mbackrooms-1.4.0.jar!data/mbackrooms/loot_tables/blocks/5.json",
-      "unitWorth": 120
-    },
-    "mbackrooms:6": {
-      "block_item": true,
-      "conditions": [],
-      "depth": 0,
-      "entity_class_source": null,
-      "functions": [],
-      "kind": "loot",
-      "loot_table": "mbackrooms:blocks/6",
-      "placement_source": "mbackrooms-1.4.0.jar!data/mbackrooms/structures/level_stairs/top_struct.nbt",
-      "source": "mbackrooms-1.4.0.jar!data/mbackrooms/loot_tables/blocks/6.json",
-      "unitWorth": 120
-    },
-    "mbackrooms:7": {
-      "block_item": true,
-      "conditions": [],
-      "depth": 0,
-      "entity_class_source": null,
-      "functions": [],
-      "kind": "loot",
-      "loot_table": "mbackrooms:blocks/7",
-      "placement_source": "mbackrooms-1.4.0.jar!data/mbackrooms/structures/level_stairs/top_struct.nbt",
-      "source": "mbackrooms-1.4.0.jar!data/mbackrooms/loot_tables/blocks/7.json",
-      "unitWorth": 120
-    },
-    "mbackrooms:8": {
-      "block_item": true,
-      "conditions": [],
-      "depth": 0,
-      "entity_class_source": null,
-      "functions": [],
-      "kind": "loot",
-      "loot_table": "mbackrooms:blocks/8",
-      "placement_source": "mbackrooms-1.4.0.jar!data/mbackrooms/structures/level_stairs/top_struct.nbt",
-      "source": "mbackrooms-1.4.0.jar!data/mbackrooms/loot_tables/blocks/8.json",
-      "unitWorth": 120
-    },
-    "mbackrooms:9": {
-      "block_item": true,
-      "conditions": [],
-      "depth": 0,
-      "entity_class_source": null,
-      "functions": [],
-      "kind": "loot",
-      "loot_table": "mbackrooms:blocks/9",
-      "placement_source": "mbackrooms-1.4.0.jar!data/mbackrooms/structures/level_stairs/top_struct.nbt",
-      "source": "mbackrooms-1.4.0.jar!data/mbackrooms/loot_tables/blocks/9.json",
-      "unitWorth": 120
-    },
-    "mbackrooms:calendar": {
-      "block_item": false,
-      "depth": 1,
-      "ingredients": [
-        {
-          "item": "minecraft:paper"
-        },
-        {
-          "item": "minecraft:red_dye"
-        }
-      ],
-      "kind": "recipe",
-      "output_count": 1,
-      "source": "mbackrooms-1.4.0.jar!data/mbackrooms/recipes/calendar.json",
-      "type": "minecraft:crafting_shapeless",
-      "unitWorth": 240.0
-    },
-    "mbackrooms:detector": {
-      "block_item": false,
-      "depth": 1,
-      "ingredients": [
-        {
-          "item": "minecraft:copper_ingot"
-        },
-        {
-          "item": "minecraft:iron_ingot"
-        },
-        {
-          "item": "minecraft:gold_ingot"
-        },
-        {
-          "item": "minecraft:iron_ingot"
-        },
-        {
-          "item": "minecraft:iron_ingot"
-        }
-      ],
-      "kind": "recipe",
-      "output_count": 1,
-      "source": "mbackrooms-1.4.0.jar!data/mbackrooms/recipes/detector.json",
-      "type": "minecraft:crafting_shaped",
-      "unitWorth": 4150.0
-    },
-    "mbackrooms:floppy_disk": {
-      "block_item": false,
-      "conditions": [],
-      "depth": 0,
-      "entity_class_source": null,
-      "functions": [],
-      "kind": "loot",
-      "loot_table": "mbackrooms:blocks/broken_terminal",
-      "placement_source": "mbackrooms-1.4.0.jar!data/mbackrooms/structures/level_one/lab_02.nbt",
-      "source": "mbackrooms-1.4.0.jar!data/mbackrooms/loot_tables/blocks/broken_terminal.json",
-      "unitWorth": 120
-    },
-    "mbackrooms:hard_drive": {
-      "block_item": false,
-      "conditions": [],
-      "depth": 0,
-      "entity_class_source": null,
-      "functions": [],
-      "kind": "loot",
-      "loot_table": "mbackrooms:blocks/rover",
-      "placement_source": "mbackrooms-1.4.0.jar!data/mbackrooms/structures/level_zero/room_lab_01.nbt",
-      "source": "mbackrooms-1.4.0.jar!data/mbackrooms/loot_tables/blocks/rover.json",
-      "unitWorth": 120
-    },
-    "mbackrooms:hazmat_boots": {
-      "block_item": false,
-      "depth": 1,
-      "ingredients": [
-        {
-          "item": "minecraft:white_wool"
-        },
-        {
-          "item": "minecraft:white_wool"
-        },
-        {
-          "item": "minecraft:white_wool"
-        },
-        {
-          "item": "minecraft:white_wool"
-        }
-      ],
-      "kind": "recipe",
-      "output_count": 1,
-      "source": "mbackrooms-1.4.0.jar!data/mbackrooms/recipes/hazmat_boots.json",
-      "type": "minecraft:crafting_shaped",
-      "unitWorth": 480.0
-    },
-    "mbackrooms:hazmat_chestplate": {
-      "block_item": false,
-      "depth": 1,
-      "ingredients": [
-        {
-          "item": "minecraft:white_wool"
-        },
-        {
-          "item": "minecraft:white_wool"
-        },
-        {
-          "item": "minecraft:white_wool"
-        },
-        {
-          "item": "minecraft:white_wool"
-        },
-        {
-          "item": "minecraft:white_wool"
-        },
-        {
-          "item": "minecraft:white_wool"
-        },
-        {
-          "item": "minecraft:white_wool"
-        },
-        {
-          "item": "minecraft:white_wool"
-        }
-      ],
-      "kind": "recipe",
-      "output_count": 1,
-      "source": "mbackrooms-1.4.0.jar!data/mbackrooms/recipes/hazmat_chestplate.json",
-      "type": "minecraft:crafting_shaped",
-      "unitWorth": 960.0
-    },
-    "mbackrooms:hazmat_helmet": {
-      "block_item": false,
-      "depth": 1,
-      "ingredients": [
-        {
-          "item": "minecraft:white_wool"
-        },
-        {
-          "item": "minecraft:white_wool"
-        },
-        {
-          "item": "minecraft:white_wool"
-        },
-        {
-          "item": "minecraft:white_wool"
-        },
-        {
-          "item": "minecraft:white_wool"
-        }
-      ],
-      "kind": "recipe",
-      "output_count": 1,
-      "source": "mbackrooms-1.4.0.jar!data/mbackrooms/recipes/hazmat_helmet.json",
-      "type": "minecraft:crafting_shaped",
-      "unitWorth": 600.0
-    },
-    "mbackrooms:hazmat_leggings": {
-      "block_item": false,
-      "depth": 1,
-      "ingredients": [
-        {
-          "item": "minecraft:white_wool"
-        },
-        {
-          "item": "minecraft:white_wool"
-        },
-        {
-          "item": "minecraft:white_wool"
-        },
-        {
-          "item": "minecraft:white_wool"
-        },
-        {
-          "item": "minecraft:white_wool"
-        },
-        {
-          "item": "minecraft:white_wool"
-        },
-        {
-          "item": "minecraft:white_wool"
-        }
-      ],
-      "kind": "recipe",
-      "output_count": 1,
-      "source": "mbackrooms-1.4.0.jar!data/mbackrooms/recipes/hazmat_leggings.json",
-      "type": "minecraft:crafting_shaped",
-      "unitWorth": 840.0
-    },
-    "mbackrooms:lab_detector": {
-      "block_item": false,
-      "depth": 2,
-      "ingredients": [
-        {
-          "item": "mbackrooms:detector"
-        },
-        {
-          "item": "mbackrooms:hard_drive"
-        }
-      ],
-      "kind": "recipe",
-      "output_count": 1,
-      "source": "mbackrooms-1.4.0.jar!data/mbackrooms/recipes/lab_detector.json",
-      "type": "minecraft:crafting_shapeless",
-      "unitWorth": 4270.0
-    },
-    "mbackrooms:locker": {
-      "block_item": true,
-      "conditions": [],
-      "depth": 0,
-      "entity_class_source": null,
-      "functions": [],
-      "kind": "loot",
-      "loot_table": "mbackrooms:blocks/locker",
-      "placement_source": "mbackrooms-1.4.0.jar!data/mbackrooms/structures/level_zero/room_portal.nbt",
-      "source": "mbackrooms-1.4.0.jar!data/mbackrooms/loot_tables/blocks/locker.json",
-      "unitWorth": 120
-    },
-    "mbackrooms:mattress_wall": {
-      "block_item": true,
-      "conditions": [],
-      "depth": 0,
-      "entity_class_source": null,
-      "functions": [],
-      "kind": "loot",
-      "loot_table": "mbackrooms:blocks/mattress_wall",
-      "placement_source": "mbackrooms-1.4.0.jar!data/mbackrooms/structures/level_zero/room_lab_02.nbt",
-      "source": "mbackrooms-1.4.0.jar!data/mbackrooms/loot_tables/blocks/mattress_wall.json",
-      "unitWorth": 120
-    },
-    "mbackrooms:mbm_indicator": {
-      "block_item": false,
-      "depth": 1,
-      "ingredients": [
-        {
-          "item": "minecraft:iron_ingot"
-        },
-        {
-          "item": "minecraft:redstone"
-        }
-      ],
-      "kind": "recipe",
-      "output_count": 1,
-      "source": "mbackrooms-1.4.0.jar!data/mbackrooms/recipes/indicator.json",
-      "type": "minecraft:crafting_shapeless",
-      "unitWorth": 1100.0
-    },
-    "mbackrooms:observation_glass": {
-      "block_item": true,
-      "conditions": [],
-      "depth": 0,
-      "entity_class_source": null,
-      "functions": [],
-      "kind": "loot",
-      "loot_table": "mbackrooms:blocks/observation_glass",
-      "placement_source": "mbackrooms-1.4.0.jar!data/mbackrooms/structures/level_zero/room_lab_02.nbt",
-      "source": "mbackrooms-1.4.0.jar!data/mbackrooms/loot_tables/blocks/observation_glass.json",
-      "unitWorth": 120
-    },
-    "mbackrooms:observation_glass_1": {
-      "block_item": true,
-      "conditions": [],
-      "depth": 0,
-      "entity_class_source": null,
-      "functions": [],
-      "kind": "loot",
-      "loot_table": "mbackrooms:blocks/observation_glass_1",
-      "placement_source": "mbackrooms-1.4.0.jar!data/mbackrooms/structures/level_zero/room_portal.nbt",
-      "source": "mbackrooms-1.4.0.jar!data/mbackrooms/loot_tables/blocks/observation_glass_1.json",
-      "unitWorth": 120
-    },
-    "mbackrooms:observation_glass_2": {
-      "block_item": true,
-      "conditions": [],
-      "depth": 0,
-      "entity_class_source": null,
-      "functions": [],
-      "kind": "loot",
-      "loot_table": "mbackrooms:blocks/observation_glass_2",
-      "placement_source": "mbackrooms-1.4.0.jar!data/mbackrooms/structures/level_zero/room_portal.nbt",
-      "source": "mbackrooms-1.4.0.jar!data/mbackrooms/loot_tables/blocks/observation_glass_2.json",
-      "unitWorth": 120
-    },
-    "mbackrooms:one_garage_door": {
-      "block_item": true,
-      "conditions": [],
-      "depth": 0,
-      "entity_class_source": null,
-      "functions": [],
-      "kind": "loot",
-      "loot_table": "mbackrooms:blocks/one_garage_door",
-      "placement_source": "mbackrooms-1.4.0.jar!data/mbackrooms/structures/level_one/lab_02.nbt",
-      "source": "mbackrooms-1.4.0.jar!data/mbackrooms/loot_tables/blocks/one_garage_door.json",
-      "unitWorth": 120
-    },
-    "mbackrooms:one_garage_door_glass": {
-      "block_item": true,
-      "conditions": [],
-      "depth": 0,
-      "entity_class_source": null,
-      "functions": [],
-      "kind": "loot",
-      "loot_table": "mbackrooms:blocks/one_garage_door_glass",
-      "placement_source": "mbackrooms-1.4.0.jar!data/mbackrooms/structures/level_one/lab_02.nbt",
-      "source": "mbackrooms-1.4.0.jar!data/mbackrooms/loot_tables/blocks/one_garage_door_glass.json",
-      "unitWorth": 120
-    },
-    "mbackrooms:one_lamp": {
-      "block_item": true,
-      "conditions": [],
-      "depth": 0,
-      "entity_class_source": null,
-      "functions": [],
-      "kind": "loot",
-      "loot_table": "mbackrooms:blocks/one_lamp",
-      "placement_source": "mbackrooms-1.4.0.jar!data/mbackrooms/structures/level_one/lab_02.nbt",
-      "source": "mbackrooms-1.4.0.jar!data/mbackrooms/loot_tables/blocks/one_lamp.json",
-      "unitWorth": 120
-    },
-    "mbackrooms:one_marked": {
-      "block_item": true,
-      "conditions": [],
-      "depth": 0,
-      "entity_class_source": null,
-      "functions": [],
-      "kind": "loot",
-      "loot_table": "mbackrooms:blocks/one_marked",
-      "placement_source": "mbackrooms-1.4.0.jar!data/mbackrooms/structures/level_one/elevator_escape_room.nbt",
-      "source": "mbackrooms-1.4.0.jar!data/mbackrooms/loot_tables/blocks/one_marked.json",
-      "unitWorth": 120
-    },
-    "mbackrooms:one_wall": {
-      "block_item": true,
-      "conditions": [],
-      "depth": 0,
-      "entity_class_source": null,
-      "functions": [],
-      "kind": "loot",
-      "loot_table": "mbackrooms:blocks/one_wall",
-      "placement_source": "mbackrooms-1.4.0.jar!data/mbackrooms/structures/level_one/lab_02.nbt",
-      "source": "mbackrooms-1.4.0.jar!data/mbackrooms/loot_tables/blocks/one_wall.json",
-      "unitWorth": 120
-    },
-    "mbackrooms:one_yellow_wall": {
-      "block_item": true,
-      "conditions": [],
-      "depth": 0,
-      "entity_class_source": null,
-      "functions": [],
-      "kind": "loot",
-      "loot_table": "mbackrooms:blocks/one_yellow_wall",
-      "placement_source": "mbackrooms-1.4.0.jar!data/mbackrooms/structures/level_one/lab_02.nbt",
-      "source": "mbackrooms-1.4.0.jar!data/mbackrooms/loot_tables/blocks/one_yellow_wall.json",
-      "unitWorth": 120
-    },
-    "mbackrooms:pools_wall": {
-      "block_item": true,
-      "conditions": [],
-      "depth": 0,
-      "entity_class_source": null,
-      "functions": [],
-      "kind": "loot",
-      "loot_table": "mbackrooms:blocks/pools_wall",
-      "placement_source": "mbackrooms-1.4.0.jar!data/mbackrooms/structures/poolrooms/32x32_room_e.nbt",
-      "source": "mbackrooms-1.4.0.jar!data/mbackrooms/loot_tables/blocks/pools_wall.json",
-      "unitWorth": 120
-    },
-    "mbackrooms:pools_wall_slab": {
-      "block_item": true,
-      "conditions": [],
-      "depth": 0,
-      "entity_class_source": null,
-      "functions": [],
-      "kind": "loot",
-      "loot_table": "mbackrooms:blocks/pools_wall_slab",
-      "placement_source": "mbackrooms-1.4.0.jar!data/mbackrooms/structures/poolrooms/32x32_room_d.nbt",
-      "source": "mbackrooms-1.4.0.jar!data/mbackrooms/loot_tables/blocks/pools_wall_slab.json",
-      "unitWorth": 120
-    },
-    "mbackrooms:pools_wall_stairs": {
-      "block_item": true,
-      "conditions": [],
-      "depth": 0,
-      "entity_class_source": null,
-      "functions": [],
-      "kind": "loot",
-      "loot_table": "mbackrooms:blocks/pools_wall_stairs",
-      "placement_source": "mbackrooms-1.4.0.jar!data/mbackrooms/structures/poolrooms/32x32_room_d.nbt",
-      "source": "mbackrooms-1.4.0.jar!data/mbackrooms/loot_tables/blocks/pools_wall_stairs.json",
-      "unitWorth": 120
-    },
-    "mbackrooms:scuba_hazmat_boots": {
-      "block_item": false,
-      "depth": 2,
-      "ingredients": [
-        {
-          "item": "minecraft:iron_ingot"
-        },
-        {
-          "item": "minecraft:prismarine_shard"
-        },
-        {
-          "item": "mbackrooms:hazmat_boots"
-        }
-      ],
-      "kind": "recipe",
-      "output_count": 1,
-      "source": "mbackrooms-1.4.0.jar!data/mbackrooms/recipes/scuba_hazmat_boots.json",
-      "type": "minecraft:crafting_shapeless",
-      "unitWorth": 1600.0
-    },
-    "mbackrooms:scuba_hazmat_chestplate": {
-      "block_item": false,
-      "depth": 2,
-      "ingredients": [
-        {
-          "item": "minecraft:iron_ingot"
-        },
-        {
-          "item": "minecraft:prismarine_shard"
-        },
-        {
-          "item": "mbackrooms:hazmat_chestplate"
-        }
-      ],
-      "kind": "recipe",
-      "output_count": 1,
-      "source": "mbackrooms-1.4.0.jar!data/mbackrooms/recipes/scuba_hazmat_chestplate.json",
-      "type": "minecraft:crafting_shapeless",
-      "unitWorth": 2080.0
-    },
-    "mbackrooms:scuba_hazmat_helmet": {
-      "block_item": false,
-      "depth": 2,
-      "ingredients": [
-        {
-          "item": "minecraft:iron_ingot"
-        },
-        {
-          "item": "minecraft:prismarine_shard"
-        },
-        {
-          "item": "mbackrooms:hazmat_helmet"
-        }
-      ],
-      "kind": "recipe",
-      "output_count": 1,
-      "source": "mbackrooms-1.4.0.jar!data/mbackrooms/recipes/scuba_hazmat_helmet.json",
-      "type": "minecraft:crafting_shapeless",
-      "unitWorth": 1720.0
-    },
-    "mbackrooms:scuba_hazmat_leggings": {
-      "block_item": false,
-      "depth": 2,
-      "ingredients": [
-        {
-          "item": "minecraft:iron_ingot"
-        },
-        {
-          "item": "minecraft:prismarine_shard"
-        },
-        {
-          "item": "mbackrooms:hazmat_leggings"
-        }
-      ],
-      "kind": "recipe",
-      "output_count": 1,
-      "source": "mbackrooms-1.4.0.jar!data/mbackrooms/recipes/scuba_hazmat_leggings.json",
-      "type": "minecraft:crafting_shapeless",
-      "unitWorth": 1960.0
-    },
-    "mbackrooms:tv": {
-      "block_item": true,
-      "conditions": [],
-      "depth": 0,
-      "entity_class_source": null,
-      "functions": [],
-      "kind": "loot",
-      "loot_table": "mbackrooms:blocks/tv",
-      "placement_source": "mbackrooms-1.4.0.jar!data/mbackrooms/structures/level_zero/room_portal.nbt",
-      "source": "mbackrooms-1.4.0.jar!data/mbackrooms/loot_tables/blocks/tv.json",
-      "unitWorth": 120
-    },
-    "mbackrooms:zero_bottom_wall": {
-      "block_item": true,
-      "conditions": [],
-      "depth": 0,
-      "entity_class_source": null,
-      "functions": [],
-      "kind": "loot",
-      "loot_table": "mbackrooms:blocks/zero_bottom_wall",
-      "placement_source": "mbackrooms-1.4.0.jar!data/mbackrooms/structures/level_zero/room_rat.nbt",
-      "source": "mbackrooms-1.4.0.jar!data/mbackrooms/loot_tables/blocks/zero_bottom_wall.json",
-      "unitWorth": 120
-    },
-    "mbackrooms:zero_wall": {
-      "block_item": true,
-      "conditions": [],
-      "depth": 0,
-      "entity_class_source": null,
-      "functions": [],
-      "kind": "loot",
-      "loot_table": "mbackrooms:blocks/zero_wall",
-      "placement_source": "mbackrooms-1.4.0.jar!data/mbackrooms/structures/level_zero/room_rat.nbt",
-      "source": "mbackrooms-1.4.0.jar!data/mbackrooms/loot_tables/blocks/zero_wall.json",
-      "unitWorth": 120
-    },
     "mekanism:bio_fuel": {
       "block_item": false,
       "depth": 1,
@@ -651328,6 +648022,55 @@
       "type": "minecraft:crafting_shaped",
       "unitWorth": 60.0
     },
+    "minecraft:cyan_concrete_stairs": {
+      "block_item": true,
+      "depth": 1,
+      "ingredients": [
+        {
+          "item": "minecraft:cyan_concrete"
+        },
+        {
+          "item": "minecraft:cyan_concrete"
+        },
+        {
+          "item": "minecraft:cyan_concrete"
+        },
+        {
+          "item": "minecraft:cyan_concrete"
+        },
+        {
+          "item": "minecraft:cyan_concrete"
+        },
+        {
+          "item": "minecraft:cyan_concrete"
+        }
+      ],
+      "kind": "recipe",
+      "output_count": 4,
+      "source": "VanillaBackport-forge-1.20.1-1.2.2.jar!data/minecraft/recipes/cyan_concrete_stairs.json",
+      "type": "minecraft:crafting_shaped",
+      "unitWorth": 180.0
+    },
+    "minecraft:cyan_cushion": {
+      "block_item": false,
+      "depth": 1,
+      "ingredients": [
+        {
+          "item": "minecraft:cyan_wool_slab"
+        },
+        {
+          "item": "minecraft:cyan_wool_slab"
+        },
+        {
+          "item": "minecraft:cyan_wool_slab"
+        }
+      ],
+      "kind": "recipe",
+      "output_count": 1,
+      "source": "VanillaBackport-forge-1.20.1-1.2.2.jar!data/minecraft/recipes/cyan_cushion.json",
+      "type": "minecraft:crafting_shaped",
+      "unitWorth": 360.0
+    },
     "minecraft:cyan_dye": {
       "block_item": false,
       "conditions": [],
@@ -651339,6 +648082,35 @@
       "placement_source": "Incendium_1.20.x_v5.3.5.jar!data/incendium/structures/sanctum/top.nbt",
       "source": "Incendium_1.20.x_v5.3.5.jar!data/incendium/loot_tables/sanctum/banners.json",
       "unitWorth": 120
+    },
+    "minecraft:cyan_harness": {
+      "block_item": false,
+      "depth": 1,
+      "ingredients": [
+        {
+          "item": "minecraft:leather"
+        },
+        {
+          "item": "minecraft:leather"
+        },
+        {
+          "item": "minecraft:leather"
+        },
+        {
+          "item": "minecraft:glass"
+        },
+        {
+          "item": "minecraft:cyan_wool"
+        },
+        {
+          "item": "minecraft:glass"
+        }
+      ],
+      "kind": "recipe",
+      "output_count": 1,
+      "source": "VanillaBackport-forge-1.20.1-1.2.2.jar!data/minecraft/recipes/cyan_harness.json",
+      "type": "minecraft:crafting_shaped",
+      "unitWorth": 960.0
     },
     "minecraft:cyan_wool": {
       "block_item": true,
@@ -661155,6 +657927,42 @@
       "source": "Quark-4.0-462.jar!data/quark/loot_tables/blocks/orange_corundum_pane.json",
       "unitWorth": 120
     },
+    "quark:orange_crystal_lamp": {
+      "block_item": true,
+      "conditions": [],
+      "depth": 0,
+      "entity_class_source": null,
+      "functions": [],
+      "kind": "loot",
+      "loot_table": "quark:blocks/orange_crystal_lamp",
+      "placement_source": "idas_forge-1.13.0+1.20.1.jar!data/idas/structures/wacky_wares/wacky_wares_general_store.nbt",
+      "source": "Quark-4.0-462.jar!data/quark/loot_tables/blocks/orange_crystal_lamp.json",
+      "unitWorth": 120
+    },
+    "quark:orange_framed_glass": {
+      "block_item": true,
+      "conditions": [],
+      "depth": 0,
+      "entity_class_source": null,
+      "functions": [],
+      "kind": "loot",
+      "loot_table": "quark:blocks/orange_framed_glass",
+      "placement_source": "idas_forge-1.13.0+1.20.1.jar!data/idas/structures/tinkers_citadel/tinkers_citadel4.nbt",
+      "source": "Quark-4.0-462.jar!data/quark/loot_tables/blocks/orange_framed_glass.json",
+      "unitWorth": 120
+    },
+    "quark:orange_framed_glass_pane": {
+      "block_item": true,
+      "conditions": [],
+      "depth": 0,
+      "entity_class_source": null,
+      "functions": [],
+      "kind": "loot",
+      "loot_table": "quark:blocks/orange_framed_glass_pane",
+      "placement_source": "integrated_villages-1.3.2+1.20.1-forge.jar!data/integrated_villages/structures/mossy_mounds/house/mossy_mounds_basichouse2.nbt",
+      "source": "Quark-4.0-462.jar!data/quark/loot_tables/blocks/orange_framed_glass_pane.json",
+      "unitWorth": 120
+    },
     "quark:red_blossom_leaf_carpet": {
       "block_item": true,
       "conditions": [],
@@ -663931,6 +660739,120 @@
       "source": "scp_ultimate-1.2.2-forge-1.20.1.jar!data/scp_ultimate/recipes/scp_096craft.json",
       "type": "minecraft:crafting_shaped",
       "unitWorth": 1080.0
+    },
+    "scp_ultimate:scp_098fragment": {
+      "block_item": false,
+      "depth": 1,
+      "ingredients": [
+        {
+          "item": "minecraft:cod"
+        },
+        {
+          "item": "minecraft:prismarine_shard"
+        },
+        {
+          "item": "minecraft:cod"
+        },
+        {
+          "item": "minecraft:prismarine_shard"
+        },
+        {
+          "item": "scp_ultimate:scp_148_ingot"
+        },
+        {
+          "item": "minecraft:prismarine_shard"
+        },
+        {
+          "item": "minecraft:cod"
+        },
+        {
+          "item": "minecraft:prismarine_shard"
+        },
+        {
+          "item": "minecraft:cod"
+        }
+      ],
+      "kind": "recipe",
+      "output_count": 1,
+      "source": "scp_ultimate-1.2.2-forge-1.20.1.jar!data/scp_ultimate/recipes/scp_098craft.json",
+      "type": "minecraft:crafting_shaped",
+      "unitWorth": 1080.0
+    },
+    "scp_ultimate:scp_1000fragment": {
+      "block_item": false,
+      "depth": 1,
+      "ingredients": [
+        {
+          "item": "minecraft:jungle_sapling"
+        },
+        {
+          "item": "minecraft:leather"
+        },
+        {
+          "item": "minecraft:jungle_sapling"
+        },
+        {
+          "item": "minecraft:leather"
+        },
+        {
+          "item": "scp_ultimate:scp_148_ingot"
+        },
+        {
+          "item": "minecraft:leather"
+        },
+        {
+          "item": "minecraft:jungle_sapling"
+        },
+        {
+          "item": "minecraft:leather"
+        },
+        {
+          "item": "minecraft:jungle_sapling"
+        }
+      ],
+      "kind": "recipe",
+      "output_count": 1,
+      "source": "scp_ultimate-1.2.2-forge-1.20.1.jar!data/scp_ultimate/recipes/scp_1000craft.json",
+      "type": "minecraft:crafting_shaped",
+      "unitWorth": 1400.0
+    },
+    "scp_ultimate:scp_100fragment": {
+      "block_item": false,
+      "depth": 1,
+      "ingredients": [
+        {
+          "item": "minecraft:iron_block"
+        },
+        {
+          "item": "minecraft:redstone"
+        },
+        {
+          "item": "minecraft:iron_block"
+        },
+        {
+          "item": "minecraft:redstone"
+        },
+        {
+          "item": "scp_ultimate:scp_148_ingot"
+        },
+        {
+          "item": "minecraft:redstone"
+        },
+        {
+          "item": "minecraft:iron_block"
+        },
+        {
+          "item": "minecraft:redstone"
+        },
+        {
+          "item": "minecraft:iron_block"
+        }
+      ],
+      "kind": "recipe",
+      "output_count": 1,
+      "source": "scp_ultimate-1.2.2-forge-1.20.1.jar!data/scp_ultimate/recipes/scp_100craft.json",
+      "type": "minecraft:crafting_shaped",
+      "unitWorth": 36520.0
     },
     "scp_ultimate:scp_143_tools_axe": {
       "block_item": false,
@@ -671990,6 +668912,97 @@
       "source": "unusualend-2.3.1.2.jar!data/unusualend/recipes/prismalite_block_recipe.json",
       "type": "minecraft:crafting_shaped",
       "unitWorth": 1080.0
+    },
+    "unusualend:prismalite_gem": {
+      "block_item": false,
+      "conditions": [
+        {
+          "condition": "minecraft:inverted",
+          "term": {
+            "condition": "minecraft:match_tool",
+            "predicate": {
+              "enchantments": [
+                {
+                  "enchantment": "minecraft:silk_touch",
+                  "levels": {
+                    "min": 1
+                  }
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "depth": 0,
+      "entity_class_source": null,
+      "functions": [
+        {
+          "count": {
+            "max": 1,
+            "min": 1
+          },
+          "function": "set_count"
+        }
+      ],
+      "kind": "loot",
+      "loot_table": "unusualend:blocks/gloopy_urn",
+      "placement_source": "unusualend-2.3.1.2.jar!data/unusualend/structures/gloopy_structure_9.nbt",
+      "source": "unusualend-2.3.1.2.jar!data/unusualend/loot_tables/blocks/gloopy_urn.json",
+      "unitWorth": 120
+    },
+    "unusualend:prismalite_shard": {
+      "block_item": false,
+      "conditions": [
+        {
+          "condition": "minecraft:inverted",
+          "term": {
+            "condition": "minecraft:match_tool",
+            "predicate": {
+              "enchantments": [
+                {
+                  "enchantment": "minecraft:silk_touch",
+                  "levels": {
+                    "min": 1
+                  }
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "depth": 0,
+      "entity_class_source": null,
+      "functions": [
+        {
+          "count": {
+            "max": 3,
+            "min": 1
+          },
+          "function": "set_count"
+        }
+      ],
+      "kind": "loot",
+      "loot_table": "unusualend:blocks/gloopy_urn",
+      "placement_source": "unusualend-2.3.1.2.jar!data/unusualend/structures/gloopy_structure_9.nbt",
+      "source": "unusualend-2.3.1.2.jar!data/unusualend/loot_tables/blocks/gloopy_urn.json",
+      "unitWorth": 120
+    },
+    "unusualend:prismatic_gum": {
+      "block_item": false,
+      "depth": 1,
+      "ingredients": [
+        {
+          "item": "unusualend:end_blob_jelly"
+        },
+        {
+          "item": "unusualend:prismalite_gem"
+        }
+      ],
+      "kind": "recipe",
+      "output_count": 1,
+      "source": "unusualend-2.3.1.2.jar!data/unusualend/recipes/prismy_gum_recipe.json",
+      "type": "minecraft:crafting_shapeless",
+      "unitWorth": 240.0
     },
     "unusualend:scale_horse_armor": {
       "block_item": false,

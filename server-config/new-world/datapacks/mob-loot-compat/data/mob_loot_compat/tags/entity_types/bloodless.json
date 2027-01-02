@@ -194,22 +194,6 @@
       "required": false
     },
     {
-      "id": "mbackrooms:bed",
-      "required": false
-    },
-    {
-      "id": "mbackrooms:guardian_bed",
-      "required": false
-    },
-    {
-      "id": "mbackrooms:level_two_entity",
-      "required": false
-    },
-    {
-      "id": "mbackrooms:smiler",
-      "required": false
-    },
-    {
       "id": "minecraft:creaking",
       "required": false
     },

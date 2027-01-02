@@ -41,34 +41,6 @@ function initializeCoreMod() {
     };
   }
 
-  function preserveSpawnTarget(owner) {
-    return {
-      target: {type: 'CLASS', name: owner},
-      transformer: function(clazz) {
-        var count = 0;
-        for (var i = 0; i < clazz.methods.size(); i++) {
-          var method = clazz.methods.get(i);
-          for (var node = method.instructions.getFirst(); node !== null;) {
-            var next = node.getNext();
-            if (node.getOpcode() === O.INVOKEVIRTUAL && node.owner === serverPlayer &&
-                node.name === ASMAPI.mapMethod('m_9158_') &&
-                node.desc === '(Lnet/minecraft/resources/ResourceKey;Lnet/minecraft/core/BlockPos;FZZ)V') {
-              // Discard the six single-slot arguments, not the teleport or its side effects.
-              var discard = new InsnList();
-              for (var slot = 0; slot < 6; slot++) discard.add(new InsnNode(O.POP));
-              method.instructions.insertBefore(node, discard);
-              method.instructions.remove(node);
-              count++;
-            }
-            node = next;
-          }
-        }
-        if (count !== 1) throw new Error('Backrooms death: expected one teleporter spawn reset in ' + owner + ', got ' + count);
-        return clazz;
-      }
-    };
-  }
-
   return {
     inventory_drops: keepInventoryTarget(player.replace(/\//g, '.'), ASMAPI.mapMethod('m_5907_'), '()V', 0),
     xp_drops: keepInventoryTarget(player.replace(/\//g, '.'), ASMAPI.mapMethod('m_213860_'), '()I', 0),
@@ -108,10 +80,6 @@ function initializeCoreMod() {
         method.maxStack = Math.max(method.maxStack, 1);
         return method;
       }
-    },
-    noclip_spawn: preserveSpawnTarget('fr.meulti.mbackrooms.event.LevelTeleportingEvents.DimensionTeleporter'),
-    level_one_spawn: preserveSpawnTarget('fr.meulti.mbackrooms.event.LevelTeleportingEvents.LevelOneTeleport'),
-    level_zero_spawn: preserveSpawnTarget('fr.meulti.mbackrooms.utils.BackroomsTeleporter'),
-    overworld_exit_spawn: preserveSpawnTarget('fr.meulti.mbackrooms.event.OverworldTeleport')
+    }
   };
 }

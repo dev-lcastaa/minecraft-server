@@ -28,11 +28,6 @@ public final class Compat {
         if (ModList.get().isLoaded("moonlight")) {
             MinecraftForge.EVENT_BUS.addListener(JarPotionExtract::onStackedOn);
         }
-        if (ModList.get().isLoaded("mbackrooms")) {
-            MinecraftForge.EVENT_BUS.addListener(EventPriority.LOWEST, BackroomsSuffocation::onDeath);
-            MinecraftForge.EVENT_BUS.addListener(BackroomsReset::onServerAboutToStart);
-            MinecraftForge.EVENT_BUS.addListener(BackroomsReset::onLevelLoad);
-        }
         if (ModList.get().isLoaded("doggytalents")) {
             FMLJavaModLoadingContext.get().getModEventBus().addListener(DogFood::onCommonSetup);
             MinecraftForge.EVENT_BUS.addListener(DogFood::onLivingTick);

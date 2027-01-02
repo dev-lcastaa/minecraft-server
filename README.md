@@ -2412,13 +2412,6 @@ non-food objectives. Re-run `build.py` after changing food mods.
 - The skillet grid screen dims the background and shows item tooltips.
 - Carry On can pick up another player's Doggy Talents dog
   (`carryOtherPlayersDogs` in `pack_overhaul_compat-common.toml`).
-- Suffocating to death in a wall sends the player to Level 0; suffocation damage
-  alone no longer teleports.
-- Raising `backroomsGeneration` resets all Backrooms levels at the next start.
-  The old levels move to `<world>/backrooms-backups/` (delete them by hand once
-  you no longer want them) and the new ones get different layouts. It is set to
-  `1`, so **the first deploy resets the Backrooms**; chests and builds there go
-  with the old levels.
 - Zombification has a description, and its tipped arrows last 3 minutes.
 - Chameleons can shed every 10 minutes instead of every 30.
 - Butchering striders and hoglins gives My Nether's Delight meat and hide.
@@ -2482,7 +2475,6 @@ redeploy. Other mod configs stay persistent in the volume.
 | `quark-common.toml` | `Villagers Use Simple Harvest = false` | Leave villager farming to Smarter Farmers; player harvesting stays enabled |
 | `thirst/item_settings.toml` | 140 explicit drink IDs and 176 food IDs | Add verified drinks, soups, cups, fruit, and moist foods from the installed pack |
 | `thirst/common.toml`, `thirst/keyword.toml` | Preserve current balance; keyword matching off | Match client gameplay settings without matching decorative food-display items |
-| `mbackrooms/Mbackrooms-Config-Common.toml` | `partialLootKeeping = false`, `setSpawpointWhenEnteringBackrooms = false` | Disable random retention outside the Backrooms and preserve bed spawns on entry |
 | `chunky/config.json` | `updateInterval = 60`, `continueOnRestart = true` | Pregeneration progress logs once a minute instead of every second; saved tasks resume after restarts |
 | `amc.json` | 36 Alex's Mobs spawn weights lowered (e.g. gazelle 40→20, elephant 30→15, tiger 30→21, kangaroo 25→12); all other settings are the live server's values | AM animals outweighed vanilla animals in savanna, jungle, cherry grove, swamp, beach, and ocean pools; works with the `modpack-fixes` spawn-balance modifiers. The full file is synced, so make AM config edits here, not in the volume |
 
@@ -2553,7 +2545,7 @@ Coverage includes suspicious stew, Bumblezone bee soup and royal jelly, hot
 cocoa, all 23 SCP Ultimate drinks, Miner's Delight soups and cups (including
 My Nether's Delight integration cups), My Nether's Delight soups and dried
 ghast with milk, Unusual End, Biomes We've Gone fruit/juice/soups, Delightful,
-Alex's Delight, Dungeons Delight, Backrooms food/drinks, Ender's Delight,
+Alex's Delight, Dungeons Delight, Ender's Delight,
 Alex's Caves, and Abnormals Delight drinks.
 
 New soups use hydration/quenching `4/5`; cups use half their bowl's values,
@@ -2591,23 +2583,26 @@ storage after respawning; modded storage is not covered by the gamerule alone.
 **Backrooms deaths are exempt from item and XP loss.** The
 [`pack-overhaul compatibility hooks`](./tools/pack-overhaul-compat/coremods/backrooms_death.js)
 preserve main inventory, armor, offhand, Better Inventory storage, XP level,
-total XP and progress within the current level for deaths in any `mbackrooms`
-dimension. The normal death screen remains; respawning uses the saved bed or
+total XP and progress within the current level for deaths in any
+`faithfulbackrooms` dimension. The normal death screen remains; respawning uses the saved bed or
 respawn anchor, with vanilla's Overworld spawn fallback when it is unavailable.
 Quark's death-totem handling is skipped for these deaths, including updates to
 the previous totem's recovery record. The world gamerule is not changed, and
 deaths in other dimensions keep their existing penalties and recovery totems.
 
-The hooks also stop all four native Backrooms teleporter paths from replacing
-the player's spawn; two paths ignored the mod's spawn-setting config. If an
-existing save already has a Backrooms spawn, a Backrooms death clears that
-obsolete spawn and uses the Overworld fallback, with a server warning. A bed
-spawn overwritten before this fix cannot be reconstructed: sleep in your bed
-again to restore it.
+### Faithful Backrooms
+
+[Faithful Backrooms](https://modrinth.com/mod/faithfulbackrooms) 0.3.1.01 replaced
+Meulti's Backrooms. It needs MrCrayfish's Furniture Mod Refurbished and
+Framework (both from CurseForge), Yuushya Townscape, eleven Macaw's building
+mods and GeckoLib; the server and both clients need all of them. It handles
+entering by suffocation itself. None of these mods' items are offered as bounty
+objectives or rewards. Its drinks have no thirst values and its foods are not in
+the food catalog until the live registry is captured again.
 
 Rebuild with `python3 tools/pack-overhaul-compat/build.py`, then validate with
 `python3 -m unittest tests.test_pack_overhaul_compat`. Install the matching
-pack-overhaul JAR and Backrooms config and restart. Multiplayer needs the
+pack-overhaul JAR and restart. Multiplayer needs the
 server update; local client installation alone enables this in singleplayer.
 In-game, test a Backrooms death with armor, offhand, extra inventory slots and
 partial XP progress, then an ordinary Overworld death to confirm unchanged

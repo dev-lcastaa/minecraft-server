@@ -34,14 +34,6 @@ class GameplayFixCoremodTest {
         patch(jar(root, "farmersrespite-"), "umpaz/farmersrespite/common/crafting/KettleRecipe", "kettle_brew_time",
             "getBrewTime", "serverfixes/hydration/KettleTimes");
 
-        load(root, "tools/pack-overhaul-compat/coremods/backrooms_entry.js");
-        patch(jar(root, "mbackrooms-"), "fr/meulti/mbackrooms/event/BackroomsEnteringHandler/SuffocationEventHandler",
-            "backrooms_damage_teleport", "onEntityAttacked", null);
-        ClassNode map = read(minecraft, "net/minecraft/server/level/ChunkMap");
-        engine.put("clazz", map);
-        engine.eval("initializeCoreMod().backrooms_level_seed.transformer(clazz)");
-        for (MethodNode method : map.methods) if (method.name.equals("<init>")) verify(map, method);
-
         load(root, "tools/inventory-carcass-compat/coremods/inventory_carcass.js");
         Path butcher = root.resolve("mods/Butchersdelight beta 1.20.1 2.1.0.jar");
         String procedures = "net/mcreator/butchersdelight/procedures/";
