@@ -75,6 +75,7 @@ const items = {
   'new_mod:warped_potion': null,
   'minecraft:cake': null,
   'new_mod:pie': null,
+  'minecraft:pumpkin_pie': null,
   'minecraft:stone': null,
   'kubejs:chicken_alfredo': food(0),
   'new_mod:strong_tea': null,
@@ -93,6 +94,9 @@ const drinks = new Set(['new_mod:milk', 'farmersrespite:coffee', 'farmersrespite
   'abnormals_delight:cherry_cream_soda', 'scp_ultimate:drink_4', 'scp_ultimate:drink_6', 'scp_ultimate:drink_20',
   'new_mod:strong_tea', 'new_mod:long_tea']);
 let tagHandler;
+// As in game, Ingredient cannot see item tags while the tag event is still building them.
+let building = false;
+const inRawFishes = id => id === 'new_mod:raw_tagged_fillet';
 let loaded;
 let tooltip;
 let tick;
@@ -138,8 +142,8 @@ const context = {
   },
   Item: {getTypeList: () => Object.keys(items), of: id => stacks[id]},
   Ingredient: {of: tag => ({
-    test: stack => (tag === '#forge:raw_fishes' && stack.id === 'new_mod:raw_tagged_fillet') ||
-      (tags[tag.slice(1)] || []).includes(stack.id),
+    test: stack => !building && ((tag === '#forge:raw_fishes' && inRawFishes(stack.id)) ||
+      (tags[tag.slice(1)] || []).includes(stack.id)),
     itemIds: {
       forEach: callback => (tags[tag.slice(1)] || []).forEach(callback),
       size: () => (tags[tag.slice(1)] || []).length
@@ -163,13 +167,17 @@ function reload() {
   Object.keys(tags).forEach(tag => delete tags[tag]);
   tags['cravings:raw'] = ['minecraft:cod'];
   tags['cravings:sweet'] = ['new_mod:inedible_candy'];
+  building = true;
   tagHandler({
+    get: tag => ({getObjectIds: () => Object.keys(items).filter(id => tag === 'forge:raw_fishes' && inRawFishes(id))}),
     removeAll: tag => { tags[tag] = []; },
     add: (tag, ids) => { tags[tag] = [...(tags[tag] || []), ...Array.from(ids)]; }
   });
+  building = false;
   loaded();
 }
 reload();
+assert.ok(tags['cravings:foods'].includes('minecraft:pumpkin_pie'), 'Place-to-eat whole pies stay meals');
 const excluded = ['minecraft:stone', 'supplementaries:pancake', 'minecraft:potion', 'new_mod:warped_potion', 'minecraft:cod',
   'farmersdelight:cod_slice', 'new_mod:raw_trout', 'farmersrespite:green_tea_leaves',
   'farmersdelight:tomato_sauce', 'create:wheat_flour', 'new_mod:cookie_dough',

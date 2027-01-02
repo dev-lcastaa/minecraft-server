@@ -45,6 +45,15 @@ var CRAVING_RAW_MEAT_TAGS = CRAVING_RAW_TAGS.filter(tag => tag !== 'forge:pasta/
 var CRAVING_FISH = /(^|_)(fish|cod|salmon|trout|perch|pike|catfish|lanternfish|tripodfish|radgill|trilocaris|mussel|tuna|shrimp|prawn|crab|lobster|squid|tentacle|tentacles|calamari|caviar|roe|sushi|seafood)(_|$)/
 // Spoiled food and non-meat ingredients never satisfy the Raw craving, even when tagged or named like fish.
 var CRAVING_NOT_RAW = /rotten|(^|_)(oil|egg|dough|flour|batter|pasta|noodles?|sauce|crust|powder|extract|lea(f|ves))(_|$)/
+// Amendments strips the food value from these whole pies after tags load so they are eaten once placed.
+var CRAVING_PLACED_PIES = ['minecraft:pumpkin_pie', 'unusualend:chorus_pie',
+  'biomeswevegone:blueberry_pie', 'biomeswevegone:green_apple_pie']
+// Ingredient cannot see tags while they are being built, so the tag event collects the raw ones itself.
+var CRAVING_BUILDING_RAW_TAGS = null
+function cravingInRawTag(stack, tag) {
+  return CRAVING_BUILDING_RAW_TAGS ? CRAVING_BUILDING_RAW_TAGS[tag][String(stack.id)] === true :
+    Ingredient.of('#' + tag).test(stack)
+}
 var CRAVING_OVERRIDES = {
   'supplementaries:candy': ['sweet'],
   'minecraft:pumpkin_pie': ['sweet', 'hearty'],
@@ -143,10 +152,11 @@ function cravingConsumable(stack) {
       /tea_lea(f|ves)$/.test(path) ||
       (id.indexOf('butchersdelightfoods:') === 0 && !/^(cooked|coocked)/.test(path)) ||
       (!prepared && ((food && food.isMeat()) ||
-        CRAVING_RAW_TAGS.some(tag => Ingredient.of('#' + tag).test(stack))))) return false
+        CRAVING_RAW_TAGS.some(tag => cravingInRawTag(stack, tag))))) return false
   // Potions cleanse the palate rather than acting as a meal, including modded potions.
   var drink = String(stack.getUseAnimation()) === 'DRINK' && !/potion|^cravings:/.test(id)
-  return stack.item.isEdible() || global.lunchBasketPlaceableFood(stack.item) || drink
+  return stack.item.isEdible() || global.lunchBasketPlaceableFood(stack.item) || drink ||
+    CRAVING_PLACED_PIES.indexOf(id) >= 0
 }
 
 // Raw meat and fish (including every Butcher's Delight cut) are excluded from meals but satisfy the Raw craving.
@@ -156,7 +166,7 @@ function cravingRaw(stack) {
   if (!stack.item.isEdible() || CRAVING_NOT_RAW.test(path) || cravingConsumable(stack)) return false
   var food = stack.item.getFoodProperties()
   return (food && food.isMeat()) || CRAVING_FISH.test(path) || /^butchersdelight(foods)?:/.test(id) ||
-    CRAVING_RAW_MEAT_TAGS.some(tag => Ingredient.of('#' + tag).test(stack))
+    CRAVING_RAW_MEAT_TAGS.some(tag => cravingInRawTag(stack, tag))
 }
 
 ServerEvents.tags('item', event => {
@@ -177,6 +187,12 @@ ServerEvents.tags('item', event => {
   var rewardTags = {tier_1: [], tier_2: [], tier_3: [], tier_4: []}
   var tags = {}
   CRAVING_CATEGORIES.forEach(category => { tags[category] = [] })
+  CRAVING_BUILDING_RAW_TAGS = {}
+  CRAVING_RAW_TAGS.forEach(tag => {
+    var members = {}
+    event.get(tag).getObjectIds().forEach(id => { members[String(id)] = true })
+    CRAVING_BUILDING_RAW_TAGS[tag] = members
+  })
   Item.getTypeList().forEach(value => {
     var id = String(value)
     var stack = Item.of(id)
@@ -193,6 +209,7 @@ ServerEvents.tags('item', event => {
     rewardTags[rules.tier].push(id)
     if (rules.fallback) fallback.push(id)
   })
+  CRAVING_BUILDING_RAW_TAGS = null
   event.removeAll('cravings:foods')
   event.removeAll('cravings:raw')
   event.add('cravings:foods', foods)
