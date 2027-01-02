@@ -182,7 +182,7 @@ class ConfigOverridesTest(unittest.TestCase):
         foods = config["Foods"]["foods"]
         manifest = json.loads((ROOT / "tools/cooking-compat/manifest.json").read_text())
         variants = manifest["thirst_nourished_variants"]
-        self.assertEqual(len(drinks), 120 + len(variants))
+        self.assertEqual(len(drinks), 128 + len(variants))
         self.assertEqual(len(foods), 175)
         self.assertEqual(
             len({row[0] for row in drinks + foods}), len(drinks) + len(foods)
@@ -234,6 +234,8 @@ class ConfigOverridesTest(unittest.TestCase):
             "biomeswevegone:aloe_vera_juice": [8, 13],
             "abnormals_delight:cherry_cream_soda": [8, 13],
             "abnormals_delight:passion_aloe_nectar": [8, 13],
+            "faithfulbackrooms:almond_water": [6, 8],
+            "faithfulbackrooms:grape_soda": [8, 13],
             "alexscaves:purple_soda_bottle": [8, 13],
             "alexscaves:hot_chocolate_bottle": [6, 8],
         }.items():

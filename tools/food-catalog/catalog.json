@@ -24013,6 +24013,187 @@
     {
       "block_class": "",
       "edible": true,
+      "experience_per_cook": null,
+      "id": "faithfulbackrooms:almond_water",
+      "item_class": "net.whyantique.faithfulbackrooms.item.AlmondWaterItem",
+      "nutrition": 0,
+      "placeable": false,
+      "recipes": [
+        {
+          "conditions": [],
+          "cook_time": null,
+          "experience": null,
+          "id": "faithfulbackrooms:almond_water_alternative_recipe",
+          "ingredient_count": 9,
+          "recipe_type": "minecraft:crafting_shaped",
+          "source": "faithfulbackrooms-0.3.1.01.jar!data/faithfulbackrooms/recipes/almond_water_alternative_recipe.json",
+          "station": "crafting_table"
+        },
+        {
+          "conditions": [],
+          "cook_time": null,
+          "experience": null,
+          "id": "faithfulbackrooms:almond_water_recipe",
+          "ingredient_count": 9,
+          "recipe_type": "minecraft:crafting_shaped",
+          "source": "faithfulbackrooms-0.3.1.01.jar!data/faithfulbackrooms/recipes/almond_water_recipe.json",
+          "station": "crafting_table"
+        }
+      ],
+      "saturation": 0.0,
+      "target_nutrition": null,
+      "target_saturation": null,
+      "thirst": {
+        "hydration": 6,
+        "quenching": 8
+      },
+      "tier": "drink",
+      "tier_reason": "drink item or configured thirst drink",
+      "use_animation": "DRINK"
+    },
+    {
+      "block_class": "",
+      "edible": true,
+      "experience_per_cook": null,
+      "id": "faithfulbackrooms:apple_soda",
+      "item_class": "net.whyantique.faithfulbackrooms.item.AppleSodaItem",
+      "nutrition": 0,
+      "placeable": false,
+      "recipes": [],
+      "saturation": 0.0,
+      "target_nutrition": null,
+      "target_saturation": null,
+      "thirst": {
+        "hydration": 8,
+        "quenching": 13
+      },
+      "tier": "drink",
+      "tier_reason": "drink item or configured thirst drink",
+      "use_animation": "DRINK"
+    },
+    {
+      "block_class": "",
+      "edible": true,
+      "experience_per_cook": null,
+      "id": "faithfulbackrooms:canned_coffee",
+      "item_class": "net.whyantique.faithfulbackrooms.item.CannedCoffeeItem",
+      "nutrition": 0,
+      "placeable": false,
+      "recipes": [],
+      "saturation": 0.0,
+      "target_nutrition": null,
+      "target_saturation": null,
+      "thirst": {
+        "hydration": 6,
+        "quenching": 8
+      },
+      "tier": "drink",
+      "tier_reason": "drink item or configured thirst drink",
+      "use_animation": "DRINK"
+    },
+    {
+      "block_class": "",
+      "edible": true,
+      "experience_per_cook": null,
+      "id": "faithfulbackrooms:canned_drink",
+      "item_class": "net.whyantique.faithfulbackrooms.item.CannedDrinkItem",
+      "nutrition": 0,
+      "placeable": false,
+      "recipes": [],
+      "saturation": 0.0,
+      "target_nutrition": null,
+      "target_saturation": null,
+      "thirst": {
+        "hydration": 8,
+        "quenching": 13
+      },
+      "tier": "drink",
+      "tier_reason": "drink item or configured thirst drink",
+      "use_animation": "DRINK"
+    },
+    {
+      "block_class": "",
+      "edible": true,
+      "experience_per_cook": null,
+      "id": "faithfulbackrooms:canned_tea",
+      "item_class": "net.whyantique.faithfulbackrooms.item.CannedTeaItem",
+      "nutrition": 0,
+      "placeable": false,
+      "recipes": [],
+      "saturation": 0.0,
+      "target_nutrition": null,
+      "target_saturation": null,
+      "thirst": {
+        "hydration": 10,
+        "quenching": 14
+      },
+      "tier": "drink",
+      "tier_reason": "drink item or configured thirst drink",
+      "use_animation": "DRINK"
+    },
+    {
+      "block_class": "",
+      "edible": true,
+      "experience_per_cook": null,
+      "id": "faithfulbackrooms:expired_almond_water",
+      "item_class": "net.whyantique.faithfulbackrooms.item.ExpiredAlmondWaterItem",
+      "nutrition": 0,
+      "placeable": false,
+      "recipes": [],
+      "saturation": 0.0,
+      "target_nutrition": null,
+      "target_saturation": null,
+      "thirst": {
+        "hydration": 4,
+        "quenching": 5
+      },
+      "tier": "drink",
+      "tier_reason": "drink item or configured thirst drink",
+      "use_animation": "DRINK"
+    },
+    {
+      "block_class": "",
+      "edible": true,
+      "experience_per_cook": null,
+      "id": "faithfulbackrooms:grape_soda",
+      "item_class": "net.whyantique.faithfulbackrooms.item.GrapeSodaItem",
+      "nutrition": 0,
+      "placeable": false,
+      "recipes": [],
+      "saturation": 0.0,
+      "target_nutrition": null,
+      "target_saturation": null,
+      "thirst": {
+        "hydration": 8,
+        "quenching": 13
+      },
+      "tier": "drink",
+      "tier_reason": "drink item or configured thirst drink",
+      "use_animation": "DRINK"
+    },
+    {
+      "block_class": "",
+      "edible": true,
+      "experience_per_cook": null,
+      "id": "faithfulbackrooms:lime_soda",
+      "item_class": "net.whyantique.faithfulbackrooms.item.LimeSodaItem",
+      "nutrition": 0,
+      "placeable": false,
+      "recipes": [],
+      "saturation": 0.0,
+      "target_nutrition": null,
+      "target_saturation": null,
+      "thirst": {
+        "hydration": 8,
+        "quenching": 13
+      },
+      "tier": "drink",
+      "tier_reason": "drink item or configured thirst drink",
+      "use_animation": "DRINK"
+    },
+    {
+      "block_class": "",
+      "edible": true,
       "experience_per_cook": 0.25,
       "id": "fangs_n_claws:cooked_owlbear_meat",
       "item_class": "net.minecraft.world.item.Item",
@@ -40017,17 +40198,17 @@
     "nutrition_units": "vanilla food points; saturation is effective saturation points",
     "recipe_scope": "Declared vanilla, mod and pack recipes with skillet routes applied; conditional variants are retained.",
     "registry_capture": "2026-11-30T20:40:43-06:00",
-    "registry_item_count": 1282,
+    "registry_item_count": 1290,
     "tier_status": "active; reviewed tier rules with explicit named overrides"
   },
   "summary": {
-    "drinks": 116,
-    "edible_items": 879,
+    "drinks": 124,
+    "edible_items": 887,
     "excluded_items": 8,
-    "items": 1282,
-    "items_with_recipes": 713,
+    "items": 1290,
+    "items_with_recipes": 714,
     "placeable_foods": 381,
-    "recipe_records": 1418,
+    "recipe_records": 1420,
     "tiers": {
       "excluded": 8,
       "tier_1": 414,

@@ -120,10 +120,6 @@ def unpacks_storage(recipe):
     return bool(re.search(r'(?:crate|sack|bale|storage_block|_block"|:block_of_|_bag")',
                           json.dumps(inputs)))
 
-# Bottled and canned drinks whose names don't say so.
-OTHER_DRINKS = ("faithfulbackrooms:almond_water",)
-
-
 def _decision(ident, outputs):
     if any(marker in ident for marker in STORAGE_RECIPE_MARKERS):
         return "storage_or_reversal", "keep", "Storage unpacking or recipe reversal is not meal preparation."
@@ -139,7 +135,7 @@ def _decision(ident, outputs):
         return "non_meal", "keep", "Building materials and non-meal items remain in crafting."
     if output in RAW_OR_INTERMEDIATE:
         return "raw_or_intermediate", "keep", "Raw produce or a food ingredient stays in ordinary crafting."
-    if output in OTHER_DRINKS or output not in BUCKET_MEALS and (path.endswith("_juice") or path.endswith("_tea")
+    if output not in BUCKET_MEALS and (path.endswith("_juice") or path.endswith("_tea")
                                        or path.endswith("_bottle") or path.endswith("_bucket")):
         return "drink", "keep", "Drinks remain outside the skillet and use their drink-station recipes."
     if "dough" in path or "pie_crust" in path:

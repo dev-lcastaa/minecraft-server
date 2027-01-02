@@ -2,9 +2,9 @@
 
 Snapshot date: 2026-11-30.
 
-1,282 registered items; 879 edible, 381 placeable-food items, and 116 drink-class items. These categories may overlap.
+1,290 registered items; 887 edible, 381 placeable-food items, and 124 drink-class items. These categories may overlap.
 
-1,418 declared recipe records are summarized by station and ingredient count. Recipe IDs, sources and conditions are in `catalog.json`.
+1,420 declared recipe records are summarized by station and ingredient count. Recipe IDs, sources and conditions are in `catalog.json`.
 
 Tier assignments and rebalance targets are now active. Foods in `reviewed_tiers.json` use their hand-reviewed tier; other foods use the automatic rules. Values use vanilla hunger points and effective saturation points (saturation actually restored). Tier 2 hunger keeps each item's current value clamped to 3–4; Tier 4 keeps current hunger and adds 4 saturation. Tiered foods stack to 32, 16, 8 and 4 for Tiers 1–4. Drinks are unchanged in Phase 3. Without a reviewed tier, copper carrots, golden apples (including enchanted), Butcher's Delight meats and cake slices are Tier 1. Rock candy is Tier 2, pies are Tier 3, and whole cakes are Tier 4. Items without direct food properties use their serving item's or block's food values.
 
@@ -1186,7 +1186,7 @@ Tier assignments and rebalance targets are now active. Foods in `reviewed_tiers.
 | Shrimp Rice (`oceanic_delight:shrimp_rice`) | 14 hunger / 21 saturation | 14 hunger / 25 saturation | 1.75 | No | Cooking Pot: 5 inputs |
 | Shrimp Stew (`oceanic_delight:shrimp_stew`) | 15 hunger / 27 saturation | 15 hunger / 31 saturation | 1.75 | No | Cooking Pot: 5 inputs |
 
-## Drinks (116)
+## Drinks (124)
 
 | Item | Current hunger / saturation | Phase 3 food target | Thirst (hydration / quenching) | Placeable | Declared recipes |
 | --- | --- | --- | --- | --- | --- |
@@ -1223,6 +1223,14 @@ Tier assignments and rebalance targets are now active. Foods in `reviewed_tiers.
 | Taro Milk Tea (`dungeonsdelight:taro_milk_tea`) | 2 hunger / 5 saturation | Unchanged in Phase 3 | 10 / 14 | No | Kettle: 2 inputs; Monster Pot: 5 inputs |
 | Chorus Juice (`endersdelight:chorus_juice`) | 4 hunger / 9.6 saturation | Unchanged in Phase 3 | 8 / 13 | No | Crafting Table: 3 inputs; Kettle: 2 inputs |
 | Chorus Stew (`endersdelight:chorus_stew`) | 6 hunger / 14.4 saturation | Unchanged in Phase 3 | Not configured | No | Cooking Pot: 2 inputs ×2; Monster Pot: 2 inputs |
+| Almond Water (`faithfulbackrooms:almond_water`) | 0 hunger / 0 saturation | Unchanged in Phase 3 | 6 / 8 | No | Crafting Table: 9 inputs ×2 |
+| Apple Soda (`faithfulbackrooms:apple_soda`) | 0 hunger / 0 saturation | Unchanged in Phase 3 | 8 / 13 | No | No declared recipes |
+| Canned Coffee (`faithfulbackrooms:canned_coffee`) | 0 hunger / 0 saturation | Unchanged in Phase 3 | 6 / 8 | No | No declared recipes |
+| Canned Drink (`faithfulbackrooms:canned_drink`) | 0 hunger / 0 saturation | Unchanged in Phase 3 | 8 / 13 | No | No declared recipes |
+| Canned Tea (`faithfulbackrooms:canned_tea`) | 0 hunger / 0 saturation | Unchanged in Phase 3 | 10 / 14 | No | No declared recipes |
+| Expired Almond Water (`faithfulbackrooms:expired_almond_water`) | 0 hunger / 0 saturation | Unchanged in Phase 3 | 4 / 5 | No | No declared recipes |
+| Grape Soda (`faithfulbackrooms:grape_soda`) | 0 hunger / 0 saturation | Unchanged in Phase 3 | 8 / 13 | No | No declared recipes |
+| Lime Soda (`faithfulbackrooms:lime_soda`) | 0 hunger / 0 saturation | Unchanged in Phase 3 | 8 / 13 | No | No declared recipes |
 | Apple Cider (`farmersdelight:apple_cider`) | 2 hunger / 5 saturation | Unchanged in Phase 3 | 8 / 13 | No | Cooking Pot: 3 inputs; Create Filling: 2 inputs; Kettle: 2 inputs |
 | Bone Broth (`farmersdelight:bone_broth`) | 8 hunger / 16 saturation | Unchanged in Phase 3 | Not configured | No | Cooking Pot: 2 inputs |
 | Hot Cocoa (`farmersdelight:hot_cocoa`) | No direct food values | Unchanged in Phase 3 | 6 / 8 | No | Cooking Pot: 4 inputs; Create Filling: 2 inputs; Kettle: 2 inputs |

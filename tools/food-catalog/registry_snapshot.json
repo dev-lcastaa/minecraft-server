@@ -8957,6 +8957,94 @@
       "use_animation": "EAT"
     },
     {
+      "id": "faithfulbackrooms:almond_water",
+      "nutrition": 0,
+      "saturation": 0.0,
+      "has_food_properties": true,
+      "edible": true,
+      "placeable": false,
+      "use_animation": "DRINK",
+      "item_class": "net.whyantique.faithfulbackrooms.item.AlmondWaterItem",
+      "block_class": ""
+    },
+    {
+      "id": "faithfulbackrooms:apple_soda",
+      "nutrition": 0,
+      "saturation": 0.0,
+      "has_food_properties": true,
+      "edible": true,
+      "placeable": false,
+      "use_animation": "DRINK",
+      "item_class": "net.whyantique.faithfulbackrooms.item.AppleSodaItem",
+      "block_class": ""
+    },
+    {
+      "id": "faithfulbackrooms:canned_coffee",
+      "nutrition": 0,
+      "saturation": 0.0,
+      "has_food_properties": true,
+      "edible": true,
+      "placeable": false,
+      "use_animation": "DRINK",
+      "item_class": "net.whyantique.faithfulbackrooms.item.CannedCoffeeItem",
+      "block_class": ""
+    },
+    {
+      "id": "faithfulbackrooms:canned_drink",
+      "nutrition": 0,
+      "saturation": 0.0,
+      "has_food_properties": true,
+      "edible": true,
+      "placeable": false,
+      "use_animation": "DRINK",
+      "item_class": "net.whyantique.faithfulbackrooms.item.CannedDrinkItem",
+      "block_class": ""
+    },
+    {
+      "id": "faithfulbackrooms:canned_tea",
+      "nutrition": 0,
+      "saturation": 0.0,
+      "has_food_properties": true,
+      "edible": true,
+      "placeable": false,
+      "use_animation": "DRINK",
+      "item_class": "net.whyantique.faithfulbackrooms.item.CannedTeaItem",
+      "block_class": ""
+    },
+    {
+      "id": "faithfulbackrooms:expired_almond_water",
+      "nutrition": 0,
+      "saturation": 0.0,
+      "has_food_properties": true,
+      "edible": true,
+      "placeable": false,
+      "use_animation": "DRINK",
+      "item_class": "net.whyantique.faithfulbackrooms.item.ExpiredAlmondWaterItem",
+      "block_class": ""
+    },
+    {
+      "id": "faithfulbackrooms:grape_soda",
+      "nutrition": 0,
+      "saturation": 0.0,
+      "has_food_properties": true,
+      "edible": true,
+      "placeable": false,
+      "use_animation": "DRINK",
+      "item_class": "net.whyantique.faithfulbackrooms.item.GrapeSodaItem",
+      "block_class": ""
+    },
+    {
+      "id": "faithfulbackrooms:lime_soda",
+      "nutrition": 0,
+      "saturation": 0.0,
+      "has_food_properties": true,
+      "edible": true,
+      "placeable": false,
+      "use_animation": "DRINK",
+      "item_class": "net.whyantique.faithfulbackrooms.item.LimeSodaItem",
+      "block_class": ""
+    },
+    {
       "block_class": "",
       "edible": true,
       "has_food_properties": true,

@@ -2597,8 +2597,8 @@ Meulti's Backrooms. It needs MrCrayfish's Furniture Mod Refurbished and
 Framework (both from CurseForge), Yuushya Townscape, eleven Macaw's building
 mods and GeckoLib; the server and both clients need all of them. It handles
 entering by suffocation itself. None of these mods' items are offered as bounty
-objectives or rewards. Its drinks have no thirst values and its foods are not in
-the food catalog until the live registry is captured again.
+objectives or rewards. Its sodas, cans and almond water restore thirst; its foods
+are not in the food catalog, so they keep their own values.
 
 Rebuild with `python3 tools/pack-overhaul-compat/build.py`, then validate with
 `python3 -m unittest tests.test_pack_overhaul_compat`. Install the matching
