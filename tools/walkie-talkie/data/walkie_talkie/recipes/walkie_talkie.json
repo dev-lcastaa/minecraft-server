@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    "ICI",
+    "RGR",
+    "IRI"
+  ],
+  "key": {
+    "I": {"tag": "forge:ingots/iron"},
+    "C": {"item": "minecraft:lightning_rod"},
+    "R": {"tag": "forge:dusts/redstone"},
+    "G": {"item": "minecraft:gold_block"}
+  },
+  "result": {"item": "walkie_talkie:walkie_talkie"}
+}

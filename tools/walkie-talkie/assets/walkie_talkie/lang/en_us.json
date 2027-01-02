@@ -1,0 +1,5 @@
+{
+  "item.walkie_talkie.walkie_talkie": "Walkie Talkie",
+  "walkie_talkie.channel": "Channel %s",
+  "walkie_talkie.hint": "Hold it to talk. Right-click: next channel, sneak: previous"
+}

@@ -545,7 +545,8 @@ def value_proofs(proofs, data):
 
 # Faithful Backrooms and the building mods it needs add thousands of decoration pieces. Offering them
 # as bounties would crowd everything else out of the capped supply pools.
-NOT_BOUNTY_MODS = ("faithfulbackrooms-", "yuushya-", "mcw-", "refurbished_furniture-", "framework-")
+NOT_BOUNTY_MODS = ("faithfulbackrooms-", "yuushya-", "mcw-", "refurbished_furniture-", "framework-",
+                   "walkie-talkie-")
 
 
 def resources():

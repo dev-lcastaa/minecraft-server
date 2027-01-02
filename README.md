@@ -2419,6 +2419,16 @@ non-food objectives. Re-run `build.py` after changing food mods.
   double health, +35% damage and more armour; 8% are glowing elites with much
   more health and damage. Mutants are about five times as likely.
 
+#### Walkie talkie
+
+[`walkie-talkie`](./tools/walkie-talkie/) (server and clients) adds a radio for
+Simple Voice Chat. Craft it with iron ingots in the corners and bottom middle,
+a lightning rod on top, redstone either side of and below a block of gold.
+Right-click changes channel (1-12), sneak and right-click goes back. Holding it
+in either hand while you talk sends your voice to everyone carrying one on the
+same channel, in any dimension. Within 32 blocks ordinary voice chat is used.
+A radio stored in a backpack or tool belt does not receive.
+
 #### Validation and rollout
 
 Run `PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tests -v`.
